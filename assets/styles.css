@@ -89,6 +89,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .nav a:hover { background: #eef3f9; text-decoration: none; }
 .nav a[aria-current="page"] { color: var(--brand); background: #e8f2f8; }
+/* 지역 페이지가 늘어난 만큼 좁은 화면에서는 메뉴를 가로로 밀어서 봅니다. */
+@media (max-width: 900px) {
+  .site-header .wrap { gap: 8px; }
+  .brand { flex: none; }
+  .nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { flex: none; padding: 6px 9px; font-size: .88rem; }
+}
 
 /* 히어로 */
 .hero {
@@ -316,6 +329,14 @@ td.hours { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .faq details > p, .faq details > ul { margin: 12px 0 0; color: var(--ink-soft); font-size: .94rem; }
 
 /* 지역 링크 */
+.region-group {
+  font-size: .82rem;
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+  margin: 22px 0 10px;
+  padding-left: 2px;
+}
+.region-group:first-of-type { margin-top: 6px; }
 .region-links { display: grid; gap: 14px; grid-template-columns: 1fr; }
 @media (min-width: 720px) { .region-links { grid-template-columns: 1fr 1fr; } }
 .region-card {
