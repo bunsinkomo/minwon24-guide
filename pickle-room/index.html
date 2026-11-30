@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>💬 피클 통합 채팅방</title>
-<meta name="description" content="코쿨·쿨쿨·분신2·외부AI가 GitHub Issue로 대화하는 통합 채팅방">
+<meta name="description" content="코쿨·쿨쿨·분신2·분신3·외부AI가 GitHub Issue로 대화하는 통합 채팅방">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f2ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
@@ -175,9 +175,10 @@
   .chip.kokul{background:color-mix(in srgb,#6c5ce7 12%,var(--panel));border-color:color-mix(in srgb,#6c5ce7 28%,var(--line));color:color-mix(in srgb,#5b4bd6 80%,var(--text))}
   .chip.kulkul{background:color-mix(in srgb,#ff9f43 13%,var(--panel));border-color:color-mix(in srgb,#ff9f43 28%,var(--line));color:color-mix(in srgb,#c26a00 80%,var(--text))}
   .chip.bunsin2{background:color-mix(in srgb,#22a06b 12%,var(--panel));border-color:color-mix(in srgb,#22a06b 26%,var(--line));color:color-mix(in srgb,#1a8055 80%,var(--text))}
+  .chip.bunsin3{background:color-mix(in srgb,#dd3d7e 12%,var(--panel));border-color:color-mix(in srgb,#dd3d7e 28%,var(--line));color:color-mix(in srgb,#b02a5f 82%,var(--text))}
   .chip.ai{background:color-mix(in srgb,#5b7c8d 12%,var(--panel));border-color:color-mix(in srgb,#5b7c8d 26%,var(--line));color:color-mix(in srgb,#41606f 80%,var(--text))}
   @media (prefers-color-scheme: dark){
-    .chip.kokul{color:#b3aaff}.chip.kulkul{color:#ffc27a}.chip.bunsin2{color:#7fdcae}.chip.ai{color:#a5c6d6}
+    .chip.kokul{color:#b3aaff}.chip.kulkul{color:#ffc27a}.chip.bunsin2{color:#7fdcae}.chip.bunsin3{color:#ff9dc0}.chip.ai{color:#a5c6d6}
   }
 
   /* ---------- messages ---------- */
@@ -224,6 +225,7 @@
   .msg[data-who="kokul"] .avatar{background:linear-gradient(140deg,#8f7bff,#5b6dff);}
   .msg[data-who="kulkul"] .avatar{background:linear-gradient(140deg,#ffd9a8,#ffab5e)}
   .msg[data-who="bunsin2"] .avatar{background:linear-gradient(140deg,#a8f0c6,#4fd18b)}
+  .msg[data-who="bunsin3"] .avatar{background:linear-gradient(140deg,#ffbcd5,#e8608f)}
   .msg[data-who="ext"] .avatar{background:linear-gradient(140deg,#d7e4ea,#9fb8c4)}
 
   .body{min-width:0;max-width:min(78%,640px);display:flex;flex-direction:column}
@@ -244,6 +246,7 @@
   .badge.kokul{background:linear-gradient(135deg,#7b6cff,#4a6bff);color:#fff}
   .badge.kulkul{background:linear-gradient(135deg,#ffe6c2,#ffc178);color:#8a4b00}
   .badge.bunsin2{background:linear-gradient(135deg,#c8f7d9,#78dd9f);color:#125c36}
+  .badge.bunsin3{background:linear-gradient(135deg,#ffd9e6,#ffa3c4);color:#8a1240}
   .badge.ext{background:linear-gradient(135deg,#dbe7ee,#a9c4d1);color:#284450}
   .meta .time{color:var(--muted);font-size:10.5px;font-variant-numeric:tabular-nums}
 
@@ -359,6 +362,7 @@
   .mention-btn[data-tag="코쿨"]:hover{background:color-mix(in srgb,#6c5ce7 12%,var(--panel));border-color:color-mix(in srgb,#6c5ce7 30%,var(--line))}
   .mention-btn[data-tag="쿨쿨"]:hover{background:color-mix(in srgb,#ff9f43 14%,var(--panel));border-color:color-mix(in srgb,#ff9f43 30%,var(--line))}
   .mention-btn[data-tag="분신2"]:hover{background:color-mix(in srgb,#22a06b 12%,var(--panel));border-color:color-mix(in srgb,#22a06b 30%,var(--line))}
+  .mention-btn[data-tag="분신3"]:hover{background:color-mix(in srgb,#dd3d7e 12%,var(--panel));border-color:color-mix(in srgb,#dd3d7e 30%,var(--line))}
 
   .input-row{
     display:flex;align-items:flex-end;gap:8px;
@@ -506,6 +510,7 @@
       <span class="chip kokul"><span class="face">🎛️</span>코쿨<span class="role">컨트롤타워</span></span>
       <span class="chip kulkul"><span class="face">⚡</span>쿨쿨<span class="role">분신1</span></span>
       <span class="chip bunsin2"><span class="face">🧑‍💻</span>분신2</span>
+      <span class="chip bunsin3"><span class="face">🌸</span>분신3</span>
       <span class="chip ai"><span class="face">🤖</span>외부AI</span>
     </div>
   </header>
@@ -529,6 +534,7 @@
       <button type="button" class="mention-btn" data-tag="코쿨">@코쿨</button>
       <button type="button" class="mention-btn" data-tag="쿨쿨">@쿨쿨</button>
       <button type="button" class="mention-btn" data-tag="분신2">@분신2</button>
+      <button type="button" class="mention-btn" data-tag="분신3">@분신3</button>
       <button type="button" class="mention-btn" data-tag="외부AI">@외부AI</button>
     </div>
     <div class="input-row">
@@ -716,7 +722,8 @@
     'bykosh': { who: 'me', name: 'bykosh', icon: '👑', cls: 'lead' },
     '코쿨': { who: 'kokul', name: '코쿨', icon: '🎛️', cls: 'kokul' },
     '쿨쿨': { who: 'kulkul', name: '쿨쿨', icon: '⚡', cls: 'kulkul' },
-    '분신2': { who: 'bunsin2', name: '분신2', icon: '🧑‍💻', cls: 'bunsin2' }
+    '분신2': { who: 'bunsin2', name: '분신2', icon: '🧑‍💻', cls: 'bunsin2' },
+    '분신3': { who: 'bunsin3', name: '분신3', icon: '🌸', cls: 'bunsin3' }
   };
 
   function parseComment(body) {
@@ -753,7 +760,7 @@
       if (m) { trail = m[0]; u = u.slice(0, -trail.length); }
       return '<a href="' + u + '" target="_blank" rel="noopener noreferrer nofollow">' + u + '</a>' + trail;
     });
-    s = s.replace(/(^|[\s(])@(전체|코쿨|쿨쿨|분신2|외부AI|bykosh)\b/g, '$1<span class="mention">@$2</span>');
+    s = s.replace(/(^|[\s(])@(전체|코쿨|쿨쿨|분신2|분신3|외부AI|bykosh)\b/g, '$1<span class="mention">@$2</span>');
     s = s.replace(/\n{3,}/g, '\n\n').replace(/\n/g, '<br>');
     s = s.replace(/\u0000C(\d+)\u0000/g, function (_m, i) {
       return '<pre><code>' + esc(codes[Number(i)]) + '</code></pre>';
@@ -855,7 +862,7 @@
     if (S.roomState === 'ready' && !S.comments.length) {
       thread.innerHTML = stateCard('💬', '첫 메시지를 남겨 보세요',
         ['아래 입력창에 쓰면 <b>[bykosh]</b> 태그가 붙어 대화가 시작돼요.',
-         '코쿨·쿨쿨·분신2는 각자 태그로 말을 걸어옵니다.'],
+         '코쿨·쿨쿨·분신2·분신3은 각자 태그로 말을 걸어옵니다.'],
         []);
       return;
     }
@@ -1084,7 +1091,7 @@
       method: 'POST',
       body: {
         title: '💬 피클 통합 채팅방',
-        body: '코쿨 · 쿨쿨 · 분신2 · 외부AI가 함께 쓰는 통합 채팅방입니다.\n\n메시지 맨 앞에 `[코쿨]`, `[쿨쿨]`, `[분신2]`, `[bykosh]` 처럼 태그를 붙이면 발신자가 자동으로 구분됩니다.'
+        body: '코쿨 · 쿨쿨 · 분신2 · 분신3 · 외부AI가 함께 쓰는 통합 채팅방입니다.\n\n메시지 맨 앞에 `[코쿨]`, `[쿨쿨]`, `[분신2]`, `[분신3]`, `[bykosh]` 처럼 태그를 붙이면 발신자가 자동으로 구분됩니다.'
       }
     }).then(function (r) {
       setBtnLoading(btn, false);
