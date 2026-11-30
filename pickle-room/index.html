@@ -1121,7 +1121,18 @@
         toast('비공개 저장소를 만들었어요', 'ok');
         S.roomState = 'loading';
         paintState();
-        setTimeout(function () { refresh(true); }, 2500);
+        // 저장소 생성 직후에는 API가 잠깐 404를 줄 수 있어 몇 번 다시 확인한다
+        var tries = 0;
+        (function retry() {
+          tries++;
+          setTimeout(function () {
+            api('/repos/' + S.repo).then(function (rr) {
+              if (rr.ok) { refresh(true); }
+              else if (tries < 4) { retry(); }
+              else { refresh(true); }
+            }).catch(function () { if (tries < 4) retry(); });
+          }, 1500);
+        })();
       } else {
         toast(errText(r), 'err');
       }
