@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 오피스</title>
-<meta name="description" content="코쿨·분신1·분신2·분신3·bykosh이 GitHub Issue로 대화하는 통합 채팅방 — 이미지·파일 첨부, 빠른 호출, 새 답글 알림, 진행현황">
+<meta name="description" content="코쿨·코줍·코글·코랩·bykosh이 GitHub Issue로 대화하는 통합 채팅방 — 이미지·파일 첨부, 빠른 호출, 새 답글 알림, 진행현황">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f2ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
@@ -179,12 +179,12 @@
   .chip.lead{background:linear-gradient(135deg,#fff5cc,#ffe9a8);border-color:#f0d98e;color:#6a4a00}
   @media (prefers-color-scheme: dark){.chip.lead{background:linear-gradient(135deg,#3a3313,#332a12);border-color:#5a4a1e;color:#ffe08a}}
   .chip.kokul{background:color-mix(in srgb,#6c5ce7 12%,var(--panel));border-color:color-mix(in srgb,#6c5ce7 28%,var(--line));color:color-mix(in srgb,#5b4bd6 80%,var(--text))}
-  .chip.kulkul{background:color-mix(in srgb,#ff9f43 13%,var(--panel));border-color:color-mix(in srgb,#ff9f43 28%,var(--line));color:color-mix(in srgb,#c26a00 80%,var(--text))}
-  .chip.bunsin2{background:color-mix(in srgb,#22a06b 12%,var(--panel));border-color:color-mix(in srgb,#22a06b 26%,var(--line));color:color-mix(in srgb,#16a085 80%,var(--text))}
-  .chip.bunsin3{background:color-mix(in srgb,#dd3d7e 12%,var(--panel));border-color:color-mix(in srgb,#dd3d7e 28%,var(--line));color:color-mix(in srgb,#b02a5f 82%,var(--text))}
+  .chip.kojup{background:color-mix(in srgb,#ff9f43 13%,var(--panel));border-color:color-mix(in srgb,#ff9f43 28%,var(--line));color:color-mix(in srgb,#c26a00 80%,var(--text))}
+  .chip.kogeul{background:color-mix(in srgb,#22a06b 12%,var(--panel));border-color:color-mix(in srgb,#22a06b 26%,var(--line));color:color-mix(in srgb,#16a085 80%,var(--text))}
+  .chip.korap{background:color-mix(in srgb,#dd3d7e 12%,var(--panel));border-color:color-mix(in srgb,#dd3d7e 28%,var(--line));color:color-mix(in srgb,#b02a5f 82%,var(--text))}
   .chip.ai{background:color-mix(in srgb,#5b7c8d 12%,var(--panel));border-color:color-mix(in srgb,#5b7c8d 26%,var(--line));color:color-mix(in srgb,#41606f 80%,var(--text))}
   @media (prefers-color-scheme: dark){
-    .chip.kokul{color:#b3aaff}.chip.kulkul{color:#ffc27a}.chip.bunsin2{color:#7fdcae}.chip.bunsin3{color:#ff9dc0}.chip.ai{color:#a5c6d6}
+    .chip.kokul{color:#b3aaff}.chip.kojup{color:#ffc27a}.chip.kogeul{color:#7fdcae}.chip.korap{color:#ff9dc0}.chip.ai{color:#a5c6d6}
   }
 
   /* ---------- 진행현황(status.json) ---------- */
@@ -284,9 +284,9 @@
   .avatar.ghost{visibility:hidden;height:0;margin-top:0}
   .msg.me .avatar{background:linear-gradient(140deg,#ffe8a3,#ffcf5c)}
   .msg[data-who="kokul"] .avatar{background:linear-gradient(140deg,#8f7bff,#5b6dff);}
-  .msg[data-who="kulkul"] .avatar{background:linear-gradient(140deg,#ffd9a8,#ffab5e)}
-  .msg[data-who="bunsin2"] .avatar{background:linear-gradient(140deg,#a8f0c6,#4fd18b)}
-  .msg[data-who="bunsin3"] .avatar{background:linear-gradient(140deg,#ffbcd5,#e8608f)}
+  .msg[data-who="kojup"] .avatar{background:linear-gradient(140deg,#ffd9a8,#ffab5e)}
+  .msg[data-who="kogeul"] .avatar{background:linear-gradient(140deg,#a8f0c6,#4fd18b)}
+  .msg[data-who="korap"] .avatar{background:linear-gradient(140deg,#ffbcd5,#e8608f)}
   .msg[data-who="ext"] .avatar{background:linear-gradient(140deg,#d7e4ea,#9fb8c4)}
 
   .body{min-width:0;max-width:min(78%,640px);display:flex;flex-direction:column}
@@ -305,9 +305,9 @@
   }
   .badge.lead{background:linear-gradient(135deg,#ffe9a3,#ffcf63);color:#5c4300}
   .badge.kokul{background:linear-gradient(135deg,#7b6cff,#4a6bff);color:#fff}
-  .badge.kulkul{background:linear-gradient(135deg,#ffe6c2,#ffc178);color:#8a4b00}
-  .badge.bunsin2{background:linear-gradient(135deg,#c8f7d9,#78dd9f);color:#125c36}
-  .badge.bunsin3{background:linear-gradient(135deg,#ffd9e6,#ffa3c4);color:#8a1240}
+  .badge.kojup{background:linear-gradient(135deg,#ffe6c2,#ffc178);color:#8a4b00}
+  .badge.kogeul{background:linear-gradient(135deg,#c8f7d9,#78dd9f);color:#125c36}
+  .badge.korap{background:linear-gradient(135deg,#ffd9e6,#ffa3c4);color:#8a1240}
   .badge.ext{background:linear-gradient(135deg,#dbe7ee,#a9c4d1);color:#284450}
   .meta .time{color:var(--muted);font-size:10.5px;font-variant-numeric:tabular-nums}
 
@@ -538,9 +538,9 @@
   .mention-btn:active{transform:scale(.96)}
   .mention-btn[data-tag="전체"]{font-weight:800}
   .mention-btn[data-tag="코쿨"]:hover{background:color-mix(in srgb,#6c5ce7 12%,var(--panel));border-color:color-mix(in srgb,#6c5ce7 30%,var(--line))}
-  .mention-btn[data-tag="분신1"]:hover{background:color-mix(in srgb,#ff9f43 14%,var(--panel));border-color:color-mix(in srgb,#ff9f43 30%,var(--line))}
-  .mention-btn[data-tag="분신2"]:hover{background:color-mix(in srgb,#22a06b 12%,var(--panel));border-color:color-mix(in srgb,#22a06b 30%,var(--line))}
-  .mention-btn[data-tag="분신3"]:hover{background:color-mix(in srgb,#dd3d7e 12%,var(--panel));border-color:color-mix(in srgb,#dd3d7e 30%,var(--line))}
+  .mention-btn[data-tag="코줍"]:hover{background:color-mix(in srgb,#ff9f43 14%,var(--panel));border-color:color-mix(in srgb,#ff9f43 30%,var(--line))}
+  .mention-btn[data-tag="코글"]:hover{background:color-mix(in srgb,#22a06b 12%,var(--panel));border-color:color-mix(in srgb,#22a06b 30%,var(--line))}
+  .mention-btn[data-tag="코랩"]:hover{background:color-mix(in srgb,#dd3d7e 12%,var(--panel));border-color:color-mix(in srgb,#dd3d7e 30%,var(--line))}
 
   .input-row{
     display:flex;align-items:flex-end;gap:6px;
@@ -713,10 +713,10 @@
     </div>
     <div class="participants" aria-label="참여자">
       <span class="chip lead"><span class="face">👑</span>bykosh</span>
-      <span class="chip kokul"><span class="face">🎛️</span>코쿨<span class="role">컨트롤타워</span></span>
-      <span class="chip kulkul"><span class="face">⚡</span>분신1<span class="role">쿨쿨</span></span>
-      <span class="chip bunsin2"><span class="face">🧑‍💻</span>분신2</span>
-      <span class="chip bunsin3"><span class="face">🌸</span>분신3</span>
+      <span class="chip kokul" title="코쿨 · 메인 컨트롤타워 (조율·검수)"><span class="face">🎛️</span>코쿨<span class="role">컨트롤타워</span></span>
+      <span class="chip kojup" title="코줍 (@bunsin4) · 리워드·설문·개발 전담"><span class="face">⚡</span>코줍<span class="role">리워드·개발</span></span>
+      <span class="chip kogeul" title="코글 (@bunsin23) · SNS·블로그·홍보 전담"><span class="face">🧑‍💻</span>코글<span class="role">SNS·블로그</span></span>
+      <span class="chip korap" title="코랩 (@bunsin35) · 학업·상품 제작·리서치 전담"><span class="face">🌸</span>코랩<span class="role">학업·리서치</span></span>
       <span class="chip ai"><span class="face">🤖</span>외부AI</span>
     </div>
     <div class="status-bar" id="statusBar" aria-label="진행현황" role="group"></div>
@@ -745,9 +745,9 @@
     <div class="mentions" aria-label="멘션 빠른 입력">
       <button type="button" class="mention-btn" data-tag="전체">@전체</button>
       <button type="button" class="mention-btn" data-tag="코쿨">@코쿨</button>
-      <button type="button" class="mention-btn" data-tag="분신1">@분신1</button>
-      <button type="button" class="mention-btn" data-tag="분신2">@분신2</button>
-      <button type="button" class="mention-btn" data-tag="분신3">@분신3</button>
+      <button type="button" class="mention-btn" data-tag="코줍" title="코줍 · 리워드·설문·개발">@코줍</button>
+      <button type="button" class="mention-btn" data-tag="코글" title="코글 · SNS·블로그·홍보">@코글</button>
+      <button type="button" class="mention-btn" data-tag="코랩" title="코랩 · 학업·상품·리서치">@코랩</button>
       <button type="button" class="mention-btn" data-tag="외부AI">@외부AI</button>
     </div>
     <div class="input-row">
@@ -1052,11 +1052,14 @@
   var KNOWN = {
     'bykosh': { who: 'me', name: 'bykosh', icon: '👑', cls: 'lead' },
     '코쿨': { who: 'kokul', name: '코쿨', icon: '🎛️', cls: 'kokul' },
-    '쿨쿨': { who: 'kulkul', name: '쿨쿨', icon: '⚡', cls: 'kulkul' },
-    '분신1': { who: 'kulkul', name: '분신1', icon: '⚡', cls: 'kulkul' },
-    '분신2': { who: 'bunsin2', name: '분신2', icon: '🧑‍💻', cls: 'bunsin2' },
-    '분신3': { who: 'bunsin3', name: '분신3', icon: '🌸', cls: 'bunsin3' }
+    '코줍': { who: 'kojup', name: '코줍', icon: '⚡', cls: 'kojup' },
+    '코글': { who: 'kogeul', name: '코글', icon: '🧑‍💻', cls: 'kogeul' },
+    '코랩': { who: 'korap', name: '코랩', icon: '🌸', cls: 'korap' }
   };
+  // 구 이름(분신1·분신2·분신3·쿨쿨)은 지난 대화 기록 호환용 — 같은 사람으로 이어서 표시
+  KNOWN['분신1'] = KNOWN['쿨쿨'] = KNOWN['코줍'];
+  KNOWN['분신2'] = KNOWN['코글'];
+  KNOWN['분신3'] = KNOWN['코랩'];
 
   function parseComment(body) {
     var raw = String(body == null ? '' : body);
@@ -1128,7 +1131,7 @@
       }
       return '<a href="' + u + '" target="_blank" rel="noopener noreferrer nofollow">' + u + '</a>' + trail;
     });
-    s = s.replace(/(^|[\s(])@(전체|코쿨|분신1|분신2|분신3|쿨쿨|외부AI|bykosh)(?=$|[\s.,!?)\]}<·…])/g, '$1<span class="mention">@$2</span>');
+    s = s.replace(/(^|[\s(])@(전체|코쿨|코줍|코글|코랩|분신1|분신2|분신3|쿨쿨|외부AI|bykosh)(?=$|[\s.,!?)\]}<·…])/g, '$1<span class="mention">@$2</span>');
     s = s.replace(/\u0000A(\d+)\u0000/g, function (_m, i) { return links[Number(i)] || ''; });
     s = s.replace(/\n{3,}/g, '\n\n').replace(/\n/g, '<br>');
     s = s.replace(/\u0000C(\d+)\u0000/g, function (_m, i) {
@@ -1196,18 +1199,21 @@
   /* ================= 진행현황 (status.json) ================= */
   var STATUS_ORDER = [
     { key: '코쿨', icon: '🎛️' },
-    { key: '분신1', icon: '⚡' },
-    { key: '분신2', icon: '🧑‍💻' },
-    { key: '분신3', icon: '🌸' }
+    { key: '코줍', icon: '⚡' },
+    { key: '코글', icon: '🧑‍💻' },
+    { key: '코랩', icon: '🌸' }
   ];
 
   function normKey(k) {
-    var s = String(k == null ? '' : k).trim().toLowerCase().replace(/[\s_\-·.]/g, '');
+    var s = String(k == null ? '' : k).trim().toLowerCase().replace(/[\s_\-·.@]/g, '');
     if (!s) return '';
-    if (s === '코쿨' || s === 'kokul' || s === 'kookul' || s === 'kokool' || s === '코쿨') return '코쿨';
-    if (s === '분신1' || s === '쿨쿨' || s === 'bunsin1' || s === 'kulkul' || s === 'koolkool' || s === 'bunsinone') return '분신1';
-    if (s === '분신2' || s === 'bunsin2' || s === 'bunsintwo') return '분신2';
-    if (s === '분신3' || s === 'bunsin3' || s === 'bunsinthree') return '분신3';
+    if (s === '코쿨' || s === 'kokul' || s === 'kookul' || s === 'kokool' || s === 'kookool') return '코쿨';
+    if (s === '코줍' || s === 'kojup' || s === 'kojub' ||
+        s === '분신1' || s === '쿨쿨' || s === 'bunsin1' || s === 'bunsin4' || s === 'kulkul' || s === 'koolkool' || s === 'bunsinone') return '코줍';
+    if (s === '코글' || s === 'kogeul' ||
+        s === '분신2' || s === 'bunsin2' || s === 'bunsin23' || s === 'bunsintwo') return '코글';
+    if (s === '코랩' || s === 'korap' || s === 'kolab' ||
+        s === '분신3' || s === 'bunsin3' || s === 'bunsin35' || s === 'bunsinthree') return '코랩';
     return '';
   }
   function strOf(v) {
@@ -1349,7 +1355,7 @@
     if (S.roomState === 'ready' && !S.comments.length) {
       thread.innerHTML = stateCard('💬', '첫 메시지를 남겨 보세요',
         ['아래 입력창에 쓰면 <b>[bykosh]</b> 태그가 붙어 대화가 시작돼요.',
-         '코쿨·분신1·분신2·분신3은 각자 태그로 말을 걸어옵니다. 이미지는 Ctrl+V로 바로 붙여넣을 수 있어요.'],
+         '코쿨·코줍·코글·코랩은 각자 태그로 말을 걸어옵니다. 이미지는 Ctrl+V로 바로 붙여넣을 수 있어요.'],
         []);
       return;
     }
@@ -1930,7 +1936,7 @@
       method: 'POST',
       body: {
         title: 'AI 오피스',
-        body: '코쿨 · 분신1 · 분신2 · 분신3이 함께 쓰는 통합 채팅방입니다.\n\n메시지 맨 앞에 `[코쿨]`, `[분신1]`, `[분신2]`, `[분신3]`, `[bykosh]` 처럼 태그를 붙이면 발신자가 자동으로 구분됩니다.'
+        body: '코쿨 · 코줍 · 코글 · 코랩이 함께 쓰는 통합 채팅방입니다.\n\n메시지 맨 앞에 `[코쿨]`, `[코줍]`, `[코글]`, `[코랩]`, `[bykosh]` 처럼 태그를 붙이면 발신자가 자동으로 구분됩니다.'
       }
     }).then(function (r) {
       setBtnLoading(btn, false);
