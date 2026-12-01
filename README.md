@@ -9,6 +9,10 @@
 - 서산시: https://bunsinkomo.github.io/minwon24-guide/seosan/
 - 당진시: https://bunsinkomo.github.io/minwon24-guide/dangjin/
 - 공주시: https://bunsinkomo.github.io/minwon24-guide/gongju/
+- 보령시: https://bunsinkomo.github.io/minwon24-guide/boryeong/
+- 논산시: https://bunsinkomo.github.io/minwon24-guide/nonsan/
+- 홍성군: https://bunsinkomo.github.io/minwon24-guide/hongseong/
+- 예산군: https://bunsinkomo.github.io/minwon24-guide/yesan/
 - 평택시: https://bunsinkomo.github.io/minwon24-guide/pyeongtaek/
 - 안성시: https://bunsinkomo.github.io/minwon24-guide/anseong/
 
@@ -21,6 +25,10 @@ cheonan/index.html  충남 천안시 24시간 발급기 10개소 + 시간제 발
 seosan/index.html   충남 서산시 24시간 발급기 20대 + 수수료 무료 안내
 dangjin/index.html  충남 당진시 24시간 발급기 21대 + 터미널·농협·수수료
 gongju/index.html   충남 공주시 24시간 발급기 18곳 + 수수료
+boryeong/index.html 충남 보령시 365일 24시간 발급기 16곳 + 행복민원실 야간민원
+nonsan/index.html   충남 논산시 24시간(연중무휴) 발급기 12곳 + 열린민원실
+hongseong/index.html 충남 홍성군 24시간 옥외부스 10곳 + 면 지역 확대 계획
+yesan/index.html    충남 예산군 24시간 발급기 15곳 + 무료 수수료
 pyeongtaek/index.html 경기 평택시 24시간 발급기 18곳 (정부24 자료)
 anseong/index.html  경기 안성시 24시간 발급기 10대 + 법원 서류 중단 시간
 assets/styles.css   공용 스타일
@@ -34,9 +42,14 @@ sitemap.xml, robots.txt, 404.html
 - 서산시청 「무인민원발급기 설치현황」 https://www.seosan.go.kr/www/contents.do?key=3226
 - 당진시청 「무인민원발급기 현황」 https://www.dangjin.go.kr/kor/sub01_01_02_03.do
 - 공주시청 「무인민원발급」 https://www.gongju.go.kr/kr/sub01_02_02.do
+- 보령시청 「무인민원발급기현황」 https://www.brcn.go.kr/kor/sub03_03_06.do
+- 논산시청 「무인민원발급」 http://www.nonsan.go.kr/kor/html/sub01/010202.html
+- 홍성군청 「무인민원발급기」 http://hongseong.go.kr/kor/sub02_0402.do
+- 예산군청 「무인민원발급기」 https://yesan.go.kr/kor/sub01_02_03.do
 - 안성시청 「무인민원발급기 현황」 https://www.anseong.go.kr/portal/contents.do?mId=0202060100
 - 정부24 무인민원발급안내 https://www.gov.kr/new_info/customer/AA090_CM010_No_man_popup.jsp
   (평택시는 시 홈페이지 표를 자동 수집할 수 없어 정부24에 등록된 행정안전부 자료를 기준으로 작성)
+  (예산군은 군 페이지에 운영시간이 시청 옥외부스만 적혀 있어, 정부24에 등록된 발급기별 평일·주말 운영시간을 대조해 작성)
 
 운영시간·수수료는 변경될 수 있습니다. 각 페이지 하단에 기준일을 표기합니다.
 
