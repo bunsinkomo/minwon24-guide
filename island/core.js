@@ -372,7 +372,7 @@ window.IslandCore = (function () {
       return { lines: [L('bad', '재료가 부족하다: ' + lack.map((k) => RES_NAME[k]).join(', '))], noTurn: true };
     }
     Object.keys(c).forEach((k) => { s.res[k] -= c[k]; });
-    const lines = [L('info', '재료를 모아 ' + r.name.replace(/기$/, '') + ' 시작했다.')];
+    const lines = [L('info', '재료를 모아 ' + r.name + ' 작업을 시작했다.')];
     const costText = Object.keys(c).map((k) => RES_NAME[k] + ' -' + c[k]).join(' · ');
     lines.push(L('info', costText));
 
