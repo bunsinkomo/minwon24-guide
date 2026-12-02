@@ -445,7 +445,7 @@ window.IslandCore = (function () {
     const ch = ev.choices[idx];
     if (!ch) return { lines, ending: null };
     const dictChoice = getPath('events.' + ev.id + '.choices.' + ch.id) || {};
-    lines.push(L('event', '『' + t('events.' + ev.id + '.title') + '』 ' + (dictChoice.label || '')));
+    lines.push(L('event', t('ui.eventLine', { title: t('events.' + ev.id + '.title'), label: dictChoice.label || '' })));
 
     const outs = ch.outcomes;
     let r = RNG(), acc = 0, oi = outs.length - 1, out = outs[oi];

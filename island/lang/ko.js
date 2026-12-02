@@ -14,7 +14,7 @@ window.IslandLangs.ko = {
     lead1: '눈을 떴다. 모래, 파도 소리, 낯선 새 소리.',
     lead2: '오늘 하루, 딱 한 가지 일만 할 수 있다면 무엇을 고르겠는가.',
     scIslandK: '섬',
-    scIslandV: '열대 밀림섬 · 화산 바위섬 · 산호초 모래섬 중 무작위',
+    scIslandV: '열대 밀림 · 화산 바위 · 산호초 모래 중 무작위',
     scItemsK: '소지품',
     scItemsV: '표류품 2개로 시작',
     scRunK: '한 판',
@@ -24,8 +24,8 @@ window.IslandLangs.ko = {
     how: '게임 방법 보기',
 
     dailyTitle: '오늘의 챌린지',
-    dailySub: '모두 같은 섬에서 시작한다. 오늘 하루, 누가 가장 오래 버틸까?',
-    dailyPlay: '오늘의 챌린지 시작',
+    dailySub: '모두 같은 섬에서 시작한다. 누가 가장 오래 버틸까?',
+    dailyPlay: '도전하기',
     dailyCodeLabel: '오늘의 시드',
     seedTitle: '시드 챌린지',
     seedDesc: '친구에게 받은 시드 코드를 넣으면 같은 섬·같은 소지품·같은 이벤트 순서로 겨룰 수 있다.',
@@ -55,10 +55,11 @@ window.IslandLangs.ko = {
     quitClose: '닫기',
     skipHint: '탭하면 넘어갑니다',
     day: 'DAY',
+    eventLine: '『{title}』 {label}',
     craftTitle: '🔨 제작',
     craftSub: '무언가를 만들면 그날 하루가 지나간다.',
     howTitle: '🧭 게임 방법',
-    how: [
+    howSteps: [
       '<b>하루에 한 번</b> 행동을 고른다. 숲을 탐색해 재료를 모으고, 물과 먹을 것을 구하고, 불·쉘터·정수기·뗏목을 만든다.',
       '<b>체력 · 수분 · 허기 · 멘탈</b> 네 지표가 0이 되면 그대로 끝난다. 밤마다 수분과 허기가 줄고, 25 아래로 떨어지면 체력이 깎인다.',
       '<b>구조 신호</b>는 불씨가 있어야 보낼 수 있다. 신호가 쌓일수록 새벽에 구조선이 올 확률이 오른다.',

@@ -14,7 +14,7 @@ window.IslandLangs.en = {
     lead1: 'You open your eyes. Sand, surf, and a bird you have never heard before.',
     lead2: 'One day, one action. What do you spend it on?',
     scIslandK: 'Island',
-    scIslandV: 'Jungle · Volcanic · Coral Cay — your pick is random',
+    scIslandV: 'Jungle · Volcanic · Coral Cay (random)',
     scItemsK: 'Inventory',
     scItemsV: 'You start with 2 items that washed ashore',
     scRunK: 'A run',
@@ -25,7 +25,7 @@ window.IslandLangs.en = {
 
     dailyTitle: "Today's Challenge",
     dailySub: 'Same island for everyone. Who lasts longest today?',
-    dailyPlay: "Play today's challenge",
+    dailyPlay: 'Play',
     dailyCodeLabel: "Today's seed",
     seedTitle: 'Seed Challenge',
     seedDesc: 'Got a seed code from a friend? Enter it and face the same island, the same items and the same event order.',
@@ -55,10 +55,11 @@ window.IslandLangs.en = {
     quitClose: 'Close',
     skipHint: 'Tap to skip',
     day: 'DAY',
+    eventLine: '“{title}” · {label}',
     craftTitle: '🔨 Craft',
     craftSub: 'Building something costs you the rest of the day.',
     howTitle: '🧭 How to play',
-    how: [
+    howSteps: [
       '<b>One action per day.</b> Explore the woods for material, find water and food, and build fire, shelter, a filter and a raft.',
       '<b>Health · Water · Hunger · Morale</b> — if any one hits zero, the run is over. Water and hunger drop every night, and below 25 they start eating your health.',
       '<b>A signal</b> needs fire. The more signal you build, the better the odds a ship appears at dawn.',

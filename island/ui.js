@@ -177,7 +177,7 @@
     const box = $('#howBody');
     if (!box) return;
     box.innerHTML = '';
-    (T('ui.how') || []).forEach((p) => {
+    (T('ui.howSteps') || []).forEach((p) => {
       const item = el('p');
       item.innerHTML = p;
       box.appendChild(item);
