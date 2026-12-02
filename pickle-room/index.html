@@ -352,6 +352,34 @@
   .db-chk.done .db-chk-tx{text-decoration:line-through;color:var(--muted)}
   .db-note{font-size:11px;color:var(--muted);margin:9px 2px 0;line-height:1.5}
 
+  /* 코글 관리 채널 현황 */
+  .db-ch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  @media (max-width:560px){.db-ch-grid{grid-template-columns:1fr}}
+  .db-ch{
+    display:flex;flex-direction:column;gap:6px;
+    padding:10px 11px;background:var(--panel-2);border:1px solid var(--line-soft);
+    border-radius:12px;min-width:0;
+  }
+  .db-ch-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+  .db-ch-name{
+    font-size:12.5px;font-weight:800;letter-spacing:-.01em;min-width:0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);text-decoration:none;
+  }
+  a.db-ch-name:hover{color:var(--accent);text-decoration:underline}
+  .db-ch-handle{font-size:11px;color:var(--muted);flex:0 0 auto;white-space:nowrap}
+  .db-ch-metrics{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .db-metric{
+    background:var(--panel);border:1px solid var(--line-soft);
+    border-radius:9px;padding:6px 8px;min-width:0;
+  }
+  .db-metric-k{font-size:10.5px;color:var(--muted);line-height:1.2;margin-bottom:2px}
+  .db-metric-v{
+    font-size:13.5px;font-weight:800;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;color:var(--text);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .db-ch-note{font-size:11px;color:var(--muted);line-height:1.4}
+
   /* 빠른 지시 */
   .qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   @media (max-width:430px){.qa-grid{grid-template-columns:1fr}}
@@ -929,6 +957,12 @@
         <div class="db-card-title"><span>📅 12월 핵심 D-day</span><span class="db-badge">12월 집중</span></div>
         <div class="db-list" id="dbDday"></div>
         <div class="db-note">오늘 날짜 기준으로 자동 계산돼요.</div>
+      </div>
+
+      <div class="db-card db-span2">
+        <div class="db-card-title"><span>📢 코글 관리 채널 현황</span><span class="db-badge" id="dbChBadge">집계 중</span></div>
+        <div class="db-ch-grid" id="dbChannels"></div>
+        <div class="db-note" id="dbChNote">코글(@bunsin23)이 관리하는 채널의 구독자·팔로우·조회수예요.</div>
       </div>
 
       <div class="db-card">
@@ -2779,6 +2813,38 @@
       { label: '📝 코줍 설문·좌담회 현황', text: '@코줍 오늘 설문 응모랑 좌담회 진행 상황 보고해 줘' },
       { label: '✍️ 코글 블로그·SNS 현황', text: '@코글 KOlog 예약발행이랑 스레드/X 상태 보고해 줘' },
       { label: '📚 코랩 학업·상품 현황', text: '@코랩 기말/컴활/토익 자료랑 상품 제작 진행 상황 보고해 줘' }
+    ],
+    channels: [
+      {
+        name: 'KOlog 네이버 블로그',
+        handle: 'letsko312',
+        followers_label: '이웃',
+        followers: '-',
+        views_label: '조회수',
+        views: '-',
+        note: '코글 데이터 연동 대기 중',
+        url: 'https://blog.naver.com/letsko312'
+      },
+      {
+        name: 'Threads',
+        handle: '@jachi_deal.zip',
+        followers_label: '팔로워',
+        followers: '-',
+        views_label: '조회수',
+        views: '-',
+        note: '코글 데이터 연동 대기 중',
+        url: 'https://www.threads.net/@jachi_deal.zip'
+      },
+      {
+        name: 'X (트위터)',
+        handle: '@kokonotev1',
+        followers_label: '팔로워',
+        followers: '-',
+        views_label: '조회수',
+        views: '-',
+        note: '코글 데이터 연동 대기 중',
+        url: 'https://x.com/kokonotev1'
+      }
     ]
   };
 
@@ -2811,7 +2877,8 @@
       }),
       pipelines: normList(src.pipelines, 'pipelines', function (p) { return !!p.title; }),
       todos: normList(src.todos, 'todos', function (t) { return !!t.id && !!t.label; }),
-      quick_actions: normList(src.quick_actions, 'quick_actions', function (q) { return !!q.label && !!q.text; })
+      quick_actions: normList(src.quick_actions, 'quick_actions', function (q) { return !!q.label && !!q.text; }),
+      channels: normList(src.channels, 'channels', function (c) { return !!c.name; })
     };
   }
 
@@ -2899,6 +2966,32 @@
     }).join('') : '<div class="db-row"><div class="db-sub">표시할 파이프라인이 없어요.</div></div>';
     var badge = $('dbPipeBadge');
     if (badge) badge.textContent = list.length + '건';
+  }
+
+  function renderChannels() {
+    var el = $('dbChannels');
+    if (!el) return;
+    var list = DASH.channels || [];
+    el.innerHTML = list.length ? list.map(function (c) {
+      var titleEl = c.url
+        ? '<a class="db-ch-name" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.name) + '</a>'
+        : '<span class="db-ch-name">' + esc(c.name) + '</span>';
+      var fLabel = c.followers_label || '구독·팔로우';
+      var vLabel = c.views_label || '조회수';
+      var fVal = (c.followers !== undefined && c.followers !== null && c.followers !== '') ? String(c.followers) : '-';
+      var vVal = (c.views !== undefined && c.views !== null && c.views !== '') ? String(c.views) : '-';
+      return '<div class="db-ch">'
+        + '<div class="db-ch-head">' + titleEl
+        + (c.handle ? '<span class="db-ch-handle">' + esc(c.handle) + '</span>' : '') + '</div>'
+        + '<div class="db-ch-metrics">'
+        + '<div class="db-metric"><div class="db-metric-k">' + esc(fLabel) + '</div><div class="db-metric-v">' + esc(fVal) + '</div></div>'
+        + '<div class="db-metric"><div class="db-metric-k">' + esc(vLabel) + '</div><div class="db-metric-v">' + esc(vVal) + '</div></div>'
+        + '</div>'
+        + (c.note ? '<div class="db-ch-note">' + esc(c.note) + '</div>' : '')
+        + '</div>';
+    }).join('') : '<div class="db-row"><div class="db-sub">표시할 채널이 없어요.</div></div>';
+    var badge = $('dbChBadge');
+    if (badge) badge.textContent = list.length + '개 채널';
   }
 
   function renderSyncNote() {
@@ -3002,6 +3095,7 @@
   function renderDash() {
     renderDdays();
     renderTodos();
+    renderChannels();
     renderPipelines();
     renderQuickActions();
     renderSyncNote();
