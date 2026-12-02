@@ -352,6 +352,24 @@
   .db-chk.done .db-chk-tx{text-decoration:line-through;color:var(--muted)}
   .db-note{font-size:11px;color:var(--muted);margin:9px 2px 0;line-height:1.5}
 
+  /* 빠른 지시 */
+  .qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media (max-width:430px){.qa-grid{grid-template-columns:1fr}}
+  .qa-btn{
+    display:flex;align-items:center;gap:8px;min-height:44px;
+    padding:10px 12px;border-radius:12px;
+    border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line));
+    background:color-mix(in srgb,var(--accent) 6%,var(--panel-2));
+    color:var(--text);font-family:inherit;font-size:12.5px;font-weight:700;
+    text-align:left;line-height:1.35;cursor:pointer;
+    transition:background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .qa-btn:hover{background:color-mix(in srgb,var(--accent) 12%,var(--panel));border-color:color-mix(in srgb,var(--accent) 42%,var(--line))}
+  .qa-btn:active{transform:scale(.985)}
+  .qa-btn[disabled]{opacity:.55;cursor:default;transform:none;filter:none;box-shadow:none}
+  .qa-btn.sending{animation:qaPulse 1s ease-in-out infinite}
+  @keyframes qaPulse{0%,100%{opacity:1}50%{opacity:.55}}
+
   /* ---------- messages ---------- */
   .thread-wrap{position:relative;min-height:0}
   .thread{
@@ -879,6 +897,12 @@
 
   <main class="dash" id="dashView" aria-label="대시보드">
     <div class="dash-grid">
+      <div class="db-card db-span2">
+        <div class="db-card-title"><span>⚡ 빠른 지시</span><span class="db-badge" id="dbQuickBadge">1클릭 전송</span></div>
+        <div class="qa-grid" id="dbQuick"></div>
+        <div class="db-note" id="dbQuickNote">누르면 bykosh 님 이름으로 오피스 채팅방(Issue #1)에 바로 보내고 채팅방 화면으로 이동해요.</div>
+      </div>
+
       <div class="db-card">
         <div class="db-card-title"><span>🐾 4피클 전담 현황</span><span class="db-badge">가동 중</span></div>
         <div class="db-pickles">
@@ -908,37 +932,9 @@
       </div>
 
       <div class="db-card">
-        <div class="db-card-title"><span>💸 부업 · 수익화 파이프라인</span><span class="db-badge">현황</span></div>
-        <div class="db-list">
-          <div class="db-row">
-            <div class="db-main">
-              <div class="db-title">KOlog 네이버 블로그</div>
-              <div class="db-sub">워홀 3편 예약(12/2·5·8 20:00) · 애드포스트 검수중</div>
-            </div>
-            <span class="db-pill">진행중</span>
-          </div>
-          <div class="db-row">
-            <div class="db-main">
-              <div class="db-title">래피드 (콕콕콕)</div>
-              <div class="db-sub">급여시트 6,900원 · AI 오피스 키트 12,900원</div>
-            </div>
-            <span class="db-pill">판매중</span>
-          </div>
-          <div class="db-row">
-            <div class="db-main">
-              <div class="db-title">X (@kokonotev1) &amp; Threads (@jachi_deal.zip)</div>
-              <div class="db-sub">X 매일 23시 자동 트윗 · Threads 12/3 09시 토큰 재시도</div>
-            </div>
-            <span class="db-pill">자동</span>
-          </div>
-          <div class="db-row">
-            <div class="db-main">
-              <div class="db-title">공공기관 리워드 설문 &amp; 좌담회</div>
-              <div class="db-sub">누적 107건+ 응모 · 한국리서치 5만 원 전화 대기</div>
-            </div>
-            <span class="db-pill">누적</span>
-          </div>
-        </div>
+        <div class="db-card-title"><span>💸 부업 · 수익화 파이프라인</span><span class="db-badge" id="dbPipeBadge">4건</span></div>
+        <div class="db-list" id="dbPipes"></div>
+        <div class="db-note" id="dbSyncNote">dashboard.json을 불러오는 중…</div>
       </div>
 
       <div class="db-card">
@@ -1086,6 +1082,10 @@
     statusData: null,
     statusSha: '',
     statusMissing: false,
+    dashSha: '',
+    dashUpdated: '',
+    dashMissing: false,
+    quickBusy: false,
     attachments: [],
     attachSeq: 0,
     soundOn: true,
@@ -2065,6 +2065,7 @@
       }
       return fetchComments(false).then(function () {
         fetchStatus();
+        fetchDashboard();
         startPolling();
         maybeShowNotifyHint();
         paintNotifyBtn();
@@ -2108,6 +2109,7 @@
       }
       return fetchComments(false).then(function () {
         fetchStatus();
+        fetchDashboard();
         if (S.roomState === 'ready' && !S.polling) startPolling();
       });
     }).finally(function () {
@@ -2707,6 +2709,9 @@
     if (!confirm('저장된 토큰을 이 브라우저에서 삭제할까요?\n대화 내용은 GitHub에 그대로 남습니다.')) return;
     S.token = ''; S.login = ''; S.comments = []; S.lastMaxId = 0; S.loadedOnce = false;
     S.statusData = null; S.statusSha = '';
+    S.dashSha = ''; S.dashUpdated = ''; S.dashMissing = false;
+    DASH = normalizeDashboard(DEFAULT_DASHBOARD);
+    renderDash();
     savePrefs();
     stopPolling();
     closeModal($('settingsOverlay'));
@@ -2733,6 +2738,7 @@
       if (!S.polling) startPolling();
       fetchComments(true);
       fetchStatus();
+      fetchDashboard();
       if (nearBottom()) clearUnread();
     }
   });
@@ -2747,18 +2753,69 @@
   /* ================= 대시보드 ================= */
   var VIEW_KEY = 'pickleRoom.view';
   var TODO_KEY = 'pickleRoom.todo.';
-  var DDAYS = [
-    { title: '기말고사 시작 & 교내 헬스장 방학권', date: '2026-12-07' },
-    { title: '컴활 2급 실기 (14:30 천안) & 중핵영어 마감', date: '2026-12-11' },
-    { title: '상반기 근로장려금 심사 확인 (389,900원)', date: '2026-12-15' },
-    { title: '곤지암 스키장 여행 (12/21~23)', date: '2026-12-21' }
-  ];
-  var TODOS = [
-    { id: 'semi_sign', label: '호남권 반도체 네이밍 2건 서명 후 kbh@jntp.or.kr 제출 (오늘 20시 알림)' },
-    { id: 'threads_invite', label: '폰 Threads 앱 → 웹사이트 권한 → Threads_Koko 초대 수락 확인' },
-    { id: 'shorts_up', label: '코글이 만든 test_shorts_01.mp4 유튜브 업로드 여부 결정' },
-    { id: 'kr_call', label: '한국리서치 5만 원 좌담회 확인 전화(12/2~3) 받기' }
-  ];
+  var DASH_FILE = 'dashboard.json';
+  var DEFAULT_DASHBOARD = {
+    updated_at: '',
+    ddays: [
+      { title: '기말고사 시작 & 교내 헬스장 방학권', date: '2026-12-07' },
+      { title: '컴활 2급 실기 (14:30 천안) & 중핵영어 마감', date: '2026-12-11' },
+      { title: '상반기 근로장려금 심사 확인 (389,900원)', date: '2026-12-15' },
+      { title: '곤지암 스키장 여행 (12/21~23)', date: '2026-12-21' }
+    ],
+    pipelines: [
+      { title: 'KOlog 네이버 블로그', sub: '워홀 3편 예약(12/2·12/5·12/8 20:00) · 애드포스트 보류(12/5 재검수 확인)', pill: '진행중' },
+      { title: '래피드 (콕콕콕)', sub: '급여시트 6,900원 · AI 오피스 12,900원 · 워홀 템플릿 9,900원', pill: '판매중' },
+      { title: 'X (@kokonotev1) & Threads (@jachi_deal.zip)', sub: 'X 매일 23시 자동 트윗 · Threads 12/3 09시 토큰 재시도', pill: '자동' },
+      { title: '공공기관 리워드 설문 & 좌담회', sub: '누적 107건 응모 · 한국리서치 5만 원 좌담회 확인 전화 대기', pill: '누적' }
+    ],
+    todos: [
+      { id: 'semi_sign', label: '호남권 반도체 네이밍 2건 서명 후 kbh@jntp.or.kr 제출 (오늘 20시 알림)' },
+      { id: 'threads_invite', label: '폰 Threads 앱 → 웹사이트 권한 → Threads_Koko 초대 수락 확인' },
+      { id: 'shorts_up', label: '코글이 만든 test_shorts_01.mp4 유튜브 업로드 여부 결정' },
+      { id: 'kr_call', label: '한국리서치 5만 원 좌담회 확인 전화(12/2~3) 받기' }
+    ],
+    quick_actions: [
+      { label: '📊 전체 진행현황 브리핑', text: '@전체 지금 각자 진행 현황이랑 오늘 결과 간단히 보고해 줘' },
+      { label: '📝 코줍 설문·좌담회 현황', text: '@코줍 오늘 설문 응모랑 좌담회 진행 상황 보고해 줘' },
+      { label: '✍️ 코글 블로그·SNS 현황', text: '@코글 KOlog 예약발행이랑 스레드/X 상태 보고해 줘' },
+      { label: '📚 코랩 학업·상품 현황', text: '@코랩 기말/컴활/토익 자료랑 상품 제작 진행 상황 보고해 줘' }
+    ]
+  };
+
+  function cloneList(list) {
+    return (list || []).map(function (x) {
+      var o = {};
+      Object.keys(x).forEach(function (k) { o[k] = x[k]; });
+      return o;
+    });
+  }
+  function normList(raw, key, ok) {
+    if (!Array.isArray(raw)) return cloneList(DEFAULT_DASHBOARD[key]);
+    var out = [];
+    raw.forEach(function (it) {
+      if (!it || typeof it !== 'object' || Array.isArray(it)) return;
+      if (ok && !ok(it)) return;
+      var o = {};
+      Object.keys(it).forEach(function (k) { o[k] = it[k]; });
+      out.push(o);
+    });
+    return out;
+  }
+  // dashboard.json이 어떤 모양이든 필요한 키만 안전하게 받아 쓴다
+  function normalizeDashboard(raw) {
+    var src = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    return {
+      updated_at: typeof src.updated_at === 'string' ? src.updated_at : '',
+      ddays: normList(src.ddays, 'ddays', function (d) {
+        return !!d.title && /^\d{4}-\d{2}-\d{2}$/.test(String(d.date || ''));
+      }),
+      pipelines: normList(src.pipelines, 'pipelines', function (p) { return !!p.title; }),
+      todos: normList(src.todos, 'todos', function (t) { return !!t.id && !!t.label; }),
+      quick_actions: normList(src.quick_actions, 'quick_actions', function (q) { return !!q.label && !!q.text; })
+    };
+  }
+
+  var DASH = normalizeDashboard(DEFAULT_DASHBOARD);
 
   // 한국 시간 기준 오늘 0시
   function todayKstStart() {
@@ -2785,7 +2842,7 @@
   function renderDdays() {
     var el = $('dbDday');
     if (!el) return;
-    el.innerHTML = DDAYS.map(function (d) {
+    el.innerHTML = DASH.ddays.map(function (d) {
       var info = ddayInfo(d.date);
       return '<div class="db-row">'
         + '<div class="db-main"><div class="db-title">' + esc(d.title) + '</div>'
@@ -2799,7 +2856,7 @@
     var el = $('dbTodo');
     if (!el) return;
     var done = 0;
-    el.innerHTML = TODOS.map(function (t) {
+    el.innerHTML = DASH.todos.map(function (t) {
       var isDone = read(TODO_KEY + t.id) === '1';
       if (isDone) done++;
       return '<label class="db-chk' + (isDone ? ' done' : '') + '">'
@@ -2808,7 +2865,7 @@
         + '</label>';
     }).join('');
     var count = $('dbTodoCount');
-    if (count) count.textContent = done + '/' + TODOS.length;
+    if (count) count.textContent = done + '/' + DASH.todos.length;
 
     Array.prototype.forEach.call(el.querySelectorAll('input[type="checkbox"]'), function (cb) {
       cb.addEventListener('change', function () {
@@ -2825,13 +2882,129 @@
     var count = $('dbTodoCount');
     if (!count) return;
     var done = 0;
-    TODOS.forEach(function (t) { if (read(TODO_KEY + t.id) === '1') done++; });
-    count.textContent = done + '/' + TODOS.length;
+    DASH.todos.forEach(function (t) { if (read(TODO_KEY + t.id) === '1') done++; });
+    count.textContent = done + '/' + DASH.todos.length;
+  }
+
+  function renderPipelines() {
+    var el = $('dbPipes');
+    if (!el) return;
+    var list = DASH.pipelines;
+    el.innerHTML = list.length ? list.map(function (p) {
+      return '<div class="db-row">'
+        + '<div class="db-main"><div class="db-title">' + esc(p.title) + '</div>'
+        + '<div class="db-sub">' + esc(p.sub || '') + '</div></div>'
+        + (p.pill ? '<span class="db-pill">' + esc(p.pill) + '</span>' : '')
+        + '</div>';
+    }).join('') : '<div class="db-row"><div class="db-sub">표시할 파이프라인이 없어요.</div></div>';
+    var badge = $('dbPipeBadge');
+    if (badge) badge.textContent = list.length + '건';
+  }
+
+  function renderSyncNote() {
+    var el = $('dbSyncNote');
+    if (!el) return;
+    if (S.dashUpdated) {
+      el.textContent = 'dashboard.json · ' + S.dashUpdated + ' 기준으로 자동 동기화돼요.';
+    } else if (S.dashMissing) {
+      el.textContent = 'dashboard.json이 없어 기본값으로 보여 주고 있어요.';
+    } else if (!S.token) {
+      el.textContent = '토큰을 연결하면 dashboard.json 최신 내용을 불러와요.';
+    } else {
+      el.textContent = '기본값 표시 중 · 새로고침을 누르면 dashboard.json을 다시 읽어요.';
+    }
+  }
+
+  function renderQuickActions() {
+    var el = $('dbQuick');
+    if (!el) return;
+    var list = DASH.quick_actions;
+    if (!list.length) {
+      el.innerHTML = '<div class="db-row"><div class="db-sub">빠른 지시가 아직 없어요.</div></div>';
+      return;
+    }
+    el.innerHTML = list.map(function (q, i) {
+      return '<button type="button" class="qa-btn" data-qa="' + i + '">' + esc(q.label) + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('.qa-btn'), function (btn) {
+      btn.addEventListener('click', function () {
+        var q = list[Number(btn.getAttribute('data-qa'))];
+        if (q) sendQuick(q.text, btn);
+      });
+    });
+  }
+
+  // 빠른 지시: 확인 없이 1클릭으로 Issue #1에 바로 전송
+  function sendQuick(text, btn) {
+    if (!S.token) { openToken(); return; }
+    if (S.roomState === 'no-issue') { toast('먼저 채팅방을 만들어 주세요', 'err'); return; }
+    if (S.roomState === 'no-repo') { toast('저장소를 먼저 확인해 주세요', 'err'); openSettings(); return; }
+    if (S.roomState !== 'ready') { toast('연결을 확인하는 중이에요. 잠시 후 다시 눌러 주세요', 'err'); return; }
+    if (S.quickBusy) return;
+    S.quickBusy = true;
+    if (btn) { btn.disabled = true; btn.classList.add('sending'); }
+    toast('지시를 보내는 중이에요…');
+    api(commentsPath(), { method: 'POST', body: { body: '[bykosh] ' + text } }).then(function (r) {
+      if (!r.ok) throw new Error(errText(r));
+      var c = r.data;
+      if (c && c.id) {
+        S.comments.push(c);
+        if (Number(c.id) > S.lastMaxId) S.lastMaxId = Number(c.id);
+      }
+      toast('보냈어요 · 채팅방에서 확인하세요', 'ok');
+      setView('chat');
+      render({ force: true, smooth: true });
+      clearUnread();
+      fetchComments(true);
+    }).catch(function (e) {
+      toast('전송 실패 · ' + (e && e.message ? e.message : '네트워크 오류'), 'err');
+    }).finally(function () {
+      S.quickBusy = false;
+      if (btn) { btn.disabled = false; btn.classList.remove('sending'); }
+    });
+  }
+
+  // dashboard.json 동기화 (토큰이 있을 때만, 실패하면 기존 기본값 유지)
+  function fetchDashboard() {
+    if (!S.token) return Promise.resolve();
+    return api(contentsPath(DASH_FILE)).then(function (r) {
+      if (r.ok && r.data && (r.data.sha || r.data.content !== undefined)) {
+        var sha = r.data.sha || '';
+        if (sha && sha === S.dashSha) return;
+        S.dashSha = sha;
+        S.dashMissing = false;
+        var txt = '';
+        if (r.data.content && r.data.encoding !== 'none') txt = decodeB64Utf8(r.data.content);
+        if (!txt && r.data.sha) {
+          return api('/repos/' + CHAT_REPO + '/git/blobs/' + r.data.sha).then(function (r2) {
+            if (r2.ok && r2.data && r2.data.content) applyDashboard(parseJsonSafe(decodeB64Utf8(r2.data.content)));
+          }).catch(function () {});
+        }
+        applyDashboard(parseJsonSafe(txt));
+        return;
+      }
+      if (r.status === 404) {
+        S.dashMissing = true;
+        S.dashSha = '';
+        applyDashboard(null);
+        return;
+      }
+      renderSyncNote();
+    }).catch(function () {});
+  }
+
+  function applyDashboard(raw) {
+    DASH = normalizeDashboard(raw);
+    S.dashUpdated = DASH.updated_at || '';
+    renderDash();
   }
 
   function renderDash() {
     renderDdays();
     renderTodos();
+    renderPipelines();
+    renderQuickActions();
+    renderSyncNote();
   }
 
   function setView(v, opts) {
