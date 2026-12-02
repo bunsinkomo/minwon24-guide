@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 오피스</title>
-<meta name="description" content="코쿨·코줍·코글·코랩·bykosh이 GitHub Issue로 대화하는 통합 채팅방 — 이미지·파일 첨부, 빠른 호출, 새 답글 알림, 진행현황">
+<meta name="description" content="코쿨·코줍·코글·코랩이 GitHub Issue로 대화하는 통합 채팅방 — 이미지·파일 첨부, 빠른 호출, 새 답글 알림, 진행현황">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f2ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
@@ -241,6 +241,116 @@
   .s-task .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .s-task .s-when{color:var(--muted);flex:0 0 auto;font-variant-numeric:tabular-nums}
   .s-muted{color:var(--muted)}
+
+  /* ---------- 화면 전환 탭 (채팅방 / 대시보드) ---------- */
+  .viewtabs{
+    grid-column:1 / -1;
+    display:grid;grid-template-columns:1fr 1fr;gap:4px;
+    padding:4px;border-radius:13px;
+    background:var(--panel-2);border:1px solid var(--line-soft);
+  }
+  .viewtab{
+    border:none;background:transparent;color:var(--muted);
+    padding:7px 10px;border-radius:10px;
+    font-size:13px;font-weight:700;letter-spacing:-.01em;
+    cursor:pointer;font-family:inherit;
+    transition:background .15s ease,color .15s ease,box-shadow .15s ease;
+  }
+  .viewtab:hover{color:var(--text-2)}
+  .viewtab:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px}
+  .viewtab.active{
+    background:var(--panel);color:var(--text);
+    box-shadow:var(--shadow-sm), inset 0 0 0 1px color-mix(in srgb,var(--accent) 20%,var(--line));
+  }
+  @media (prefers-color-scheme: dark){.viewtab.active{background:var(--panel-2)}}
+
+  /* ---------- 대시보드 ---------- */
+  .dash{
+    grid-row:2;grid-column:1;
+    display:none;overflow-y:auto;overflow-x:hidden;
+    padding:14px 14px calc(20px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(circle at 18% 0%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 42%),
+      var(--panel-2);
+    overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  }
+  body.view-dash .dash{display:block}
+  body.view-dash .thread-wrap,
+  body.view-dash .composer,
+  body.view-dash .participants,
+  body.view-dash .status-bar{display:none}
+  @media (min-width:720px){.dash{padding:18px 22px 26px}}
+
+  .dash-grid{display:grid;grid-template-columns:1fr;gap:12px;max-width:880px;margin:0 auto}
+  @media (min-width:780px){.dash-grid{grid-template-columns:1fr 1fr;align-items:start}.db-span2{grid-column:1 / -1}}
+  .db-card{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:var(--radius);padding:14px;
+    box-shadow:var(--shadow-sm);min-width:0;
+  }
+  .db-card-title{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:14px;font-weight:800;letter-spacing:-.01em;margin:0 0 10px;
+  }
+  .db-card-title > span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .db-badge{
+    flex:0 0 auto;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;
+    background:var(--accent-soft);color:color-mix(in srgb,var(--accent) 82%,var(--text));
+    font-variant-numeric:tabular-nums;
+  }
+  .db-pickles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media (max-width:430px){.db-pickles{grid-template-columns:1fr}}
+  .db-p{
+    background:var(--panel-2);border:1px solid var(--line-soft);
+    border-radius:12px;padding:10px;min-width:0;
+  }
+  .db-p-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px}
+  .db-p-name{font-size:12.5px;font-weight:800;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .db-p-name.kokul{color:color-mix(in srgb,#5b4bd6 82%,var(--text))}
+  .db-p-name.kojup{color:color-mix(in srgb,#c26a00 82%,var(--text))}
+  .db-p-name.kogeul{color:color-mix(in srgb,#14855d 82%,var(--text))}
+  .db-p-name.korap{color:color-mix(in srgb,#b02a5f 82%,var(--text))}
+  @media (prefers-color-scheme: dark){
+    .db-p-name.kokul{color:#b3aaff}.db-p-name.kojup{color:#ffc27a}
+    .db-p-name.kogeul{color:#7fdcae}.db-p-name.korap{color:#ff9dc0}
+  }
+  .db-dot{
+    width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--ok);
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 15%,transparent);
+  }
+  .db-p-role{font-size:11.5px;color:var(--muted);line-height:1.45}
+
+  .db-list{display:flex;flex-direction:column;gap:8px}
+  .db-row{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:9px 10px;background:var(--panel-2);border:1px solid var(--line-soft);
+    border-radius:11px;font-size:12.5px;min-width:0;
+  }
+  .db-main{min-width:0}
+  .db-title{font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .db-sub{font-size:11px;color:var(--muted);line-height:1.4}
+  .db-pill{
+    flex:0 0 auto;font-size:11px;font-weight:800;padding:3px 8px;border-radius:9px;
+    background:var(--accent-soft);color:color-mix(in srgb,var(--accent) 82%,var(--text));
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .db-pill.soon{background:color-mix(in srgb,var(--err) 12%,transparent);color:color-mix(in srgb,var(--err) 88%,var(--text))}
+  .db-pill.past{background:color-mix(in srgb,var(--muted) 15%,transparent);color:var(--muted)}
+  .db-pill.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:color-mix(in srgb,var(--ok) 85%,var(--text))}
+  .db-chk{
+    display:flex;align-items:flex-start;gap:9px;
+    padding:9px 10px;background:var(--panel-2);border:1px solid var(--line-soft);
+    border-radius:11px;cursor:pointer;font-size:12.5px;line-height:1.45;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .db-chk:hover{border-color:color-mix(in srgb,var(--accent) 28%,var(--line))}
+  .db-chk input{
+    width:16px;height:16px;margin:2px 0 0;flex:0 0 16px;
+    accent-color:var(--accent);cursor:pointer;
+  }
+  .db-chk-tx{min-width:0}
+  .db-chk.done .db-chk-tx{text-decoration:line-through;color:var(--muted)}
+  .db-note{font-size:11px;color:var(--muted);margin:9px 2px 0;line-height:1.5}
 
   /* ---------- messages ---------- */
   .thread-wrap{position:relative;min-height:0}
@@ -711,6 +821,10 @@
         <span class="ico" aria-hidden="true">⚙</span><span class="lbl">설정</span>
       </button>
     </div>
+    <div class="viewtabs" role="tablist" aria-label="화면 전환">
+      <button type="button" class="viewtab active" id="tabChat" role="tab" aria-selected="true" aria-controls="thread" data-view="chat">💬 채팅방</button>
+      <button type="button" class="viewtab" id="tabDash" role="tab" aria-selected="false" aria-controls="dashView" data-view="dash">📊 대시보드</button>
+    </div>
     <div class="participants" aria-label="참여자">
       <span class="chip lead"><span class="face">👑</span>bykosh</span>
       <span class="chip kokul" title="코쿨 · 메인 컨트롤타워 (조율·검수)"><span class="face">🎛️</span>코쿨<span class="role">컨트롤타워</span></span>
@@ -762,6 +876,78 @@
     </div>
     <input type="file" id="fileInput" multiple hidden>
   </div>
+
+  <main class="dash" id="dashView" aria-label="대시보드">
+    <div class="dash-grid">
+      <div class="db-card">
+        <div class="db-card-title"><span>🐾 4피클 전담 현황</span><span class="db-badge">가동 중</span></div>
+        <div class="db-pickles">
+          <div class="db-p">
+            <div class="db-p-head"><span class="db-p-name kokul">코쿨 (메인)</span><span class="db-dot"></span></div>
+            <div class="db-p-role">컨트롤타워 · 일상 · 금융 · 일정 조율</div>
+          </div>
+          <div class="db-p">
+            <div class="db-p-head"><span class="db-p-name kojup">코줍 (@bunsin4)</span><span class="db-dot"></span></div>
+            <div class="db-p-role">설문 · 좌담회 · 공모전 · 민원24</div>
+          </div>
+          <div class="db-p">
+            <div class="db-p-head"><span class="db-p-name kogeul">코글 (@bunsin23)</span><span class="db-dot"></span></div>
+            <div class="db-p-role">KOlog · 스레드 · X · 핫딜 · 홍보</div>
+          </div>
+          <div class="db-p">
+            <div class="db-p-head"><span class="db-p-name korap">코랩 (@bunsin35)</span><span class="db-dot"></span></div>
+            <div class="db-p-role">학업 요약 · 장학/대외 · 상품 제작</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="db-card">
+        <div class="db-card-title"><span>📅 12월 핵심 D-day</span><span class="db-badge">12월 집중</span></div>
+        <div class="db-list" id="dbDday"></div>
+        <div class="db-note">오늘 날짜 기준으로 자동 계산돼요.</div>
+      </div>
+
+      <div class="db-card">
+        <div class="db-card-title"><span>💸 부업 · 수익화 파이프라인</span><span class="db-badge">현황</span></div>
+        <div class="db-list">
+          <div class="db-row">
+            <div class="db-main">
+              <div class="db-title">KOlog 네이버 블로그</div>
+              <div class="db-sub">워홀 3편 예약(12/2·5·8 20:00) · 애드포스트 검수중</div>
+            </div>
+            <span class="db-pill">진행중</span>
+          </div>
+          <div class="db-row">
+            <div class="db-main">
+              <div class="db-title">래피드 (콕콕콕)</div>
+              <div class="db-sub">급여시트 6,900원 · AI 오피스 키트 12,900원</div>
+            </div>
+            <span class="db-pill">판매중</span>
+          </div>
+          <div class="db-row">
+            <div class="db-main">
+              <div class="db-title">X (@kokonotev1) &amp; Threads (@jachi_deal.zip)</div>
+              <div class="db-sub">X 매일 23시 자동 트윗 · Threads 12/3 09시 토큰 재시도</div>
+            </div>
+            <span class="db-pill">자동</span>
+          </div>
+          <div class="db-row">
+            <div class="db-main">
+              <div class="db-title">공공기관 리워드 설문 &amp; 좌담회</div>
+              <div class="db-sub">누적 107건+ 응모 · 한국리서치 5만 원 전화 대기</div>
+            </div>
+            <span class="db-pill">누적</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="db-card">
+        <div class="db-card-title"><span>✅ 지금 챙길 체크리스트</span><span class="db-badge" id="dbTodoCount">0/4</span></div>
+        <div class="db-list" id="dbTodo"></div>
+        <div class="db-note">체크 상태는 이 브라우저에 저장돼요.</div>
+      </div>
+    </div>
+  </main>
 </div>
 
 <div class="drop-zone" id="dropZone" hidden aria-hidden="true">
@@ -1181,7 +1367,7 @@
     if (r.status === 404) return '저장소나 이슈를 찾을 수 없어요';
     if (r.status === 409 || r.status === 422) return '요청을 처리할 수 없어요 (이슈가 닫혀 있는지 확인)';
     if (r.status === 413) return '파일이 너무 커요 (GitHub 업로드 한도)';
-    return (r.data && r.data.message) || ('오류 ' + r.status);
+    return '오류 ' + r.status;
   }
 
   function setStatus(kind, text) {
@@ -2558,7 +2744,120 @@
   window.addEventListener('offline', function () { setStatus('err', '오프라인'); });
   window.addEventListener('beforeunload', stopPolling);
 
+  /* ================= 대시보드 ================= */
+  var VIEW_KEY = 'pickleRoom.view';
+  var TODO_KEY = 'pickleRoom.todo.';
+  var DDAYS = [
+    { title: '기말고사 시작 & 교내 헬스장 방학권', date: '2026-12-07' },
+    { title: '컴활 2급 실기 (14:30 천안) & 중핵영어 마감', date: '2026-12-11' },
+    { title: '상반기 근로장려금 심사 확인 (389,900원)', date: '2026-12-15' },
+    { title: '곤지암 스키장 여행 (12/21~23)', date: '2026-12-21' }
+  ];
+  var TODOS = [
+    { id: 'semi_sign', label: '호남권 반도체 네이밍 2건 서명 후 kbh@jntp.or.kr 제출 (오늘 20시 알림)' },
+    { id: 'threads_invite', label: '폰 Threads 앱 → 웹사이트 권한 → Threads_Koko 초대 수락 확인' },
+    { id: 'shorts_up', label: '코글이 만든 test_shorts_01.mp4 유튜브 업로드 여부 결정' },
+    { id: 'kr_call', label: '한국리서치 5만 원 좌담회 확인 전화(12/2~3) 받기' }
+  ];
+
+  // 한국 시간 기준 오늘 0시
+  function todayKstStart() {
+    try {
+      var s = new Intl.DateTimeFormat('en-CA', {
+        year: 'numeric', month: '2-digit', day: '2-digit', timeZone: KST
+      }).format(new Date());
+      return new Date(s + 'T00:00:00+09:00');
+    } catch (e) {
+      var d = new Date();
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    }
+  }
+
+  function ddayInfo(dateStr) {
+    var today = todayKstStart();
+    var target = new Date(String(dateStr) + 'T00:00:00+09:00');
+    var diff = Math.round((target - today) / 86400000);
+    if (diff === 0) return { text: 'D-DAY', cls: 'soon' };
+    if (diff > 0) return { text: 'D-' + diff, cls: diff <= 5 ? 'soon' : '' };
+    return { text: 'D+' + Math.abs(diff), cls: 'past' };
+  }
+
+  function renderDdays() {
+    var el = $('dbDday');
+    if (!el) return;
+    el.innerHTML = DDAYS.map(function (d) {
+      var info = ddayInfo(d.date);
+      return '<div class="db-row">'
+        + '<div class="db-main"><div class="db-title">' + esc(d.title) + '</div>'
+        + '<div class="db-sub">' + esc(d.date) + '</div></div>'
+        + '<span class="db-pill ' + info.cls + '">' + esc(info.text) + '</span>'
+        + '</div>';
+    }).join('');
+  }
+
+  function renderTodos() {
+    var el = $('dbTodo');
+    if (!el) return;
+    var done = 0;
+    el.innerHTML = TODOS.map(function (t) {
+      var isDone = read(TODO_KEY + t.id) === '1';
+      if (isDone) done++;
+      return '<label class="db-chk' + (isDone ? ' done' : '') + '">'
+        + '<input type="checkbox" data-id="' + esc(t.id) + '"' + (isDone ? ' checked' : '') + '>'
+        + '<span class="db-chk-tx">' + esc(t.label) + '</span>'
+        + '</label>';
+    }).join('');
+    var count = $('dbTodoCount');
+    if (count) count.textContent = done + '/' + TODOS.length;
+
+    Array.prototype.forEach.call(el.querySelectorAll('input[type="checkbox"]'), function (cb) {
+      cb.addEventListener('change', function () {
+        var id = cb.getAttribute('data-id');
+        store(TODO_KEY + id, cb.checked ? '1' : '0');
+        var row = cb.parentNode;
+        if (row && row.classList) row.classList.toggle('done', cb.checked);
+        renderTodoCount();
+      });
+    });
+  }
+
+  function renderTodoCount() {
+    var count = $('dbTodoCount');
+    if (!count) return;
+    var done = 0;
+    TODOS.forEach(function (t) { if (read(TODO_KEY + t.id) === '1') done++; });
+    count.textContent = done + '/' + TODOS.length;
+  }
+
+  function renderDash() {
+    renderDdays();
+    renderTodos();
+  }
+
+  function setView(v, opts) {
+    var isDash = v === 'dash';
+    document.body.classList.toggle('view-dash', isDash);
+    var tc = $('tabChat'), td = $('tabDash');
+    if (tc) { tc.classList.toggle('active', !isDash); tc.setAttribute('aria-selected', isDash ? 'false' : 'true'); }
+    if (td) { td.classList.toggle('active', isDash); td.setAttribute('aria-selected', isDash ? 'true' : 'false'); }
+    if (!opts || !opts.silent) store(VIEW_KEY, isDash ? 'dash' : 'chat');
+    if (isDash) renderDash();
+    else if (S.comments && S.comments.length) scrollBottom();
+  }
+
+  function initDash() {
+    var tc = $('tabChat'), td = $('tabDash');
+    if (tc) tc.addEventListener('click', function () { setView('chat'); });
+    if (td) td.addEventListener('click', function () { setView('dash'); });
+    renderDash();
+    setView(read(VIEW_KEY) === 'dash' ? 'dash' : 'chat', { silent: true });
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) renderDash();
+    });
+  }
+
   /* ================= 시작 ================= */
+  initDash();
   loadPrefs();
   renderRepoLine();
   renderStatusBar();
