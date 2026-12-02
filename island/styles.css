@@ -325,6 +325,13 @@ button:disabled { cursor: default; }
   border-left-color: rgba(242, 207, 122, 0.5);
   margin-top: 12px;
 }
+.log-item.t-delta {
+  color: #93bccb;
+  font-size: 12.5px;
+  border-left-color: rgba(126, 190, 208, 0.28);
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
 .log-item.t-night {
   color: var(--muted);
   font-size: 12.5px;
@@ -423,7 +430,7 @@ button:disabled { cursor: default; }
   background: rgba(126, 190, 208, 0.14);
   color: #9fd9cb; font-size: 11px; font-weight: 800;
 }
-.ch-label { flex: 1; }
+.ch-label { flex: 1; text-align: left; }
 
 .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .modal-head h2 { margin: 0; font-size: 19px; letter-spacing: -0.03em; }
@@ -554,7 +561,7 @@ button:disabled { cursor: default; }
 /* ── 넓은 화면 ─────────────────────────────────────── */
 @media (min-width: 620px) {
   .stats { grid-template-columns: repeat(4, 1fr); }
-  .actions { grid-template-columns: repeat(4, 1fr); }
+  .actions { grid-template-columns: repeat(6, 1fr); }
   #screen-game {
     max-width: 760px;
     margin: 0 auto;

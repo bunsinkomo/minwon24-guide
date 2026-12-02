@@ -158,8 +158,21 @@
     renderActions();
   }
 
-  function appendLog(lines) {
+  const DELTA_RE = /^(체력|수분|허기|멘탈|나무|돌|섬유) [+-]\d+$/;
+  function compact(lines) {
+    const out = [];
+    (lines || []).forEach((l) => {
+      if (!l || !DELTA_RE.test(l.text || '')) { out.push(l); return; }
+      const prev = out[out.length - 1];
+      if (prev && prev.t === 'delta') { prev.text += ' · ' + l.text; return; }
+      out.push({ t: 'delta', text: l.text });
+    });
+    return out;
+  }
+
+  function appendLog(rawLines) {
     const log = $('#log');
+    const lines = compact(rawLines);
     lines.forEach((l) => {
       if (!l || !l.text) return;
       const d = el('div', 'log-item t-' + (l.t || 'info'));
@@ -525,7 +538,7 @@
     // 하단
     g.fillStyle = 'rgba(140,190,205,0.55)';
     g.font = '500 24px ' + fam;
-    g.fillText('무인도 생존 시뮬레이터 · 3종의 섬 · 35가지 이벤트 · 4가지 결말', 84, 1300);
+    g.fillText('무인도 생존 시뮬레이터 · 3종의 섬 · 38가지 이벤트 · 4가지 결말', 84, 1300);
 
     // 테두리
     g.strokeStyle = 'rgba(140,200,215,0.16)';
