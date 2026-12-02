@@ -353,6 +353,25 @@
   .db-note{font-size:11px;color:var(--muted);margin:9px 2px 0;line-height:1.5}
 
   /* 코글 관리 채널 현황 */
+  .db-ch-groups{display:flex;flex-direction:column;gap:12px}
+  .db-ch-group{display:flex;flex-direction:column;gap:7px}
+  .db-ch-ghead{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:0 2px;
+  }
+  .db-ch-gtitle{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--text);
+  }
+  .db-ch-ico{
+    width:18px;height:18px;border-radius:5px;flex:0 0 18px;
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .db-ch-ico.yt{background:#ff0033;color:#fff}
+  .db-ch-ico.ig{background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);color:#fff}
+  .db-ch-ico.tt{background:#111;color:#fff}
+  .db-ch-ico.etc{background:var(--accent-soft);color:var(--accent)}
+  .db-ch-gcnt{font-size:11px;font-weight:700;color:var(--muted)}
   .db-ch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   @media (max-width:560px){.db-ch-grid{grid-template-columns:1fr}}
   .db-ch{
@@ -961,7 +980,7 @@
 
       <div class="db-card db-span2">
         <div class="db-card-title"><span>📢 코글 관리 채널 현황</span><span class="db-badge" id="dbChBadge">집계 중</span></div>
-        <div class="db-ch-grid" id="dbChannels"></div>
+        <div class="db-ch-groups" id="dbChannels"></div>
         <div class="db-note" id="dbChNote">코글(@bunsin23)이 관리하는 채널의 구독자·팔로우·조회수예요.</div>
       </div>
 
@@ -2968,28 +2987,77 @@
     if (badge) badge.textContent = list.length + '건';
   }
 
+  function detectPlatform(c) {
+    var s = ((c.platform || '') + ' ' + (c.name || '') + ' ' + (c.url || '')).toLowerCase();
+    if (s.indexOf('youtube') !== -1 || s.indexOf('유튜브') !== -1) return 'youtube';
+    if (s.indexOf('instagram') !== -1 || s.indexOf('인스타') !== -1) return 'instagram';
+    if (s.indexOf('tiktok') !== -1 || s.indexOf('틱톡') !== -1) return 'tiktok';
+    return 'etc';
+  }
+
+  var PLATFORM_META = {
+    youtube: {
+      label: 'YouTube',
+      cls: 'yt',
+      svg: '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28.4 28.4 0 0 0 22 12a28.4 28.4 0 0 0-.4-4.8zM10 15.2V8.8l5.4 3.2L10 15.2z"/></svg>'
+    },
+    instagram: {
+      label: 'Instagram',
+      cls: 'ig',
+      svg: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
+    },
+    tiktok: {
+      label: 'TikTok',
+      cls: 'tt',
+      svg: '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 13.7 2h-3.1v13.2a2.6 2.6 0 1 1-1.8-2.5V9.5a5.8 5.8 0 1 0 5 5.7V8.7a7.3 7.3 0 0 0 4.3 1.4V7a4.3 4.3 0 0 1-1.5-1.2z"/></svg>'
+    },
+    etc: {
+      label: '기타 채널',
+      cls: 'etc',
+      svg: '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
+    }
+  };
+
   function renderChannels() {
     var el = $('dbChannels');
     if (!el) return;
     var list = DASH.channels || [];
-    el.innerHTML = list.length ? list.map(function (c) {
-      var titleEl = c.url
-        ? '<a class="db-ch-name" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(c.name) + '</a>'
-        : '<span class="db-ch-name">' + esc(c.name) + '</span>';
-      var fLabel = c.followers_label || '구독·팔로우';
-      var vLabel = c.views_label || '조회수';
-      var fVal = (c.followers !== undefined && c.followers !== null && c.followers !== '') ? String(c.followers) : '-';
-      var vVal = (c.views !== undefined && c.views !== null && c.views !== '') ? String(c.views) : '-';
-      return '<div class="db-ch">'
-        + '<div class="db-ch-head">' + titleEl
-        + (c.handle ? '<span class="db-ch-handle">' + esc(c.handle) + '</span>' : '') + '</div>'
-        + '<div class="db-ch-metrics">'
-        + '<div class="db-metric"><div class="db-metric-k">' + esc(fLabel) + '</div><div class="db-metric-v">' + esc(fVal) + '</div></div>'
-        + '<div class="db-metric"><div class="db-metric-k">' + esc(vLabel) + '</div><div class="db-metric-v">' + esc(vVal) + '</div></div>'
-        + '</div>'
-        + (c.note ? '<div class="db-ch-note">' + esc(c.note) + '</div>' : '')
+    if (!list.length) {
+      el.innerHTML = '<div class="db-row"><div class="db-sub">표시할 채널이 없어요.</div></div>';
+      var b0 = $('dbChBadge');
+      if (b0) b0.textContent = '0개 채널';
+      return;
+    }
+    var groups = { youtube: [], instagram: [], tiktok: [], etc: [] };
+    list.forEach(function (c) { groups[detectPlatform(c)].push(c); });
+    var order = ['youtube', 'instagram', 'tiktok', 'etc'];
+    el.innerHTML = order.filter(function (k) { return groups[k].length > 0; }).map(function (k) {
+      var m = PLATFORM_META[k];
+      var itemsHtml = groups[k].map(function (c) {
+        var cleanName = String(c.name || '').replace(/\s*\((유튜브|인스타그램|인스타|틱톡)\)\s*$/i, '').trim() || c.name;
+        var titleEl = c.url
+          ? '<a class="db-ch-name" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(cleanName) + '</a>'
+          : '<span class="db-ch-name">' + esc(cleanName) + '</span>';
+        var fLabel = c.followers_label || '구독·팔로우';
+        var vLabel = c.views_label || '조회수';
+        var fVal = (c.followers !== undefined && c.followers !== null && c.followers !== '') ? String(c.followers) : '-';
+        var vVal = (c.views !== undefined && c.views !== null && c.views !== '') ? String(c.views) : '-';
+        return '<div class="db-ch">'
+          + '<div class="db-ch-head">' + titleEl
+          + (c.handle ? '<span class="db-ch-handle">' + esc(c.handle) + '</span>' : '') + '</div>'
+          + '<div class="db-ch-metrics">'
+          + '<div class="db-metric"><div class="db-metric-k">' + esc(fLabel) + '</div><div class="db-metric-v">' + esc(fVal) + '</div></div>'
+          + '<div class="db-metric"><div class="db-metric-k">' + esc(vLabel) + '</div><div class="db-metric-v">' + esc(vVal) + '</div></div>'
+          + '</div>'
+          + (c.note ? '<div class="db-ch-note">' + esc(c.note) + '</div>' : '')
+          + '</div>';
+      }).join('');
+      return '<div class="db-ch-group">'
+        + '<div class="db-ch-ghead"><span class="db-ch-gtitle"><span class="db-ch-ico ' + m.cls + '">' + m.svg + '</span>' + esc(m.label) + '</span>'
+        + '<span class="db-ch-gcnt">' + groups[k].length + '개</span></div>'
+        + '<div class="db-ch-grid">' + itemsHtml + '</div>'
         + '</div>';
-    }).join('') : '<div class="db-row"><div class="db-sub">표시할 채널이 없어요.</div></div>';
+    }).join('');
     var badge = $('dbChBadge');
     if (badge) badge.textContent = list.length + '개 채널';
   }
