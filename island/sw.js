@@ -1,6 +1,6 @@
 /* 무인도 생존 시뮬레이터 — 오프라인 캐시 (같은 폴더 범위) */
 const CACHE = 'island-survival-v2';
-const ASSETS = ['./', './index.html', './styles.css?v=20261203a', './data.js?v=20261203a', './core.js?v=20261203a', './ui.js?v=20261203a', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
+const ASSETS = ['./', './index.html', './styles.css?v=20261203b', './data.js?v=20261203b', './core.js?v=20261203b', './ui.js?v=20261203b', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
