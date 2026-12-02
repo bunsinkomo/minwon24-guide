@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="무인도 생존 시뮬레이터 아이콘">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d3a4a"/>
+      <stop offset="0.55" stop-color="#08202b"/>
+      <stop offset="1" stop-color="#030d13"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#eaf6f8" stop-opacity="0.95"/>
+      <stop offset="0.45" stop-color="#bfe6ec" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#bfe6ec" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12667d"/>
+      <stop offset="1" stop-color="#041820"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
+  <circle cx="360" cy="150" r="120" fill="url(#moon)"/>
+  <circle cx="360" cy="150" r="34" fill="#eaf6f8"/>
+  <g fill="#cfe9f2" opacity="0.75">
+    <circle cx="96" cy="96" r="2.6"/>
+    <circle cx="150" cy="150" r="2"/>
+    <circle cx="220" cy="86" r="1.8"/>
+    <circle cx="70" cy="190" r="1.7"/>
+    <circle cx="440" cy="250" r="2.2"/>
+  </g>
+  <rect y="330" width="512" height="182" fill="url(#sea)"/>
+  <path d="M0 350 C70 340 120 306 190 312 C250 318 282 288 340 306 C400 324 442 348 512 352 L512 380 L0 380 Z" fill="#04161d"/>
+  <path d="M0 372 C90 360 160 372 240 366 C330 359 410 372 512 362 L512 512 L0 512 Z" fill="#020b10"/>
+  <path d="M168 372 C168 340 172 312 186 292" stroke="#020b10" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <g stroke="#020b10" stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M186 292 C160 276 132 272 112 286"/>
+    <path d="M186 292 C176 262 184 238 202 226"/>
+    <path d="M186 292 C212 274 240 274 258 288"/>
+    <path d="M186 292 C204 268 226 258 244 252"/>
+    <path d="M186 292 C164 268 150 250 146 232"/>
+  </g>
+  <path d="M120 402 h60 M110 424 h76 M126 446 h52" stroke="#0e5f74" stroke-width="7" stroke-linecap="round" opacity="0.6"/>
+  <path d="M300 410 h90 M320 432 h70" stroke="#0e5f74" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
+</svg>
