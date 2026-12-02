@@ -1,7 +1,20 @@
-/* 무인도 생존 시뮬레이터 — 오프라인 캐시 (같은 폴더 범위) */
-const CACHE = 'island-survival-v4';
-const V = '20261203g';
-const ASSETS = ['./', './index.html', './styles.css?v=' + V, './data.js?v=' + V, './core.js?v=' + V, './ui.js?v=' + V, './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './og.png'];
+/* 무인도 생존 시뮬레이터 — 오프라인 캐시 (island/ 범위, 한/영 공용) */
+const CACHE = 'island-survival-v5';
+const V = '20261203h';
+const ASSETS = [
+  './', './index.html',
+  './styles.css?v=' + V,
+  './data.js?v=' + V,
+  './core.js?v=' + V,
+  './ui.js?v=' + V,
+  './lang/ko.js?v=' + V,
+  './lang/en.js?v=' + V,
+  './en/', './en/index.html', './en/manifest.webmanifest',
+  './privacy.html', './en/privacy.html',
+  './manifest.webmanifest',
+  './icon.svg', './icon-192.png', './icon-512.png',
+  './og.png', './en/og.png'
+];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -28,6 +41,9 @@ self.addEventListener('fetch', (e) => {
         }
         return res;
       })
-      .catch(() => caches.match(e.request).then((r) => r || caches.match('./index.html')))
+      .catch(() => caches.match(e.request).then((r) => {
+        if (r) return r;
+        return caches.match(url.pathname.indexOf('/island/en/') >= 0 ? './en/index.html' : './index.html');
+      }))
   );
 });

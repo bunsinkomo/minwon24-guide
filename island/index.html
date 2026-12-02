@@ -1,100 +1,143 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-lang="ko" data-base="./" data-href-ko="./" data-href-en="./en/">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline';">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>무인도 생존 시뮬레이터 — 하루 한 번의 선택으로 살아남기</title>
-<meta name="description" content="표류한 무인도에서 하루에 한 번 행동을 고르며 버티는 텍스트 생존 게임. 3종의 섬, 38가지 이벤트, 4가지 결말과 공유 카드까지. 설치 없이 바로 플레이.">
+<meta name="description" content="표류한 무인도에서 하루에 한 번 행동을 고르며 버티는 텍스트 생존 게임. 3종의 섬, 38가지 이벤트, 4가지 결말, 오늘의 시드 챌린지와 공유 카드까지. 설치 없이 바로 플레이.">
 <meta name="theme-color" content="#04121b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="무인도 생존 시뮬레이터">
 <meta property="og:title" content="무인도 생존 시뮬레이터">
-<meta property="og:description" content="눈을 뜨니 모래 위였다. 물, 불, 뗏목, 그리고 구조 신호. 당신은 며칠을 버틸 수 있을까.">
+<meta property="og:description" content="눈을 뜨니 모래 위였다. 물, 불, 뗏목, 그리고 구조 신호. 오늘 하루, 당신은 무엇을 고르겠는가.">
 <meta property="og:url" content="https://bunsinkomo.github.io/minwon24-guide/island/">
 <meta property="og:image" content="https://bunsinkomo.github.io/minwon24-guide/island/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="무인도 생존 시뮬레이터 — 하루 한 번의 선택으로 살아남기">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="무인도 생존 시뮬레이터">
-<meta name="twitter:description" content="눈을 뜨니 모래 위였다. 물, 불, 뗏목, 그리고 구조 신호. 당신은 며칠을 버틸 수 있을까.">
+<meta name="twitter:description" content="눈을 뜨니 모래 위였다. 물, 불, 뗏목, 그리고 구조 신호. 오늘 하루, 당신은 무엇을 고르겠는가.">
 <meta name="twitter:image" content="https://bunsinkomo.github.io/minwon24-guide/island/og.png">
 <link rel="canonical" href="https://bunsinkomo.github.io/minwon24-guide/island/">
+<link rel="alternate" hreflang="ko" href="https://bunsinkomo.github.io/minwon24-guide/island/">
+<link rel="alternate" hreflang="en" href="https://bunsinkomo.github.io/minwon24-guide/island/en/">
+<link rel="alternate" hreflang="x-default" href="https://bunsinkomo.github.io/minwon24-guide/island/">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<link rel="stylesheet" href="./styles.css?v=20261203g">
+<link rel="stylesheet" href="./styles.css?v=20261203h">
 </head>
 <body>
-
 <div id="app">
 
-  <!-- 시작 -->
+  <!-- start -->
   <section id="screen-start" class="screen active">
     <div class="start-wrap">
       <div class="start-top">
-        <span class="badge-proto">PROTOTYPE · 1단계</span>
-        <span class="badge-live">무료 · 설치 없음</span>
+        <span class="badge-proto" data-i18n="ui.badgeProto">PROTOTYPE · SEED CHALLENGE</span>
+        <nav class="lang-switch" aria-label="Language">
+          <a href="./" hreflang="ko" data-lang="ko">KO</a>
+          <span aria-hidden="true">/</span>
+          <a href="./en/" hreflang="en" data-lang="en">EN</a>
+        </nav>
       </div>
 
       <h1 class="logo">
-        <span class="logo-line">무인도</span>
-        <span class="logo-line accent">생존 시뮬레이터</span>
+        <span class="logo-line" data-i18n="ui.logo1">Island</span>
+        <span class="logo-line accent" data-i18n="ui.logo2">Survival Simulator</span>
       </h1>
-      <p class="lead">눈을 떴다. 모래, 파도 소리, 낯선 새 소리.<br>오늘 하루, 딱 한 가지 일만 할 수 있다면 무엇을 고르겠는가.</p>
+      <p class="lead"><span data-i18n="ui.lead1"></span><br><span data-i18n="ui.lead2"></span></p>
 
       <div class="start-card">
-        <div class="sc-row"><span>섬</span><b>열대 밀림섬 · 화산 바위섬 · 산호초 모래섬 중 무작위</b></div>
-        <div class="sc-row"><span>소지품</span><b>표류품 2개로 시작</b></div>
-        <div class="sc-row"><span>한 판</span><b>5~10분 · 4가지 결말</b></div>
+        <div class="sc-row"><span data-i18n="ui.scIslandK"></span><b data-i18n="ui.scIslandV"></b></div>
+        <div class="sc-row"><span data-i18n="ui.scItemsK"></span><b data-i18n="ui.scItemsV"></b></div>
+        <div class="sc-row"><span data-i18n="ui.scRunK"></span><b data-i18n="ui.scRunV"></b></div>
+      </div>
+
+      <div class="seed-box">
+        <div class="sd-row">
+          <div class="sd-text">
+            <span class="sd-k" data-i18n="ui.dailyTitle"></span>
+            <span class="sd-sub" data-i18n="ui.dailySub"></span>
+          </div>
+          <button id="btn-daily" class="ghost small" data-i18n="ui.dailyPlay"></button>
+        </div>
+        <div class="sd-code-row">
+          <span class="sd-code-label" data-i18n="ui.dailyCodeLabel"></span>
+          <b id="dailyCode" class="sd-code">—</b>
+        </div>
+        <details id="seedMore" class="seed-more">
+          <summary data-i18n="ui.seedTitle"></summary>
+          <p class="seed-desc" data-i18n="ui.seedDesc"></p>
+          <form id="seedForm" class="seed-form" autocomplete="off">
+            <input id="seedInput" type="text" maxlength="16" spellcheck="false" autocapitalize="characters" placeholder="e.g. TIDE-4K2" aria-label="Seed">
+            <button type="submit" class="primary small" data-i18n="ui.seedPlay"></button>
+          </form>
+          <p id="seedNote" class="seed-note" hidden></p>
+        </details>
       </div>
 
       <div id="continueWrap" hidden></div>
-      <button id="btn-start" class="primary big">표류 시작하기</button>
-      <button id="btn-how" class="ghost">게임 방법 보기</button>
+      <button id="btn-start" class="primary big" data-i18n="ui.start">Start drifting</button>
+      <button id="btn-how" class="ghost" data-i18n="ui.how">How to play</button>
 
       <div id="endingDex" class="ending-dex"></div>
       <div id="history" class="history"></div>
+
+      <details class="guide-box">
+        <summary data-i18n="ui.guideSummary"></summary>
+        <div id="guideBody" class="guide-body"></div>
+      </details>
+
+      <footer class="foot">
+        <a href="./privacy.html" data-privacy data-i18n="ui.privacy"></a>
+        <span class="foot-note" data-i18n="ui.footerNote"></span>
+      </footer>
     </div>
   </section>
 
-  <!-- 게임 -->
+  <!-- game -->
   <section id="screen-game" class="screen">
     <header class="hud">
       <div class="hud-line">
-        <span class="day-chip">DAY <b id="dayNum">1</b></span>
+        <span class="day-chip"><span data-i18n="ui.day">DAY</span> <b id="dayNum">1</b></span>
         <span class="island-chip" id="islandChip">🏝️</span>
-        <button id="btn-quit" class="icon-btn" aria-label="처음으로">✕</button>
+        <span class="seed-chip" id="seedChip"></span>
+        <button id="btn-quit" class="icon-btn" data-i18n-aria="ui.quit" aria-label="Back to start">✕</button>
       </div>
       <div class="stats" id="stats"></div>
       <div class="inv" id="inv"></div>
     </header>
     <main class="log" id="log" aria-live="polite"></main>
-    <div id="skipHint" class="skip-hint" aria-hidden="true">탭하면 넘어갑니다</div>
+    <div id="skipHint" class="skip-hint" aria-hidden="true" data-i18n="ui.skipHint"></div>
     <footer class="actions" id="actions"></footer>
   </section>
 
-  <!-- 엔딩 -->
+  <!-- ending -->
   <section id="screen-end" class="screen">
     <div class="end-wrap">
       <div id="endCardImg" class="card-holder"></div>
-      <p class="card-hint">카드를 길게 눌러 사진으로 저장할 수 있다.<br>카톡·인스타·틱톡 안에서도 그대로 저장된다.</p>
+      <p class="card-hint" data-i18n="ui.cardHint"></p>
       <div id="endInfo" class="end-info"></div>
       <div class="end-actions">
-        <button id="btn-png" class="primary">🖼️ 카드 이미지 저장</button>
-        <button id="btn-copy" class="ghost">📋 결과 텍스트 복사</button>
-        <button id="btn-share" class="ghost">공유하기</button>
-        <button id="btn-again" class="ghost">다시 도전</button>
+        <button id="btn-png" class="primary" data-i18n="ui.btnPng"></button>
+        <button id="btn-retry" class="ghost" data-i18n="ui.btnRetrySeed"></button>
+        <button id="btn-seedlink" class="ghost" data-i18n="ui.btnSeedLink"></button>
+        <button id="btn-copy" class="ghost" data-i18n="ui.btnCopy"></button>
+        <button id="btn-share" class="ghost" data-i18n="ui.btnShare"></button>
+        <button id="btn-again" class="ghost" data-i18n="ui.btnAgain"></button>
       </div>
-      <p class="end-note">카드 이미지는 1080×1350 PNG로 저장된다. 인스타그램·스토리에 그대로 올릴 수 있다.</p>
+      <p class="end-note" data-i18n="ui.endNote"></p>
     </div>
   </section>
 </div>
 
-<!-- 이벤트 -->
+<!-- event -->
 <div id="event-modal" class="modal hidden" role="dialog" aria-modal="true">
   <div class="modal-card event-card">
     <div class="ev-icon" id="evIcon">❔</div>
@@ -104,40 +147,32 @@
   </div>
 </div>
 
-<!-- 제작 -->
+<!-- craft -->
 <div id="craft-modal" class="modal hidden" role="dialog" aria-modal="true">
   <div class="modal-card">
     <div class="modal-head">
-      <h2>🔨 제작</h2>
-      <button id="craft-close" class="icon-btn" aria-label="닫기">✕</button>
+      <h2 data-i18n="ui.craftTitle">🔨 Craft</h2>
+      <button id="craft-close" class="icon-btn" data-i18n-aria="ui.quitClose" aria-label="Close">✕</button>
     </div>
-    <p class="modal-sub">무언가를 만들면 그날 하루가 지나간다.</p>
+    <p class="modal-sub" data-i18n="ui.craftSub"></p>
     <div id="craftList" class="recipes"></div>
   </div>
 </div>
 
-<!-- 게임 방법 -->
+<!-- how to play -->
 <div id="how-modal" class="modal hidden" role="dialog" aria-modal="true">
   <div class="modal-card">
     <div class="modal-head">
-      <h2>🧭 게임 방법</h2>
-      <button id="how-close" class="icon-btn" aria-label="닫기">✕</button>
+      <h2 data-i18n="ui.howTitle">🧭 How to play</h2>
+      <button id="how-close" class="icon-btn" data-i18n-aria="ui.quitClose" aria-label="Close">✕</button>
     </div>
-    <div class="how-body">
-      <p><b>하루에 한 번</b> 행동을 고른다. 숲을 탐색해 재료를 모으고, 물과 먹을 것을 구하고, 불·쉘터·정수기·뗏목을 만든다.</p>
-      <p><b>체력 · 수분 · 허기 · 멘탈</b> 네 지표가 0이 되면 그대로 끝난다. 밤마다 수분과 허기가 줄고, 25 아래로 떨어지면 체력이 깎인다.</p>
-      <p><b>구조 신호</b>는 불씨가 있어야 보낼 수 있다. 신호가 쌓일수록 새벽에 구조선이 올 확률이 오른다.</p>
-      <p><b>뗏목</b> 세 부품을 모두 만들면 바다로 나갈 수 있다. 체력과 수분이 충분할 때 성공률이 높다.</p>
-      <p><b>섬에 남기</b>는 18일 이후, 쉘터 Lv.2 이상, 멘탈 35 이상일 때 선택할 수 있다.</p>
-      <p><b>이어하기</b>: 하루가 끝날 때마다 진행이 자동 저장된다. 시작 화면의 '이어하기'로 이어진다.</p>
-      <p><b>소지품</b> 칩을 누르면 그 물건의 효과를 볼 수 있다.</p>
-      <p>하루가 끝나면 무슨 일이든 일어난다. 선택지는 2~3개, 결과는 확률로 갈린다.</p>
-    </div>
+    <div class="how-body" id="howBody"></div>
   </div>
 </div>
 
-<script src="./data.js?v=20261203g"></script>
-<script src="./core.js?v=20261203g"></script>
-<script src="./ui.js?v=20261203g"></script>
+<script src="./lang/ko.js?v=20261203h"></script>
+<script src="./data.js?v=20261203h"></script>
+<script src="./core.js?v=20261203h"></script>
+<script src="./ui.js?v=20261203h"></script>
 </body>
 </html>
