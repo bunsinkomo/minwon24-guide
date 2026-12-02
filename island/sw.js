@@ -1,6 +1,6 @@
 /* 무인도 생존 시뮬레이터 — 오프라인 캐시 (island/ 범위, 한/영 공용) */
 const CACHE = 'island-survival-v5';
-const V = '20261203h';
+const V = '20261203i';
 const ASSETS = [
   './', './index.html',
   './styles.css?v=' + V,
