@@ -425,26 +425,28 @@
     g.fillStyle = sea;
     g.fillRect(0, 760, W, H - 760);
 
-    // 섬 실루엣
+    // 수평선 아래 바다 띠
+    const bandTop = 1236;
     g.fillStyle = '#03151d';
     g.beginPath();
-    g.moveTo(0, 900);
-    g.bezierCurveTo(150, 880, 250, 800, 360, 815);
-    g.bezierCurveTo(450, 826, 520, 760, 620, 790);
-    g.bezierCurveTo(720, 818, 800, 880, 1080, 900);
-    g.lineTo(1080, H); g.lineTo(0, H);
+    g.moveTo(0, bandTop + 40);
+    g.bezierCurveTo(180, bandTop + 6, 330, bandTop + 34, 470, bandTop + 10);
+    g.bezierCurveTo(620, bandTop - 14, 700, bandTop + 26, 840, bandTop + 30);
+    g.bezierCurveTo(960, bandTop + 34, 1030, bandTop + 18, W, bandTop + 26);
+    g.lineTo(W, H); g.lineTo(0, H);
     g.closePath();
     g.fill();
 
-    // 야자수
-    g.strokeStyle = '#03151d';
-    g.lineWidth = 14;
-    g.beginPath(); g.moveTo(300, 860); g.quadraticCurveTo(320, 760, 355, 705); g.stroke();
-    g.lineWidth = 9;
-    [-1, -0.5, 0.2, 0.9].forEach((a, i) => {
+    // 야자수 (오른쪽 아래)
+    const px = 905, pbase = 1342, ptop = 1258;
+    g.strokeStyle = '#020c11';
+    g.lineWidth = 13;
+    g.beginPath(); g.moveTo(px, pbase); g.quadraticCurveTo(px + 8, ptop + 40, px + 24, ptop); g.stroke();
+    g.lineWidth = 8;
+    [[-1, 40], [-0.55, 20], [0.15, 26], [0.85, 30], [-0.2, 52]].forEach((f) => {
       g.beginPath();
-      g.moveTo(355, 705);
-      g.quadraticCurveTo(355 + a * 80, 690 - 22, 355 + a * 135, 720 - i * 4);
+      g.moveTo(px + 24, ptop);
+      g.quadraticCurveTo(px + 24 + f[0] * 70, ptop - f[1] - 8, px + 24 + f[0] * 118, ptop + 12 + f[1] * 0.2);
       g.stroke();
     });
 
@@ -501,7 +503,7 @@
       ['멘탈', S.mental, '#b79cf5']
     ];
     stats.forEach((st, i) => {
-      const y = 760 + i * 62;
+      const y = 748 + i * 60;
       g.fillStyle = 'rgba(255,255,255,0.72)';
       g.font = '600 28px ' + fam;
       g.fillText(st[0], 84, y + 20);
@@ -519,26 +521,26 @@
     g.fillStyle = 'rgba(160,214,226,0.6)';
     g.font = '600 26px ' + fam;
     const items = S.items.map((k) => { const it = Core.itemOf(k); return it ? it.icon + ' ' + it.name : k; }).join('   ');
-    g.fillText('표류 소지품', 84, 1052);
+    g.fillText('표류 소지품', 84, 1030);
     g.fillStyle = 'rgba(255,255,255,0.9)';
     g.font = '600 30px ' + fam;
-    g.fillText(items || '-', 84, 1092);
+    g.fillText(items || '-', 84, 1068);
 
     if (e.achievements && e.achievements.length) {
       g.fillStyle = 'rgba(207,233,242,0.8)';
       g.font = '600 27px ' + fam;
-      g.fillText(e.achievements.slice(0, 5).join('  ·  '), 84, 1140);
+      g.fillText(e.achievements.slice(0, 5).join('  ·  '), 84, 1116);
     }
 
     // 요약
     g.fillStyle = 'rgba(230,245,248,0.92)';
     g.font = '500 31px ' + fam;
-    drawWrapped(g, e.summary || '', 84, 1200, 900, 44, 2);
+    drawWrapped(g, e.summary || '', 84, 1172, 900, 44, 2);
 
     // 하단
     g.fillStyle = 'rgba(140,190,205,0.55)';
     g.font = '500 24px ' + fam;
-    g.fillText('무인도 생존 시뮬레이터 · 3종의 섬 · 38가지 이벤트 · 4가지 결말', 84, 1300);
+    g.fillText('무인도 생존 시뮬레이터 · 3종의 섬 · 38가지 이벤트 · 4가지 결말', 84, 1318);
 
     // 테두리
     g.strokeStyle = 'rgba(140,200,215,0.16)';
