@@ -633,8 +633,8 @@
     return y + lines * lh;
   }
 
-  const FONT_KO = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
-  const FONT_EN = '"Inter","Helvetica Neue","Segoe UI","Noto Sans",Arial,sans-serif';
+  const FONT_KO = '"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif';
+  const FONT_EN = '"Helvetica Neue","Segoe UI","Roboto","Noto Sans","Liberation Sans","DejaVu Sans","Noto Sans CJK KR",Arial,sans-serif';
   const FONT = LANG === 'ko' ? FONT_KO : FONT_EN;
 
   function drawCard() {
@@ -732,18 +732,18 @@
     g.font = '700 48px ' + fam;
     g.fillText(T('card.daysUnit'), 78 + dw + 24, 448);
 
-    // 등급 (오른쪽 위)
-    const rx = 900, ry = 350;
-    g.beginPath(); g.arc(rx, ry, 96, 0, Math.PI * 2);
+    // 등급 (오른쪽, 달 아래)
+    const rx = 930, ry = 452;
+    g.beginPath(); g.arc(rx, ry, 92, 0, Math.PI * 2);
     g.fillStyle = 'rgba(95,227,182,0.08)'; g.fill();
     g.strokeStyle = 'rgba(122,232,197,0.45)'; g.lineWidth = 3; g.stroke();
     g.textAlign = 'center';
     g.fillStyle = '#a6f0d6';
     g.font = '700 24px ' + fam;
-    g.fillText(T('card.rank'), rx, ry - 38);
+    g.fillText(T('card.rank'), rx, ry - 34);
     g.fillStyle = '#ffffff';
-    g.font = '800 92px ' + fam;
-    g.fillText(rank, rx, ry + 46);
+    g.font = '800 88px ' + fam;
+    g.fillText(rank, rx, ry + 44);
     g.textAlign = 'left';
 
     // 결말 뱃지
