@@ -489,7 +489,13 @@ window.IslandCore = (function () {
     if (e.type === 'raft') return name + '에서 ' + s.day + '일 만에 뗏목을 완성해 바다로 나갔다.';
     if (e.type === 'king') return name + '에서 ' + s.day + '일을 살아남아, 스스로 이 섬의 주인이 되었다.';
     const cause = e.cause || '체력 고갈';
-    return name + '에서 ' + s.day + '일을 버텼다. 마지막은 ' + cause + '이었다.';
+    const phrase = {
+      '탈수': '탈수로 쓰러졌다',
+      '아사': '굶주림에 쓰러졌다',
+      '체력 고갈': '체력이 바닥나 쓰러졌다',
+      '멘탈 붕괴': '마음이 먼저 무너졌다'
+    }[cause] || '더는 버티지 못했다';
+    return name + '에서 ' + s.day + '일을 버텼다. 결국 ' + phrase + '.';
   }
 
   function shareText(s) {

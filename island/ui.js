@@ -638,18 +638,6 @@
   bind();
   renderStart();
 
-  // TEMP PREVIEW HOOK (삭제 예정)
-  (function () {
-    const m = /^#preview=(death|rescue|raft|king)/.exec(location.hash || '');
-    if (!m) return;
-    startGame();
-    S.day = 23;
-    S.shelter = 2; S.fire = true; S.purifier = true; S.signal = 4; S.raft = 2;
-    S.hp = 61; S.water = 48; S.hunger = 57; S.mental = 43;
-    S.res = { wood: 3, stone: 4, fiber: 2 };
-    Core.finish(S, { type: m[1], cause: m[1] === 'death' ? '탈수' : undefined });
-    finishGame();
-  })();
 
   // PWA
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
