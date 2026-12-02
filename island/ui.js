@@ -693,8 +693,15 @@
     g.font = '500 31px ' + fam;
     drawWrapped(g, e.summary || '', 84, 1172, 900, 44, 2);
 
+    // 하단 스크림 (글자 가독성)
+    const foot = g.createLinearGradient(0, 1200, 0, 1346);
+    foot.addColorStop(0, 'rgba(3,14,20,0)');
+    foot.addColorStop(1, 'rgba(3,14,20,0.9)');
+    g.fillStyle = foot;
+    g.fillRect(0, 1200, W, 150);
+
     // 하단
-    g.fillStyle = 'rgba(140,190,205,0.5)';
+    g.fillStyle = 'rgba(150,196,208,0.75)';
     g.font = '500 23px ' + fam;
     g.fillText('무인도 생존 시뮬레이터 · 3종의 섬 · 38가지 이벤트 · 4가지 결말', 84, 1284);
     g.fillStyle = 'rgba(150,218,228,0.9)';

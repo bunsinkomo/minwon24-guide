@@ -1,6 +1,6 @@
 /* 무인도 생존 시뮬레이터 — 오프라인 캐시 (같은 폴더 범위) */
-const CACHE = 'island-survival-v3';
-const V = '20261203f';
+const CACHE = 'island-survival-v4';
+const V = '20261203g';
 const ASSETS = ['./', './index.html', './styles.css?v=' + V, './data.js?v=' + V, './core.js?v=' + V, './ui.js?v=' + V, './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './og.png'];
 
 self.addEventListener('install', (e) => {
