@@ -5,8 +5,12 @@
   const D = window.IslandData;
   const $ = (s, r) => (r || document).querySelector(s);
   const HKEY = 'island-survival-history-v1';
+  const SKEY = Core.SAVE_KEY;
+  const EKEY = 'island-survival-endings-v1';
+  const PLAY_URL = Core.PLAY_URL;
 
   let S = null;
+  let savedGame = null;
   let busy = false;
   let lastCardBlob = null;
 
@@ -22,6 +26,8 @@
   /* ── 시작 화면 ───────────────────────────────────────── */
   function renderStart() {
     const hist = loadHistory();
+    renderContinue();
+    renderDex();
     const box = $('#history');
     box.innerHTML = '';
     if (!hist.length) {
@@ -43,8 +49,74 @@
     });
   }
 
+  /* 저장된 판 이어하기 버튼 */
+  function renderContinue() {
+    savedGame = loadSave();
+    const wrap = $('#continueWrap');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    wrap.hidden = !savedGame;
+    if (!savedGame) return;
+    const b = el('button', 'continue-btn');
+    b.appendChild(el('span', 'cb-label', '↩︎ 이어하기'));
+    b.appendChild(el('span', 'cb-meta', 'Day ' + savedGame.day + ' · ' + savedGame.island.icon + ' ' + savedGame.island.name));
+    b.setAttribute('aria-label', '이어하기: Day ' + savedGame.day + ', ' + savedGame.island.name);
+    b.onclick = () => startGame(savedGame);
+    wrap.appendChild(b);
+    wrap.appendChild(el('p', 'continue-note', '새로 시작하면 저장된 판은 덮어쓴다.'));
+  }
+
+  /* 엔딩 도감 (N/4) */
+  function loadEndings() {
+    const out = {};
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(EKEY) || '{}'); } catch (e) { raw = {}; }
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+      Core.ENDINGS.forEach((e) => { if (raw[e.type] === true) out[e.type] = true; });
+    }
+    loadHistory().forEach((h) => { if (h && h.type) out[h.type] = true; });
+    return out;
+  }
+  function saveEnding(type) {
+    if (!type) return;
+    try {
+      const cur = loadEndings();
+      cur[type] = true;
+      const out = {};
+      Core.ENDINGS.forEach((e) => { if (cur[e.type]) out[e.type] = true; });
+      localStorage.setItem(EKEY, JSON.stringify(out));
+    } catch (e) { /* 저장 불가 환경 무시 */ }
+  }
+  function renderDex() {
+    const box = $('#endingDex');
+    if (!box) return;
+    const got = loadEndings();
+    const n = Core.ENDINGS.filter((e) => got[e.type]).length;
+    box.innerHTML = '';
+    const head = el('div', 'dex-head');
+    head.appendChild(el('span', '', '엔딩 도감'));
+    head.appendChild(el('b', 'dex-count', n + ' / ' + Core.ENDINGS.length));
+    box.appendChild(head);
+    const list = el('div', 'dex-list');
+    Core.ENDINGS.forEach((e) => {
+      const on = !!got[e.type];
+      const chip = el('span', 'dex-chip' + (on ? ' got' : ''), (on ? e.icon + ' ' + e.name : '❔ ???'));
+      chip.setAttribute('aria-label', on ? '달성: ' + e.name : '미달성');
+      list.appendChild(chip);
+    });
+    box.appendChild(list);
+    if (n === Core.ENDINGS.length) box.appendChild(el('p', 'dex-done', '모든 결말을 모았다. 섬이 전부 기억하고 있다.'));
+  }
+
   function loadHistory() {
-    try { return JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch (e) { return []; }
+    let arr;
+    try { arr = JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch (e) { return []; }
+    if (!Array.isArray(arr)) return [];
+    const types = {};
+    Core.ENDINGS.forEach((e) => { types[e.type] = true; });
+    return arr.filter((h) => h && typeof h === 'object' && !Array.isArray(h) &&
+      typeof h.day === 'number' && isFinite(h.day) && h.day >= 1 && h.day <= 100 &&
+      typeof h.type === 'string' && types[h.type]).slice(0, 24);
   }
   function saveHistory(rec) {
     try {
@@ -54,21 +126,46 @@
     } catch (e) { /* 저장 불가 환경 무시 */ }
   }
 
+  /* ── 자동 저장 ───────────────────────────────────────── */
+  function loadSave() {
+    let raw = null;
+    try { raw = localStorage.getItem(SKEY); } catch (e) { return null; }
+    if (!raw) return null;
+    const st = Core.importState(raw);
+    if (!st) { try { localStorage.removeItem(SKEY); } catch (e) { /* 무시 */ } }
+    return st;
+  }
+  function saveGame() {
+    if (!S || S.over) return;
+    try { localStorage.setItem(SKEY, JSON.stringify(Core.snapshot(S))); } catch (e) { /* 저장 불가 환경 무시 */ }
+  }
+  function clearSave() {
+    try { localStorage.removeItem(SKEY); } catch (e) { /* 무시 */ }
+  }
+
   /* ── 게임 시작 ───────────────────────────────────────── */
-  function startGame() {
-    S = Core.newGame();
+  function startGame(resume) {
+    const saved = resume && resume.items ? resume : null;
+    S = saved || Core.newGame();
     lastCardBlob = null;
     $('#log').innerHTML = '';
     show('screen-game');
     $('#islandChip').textContent = S.island.icon + ' ' + S.island.name;
     dayHeader();
     const intro = [];
-    intro.push({ t: 'story', text: '눈을 떴다. 입안에 모래가 씹혔다. 파도 소리, 그리고 낯선 새 소리.' });
-    intro.push({ t: 'story', text: S.island.icon + ' ' + S.island.name + ' — ' + S.island.tag + '. ' + S.island.desc });
-    intro.push({ t: 'story', text: '주머니를 뒤졌다. ' + S.items.map((k) => { const i = Core.itemOf(k); return i ? i.icon + ' ' + i.name : k; }).join(', ') + '. 이게 전부다.' });
-    intro.push({ t: 'story', text: '구조선이 올까. 아니면 내가 배를 만들어야 할까. 우선 살아야 한다.' });
+    if (saved) {
+      intro.push({ t: 'story', text: '저장된 기록에서 이어진다. DAY ' + S.day + ', ' + S.island.icon + ' ' + S.island.name + '.' });
+      intro.push({ t: 'story', text: S.island.tag + '. ' + S.island.desc });
+      intro.push({ t: 'story', text: '주머니 속은 ' + (S.items.map((k) => { const i = Core.itemOf(k); return i ? i.icon + ' ' + i.name : k; }).join(', ') || '텅 비었다') + '. 아직 살아 있다.' });
+    } else {
+      intro.push({ t: 'story', text: '눈을 떴다. 입안에 모래가 씹혔다. 파도 소리, 그리고 낯선 새 소리.' });
+      intro.push({ t: 'story', text: S.island.icon + ' ' + S.island.name + ' — ' + S.island.tag + '. ' + S.island.desc });
+      intro.push({ t: 'story', text: '주머니를 뒤졌다. ' + S.items.map((k) => { const i = Core.itemOf(k); return i ? i.icon + ' ' + i.name : k; }).join(', ') + '. 이게 전부다.' });
+      intro.push({ t: 'story', text: '구조선이 올까. 아니면 내가 배를 만들어야 할까. 우선 살아야 한다.' });
+    }
     appendLog(intro);
     renderAll();
+    saveGame();
   }
 
   function dayHeader() {
@@ -115,12 +212,24 @@
       chip.appendChild(el('span', 'c-ico', it.icon));
       chip.appendChild(el('span', 'c-txt', it.name));
       chip.title = it.desc;
+      chip.setAttribute('role', 'button');
+      chip.setAttribute('tabindex', '0');
+      chip.setAttribute('aria-label', it.name + ': ' + it.desc);
+      const showInfo = () => toast(it.icon + ' ' + it.name + ' — ' + it.desc);
+      chip.onclick = showInfo;
+      chip.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showInfo(); }
+      };
       box.appendChild(chip);
     });
+    const resInfo = { wood: '🪵 나무 — 제작 재료', stone: '🪨 돌 — 제작 재료', fiber: '🌿 섬유 — 제작 재료' };
     ['wood', 'stone', 'fiber'].forEach((k) => {
       if (!S.res[k]) return;
       const chip = el('span', 'chip res');
       chip.textContent = { wood: '🪵', stone: '🪨', fiber: '🌿' }[k] + ' ' + S.res[k];
+      chip.setAttribute('role', 'button');
+      chip.setAttribute('tabindex', '0');
+      chip.onclick = () => toast(resInfo[k]);
       box.appendChild(chip);
     });
     const badges = [];
@@ -222,12 +331,33 @@
       appendLog(res.lines);
       if (res.ending) return finishGame();
     }
-    await sleep(380);
+    await waitTurn(260);
     const n = Core.night(S);
     appendLog(n.lines);
     if (n.ending) return finishGame();
+    saveGame();
     dayHeader();
     renderAll();
+  }
+
+  /* 대기 중 화면을 탭하면 바로 다음으로 */
+  function waitTurn(ms) {
+    return new Promise((res) => {
+      const node = $('#log');
+      const hint = $('#skipHint');
+      let done = false;
+      const end = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        if (node) node.removeEventListener('pointerdown', end);
+        if (hint) hint.classList.remove('on');
+        res();
+      };
+      const timer = setTimeout(end, ms);
+      if (node) node.addEventListener('pointerdown', end, { passive: true });
+      if (hint) hint.classList.add('on');
+    });
   }
 
   /* ── 이벤트 모달 ────────────────────────────────────── */
@@ -305,6 +435,8 @@
     setBusy(true);
     const e = S.over;
     if (!e) return;
+    clearSave();
+    saveEnding(e.type);
     saveHistory({
       day: e.day, type: e.type, cause: e.cause,
       island: S.island.key, islandName: S.island.name, icon: S.island.icon,
@@ -340,14 +472,38 @@
     }
     info.appendChild(el('p', 'end-summary', e.summary || ''));
 
-    const img = drawCard();
+    const img = drawCardImage();
     const holder = $('#endCardImg');
     holder.innerHTML = '';
-    holder.appendChild(img);
+    if (img) {
+      holder.appendChild(img);
+    } else {
+      const c = drawCard();
+      c.className = 'share-img';
+      holder.appendChild(c);
+    }
 
     show('screen-end');
     window.scrollTo(0, 0);
     busy = false;
+  }
+
+  /* 카드 canvas → <img data:image/png> (모바일 인앱 브라우저 길게 눌러 저장) */
+  function drawCardImage() {
+    let url = '';
+    try {
+      url = drawCard().toDataURL('image/png');
+    } catch (e) {
+      return null;
+    }
+    if (!url || url.indexOf('data:image/png') !== 0) return null;
+    const img = new Image();
+    img.className = 'share-img';
+    img.alt = '무인도 생존 결과 카드 — ' + (S.over ? S.over.day : S.day) + '일 생존';
+    img.setAttribute('draggable', 'false');
+    img.decoding = 'async';
+    img.src = url;
+    return img;
   }
 
   /* ── 공유 카드 (Canvas) ─────────────────────────────── */
@@ -538,9 +694,12 @@
     drawWrapped(g, e.summary || '', 84, 1172, 900, 44, 2);
 
     // 하단
-    g.fillStyle = 'rgba(140,190,205,0.55)';
-    g.font = '500 24px ' + fam;
-    g.fillText('무인도 생존 시뮬레이터 · 3종의 섬 · 38가지 이벤트 · 4가지 결말', 84, 1318);
+    g.fillStyle = 'rgba(140,190,205,0.5)';
+    g.font = '500 23px ' + fam;
+    g.fillText('무인도 생존 시뮬레이터 · 3종의 섬 · 38가지 이벤트 · 4가지 결말', 84, 1284);
+    g.fillStyle = 'rgba(150,218,228,0.9)';
+    g.font = '600 24px ' + fam;
+    g.fillText('bunsinkomo.github.io/minwon24-guide/island/', 84, 1318);
 
     // 테두리
     g.strokeStyle = 'rgba(140,200,215,0.16)';
@@ -617,7 +776,10 @@
 
   /* ── 이벤트 연결 ────────────────────────────────────── */
   function bind() {
-    $('#btn-start').onclick = startGame;
+    $('#btn-start').onclick = () => {
+      if (savedGame && !confirm('저장된 판이 있다. 새로 시작하면 이어하기 기록이 사라진다.')) return;
+      startGame();
+    };
     $('#btn-how').onclick = () => $('#how-modal').classList.remove('hidden');
     $('#how-close').onclick = () => $('#how-modal').classList.add('hidden');
     $('#craft-close').onclick = () => $('#craft-modal').classList.add('hidden');
@@ -626,7 +788,7 @@
     $('#btn-share').onclick = shareResult;
     $('#btn-again').onclick = () => { renderStart(); show('screen-start'); };
     $('#btn-quit').onclick = () => {
-      if (S && !S.over && !confirm('진행 중인 생존이 사라진다. 처음으로 돌아갈까?')) return;
+      if (S && !S.over) saveGame();
       renderStart();
       show('screen-start');
     };

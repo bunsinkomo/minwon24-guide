@@ -17,6 +17,15 @@ window.IslandCore = (function () {
   const STAT_NAME = { hp: '체력', water: '수분', hunger: '허기', mental: '멘탈' };
   const EVENT_RATE = 0.62;
   const MAX_DAY = 60;
+  const PLAY_URL = 'https://bunsinkomo.github.io/minwon24-guide/island/';
+  const SAVE_KEY = 'island-survival-save-v1';
+  const SAVE_VERSION = 1;
+  const ENDINGS = [
+    { type: 'rescue', icon: '🚢', name: '구조선 발견' },
+    { type: 'raft', icon: '🛶', name: '뗏목 탈출' },
+    { type: 'king', icon: '👑', name: '섬의 왕' },
+    { type: 'death', icon: '💀', name: '사망' }
+  ];
 
   function itemOf(key) { return D.ITEMS.find((i) => i.key === key); }
   function has(s, key) { return s.items.indexOf(key) >= 0; }
@@ -186,12 +195,13 @@ window.IslandCore = (function () {
       let gain = Math.round(30 * m.water);
       if (has(s, 'bottle')) gain += 6;
       if (has(s, 'bag')) gain += 4;
+      if (has(s, 'tarp')) gain += 3;
       if (s.purifier) {
         s.purifier = true;
         gain += 8;
         s.water = clamp(s.water + gain);
         lines.push(L('good', '정수기로 걸러 마셨다. 수분 +' + gain));
-      } else if (chance(0.22)) {
+      } else if (chance(waterRiskP(s))) {
         const g2 = Math.round(gain * 0.5);
         s.water = clamp(s.water + g2);
         s.hp = clamp(s.hp - 8);
@@ -249,7 +259,7 @@ window.IslandCore = (function () {
     } else if (id === 'raft') {
       if (s.raft < 3) return { lines: [L('bad', '뗏목이 아직 완성되지 않았다.')], noTurn: true };
       lines.push(L('info', '뗏목을 밀어 바다로 나섰다. 파도가 발밑에서 부서졌다.'));
-      const ok = s.hp >= 45 && s.water >= 45 ? 0.72 : 0.4;
+      const ok = s.hp >= 45 && s.water >= 45 ? 0.8 : 0.4;
       if (chance(ok)) {
         lines.push(L('title', '돛이 바람을 받았다. 섬이 뒤로 멀어진다.'));
         finish(s, { type: 'raft' });
@@ -283,6 +293,13 @@ window.IslandCore = (function () {
     }
     if (!s.over && !event && chance(EVENT_RATE)) event = rollEvent(s);
     return { lines, event, ending: s.over || null };
+  }
+
+  /* ── 물 위험 확률 ──────────────────────────────────── */
+  function waterRiskP(s) {
+    const k = s.island.key;
+    if (s.day <= 3 && (k === 'volcanic' || k === 'coral')) return 0.1;
+    return 0.15;
   }
 
   /* ── 이벤트 ─────────────────────────────────────────── */
@@ -414,8 +431,9 @@ window.IslandCore = (function () {
     if (s.over) return { lines, ending: s.over };
     let dw = 9, dh = 7, dm = 4;
     const key = s.island.key;
-    if (key === 'volcanic') dw += 2;
-    if (key === 'coral') dw += 1;
+    const early = s.day <= 3;
+    if (key === 'volcanic') dw += early ? 0 : 2;
+    if (key === 'coral') dw += early ? 0 : 1;
     if (key === 'jungle') dh -= 2;
     if (s.shelter >= 1) { dm -= 1; dh -= 1; }
     if (s.shelter >= 2) { dm -= 1; dw -= 1; }
@@ -510,6 +528,8 @@ window.IslandCore = (function () {
     if (e.achievements && e.achievements.length) lines.push('기록: ' + e.achievements.join(' · '));
     lines.push('');
     lines.push(e.summary || '');
+    lines.push('');
+    lines.push('플레이: ' + PLAY_URL);
     return lines.join('\n');
   }
 
@@ -521,9 +541,73 @@ window.IslandCore = (function () {
     return '💀 사망 · ' + (e.cause || '체력 고갈');
   }
 
+  /* ── 저장 · 이어하기 ────────────────────────────────── */
+  function snapshot(s) {
+    const o = {};
+    Object.keys(s).forEach((k) => {
+      if (k === 'island' || k === 'over') return;
+      o[k] = s[k];
+    });
+    o.islandKey = s.island.key;
+    o.v = SAVE_VERSION;
+    return o;
+  }
+
+  function importState(raw) {
+    let o = raw;
+    if (typeof raw === 'string') {
+      try { o = JSON.parse(raw); } catch (e) { return null; }
+    }
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+    if (o.v !== SAVE_VERSION || o.over) return null;
+    const num = (v) => typeof v === 'number' && isFinite(v);
+    const island = D.ISLANDS.find((i) => i.key === o.islandKey);
+    if (!island) return null;
+    if (!num(o.day) || o.day % 1 || o.day < 1 || o.day > MAX_DAY) return null;
+    if (!['hp', 'water', 'hunger', 'mental'].every((k) => num(o[k]) && o[k] >= 0 && o[k] <= 100)) return null;
+    if (!Array.isArray(o.items) || o.items.length > D.ITEMS.length) return null;
+    const items = [];
+    for (let i = 0; i < o.items.length; i++) {
+      const k = o.items[i];
+      if (typeof k !== 'string' || !itemOf(k) || items.indexOf(k) >= 0) return null;
+      items.push(k);
+    }
+    if (!o.res || typeof o.res !== 'object' || Array.isArray(o.res)) return null;
+    if (!['wood', 'stone', 'fiber'].every((k) => num(o.res[k]) && o.res[k] >= 0 && o.res[k] <= 9999)) return null;
+    if (typeof o.fire !== 'boolean' || typeof o.purifier !== 'boolean' || typeof o.radio !== 'boolean') return null;
+    if (!num(o.shelter) || o.shelter % 1 || o.shelter < 0 || o.shelter > 3) return null;
+    if (!num(o.raft) || o.raft % 1 || o.raft < 0 || o.raft > 3) return null;
+    if (!num(o.signal) || o.signal % 1 || o.signal < 0 || o.signal > 5) return null;
+    if (!o.flags || typeof o.flags !== 'object' || Array.isArray(o.flags)) return null;
+    if (!o.stats || typeof o.stats !== 'object' || Array.isArray(o.stats)) return null;
+    const stats = {};
+    ['actions', 'explore', 'water', 'food', 'crafted', 'signals', 'events', 'kills'].forEach((k) => {
+      const v = o.stats[k];
+      stats[k] = num(v) && v >= 0 && v <= 100000 ? Math.floor(v) : 0;
+    });
+    const flags = {};
+    Object.keys(o.flags).slice(0, 80).forEach((k) => {
+      if (!/^[\w-]{1,40}$/.test(k)) return;
+      const v = o.flags[k];
+      if (typeof v === 'boolean' || num(v) || typeof v === 'string') flags[k] = v;
+    });
+    return {
+      day: Math.floor(o.day),
+      hp: o.hp, water: o.water, hunger: o.hunger, mental: o.mental,
+      island, items,
+      res: { wood: Math.floor(o.res.wood), stone: Math.floor(o.res.stone), fiber: Math.floor(o.res.fiber) },
+      fire: o.fire, shelter: o.shelter, purifier: o.purifier,
+      raft: o.raft, signal: o.signal, radio: o.radio,
+      flags, stats, log: [], over: null,
+      startedAt: num(o.startedAt) ? o.startedAt : Date.now(),
+      resumed: true
+    };
+  }
+
   return {
     newGame, act, choose, night, craft, recipes, costOf, actions,
     applyEff, shareText, endingLabel, itemOf, has, setRng, finish,
-    RES_NAME, STAT_NAME, MAX_DAY
+    snapshot, importState, waterRiskP,
+    RES_NAME, STAT_NAME, MAX_DAY, PLAY_URL, SAVE_KEY, SAVE_VERSION, ENDINGS
   };
 })();

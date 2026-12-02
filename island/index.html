@@ -2,21 +2,31 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline';">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>무인도 생존 시뮬레이터 — 하루 한 번의 선택으로 살아남기</title>
 <meta name="description" content="표류한 무인도에서 하루에 한 번 행동을 고르며 버티는 텍스트 생존 게임. 3종의 섬, 38가지 이벤트, 4가지 결말과 공유 카드까지. 설치 없이 바로 플레이.">
 <meta name="theme-color" content="#04121b">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="무인도 생존 시뮬레이터">
 <meta property="og:title" content="무인도 생존 시뮬레이터">
 <meta property="og:description" content="눈을 뜨니 모래 위였다. 물, 불, 뗏목, 그리고 구조 신호. 당신은 며칠을 버틸 수 있을까.">
+<meta property="og:url" content="https://bunsinkomo.github.io/minwon24-guide/island/">
+<meta property="og:image" content="https://bunsinkomo.github.io/minwon24-guide/island/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="무인도 생존 시뮬레이터 — 하루 한 번의 선택으로 살아남기">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="무인도 생존 시뮬레이터">
+<meta name="twitter:description" content="눈을 뜨니 모래 위였다. 물, 불, 뗏목, 그리고 구조 신호. 당신은 며칠을 버틸 수 있을까.">
+<meta name="twitter:image" content="https://bunsinkomo.github.io/minwon24-guide/island/og.png">
 <link rel="canonical" href="https://bunsinkomo.github.io/minwon24-guide/island/">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<link rel="stylesheet" href="./styles.css?v=20261203e">
+<link rel="stylesheet" href="./styles.css?v=20261203f">
 </head>
 <body>
 
@@ -42,9 +52,11 @@
         <div class="sc-row"><span>한 판</span><b>5~10분 · 4가지 결말</b></div>
       </div>
 
+      <div id="continueWrap" hidden></div>
       <button id="btn-start" class="primary big">표류 시작하기</button>
       <button id="btn-how" class="ghost">게임 방법 보기</button>
 
+      <div id="endingDex" class="ending-dex"></div>
       <div id="history" class="history"></div>
     </div>
   </section>
@@ -61,6 +73,7 @@
       <div class="inv" id="inv"></div>
     </header>
     <main class="log" id="log" aria-live="polite"></main>
+    <div id="skipHint" class="skip-hint" aria-hidden="true">탭하면 넘어갑니다</div>
     <footer class="actions" id="actions"></footer>
   </section>
 
@@ -68,6 +81,7 @@
   <section id="screen-end" class="screen">
     <div class="end-wrap">
       <div id="endCardImg" class="card-holder"></div>
+      <p class="card-hint">카드를 길게 눌러 사진으로 저장할 수 있다.<br>카톡·인스타·틱톡 안에서도 그대로 저장된다.</p>
       <div id="endInfo" class="end-info"></div>
       <div class="end-actions">
         <button id="btn-png" class="primary">🖼️ 카드 이미지 저장</button>
@@ -115,13 +129,15 @@
       <p><b>구조 신호</b>는 불씨가 있어야 보낼 수 있다. 신호가 쌓일수록 새벽에 구조선이 올 확률이 오른다.</p>
       <p><b>뗏목</b> 세 부품을 모두 만들면 바다로 나갈 수 있다. 체력과 수분이 충분할 때 성공률이 높다.</p>
       <p><b>섬에 남기</b>는 18일 이후, 쉘터 Lv.2 이상, 멘탈 35 이상일 때 선택할 수 있다.</p>
+      <p><b>이어하기</b>: 하루가 끝날 때마다 진행이 자동 저장된다. 시작 화면의 '이어하기'로 이어진다.</p>
+      <p><b>소지품</b> 칩을 누르면 그 물건의 효과를 볼 수 있다.</p>
       <p>하루가 끝나면 무슨 일이든 일어난다. 선택지는 2~3개, 결과는 확률로 갈린다.</p>
     </div>
   </div>
 </div>
 
-<script src="./data.js?v=20261203e"></script>
-<script src="./core.js?v=20261203e"></script>
-<script src="./ui.js?v=20261203e"></script>
+<script src="./data.js?v=20261203f"></script>
+<script src="./core.js?v=20261203f"></script>
+<script src="./ui.js?v=20261203f"></script>
 </body>
 </html>

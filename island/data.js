@@ -35,7 +35,7 @@ window.IslandData = (function () {
     { key: 'rope', name: '밧줄 한 뭉치', icon: '🪢', desc: '묶는 일이 쉬워진다. 뗏목 재료가 덜 든다.' },
     { key: 'lens', name: '돋보기', icon: '🔍', desc: '햇빛으로 불을 붙일 수 있다.' },
     { key: 'chocolate', name: '녹은 초콜릿', icon: '🍫', desc: '당이 오른다. 출발 직후 멘탈이 조금 높다.' },
-    { key: 'tarp', name: '방수포', icon: '🟦', desc: '쉘터를 적은 재료로 짓고, 비를 모은다.' }
+    { key: 'tarp', name: '방수포', icon: '🟦', desc: '쉘터를 적은 재료로 짓고, 비를 모은다. 물을 구할 때도 조금 보탬이 된다.' }
   ];
 
   const RECIPES = [
