@@ -1,0 +1,3162 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101419" media="(prefers-color-scheme: dark)">
+<meta name="description" content="대한민국 실제 통계로 태어나 한평생을 살아보는 인생 시뮬레이션. 5천만 분의 1.">
+<title>5천만 분의 1 · 한국인 인생 시뮬레이터</title>
+<link rel="canonical" href="https://bykosh.com/korea-life/">
+<meta name="robots" content="index,follow">
+<meta name="author" content="bykosh">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="5천만 분의 1 · 한국인 인생 시뮬레이터">
+<meta property="og:description" content="통계청 실제 지표로 태어나는 한국인 인생 시뮬레이션. 출생 지역·소득분위부터 입시·자취·취업·노후까지 한 판 3~15분.">
+<meta property="og:url" content="https://bykosh.com/korea-life/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://bykosh.com/korea-life/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="5천만 분의 1 · 한국인 인생 시뮬레이터">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="5천만 분의 1 · 한국인 인생 시뮬레이터">
+<meta name="twitter:description" content="통계청 실제 지표로 태어나 한평생을 살아보는 인생 시뮬레이션. 출생부터 노후까지 3~15분.">
+<meta name="twitter:image" content="https://bykosh.com/korea-life/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%239e1b32'/%3E%3Ctext x='50' y='73' font-size='58' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='%23f5f1e8'%3E1%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "5천만 분의 1 · 한국인 인생 시뮬레이터",
+  "url": "https://bykosh.com/korea-life/",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "통계청 실제 지표로 태어나는 한국인 인생 시뮬레이션. 출생 지역·소득분위부터 입시·자취·취업·노후까지 한 판 3~15분.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "publisher": {"@type": "Organization", "name": "bykosh", "url": "https://bykosh.com/"}
+}
+</script>
+<style>
+/* ============ tokens ============ */
+:root{
+  --bg:#f5f1e8;
+  --bg-deep:#ece5d7;
+  --surface:#fcfaf5;
+  --surface-2:#f2ecdf;
+  --surface-3:#eae2d2;
+  --ink:#17202b;
+  --ink-soft:#3b4656;
+  --muted:#7c776c;
+  --line:rgba(23,32,43,.10);
+  --line-2:rgba(23,32,43,.20);
+  --accent:#9e1b32;
+  --accent-soft:rgba(158,27,50,.075);
+  --green:#3d6b53;
+  --green-soft:rgba(61,107,83,.10);
+  --blue:#315a73;
+  --gold:#a5824f;
+  --shadow:0 1px 1px rgba(23,32,43,.03), 0 18px 40px -28px rgba(23,32,43,.45);
+  --shadow-lg:0 30px 80px -40px rgba(23,32,43,.55);
+  --serif:"Hahmlet","Nanum Myeongjo","Apple SD Gothic Neo",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#101419;
+    --bg-deep:#0b0f13;
+    --surface:#171c23;
+    --surface-2:#1d232c;
+    --surface-3:#232a34;
+    --ink:#ece8de;
+    --ink-soft:#c2beb4;
+    --muted:#8f8b81;
+    --line:rgba(236,232,222,.10);
+    --line-2:rgba(236,232,222,.20);
+    --accent:#e0566c;
+    --accent-soft:rgba(224,86,108,.12);
+    --green:#7fb093;
+    --green-soft:rgba(127,176,147,.12);
+    --blue:#7ba6c4;
+    --gold:#c2a273;
+    --shadow:0 1px 1px rgba(0,0,0,.2), 0 18px 40px -28px rgba(0,0,0,.8);
+    --shadow-lg:0 30px 80px -40px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#101419;
+  --bg-deep:#0b0f13;
+  --surface:#171c23;
+  --surface-2:#1d232c;
+  --surface-3:#232a34;
+  --ink:#ece8de;
+  --ink-soft:#c2beb4;
+  --muted:#8f8b81;
+  --line:rgba(236,232,222,.10);
+  --line-2:rgba(236,232,222,.20);
+  --accent:#e0566c;
+  --accent-soft:rgba(224,86,108,.12);
+  --green:#7fb093;
+  --green-soft:rgba(127,176,147,.12);
+  --blue:#7ba6c4;
+  --gold:#c2a273;
+  --shadow:0 1px 1px rgba(0,0,0,.2), 0 18px 40px -28px rgba(0,0,0,.8);
+  --shadow-lg:0 30px 80px -40px rgba(0,0,0,.9);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  word-break:keep-all;
+  min-height:100dvh;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, var(--accent-soft), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(165,130,79,.10), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg) 70%, var(--bg-deep) 100%);
+}
+body.playing{overflow:hidden}
+::selection{background:var(--accent);color:#fff}
+button{font:inherit;color:inherit}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);overflow-wrap:anywhere}
+a:hover{opacity:.8}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.serif{font-family:var(--serif)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{width:min(1120px,100%);margin:0 auto;padding:0 20px}
+@media(min-width:760px){.wrap{padding:0 32px}}
+
+/* ============ top bar ============ */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(env(safe-area-inset-top) + 16px) 20px 8px;width:min(1120px,100%);margin:0 auto}
+@media(min-width:760px){.topbar{padding-left:32px;padding-right:32px}}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:600;font-size:15px;letter-spacing:.01em}
+.brand-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.brand small{font-family:var(--sans);font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.14em;margin-left:2px}
+.icon-btn{
+  width:40px;height:40px;display:inline-grid;place-items:center;
+  background:transparent;border:1px solid var(--line);border-radius:50%;
+  color:var(--ink-soft);cursor:pointer;transition:.18s;font-size:16px;line-height:1;
+}
+.icon-btn:hover{border-color:var(--line-2);background:var(--surface-2)}
+.icon-btn:active{transform:scale(.96)}
+.hub-back{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:0;letter-spacing:.01em;white-space:nowrap;padding:6px 2px}
+.hub-back:hover{color:var(--accent);opacity:1}
+@media(max-width:430px){.hub-tld{display:none}}
+
+/* ============ hero ============ */
+.hero{display:grid;grid-template-columns:1fr;gap:28px;padding:26px 0 10px;align-items:end}
+@media(min-width:900px){.hero{grid-template-columns:1.12fr .88fr;gap:56px;padding:46px 0 26px}}
+.kicker{
+  display:flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);
+  font-weight:600;margin:0 0 18px;
+}
+.kicker::before{content:"";width:26px;height:1px;background:var(--accent);display:block}
+h1.hero-title{
+  font-family:var(--serif);font-weight:600;letter-spacing:-.045em;
+  font-size:clamp(54px,13.5vw,92px);line-height:.96;margin:0 0 22px;
+}
+h1.hero-title em{font-style:normal;color:var(--accent)}
+.lede{font-size:16.5px;line-height:1.75;color:var(--ink-soft);margin:0 0 16px;max-width:36ch}
+.lede b{font-weight:600;color:var(--ink)}
+.fine{font-size:12.5px;line-height:1.7;color:var(--muted);margin:0;max-width:42ch}
+.seal{
+  display:inline-flex;flex-direction:column;gap:2px;margin-top:22px;
+  border-left:2px solid var(--accent);padding-left:12px;
+}
+.seal b{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--ink)}
+.seal span{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.hero-cta{width:auto;display:inline-flex;padding:14px 24px;margin-top:24px;font-size:14.5px}
+@media(min-width:620px){.hero-cta{padding:16px 30px;font-size:15px}}
+
+.counter-card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px 22px 18px;box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.counter-card::after{content:"";position:absolute;right:-40px;top:-40px;width:130px;height:130px;border-radius:50%;background:var(--accent-soft)}
+.counter-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.counter-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.counter-grid>div{display:flex;flex-direction:column;gap:2px}
+.counter-label{font-size:12px;color:var(--ink-soft);letter-spacing:.02em}
+.counter-grid b{font-size:clamp(30px,7vw,40px);font-weight:500;letter-spacing:-.04em;line-height:1.1}
+.counter-grid .unit{font-size:11px;color:var(--muted)}
+.counter-note{font-size:11.5px;line-height:1.65;color:var(--muted);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.counter-note b{color:var(--accent);font-weight:600}
+
+/* ============ panels ============ */
+.panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:24px;box-shadow:var(--shadow);
+}
+@media(min-width:760px){.panel{padding:28px 30px}}
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap;row-gap:6px}
+@media(max-width:560px){.panel-head{display:block}.panel-head .tag{display:inline-block;margin-top:7px}}
+.panel-head h2{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:-.02em;margin:0}
+.tag{font-size:10.5px;letter-spacing:.10em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.panel-note{font-size:12px;line-height:1.7;color:var(--muted);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.panel-note b{color:var(--ink-soft);font-weight:600}
+
+.section-gap{display:grid;gap:16px;margin-top:16px}
+@media(min-width:860px){.section-gap{grid-template-columns:1fr 1fr;gap:20px}}
+
+/* stat snapshot */
+.snapshot{padding:26px}
+.snapshot .panel-head{margin-bottom:6px}
+.snap-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line);margin-top:16px}
+@media(min-width:700px){.snap-grid{grid-template-columns:repeat(3,1fr)}}
+.snap{padding:18px 14px 16px 0;border-bottom:1px solid var(--line)}
+.snap:nth-child(2n){padding-left:16px;border-left:1px solid var(--line)}
+@media(min-width:700px){
+  .snap:nth-child(2n){padding-left:0;border-left:0}
+  .snap{padding-left:0}
+  .snap+.snap{padding-left:18px;border-left:1px solid var(--line)}
+  .snap:nth-child(4){border-left:0;padding-left:0}
+  .snap:nth-child(4) ~ .snap{border-top:0}
+}
+.snap .v{font-family:var(--mono);font-size:clamp(24px,6vw,32px);letter-spacing:-.04em;line-height:1.1;display:flex;align-items:baseline;gap:3px}
+.snap .v small{font-size:12px;font-weight:400;letter-spacing:0;color:var(--muted);font-family:var(--sans)}
+.snap .k{font-size:12px;color:var(--ink-soft);margin-top:6px;font-weight:600}
+.snap .n{font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px}
+.ind-table{display:grid;grid-template-columns:1fr;margin-top:10px;border-top:1px solid var(--line)}
+@media(min-width:720px){.ind-table{grid-template-columns:1fr 1fr;column-gap:30px}}
+.ind-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.ind-row .l{color:var(--muted);white-space:nowrap}
+.ind-row .v{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);text-align:right;line-height:1.5}
+.ind-row .v small{display:block;font-family:var(--sans);font-size:9.5px;color:var(--muted);font-weight:400}
+.snapshot-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:14px}
+
+/* distribution */
+.dist{display:flex;flex-direction:column;gap:14px}
+.dist-row{display:grid;grid-template-columns:92px 1fr 44px;gap:12px;align-items:center}
+.dist-name{font-size:13px;color:var(--ink-soft);white-space:nowrap}
+.dist-track{height:7px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.dist-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#c04a5e);transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.dist-row.sub .dist-fill{background:linear-gradient(90deg,var(--ink-soft),var(--muted));opacity:.55}
+.dist-row.sub .dist-name{color:var(--muted);font-size:12px;padding-left:8px}
+.dist-val{font-family:var(--mono);font-size:12px;text-align:right;color:var(--ink-soft)}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.qrows{display:flex;flex-direction:column;gap:0}
+.qrow{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.qrow:last-child{border-bottom:0}
+.qrow .q{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.qrow .bar{height:5px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.qrow .bar i{display:block;height:100%;background:var(--ink-soft);opacity:.45;border-radius:99px}
+.qrow .amt{font-family:var(--mono);font-size:12px;color:var(--ink-soft);white-space:nowrap}
+.qrow.hi .bar i{background:var(--accent);opacity:.75}
+.qrow.hi .q{color:var(--accent)}
+
+/* setup */
+.setup{padding:26px}
+.setup .panel-head{margin-bottom:4px}
+.setup-block{margin-top:20px}
+.setup-label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:620px){.opts{grid-template-columns:repeat(3,1fr)}}
+.opt{
+  position:relative;text-align:left;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:13px;padding:14px 15px;cursor:pointer;transition:.18s;min-height:74px;
+}
+.opt:hover{border-color:var(--line-2);transform:translateY(-1px)}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent) inset}
+.opt .t{font-family:var(--serif);font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+.opt .d{font-size:11.5px;line-height:1.55;color:var(--muted);margin-top:4px}
+.opt .check{position:absolute;right:12px;top:12px;width:16px;height:16px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font-size:9px;color:transparent}
+.opt[aria-checked="true"] .check{background:var(--accent);border-color:var(--accent);color:#fff}
+.speeds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.speed{
+  border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:11px 8px;
+  cursor:pointer;text-align:center;transition:.18s;
+}
+.speed b{display:block;font-size:13.5px;font-weight:600}
+.speed span{display:block;font-size:10.5px;color:var(--muted);margin-top:1px}
+.speed[aria-checked="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.speed[aria-checked="true"] span{color:var(--bg);opacity:.7}
+.btn-primary{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;margin-top:22px;padding:17px 20px;border:0;border-radius:14px;
+  background:var(--ink);color:var(--bg);font-weight:600;font-size:16px;letter-spacing:-.01em;
+  cursor:pointer;transition:.2s;box-shadow:var(--shadow);
+}
+.btn-primary:hover{background:var(--accent);box-shadow:0 16px 30px -18px var(--accent);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary .arrow{font-family:var(--mono);transition:transform .2s}
+.btn-primary:hover .arrow{transform:translateX(3px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 18px;border-radius:12px;border:1px solid var(--line-2);background:transparent;
+  color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;transition:.18s;
+}
+.btn-ghost:hover{background:var(--surface-2)}
+.setup-note{font-size:11.5px;line-height:1.65;color:var(--muted);margin:14px 0 0;text-align:center}
+.setup-note b{color:var(--accent);font-weight:600}
+
+/* how it works */
+.how{display:grid;gap:0;margin-top:6px}
+.how-item{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.how-item:last-child{border-bottom:0;padding-bottom:0}
+.how-item .n{font-family:var(--mono);font-size:11px;color:var(--accent);padding-top:2px}
+.how-item h3{font-size:14px;margin:0 0 4px;font-weight:600}
+.how-item p{font-size:12.5px;line-height:1.65;color:var(--muted);margin:0}
+.how-item p b{color:var(--ink-soft);font-weight:600}
+
+/* memorial */
+.mem-list{display:flex;flex-direction:column}
+.mem{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.mem:last-child{border-bottom:0;padding-bottom:0}
+.mem .yrs{font-family:var(--mono);font-size:11.5px;color:var(--muted);grid-column:1;letter-spacing:.02em}
+.mem .name{grid-column:1;font-family:var(--serif);font-size:14px;line-height:1.5}
+.mem .meta{grid-column:1;font-size:11.5px;color:var(--muted)}
+.mem .mem-side{grid-column:2;grid-row:1/4;align-self:center}
+.mem .replay{font-size:11.5px;color:var(--accent);border:1px solid var(--line);border-radius:99px;padding:5px 10px;background:transparent;cursor:pointer}
+.mem .replay:hover{border-color:var(--accent)}
+.mem-empty{font-size:12.5px;color:var(--muted);padding:6px 0}
+.candle{font-family:var(--mono);font-size:11px;color:var(--gold);white-space:nowrap}
+
+/* footer */
+.footer{margin:28px 0 0;padding:24px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:11px;line-height:1.8;color:var(--muted)}
+.footer strong{color:var(--ink-soft);font-weight:600}
+.footer .help{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.footer .help b{color:var(--accent)}
+.footer a{color:var(--ink-soft);border-bottom-color:var(--line-2)}
+
+/* ============ game screen ============ */
+#game{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);z-index:10}
+.game-head{
+  flex:0 0 auto;display:flex;align-items:center;gap:12px;
+  padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;
+  border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+.game-brand{font-family:var(--serif);font-size:13px;font-weight:600;white-space:nowrap}
+.game-brand span{display:block;font-family:var(--sans);font-size:9.5px;color:var(--muted);letter-spacing:.12em;font-weight:500}
+.game-age{margin-left:auto;display:flex;align-items:baseline;gap:7px}
+.game-age b{font-family:var(--mono);font-size:22px;font-weight:500;letter-spacing:-.03em}
+.game-age span{font-size:11px;color:var(--muted)}
+.stage-chip{font-size:10.5px;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--muted);white-space:nowrap}
+
+.game-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.stats-strip{flex:0 0 auto;padding:12px 16px 10px;border-bottom:1px solid var(--line);background:var(--surface)}
+#statMini{display:flex;gap:8px}
+.stat-mini{display:flex;flex-direction:column;flex:1;width:auto;margin-right:0;vertical-align:top}
+
+.stat-mini .row{display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;color:var(--muted)}
+.stat-mini .row b{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ink)}
+.stat-mini .track{height:3px;background:var(--surface-3);border-radius:99px;margin-top:5px;overflow:hidden}
+.stat-mini .track i{display:block;height:100%;border-radius:99px;background:var(--ink-soft);transition:width .6s ease,background .3s}
+.stat-mini[data-k="health"] .track i{background:var(--green)}
+.stat-mini[data-k="happiness"] .track i{background:var(--gold)}
+.stat-mini[data-k="knowledge"] .track i{background:var(--blue)}
+.stat-mini[data-k="relations"] .track i{background:var(--accent)}
+.money-line{display:flex;align-items:baseline;gap:8px;margin-top:10px;flex-wrap:wrap}
+.money-line .lab{font-size:10.5px;letter-spacing:.10em;color:var(--muted);text-transform:uppercase}
+.money-line b{font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:-.02em}
+.money-line .delta{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.money-line .delta.pos{color:var(--green)}
+.money-line .delta.neg{color:var(--accent)}
+
+.peer-strip{flex:0 0 auto;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface-2);scrollbar-width:none}
+.peer-strip::-webkit-scrollbar{display:none}
+.peer-mini{flex:0 0 auto;min-width:150px;max-width:200px;border:1px solid var(--line);border-radius:11px;padding:8px 10px;background:var(--surface)}
+.peer-mini .p{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.peer-mini .s{font-size:11px;line-height:1.45;margin-top:3px;color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.peer-mini.dead{opacity:.55}
+
+.feed-wrap{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:18px 16px calc(112px + env(safe-area-inset-bottom))}
+.feed{max-width:720px;margin:0 auto}
+.entry{position:relative;padding:0 0 20px 24px;border-left:1px solid var(--line);margin-left:5px;animation:rise .35s ease both}
+.entry:last-child{border-left-color:transparent;padding-bottom:4px}
+.entry::before{content:"";position:absolute;left:-4px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--line-2);border:1px solid var(--bg)}
+.entry.key::before{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.entry.world::before{background:var(--gold)}
+.entry.peer::before{background:var(--blue)}
+.entry.birth::before{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.entry.death::before{background:var(--ink);box-shadow:0 0 0 3px var(--line)}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.entry-age{font-family:var(--mono);font-size:10px;letter-spacing:.10em;color:var(--muted);margin-bottom:3px;display:flex;gap:8px;align-items:center}
+.entry-age .yr{opacity:.75}
+.entry-title{font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0 0 4px;line-height:1.4}
+.entry.birth .entry-title,.entry.death .entry-title{font-size:20px}
+.entry-text{font-size:13.5px;line-height:1.72;color:var(--ink-soft);margin:0}
+.entry-choice{margin-top:7px;font-size:12.5px;color:var(--accent);line-height:1.55}
+.entry-choice b{font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{font-size:10px;line-height:1.4;padding:2px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip.up{color:var(--green);border-color:var(--green-soft);background:var(--green-soft)}
+.chip.down{color:var(--accent);border-color:var(--accent-soft);background:var(--accent-soft)}
+.chip.money{color:var(--gold);border-color:var(--line)}
+.entry-quiet{font-size:13px;color:var(--muted);font-style:italic;line-height:1.7;margin:0}
+
+/* peers panel (desktop) */
+.side{display:none}
+@media(min-width:980px){
+  .game-body{display:grid;grid-template-columns:270px minmax(0,1fr) 270px;overflow:hidden}
+  .stats-strip{display:none}
+  .peer-strip{display:none}
+  .side{display:flex;flex-direction:column;gap:0;overflow-y:auto;border-right:1px solid var(--line);padding:22px 20px;background:var(--surface)}
+  .side.right{border-right:0;border-left:1px solid var(--line)}
+  .feed-wrap{padding:26px 32px 120px}
+  .side-title{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  .stat-full{margin-bottom:16px}
+  .stat-full .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--ink-soft)}
+  .stat-full .lab b{font-family:var(--mono);font-size:14px;font-weight:500;color:var(--ink)}
+  .stat-full .track{height:5px;background:var(--surface-3);border-radius:99px;margin-top:6px;overflow:hidden}
+  .stat-full .track i{display:block;height:100%;border-radius:99px;transition:width .6s,background .3s}
+  .stat-full[data-k="health"] .track i{background:var(--green)}
+  .stat-full[data-k="happiness"] .track i{background:var(--gold)}
+  .stat-full[data-k="knowledge"] .track i{background:var(--blue)}
+  .stat-full[data-k="relations"] .track i{background:var(--accent)}
+  .side-money{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
+  .side-money .big{font-family:var(--mono);font-size:21px;letter-spacing:-.03em;margin:4px 0 2px}
+  .side-money .sub{font-size:10.5px;color:var(--muted);line-height:1.6}
+  .side-facts{border-top:1px solid var(--line);margin-top:16px;padding-top:14px;display:flex;flex-direction:column;gap:8px}
+  .fact{display:flex;justify-content:space-between;gap:10px;font-size:11.5px}
+  .fact span{color:var(--muted)}
+  .fact b{font-weight:500;text-align:right}
+  .peer-full{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;background:var(--surface-2)}
+  .peer-full .p{font-size:10px;color:var(--muted)}
+  .peer-full .s{font-size:11.5px;line-height:1.55;margin-top:3px;color:var(--ink-soft)}
+  .peer-full.dead{opacity:.5}
+}
+
+/* controls */
+.controls{
+  position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:center;gap:8px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--surface) 92%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+}
+@media(min-width:980px){
+  .controls{left:50%;right:auto;bottom:22px;transform:translateX(-50%);width:auto;border:1px solid var(--line);border-radius:99px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg)}
+}
+.ctl-btn{
+  height:42px;min-width:42px;padding:0 12px;border-radius:99px;border:1px solid var(--line);
+  background:var(--surface);display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-size:12.5px;font-weight:600;cursor:pointer;transition:.16s;white-space:nowrap;
+}
+.ctl-btn:hover{background:var(--surface-2)}
+.ctl-btn:active{transform:scale(.97)}
+.ctl-btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl-btn.primary{width:46px;padding:0;font-size:15px}
+.speed-group{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--surface)}
+.speed-group button{height:40px;padding:0 11px;border:0;background:transparent;font-family:var(--mono);font-size:11.5px;color:var(--muted);cursor:pointer}
+.speed-group button.on{background:var(--ink);color:var(--bg)}
+.ctl-spacer{flex:1}
+@media(min-width:980px){.ctl-spacer{display:none}}
+
+/* ============ overlays ============ */
+.overlay{
+  position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(15,20,28,.48);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  padding:0;animation:fade .2s ease both;
+}
+@media(min-width:700px){.overlay{align-items:center;padding:24px}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{
+  width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;
+  background:var(--surface);border:1px solid var(--line);border-radius:22px 22px 0 0;
+  padding:24px 22px calc(24px + env(safe-area-inset-bottom));box-shadow:var(--shadow-lg);
+  animation:sheet .28s cubic-bezier(.2,.8,.2,1) both;
+}
+@media(min-width:700px){.sheet{border-radius:22px;padding:28px}}
+@keyframes sheet{from{opacity:0;transform:translateY(18px) scale(.99)}to{opacity:1;transform:none}}
+.sheet-meta{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--muted);margin-bottom:10px}
+.sheet-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--muted)}
+.sheet-title{font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.35;margin:0 0 10px}
+.sheet-text{font-size:14.5px;line-height:1.78;color:var(--ink-soft);margin:0 0 18px;white-space:pre-line}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{
+  display:flex;flex-direction:column;gap:3px;text-align:left;width:100%;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;
+  padding:13px 15px;cursor:pointer;transition:.16s;
+}
+.choice:hover{border-color:var(--accent);background:var(--accent-soft)}
+.choice:active{transform:scale(.995)}
+.choice .t{font-size:14.5px;font-weight:600;line-height:1.5;display:flex;gap:8px}
+.choice .t .idx{font-family:var(--mono);font-size:10.5px;color:var(--muted);padding-top:3px}
+.choice .e{font-size:11px;color:var(--muted);padding-left:22px;letter-spacing:.01em}
+.choice .e i{font-style:normal}
+.choice .e i.up{color:var(--green)}
+.choice .e i.down{color:var(--accent)}
+.sheet-foot{font-size:11px;color:var(--muted);margin:16px 0 0;text-align:center}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet-head h2{font-family:var(--serif);font-size:20px;margin:0;font-weight:600}
+.card-sheet{max-width:520px}
+#cardImg{width:100%;display:block;border-radius:14px;border:1px solid var(--line);background:var(--surface-2)}
+.card-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.card-actions .btn-primary{margin-top:0;padding:14px}
+textarea#shareText{
+  width:100%;min-height:260px;resize:vertical;user-select:text;-webkit-user-select:text;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface-2);color:var(--ink);padding:14px;font-family:var(--sans);
+  font-size:13px;line-height:1.7;
+}
+.toast{
+  position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,10px);
+  background:var(--ink);color:var(--bg);border-radius:99px;padding:9px 16px;font-size:12.5px;
+  z-index:120;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;max-width:86vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ report ============ */
+#report{position:fixed;inset:0;z-index:40;overflow-y:auto;background:var(--bg)}
+.report-wrap{width:min(760px,100%);margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 20px calc(60px + env(safe-area-inset-bottom))}
+@media(min-width:760px){.report-wrap{padding:36px 32px 80px}}
+.report-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.report-hero{border-bottom:1px solid var(--line-2);padding-bottom:24px;margin-bottom:26px}
+.report-years{font-family:var(--mono);font-size:clamp(30px,8.5vw,46px);letter-spacing:-.05em;line-height:1.05;margin:8px 0 6px}
+.report-years small{font-size:14px;letter-spacing:0;color:var(--muted);margin-left:8px}
+.epithet{font-family:var(--serif);font-size:clamp(22px,5.6vw,32px);line-height:1.45;font-weight:600;margin:16px 0 10px;letter-spacing:-.02em;word-break:keep-all;text-wrap:balance}
+.epithet .q{color:var(--accent)}
+.report-sub{font-size:12.5px;color:var(--muted);margin:0;line-height:1.7}
+.report-summary{font-size:14px;line-height:1.85;color:var(--ink-soft);margin:18px 0 0}
+.report-summary b{color:var(--ink);font-weight:600}
+.report-sec{margin-top:28px}
+.report-sec h3{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:600}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:600px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
+.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:13px 14px}
+.stat-card .k{font-size:11px;color:var(--muted)}
+.stat-card .v{font-family:var(--mono);font-size:24px;letter-spacing:-.03em;margin:2px 0 6px}
+.stat-card .track{height:4px;background:var(--surface-3);border-radius:99px;overflow:hidden}
+.stat-card .track i{display:block;height:100%;border-radius:99px}
+.stat-card[data-k="health"] .track i{background:var(--green)}
+.stat-card[data-k="happiness"] .track i{background:var(--gold)}
+.stat-card[data-k="knowledge"] .track i{background:var(--blue)}
+.stat-card[data-k="relations"] .track i{background:var(--accent)}
+.money-card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.money-card .lab{font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted)}
+.money-card .big{font-family:var(--mono);font-size:26px;letter-spacing:-.03em;margin-top:2px}
+.money-card .sub{font-size:11.5px;color:var(--muted);line-height:1.6;text-align:right}
+.timeline{display:flex;flex-direction:column;border-left:1px solid var(--line);margin-left:6px}
+.tl-item{position:relative;padding:0 0 16px 22px}
+.tl-item::before{content:"";position:absolute;left:-4px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.tl-item .a{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em}
+.tl-item .t{font-family:var(--serif);font-size:15px;line-height:1.5;margin-top:2px}
+.tl-item .d{font-size:12px;color:var(--muted);line-height:1.6;margin-top:2px}
+.compare{width:100%;border-collapse:collapse;font-size:12.5px}
+.compare th{font-size:10px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:600;padding:0 8px 8px 0;border-bottom:1px solid var(--line-2)}
+.compare td{padding:9px 8px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.compare td:first-child{color:var(--muted);white-space:nowrap}
+.compare td.you{font-weight:600;color:var(--ink)}
+.compare td.real{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);white-space:nowrap}
+.peers-final{display:flex;flex-direction:column;gap:8px}
+.pf{display:grid;grid-template-columns:1fr auto;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.pf .p{font-size:10.5px;color:var(--muted)}
+.pf .s{font-size:12.5px;line-height:1.55;margin-top:2px}
+.pf .age{font-family:var(--mono);font-size:12px;color:var(--ink-soft);align-self:center;white-space:nowrap}
+.report-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
+@media(min-width:600px){.report-actions{grid-template-columns:repeat(4,1fr)}}
+.report-actions .btn-primary{margin:0;padding:14px 8px;font-size:13.5px}
+.report-actions .btn-ghost{justify-content:center;padding:14px 8px;font-size:13.5px}
+.report-note{font-size:11px;line-height:1.7;color:var(--muted);margin:18px 0 0;text-align:center}
+.report-note b{color:var(--ink-soft)}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<div id="app">
+  <section id="start" class="screen">
+    <header class="topbar">
+      <a class="hub-back" href="https://bykosh.com/"><span aria-hidden="true">←</span> bykosh<span class="hub-tld">.com</span></a>
+      <div class="brand"><span class="brand-dot"></span>5천만 분의 1 <small>KOREA</small></div>
+      <button id="themeBtn" class="icon-btn" aria-label="밝기 전환" title="밝기 전환">◐</button>
+    </header>
+
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker">대한민국 리얼 인생 시뮬레이터</p>
+          <h1 class="hero-title">5천만<br><em>분의 1</em></h1>
+          <p class="lede">지금 이 순간에도 대한민국에서 한 시간에 서른 명 가까이 태어납니다. 그중 한 명이 되어, 단 한 번뿐인 삶을 끝까지 살아봅니다. <b>어디서, 누구의 아이로 태어날지는 고를 수 없습니다.</b></p>
+          <p class="fine">출생 지역·가구 소득·성별 기대수명·진학률·주거 형태·사망 원인까지, 실제 공개 통계를 바탕으로 계산합니다. 15세 이상에게 맞춘 시뮬레이션이며, 죽음과 질병은 장면을 그리지 않고 기록으로만 남깁니다.</p>
+          <div class="seal"><b>1 / 50,000,000</b><span>당신이 태어난 그 자리</span></div>
+          <button id="heroStart" class="btn-primary hero-cta" type="button">태어나기 <span class="arrow">→</span></button>
+        </div>
+
+        <aside class="counter-card" aria-label="오늘의 대한민국 출생·사망">
+          <div class="counter-head"><span>오늘, 대한민국</span><span id="todayLabel" class="mono">—</span></div>
+          <div class="counter-grid">
+            <div>
+              <span class="counter-label">태어난 아이</span>
+              <b id="cntBirth" class="mono">0</b>
+              <span class="unit">명</span>
+            </div>
+            <div>
+              <span class="counter-label">세상을 떠난 사람</span>
+              <b id="cntDeath" class="mono">0</b>
+              <span class="unit">명</span>
+            </div>
+          </div>
+          <p class="counter-note">하루 약 <b>653명</b>이 태어나고, 약 <b>982명</b>이 떠납니다. 2024년 출생 23만 8,300명·사망 35만 8,569명을 하루로 나눈 어림값입니다.</p>
+        </aside>
+      </section>
+
+      <section class="panel setup" id="setup" style="margin-top:16px" aria-labelledby="setupTitle">
+        <div class="panel-head"><h2 id="setupTitle">이번 생의 조건</h2><span class="tag">태어나기 전</span></div>
+        <div class="setup-block">
+          <span class="setup-label">태어날 시대</span>
+          <div class="opts" id="eraOpts" role="radiogroup" aria-label="태어날 시대"></div>
+        </div>
+        <div class="setup-block">
+          <span class="setup-label">한 생의 길이</span>
+          <div class="speeds" id="speedOpts" role="radiogroup" aria-label="한 생의 길이"></div>
+        </div>
+        <button id="startBtn" class="btn-primary" type="button">태어나기 <span class="arrow">→</span></button>
+        <p class="setup-note">사는 동안 일시정지와 배속이 됩니다. 결정이 번거로우면 <b>자동 결정</b>을 켜고 지켜봐도 됩니다.</p>
+      </section>
+
+      <section class="panel snapshot" aria-labelledby="snapTitle">
+        <div class="panel-head">
+          <h2 id="snapTitle">지금 대한민국에서 태어난다면</h2>
+          <span class="tag">실제 통계 요약</span>
+        </div>
+        <p class="panel-note" style="border:0;padding:0;margin:0">태어나는 순간 이미 정해져 있는 것들과, 살아가며 마주치는 확률들입니다.</p>
+        <div class="snap-grid" id="snapGrid"></div>
+        <div class="ind-table" id="indTable"></div>
+        <p class="snapshot-foot">
+          <span>출처: 통계청 인구동향조사·생명표·사망원인통계·가계금융복지조사, 교육부·한국교육개발원, KB금융 1인가구 보고서</span>
+          <span>2023~2024년 기준</span>
+        </p>
+      </section>
+
+      <div class="section-gap">
+        <section class="panel" aria-labelledby="distTitle">
+          <div class="panel-head"><h2 id="distTitle">어디서 태어날까</h2><span class="tag">2024년 출생아 기준</span></div>
+          <div id="distBars" class="dist"></div>
+          <p class="panel-note">2024년 출생아의 시도별 분포를 다섯 권역으로 묶었습니다. <b>수도권 53.7%</b>, 영남 21.7%, 충청 11.6%, 호남 8.8%, 강원·제주 4.1%. 인구 비중으로는 수도권이 약 50%입니다. 지역은 학군·집값·일자리의 출발선을 바꿉니다.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="qTitle">
+          <div class="panel-head"><h2 id="qTitle">어떤 집에서 태어날까</h2><span class="tag">가구소득 5분위</span></div>
+          <div id="qRows" class="qrows"></div>
+          <p class="panel-note">소득 5분위는 가구를 소득순으로 다섯 등분한 것입니다. 각 집단이 정확히 20%씩입니다. <b>1분위와 5분위의 소득 차이는 5.7배</b>이고, 형편은 사교육·진학·첫 직장의 선택지를 바꿉니다.</p>
+        </section>
+      </div>
+
+
+
+      <section class="panel" style="margin-top:16px" aria-labelledby="howTitle">
+        <div class="panel-head"><h2 id="howTitle">이 게임이 따르는 것</h2><span class="tag">투명하게</span></div>
+        <div class="how">
+          <div class="how-item"><span class="n">01</span><div><h3>출생은 실제 분포에서</h3><p>지역별 출생아 비중, 소득 5분위, 출생 성비(남아 51.2%)를 그대로 확률로 씁니다. 강남에서 태어날 확률은 약 <b>2.9%</b>, 경기·인천은 <b>36.9%</b>입니다.</p></div></div>
+          <div class="how-item"><span class="n">02</span><div><h3>삶은 통계와 선택 사이에서</h3><p>대학 진학률 73.6%, 청년 고용률 46.1%, 1인가구 월세 45.1% 같은 실제 비율이 선택지의 열림과 막힘에 반영됩니다. 같은 선택도 형편과 지역에 따라 결과가 달라집니다.</p></div></div>
+          <div class="how-item"><span class="n">03</span><div><h3>죽음은 생명표와 사인 통계로</h3><p>성별 기대수명(남 80.6·여 86.4세)과 연령별 사망 확률, 연령대별 사망 원인 비중(암·심장·뇌혈관·폐렴·사고)을 따릅니다. 건강과 선택이 남은 시간을 조금씩 바꿉니다.</p></div></div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:16px" aria-labelledby="memTitle">
+        <div class="panel-head"><h2 id="memTitle">전생 기록 · 추모관</h2><span class="tag">이 브라우저에만</span></div>
+        <p class="panel-note" style="border:0;padding:0;margin:0 0 6px">먼저 살아간 삶 세 개와, 당신이 살아 낸 삶이 남습니다.</p>
+        <div id="memorialList" class="mem-list"></div>
+        <p class="panel-note">기록은 이 브라우저의 이 기기에만 저장됩니다. 지운 삶은 되돌릴 수 없어요.</p>
+      </section>
+
+      <footer class="footer">
+        <strong>5천만 분의 1</strong>은 실제 전생이나 미래를 알려 주지 않습니다. 통계로 만든 하나의 가능성일 뿐입니다.<br>
+        통계 출처: 통계청 「2024년 출생·사망통계(잠정)」, 「2023년 생명표」, 「2024년 사망원인통계」, 「2024년 가계금융복지조사」, 「2024년 혼인·이혼통계」, 「2024 통계로 보는 1인가구」, 교육부·한국교육개발원 「2024년 교육통계」, KB금융지주경영연구소 「2024 한국 1인가구 보고서」. 게임의 임금·집값·생활비는 2026년 현재가를 단순화한 가정입니다. 원자료는 <a href="https://kosis.kr" target="_blank" rel="noopener">국가통계포털(kosis.kr)</a>에서 확인할 수 있습니다.
+        <div class="help">힘든 마음이 들면 혼자 견디지 않아도 됩니다. <b>자살예방상담 109</b>, 정신건강상담 <b>1577-0199</b>, 청소년상담 <b>1388</b>.</div>
+        <p style="margin:12px 0 0">© 2026 5천만 분의 1 · <a href="https://bykosh.com/" target="_blank" rel="noopener">bykosh.com</a>에서 배포 · <a href="/privacy.html">개인정보처리방침</a></p>
+      </footer>
+    </main>
+  </section>
+
+  <section id="game" class="screen" hidden>
+    <header class="game-head">
+      <div class="game-brand">5천만 분의 1<span>대한민국 인생 시뮬레이터</span></div>
+      <div class="game-age"><b id="ageNum">0</b><span>세</span><span class="mono" id="yearNum" style="color:var(--muted);font-size:11px"></span></div>
+      <span class="stage-chip" id="stageChip">유년기</span>
+      <button class="icon-btn" id="gameTheme" aria-label="밝기 전환" style="margin-left:4px">◐</button>
+    </header>
+
+    <div class="game-body">
+      <aside class="side left" aria-label="인생 상태">
+        <p class="side-title">인생 상태</p>
+        <div id="statFull"></div>
+        <div class="side-money">
+          <div class="lab" style="font-size:10.5px;letter-spacing:.10em;color:var(--muted);text-transform:uppercase">순자산</div>
+          <div class="big mono" id="netFull">0원</div>
+          <div class="sub" id="netSub">자산 0 · 빚 0</div>
+        </div>
+        <div class="side-facts" id="sideFacts"></div>
+      </aside>
+
+      <div class="stats-strip" aria-label="인생 상태">
+        <div id="statMini"></div>
+        <div class="money-line">
+          <span class="lab">순자산</span>
+          <b id="netMini">0원</b>
+          <span class="delta" id="netDelta"></span>
+        </div>
+      </div>
+
+      <div class="peer-strip" id="peerStrip" aria-label="같은 순간 태어난 사람들"></div>
+
+      <div class="feed-wrap" id="feedWrap">
+        <div class="feed" id="feed"></div>
+      </div>
+
+      <aside class="side right" aria-label="같은 순간 태어난 사람들">
+        <p class="side-title">같은 순간 태어난 사람들</p>
+        <div id="peerFull"></div>
+        <div class="side-facts" id="birthFacts" style="border-top:1px solid var(--line);margin-top:18px"></div>
+      </aside>
+    </div>
+
+    <div class="controls" role="group" aria-label="진행 조절">
+      <button class="ctl-btn primary" id="pauseBtn" aria-label="일시정지" title="일시정지">II</button>
+      <div class="speed-group" aria-label="배속">
+        <button data-mult="1" class="on">1x</button>
+        <button data-mult="2">2x</button>
+        <button data-mult="4">4x</button>
+      </div>
+      <button class="ctl-btn" id="autoBtn" aria-pressed="false">자동 결정</button>
+      <span class="ctl-spacer"></span>
+      <button class="ctl-btn" id="quitBtn" aria-label="그만두기" title="그만두기">그만두기</button>
+    </div>
+  </section>
+
+  <section id="report" class="screen" hidden>
+    <div class="report-wrap">
+      <div class="report-top">
+        <div class="brand"><span class="brand-dot"></span>삶의 기록</div>
+        <div style="display:flex;gap:8px">
+          <button id="repTheme" class="icon-btn" aria-label="밝기 전환">◐</button>
+          <button id="repClose" class="icon-btn" aria-label="닫기">×</button>
+        </div>
+      </div>
+      <div id="repBody"></div>
+    </div>
+  </section>
+</div>
+
+<div id="eventOverlay" class="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="evTitle">
+    <div class="sheet-meta"><span id="evAge"></span><span class="dot"></span><span id="evStage"></span></div>
+    <h2 class="sheet-title" id="evTitle"></h2>
+    <p class="sheet-text" id="evText"></p>
+    <div class="choices" id="evChoices"></div>
+    <p class="sheet-foot" id="evFoot">선택하면 삶이 이어집니다.</p>
+  </div>
+</div>
+
+<div id="cardOverlay" class="overlay" hidden>
+  <div class="sheet card-sheet" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <div class="sheet-head"><h2 id="cardTitle">결과 카드</h2><button class="icon-btn" id="cardClose" aria-label="닫기">×</button></div>
+    <img id="cardImg" alt="인생 결과 카드 이미지">
+    <div class="card-actions">
+      <a id="cardDownload" class="btn-primary" download="5천만분의1-인생카드.png">이미지 저장</a>
+      <button class="btn-ghost" id="cardToText">텍스트로 공유</button>
+    </div>
+    <p class="sheet-foot">이미지를 길게 눌러 저장해도 됩니다. 스레드·카톡에 붙여 넣어 보세요.</p>
+  </div>
+</div>
+
+<div id="textOverlay" class="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="textTitle">
+    <div class="sheet-head"><h2 id="textTitle">공유 문구</h2><button class="icon-btn" id="textClose" aria-label="닫기">×</button></div>
+    <textarea id="shareText" readonly aria-label="공유 문구"></textarea>
+    <button id="copyBtn" class="btn-primary" type="button">복사하기</button>
+    <p class="sheet-foot">스레드·카톡에 그대로 붙여 넣으면 됩니다. 자동 복사가 안 되면 아래 글을 <b>길게 눌러</b> 직접 복사해 주세요.</p>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* =========================================================
+   5천만 분의 1 · 데이터
+   실제 공개 통계(2023~2024)를 게임 확률로 단순화했습니다.
+   ========================================================= */
+
+const ERA_LIST = [
+  {
+    id: 'now', label: '지금 한국', yearLabel: '2026',
+    birth: 2026, lifeM: 80.6, lifeF: 86.4,
+    income: 1.0, house: 1.0, future: false,
+    desc: '지금의 통계가 끝까지 이어집니다. 저출생·고령화, 수도권 집중, 집값과 전세의 시대.'
+  },
+  {
+    id: 'm90', label: '1990년대생', yearLabel: '1993',
+    birth: 1993, lifeM: 79.4, lifeF: 85.2,
+    income: 0.94, house: 0.94, future: false,
+    desc: 'IMF와 2008년 금융위기, 지금의 집값을 지나온 세대. 그때의 통계로 살아갑니다.'
+  },
+  {
+    id: 'f50', label: '2050년 미래', yearLabel: '2050',
+    birth: 2050, lifeM: 86.0, lifeF: 91.5,
+    income: 1.16, house: 1.32, future: true,
+    desc: '인구 절벽과 기후위기, AI가 일상을 바꾼 세계. UN 등의 전망을 단순화했습니다.'
+  }
+];
+
+const REGIONS = [
+  { id:'gangnam', name:'서울 강남', group:'수도권', w:2.9, edu:14, income:14, housing:3.0,
+    living:100, rent:95, price:190000, tone:'학군과 자산이 모인 곳' },
+  { id:'seoul', name:'서울 비강남', group:'수도권', w:14.0, edu:8, income:5, housing:2.2,
+    living:86, rent:76, price:98000, tone:'일자리와 문화가 가까운 곳' },
+  { id:'gyeonggi', name:'경기·인천', group:'수도권', w:36.9, edu:3, income:0, housing:1.5,
+    living:78, rent:60, price:63000, tone:'가장 많은 아이가 태어나는 곳' },
+  { id:'busan', name:'부산·대구·울산', group:'영남', w:11.9, edu:2, income:-1, housing:1.0,
+    living:70, rent:48, price:43000, tone:'바다와 산업의 도시' },
+  { id:'gyeongnam', name:'경북·경남', group:'영남', w:9.8, edu:-2, income:-2, housing:0.72,
+    living:62, rent:36, price:32000, tone:'조용한 산업 단지와 농촌' },
+  { id:'chungcheong', name:'충청', group:'충청', w:11.6, edu:1, income:-1, housing:0.8,
+    living:65, rent:38, price:31000, tone:'서울과 지방 사이' },
+  { id:'honam', name:'호남', group:'호남', w:8.8, edu:0, income:-2, housing:0.66,
+    living:60, rent:33, price:27000, tone:'넓은 들과 작은 도시' },
+  { id:'gangwon', name:'강원·제주', group:'강원·제주', w:4.1, edu:0, income:-2, housing:0.82,
+    living:68, rent:42, price:34000, tone:'산과 바다, 관광의 땅' }
+];
+
+const DIST_GROUPS = [
+  { name:'수도권', pct:53.7, subs:[
+    { name:'서울 강남', pct:2.9 }, { name:'서울 비강남', pct:14.0 }, { name:'경기·인천', pct:36.9 }
+  ]},
+  { name:'영남', pct:21.7, subs:[
+    { name:'부산·대구·울산', pct:11.9 }, { name:'경북·경남', pct:9.8 }
+  ]},
+  { name:'충청', pct:11.6, subs:[] },
+  { name:'호남', pct:8.8, subs:[] },
+  { name:'강원·제주', pct:4.1, subs:[] }
+];
+
+const QUINTILES = [
+  { q:1, income:194, desc:'월 소득 194만 원 안팎. 월세와 생활비로 달마다 빠듯한 집.' },
+  { q:2, income:340, desc:'월 소득 340만 원 안팎. 맞벌이를 해야 겨우 맞는 집.' },
+  { q:3, income:508, desc:'월 소득 508만 원 안팎. 평범한 중산층의 집.' },
+  { q:4, income:703, desc:'월 소득 703만 원 안팎. 학원과 여행을 고민할 수 있는 집.' },
+  { q:5, income:1102, desc:'월 소득 1,102만 원 안팎. 자산과 교육에 여유가 있는 집.' }
+];
+
+const TALENTS = [
+  { id:'study', name:'공부머리', desc:'책을 펴면 남들보다 조금 빨리 이해한다.', stats:{ knowledge:12, happiness:-1 } },
+  { id:'body', name:'운동신경', desc:'달리기만 해도 몸이 먼저 반응한다.', stats:{ health:10, relations:2 } },
+  { id:'talk', name:'말솜씨', desc:'낯선 사람과도 금세 이야기를 만든다.', stats:{ relations:10, happiness:2 } },
+  { id:'art', name:'그림 솜씨', desc:'손끝으로 무언가를 만드는 일이 좋다.', stats:{ happiness:8, knowledge:2 } },
+  { id:'music', name:'음악적 감각', desc:'소리를 기억하고 흥얼거린다.', stats:{ happiness:6, relations:3 } },
+  { id:'hand', name:'손재주', desc:'고장 난 것을 뜯어 고치는 데 두려움이 없다.', stats:{ knowledge:5, health:2 } },
+  { id:'grit', name:'끈기', desc:'한번 잡은 일을 쉽게 놓지 않는다.', stats:{ health:3, knowledge:3, happiness:2 } },
+  { id:'face', name:'잘생긴 얼굴', desc:'사람들이 먼저 말을 건다.', stats:{ relations:8, happiness:2 } },
+  { id:'empathy', name:'공감 능력', desc:'남의 서러움을 알아챈다.', stats:{ relations:9, happiness:1 } },
+  { id:'lead', name:'리더십', desc:'여럿이 모이면 앞에 서게 된다.', stats:{ relations:6, knowledge:3 } },
+  { id:'focus', name:'집중력', desc:'한 가지에 오래 몰두할 수 있다.', stats:{ knowledge:8, health:-1 } },
+  { id:'luck', name:'강한 운', desc:'위기에서 한 번씩 빠져나온다.', stats:{ happiness:4 }, luck:1 }
+];
+
+const JOBS = {
+  '대기업':      { salary:5700, growth:0.026, stress:0.35, label:'대기업 사원' },
+  '공무원':      { salary:3700, growth:0.022, stress:0.12, label:'공무원' },
+  '전문직':      { salary:7200, growth:0.030, stress:0.38, label:'전문직' },
+  '중소기업':    { salary:3100, growth:0.018, stress:0.28, label:'중소기업 사원' },
+  '스타트업':    { salary:4000, growth:0.030, stress:0.46, label:'스타트업 직원' },
+  '프리랜서':    { salary:2800, growth:0.020, stress:0.30, label:'프리랜서' },
+  '생산직':      { salary:3500, growth:0.018, stress:0.34, label:'생산직' },
+  '고졸취업':    { salary:2900, growth:0.016, stress:0.30, label:'고졸 취업자' },
+  '아르바이트':  { salary:1900, growth:0.010, stress:0.20, label:'아르바이트' },
+  '자영업':      { salary:3300, growth:0.020, stress:0.42, label:'자영업자' },
+  '무직':        { salary:0, growth:0, stress:0, label:'무직' }
+};
+
+const SNAPSHOT = [
+  { v:'83.5', u:'세', k:'기대수명 (전체)', n:'남 80.6 · 여 86.4세 (2023 생명표)' },
+  { v:'0.75', u:'명', k:'합계출산율', n:'2024년, 9년 만에 반등' },
+  { v:'73.6', u:'%', k:'대학 진학률', n:'고졸자 기준, 남 70.7 · 여 76.7 (2024)' },
+  { v:'46.1', u:'%', k:'청년 고용률', n:'15~29세 (2024)' },
+  { v:'45.1', u:'%', k:'1인가구 월세 거주', n:'전세 30.0 · 자가 21.8 (2024)' },
+  { v:'24.8', u:'%', k:'사망 원인 1위, 암', n:'심장 9.4 · 폐렴 8.4 · 뇌혈관 6.9 (2024)' }
+];
+
+const INDICATORS = [
+  ['출생아 수', '23만 8,300명', '2024년, 9년 만에 반등'],
+  ['사망자 수', '35만 8,569명', '2024년, 80세 이상 54.1%'],
+  ['혼인', '22만 2,000건', '조혼인율 4.4건, 2024'],
+  ['1인가구', '35.5%', '782만 9천 가구, 2023'],
+  ['가구 평균 순자산', '4억 4,894만원', '2024년 3월 기준'],
+  ['소득 5분위 배율', '5.72배', '2023년'],
+  ['3대 사망원인', '42.6%', '암·심장·폐렴, 2024'],
+  ['80세 이상 사망 비중', '54.1%', '10년 전보다 15.3%p 증가']
+];
+
+const MEMORIAL_SEED = [
+  { id:'seed1', y1:1958, y2:2024, age:66, region:'충남 예산', q:'2분위',
+    title:'분필 가루 묻은 손으로 마흔 해를 가르친 사람',
+    line:'시골 초등학교 교사로 38년. 제자들을 마을에 남겨 두고 떠났다.', seed:true },
+  { id:'seed2', y1:1987, y2:2063, age:76, region:'서울 비강남', q:'4분위',
+    title:'새벽 시장의 불을 켜던 사람',
+    line:'작은 식당을 30년 운영하며 두 아이를 키웠다. 마지막까지 단골을 기억했다.', seed:true },
+  { id:'seed3', y1:2001, y2:2084, age:83, region:'부산', q:'1분위',
+    title:'끝까지 웃음을 잃지 않은 사람',
+    line:'고졸 취업으로 시작해 한 회사에서 마흔 해를 일했다. 퇴직금으로 작은 집을 샀다.', seed:true }
+];
+
+/* ---------- 시대의 장면 (선택 없이 지나가는 기록) ---------- */
+const WORLDS = {
+  now: [
+    { at:4,  title:'2030 · AI 교실', text:'초등학교 교실에 AI 학습 도우미가 들어왔다. 아이들은 사람 선생님과 화면 사이를 오갔다.' },
+    { at:14, title:'2040 · 긴 여름', text:'여름 폭염 일수가 해마다 늘었다. 에어컨 없는 교실은 오후 수업을 멈췄다.' },
+    { at:24, title:'2050 · 수도권', text:'수도권 인구가 전체의 절반을 넘어섰다. 지방의 학교는 하나둘 문을 닫았다.' },
+    { at:34, title:'2060 · 인구 절벽', text:'생산가능인구가 처음으로 2천만 명 아래로 내려갔다. 연금 개혁이 다시 이야기되었다.' },
+    { at:54, title:'2080 · 세 번째 연금 개혁', text:'국민연금 개혁이 세 번째로 이뤄졌다. 은퇴 나이는 다시 뒤로 밀렸다.' }
+  ],
+  m90: [
+    { at:4,  title:'1997 · IMF', text:'IMF 구제금융을 받았다는 뉴스가 텔레비전에 나왔다. 아버지의 월급이 반으로 줄었다.', fx:{ happiness:-4 } },
+    { at:15, title:'2008 · 금융위기', text:'졸업생들의 채용이 얼어붙었다. 신문마다 구조조정 기사가 실렸다.', fx:{ happiness:-3 } },
+    { at:27, title:'2020 · 코로나19', text:'거리 두기가 일상이 되었다. 약속은 취소되고, 수업은 화면으로 옮겨 갔다.', fx:{ happiness:-3, relations:-3 } },
+    { at:33, title:'2026 · 집값', text:'서울 아파트 값이 다시 최고치를 썼다. 뉴스에는 영끌과 패닉바잉이 오갔다.' },
+    { at:47, title:'2040 · 지방 소멸', text:'지방 소멸이 뉴스의 고정 코너가 되었다. 고향의 초등학교가 폐교했다.', fx:{ happiness:-2 } }
+  ],
+  f50: [
+    { at:10, title:'2060 · 폭염', text:'여름철 폭염이 두 달을 넘겼다. 학교는 오후 수업을 줄이고 아침에 등교했다.' },
+    { at:20, title:'2070 · AI 사무실', text:'AI가 사무직의 절반을 대신했다. 사람은 기계가 못 하는 일을 찾아야 했다.' },
+    { at:35, title:'2085 · 소멸 위험', text:'지방의 절반이 소멸 위험 지역이 되었다. 빈집이 마을보다 많아졌다.' },
+    { at:50, title:'2100 · 노화 기술', text:'노화를 늦추는 약이 보편화되었다. 80세는 더 이상 노년이 아니었다.', fx:{ health:4 } },
+    { at:70, title:'2120 · 100세 시대', text:'100세가 평범해졌다. 사람들은 인생을 세 번 계획했다.' }
+  ]
+};
+
+/* ---------- 조용한 해의 문장 ---------- */
+const AMBIENT = {
+  child: [
+    '여름방학, 할머니 댁 마당에서 물놀이를 했다.',
+    '단골 문구점 주인이 이름을 외워 주었다.',
+    '첫 자전거를 배웠다. 무릎이 깨졌지만 다시 탔다.',
+    '부모님이 맞벌이였다. 저녁 식탁은 조금 늦었다.',
+    '이불 속에서 손전등으로 만화책을 읽었다.'
+  ],
+  kid: [
+    '급식 시간, 국을 다 먹고 친구의 반찬을 얻어먹었다.',
+    '체육 시간에 달리기 일등을 했다.',
+    '가방 속에 몰래 만화책을 넣고 다녔다.',
+    '학교 앞 문방구에서 뽑기를 한 장 샀다.',
+    '단골 문구점 주인이 이름을 외워 주었다.'
+  ],
+  teen: [
+    '시험 기간, 책상 앞에서 새벽을 넘겼다.',
+    '급식 메뉴를 두고 친구들과 한참 이야기했다.',
+    '체육 시간에 달리기 일등을 했다.',
+    '가방 속에 몰래 만화책을 넣고 다녔다.',
+    '야자 끝나고 편의점에서 라면을 나눠 먹었다.',
+    '머리카락을 처음으로 염색했다.'
+  ],
+  youth: [
+    '첫 월급날, 통장 잔고를 오래 바라봤다.',
+    '도서관 자리를 잡으려 아침 일찍 나섰다.',
+    '친구의 결혼식에서 오래된 얼굴들을 만났다.',
+    '이력서를 열 번쯤 고쳐 썼다.',
+    '퇴근길 지하철에서 고개를 떨궜다.'
+  ],
+  adult: [
+    '아이의 첫 걸음마를 봤다.',
+    '야근이 끝난 밤, 택시 창밖으로 도시가 흘러갔다.',
+    '부모님 댁에 다녀왔다. 어머니의 손이 예전 같지 않았다.',
+    '주말에 가족과 마트에 갔다.',
+    '오래된 친구와 술잔을 기울였다.'
+  ],
+  middle: [
+    '퇴근길에 천천히 산책을 했다.',
+    '자녀의 방이 비어 있었다.',
+    '동창회에서 서로의 얼굴을 살폈다.',
+    '건강검진 결과지를 천천히 읽었다.',
+    '오래 미뤄 둔 치과에 다녀왔다.'
+  ],
+  senior: [
+    '아침 산책 길에 이웃과 인사를 나눴다.',
+    '텃밭에 상추를 심었다.',
+    '오래된 앨범을 꺼내 보았다.',
+    '창가에 앉아 비를 바라봤다.',
+    '라디오에서 옛 노래가 흘러나왔다.'
+  ]
+};
+
+/* ---------- 같은 순간 태어난 사람들 ---------- */
+const PEER_LINES = {
+  high: {
+    15: ['특목고에 진학해 새벽까지 공부하고 있다.', '유학을 준비하며 국제학교에 다닌다.', '명문 자사고에서 전교권을 다툰다.'],
+    30: ['대기업에 다니며 서울에 전세를 얻었다.', '해외 대학원을 마치고 전문직에 들어갔다.', '부모님 도움으로 아파트를 샀다.'],
+    50: ['아파트 두 채와 아이 둘, 안정된 중년이다.', '회사 임원이 되었고 아이는 유학 중이다.', '사업체를 키우며 바쁘게 산다.'],
+    70: ['손주를 돌보며 해외여행을 다닌다.', '건강을 챙기며 취미 생활을 즐긴다.', '오래된 집에서 여유롭게 지낸다.']
+  },
+  mid: {
+    15: ['평범한 일반고에서 친구들과 어울린다.', '특성화고에 진학해 기술을 배운다.', '축구부에서 땀을 흘린다.'],
+    30: ['중소기업에 다니며 결혼을 준비한다.', '공무원 시험에 붙어 안정된 생활을 한다.', '서울에서 월세 살이를 이어간다.'],
+    50: ['아이는 하나, 대출은 아직 남았다.', '가게를 운영하며 하루하루를 버틴다.', '아이 교육에 모든 것을 쏟고 있다.'],
+    70: ['동네 산책과 텃밭이 낙이다.', '자녀와 가까이 살며 손주를 본다.', '작은 가게를 아직 열고 있다.']
+  },
+  low: {
+    15: ['아르바이트를 하며 일반고를 다닌다.', '집안일을 도우며 검정고시를 준비한다.', '학교를 마치고 바로 일을 시작했다.'],
+    30: ['물류센터를 전전하며 월세방에 산다.', '부모님 가게를 이어받았다.', '공장에서 일하며 가족을 부양한다.'],
+    50: ['건강이 나빠져 병원을 자주 간다.', '작은 과수원을 일군다.', '일용직을 오가며 살아간다.'],
+    70: ['혼자 살지만 이웃이 챙겨 준다.', '고향 마을에서 농사를 짓는다.', '아이들과 연락이 뜸하다.']
+  }
+};
+
+/* ---------- 선택 이벤트 ---------- */
+const EVENTS = [
+  {
+    id:'hagwon', a:[7,8], w:12, once:true,
+    title:'학원 원서 세 장',
+    text:'초등학교에 들어간 해, 엄마는 학원 원서 세 장을 식탁에 펼쳐 놓았다. 형편에 따라 고를 수 있는 폭이 달랐다.',
+    choices:[
+      { t:'수학·영어 학원에 다닌다', fx:{ knowledge:7, happiness:-4, flags:{ hagwon:true } }, out:'학교 수업이 쉽게 느껴졌다. 대신 놀이터에서 불려 가는 날이 잦아졌다.' },
+      { t:'피아노와 미술을 배운다', fx:{ knowledge:2, happiness:6, relations:3, flags:{ art:true } }, out:'손으로 무언가를 만드는 시간이 좋았다. 발표회에서 박수를 받았다.' },
+      { t:'태권도·축구 교실에 다닌다', fx:{ health:8, relations:4 }, out:'몸이 튼튼해졌다. 쉬는 시간이면 아이들이 먼저 달려왔다.' },
+      { t:'학원 대신 동네에서 논다', fx:{ happiness:7, relations:5, knowledge:-2 }, out:'해 질 때까지 놀았다. 그 여름이 오래 기억에 남았다.' }
+    ]
+  },
+  {
+    id:'divorce', a:[8,11], w:4, once:true,
+    title:'두 사람의 짐',
+    text:'밤마다 부모님의 목소리가 높아졌다. 결국 두 사람은 각자의 짐을 싸기 시작했다.',
+    choices:[
+      { t:'공부에 매달린다', fx:{ knowledge:6, happiness:-7, relations:-2, flags:{ brokenHome:true } }, out:'성적은 올랐지만, 집에 돌아가는 길이 길게 느껴졌다.' },
+      { t:'할머니 댁에서 지낸다', fx:{ happiness:-2, relations:5, health:2, flags:{ brokenHome:true } }, out:'할머니의 밥과 잔소리가 버팀목이 되었다.' },
+      { t:'친구들에게 털어놓는다', fx:{ happiness:2, relations:6, flags:{ brokenHome:true } }, out:'말하고 나니 조금 가벼워졌다. 친구들이 아무것도 묻지 않았다.' }
+    ]
+  },
+  {
+    id:'phone', a:[10,11], w:9, once:true,
+    title:'처음 잡은 화면',
+    text:'친구들이 하나둘 스마트폰을 들고 다니기 시작했다. 당신의 손에도 처음으로 화면이 쥐어졌다.',
+    choices:[
+      { t:'게임과 영상에 빠진다', fx:{ happiness:5, knowledge:-3, health:-3 }, out:'밤이 짧아졌다. 다음 날 아침이 늘 피곤했다.' },
+      { t:'독서 앱으로 책을 읽는다', fx:{ knowledge:6, happiness:2 }, out:'화면으로도 책을 읽었다. 좋아하는 작가가 생겼다.' },
+      { t:'운동 영상을 따라 한다', fx:{ health:6, happiness:2, flags:{ exercise:true } }, out:'거실에서 매일 스쿼트를 했다. 몸이 가벼워졌다.' }
+    ]
+  },
+  {
+    id:'bully', a:[11,12], w:7, once:true,
+    title:'바닥에 떨어진 필통',
+    text:'같은 반 아이가 매일 아침 당신의 필통을 바닥에 떨어뜨렸다. 웃는 아이들 사이에서 당신은 아무 말도 하지 못했다.',
+    choices:[
+      { t:'직접 맞서 말한다', fx:{ relations:4, happiness:3, health:-1 }, out:'목소리가 떨렸지만 말했다. 그 아이는 다음 날 아무 말도 하지 않았다.' },
+      { t:'선생님께 알린다', fx:{ relations:2, happiness:1, flags:{ reported:true } }, out:'선생님이 자리를 바꿔 주었다. 조금 미안하고, 조금 안심됐다.' },
+      { t:'그냥 참는다', fx:{ happiness:-7, relations:-4 }, out:'일 년이 지나도 그 아침이 자주 떠올랐다.' },
+      { t:'반 아이들에게 도움을 청한다', fx:{ relations:6, happiness:2 }, out:'몇몇이 편에 서 주었다. 혼자가 아니라는 것이 큰 힘이 되었다.' }
+    ]
+  },
+  {
+    id:'allowance', a:[12,13], w:8, once:true,
+    title:'처음 받은 한 달 용돈',
+    text:'처음으로 한 달 용돈을 한꺼번에 받았다. 5만 원이라는 돈이 손안에 있었다.',
+    choices:[
+      { t:'절반을 저금한다', fx:{ knowledge:3, happiness:1, cash:20, flags:{ saver:true } }, out:'통장에 처음으로 내 이름의 돈이 쌓였다.' },
+      { t:'친구들과 떡볶이를 먹는다', fx:{ happiness:5, relations:3, cash:-20 }, out:'매운 떡볶이와 콜라. 그날 오후가 길게 남았다.' },
+      { t:'갖고 싶던 책을 산다', fx:{ knowledge:5, cash:-20 }, out:'책장에 처음으로 내가 고른 책이 꽂혔다.' },
+      { t:'부모님께 선물을 산다', fx:{ relations:5, happiness:3, cash:-20 }, out:'엄마가 한참 동안 그 손수건을 들여다보았다.' }
+    ]
+  },
+  {
+    id:'middle', a:[13,14], w:10, once:true,
+    title:'첫 성적표',
+    text:'중학교 첫 시험 성적표가 돌아왔다. 반에서 몇 번째인지가 처음으로 숫자로 보였다.',
+    choices:[
+      { t:'전교 1등을 목표로 한다', fx:{ knowledge:8, happiness:-5, health:-2 }, out:'새벽까지 책상에 앉았다. 성적은 올랐고, 친구는 조금 멀어졌다.' },
+      { t:'좋아하는 과목만 파고든다', fx:{ knowledge:4, happiness:3 }, out:'국어와 역사만 유난히 잘했다. 그 과목 선생님이 칭찬해 주었다.' },
+      { t:'친구들과 어울리는 데 집중한다', fx:{ relations:6, happiness:4, knowledge:-1 }, out:'점심시간이 하루의 중심이 되었다.' },
+      { t:'게임 랭커가 된다', fx:{ happiness:5, knowledge:-2, relations:2 }, out:'밤새 랭킹을 올렸다. 학교에서는 조금 졸렸다.' }
+    ]
+  },
+  {
+    id:'special', a:[15,15], w:8, once:true, when:s=>s.stats.knowledge>=58 && s.q>=3,
+    title:'특목고 원서',
+    text:'담임 선생님이 특목고 원서를 권했다. 기숙사에 들어가면 집을 떠나야 한다.',
+    choices:[
+      { t:'특목고에 진학한다', fx:{ knowledge:8, happiness:-4, relations:-3, flags:{ special:true } }, out:'낯선 기숙사에서 첫밤을 지냈다. 공부는 빨랐고, 외로움도 빨랐다.' },
+      { t:'일반고에 남는다', fx:{ relations:4, happiness:2 }, out:'익숙한 교실과 친구들. 편안함이 곧 안전은 아니었다.' },
+      { t:'예술고·체육고를 노린다', fx:{ happiness:5, knowledge:2, flags:{ art:true } }, out:'매일 연습실에 남았다. 몸은 힘들었지만 표정은 밝았다.' }
+    ]
+  },
+  {
+    id:'firstlove', a:[16,17], w:9, once:true,
+    title:'이름을 부르는 목소리',
+    text:'짝사랑하던 아이가 당신의 이름을 불렀다. 심장이 이상하게 뛰었다.',
+    choices:[
+      { t:'먼저 고백한다', fx:{ happiness:6, relations:5, knowledge:-2 }, out:'대답은 짧았다. 그 짧은 대답이 오래 기억에 남았다.' },
+      { t:'친구로 지낸다', fx:{ relations:4, happiness:1 }, out:'가장 가까운 친구로 남았다. 가끔 아쉬웠다.' },
+      { t:'마음을 접고 공부한다', fx:{ knowledge:4, happiness:-3 }, out:'문제집에 마음을 묻었다. 성적은 조금 올랐다.' },
+      { t:'편지를 쓴다', fx:{ happiness:4, relations:3 }, out:'답장은 없었지만, 편지를 쓴 것만으로도 용감해졌다.' }
+    ]
+  },
+  {
+    id:'dream', a:[17,17], w:8, once:true,
+    title:'졸업하면 뭐가 되고 싶니',
+    text:'진로 시간, 선생님이 물었다. "졸업하면 뭐가 되고 싶니?" 대답이 쉽지 않았다.',
+    choices:[
+      { t:'의사·교사처럼 안정된 전문직', fx:{ knowledge:4, happiness:1, flags:{ dreamPro:true } }, out:'사람을 돕는 일이라는 말이 마음에 남았다.' },
+      { t:'개발자·연구자', fx:{ knowledge:5, flags:{ dreamTech:true } }, out:'컴퓨터 앞에 앉아 밤을 새우는 상상을 했다.' },
+      { t:'예술가·창작자', fx:{ happiness:6, knowledge:1, flags:{ art:true } }, out:'무대와 캔버스가 떠올랐다. 불안했지만 설렜다.' },
+      { t:'돈을 많이 버는 사람', fx:{ knowledge:2, happiness:-1, flags:{ dreamMoney:true } }, out:'현실적인 대답이었다. 그 대답이 오래 따라다녔다.' }
+    ]
+  },
+  {
+    id:'suneung', at:18, w:100, once:true,
+    title:'수능 날 아침',
+    text:'수능 날 아침, 교실 창문에 해가 비쳤다. 3년의 시간이 네 장의 문제지에 담겨 있었다.',
+    choices: suChoices
+  },
+  {
+    id:'univlife', at:19, w:8, once:true, when:s=>s.edu>=2,
+    title:'첫 학기',
+    text:'대학 캠퍼스의 첫 학기. 강의실, 동아리방, 도서관 사이에서 하루가 짧았다.',
+    choices:[
+      { t:'전공 공부에 몰두한다', fx:{ knowledge:7, happiness:-1 }, out:'전공 서적을 처음부터 끝까지 읽었다. 어렵지만 재미있었다.' },
+      { t:'동아리와 인맥을 만든다', fx:{ relations:7, happiness:4, knowledge:-1 }, out:'선배들과 밤을 새워 이야기했다. 세상이 넓어졌다.' },
+      { t:'아르바이트와 학업을 병행한다', fx:{ cash:300, health:-2, knowledge:2 }, out:'수업과 알바 사이에서 하루가 꽉 찼다.' },
+      { t:'휴학하고 세상을 본다', fx:{ happiness:5, knowledge:2, debt:500 }, out:'한 학기 동안 여행하고 일했다. 돌아온 교실이 다르게 보였다.' }
+    ]
+  },
+  {
+    id:'dorm', at:20, w:8, once:true, when:s=>s.edu>=2,
+    title:'통학 아니면 자취',
+    text:'집에서 통학할지, 자취할지 정해야 했다. 통장 잔고는 두 선택 모두 넉넉하지 않았다.',
+    choices:[
+      { t:'자취한다 (월세)', fx:{ happiness:4, relations:3, debt:800, home:'monthly' }, out:'작은 방에 책상 하나를 놓았다. 처음으로 내 열쇠가 생겼다.' },
+      { t:'기숙사에 산다', fx:{ relations:4, happiness:2 }, out:'룸메이트와 밤새 이야기했다. 내 공간은 좁았지만 좋았다.' },
+      { t:'본가에서 통학한다', fx:{ cash:600, happiness:-3 }, out:'왕복 두 시간. 아껴 둔 돈이 통장에 남았다.' },
+      { t:'전세를 구한다 (부모 지원)', fx:{ debt:2000, relations:2 }, out:'부모님이 보증금을 보태 주었다. 고마우면서도 미안했다.' }
+    ]
+  },
+  {
+    id:'parttime', at:22, w:8, once:true, when:s=>s.edu>=1,
+    title:'편의점 구인 공고',
+    text:'수업이 끝난 오후, 편의점 앞에 붙은 구인 공고가 눈에 들어왔다. 시급이 또렷하게 적혀 있었다.',
+    choices:[
+      { t:'편의점 야간 알바를 한다', fx:{ cash:450, health:-3, happiness:-1, relations:2, flags:{ serviceJob:true } }, out:'새벽 손님들의 얼굴을 외웠다. 월급날이 기다려졌다.' },
+      { t:'과외를 한다', fx:{ cash:600, knowledge:3, health:-2 }, out:'학생의 성적이 오르는 것을 보며 뿌듯했다.' },
+      { t:'카페에서 일한다', fx:{ cash:420, relations:4, happiness:1, flags:{ serviceJob:true } }, out:'라떼를 배웠고, 단골 손님과 인사하게 되었다.' },
+      { t:'알바 없이 공부에 집중한다', fx:{ knowledge:5, happiness:-2, cash:-100 }, out:'주말마다 도서관에 갔다. 통장은 가벼웠다.' }
+    ]
+  },
+  {
+    id:'military', at:21, w:20, once:true, when:s=>s.gender==='m',
+    title:'입영 통지서',
+    text:'입영 통지서가 왔다. 인생의 1년 반이 군복 안에서 지나갈 예정이었다.',
+    choices:[
+      { t:'현역으로 입대한다', fx:{ health:7, relations:5, knowledge:-2, happiness:1 }, out:'훈련소 첫날 밤, 낯선 천장을 오래 바라봤다. 전역 날은 오래 기억에 남았다.' },
+      { t:'공익근무요원으로 간다', fx:{ health:3, relations:3, happiness:-1 }, out:'주민센터에서 민원을 안내했다. 세상의 다른 얼굴을 보았다.' },
+      { t:'대학원·취업으로 유예한다', fx:{ knowledge:4, happiness:-2, flags:{ militaryDefer:true } }, out:'당장은 편했지만, 나중에 다시 마주해야 했다.' },
+      { t:'카투사에 지원한다', fx:{ health:5, knowledge:2, relations:3 }, out:'영어로 된 명령을 처음에는 못 알아들었다. 6개월 뒤에는 괜찮아졌다.' }
+    ]
+  },
+  {
+    id:'campus', at:23, w:8, once:true, when:s=>s.edu>=2,
+    title:'축제 준비',
+    text:'캠퍼스 축제 준비로 밤을 새웠다. 무대 뒤에서 만난 사람들과 가까워졌다.',
+    choices:[
+      { t:'연애를 시작한다', fx:{ happiness:7, relations:6, flags:{ partner:true } }, out:'손을 잡고 캠퍼스를 걸었다. 그 계절이 유난히 짧았다.' },
+      { t:'학회·공모전에 나간다', fx:{ knowledge:6, relations:3 }, out:'발표 전날까지 고쳤다. 결과보다 과정이 오래 남았다.' },
+      { t:'아르바이트에 집중한다', fx:{ cash:500, health:-2 }, out:'축제는 구경만 했다. 통장이 두둑해졌다.' },
+      { t:'혼자만의 시간을 보낸다', fx:{ happiness:2, knowledge:3 }, out:'도서관 창가 자리를 좋아했다. 조용한 시간이 필요했다.' }
+    ]
+  },
+  {
+    id:'firstjob', at:25, w:100, once:true,
+    title:'첫 이력서',
+    text:'졸업장을 들고 첫 이력서를 냈다. 서류 통과 문자가 오는 날과 오지 않는 날이 갈렸다.',
+    choices: jobChoices
+  },
+  {
+    id:'firstsalary', at:26, w:10, once:true, when:s=>s.job && s.working,
+    title:'첫 월급',
+    text:'첫 월급이 통장에 찍혔다. 200만 원 남짓한 숫자를 오래 바라보게 했다.',
+    choices:[
+      { t:'반은 저축한다', fx:{ cash:600, flags:{ saver:true } }, out:'자동이체를 걸었다. 통장에 처음으로 여유가 생겼다.' },
+      { t:'적립식 주식에 넣는다', fx:{ invest:400, flags:{ investor:true } }, out:'매달 같은 날 같은 금액을 샀다. 숫자가 조금씩 움직였다.' },
+      { t:'부모님께 용돈을 드린다', fx:{ relations:6, happiness:3, cash:-100 }, out:'어머니가 돈을 받고 한참 웃으셨다.' },
+      { t:'여행에 쓴다', fx:{ happiness:6, cash:-200 }, out:'주말에 기차를 탔다. 돌아오는 길이 아쉬웠다.' }
+    ]
+  },
+  {
+    id:'housing27', at:27, w:12, once:true,
+    title:'독립',
+    text:'독립을 결심했다. 부동산 앱을 켜자 월세와 전세, 반전세가 끝없이 이어졌다.',
+    choices:[
+      { t:'월세 방을 구한다', fx:{ home:'monthly', happiness:4, relations:2 }, out:'작은 원룸에 내 물건을 들였다. 밤에 혼자 있는 것이 좋았다.' },
+      { t:'전세를 구한다 (대출)', fx:{ home:'jeonse', relations:2, happiness:3 }, out:'보증금 대출을 받았다. 집주인과 도장을 찍는 날이 떨렸다.' },
+      { t:'본가에 더 산다', fx:{ cash:400, happiness:-2 }, out:'월급을 모았다. 대신 자유는 조금 미뤄졌다.' },
+      { t:'청약 통장을 만든다', fx:{ knowledge:2, cash:-50, flags:{ cheongyak:true } }, out:'매달 10만 원을 넣었다. 언젠가 집을 살 수 있을까.' }
+    ]
+  },
+  {
+    id:'dating27', at:28, w:10, once:true, when:s=>!s.married,
+    title:'두 번째 약속',
+    text:'소개팅 자리에서 만난 사람과 두 번째 약속을 잡았다. 설렘과 계산이 함께 있었다.',
+    choices:[
+      { t:'진지하게 만난다', fx:{ happiness:6, relations:5, flags:{ partner:true } }, out:'주말마다 만났다. 서로의 하루를 조금씩 알게 되었다.' },
+      { t:'가볍게 만난다', fx:{ happiness:4, relations:2 }, out:'좋은 시간이었지만 오래가지는 않았다.' },
+      { t:'혼자가 편하다', fx:{ happiness:1, knowledge:2 }, out:'주말이 온전히 내 것이 되었다. 가끔은 외로웠다.' },
+      { t:'일과 사람 사이에서 고민한다', fx:{ happiness:-2, relations:2 }, out:'답을 미뤘다. 상대도 기다려 주지 않았다.' }
+    ]
+  },
+  {
+    id:'invest28', at:29, w:9, once:true, when:s=>s.working,
+    title:'1년 치 월급',
+    text:'주변에서 주식과 코인으로 돈을 벌었다는 이야기가 들려왔다. 통장에는 1년 치 월급이 모여 있었다.',
+    choices:[
+      { t:'적립식으로 주식에 넣는다', fx:{ invest:700, flags:{ investor:true } }, out:'매달 조금씩 샀다. 등락에 마음이 흔들렸다.' },
+      { t:'코인에 크게 건다', fx:{ gamble:{ p:0.40, win:1500, lose:-700, target:'invest' } }, out:'밤새 시세를 봤다.', outWin:'두 배가 되었다. 손이 떨렸다.', outLose:'반토막이 났다. 앱을 지웠다.' },
+      { t:'예금에 넣는다', fx:{ cash:300, flags:{ saver:true } }, out:'금리가 낮아도 원금은 줄지 않았다.' },
+      { t:'청약 통장에 넣는다', fx:{ cash:200, flags:{ cheongyak:true } }, out:'청약 가점을 계산하며 언젠가를 기다렸다.' }
+    ]
+  },
+  {
+    id:'career29', at:30, w:9, once:true, when:s=>s.working,
+    title:'3년 차',
+    text:'회사 생활 3년 차. 승진 이야기와 이직 제안이 동시에 들려왔다.',
+    choices:[
+      { t:'현 직장에 남는다', fx:{ happiness:2, salaryMult:1.08 }, out:'익숙한 자리를 지켰다. 후배가 늘었다.' },
+      { t:'더 큰 회사로 이직한다', fx:{ salaryMult:1.22, health:-3, happiness:2 }, out:'새 사무실의 책상은 더 넓었다. 사람은 낯설었다.' },
+      { t:'공무원 시험을 준비한다', fx:{ job:'공무원', happiness:-3, knowledge:3 }, out:'퇴근 후 도서관에 갔다. 2년 만에 합격했다.' },
+      { t:'대학원에 간다', fx:{ knowledge:8, debt:1500, health:-3 }, out:'다시 학생이 되었다. 연구실의 밤이 길었다.' }
+    ]
+  },
+  {
+    id:'marriage', at:31, w:100, once:true, when:s=>s.flags.partner && !s.married,
+    title:'결혼 이야기',
+    text:'오래 만난 사람과 결혼을 이야기했다. 예식장 견적서와 집값이 동시에 눈앞에 놓였다.',
+    choices:[
+      { t:'결혼한다', fx:{ marry:true, cash:-3000, happiness:8, relations:8 }, out:'작은 예식장에서 손을 잡았다. 부모님들이 울었다.' },
+      { t:'동거를 시작한다', fx:{ marry:true, cohabit:true, happiness:6, relations:5 }, out:'혼인신고는 미뤘다. 함께 사는 일부터 시작했다.' },
+      { t:'비혼으로 함께 산다', fx:{ flags:{ partner:true, noMarriage:true, cohabit:true }, happiness:4, relations:4 }, out:'각자의 성을 유지했다. 주변의 질문이 늘었다.' },
+      { t:'헤어진다', fx:{ happiness:-4, relations:-2, flags:{ partner:false } }, out:'마지막 인사를 하고 돌아오는 길이 길었다.' }
+    ]
+  },
+  {
+    id:'house32', at:32, w:12, once:true,
+    title:'집이라는 계산',
+    text:'아이가 생길 수도 있다는 생각에 집이 필요해졌다. 전세 보증금과 매매가 사이에서 계산기를 두드렸다.',
+    choices:[
+      { t:'영끌해서 집을 산다', fx:{ home:'buy', happiness:5, health:-4, flags:{ yeongkkeul:true } }, out:'대출 서류에 도장을 찍었다. 밤에 이자가 계산되었다.' },
+      { t:'전세로 옮긴다', fx:{ home:'jeonse', happiness:3 }, out:'보증금을 올렸다. 이사 날 짐이 생각보다 많았다.' },
+      { t:'월세로 산다', fx:{ home:'monthly', happiness:2 }, out:'집주인에게 매달 돈을 보냈다. 언제까지일까 생각했다.' },
+      { t:'본가 근처로 간다', fx:{ home:'parents', cash:300, happiness:-2, relations:3 }, out:'부모님과 가까워졌다. 대신 독립은 조금 늦어졌다.' }
+    ]
+  },
+  {
+    id:'child34', at:34, w:100, once:true, when:s=>s.married || s.flags.cohabit,
+    title:'아이를 가질까',
+    text:'아이를 가질지 이야기했다. 육아휴직, 어린이집, 사교육비라는 단어가 한꺼번에 떠올랐다.',
+    choices:[
+      { t:'아이를 하나 낳는다', fx:{ child:1, happiness:8, relations:5, health:-2 }, out:'아이의 첫 울음소리를 들었다. 세상이 조금 달라졌다.' },
+      { t:'둘을 낳는다', fx:{ child:2, happiness:6, relations:6, health:-4, cash:-500 }, out:'집이 시끄러워졌다. 그 소리가 싫지 않았다.' },
+      { t:'아이 없이 산다', fx:{ happiness:2, relations:1, flags:{ noChild:true } }, out:'둘만의 시간을 택했다. 주변의 질문은 계속되었다.' }
+    ]
+  },
+  {
+    id:'promotion36', at:36, w:9, once:true, when:s=>s.working,
+    title:'팀장 자리',
+    text:'팀장 자리가 비었다. 오래 일한 사람과 실적이 좋은 사람 사이에서 고민이 컸다.',
+    choices:[
+      { t:'승진을 노린다', fx:{ salaryMult:1.18, health:-4, happiness:-1 }, out:'명함이 바뀌었다. 회의가 늘고 저녁이 줄었다.' },
+      { t:'워라밸을 택한다', fx:{ happiness:5, salaryMult:1.04 }, out:'정시에 퇴근했다. 주말이 온전히 돌아왔다.' },
+      { t:'이직을 준비한다', fx:{ salaryMult:1.12, happiness:2 }, out:'새 회사에서 더 나은 대우를 받았다.' },
+      { t:'회사를 그만두고 쉰다', fx:{ working:false, health:5, happiness:4, cash:-400 }, out:'아무 일도 하지 않는 아침을 처음으로 맞았다.' }
+    ]
+  },
+  {
+    id:'burnout38', at:38, w:8, once:true, when:s=>s.working,
+    title:'월요일이 두려운 아침',
+    text:'어느 월요일 아침, 눈을 뜨는 것이 처음으로 두려웠다. 몸은 회사에 있었지만 마음은 오래전에 멈춰 있었다.',
+    choices:[
+      { t:'휴직을 낸다', fx:{ health:7, happiness:6, cash:-600, flags:{ rested:true } }, out:'두 달 동안 아무것도 하지 않았다. 다시 사람이 되었다.' },
+      { t:'버티며 일한다', fx:{ health:-6, happiness:-2, cash:400 }, out:'악으로 버텼다. 성과는 났지만 몸이 먼저 신호를 보냈다.' },
+      { t:'이직한다', fx:{ health:2, happiness:3, salaryMult:1.08 }, out:'새 출발은 늘 설렘과 불안을 함께 데려왔다.' },
+      { t:'상담을 받는다', fx:{ health:4, happiness:5, cash:-100 }, out:'이야기를 꺼내 놓으니 조금 가벼워졌다.' }
+    ]
+  },
+  {
+    id:'parents39', at:39, w:8, once:true,
+    title:'아버지의 검진 결과',
+    text:'아버지의 건강검진 결과가 좋지 않았다. 병원비와 간병 이야기가 형제자매 사이에 오갔다.',
+    choices:[
+      { t:'병원비를 보탠다', fx:{ cash:-1200, relations:8, happiness:-2 }, out:'통장이 가벼워졌다. 아버지는 손을 오래 잡고 있었다.' },
+      { t:'간병을 맡는다', fx:{ health:-4, relations:9, happiness:-2 }, out:'병원 의자를 침대처럼 썼다. 지쳤지만 후회하지 않았다.' },
+      { t:'멀리서 마음만 보탠다', fx:{ happiness:-4, relations:-2 }, out:'전화를 자주 했다. 목소리가 예전 같지 않았다.' },
+      { t:'부모님과 함께 산다', fx:{ home:'parents', relations:6, flags:{ parentCare:true } }, out:'다시 부모님 집으로 들어갔다. 세대 차이가 낯설었다.' }
+    ]
+  },
+  {
+    id:'midlife43', at:43, w:9, once:true,
+    title:'마흔셋의 방향',
+    text:'마흔셋. 후배는 빠르게 올라오고, 몸은 예전 같지 않았다. 이제 무엇으로 남은 시간을 채울지 생각했다.',
+    choices:[
+      { t:'관리자로 간다', fx:{ salaryMult:1.15, health:-4 }, out:'사람을 관리하는 일이 생각보다 외로웠다.' },
+      { t:'전문가로 깊어진다', fx:{ knowledge:8, salaryMult:1.10, happiness:2 }, out:'한 분야에서 이름이 알려지기 시작했다.' },
+      { t:'창업한다', fx:{ job:'자영업', flags:{ biz:true }, happiness:3, health:-3, cash:-1000 }, out:'간판을 걸었다. 첫 손님이 들어오는 날이 떨렸다.' },
+      { t:'지금이 좋다', fx:{ happiness:4 }, out:'욕심을 조금 내려놓았다. 저녁 산책이 좋았다.' }
+    ]
+  },
+  {
+    id:'childEdu45', at:45, w:9, once:true, when:s=>s.children>0,
+    title:'냉장고에 붙은 학원비',
+    text:'아이의 학원비 고지서가 냉장고에 붙었다. 옆집 아이는 더 많은 학원을 다니고 있었다.',
+    choices:[
+      { t:'사교육에 올인한다', fx:{ cash:-700, flags:{ childEdu:true }, relations:3 }, out:'아이의 시간표가 빽빽해졌다. 웃는 얼굴이 줄었다.' },
+      { t:'적당히 시킨다', fx:{ cash:-300, happiness:2 }, out:'아이와 상의해 두 과목만 남겼다.' },
+      { t:'아이의 의견을 존중한다', fx:{ happiness:3, relations:4, cash:-100 }, out:'아이가 좋아하는 것을 같이 찾아보았다.' },
+      { t:'아이와 여행을 다닌다', fx:{ happiness:5, relations:6, cash:-400 }, out:'일주일 동안 휴대폰을 껐다. 아이가 많이 웃었다.' }
+    ]
+  },
+  {
+    id:'checkup45', at:46, w:8, once:true,
+    title:'미뤄 둔 건강검진',
+    text:'회사에서 무료 건강검진을 받으라고 했다. 몇 년째 미뤄 두었던 일이었다.',
+    choices:[
+      { t:'검진을 받는다', fx:{ health:5, flags:{ checked:true } }, out:'별일 없다는 말에 안도했다. 다음부터는 미루지 않기로 했다.' },
+      { t:'미룬다', fx:{ health:-2 }, out:'바쁘다는 핑계를 대고 또 미뤘다.' },
+      { t:'검진 후 운동을 시작한다', fx:{ health:8, cash:-100, flags:{ exercise:true } }, out:'헬스장에 등록했다. 첫 한 달은 근육이 아팠다.' }
+    ]
+  },
+  {
+    id:'marriageCrisis', at:44, w:6, once:true, when:s=>s.married,
+    title:'같은 집, 다른 하루',
+    text:'부부 사이에 대화가 줄었다. 같은 집에 살지만 서로의 하루를 몰랐다.',
+    choices:[
+      { t:'대화와 상담을 시도한다', fx:{ happiness:4, relations:5, cash:-200 }, out:'주말마다 아이를 맡기고 둘이 밥을 먹었다. 조금씩 다시 보였다.' },
+      { t:'각자의 시간을 존중한다', fx:{ happiness:1, relations:2 }, out:'서로의 공간을 인정했다. 거리는 유지되었다.' },
+      { t:'별거한다', fx:{ happiness:-5, relations:-6, cash:-500 }, out:'짐을 나눠 들고 각자의 집으로 갔다.' },
+      { t:'이혼한다', fx:{ married:false, happiness:-2, relations:-8, cash:-2000 }, out:'마지막 서류에 서명했다. 슬픔보다 허무함이 먼저 왔다.' }
+    ]
+  },
+  {
+    id:'reentry40', at:40, w:14, once:true, when:s=>!s.working,
+    title:'다시 일자리',
+    text:'쉬는 시간이 길어졌다. 통장은 줄고, 몸은 조금 가벼워졌다. 다시 일을 해야 할까.',
+    choices:[
+      { t:'재취업한다', fx:{ job:'중소기업', salary:3600, happiness:1, health:-2 }, out:'면접을 보고 다시 출근증을 받았다. 출근길이 낯설지 않았다.' },
+      { t:'작은 가게를 연다', fx:{ job:'자영업', cash:-800, health:-2, happiness:2 }, out:'동네 골목에 간판을 걸었다. 첫 손님이 들어왔다.' },
+      { t:'프리랜서로 일한다', fx:{ job:'프리랜서', salary:3000, happiness:2 }, out:'집에서 일을 받기 시작했다. 하루의 경계가 흐려졌다.' },
+      { t:'조금 더 쉰다', fx:{ happiness:2, cash:-300 }, out:'아직은 쉬고 싶었다. 아침 산책이 하루의 일이 되었다.' }
+    ]
+  },
+  {
+    id:'parentsDeath', at:54, w:100, once:true, when:s=>s.parentsAlive,
+    title:'새벽 전화',
+    text:'새벽에 전화가 왔다. 부모님이 세상을 떠났다는 말이었다. 장례식장으로 가는 길이 길었다.',
+    choices:[
+      { t:'장례를 잘 치른다', fx:{ cash:-800, happiness:-8, relations:5, inherit:true }, out:'많은 사람이 왔다. 부모님이 살아온 시간이 보였다.' },
+      { t:'가까운 가족만 모인다', fx:{ cash:-300, happiness:-6, relations:3, inherit:true }, out:'조용한 장례였다. 밤에 혼자 오래 앉아 있었다.' }
+    ]
+  },
+  {
+    id:'layoff52', at:52, w:9, once:true, when:s=>s.working,
+    title:'희망퇴직 신청',
+    text:'회사가 희망퇴직 신청을 받기 시작했다. 책상 위의 명패가 낯설게 느껴졌다.',
+    choices:[
+      { t:'퇴직금을 받고 나온다', fx:{ working:false, cash:3000, happiness:-3 }, out:'마지막 출근날 동료들이 박수를 쳐 주었다. 엘리베이터에서 눈물이 났다.' },
+      { t:'남아서 버틴다', fx:{ health:-5, happiness:-3, salaryMult:1.03 }, out:'남은 사람의 일이 더 많아졌다.' },
+      { t:'재취업을 준비한다', fx:{ knowledge:3, salaryMult:0.82, happiness:1 }, out:'이력서를 다시 썼다. 면접관이 나보다 어렸다.' },
+      { t:'작은 가게를 연다', fx:{ job:'자영업', flags:{ biz:true }, cash:-1500, health:-3 }, out:'동네에 작은 가게를 냈다. 하루가 길어졌다.' }
+    ]
+  },
+  {
+    id:'childUniv51', at:50, w:9, once:true, when:s=>s.children>0,
+    title:'등록금 고지서',
+    text:'아이가 대학에 간다 했다. 등록금 고지서와 원서 접수 일정이 책상에 쌓였다.',
+    choices:[
+      { t:'등록금을 대준다', fx:{ cash:-2500, relations:8, happiness:3 }, out:'아이의 등록금을 냈다. 내 통장은 가벼워졌지만 마음은 넉넉했다.' },
+      { t:'아이가 아르바이트를 한다', fx:{ relations:3, cash:-800 }, out:'아이가 밤에 편의점에서 일했다. 내가 하던 일이었다.' },
+      { t:'국가장학금을 알아본다', fx:{ knowledge:2, cash:-500 }, out:'서류를 하나씩 준비했다. 예상보다 많이 받았다.' },
+      { t:'유학을 보낸다', fx:{ cash:-6000, relations:5, happiness:2 }, out:'공항에서 손을 흔들었다. 집이 조용해졌다.' }
+    ]
+  },
+  {
+    id:'illness55', at:55, w:10, once:true,
+    title:'재검사 연락',
+    text:'건강검진에서 재검사가 필요하다는 연락이 왔다. 병원 복도는 생각보다 조용했다.',
+    choices:[
+      { t:'바로 검사하고 치료한다', fx:{ health:5, cash:-500, flags:{ checked:true } }, out:'다행히 큰 문제는 아니었다. 생활을 조금 바꿨다.' },
+      { t:'일단 지켜본다', fx:{ health:-5 }, out:'몇 달 뒤 다시 병원에 갔다. 그 사이 몸이 더 나빠졌다.' },
+      { t:'생활습관을 바꾼다', fx:{ health:8, happiness:2, flags:{ exercise:true } }, out:'술을 줄이고 매일 걸었다. 잠이 깊어졌다.' }
+    ]
+  },
+  {
+    id:'pension56', at:56, w:8, once:true,
+    title:'연금 통장',
+    text:'은퇴가 눈앞에 보이자 연금 통장을 들여다봤다. 국민연금만으로는 넉넉하지 않았다.',
+    choices:[
+      { t:'연금저축을 늘린다', fx:{ invest:800, cash:-300 }, out:'매달 넣는 금액을 늘렸다. 노후가 조금 선명해졌다.' },
+      { t:'보험을 정리한다', fx:{ cash:200, happiness:1 }, out:'쓰지 않는 보험을 정리했다. 서류가 두꺼웠다.' },
+      { t:'주택연금을 알아본다', fx:{ knowledge:2, happiness:2 }, out:'집을 담보로 연금을 받는 방법을 계산해 두었다.' },
+      { t:'자녀에게 기대지 않는다', fx:{ happiness:2, flags:{ selfReliant:true } }, out:'내 노후는 내가 준비하기로 했다.' }
+    ]
+  },
+  {
+    id:'childWedding58', at:58, w:8, once:true, when:s=>s.children>0,
+    title:'아이의 결혼',
+    text:'아이가 결혼을 한다고 했다. 축의금 봉투와 예식장 비용을 계산하다 밤이 깊었다.',
+    choices:[
+      { t:'큰 힘을 보탠다', fx:{ cash:-3000, relations:10, happiness:4 }, out:'예식장에서 아이가 울었다. 나도 울었다.' },
+      { t:'적당히 보탠다', fx:{ cash:-1000, relations:6, happiness:2 }, out:'정성만큼 보탰다. 아이가 고맙다고 했다.' },
+      { t:'축하만 한다', fx:{ relations:3, happiness:1 }, out:'축하의 말을 길게 썼다. 봉투는 얇았다.' }
+    ]
+  },
+  {
+    id:'hobby59', at:59, w:8, once:true,
+    title:'아무 일도 없는 주말',
+    text:'주말 아침, 처음으로 아무 일도 하지 않아도 되는 날이었다.',
+    choices:[
+      { t:'등산을 시작한다', fx:{ health:6, happiness:5, flags:{ exercise:true } }, out:'정상에서 바람을 맞았다. 내려오는 길이 가벼웠다.' },
+      { t:'여행을 다닌다', fx:{ happiness:7, cash:-600 }, out:'지도에 없던 작은 마을에 갔다. 카메라를 처음 샀다.' },
+      { t:'동네 활동을 시작한다', fx:{ relations:6, happiness:4 }, out:'마을 축제 준비를 도왔다. 얼굴을 아는 사람이 늘었다.' },
+      { t:'집에서 쉰다', fx:{ happiness:2, health:2 }, out:'소파에서 오래 낮잠을 잤다.' }
+    ]
+  },
+  {
+    id:'debtCrisis', at:60, w:100, once:true, when:s=>s.debt>20000,
+    title:'빚이 자녀보다 커졌다',
+    text:'어느새 이자가 월급을 넘어섰다. 은행에서 온 우편물을 뜯지 않고 며칠을 두었다.',
+    choices:[
+      { t:'채무 조정을 신청한다', fx:{ happiness:-6, relations:-2 }, do:function(st){ st.debt = Math.round(st.debt * 0.35); }, out:'서류를 내고 오랜 기다림 끝에 조정이 결정되었다. 신용은 잃었지만 숨은 쉬어졌다.' },
+      { t:'집을 팔고 전세로 간다', fx:{ home:'jeonse', happiness:-3, relations:2 }, out:'집을 내놓았다. 이사 날, 빈 방에 오래 서 있었다.' },
+      { t:'버틴다', fx:{ happiness:-5, health:-2 }, out:'아무것도 하지 않았다. 이자는 계속 불어났다.' }
+    ]
+  },
+  {
+    id:'retire65', at:65, w:100, once:true, when:s=>s.working,
+    title:'마지막 출근',
+    text:'마지막 출근날, 사무실 열쇠를 반납했다. 30년 넘게 다닌 길이 낯설게 느껴졌다.',
+    choices:[
+      { t:'여행과 취미를 즐긴다', fx:{ working:false, happiness:7, health:3, cash:-500 }, out:'배낭을 메고 떠났다. 일하지 않는 나를 알아가는 시간이었다.' },
+      { t:'재취업한다', fx:{ job:'아르바이트', salary:2400, health:-3, happiness:1 }, out:'아르바이트 자리를 구했다. 일하는 습관이 몸에 남아 있었다.' },
+      { t:'손주를 돌본다', fx:{ working:false, relations:7, happiness:3 }, out:'아이의 웃음소리가 집을 채웠다.' },
+      { t:'동네에서 봉사한다', fx:{ working:false, relations:8, happiness:4 }, out:'무료 급식 봉사를 시작했다. 내가 받는 것이 더 많았다.' }
+    ]
+  },
+  {
+    id:'disease68', at:68, w:12, once:true,
+    title:'무릎이 아픈 아침',
+    text:'무릎이 아프고 숨이 차는 날이 늘었다. 병원에서는 관리를 잘해야 한다고 했다.',
+    choices:[
+      { t:'운동과 식단을 챙긴다', fx:{ health:6, cash:-200, flags:{ exercise:true } }, out:'매일 천천히 걸었다. 계단이 조금 덜 힘들어졌다.' },
+      { t:'약만 먹고 지낸다', fx:{ health:-3 }, out:'약은 늘었지만 생활은 그대로였다.' },
+      { t:'수술을 받는다', fx:{ health:4, cash:-800 }, out:'재활이 길었다. 그래도 다시 걸을 수 있었다.' },
+      { t:'자녀에게 도움을 청한다', fx:{ relations:4, happiness:-1 }, out:'아이가 병원에 같이 가 주었다. 미안하고 고마웠다.' }
+    ]
+  },
+  {
+    id:'widow72', at:72, w:100, once:true, when:s=>s.married,
+    title:'빈 옆자리',
+    text:'배우자가 먼저 세상을 떠났다. 아침에 옆자리가 비어 있다는 것이 매일 낯설었다.',
+    choices:[
+      { t:'자녀와 가까이 지낸다', fx:{ relations:5, happiness:2 }, out:'아이 집에 자주 갔다. 손주가 할머니·할아버지를 불렀다.' },
+      { t:'혼자서도 잘 지낸다', fx:{ happiness:-2, health:-1 }, out:'아무도 없는 집에서 하루를 보냈다. 텔레비전을 오래 켜 두었다.' },
+      { t:'친구들과 어울린다', fx:{ relations:6, happiness:4 }, out:'오래된 친구들과 여행을 다녔다. 웃을 일이 생겼다.' },
+      { t:'배우자의 물건을 정리한다', fx:{ happiness:-4, relations:2 }, out:'옷장을 비우다가 오래 앉아 있었다.' }
+    ]
+  },
+  {
+    id:'lonely75', at:75, w:12, once:true,
+    title:'하루의 대화',
+    text:'하루에 누구와 몇 마디를 나누는지 세어 보았다. 열 마디가 되지 않았다.',
+    choices:[
+      { t:'경로당·동네 모임에 나간다', fx:{ relations:6, happiness:4 }, out:'바둑판 앞에 앉았다. 이름을 외워 주는 사람이 생겼다.' },
+      { t:'자녀에게 전화한다', fx:{ relations:4, happiness:2 }, out:'짧은 통화였다. 끊고 나서 오래 웃었다.' },
+      { t:'반려동물을 기른다', fx:{ happiness:5, relations:2, cash:-100 }, out:'작은 강아지가 문 앞에서 기다렸다.' },
+      { t:'혼자만의 시간을 즐긴다', fx:{ happiness:1, health:-1 }, out:'조용함에 익숙해졌다. 가끔 그 조용함이 무서웠다.' }
+    ]
+  },
+  {
+    id:'legacy80', at:80, w:15, once:true,
+    title:'서랍 속 사진',
+    text:'서랍을 정리하다 오래된 사진을 발견했다. 젊은 날의 얼굴이 낯설고도 반가웠다.',
+    choices:[
+      { t:'유언장을 쓴다', fx:{ happiness:3, relations:2 }, out:'한 장 한 장 천천히 썼다. 마음이 정리되었다.' },
+      { t:'재산을 정리해 자녀에게 알린다', fx:{ relations:4, happiness:2 }, out:'통장과 집 서류를 아이에게 보여 주었다.' },
+      { t:'기부를 약속한다', fx:{ happiness:5, cash:-1000 }, out:'작은 장학금을 만들었다. 내 이름이 붙었다.' },
+      { t:'아무것도 정하지 않는다', fx:{ happiness:-2 }, out:'사진을 다시 서랍에 넣었다.' }
+    ]
+  }
+];
+
+/* ---------- 수능 선택지 ---------- */
+function suChoices(s){
+  const score = Math.round(
+    s.stats.knowledge + s.region.edu * 0.55 + (s.q - 3) * 2.6 +
+    (s.flags.special ? 5 : 0) + (s.flags.hagwon ? 3 : 0) + rnd(-6, 6)
+  );
+  const list = [];
+  if (score >= 74) {
+    list.push({ t:'인서울 상위권 대학에 진학한다', fx:{ edu:5, school:'인서울 상위권 대학', knowledge:4, happiness:4, relations:3, debt:2600, flags:{ univ:true } },
+      out:'합격 통지서를 들고 부모님께 보여 드렸다. 엄마가 전화를 돌리기 시작했다.' });
+  }
+  if (score >= 64) {
+    list.push({ t:'인서울 중위권 대학에 진학한다', fx:{ edu:4, school:'인서울 중위권 대학', knowledge:3, happiness:3, relations:2, debt:2200, flags:{ univ:true } },
+      out:'서울로 올라갔다. 첫 자취방은 학교에서 버스로 세 정거장이었다.' });
+  }
+  if (score >= 50) {
+    list.push({ t:'지방 국립대에 진학한다', fx:{ edu:3, school:'지방 국립대', knowledge:3, happiness:2, debt:1500, flags:{ univ:true } },
+      out:'집에서 통학했다. 캠퍼스가 넓고 조용했다.' });
+  }
+  list.push({ t:'전문대에서 기술을 배운다', fx:{ edu:2, school:'전문대', knowledge:2, happiness:1, debt:800, flags:{ univ:true } },
+    out:'실습실에서 하루를 보냈다. 손으로 배우는 것이 빨랐다.' });
+  list.push({ t:'재수해서 한 단계 더 높은 곳에 간다', fx:{ knowledge:5, happiness:-6, debt:1200, flags:{ jaesu:true } }, autoW:2,
+    do:(st)=>{
+      const sc = score + rnd(2, 9);
+      st.edu = sc >= 72 ? 5 : sc >= 60 ? 4 : 3;
+      st.school = st.edu === 5 ? '인서울 상위권 대학' : st.edu === 4 ? '인서울 중위권 대학' : '지방 국립대';
+      st.debt += 2600;
+    },
+    out:'독서실에서 1년을 보냈다. 다음 해, 조금 더 높은 곳에 이름을 올렸다.' });
+  list.push({ t:'바로 취업한다', fx:{ edu:1, school:'고졸 취업', cash:300, knowledge:1, flags:{ earlyJob:true } }, autoW:5,
+    out:'교복을 벗고 바로 작업복을 입었다. 또래보다 돈을 먼저 벌었다.' });
+  return list.slice(0, 5);
+}
+
+/* ---------- 첫 직장 선택지 ---------- */
+function jobChoices(s){
+  const list = [];
+  if (s.edu >= 4 && s.stats.knowledge >= 64) {
+    list.push({ t:'대기업에 들어간다', fx:{ job:'대기업', happiness:3, health:-2 },
+      out:'사원증을 목에 걸었다. 첫 출근날 회사 건물이 크게 보였다.' });
+  }
+  if (s.stats.knowledge >= 56) {
+    list.push({ t:'공무원 시험을 준비한다', fx:{ job:'공무원', happiness:-1, knowledge:2 },
+      out:'2년의 준비 끝에 합격했다. 안정은 생각보다 조용했다.' });
+  }
+  if (s.edu >= 3) {
+    list.push({ t:'중견기업에 들어간다', fx:{ job:'중소기업', happiness:1, knowledge:1 },
+      out:'사무실은 작았지만 사람은 좋았다. 월급날이 기다려졌다.' });
+  } else {
+    list.push({ t:'중소기업에 들어간다', fx:{ job:'중소기업', happiness:1 },
+      out:'이력서를 열 번 고쳐 쓴 끝에 자리를 얻었다.' });
+  }
+  if (s.stats.knowledge >= 54) {
+    list.push({ t:'작은 스타트업에 합류한다', fx:{ job:'스타트업', happiness:4, health:-3 },
+      out:'사무실에 책상이 여섯 개 있었다. 야근이 일상이 되었다.' });
+  }
+  list.push({ t:'프리랜서로 시작한다', fx:{ job:'프리랜서', happiness:2 },
+    out:'첫 프로젝트를 따냈다. 다음 달은 보장되지 않았다.' });
+  if (s.edu <= 2) {
+    list.push({ t:'배운 기술로 생산직에 들어간다', fx:{ job:'생산직', happiness:2 },
+      out:'기계 소리가 하루 종일 들렸다. 손이 빨라졌다.' });
+  }
+  list.push({ t:'당분간 아르바이트로 버틴다', fx:{ job:'아르바이트', happiness:-3, cash:100 },
+    out:'구인 앱을 매일 열었다. 언제 끝날지 모르는 시간이었다.' });
+  return list.slice(0, 5);
+}
+'use strict';
+
+/* =========================================================
+   엔진 · 상태 · 확률
+   ========================================================= */
+
+const SPEEDS = {
+  fast:   { label:'빠르게', sub:'약 3분', sec:1.55 },
+  normal: { label:'보통',   sub:'약 7분', sec:3.0  },
+  slow:   { label:'천천히', sub:'약 15분', sec:6.2 }
+};
+
+let G = null;              // 현재 삶
+let RAF = null;
+let LAST_T = 0;
+let ACC = 0;
+let MODAL = false;
+let AUTO_TIMER = null;
+let DEATH_TOKEN = 0;
+
+const LS_KEY = 'k50m_records_v1';
+
+/* ---------- 작은 도구 ---------- */
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+function rnd(a, b){ return a + Math.random() * (b - a); }
+function irnd(a, b){ return Math.round(rnd(a, b)); }
+function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+function wpick(pairs){
+  let sum = 0; for (const p of pairs) sum += p[1];
+  let r = Math.random() * sum;
+  for (const p of pairs){ r -= p[1]; if (r <= 0) return p[0]; }
+  return pairs[pairs.length - 1][0];
+}
+function weightPick(arr){
+  const total = arr.reduce((a, e) => a + (e.w || 1), 0);
+  let r = Math.random() * total;
+  for (const e of arr){ r -= (e.w || 1); if (r <= 0) return e; }
+  return arr[arr.length - 1];
+}
+function byId(id){ return document.getElementById(id); }
+
+function fmtMan(v){
+  const n = Math.round(v);
+  const sign = n < 0 ? '-' : '';
+  const x = Math.abs(n);
+  if (x >= 10000){
+    const eok = Math.floor(x / 10000);
+    const man = x % 10000;
+    return sign + comma(eok) + '억' + (man ? ' ' + comma(man) + '만' : '') + '원';
+  }
+  if (x === 0) return '0원';
+  return sign + comma(x) + '만원';
+}
+
+function comma(n){
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function josaRo(word){
+  const w = String(word || '');
+  if (!w) return '로';
+  const code = w.charCodeAt(w.length - 1);
+  if (code >= 0xAC00 && code <= 0xD7A3){
+    const jong = (code - 0xAC00) % 28;
+    return jong === 0 ? '로' : '으로';
+  }
+  return '로';
+}
+
+function stageOf(age){
+  if (age < 7) return '유년기';
+  if (age < 13) return '초등학생';
+  if (age < 19) return '청소년기';
+  if (age < 30) return '청년기';
+  if (age < 50) return '장년기';
+  if (age < 65) return '중년기';
+  return '노년기';
+}
+
+/* ---------- 삶의 시작 ---------- */
+function createLife(eraId, speedKey){
+  const era = ERA_LIST.find(e => e.id === eraId) || ERA_LIST[0];
+  const region = weightPick(REGIONS);
+  const q = irnd(1, 5);
+  const talent = pick(TALENTS);
+  const gender = Math.random() < 0.512 ? 'm' : 'f';
+
+  const stats = {
+    health: clamp(54 + (talent.stats.health || 0) + rnd(-5, 5), 12, 92),
+    happiness: clamp(44 + q * 2.2 + (talent.stats.happiness || 0) + rnd(-4, 4), 12, 92),
+    knowledge: clamp(36 + q * 2.4 + region.edu * 0.8 + (talent.stats.knowledge || 0) + rnd(-4, 4), 12, 92),
+    relations: clamp(47 + q * 1.0 + (talent.stats.relations || 0) + rnd(-5, 5), 12, 92)
+  };
+
+  G = {
+    era, speedKey: speedKey || 'normal',
+    age: 0, year: era.birth, alive: true,
+    gender, region, q, talent, stats,
+    cash: 0, debt: 0, invest: 0, deposit: 0,
+    home: { type:'parents', rent:0, deposit:0, loan:0, value:0, buyAge:0 },
+    homeValue: 0,
+    job: null, jobKey: null, working: false, careerYears: 0,
+    edu: 0, school: '', univ: '',
+    married: false, everMarried: false, marryAge: 0, spouseIncome: 0,
+    children: 0, everChildren: 0,
+    parentsAlive: true, parentCare: false,
+    firstHome: null,
+    flags: {},
+    log: [], peers: [],
+    used: new Set(), seenWorld: new Set(),
+    deathYear: null, cause: '',
+    mult: 1, auto: false, paused: false,
+    lastChips: []
+  };
+
+  G.peers = makePeers(era, gender, region, q);
+
+  addEntry({
+    type:'birth', key:true, title:'태어나다',
+    text:`${era.birth}년, ${region.name}의 ${q}분위 가정에서 ${gender === 'f' ? '여자아이' : '남자아이'}로 태어났다. 타고난 것: ${talent.name}.`,
+    sub:`${region.tone}. ${QUINTILES[q - 1].desc}`
+  });
+
+  // 첫해의 가족 풍경
+  addEntry({
+    type:'quiet',
+    text: q >= 4
+      ? '집에는 늘 누군가 있었다. 엄마의 책상에는 일정표가 붙어 있었고, 아빠는 주말마다 어딘가로 차를 몰았다.'
+      : q <= 2
+        ? '부모님은 늘 바빴다. 장롱 위에는 밀린 관리비 고지서가 쌓여 있었다.'
+        : '평범한 아파트, 평범한 주말. 저녁에는 세 식구가 같은 식탁에 앉았다.'
+  });
+
+  G.stats = stats;
+  recalc();
+  return G;
+}
+
+/* ---------- 같은 순간 태어난 사람들 ---------- */
+function makePeers(era, myGender, myRegion, myQ){
+  const profiles = [
+    { region: REGIONS.find(r => r.id === 'gangnam'), q:5, tier:'high' },
+    { region: REGIONS.find(r => r.id === 'gyeonggi'), q:3, tier:'mid' },
+    { region: pick([REGIONS.find(r => r.id === 'honam'), REGIONS.find(r => r.id === 'gyeongnam')]), q:1, tier:'low' }
+  ];
+  return profiles.map((p, i) => {
+    const gender = Math.random() < 0.5 ? 'm' : 'f';
+    const base = gender === 'm' ? era.lifeM : era.lifeF;
+    const adj = p.tier === 'high' ? 5 : p.tier === 'mid' ? 0 : -5;
+    const life = clamp(Math.round(base + adj + rnd(-8, 8)), 42, 102);
+    const lines = {};
+    [15, 30, 50, 70].forEach(a => {
+      const pool = PEER_LINES[p.tier][a];
+      lines[a] = pick(pool);
+    });
+    return {
+      id:'p' + i, region:p.region, q:p.q, tier:p.tier, gender, life, lines,
+      cause: null
+    };
+  });
+}
+
+function peerCause(age){
+  if (age < 50) return wpick([['사고', 45], ['병', 55]]);
+  if (age < 70) return wpick([['암', 45], ['심장 질환', 20], ['뇌혈관 질환', 15], ['사고', 10], ['기타', 10]]);
+  if (age < 85) return wpick([['암', 35], ['심장 질환', 18], ['폐렴', 15], ['뇌혈관 질환', 12], ['기타', 20]]);
+  return wpick([['노환', 45], ['폐렴', 20], ['심장 질환', 15], ['암', 10], ['기타', 10]]);
+}
+
+function peerStatus(p, age){
+  if (p.life <= age){
+    return `${p.life}세에 ${p.cause || peerCause(p.life)}${josaRo(p.cause || peerCause(p.life))} 세상을 떠났다.`;
+  }
+  let last = null;
+  [15, 30, 50, 70].forEach(a => { if (age >= a) last = a; });
+  if (!last) return '이제 막 태어났다.';
+  return p.lines[last];
+}
+
+function peerAgeLine(p, age){
+  if (p.life <= age) return `${p.life}세에 세상을 떠났다`;
+  return `${age}세 · ${peerStatus(p, age)}`;
+}
+
+function checkPeerCheckpoint(){
+  if (![15, 30, 50, 70].includes(G.age)) return;
+  const parts = G.peers.map(p => `${p.region.name} ${p.q}분위 — ${peerAgeLine(p, G.age)}`);
+  addEntry({
+    type:'peer', title:'같은 순간 태어난 사람들',
+    text: parts.join('\n')
+  });
+}
+
+/* ---------- 돈 ---------- */
+function recalc(){
+  if (!G) return;
+  const era = G.era;
+  let income = 0;
+  if (G.working && G.job) income += G.job.salary;
+  if (G.married && G.spouseIncome) income += G.spouseIncome;
+  if (G.age >= 65) income += pensionAmount();
+
+  let expense = 0;
+  const livingFactor = G.home.type === 'parents' ? 0.34 : 1;
+  income = Math.round(income * 0.845);
+  expense += G.region.living * 12 * 1.28 * livingFactor * (G.married ? 1.52 : 1);
+  if (G.married && G.children > 0) expense += 120;
+  if (G.home.type === 'monthly') expense += G.home.rent * 12;
+  if (G.age < 62) expense += G.children * 620 * era.income;
+  if (G.flags.childEdu && G.age < 55) expense += 500;
+  if (G.parentCare) expense += 350;
+  expense += G.debt * 0.045;
+
+  if (!G.working && G.home.type === 'parents' && !G.married){
+    income = 0; expense = Math.round(G.debt * 0.02);
+  } else if (G.age < 25 && !G.working && G.edu >= 2){
+    // 대학생 시절의 생활비 일부는 부모님·장학금·학자금으로 충당됩니다.
+    income += Math.round(expense * 0.75);
+  }
+
+  G.fin = {
+    income: Math.round(income),
+    expense: Math.round(expense),
+    net: Math.round(income - expense)
+  };
+}
+
+function pensionAmount(){
+  if (G.careerYears < 10) return Math.round(320 * G.era.income);
+  return Math.round(clamp(G.careerYears * 22, 320, 1500) * G.era.income);
+}
+
+function applyYearMoney(){
+  const fin = G.fin;
+  if (fin.net >= 0){
+    if (G.debt > 0){
+      const pay = Math.min(G.debt, Math.round(fin.net * 0.55));
+      G.debt -= pay;
+      G.cash += fin.net - pay;
+    } else {
+      G.cash += fin.net;
+    }
+  } else {
+    let need = -fin.net;
+    const useCash = Math.min(G.cash, need);
+    G.cash -= useCash; need -= useCash;
+    if (need > 0){
+      const useInv = Math.min(G.invest, need);
+      G.invest -= useInv; need -= useInv;
+    }
+    if (need > 0) G.debt += need;
+  }
+  if (G.invest > 0){
+    const r = 0.025 + rnd(-0.06, 0.07);
+    G.invest = Math.max(0, Math.round(G.invest * (1 + r)));
+  }
+  if (G.home.type === 'own' && G.home.value > 0){
+    const rate = G.era.id === 'm90' ? 0.020 : 0.012;
+    G.home.value = Math.round(G.home.value * (1 + rate));
+  }
+}
+
+function homeValue(){
+  return G.home.type === 'own' ? G.home.value : 0;
+}
+
+function netWorth(){
+  return Math.round(G.cash + G.invest + (G.home.type === 'jeonse' ? G.home.deposit : 0) + homeValue() - G.debt);
+}
+
+function clearHousing(){
+  if (G.home.type === 'jeonse'){
+    G.cash += G.home.deposit;
+    G.debt = Math.max(0, G.debt - G.home.loan);
+  } else if (G.home.type === 'own'){
+    G.cash += G.home.value;
+    G.debt = Math.max(0, G.debt - G.home.loan);
+  }
+  G.home = { type:'parents', rent:0, deposit:0, loan:0, value:0, buyAge:0 };
+}
+
+function setHome(type){
+  if (type === 'buy' || type === 'jeonse' || type === 'monthly' || type === 'parents'){
+    if (G.home.type === 'own' || G.home.type === 'jeonse') clearHousing();
+  }
+  const price = Math.round(G.region.price * G.era.house);
+  if (type === 'parents'){
+    G.home = { type:'parents', rent:0, deposit:0, loan:0, value:0, buyAge:0 };
+  } else if (type === 'monthly'){
+    G.home = { type:'monthly', rent:G.region.rent, deposit:0, loan:0, value:0, buyAge:0 };
+  } else if (type === 'jeonse'){
+    const deposit = Math.round(price * 0.52);
+    const use = Math.min(G.cash, deposit);
+    G.cash -= use;
+    const loan = Math.max(0, deposit - use);
+    G.debt += loan;
+    G.home = { type:'jeonse', rent:0, deposit, loan, value:0, buyAge:G.age };
+  } else if (type === 'buy'){
+    let p = price;
+    const cap = Math.max(26000, (G.job ? G.job.salary : 26000) * 8) + G.cash + (G.q - 1) * 4000;
+    p = Math.min(p, Math.round(cap));
+    const down = Math.round(p * 0.25);
+    const use = Math.min(G.cash, down);
+    G.cash -= use;
+    const loan = Math.max(0, p - use);
+    G.debt += loan;
+    G.home = { type:'own', rent:0, deposit:0, loan, value:p, buyAge:G.age };
+  }
+  if (!G.firstHome && type !== 'parents') G.firstHome = type;
+  recalc();
+}
+
+function setJob(key, salaryOverride){
+  const j = JOBS[key];
+  if (!j) return;
+  G.jobKey = key;
+  G.job = Object.assign({}, j);
+  G.job.salary = Math.round((salaryOverride != null ? salaryOverride : j.salary) * G.era.income);
+  G.working = j.salary > 0;
+  if (G.working && !G.jobStart) G.jobStart = G.age;
+  recalc();
+}
+
+function marry(){
+  G.married = true;
+  G.everMarried = true;
+  if (!G.marryAge) G.marryAge = G.age;
+  G.spouseIncome = Math.round(2350 * G.era.income * rnd(0.75, 1.35));
+  recalc();
+}
+
+function inherit(){
+  const base = [0, 450, 1300, 3200, 7500][G.q - 1];
+  if (base > 0) G.cash += Math.round(base * G.era.income * rnd(0.6, 1.5));
+}
+
+/* ---------- 한 해 ---------- */
+function passiveYear(){
+  const a = G.age;
+  let dh = a < 30 ? -0.05 : a < 45 ? -0.18 : a < 60 ? -0.45 : a < 75 ? -0.80 : -1.20;
+  if (G.flags.exercise) dh += 0.38;
+  if (G.flags.smoke) dh -= 0.35;
+  if (G.job && G.job.stress > 0.35) dh -= 0.16;
+  if (a >= 65 && !G.working) dh += 0.12;
+  G.stats.health = clamp(G.stats.health + dh + rnd(-0.4, 0.4), 3, 98);
+
+  G.stats.happiness += (52 - G.stats.happiness) * 0.026 + rnd(-0.9, 0.9);
+  if (G.married) G.stats.happiness += 0.18;
+  if (G.children > 0) G.stats.happiness += 0.08;
+  if (G.flags.widow) G.stats.happiness -= 0.25;
+
+  if (a > 65) G.stats.knowledge -= 0.12;
+  if (G.flags.widow) G.stats.relations -= 0.45;
+  if (a > 75 && !G.married) G.stats.relations -= 0.25;
+
+  for (const k of ['health','happiness','knowledge','relations']){
+    G.stats[k] = clamp(Math.round(G.stats[k] * 10) / 10, 3, 98);
+  }
+
+  if (G.working && G.job){
+    G.careerYears++;
+    G.job.salary = Math.round(G.job.salary * (1 + (G.job.growth || 0.02) * 0.65));
+  }
+
+  recalc();
+  applyYearMoney();
+
+  // 감당할 수 없는 주택 담보는 집을 팔아 정리합니다.
+  if (G.age >= 62 && G.home.type === 'own' && G.debt > 5000 &&
+      G.debt * 0.045 > Math.max(400, (G.fin ? G.fin.income : 0) * 0.5)){
+    const proceeds = G.home.value;
+    G.home = { type:'monthly', rent:G.region.rent, deposit:0, loan:0, value:0, buyAge:0 };
+    const pay = Math.min(G.debt, proceeds);
+    G.debt -= pay;
+    G.cash += proceeds - pay;
+    G.flags.soldHome = true;
+    addEntry({ type:'quiet', text:'이자를 감당할 수 없어 집을 팔았다. 남은 돈으로 빚을 갚고 월세 집으로 옮겼다.' });
+    recalc();
+  }
+
+  // 노년에 남은 빚은 법원의 채무 조정을 거칩니다.
+  if (G.age >= 75 && G.debt > 30000){
+    G.debt = Math.round(G.debt * 0.32);
+    G.flags.bankrupt = true;
+    addEntry({ type:'quiet', text:'더는 빚을 감당할 수 없어 법원에 채무 조정을 신청했다. 남은 빚의 일부가 탕감되었다.' });
+    recalc();
+  }
+}
+
+function mortality(){
+  const a = G.age;
+  const life = G.gender === 'm' ? G.era.lifeM : G.era.lifeF;
+  if (a < 40) return 0.00030 + (100 - G.stats.health) * 0.000006;
+  const q = 0.00118 * Math.exp(0.085 * (a - (life - 43.5))) * (1 + (65 - G.stats.health) / 70);
+  return Math.min(0.55, q);
+}
+
+function pickCause(){
+  const a = G.age;
+  if (G.flags.cancer) return '암';
+  if (a < 40) return wpick([['사고', 55], ['급성 질환', 25], ['암', 20]]);
+  if (a < 60) return wpick([['암', 45], ['심장 질환', 12], ['뇌혈관 질환', 9], ['간 질환', 6], ['사고', 8], ['기타 질환', 20]]);
+  if (a < 80) return wpick([['암', 38], ['심장 질환', 14], ['뇌혈관 질환', 9], ['폐렴', 8], ['당뇨병', 4], ['사고', 5], ['기타 질환', 22]]);
+  return wpick([['암', 18], ['폐렴', 12], ['심장 질환', 11], ['뇌혈관 질환', 7], ['치매', 6], ['노환', 30], ['기타 질환', 16]]);
+}
+
+function die(){
+  if (!G.alive) return;
+  G.alive = false;
+  G.cause = pickCause();
+  G.deathYear = G.year;
+  stopLoop();
+  const alone = !G.married && G.children === 0;
+  const familyLine = G.children > 0
+    ? '가족이 곁을 지켰다.'
+    : G.married
+      ? '배우자가 마지막까지 손을 잡고 있었다.'
+      : alone
+        ? '혼자였지만, 창밖에는 오후 햇빛이 비쳐 있었다.'
+        : '조용한 방에서 눈을 감았다.';
+  addEntry({
+    type:'death', key:true, title:'삶의 끝',
+    text:`${G.age}세, ${G.cause}${josaRo(G.cause)} 세상을 떠났다. ${familyLine}`
+  });
+  renderAll();
+  const rec = makeReport();
+  saveRecord(rec);
+  const token = ++DEATH_TOKEN;
+  setTimeout(() => {
+    if (token !== DEATH_TOKEN) return;
+    showReport(rec, true);
+  }, 1700);
+}
+
+function checkDeath(){
+  if (G.age >= 105){ die(); return true; }
+  if (Math.random() < mortality()){ die(); return true; }
+  return false;
+}
+
+/* ---------- 이벤트 ---------- */
+function eligible(e){
+  if (G.used.has(e.id)) return false;
+  if (e.at != null){
+    if (G.age !== e.at) return false;
+  } else {
+    const [a, b] = e.a;
+    if (G.age < a || G.age > b) return false;
+  }
+  return !e.when || e.when(G);
+}
+
+function pickEvent(){
+  const pool = EVENTS.filter(eligible);
+  if (!pool.length) return null;
+  const exact = pool.filter(e => e.at != null);
+  if (exact.length) return exact[0];
+  if (Math.random() > 0.56) return null;
+  return weightPick(pool);
+}
+
+function eventChoices(ev){
+  if (typeof ev.choices === 'function')
+    return ev.choices(G) || [];
+  return ev.choices || [];
+}
+
+function openEvent(ev){
+  G.used.add(ev.id);
+  MODAL = true;
+  const choices = eventChoices(ev);
+  byId('evAge').textContent = `${G.age}세 · ${G.year}년`;
+  byId('evStage').textContent = stageOf(G.age);
+  byId('evTitle').textContent = ev.title;
+  byId('evText').textContent = ev.text;
+  const box = byId('evChoices');
+  box.innerHTML = '';
+  choices.forEach((ch, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'choice';
+    const hint = effectHint(ch.fx);
+    b.innerHTML = `<span class="t"><span class="idx">${String(i + 1).padStart(2, '0')}</span><span>${escapeHtml(ch.t)}</span></span>${hint ? `<span class="e">${hint}</span>` : ''}`;
+    b.addEventListener('click', () => choose(ev, ch));
+    box.appendChild(b);
+  });
+  byId('eventOverlay').hidden = false;
+  setTimeout(() => {
+    const first = box.querySelector('button');
+    if (first) first.focus({ preventScroll:true });
+  }, 60);
+}
+
+function effectHint(fx){
+  if (!fx) return '';
+  const parts = [];
+  const map = { health:'건강', happiness:'행복', knowledge:'지식', relations:'관계' };
+  for (const k of ['health','happiness','knowledge','relations']){
+    const v = fx[k];
+    if (v) parts.push(`<i class="${v > 0 ? 'up' : 'down'}">${map[k]} ${v > 0 ? '↑' : '↓'}</i>`);
+  }
+  if (fx.cash > 0) parts.push('<i class="up">돈 ↑</i>');
+  if (fx.cash < 0) parts.push('<i class="down">돈 ↓</i>');
+  if (fx.debt > 0) parts.push('<i class="down">빚 ↑</i>');
+  if (fx.invest > 0) parts.push('<i>투자</i>');
+  if (fx.home === 'buy') parts.push('<i>자가</i>');
+  if (fx.home === 'jeonse') parts.push('<i>전세</i>');
+  if (fx.home === 'monthly') parts.push('<i>월세</i>');
+  if (fx.marry) parts.push('<i>결혼</i>');
+  if (fx.child) parts.push('<i>아이</i>');
+  if (fx.job) parts.push('<i>취업</i>');
+  if (fx.gamble) parts.push('<i>위험</i>');
+  return parts.join(' · ');
+}
+
+function choose(ev, ch){
+  byId('eventOverlay').hidden = true;
+  MODAL = false;
+  resolveEvent(ev, ch);
+}
+
+function resolveEvent(ev, ch){
+  G.used.add(ev.id);
+  const before = snapshotNumbers();
+  applyFx(ch.fx);
+  if (typeof ch.do === 'function'){ ch.do(G); recalc(); }
+  const after = snapshotNumbers();
+  let outcome = ch.out || '';
+  if (ch.fx && ch.fx.gamble){
+    outcome = after.net >= before.net ? (ch.outWin || ch.out || '') : (ch.outLose || ch.out || '');
+  }
+  const chips = diffChips(before, after, ch.fx);
+  const key = ['suneung','firstjob','marriage','child34','house32','parentsDeath','retire65','widow72'].includes(ev.id);
+
+  addEntry({
+    type:'event', key,
+    title: ev.title,
+    text: ev.text,
+    choice: ch.t,
+    outcome,
+    chips
+  });
+
+  if (ev.id === 'parentsDeath'){
+    G.parentsAlive = false;
+  }
+  if (ev.id === 'widow72'){
+    G.married = false;
+    G.spouseIncome = 0;
+    G.flags.widow = true;
+  }
+  if (ev.id === 'marriageCrisis' && ch.fx && ch.fx.married === false){
+    G.spouseIncome = 0;
+  }
+  renderAll();
+  finishYear();
+}
+
+function finishYear(){
+  if (!G || !G.alive) return;
+  checkPeerCheckpoint();
+  if (checkDeath()) return;
+  renderAll();
+}
+
+function applyFx(fx){
+  if (!fx) return;
+  for (const k of ['health','happiness','knowledge','relations']){
+    if (fx[k]) G.stats[k] = clamp(G.stats[k] + fx[k], 3, 98);
+  }
+  if (fx.cash) G.cash += fx.cash;
+  if (fx.debt) G.debt += fx.debt;
+  if (fx.invest) G.invest += fx.invest;
+  if (fx.gamble){
+    const g = fx.gamble;
+    const target = g.target === 'cash' ? 'cash' : 'invest';
+    const win = Math.random() < g.p;
+    const delta = win ? g.win : g.lose;
+    if (target === 'invest'){
+      G.invest = Math.max(0, G.invest + delta);
+    } else {
+      G.cash = Math.max(0, G.cash + delta);
+    }
+  }
+  if (fx.job) setJob(fx.job);
+  if (fx.salaryMult && G.job){
+    G.job.salary = Math.round(G.job.salary * fx.salaryMult);
+    G.working = true;
+  }
+  if (fx.salary != null){
+    if (!G.job) setJob('아르바이트', fx.salary);
+    else { G.job.salary = Math.round(fx.salary * G.era.income); }
+    G.working = true;
+  }
+  if (fx.working != null){
+    G.working = fx.working;
+  }
+  if (fx.edu != null) G.edu = fx.edu;
+  if (fx.school) G.school = fx.school;
+  if (fx.marry){
+    marry();
+    if (fx.cohabit) G.flags.cohabit = true;
+  }
+  if (fx.married === false){
+    G.married = false;
+    G.spouseIncome = 0;
+  }
+  if (fx.child){
+    G.children += fx.child;
+    G.everChildren = G.children;
+  }
+  if (fx.home) setHome(fx.home);
+  if (fx.inherit) inherit();
+  if (fx.flags) Object.assign(G.flags, fx.flags);
+  if (fx.do) fx.do(G);
+  if (G.cash < 0){ G.debt += -G.cash; G.cash = 0; }
+  recalc();
+}
+
+function snapshotNumbers(){
+  return {
+    stats: Object.assign({}, G.stats),
+    cash: G.cash, debt: G.debt, invest: G.invest,
+    net: netWorth(),
+    jobKey: G.jobKey, married: G.married, children: G.children,
+    homeType: G.home.type, edu: G.edu
+  };
+}
+
+function diffChips(before, after, fx){
+  const chips = [];
+  const map = { health:'건강', happiness:'행복', knowledge:'지식', relations:'관계' };
+  for (const k of ['health','happiness','knowledge','relations']){
+    const d = Math.round(after.stats[k] - before.stats[k]);
+    if (Math.abs(d) >= 1) chips.push({ t:`${map[k]} ${d > 0 ? '+' : ''}${d}`, c:d > 0 ? 'up' : 'down' });
+  }
+  const dn = after.net - before.net;
+  if (Math.abs(dn) >= 50) chips.push({ t:`재산 ${dn > 0 ? '+' : ''}${fmtMan(dn)}`, c:'money' });
+  if (after.jobKey && after.jobKey !== before.jobKey) chips.push({ t:'직장', c:'' });
+  if (after.married && !before.married) chips.push({ t:'결혼', c:'' });
+  if (after.children > before.children) chips.push({ t:`아이 +${after.children - before.children}`, c:'' });
+  if (after.homeType !== before.homeType){
+    const label = after.homeType === 'own' ? '자가' : after.homeType === 'jeonse' ? '전세' : after.homeType === 'monthly' ? '월세' : '본가';
+    chips.push({ t:label, c:'' });
+  }
+  if (after.edu > before.edu) chips.push({ t:'진학', c:'' });
+  return chips.slice(0, 5);
+}
+
+/* ---------- 기록 ---------- */
+function addEntry(e){
+  if (!G) return;
+  G.log.push(Object.assign({ age:G.age, year:G.year }, e));
+}
+
+function loadRecords(){
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return [];
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? arr : [];
+  } catch(err){ return []; }
+}
+
+function saveRecord(rec){
+  try {
+    const arr = loadRecords();
+    arr.unshift(rec);
+    localStorage.setItem(LS_KEY, JSON.stringify(arr.slice(0, 12)));
+  } catch(err){ /* 저장 공간이 없으면 조용히 넘어갑니다 */ }
+}
+
+/* ---------- 결과 ---------- */
+function causeShareFor(age, cause){
+  const overall = { '암':'24.8%', '심장 질환':'9.4%', '폐렴':'8.4%', '뇌혈관 질환':'6.9%', '치매':'4.2%' };
+  const over80 = { '암':'16.3%', '폐렴':'11.8%', '심장 질환':'10.5%' };
+  if (cause === '노환') return '54.1% (80세 이상 사망)';
+  if (age >= 80 && over80[cause]) return over80[cause] + ' (80세 이상)';
+  if (overall[cause]) return overall[cause] + ' (전체)';
+  return '—';
+}
+
+function makeReport(){
+  const net = netWorth();
+  const homeLabel = G.firstHome === 'own' ? '자가' : G.firstHome === 'jeonse' ? '전세' : G.firstHome === 'monthly' ? '월세' : '본가';
+  const genderWord = G.gender === 'f' ? '여자아이' : '남자아이';
+  const schoolText = G.edu >= 2 && G.school
+    ? `${G.school}을 나와`
+    : G.flags.earlyJob
+      ? '고등학교를 졸업하고 바로 일을 시작해'
+      : '고등학교를 졸업하고';
+  const jobText = G.job && G.careerYears > 0
+    ? ` ${G.job.label}${josaRo(G.job.label)} ${G.careerYears}년을 일했다.`
+    : ' 뚜렷한 직장 없이 지냈다.';
+  const nowHome = G.home.type === 'own' ? '자가' : G.home.type === 'jeonse' ? '전세' : G.home.type === 'monthly' ? '월세' : '본가';
+  let homeText;
+  if (!G.firstHome){
+    homeText = ' 독립하지 않고 부모님과 함께 살았다.';
+  } else if (homeLabel === nowHome){
+    homeText = ` ${homeLabel}로 독립해, 마지막에도 ${homeLabel} 집에서 살았다.`;
+  } else {
+    homeText = ` ${homeLabel}로 독립했고, 마지막에는 ${nowHome === '자가' ? '자기 집에서' : nowHome === '전세' ? '전세 집에서' : nowHome === '월세' ? '월세 집에서' : '부모님 집에서'} 살았다.`;
+  }
+  if (G.flags.soldHome){
+    homeText = ` ${homeLabel}로 독립했고, 집을 한 채 샀지만 나중에 팔아 ${nowHome === '월세' ? '월세' : nowHome === '전세' ? '전세' : '작은'} 집으로 옮겼다.`;
+  }
+  const familyText = G.everMarried
+    ? G.children > 0
+      ? ` ${G.marryAge}세에 결혼해 아이 ${G.children}명을 키웠다.`
+      : ` ${G.marryAge}세에 결혼했지만 아이는 없었다.`
+    : G.flags.cohabit
+      ? G.children > 0
+        ? ` 혼인신고 없이 함께 살며 아이 ${G.children}명을 키웠다.`
+        : ' 혼인신고 없이 함께 살았다.'
+      : ' 결혼하지 않고 혼자 살았다.';
+  const earlyText = G.age < 19
+    ? `${G.era.birth}년 ${G.region.name}의 ${G.q}분위 가정에서 ${genderWord}로 태어났다. ${G.age}세에 ${G.cause}${josaRo(G.cause)} 짧은 삶을 마쳤다.`
+    : `${G.era.birth}년 ${G.region.name}의 ${G.q}분위 가정에서 ${genderWord}로 태어났다. ${schoolText}${jobText}${familyText}${homeText} ${G.age}세, ${G.cause}${josaRo(G.cause)} 삶을 마쳤다.`;
+  const summary = earlyText;
+  const epithet = makeEpithet(net);
+  const highlights = G.log
+    .filter(e => e.key)
+    .map(e => ({ age:e.age, year:e.year, title:e.title, text:e.chosenText || e.outcome || e.text }));
+
+  const peers = G.peers.map(p => ({
+    region:p.region.name, q:p.q, gender:p.gender,
+    line: p.life <= G.age ? `${p.life}세에 ${p.cause || peerCause(p.life)}${josaRo(p.cause || peerCause(p.life))} 세상을 떠났다.` : `아직 살아 있다 (${G.age}세). ${peerStatus(p, G.age)}`,
+    age: p.life, alive: p.life > G.age
+  }));
+
+  const homeForCompare = homeLabel;
+  const causeShare = causeShareFor(G.age, G.cause);
+  const comparison = [
+    { k:'수명', you:`${G.age}세`, real:`${G.gender === 'm' ? '남 80.6' : '여 86.4'}세`, note:'2023 생명표' },
+    { k:'대학', you: G.edu >= 2 ? (G.school || '진학') : '미진학', real:'진학률 73.6%', note:'2024 고졸자' },
+    { k:'첫 독립', you: homeForCompare, real:'월세 45.1%', note:'2024 1인가구' },
+    { k:'자녀', you:`${G.children}명`, real:'0.75명', note:'2024 합계출산율' },
+    { k:'순자산', you: fmtMan(net), real:'4억 4,894만원', note:'2024 가구 평균' },
+    { k:'사망 원인', you: G.cause, real: causeShare, note:'2024 사망원인' }
+  ];
+
+  return {
+    id:'k' + Date.now() + Math.random().toString(36).slice(2, 6),
+    ts: Date.now(),
+    eraId: G.era.id, eraLabel: G.era.label,
+    birthYear: G.era.birth, deathYear: G.deathYear || G.year, age: G.age,
+    gender: G.gender, region: G.region.name, q: G.q, talent: G.talent.name,
+    school: G.school, edu: G.edu, jobLabel: G.job ? G.job.label : '무직',
+    careerYears: G.careerYears, married: G.everMarried, marryAge: G.marryAge,
+    children: G.children, home: homeForCompare,
+    stats: Object.assign({}, G.stats),
+    money: { cash:Math.round(G.cash), invest:Math.round(G.invest), deposit:Math.round(G.home.type === 'jeonse' ? G.home.deposit : 0), home:Math.round(homeValue()), debt:Math.round(G.debt), net },
+    cause: G.cause, epithet, summary,
+    highlights, peers, comparison,
+    flags: Object.keys(G.flags).filter(k => G.flags[k])
+  };
+}
+
+function makeEpithet(net){
+  const s = G.stats;
+  if (G.flags.biz && net > 0) return '자기 가게의 불을 직접 켜던 사람';
+  if (s.happiness >= 72 && s.relations >= 66) return '사람들 사이에서 웃음을 잃지 않은 사람';
+  if (net >= 70000) return '막다른 골목에서도 길을 만든 사람';
+  if (s.knowledge >= 74) return '끝까지 배우기를 멈추지 않은 사람';
+  if (G.children > 0 && s.relations >= 60) return '아이들의 뒷모습을 오래 지켜본 사람';
+  if (G.jobKey === '공무원' && G.careerYears >= 25) return '한자리에서 오래 일한 사람';
+  if (s.health >= 70 && G.age >= 85) return '오래, 건강하게 걸어간 사람';
+  if (s.relations >= 75) return '사람에게 먼저 손 내민 사람';
+  if (s.happiness >= 68) return '작은 것에 오래 웃은 사람';
+  if (G.q === 1 && net >= 20000) return '가난을 이겨 낸 사람';
+  const max = Math.max(s.health, s.happiness, s.knowledge, s.relations);
+  if (max === s.health) return '자기 몸을 소중히 여긴 사람';
+  if (max === s.happiness) return '자기 하루를 아낀 사람';
+  if (max === s.knowledge) return '궁금한 것을 놓지 않은 사람';
+  return '자기 몫의 하루를 성실히 산 사람';
+}
+
+function shareText(rec){
+  const ys = `${rec.birthYear} — ${rec.deathYear} (${rec.age}세)`;
+  const stats = `건강 ${Math.round(rec.stats.health)} · 행복 ${Math.round(rec.stats.happiness)} · 지식 ${Math.round(rec.stats.knowledge)} · 관계 ${Math.round(rec.stats.relations)}`;
+  const hl = (rec.highlights || []).filter(h => h.title !== '태어나다' && h.title !== '삶의 끝').slice(-3)
+    .map(h => `· ${h.age}세 ${h.title}`).join('\n');
+  return `5천만 분의 1 · 대한민국 인생 시뮬레이터
+
+${ys}
+${rec.region} · ${rec.q}분위 · ${rec.gender === 'f' ? '여성' : '남성'}
+「${rec.epithet}」
+
+${stats}
+순자산 ${fmtMan(rec.money.net)}
+
+${hl}${hl ? '\n' : ''}
+나도 살아보기 → https://bykosh.com/`;
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+}
+'use strict';
+
+/* =========================================================
+   화면 · 진행 · 결과 카드
+   ========================================================= */
+
+const BIRTHS_YEAR = 238300;
+const DEATHS_YEAR = 358569;
+const KEYS = ['health','happiness','knowledge','relations'];
+const KNAME = { health:'건강', happiness:'행복', knowledge:'지식', relations:'관계' };
+
+let selectedEra = 'now';
+let selectedSpeed = 'normal';
+let CURRENT_REC = null;
+let COUNTER_TIMER = null;
+
+/* ---------- 테마 ---------- */
+function currentTheme(){
+  const set = document.documentElement.getAttribute('data-theme');
+  if (set) return set;
+  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+function applyTheme(mode){
+  document.documentElement.setAttribute('data-theme', mode);
+  try { sessionStorage.setItem('k50m_theme', mode); } catch(err){}
+}
+function toggleTheme(){
+  applyTheme(currentTheme() === 'dark' ? 'light' : 'dark');
+}
+function initTheme(){
+  try {
+    const saved = sessionStorage.getItem('k50m_theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+  } catch(err){}
+  byId('themeBtn').addEventListener('click', toggleTheme);
+  byId('gameTheme').addEventListener('click', toggleTheme);
+  byId('repTheme').addEventListener('click', toggleTheme);
+}
+
+/* ---------- 시작 화면 ---------- */
+function renderSnapshot(){
+  byId('snapGrid').innerHTML = SNAPSHOT.map(s => `
+    <div class="snap">
+      <div class="v">${s.v}<small>${s.u}</small></div>
+      <div class="k">${s.k}</div>
+      <div class="n">${s.n}</div>
+    </div>`).join('');
+}
+
+function renderIndicators(){
+  const el = byId('indTable');
+  if (!el || typeof INDICATORS === 'undefined') return;
+  el.innerHTML = INDICATORS.map(r => `
+    <div class="ind-row"><span class="l">${r[0]}</span><span class="v">${r[1]}<small>${r[2]}</small></span></div>`).join('');
+}
+
+function renderDist(){
+  byId('distBars').innerHTML = DIST_GROUPS.map(g => {
+    const head = `<div class="dist-row"><div class="dist-name">${g.name}</div><div class="dist-track"><div class="dist-fill" style="width:${g.pct}%"></div></div><div class="dist-val">${g.pct}%</div></div>`;
+    const subs = g.subs.map(s => `<div class="dist-row sub"><div class="dist-name">${s.name}</div><div class="dist-track"><div class="dist-fill" style="width:${s.pct}%"></div></div><div class="dist-val">${s.pct}%</div></div>`).join('');
+    return head + subs;
+  }).join('');
+}
+
+function renderQuintiles(){
+  const max = QUINTILES[4].income;
+  byId('qRows').innerHTML = QUINTILES.map(qi => `
+    <div class="qrow ${qi.q === 5 ? 'hi' : ''}">
+      <span class="q">${qi.q}분위</span>
+      <span class="bar"><i style="width:${Math.round(qi.income / max * 100)}%"></i></span>
+      <span class="amt">월 ${qi.income.toLocaleString('ko-KR')}만</span>
+    </div>`).join('');
+}
+
+function renderEraOpts(){
+  byId('eraOpts').innerHTML = ERA_LIST.map(e => `
+    <button class="opt" type="button" role="radio" aria-checked="${e.id === selectedEra}" data-era="${e.id}">
+      <span class="check">✓</span>
+      <span class="t">${e.label}</span>
+      <span class="d">${e.desc}</span>
+    </button>`).join('');
+  byId('eraOpts').querySelectorAll('.opt').forEach(b => {
+    b.addEventListener('click', () => {
+      selectedEra = b.dataset.era;
+      byId('eraOpts').querySelectorAll('.opt').forEach(x => x.setAttribute('aria-checked', x === b ? 'true' : 'false'));
+    });
+  });
+}
+
+function renderSpeedOpts(){
+  byId('speedOpts').innerHTML = Object.entries(SPEEDS).map(([k, v]) => `
+    <button class="speed" type="button" role="radio" aria-checked="${k === selectedSpeed}" data-speed="${k}">
+      <b>${v.label}</b><span>${v.sub}</span>
+    </button>`).join('');
+  byId('speedOpts').querySelectorAll('.speed').forEach(b => {
+    b.addEventListener('click', () => {
+      selectedSpeed = b.dataset.speed;
+      byId('speedOpts').querySelectorAll('.speed').forEach(x => x.setAttribute('aria-checked', x === b ? 'true' : 'false'));
+    });
+  });
+}
+
+function renderMemorial(){
+  const recs = loadRecords();
+  const seedHtml = MEMORIAL_SEED.map(m => `
+    <div class="mem">
+      <div class="yrs">${m.y1} — ${m.y2} · ${m.age}세</div>
+      <div class="name">「${m.title}」</div>
+      <div class="meta">${m.region} · ${m.q} · 예시</div>
+    </div>`).join('');
+  const recHtml = recs.map(r => `
+    <div class="mem">
+      <div class="yrs">${r.birthYear} — ${r.deathYear} · ${r.age}세</div>
+      <div class="name">「${r.epithet}」</div>
+      <div class="meta">${r.region} · ${r.q}분위 · ${r.eraLabel || ''}</div>
+      <span class="mem-side"><button class="replay" type="button" data-rec="${r.id}">다시 보기</button></span>
+    </div>`).join('');
+  byId('memorialList').innerHTML = seedHtml + (recHtml || '<p class="mem-empty">아직 당신의 삶이 없습니다. 첫 삶을 살아보세요.</p>');
+  byId('memorialList').querySelectorAll('.replay').forEach(b => {
+    b.addEventListener('click', () => {
+      const r = loadRecords().find(x => x.id === b.dataset.rec);
+      if (r) showReport(r, false);
+    });
+  });
+}
+
+function initCounters(){
+  const upd = () => {
+    const now = new Date();
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const sec = Math.max(0, (now - start) / 1000);
+    const births = Math.floor(BIRTHS_YEAR / 365 * sec / 86400);
+    const deaths = Math.floor(DEATHS_YEAR / 365 * sec / 86400);
+    byId('cntBirth').textContent = births.toLocaleString('ko-KR');
+    byId('cntDeath').textContent = deaths.toLocaleString('ko-KR');
+    byId('todayLabel').textContent = `${now.getMonth() + 1}월 ${now.getDate()}일`;
+  };
+  upd();
+  if (COUNTER_TIMER) clearInterval(COUNTER_TIMER);
+  COUNTER_TIMER = setInterval(upd, 1000);
+}
+
+/* ---------- 시작 · 끝 ---------- */
+function startLife(eraId, speedKey){
+  DEATH_TOKEN++;
+  createLife(eraId || selectedEra, speedKey || selectedSpeed);
+  G.rendered = 0;
+  G.mult = 1;
+  G.paused = false;
+  MODAL = false;
+  byId('eventOverlay').hidden = true;
+  byId('feed').innerHTML = '';
+  byId('start').hidden = true;
+  byId('report').hidden = true;
+  byId('game').hidden = false;
+  document.body.classList.add('playing');
+  ACC = 0;
+  LAST_T = performance.now();
+  renderAll();
+  startLoop();
+  scrollFeed(true);
+}
+
+function toStart(){
+  DEATH_TOKEN++;
+  stopLoop();
+  MODAL = false;
+  byId('eventOverlay').hidden = true;
+  byId('cardOverlay').hidden = true;
+  byId('textOverlay').hidden = true;
+  byId('game').hidden = true;
+  byId('report').hidden = true;
+  byId('start').hidden = false;
+  document.body.classList.remove('playing');
+  G = null;
+  renderMemorial();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 진행 루프 ---------- */
+function startLoop(){
+  stopLoop();
+  LAST_T = performance.now();
+  ACC = 0;
+  const loop = (t) => {
+    const dt = Math.min(240, Math.max(0, t - LAST_T));
+    LAST_T = t;
+    if (G && G.alive && !G.paused && !MODAL){
+      ACC += dt * (G.mult || 1);
+      const dur = SPEEDS[G.speedKey].sec * 1000;
+      let guard = 0;
+      while (ACC >= dur && G.alive && !MODAL && guard < 8){
+        ACC -= dur;
+        step();
+        guard++;
+      }
+    }
+    RAF = requestAnimationFrame(loop);
+  };
+  RAF = requestAnimationFrame(loop);
+}
+
+function stopLoop(){
+  if (RAF) cancelAnimationFrame(RAF);
+  RAF = null;
+}
+
+function step(){
+  if (!G || !G.alive) return;
+  G.age++;
+  G.year++;
+  passiveYear();
+
+  const worlds = WORLDS[G.era.id] || [];
+  let worldShown = false;
+  for (const w of worlds){
+    if (w.at === G.age && !G.seenWorld.has(w.at)){
+      G.seenWorld.add(w.at);
+      addEntry({ type:'world', title:w.title, text:w.text });
+      if (w.fx) applyFx(w.fx);
+      worldShown = true;
+    }
+  }
+
+  renderAll();
+
+  const ev = pickEvent();
+  if (ev){
+    G.used.add(ev.id);
+    if (G.auto){
+      resolveEvent(ev, autoChoice(ev));
+    } else {
+      openEvent(ev);
+    }
+    return;
+  }
+
+  if (!worldShown) maybeAmbient();
+  finishYear();
+}
+
+function maybeAmbient(){
+  if (Math.random() > 0.56) return;
+  let key = 'child';
+  if (G.age >= 7 && G.age < 13) key = 'kid';
+  else if (G.age >= 13 && G.age < 19) key = 'teen';
+  else if (G.age >= 19 && G.age < 30) key = 'youth';
+  else if (G.age >= 30 && G.age < 50) key = 'adult';
+  else if (G.age >= 50 && G.age < 65) key = 'middle';
+  else if (G.age >= 65) key = 'senior';
+  addEntry({ type:'quiet', text: pick(AMBIENT[key]) });
+}
+
+function autoChoice(ev){
+  const choices = eventChoices(ev);
+  if (!choices.length) return { t:'지나간다', fx:{} };
+  // 자동 결정은 첫 번째(보통 가장 무난한) 선택을 조금 더 자주 고릅니다.
+  const weights = choices.map((c, i) => c.autoW != null ? c.autoW : (i === 0 ? 8 : 1));
+  let total = 0; for (const w of weights) total += w;
+  let r = Math.random() * total;
+  for (let i = 0; i < choices.length; i++){
+    r -= weights[i];
+    if (r <= 0) return choices[i];
+  }
+  return choices[0];
+}
+
+/* ---------- 렌더 ---------- */
+function renderAll(){
+  if (!G) return;
+  byId('ageNum').textContent = G.age;
+  byId('yearNum').textContent = G.year + '년';
+  byId('stageChip').textContent = stageOf(G.age);
+
+  const mini = KEYS.map(k => `
+    <div class="stat-mini" data-k="${k}">
+      <div class="row"><span>${KNAME[k]}</span><b>${Math.round(G.stats[k])}</b></div>
+      <div class="track"><i style="width:${Math.round(G.stats[k])}%"></i></div>
+    </div>`).join('');
+  byId('statMini').innerHTML = mini;
+
+  const full = KEYS.map(k => `
+    <div class="stat-full" data-k="${k}">
+      <div class="lab"><span>${KNAME[k]}</span><b>${Math.round(G.stats[k])}</b></div>
+      <div class="track"><i style="width:${Math.round(G.stats[k])}%"></i></div>
+    </div>`).join('');
+  byId('statFull').innerHTML = full;
+
+  const net = netWorth();
+  const assets = G.cash + G.invest + (G.home.type === 'jeonse' ? G.home.deposit : 0) + homeValue();
+  byId('netFull').textContent = fmtMan(net);
+  byId('netSub').textContent = `자산 ${fmtMan(assets)} · 빚 ${fmtMan(G.debt)}`;
+  byId('netMini').textContent = fmtMan(net);
+  const delta = byId('netDelta');
+  const ynet = G.fin ? G.fin.net : 0;
+  delta.textContent = (ynet >= 0 ? '+' : '') + fmtMan(ynet) + ' / 년';
+  delta.className = 'delta ' + (ynet >= 0 ? 'pos' : 'neg');
+
+  renderFacts();
+  renderPeers();
+  renderFeed();
+  syncControls();
+}
+
+function renderFacts(){
+  const homeLabel = G.home.type === 'own' ? '자가' : G.home.type === 'jeonse' ? '전세' : G.home.type === 'monthly' ? '월세' : '본가';
+  const jobLabel = G.job ? (G.working ? G.job.label : G.job.label + ' (쉬는 중)') : '아직 없음';
+  const fam = G.married ? (G.children > 0 ? `배우자 · 아이 ${G.children}명` : '배우자와 둘') : (G.children > 0 ? `아이 ${G.children}명` : '혼자');
+  const rows = [
+    ['직업', jobLabel],
+    ['사는 곳', homeLabel],
+    ['가족', fam],
+    ['학력', G.school || '—']
+  ];
+  byId('sideFacts').innerHTML = rows.map(r => `<div class="fact"><span>${r[0]}</span><b>${escapeHtml(r[1])}</b></div>`).join('');
+  byId('birthFacts').innerHTML = [
+    ['태어난 곳', G.region.name],
+    ['가정 형편', `${G.q}분위`],
+    ['타고난 것', G.talent.name],
+    ['시대', `${G.era.label} · ${G.era.birth}`]
+  ].map(r => `<div class="fact"><span>${r[0]}</span><b>${escapeHtml(r[1])}</b></div>`).join('');
+}
+
+function renderPeers(){
+  const cards = G.peers.map(p => `
+    <div class="peer-mini ${p.life <= G.age ? 'dead' : ''}">
+      <div class="p">${p.region.name} · ${p.q}분위</div>
+      <div class="s">${escapeHtml(peerAgeLine(p, G.age))}</div>
+    </div>`).join('');
+  byId('peerStrip').innerHTML = cards;
+  byId('peerFull').innerHTML = G.peers.map(p => `
+    <div class="peer-full ${p.life <= G.age ? 'dead' : ''}">
+      <div class="p">${p.region.name} · ${p.q}분위 · ${p.gender === 'f' ? '여' : '남'}</div>
+      <div class="s">${escapeHtml(peerAgeLine(p, G.age))}</div>
+    </div>`).join('');
+}
+
+function renderFeed(){
+  if (G.rendered == null) G.rendered = 0;
+  const el = byId('feedWrap');
+  const near = el.scrollHeight - el.scrollTop - el.clientHeight < 160;
+  let added = false;
+  while (G.rendered < G.log.length){
+    appendEntry(G.log[G.rendered]);
+    G.rendered++;
+    added = true;
+  }
+  if (added && (near || G.auto)) scrollFeed(true);
+}
+
+function scrollFeed(force){
+  const el = byId('feedWrap');
+  if (!el) return;
+  requestAnimationFrame(() => { el.scrollTop = el.scrollHeight; });
+}
+
+function appendEntry(e){
+  const wrap = document.createElement('div');
+  wrap.className = 'entry ' + (e.type || 'event') + (e.key ? ' key' : '');
+  const meta = `<div class="entry-age"><span>${e.age}세</span><span class="yr">${e.year}년</span>${e.type === 'world' ? '<span>시대</span>' : ''}</div>`;
+  let inner = meta;
+  if (e.type === 'quiet'){
+    inner += `<p class="entry-quiet">${escapeHtml(e.text)}</p>`;
+  } else {
+    inner += `<h3 class="entry-title">${escapeHtml(e.title || '')}</h3>`;
+    if (e.text) inner += `<p class="entry-text"${e.type === 'peer' ? ' style="white-space:pre-line"' : ''}>${escapeHtml(e.text)}</p>`;
+    if (e.sub) inner += `<p class="entry-text" style="color:var(--muted);font-size:12px;margin-top:6px">${escapeHtml(e.sub)}</p>`;
+    if (e.choice) inner += `<div class="entry-choice">선택 · <b>${escapeHtml(e.choice)}</b></div>`;
+    if (e.outcome) inner += `<p class="entry-text" style="margin-top:5px">${escapeHtml(e.outcome)}</p>`;
+    if (e.chips && e.chips.length) inner += `<div class="chips">${e.chips.map(c => `<span class="chip ${c.c || ''}">${escapeHtml(c.t)}</span>`).join('')}</div>`;
+  }
+  wrap.innerHTML = inner;
+  byId('feed').appendChild(wrap);
+}
+
+function syncControls(){
+  if (!G) return;
+  const p = byId('pauseBtn');
+  p.textContent = G.paused ? '▶' : 'II';
+  p.setAttribute('aria-label', G.paused ? '계속' : '일시정지');
+  byId('autoBtn').classList.toggle('on', !!G.auto);
+  byId('autoBtn').setAttribute('aria-pressed', G.auto ? 'true' : 'false');
+  document.querySelectorAll('.speed-group button').forEach(b => {
+    b.classList.toggle('on', Number(b.dataset.mult) === (G.mult || 1));
+  });
+}
+
+/* ---------- 선택지 ---------- */
+function openEvent(ev){
+  G.used.add(ev.id);
+  MODAL = true;
+  const choices = eventChoices(ev);
+  byId('evAge').textContent = `${G.age}세 · ${G.year}년`;
+  byId('evStage').textContent = stageOf(G.age);
+  byId('evTitle').textContent = ev.title;
+  byId('evText').textContent = ev.text;
+  byId('evFoot').textContent = '선택하면 삶이 이어집니다.';
+  const box = byId('evChoices');
+  box.innerHTML = '';
+  if (!choices.length){
+    const b = document.createElement('button');
+    b.className = 'choice';
+    b.innerHTML = '<span class="t"><span class="idx">01</span><span>계속 살아간다</span></span>';
+    b.addEventListener('click', () => choose(ev, { t:'계속 살아간다', fx:{} }));
+    box.appendChild(b);
+  } else {
+    choices.forEach((ch, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice';
+      const hint = effectHint(ch.fx);
+      b.innerHTML = `<span class="t"><span class="idx">${String(i + 1).padStart(2, '0')}</span><span>${escapeHtml(ch.t)}</span></span>${hint ? `<span class="e">${hint}</span>` : ''}`;
+      b.addEventListener('click', () => choose(ev, ch));
+      box.appendChild(b);
+    });
+  }
+  byId('eventOverlay').hidden = false;
+  setTimeout(() => {
+    const first = box.querySelector('button');
+    if (first) first.focus({ preventScroll:true });
+  }, 60);
+}
+
+function askConfirm(title, text, yes, onYes, onNo){
+  MODAL = true;
+  byId('evAge').textContent = stageOf(G.age) + ' · ' + G.age + '세';
+  byId('evStage').textContent = '';
+  byId('evTitle').textContent = title;
+  byId('evText').textContent = text;
+  byId('evFoot').textContent = '';
+  const box = byId('evChoices');
+  box.innerHTML = '';
+  const b1 = document.createElement('button');
+  b1.className = 'choice';
+  b1.innerHTML = `<span class="t"><span class="idx">01</span><span>${escapeHtml(yes)}</span></span>`;
+  b1.addEventListener('click', () => {
+    byId('eventOverlay').hidden = true;
+    MODAL = false;
+    onYes();
+  });
+  const b2 = document.createElement('button');
+  b2.className = 'choice';
+  b2.innerHTML = '<span class="t"><span class="idx">02</span><span>계속 살아간다</span></span>';
+  b2.addEventListener('click', () => {
+    byId('eventOverlay').hidden = true;
+    MODAL = false;
+    if (onNo) onNo();
+  });
+  box.appendChild(b1); box.appendChild(b2);
+  byId('eventOverlay').hidden = false;
+}
+
+/* ---------- 결과 화면 ---------- */
+function showReport(rec, isNew){
+  stopLoop();
+  document.body.classList.remove('playing');
+  byId('game').hidden = true;
+  byId('start').hidden = true;
+  byId('report').hidden = false;
+  CURRENT_REC = rec;
+  renderReport(rec, isNew);
+  byId('report').scrollTop = 0;
+}
+
+function renderReport(rec, isNew){
+  const stats = rec.stats || {};
+  const money = rec.money || {};
+  const statCards = KEYS.map(k => `
+    <div class="stat-card" data-k="${k}">
+      <div class="k">${KNAME[k]}</div>
+      <div class="v">${Math.round(stats[k] || 0)}</div>
+      <div class="track"><i style="width:${Math.round(stats[k] || 0)}%"></i></div>
+    </div>`).join('');
+
+  const highlights = (rec.highlights || []).map(h => `
+    <div class="tl-item">
+      <div class="a">${h.age}세 · ${h.year}년</div>
+      <div class="t">${escapeHtml(h.title)}</div>
+      <div class="d">${escapeHtml(h.text || '')}</div>
+    </div>`).join('');
+
+  const compare = (rec.comparison || []).map(c => `
+    <tr><td>${escapeHtml(c.k)}</td><td class="you">${escapeHtml(c.you)}</td><td class="real">${escapeHtml(c.real)}<br><span style="color:var(--muted);font-family:var(--sans);font-size:10px">${escapeHtml(c.note || '')}</span></td></tr>`).join('');
+
+  const peers = (rec.peers || []).map(p => `
+    <div class="pf">
+      <div><div class="p">${escapeHtml(p.region)} · ${p.q}분위 · ${p.gender === 'f' ? '여' : '남'}</div><div class="s">${escapeHtml(p.line)}</div></div>
+      <div class="age">${p.alive ? '생존' : p.age + '세'}</div>
+    </div>`).join('');
+
+  const homeParts = [];
+  if (money.cash) homeParts.push(`현금 ${fmtMan(money.cash)}`);
+  if (money.invest) homeParts.push(`투자 ${fmtMan(money.invest)}`);
+  if (money.deposit) homeParts.push(`보증금 ${fmtMan(money.deposit)}`);
+  if (money.home) homeParts.push(`집 ${fmtMan(money.home)}`);
+  const assetLine = homeParts.length ? homeParts.join(' · ') : '남은 자산 없음';
+  const debtLine = money.debt > 0 ? `빚 ${fmtMan(money.debt)}` : '빚 없음';
+
+  byId('repBody').innerHTML = `
+    <div class="report-hero">
+      <p class="kicker" style="margin-bottom:10px">${escapeHtml(rec.eraLabel || '')} · 인생 시뮬레이션</p>
+      <div class="report-years">${rec.birthYear} — ${rec.deathYear}<small>${rec.age}세</small></div>
+      <h1 class="epithet"><span class="q">「</span>${escapeHtml(rec.epithet)}<span class="q">」</span></h1>
+      <p class="report-sub">${escapeHtml(rec.region)} · ${rec.q}분위 · ${rec.gender === 'f' ? '여성' : '남성'} · ${escapeHtml(rec.talent || '')}</p>
+      <p class="report-summary">${escapeHtml(rec.summary || '')}</p>
+    </div>
+
+    <section class="report-sec">
+      <h3>마지막 상태</h3>
+      <div class="stat-grid">${statCards}</div>
+    </section>
+
+    <section class="report-sec">
+      <h3>남긴 것</h3>
+      <div class="money-card">
+        <div><div class="lab">순자산</div><div class="big">${fmtMan(money.net || 0)}</div></div>
+        <div class="sub">${escapeHtml(assetLine)}<br>${escapeHtml(debtLine)}</div>
+      </div>
+    </section>
+
+    <section class="report-sec">
+      <h3>삶의 장면</h3>
+      <div class="timeline">${highlights}</div>
+    </section>
+
+    <section class="report-sec">
+      <h3>당신의 삶 vs 실제 통계</h3>
+      <table class="compare">
+        <thead><tr><th>지표</th><th>당신</th><th>2023~24 실제</th></tr></thead>
+        <tbody>${compare}</tbody>
+      </table>
+    </section>
+
+    <section class="report-sec">
+      <h3>같은 순간 태어난 사람들</h3>
+      <div class="peers-final">${peers}</div>
+    </section>
+
+    <div class="report-actions">
+      <button class="btn-primary" type="button" id="actCard">결과 카드</button>
+      <button class="btn-ghost" type="button" id="actText">텍스트 공유</button>
+      <button class="btn-ghost" type="button" id="actAgain">다시 태어나기</button>
+      <button class="btn-ghost" type="button" id="actHome">처음으로</button>
+    </div>
+    <p class="report-note">${isNew ? '이 삶은 전생 기록에 저장되었습니다. ' : ''}기록은 <b>이 브라우저</b>에만 남습니다. 통계는 하나의 가능성일 뿐, 당신의 실제 삶을 정하지 않습니다.</p>
+  `;
+
+  byId('actCard').addEventListener('click', () => buildCard(rec));
+  byId('actText').addEventListener('click', () => showText(rec));
+  byId('actAgain').addEventListener('click', () => startLife(rec.eraId || 'now', G ? G.speedKey : selectedSpeed));
+  byId('actHome').addEventListener('click', toStart);
+}
+
+/* ---------- 공유 카드 ---------- */
+function wrapLines(ctx, text, maxWidth, maxLines){
+  const words = String(text).split(' ');
+  const lines = [];
+  let line = '';
+  for (const w of words){
+    const test = line ? line + ' ' + w : w;
+    if (ctx.measureText(test).width > maxWidth && line){
+      lines.push(line);
+      line = w;
+      if (lines.length >= maxLines) break;
+    } else {
+      line = test;
+    }
+  }
+  if (line && lines.length < maxLines) lines.push(line);
+  return lines;
+}
+
+async function buildCard(rec){
+  try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch(err){}
+  const W = 1080, H = 1350;
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const x = c.getContext('2d');
+
+  const bg = x.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#f8f3e8');
+  bg.addColorStop(1, '#efe6d5');
+  x.fillStyle = bg;
+  x.fillRect(0, 0, W, H);
+
+  x.fillStyle = 'rgba(158,27,50,.055)';
+  x.beginPath(); x.arc(980, 120, 210, 0, Math.PI * 2); x.fill();
+
+  x.strokeStyle = 'rgba(23,32,43,.14)';
+  x.lineWidth = 2;
+  x.strokeRect(40, 40, W - 80, H - 80);
+
+  x.fillStyle = '#9e1b32';
+  x.fillRect(84, 88, 52, 4);
+
+  x.fillStyle = '#17202b';
+  x.font = '600 30px "Pretendard", sans-serif';
+  x.textAlign = 'left';
+  x.fillText('5천만 분의 1', 84, 150);
+
+  x.fillStyle = '#7c776c';
+  x.font = '400 19px "Pretendard", sans-serif';
+  x.textAlign = 'right';
+  x.fillText('대한민국 인생 시뮬레이터', W - 84, 148);
+  x.textAlign = 'left';
+
+  x.fillStyle = '#17202b';
+  x.font = '500 68px "JetBrains Mono", monospace';
+  x.fillText(`${rec.birthYear} — ${rec.deathYear}`, 84, 268);
+
+  x.fillStyle = '#9e1b32';
+  x.font = '500 30px "Pretendard", sans-serif';
+  x.fillText(`${rec.age}세`, 86, 316);
+
+  x.fillStyle = '#3b4656';
+  x.font = '400 25px "Pretendard", sans-serif';
+  x.fillText(`${rec.region} · ${rec.q}분위 · ${rec.gender === 'f' ? '여성' : '남성'}`, 86, 368);
+
+  let epSize = 58;
+  x.font = `600 ${epSize}px "Hahmlet", serif`;
+  let epLines = wrapLines(x, `「${rec.epithet}」`, 900, 2);
+  if (epLines.length > 2 || (epLines[0] && x.measureText(epLines[0]).width > 900 && epLines.length === 1)){
+    epSize = 48;
+    x.font = `600 ${epSize}px "Hahmlet", serif`;
+    epLines = wrapLines(x, `「${rec.epithet}」`, 900, 2);
+  }
+  x.fillStyle = '#17202b';
+  epLines.forEach((l, i) => x.fillText(l, 84, 470 + i * (epSize + 14)));
+
+  const ruleY = 470 + epLines.length * (epSize + 14) + 10;
+  x.fillStyle = 'rgba(158,27,50,.7)';
+  x.fillRect(84, ruleY, 46, 3);
+
+  const stats = rec.stats || {};
+  const colors = { health:'#3d6b53', happiness:'#a5824f', knowledge:'#315a73', relations:'#9e1b32' };
+  const startY = ruleY + 62;
+  KEYS.forEach((k, i) => {
+    const col = i % 2, row = Math.floor(i / 2);
+    const cx = 84 + col * 462;
+    const cy = startY + row * 120;
+    x.fillStyle = '#7c776c';
+    x.font = '400 20px "Pretendard", sans-serif';
+    x.fillText(KNAME[k], cx, cy);
+    x.fillStyle = '#17202b';
+    x.font = '500 40px "JetBrains Mono", monospace';
+    x.fillText(String(Math.round(stats[k] || 0)), cx, cy + 44);
+    x.fillStyle = 'rgba(23,32,43,.12)';
+    x.fillRect(cx + 84, cy + 20, 300, 4);
+    x.fillStyle = colors[k];
+    x.fillRect(cx + 84, cy + 20, 300 * Math.max(0, Math.min(100, stats[k] || 0)) / 100, 4);
+  });
+
+  const money = rec.money || {};
+  const netY = startY + 250;
+  x.fillStyle = '#7c776c';
+  x.font = '400 20px "Pretendard", sans-serif';
+  x.fillText('남긴 순자산', 84, netY);
+  x.fillStyle = '#17202b';
+  x.font = '500 44px "JetBrains Mono", monospace';
+  x.fillText(fmtMan(money.net || 0), 84, netY + 50);
+
+  const ms = (rec.highlights || []).filter(h => h.title !== '태어나다' && h.title !== '삶의 끝').slice(-3);
+  let my = netY + 130;
+  x.fillStyle = '#9e1b32';
+  x.font = '500 18px "Pretendard", sans-serif';
+  x.fillText('삶의 장면', 84, my);
+  my += 34;
+  ms.forEach(h => {
+    x.fillStyle = '#7c776c';
+    x.font = '400 18px "JetBrains Mono", monospace';
+    x.fillText(`${h.age}세`, 84, my);
+    x.fillStyle = '#17202b';
+    x.font = '500 23px "Pretendard", sans-serif';
+    const lines = wrapLines(x, h.title, 760, 1);
+    x.fillText(lines[0] || '', 156, my);
+    my += 38;
+  });
+
+  x.fillStyle = 'rgba(23,32,43,.14)';
+  x.fillRect(84, 1210, W - 168, 1);
+  x.fillStyle = '#17202b';
+  x.font = '600 27px "Hahmlet", serif';
+  x.textAlign = 'center';
+  x.fillText('당신은 5천만 분의 1이었습니다', W / 2, 1262);
+  x.fillStyle = '#7c776c';
+  x.font = '400 17px "Pretendard", sans-serif';
+  x.fillText(`bykosh.com · ${new Date().toLocaleDateString('ko-KR')}`, W / 2, 1296);
+  x.textAlign = 'left';
+
+  c.toBlob((blob) => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    byId('cardImg').src = url;
+    const a = byId('cardDownload');
+    a.href = url;
+    a.download = `5천만분의1-${rec.birthYear}-${rec.deathYear}.png`;
+    byId('cardOverlay').hidden = false;
+  }, 'image/png');
+}
+
+function showText(rec){
+  byId('shareText').value = shareText(rec);
+  byId('textOverlay').hidden = false;
+  setTimeout(() => {
+    const ta = byId('shareText');
+    ta.focus();
+    ta.select();
+  }, 80);
+}
+
+async function copyShare(){
+  const ta = byId('shareText');
+  ta.focus();
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch(err){ ok = false; }
+  if (ok){
+    toast('복사했어요. 스레드·카톡에 붙여 넣으세요.');
+  } else {
+    ta.focus();
+    ta.select();
+    toast('자동 복사가 안 되면, 아래 글을 길게 눌러 직접 복사해 주세요.');
+  }
+}
+
+function toast(msg){
+  const t = byId('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ---------- 이벤트 연결 ---------- */
+function initControls(){
+  byId('startBtn').addEventListener('click', () => startLife(selectedEra, selectedSpeed));
+  const heroStart = byId('heroStart');
+  if (heroStart) heroStart.addEventListener('click', () => startLife(selectedEra, selectedSpeed));
+
+  byId('pauseBtn').addEventListener('click', () => {
+    if (!G) return;
+    G.paused = !G.paused;
+    syncControls();
+  });
+
+  document.querySelectorAll('.speed-group button').forEach(b => {
+    b.addEventListener('click', () => {
+      if (!G) return;
+      G.mult = Number(b.dataset.mult);
+      syncControls();
+    });
+  });
+
+  byId('autoBtn').addEventListener('click', () => {
+    if (!G) return;
+    G.auto = !G.auto;
+    syncControls();
+    toast(G.auto ? '자동 결정을 켰어요. 삶이 알아서 흘러갑니다.' : '자동 결정을 껐어요.');
+  });
+
+  byId('quitBtn').addEventListener('click', () => {
+    if (!G || !G.alive) return;
+    const wasPaused = G.paused;
+    G.paused = true;
+    syncControls();
+    askConfirm('이번 삶을 그만둘까요?', '지금까지의 삶은 기록되지 않습니다. 태어나기 전으로 돌아갑니다.', '그만두기', () => {
+      toStart();
+    }, () => {
+      G.paused = wasPaused;
+      syncControls();
+    });
+  });
+
+  byId('repClose').addEventListener('click', toStart);
+  byId('cardClose').addEventListener('click', () => { byId('cardOverlay').hidden = true; });
+  byId('textClose').addEventListener('click', () => { byId('textOverlay').hidden = true; });
+  byId('copyBtn').addEventListener('click', copyShare);
+  byId('cardToText').addEventListener('click', () => {
+    byId('cardOverlay').hidden = true;
+    if (CURRENT_REC) showText(CURRENT_REC);
+  });
+
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Escape') return;
+    if (!byId('cardOverlay').hidden){ byId('cardOverlay').hidden = true; return; }
+    if (!byId('textOverlay').hidden){ byId('textOverlay').hidden = true; return; }
+  });
+}
+
+/* ---------- 부팅 ---------- */
+function boot(){
+  initTheme();
+  renderSnapshot();
+  renderIndicators();
+  renderDist();
+  renderQuintiles();
+  renderEraOpts();
+  renderSpeedOpts();
+  renderMemorial();
+  initCounters();
+  initControls();
+}
+
+document.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>

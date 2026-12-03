@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2126 · AI·기후위기 미래 100년 시뮬레이터</title>
+<meta name="description" content="2026년에 태어나 2126년까지, AI와 기후위기가 바꿔 놓을 100년을 살아보는 인생 시뮬레이터. IPCC·UN·IMF 실제 전망 지표 기반.">
+<link rel="canonical" href="https://bykosh.com/2126/">
+<meta name="robots" content="index,follow">
+<meta name="author" content="bykosh">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="2126 · AI·기후위기 미래 100년 시뮬레이터">
+<meta property="og:description" content="2026년에 태어나 2126년까지. AI와 기후위기가 지나간 100년을 15개의 선택으로 살아봅니다. 한/영 지원 · IPCC·UN·IMF 전망 기반.">
+<meta property="og:url" content="https://bykosh.com/2126/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://bykosh.com/2126/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2126 · AI·기후위기 미래 100년 시뮬레이터">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2126 · AI·기후위기 미래 100년 시뮬레이터">
+<meta name="twitter:description" content="AI와 기후위기가 지나간 100년을 15개의 선택으로. 2026 → 2126 미래 인생 시뮬레이터.">
+<meta name="twitter:image" content="https://bykosh.com/2126/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23101a2e'/%3E%3Ctext x='50' y='73' font-size='42' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='%23e26076'%3E26%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "2126 · AI·기후위기 미래 100년 시뮬레이터",
+  "url": "https://bykosh.com/2126/",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web",
+  "inLanguage": ["ko", "en"],
+  "description": "2026년에 태어나 2126년까지. AI와 기후위기가 지나간 100년을 15개의 선택으로 살아봅니다. IPCC·UN·IMF 전망 기반.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+  "publisher": {"@type": "Organization", "name": "bykosh", "url": "https://bykosh.com/"}
+}
+</script>
+<style>
+:root{
+  --paper:#f3f0e7;
+  --paper2:#ece8dc;
+  --card:#fbf9f3;
+  --ink:#101a2e;
+  --ink2:#5a6274;
+  --ink3:#8b919e;
+  --line:#d9d3c4;
+  --accent:#9e1b32;
+  --accent-soft:rgba(158,27,50,.10);
+  --cool:#0f766e;
+  --warm:#b45309;
+  --indigo:#3b4b8f;
+  --rose:#a8405e;
+  --hot:#c2410c;
+  --shadow:0 18px 48px rgba(16,26,46,.08);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#0c1017;
+    --paper2:#11161f;
+    --card:#141a24;
+    --ink:#eceae2;
+    --ink2:#a3aab8;
+    --ink3:#6f7787;
+    --line:#28303c;
+    --accent:#e26076;
+    --accent-soft:rgba(226,96,118,.12);
+    --cool:#2dd4bf;
+    --warm:#fbbf24;
+    --indigo:#93a4ee;
+    --rose:#f08aa4;
+    --hot:#fb923c;
+    --shadow:0 18px 48px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, var(--paper2), transparent 60%),
+    var(--paper);
+  color:var(--ink);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font-size:16px;line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%}
+a{color:inherit}
+button{font-family:inherit}
+::selection{background:var(--accent);color:#fff}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+.screen{display:none}
+.screen.active{display:block}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+.serif{font-family:Hahmlet,Georgia,serif}
+
+/* ---------- top bar ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.brand{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);font-weight:600}
+.brand-dot{color:var(--accent)}
+.topbar-right{display:flex;align-items:center;gap:12px}
+.ver{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.06em;color:var(--ink3);display:none}
+@media(min-width:640px){.ver{display:inline}}
+.langs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card);gap:2px}
+.lang{border:0;background:transparent;color:var(--ink2);font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer;font-weight:600;letter-spacing:.01em}
+.lang.on{background:var(--ink);color:var(--paper)}
+
+/* ---------- start ---------- */
+.start-grid{display:grid;gap:30px;padding-top:34px;padding-bottom:10px}
+@media(min-width:920px){
+  .start-grid{grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:44px;padding-top:34px;align-items:start}
+}
+.eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);flex:none}
+.display{margin:0;line-height:.82}
+.d-num{display:block;font-family:Hahmlet,Georgia,serif;font-weight:600;font-size:clamp(96px,24vw,182px);letter-spacing:-.045em;line-height:.84;color:var(--ink)}
+.d-num .a{color:var(--accent)}
+.kicker{font-family:Hahmlet,Georgia,serif;font-weight:600;font-size:clamp(21px,4.4vw,31px);line-height:1.3;margin:14px 0 10px;letter-spacing:-.01em}
+.lead{margin:0 0 20px;color:var(--ink2);font-size:15.5px;max-width:46ch}
+.facts{display:flex;flex-wrap:nowrap;gap:10px 18px;margin:0 0 20px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fact{display:flex;flex-direction:column;gap:1px;flex:1 1 0;min-width:0}
+.fact b{font-family:"JetBrains Mono",monospace;font-size:21px;letter-spacing:-.03em;line-height:1.2}
+.fact span{font-size:10.5px;color:var(--ink2);line-height:1.35}
+.picker{margin-bottom:14px}
+.picker-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.picker-head>span:first-child{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink2);text-transform:uppercase}
+.hint{font-size:11.5px;color:var(--ink3)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chips.three{grid-template-columns:repeat(3,1fr)}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 13px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s,transform .15s;min-height:56px}
+.chip:hover{border-color:var(--ink3)}
+.chip.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.chip b{display:block;font-size:13.5px;font-weight:700;line-height:1.35}
+.chip small{display:block;font-size:11px;opacity:.72;margin-top:2px;line-height:1.35}
+.chip.on small{opacity:.9}
+@media(min-width:920px){
+  .chips{grid-template-columns:repeat(4,1fr)}
+  .chips.three{grid-template-columns:repeat(3,1fr)}
+  .chip{min-height:50px;padding:9px 11px}
+}
+.cta{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:430px;border:0;border-radius:999px;background:var(--accent);color:#fff;padding:18px 26px;font-size:16.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;box-shadow:0 10px 30px var(--accent-soft);transition:transform .15s,filter .15s}
+.cta:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.cta-arrow{font-family:"JetBrains Mono",monospace;font-weight:400}
+.fine{margin:12px 0 0;font-size:11.5px;color:var(--ink3);max-width:44ch}
+
+.start-aside{display:grid;gap:14px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:18px}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.card h3{margin:0;font-family:Hahmlet,Georgia,serif;font-size:16.5px;font-weight:600;letter-spacing:-.01em}
+.badge{font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.05em;color:var(--ink2);border:1px solid var(--line);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.small{margin:0 0 12px;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.src{margin:10px 0 0;font-size:10.5px;color:var(--ink3);line-height:1.45}
+.bar-row{display:grid;grid-template-columns:108px minmax(0,1fr) 42px;gap:8px;align-items:center;font-size:11.5px;padding:3.5px 0}
+.bar-row .lb{white-space:normal;line-height:1.25;word-break:keep-all}
+.bar-row .vl{text-align:right;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--ink2)}
+.bar-track{height:7px;background:var(--paper2);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;background:var(--cool)}
+.bar-fill.warm{background:var(--warm)}
+.bar-fill.hot{background:var(--hot)}
+.bar-fill.indigo{background:var(--indigo)}
+
+/* ---------- refs ---------- */
+.refs{display:grid;gap:14px;margin-top:38px}
+@media(min-width:780px){.refs{grid-template-columns:repeat(3,1fr)}}
+.ref{position:relative;border-top:2px solid var(--ink);padding-top:12px}
+.ref .tagname{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.ref h3{font-family:Hahmlet,Georgia,serif;font-size:18px;margin:5px 0 8px;font-weight:600}
+.ref p{margin:0 0 10px;font-size:12.5px;color:var(--ink2);line-height:1.55}
+.ref .num{font-family:"JetBrains Mono",monospace;font-size:23px;letter-spacing:-.03em;line-height:1.1;display:block}
+.ref .num em{font-style:normal;font-size:12px;color:var(--ink2);margin-left:4px;letter-spacing:0}
+.ref ul{list-style:none;margin:8px 0 0;padding:0;font-size:12px;color:var(--ink2);display:grid;gap:4px}
+.ref li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:3px}
+.ref li b{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--ink);white-space:nowrap}
+
+/* ---------- archive ---------- */
+.archive{margin-top:44px}
+.sec-head{margin-bottom:14px}
+.sec-head h2{font-family:Hahmlet,Georgia,serif;font-size:24px;margin:0 0 3px;font-weight:600;letter-spacing:-.02em}
+.sec-head p{margin:0;font-size:12.5px;color:var(--ink2)}
+.arch-list{display:grid;gap:10px}
+@media(min-width:760px){.arch-list{grid-template-columns:repeat(3,1fr)}}
+.arch{display:block;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px;cursor:pointer;transition:border-color .15s,transform .15s}
+.arch:hover{border-color:var(--ink3);transform:translateY(-1px)}
+.arch .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink3);margin-bottom:6px}
+.arch .ti{font-family:Hahmlet,Georgia,serif;font-size:15.5px;font-weight:600;line-height:1.35;margin-bottom:4px;display:block}
+.arch .meta{font-size:11.5px;color:var(--ink2)}
+.arch .st{display:flex;gap:8px;margin-top:8px;font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink3);flex-wrap:wrap}
+.arch.mine{border-color:var(--accent)}
+.foot{margin:40px 0 0;padding:22px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3)}
+.foot p{margin:0 0 6px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 14px}
+.foot a{text-decoration:none;border-bottom:1px solid var(--line)}
+
+/* ---------- play ---------- */
+.playbar{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line)}
+.playbar-in{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.pb-left,.pb-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mini{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:32px}
+.mini:hover{border-color:var(--ink3)}
+.mini.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.mini.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.speeds{display:inline-flex;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:2px;gap:1px}
+.speeds .mini{border:0;background:transparent;padding:4px 9px;min-height:26px;font-family:"JetBrains Mono",monospace;font-size:11.5px}
+.speeds .mini.on{background:var(--ink);color:var(--paper)}
+.toggle{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink2);cursor:pointer;user-select:none;padding:0 2px}
+.toggle input{appearance:none;-webkit-appearance:none;width:32px;height:19px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:background .15s;flex:none;margin:0}
+.toggle input:checked{background:var(--accent)}
+.toggle input::after{content:"";position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:var(--paper);transition:transform .15s}
+.toggle input:checked::after{transform:translateX(13px)}
+.toggle span{white-space:nowrap}
+
+.play-grid{display:grid;gap:20px;padding-top:18px;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+@media(min-width:920px){
+  .play-grid{grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:34px;align-items:start;padding-top:26px}
+}
+.yearhero{padding:2px 0 12px}
+.yh-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.year{font-family:"JetBrains Mono",monospace;font-size:clamp(52px,13vw,86px);font-weight:400;line-height:.95;letter-spacing:-.055em}
+.ages{text-align:right;padding-bottom:6px}
+.ages .ag{font-family:"JetBrains Mono",monospace;font-size:19px;letter-spacing:-.02em}
+.ages .sc{display:block;font-size:11px;color:var(--ink2);margin-top:1px}
+.heat{margin-top:14px;position:relative;height:9px;border-radius:0;background:linear-gradient(90deg,#0f766e 0%,#65a30d 32%,#f59e0b 62%,#dc2626 100%);opacity:.9}
+.heat-mask{position:absolute;inset:0;background:var(--paper);opacity:.8;left:0;transition:left .4s linear,width .4s linear;box-shadow:-1px 0 0 var(--ink3)}
+.heat-mark{position:absolute;top:-5px;width:2px;height:19px;background:var(--ink);transform:translateX(-1px)}
+.heat-scale{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--ink3);margin-top:5px}
+.quickplanet{display:flex;align-items:baseline;gap:16px;margin-top:9px;font-size:11.5px;color:var(--ink2)}
+.quickplanet span{display:inline-flex;align-items:baseline;gap:4px}
+.quickplanet i{font-style:normal}
+.quickplanet b{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink);font-weight:500;letter-spacing:-.02em}
+.quickplanet .qpyear{margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink3)}
+
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:11px 18px;margin:10px 0 16px}
+@media(min-width:560px){.meters{grid-template-columns:repeat(4,1fr)}}
+.meter .mt{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--ink2);margin-bottom:3px;gap:6px}
+.meter .mv{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--ink)}
+.meter .mtr{height:5px;background:var(--paper2);border-radius:3px;overflow:hidden}
+.meter .mf{height:100%;border-radius:3px;transition:width .35s ease}
+.mf.h{background:var(--cool)} .mf.hp{background:var(--warm)} .mf.a{background:var(--indigo)} .mf.r{background:var(--rose)}
+.moneyline{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;font-size:12px;color:var(--ink2);margin-bottom:14px}
+.moneyline b{font-family:"JetBrains Mono",monospace;font-size:15px;color:var(--ink);letter-spacing:-.02em}
+
+.event{border:1px solid var(--accent);border-radius:16px;background:var(--card);padding:18px;margin:0 0 16px;box-shadow:var(--shadow);animation:pop .28s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.event .etag{display:flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.06em;color:var(--accent);text-transform:uppercase;margin-bottom:7px}
+.event .etag .waiting{display:none;margin-left:auto;color:var(--ink3);text-transform:none;letter-spacing:0}
+.event.pending .etag .waiting{display:inline}
+.event h3{font-family:Hahmlet,Georgia,serif;font-size:21px;line-height:1.3;margin:0 0 7px;font-weight:600;letter-spacing:-.01em}
+.event .edesc{font-size:13.8px;color:var(--ink2);margin:0 0 14px;line-height:1.6}
+.choices{display:grid;gap:7px}
+.choice{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:11px;padding:11px 13px;font-size:13.5px;cursor:pointer;transition:border-color .12s,background .12s;line-height:1.45}
+.choice:hover{border-color:var(--accent);background:var(--card)}
+.choice .cn{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink3);padding-top:2px;flex:none}
+.choice .cx{flex:1}
+.choice.auto{border-color:var(--accent)}
+
+.logbox h3,.mates h3,.sideh{font-family:Hahmlet,Georgia,serif;font-size:15.5px;margin:0 0 8px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logbox h3 span{font-family:Pretendard,sans-serif;font-size:11px;color:var(--ink3);font-weight:400}
+.loglist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;max-height:52vh;overflow:auto;scrollbar-width:thin}
+@media(min-width:920px){.loglist{max-height:60vh}}
+.logline{display:grid;grid-template-columns:50px minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.5;animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.logline .ly{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink3);padding-top:2px}
+.logline.k-event .lx{font-weight:600}
+.logline.k-choice .lx{color:var(--ink2)}
+.logline .lm{color:var(--ink3)}
+
+.planet{display:grid;gap:10px;margin-bottom:20px}
+@media(max-width:559px){
+  .planet{grid-template-columns:1fr 1fr;gap:8px}
+  .pcard{padding:11px}
+  .pcard .pl span:last-child{display:none}
+  .pcard .pv{font-size:22px}
+  .pcard .pd{font-size:10px}
+  .spark{height:22px;margin-top:6px}
+}
+.pcard{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px}
+.pcard .pl{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--ink2);margin-bottom:2px}
+.pcard .pv{font-family:"JetBrains Mono",monospace;font-size:29px;letter-spacing:-.04em;line-height:1.15}
+.pcard .pv small{font-size:12px;color:var(--ink2);letter-spacing:0;margin-left:5px}
+.pcard .pd{font-size:11px;color:var(--ink3);margin-top:1px}
+.spark{display:block;width:100%;height:30px;margin-top:8px;overflow:visible}
+.spark .base{stroke:var(--line);stroke-width:.6}
+.mates{border-top:1px solid var(--line);padding-top:14px}
+.mate{padding:9px 0;border-bottom:1px dashed var(--line)}
+.mate:last-child{border-bottom:0}
+.mate .mrow{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.mate .mn{font-size:13px;font-weight:700}
+.mate .mn i{font-style:normal;font-weight:400;color:var(--ink2);font-size:11.5px;margin-left:5px}
+.mate .ma{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink3);white-space:nowrap}
+.mate .ms{font-size:12px;color:var(--ink2);line-height:1.5;margin-top:2px}
+
+.quitslot{margin:16px 0 0}
+.quitbox{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--ink2);display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.quitbox .qb{display:flex;gap:6px}
+
+/* ---------- end ---------- */
+.end-wrap{padding-top:34px;padding-bottom:calc(50px + env(safe-area-inset-bottom))}
+.end-grid{display:flex;flex-direction:column;gap:24px}
+@media(min-width:920px){
+  .end-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.75fr);
+    grid-template-areas:"main side" "tl side";gap:24px 40px;align-items:start}
+  .end-main{grid-area:main}
+  .end-side{grid-area:side}
+  .end-timeline{grid-area:tl}
+}
+.end-eyebrow{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.end-eyebrow::before{content:"";width:22px;height:1px;background:var(--accent);display:inline-block}
+.end-title{font-family:Hahmlet,Georgia,serif;font-size:clamp(32px,7.5vw,52px);line-height:1.16;letter-spacing:-.025em;margin:0 0 10px;font-weight:600}
+.end-meta{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--ink2);margin:0 0 8px;letter-spacing:-.01em}
+.end-verdict{font-size:15px;color:var(--ink2);margin:0 0 22px;max-width:52ch;line-height:1.65}
+.end-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:18px}
+@media(min-width:560px){.end-stats{grid-template-columns:repeat(4,1fr)}}
+.es{display:flex;flex-direction:column;gap:2px}
+.es .esl{font-size:11px;color:var(--ink2)}
+.es .esv{font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:-.03em;line-height:1.15}
+.es .esb{height:4px;background:var(--paper2);border-radius:2px;overflow:hidden;margin-top:3px}
+.es .esb i{display:block;height:100%;border-radius:2px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px;text-decoration:none}
+.btn:hover{border-color:var(--ink3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.06)}
+.note{font-size:11px;color:var(--ink3);margin:0 0 22px;min-height:15px}
+.note.ok{color:var(--cool)}
+.cardtitle{font-family:Hahmlet,Georgia,serif;font-size:14.5px;margin:0 0 10px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cardtitle span{font-family:Pretendard,sans-serif;font-size:10.5px;color:var(--ink3);font-weight:400}
+.end-side{display:grid;gap:14px}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border-bottom:0}
+.kv b{font-family:"JetBrains Mono",monospace;font-weight:500;text-align:right}
+.kv b.hot{color:var(--hot)}
+.cmp{width:100%;border-collapse:collapse;font-size:11.5px}
+.cmp th{text-align:left;font-weight:400;color:var(--ink3);padding:0 0 6px;font-size:10.5px}
+.cmp td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top;line-height:1.45}
+.cmp td:last-child{text-align:right;font-family:"JetBrains Mono",monospace;font-size:11px;white-space:nowrap}
+.cmp td.mid{text-align:right;font-family:"JetBrains Mono",monospace;font-size:11px;white-space:nowrap;color:var(--ink2)}
+.end-timeline{border-top:1px solid var(--line);padding-top:16px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:6px 0;font-size:13px;line-height:1.5;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border-bottom:0}
+.tl .ty{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink3);padding-top:2px}
+.cardpreview{margin-top:16px}
+.cardpreview img{width:100%;max-width:340px;border:1px solid var(--line);border-radius:10px;display:block}
+.cardpreview .cap{font-size:10.5px;color:var(--ink3);margin-top:5px}
+.copybox{margin-top:10px}
+.copybox textarea{width:100%;height:180px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:10px;font-family:"JetBrains Mono",monospace;font-size:11px;line-height:1.6;resize:vertical}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:9px 16px;border-radius:999px;font-size:12.5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:90;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="app">
+
+<!-- ================= START ================= -->
+<section id="screen-start" class="screen active">
+  <div class="wrap topbar">
+    <a class="brand" href="https://bykosh.com/" aria-label="bykosh.com 홈으로"><span aria-hidden="true">←</span> bykosh<span class="brand-dot">.</span></a>
+    <div class="topbar-right">
+      <span class="ver" data-k="ver"></span>
+      <div class="langs" role="group" aria-label="Language">
+        <button class="lang" data-lang="ko">한국어</button>
+        <button class="lang" data-lang="en">English</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap start-grid">
+    <div class="start-main">
+      <p class="eyebrow"><span class="dot"></span><span data-k="eyebrow"></span></p>
+      <h1 class="display"><span class="d-num">212<span class="a">6</span></span></h1>
+      <p class="kicker" data-k="kicker"></p>
+      <p class="lead" data-k="lead"></p>
+
+      <div class="facts">
+        <div class="fact"><b id="factBirth">4.1</b><span data-k="factBirth"></span></div>
+        <div class="fact"><b id="factTemp">+1.30°C</b><span data-k="factTemp"></span></div>
+        <div class="fact"><b id="factAI">8%</b><span data-k="factAI"></span></div>
+      </div>
+
+      <div class="picker">
+        <div class="picker-head"><span data-k="scenHead"></span><span class="hint" data-k="scenHint"></span></div>
+        <div class="chips" id="scenChips"></div>
+      </div>
+
+      <div class="picker">
+        <div class="picker-head"><span data-k="speedHead"></span><span class="hint" data-k="speedHint"></span></div>
+        <div class="chips three" id="speedChips"></div>
+      </div>
+
+      <button class="cta" id="btnBirth"><span data-k="cta"></span><span class="cta-arrow">→</span></button>
+      <p class="fine" data-k="fine"></p>
+    </div>
+
+    <aside class="start-aside">
+      <div class="card">
+        <div class="card-head"><h3 data-k="birthHead"></h3><span class="badge">UN WPP 2024</span></div>
+        <p class="small" data-k="birthSub"></p>
+        <div id="birthBars"></div>
+        <p class="src" data-k="birthSrc"></p>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3 data-k="aiHead"></h3><span class="badge">IMF 2024</span></div>
+        <p class="small" data-k="aiSub"></p>
+        <div id="aiBars"></div>
+        <p class="src" data-k="aiSrc"></p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="wrap">
+    <section class="refs" id="refs"></section>
+
+    <section class="archive">
+      <div class="sec-head">
+        <h2 data-k="archHead"></h2>
+        <p data-k="archSub"></p>
+      </div>
+      <div class="arch-list" id="archList"></div>
+    </section>
+
+    <footer class="foot">
+      <p data-k="foot"></p>
+      <p class="foot-links">
+        <a href="https://bykosh.com/">bykosh.com</a>
+        <a href="https://bykosh.com/night/" data-k="footNight"></a>
+        <a href="https://bykosh.com/island/" data-k="footIsland"></a>
+        <a href="/privacy.html" data-k="footPrivacy"></a>
+      </p>
+    </footer>
+  </div>
+</section>
+
+<!-- ================= PLAY ================= -->
+<section id="screen-play" class="screen">
+  <div class="playbar">
+    <div class="wrap playbar-in">
+      <div class="pb-left">
+        <button class="mini" id="btnPause" aria-label="pause">❚❚ <span data-k="pause"></span></button>
+        <div class="speeds" id="speedBtns">
+          <button class="mini" data-mult="1">1x</button>
+          <button class="mini on" data-mult="2">2x</button>
+          <button class="mini" data-mult="4">4x</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="autoDecide"><span data-k="auto"></span></label>
+      </div>
+      <div class="pb-right">
+        <div class="langs" role="group" aria-label="Language">
+          <button class="lang" data-lang="ko">한국어</button>
+          <button class="lang" data-lang="en">English</button>
+        </div>
+        <button class="mini ghost" id="btnQuit"><span data-k="quit"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap play-grid">
+    <div class="col-left">
+      <div class="yearhero">
+        <div class="yh-top">
+          <div class="year" id="yearNum">2026</div>
+          <div class="ages">
+            <div class="ag" id="ageNum">0</div>
+            <span class="sc" id="scenLabel"></span>
+          </div>
+        </div>
+        <div class="heat" id="heat">
+          <div class="heat-mask" id="heatMask" style="left:0;width:0"></div>
+          <div class="heat-mark" id="heatMark" style="left:0"></div>
+        </div>
+        <div class="heat-scale"><span>+1.3°C</span><span>+2.4</span><span>+3.6</span><span id="heatEndLbl">+4.9°C</span></div>
+        <div class="quickplanet">
+          <span><i data-k="qpEarth"></i><b id="qpTemp">+1.30°C</b></span>
+          <span><i data-k="qpAI"></i><b id="qpAuto">8%</b></span>
+          <span class="qpyear" id="qpYear">2026</span>
+        </div>
+      </div>
+
+      <div class="meters" id="meters"></div>
+      <div class="moneyline"><span data-k="netWorth"></span><b id="moneyVal">$0</b></div>
+
+      <div class="event-slot" id="eventSlot"></div>
+
+      <div class="quitslot" id="quitSlot"></div>
+
+      <div class="logbox">
+        <h3><span data-k="logHead"></span><span data-k="logHint"></span></h3>
+        <ol class="loglist" id="logList"></ol>
+      </div>
+    </div>
+
+    <aside class="col-right">
+      <div class="planet" id="planet"></div>
+      <div class="mates">
+        <h3 data-k="matesHead"></h3>
+        <div id="mateList"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= END ================= -->
+<section id="screen-end" class="screen">
+  <div class="wrap topbar">
+    <a class="brand" href="https://bykosh.com/" aria-label="bykosh.com 홈으로"><span aria-hidden="true">←</span> bykosh<span class="brand-dot">.</span></a>
+    <div class="topbar-right">
+      <span class="ver" data-k="ver"></span>
+      <div class="langs" role="group" aria-label="Language">
+        <button class="lang" data-lang="ko">한국어</button>
+        <button class="lang" data-lang="en">English</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap end-wrap">
+    <div class="end-grid">
+      <div class="end-main">
+        <p class="end-eyebrow" data-k="endEyebrow"></p>
+        <h2 class="end-title" id="endTitle"></h2>
+        <p class="end-meta" id="endMeta"></p>
+        <p class="end-verdict" id="endVerdict"></p>
+        <div class="end-stats" id="endStats"></div>
+        <div class="actions">
+          <button class="btn primary" id="btnCard"><span data-k="saveCard"></span></button>
+          <button class="btn" id="btnText"><span data-k="copyText"></span></button>
+          <button class="btn" id="btnAgain"><span data-k="again"></span></button>
+          <button class="btn" id="btnArchive"><span data-k="toArchive"></span></button>
+        </div>
+        <p class="note" id="endNote"></p>
+        <div class="cardpreview" id="cardPreview" hidden></div>
+        <div class="copybox" id="copyBox" hidden><textarea id="copyArea" readonly></textarea></div>
+
+      </div>
+
+      <aside class="end-side">
+        <div class="card">
+          <h3 class="cardtitle"><span data-k="planetHead"></span><span class="badge" id="planetBadge"></span></h3>
+          <div id="endPlanet"></div>
+        </div>
+        <div class="card">
+          <h3 class="cardtitle"><span data-k="matesEndHead"></span></h3>
+          <div id="endMates"></div>
+        </div>
+        <div class="card">
+          <h3 class="cardtitle"><span data-k="compareHead"></span><span class="badge">IPCC · UN · IMF</span></h3>
+          <div id="endCompare"></div>
+        </div>
+        <div class="card">
+          <h3 class="cardtitle"><span data-k="sourcesHead"></span></h3>
+          <div id="endSources"></div>
+        </div>
+      </aside>
+      <div class="end-timeline">
+        <h3 class="cardtitle"><span data-k="timelineHead"></span></h3>
+        <ol class="tl" id="endLog"></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+</div>
+<script>
+(function(){
+'use strict';
+
+/* =========================================================
+   0. language
+   ========================================================= */
+var lang = 'ko';
+try{ var _sl = localStorage.getItem('f100.lang'); if(_sl==='ko'||_sl==='en') lang = _sl; }catch(e){}
+function tr(ko,en){ return lang==='ko' ? ko : en; }
+
+var UI = {
+ko:{
+  ver:'v1.0 · 2026 → 2126',
+  eyebrow:'2026 → 2126 · 미래 100년 시뮬레이터',
+  kicker:'AI와 기후위기가 지나간 100년',
+  lead:'2026년, 지구 어딘가에서 태어난 당신. 인구 82억, 평균기온 +1.3°C, AI 자동화 8%의 세계에서 2126년까지 살아봅니다. 선택 하나가 100년을 조금씩 바꿉니다.',
+  factBirth:'초당 출생 (UN 2024)',
+  factTemp:'2026년 지구 기온',
+  factAI:'2026년 AI 자동화',
+  scenHead:'미래 경로',
+  scenHint:'IPCC 시나리오 기반',
+  speedHead:'진행 속도',
+  speedHint:'한 번의 인생',
+  cta:'2026년에 태어나기',
+  fine:'언제든 멈추고 배속을 바꿀 수 있습니다. 건강·행복·적응력·관계 네 스탯과 지구 지표가 함께 움직이고, 15번의 선택이 결과를 바꿉니다. 기록은 이 브라우저에만 저장됩니다.',
+  birthHead:'지금 태어난다면, 어디서?',
+  birthSub:'UN 세계인구전망 2024 · 연간 출생아 1억 3,200만 명의 지역 비중',
+  birthSrc:'게임에서는 한국 출생 확률을 실제 약 0.2%보다 높은 1.5%로 잡았습니다.',
+  aiHead:'당신의 일자리는 AI에 얼마나 닿아 있나',
+  aiSub:'IMF 2024 · 일자리 중 AI 노출 비중',
+  aiSrc:'게임의 ‘AI 자동화율’은 노출된 일자리가 실제로 대체된 비율로 단순화한 값입니다.',
+  archHead:'미래 기록관',
+  archSub:'먼저 살아본 100년들. 당신의 기록도 여기에 쌓입니다.',
+  foot:'2126 · AI·기후위기 미래 100년 시뮬레이터 — IPCC·UN·IMF의 공개 전망 지표를 바탕으로 만든 게임입니다. 수치는 전망을 단순화한 것이며 미래를 예측하지 않습니다.',
+  footNight:'밤길 10km', footIsland:'무인도 생존 시뮬레이터',
+  footPrivacy:'개인정보처리방침',
+  pause:'일시정지', resume:'계속', auto:'자동 결정', quit:'그만두기',
+  netWorth:'순자산', logHead:'연대기', logHint:'최근 기록부터',
+  matesHead:'2026년, 같은 해 태어난 사람들',
+  endEyebrow:'생애 리포트',
+  saveCard:'결과 카드 저장', copyText:'텍스트 복사', again:'다시 태어나기', toArchive:'기록관 보기',
+  timelineHead:'100년의 기록', planetHead:'당신이 살아낸 지구',
+  matesEndHead:'동기 3명의 결말', compareHead:'실제 전망과 비교', sourcesHead:'지표 출처',
+  health:'건강', happy:'행복', adapt:'적응력', relation:'관계',
+  tempLabel:'지구 평균기온', autoLabel:'AI 자동화율', qpEarth:'지구', qpAI:'AI',
+  tempRef:'IPCC · 산업화 이전 대비', autoRef:'IMF 노출도 기반 추정',
+  since:'시작 +1.30°C',
+  scenRefTrend:'현 추세 SSP2-4.5', scenRefAi:'AI 초가속', scenRefHeat:'기후 극한 SSP5-8.5',
+  waiting:'선택 대기', autoPick:'자동 결정',
+  pauseHint:'일시정지됨',
+  quitAsk:'이번 100년을 기록하지 않고 그만둘까요?',
+  quitYes:'그만두기', quitNo:'계속 살기',
+  saved:'결과 카드를 저장했습니다.', copied:'결과를 복사했습니다.',
+  copyReady:'복사할 글을 아래에 폈습니다. 길게 눌러 복사하세요.',
+  archiveEmpty:'아직 기록이 없습니다.',
+  seedTag:'예시',
+  yearUnit:'년', ageUnit:'세',
+  diedAt:'세에 세상을 떠났다', livedTo:'세까지 살았다',
+  simCol:'시뮬레이션', realCol:'실제 전망',
+  cardSaved:'공유 카드 미리보기', cardCap:'카드를 누르면 이미지로 저장됩니다.',
+  yourLife:'당신의 100년'
+},
+en:{
+  ver:'v1.0 · 2026 → 2126',
+  eyebrow:'2026 → 2126 · A hundred-year simulator',
+  kicker:'The century AI and the climate made',
+  lead:'Born somewhere on Earth in 2026. Live to 2126 in a world of 8.2 billion people, +1.3°C of warming and 8% automation. Every choice bends the century a little.',
+  factBirth:'births per second',
+  factTemp:'global temperature',
+  factAI:'AI automation',
+  scenHead:'Future path',
+  scenHint:'based on IPCC scenarios',
+  speedHead:'Pace',
+  speedHint:'one life per run',
+  cta:'Be born in 2026',
+  fine:'Pause or change speed at any time. Four stats and the planet’s numbers move together, and fifteen choices shape the ending. Records stay in this browser.',
+  birthHead:'If you were born now, where?',
+  birthSub:'UN World Population Prospects 2024 · share of 132 million births a year',
+  birthSrc:'In this game Korea is weighted at 1.5%, above the real figure of about 0.2%.',
+  aiHead:'How exposed is your job to AI',
+  aiSub:'IMF 2024 · share of jobs exposed to AI',
+  aiSrc:'The game’s “automation rate” simplifies exposure into jobs actually replaced.',
+  archHead:'Archive of futures',
+  archSub:'Centuries already lived. Yours will be kept here too.',
+  foot:'2126 · The Next Hundred Years — a game built on public projections from the IPCC, UN and IMF. The numbers simplify those projections; they do not predict the future.',
+  footNight:'Night Walk 10km', footIsland:'Island Survival',
+  footPrivacy:'Privacy Policy',
+  pause:'Pause', resume:'Resume', auto:'Auto-decide', quit:'Quit',
+  netWorth:'Net worth', logHead:'Chronicle', logHint:'newest first',
+  matesHead:'Born the same year as you',
+  endEyebrow:'Life report',
+  saveCard:'Save result card', copyText:'Copy text', again:'Be born again', toArchive:'Open archive',
+  timelineHead:'A hundred years', planetHead:'The Earth you lived through',
+  matesEndHead:'How the other three ended', compareHead:'Against real projections', sourcesHead:'Sources',
+  health:'Health', happy:'Happiness', adapt:'Adaptability', relation:'Bonds',
+  tempLabel:'Global temperature', autoLabel:'AI automation', qpEarth:'Earth', qpAI:'AI',
+  tempRef:'IPCC · vs pre-industrial', autoRef:'estimated from IMF exposure',
+  since:'start +1.30°C',
+  scenRefTrend:'current trend SSP2-4.5', scenRefAi:'AI acceleration', scenRefHeat:'climate extreme SSP5-8.5',
+  waiting:'awaiting choice', autoPick:'auto',
+  pauseHint:'paused',
+  quitAsk:'Quit this century without saving it?',
+  quitYes:'Quit', quitNo:'Keep living',
+  saved:'Result card saved.', copied:'Result copied.',
+  copyReady:'The text is below — press and hold to copy.',
+  archiveEmpty:'No records yet.',
+  seedTag:'sample',
+  yearUnit:'', ageUnit:'',
+  diedAt:' died at ', livedTo:' lived to ',
+  simCol:'simulation', realCol:'real projection',
+  cardSaved:'Share card preview', cardCap:'Tap the card to save it as an image.',
+  yourLife:'Your hundred years'
+}
+};
+function t(k){ var v = UI[lang][k]; return v==null ? (UI.ko[k]||k) : v; }
+
+/* =========================================================
+   1. data — real projections
+   ========================================================= */
+var SCEN = {
+  trend:{ code:'SSP2-4.5', chip:{ko:'현 추세',en:'Current trend'}, sub:{ko:'+2.7°C · 지금 속도',en:'+2.7°C · as we are'}, note:{ko:'AI는 서서히, 더위는 꾸준히.',en:'AI spreads steadily, heat keeps rising.'} },
+  ai:{ code:'Singularity', chip:{ko:'AI 초가속',en:'AI acceleration'}, sub:{ko:'자동화 86% · 특이점',en:'86% automation'}, note:{ko:'2040년대에 AI가 노동을 삼킨다. 기후는 현 추세.',en:'AI swallows labour in the 2040s. Climate follows the current path.'} },
+  heat:{ code:'SSP5-8.5', chip:{ko:'기후 극한',en:'Climate extreme'}, sub:{ko:'+4.4°C · 감축 실패',en:'+4.4°C · no mitigation'}, note:{ko:'폭염과 이주가 일상이 된다.',en:'Heatwaves and migration become ordinary.'} },
+  random:{ code:'?', chip:{ko:'무작위',en:'Random'}, sub:{ko:'매번 다른 100년',en:'a different century'}, note:{ko:'세계가 알아서 고른다.',en:'The world decides for you.'} }
+};
+var TEMP_CURVE = {
+  trend:[[2026,1.30],[2040,1.62],[2050,1.90],[2060,2.12],[2070,2.30],[2080,2.45],[2090,2.58],[2100,2.68],[2126,2.78]],
+  ai:[[2026,1.30],[2040,1.58],[2050,1.82],[2060,2.00],[2070,2.16],[2080,2.30],[2090,2.42],[2100,2.52],[2126,2.62]],
+  heat:[[2026,1.30],[2040,1.85],[2050,2.35],[2060,2.85],[2070,3.35],[2080,3.75],[2090,4.10],[2100,4.40],[2126,4.85]]
+};
+var AUTO_CURVE = {
+  trend:[[2026,8],[2035,17],[2045,26],[2055,33],[2065,39],[2080,46],[2100,53],[2126,58]],
+  ai:[[2026,8],[2032,22],[2040,40],[2050,58],[2060,70],[2080,80],[2100,86],[2126,89]],
+  heat:[[2026,7],[2040,16],[2050,22],[2060,27],[2080,32],[2100,36],[2126,39]]
+};
+function interp(curve, year){
+  if(year<=curve[0][0]) return curve[0][1];
+  for(var i=1;i<curve.length;i++){
+    if(year<=curve[i][0]){
+      var a=curve[i-1], b=curve[i];
+      return a[1] + (b[1]-a[1])*((year-a[0])/(b[0]-a[0]));
+    }
+  }
+  return curve[curve.length-1][1];
+}
+var REGIONS = [
+  {id:'ssa', w:26.5, ko:'사하라이남 아프리카', en:'Sub-Saharan Africa', mult:0.42, h:-6, heatSens:1.30},
+  {id:'sas', w:23.5, ko:'남아시아', en:'South Asia', mult:0.55, h:-4, heatSens:1.35},
+  {id:'eas', w:16.0, ko:'동아시아', en:'East Asia', mult:1.00, h:0, heatSens:1.00},
+  {id:'mena', w:9.0, ko:'중동·북아프리카', en:'Middle East & N. Africa', mult:0.68, h:-2, heatSens:1.35},
+  {id:'sea', w:8.0, ko:'동남아시아', en:'Southeast Asia', mult:0.72, h:-2, heatSens:1.25},
+  {id:'lam', w:8.0, ko:'중남미', en:'Latin America', mult:0.82, h:0, heatSens:1.05},
+  {id:'eur', w:5.0, ko:'유럽', en:'Europe', mult:1.55, h:3, heatSens:0.85},
+  {id:'nam', w:3.5, ko:'북미', en:'North America', mult:1.90, h:2, heatSens:0.90},
+  {id:'kr', w:1.5, ko:'한국', en:'Korea', mult:1.50, h:4, heatSens:1.00}
+];
+var TIERS = [
+  {w:0.38, ko:'가난한 가정', en:'a poor household', money:0, inc:500},
+  {w:0.33, ko:'낮은 중산층', en:'a lower-middle household', money:250, inc:1500},
+  {w:0.20, ko:'중산층', en:'a middle-income household', money:1800, inc:4000},
+  {w:0.09, ko:'부유한 가정', en:'a wealthy household', money:9000, inc:12000}
+];
+var TITLES = [
+  {id:'witness100', ko:'100세의 증인', en:'Witness of a Century'},
+  {id:'adapt', ko:'적응의 세대', en:'The Adaptive Generation'},
+  {id:'wealth', ko:'AI 시대의 자산 설계자', en:'Architect of AI Wealth'},
+  {id:'village', ko:'마지막 동네의 어른', en:'Elder of the Last Neighbourhood'},
+  {id:'happy', ko:'느린 낙관주의자', en:'The Slow Optimist'},
+  {id:'health', ko:'몸으로 버틴 사람', en:'The One Who Endured'},
+  {id:'migrant', ko:'기후 이주의 세대', en:'Generation of Climate Migration'},
+  {id:'survivor', ko:'이름 없는 생존자', en:'The Unnamed Survivor'}
+];
+function titleOf(id){ for(var i=0;i<TITLES.length;i++){ if(TITLES[i].id===id) return TITLES[i][lang]; } return TITLES[TITLES.length-1][lang]; }
+
+/* =========================================================
+   2. data — events
+   ========================================================= */
+var EVENTS = [
+{age:7,id:'tutor',
+ tag:{ko:'2033 · 교육',en:'2033 · School'},
+ title:{ko:'AI 과외 선생님이 온 날',en:'The day the AI tutor arrived'},
+ desc:{ko:'학교에 1인 1AI 튜터가 들어왔다. 친구들은 쉬는 시간에도 화면을 들여다본다. 오늘 오후, 당신은 무엇을 할까.',
+       en:'Every child at school now has an AI tutor. Friends stare at their screens even at break. What will you do this afternoon?'},
+ choices:[
+  {t:{ko:'AI 튜터와 매일 두 시간',en:'Two hours a day with the tutor'}, fx:{a:8,r:-4,hp:1}, res:{ko:'수학은 두 학년 앞으로 나갔지만, 쉬는 시간에 부를 친구는 줄었다.',en:'You pulled two grades ahead in maths. The list of friends to call at break got shorter.'}},
+  {t:{ko:'운동장에서 친구들과 논다',en:'Play outside with friends'}, fx:{r:7,h:5,a:-2}, res:{ko:'해 질 때까지 공을 찼다. AI가 가르쳐 주지 못하는 걸 배운 해였다.',en:'You played until dark. That year you learned what no AI could teach.'}},
+  {t:{ko:'부모님과 저녁 산책',en:'Evening walks with your parents'}, fx:{r:5,hp:4,h:2}, res:{ko:'부모님은 AI를 잘 몰랐지만, 걷는 동안 세상 이야기를 많이 해 주었다.',en:'Your parents never quite got AI, but on those walks they told you a lot about the world.'}}
+ ]},
+{age:10,id:'basicincome',
+ tag:{ko:'2036 · 노동',en:'2036 · Work'},
+ title:{ko:'아빠의 일자리가 사라졌다',en:'Your father’s job disappeared'},
+ desc:{ko:'공장의 자동화로 집안의 월급 하나가 끊겼다. 도시는 기본소득 시범 지역으로 뽑혔다. 신청서는 이미 식탁 위에 놓여 있다.',
+       en:'Automation took one of the household’s paycheques. The city was picked for a basic-income pilot, and the form sits on the kitchen table.'},
+ choices:[
+  {t:{ko:'기본소득을 신청하고 아껴 산다',en:'Apply for basic income and live lean'}, fx:{m:300,hp:2,a:2,r:-1}, res:{ko:'매달 들어오는 작은 돈으로 버텼다. 없는 것보다는 나았지만, 충분하지는 않았다.',en:'A small monthly sum kept you afloat. Better than nothing, not enough.'}},
+  {t:{ko:'부모와 작은 일을 시작한다',en:'Start small work with your parents'}, fx:{m:200,r:4,h:-1}, res:{ko:'주말마다 수리와 배달을 도왔다. 돈보다 가족이 함께 있는 시간이 오래 남았다.',en:'Weekends of repairs and deliveries. The time together outlasted the money.'}},
+  {t:{ko:'더 큰 도시로 전학을 간다',en:'Transfer to a bigger city'}, fx:{m:-500,a:4,r:-3}, res:{ko:'새 교실에서 다시 친구를 만들었다. 낯섦은 빨리 배우는 법을 가르쳐 주었다.',en:'You made friends in a new classroom. Strangeness taught you to learn fast.'}}
+ ]},
+{age:12,id:'heatwave',
+ tag:{ko:'2038 · 기후',en:'2038 · Climate'},
+ title:{ko:'여름이 사라진 방학',en:'The summer that disappeared'},
+ desc:{ko:'7월 낮 최고기온이 46°C를 찍었다. 학교는 오전 수업만 하고, 도시는 냉방 쉼터를 열었다.',
+       en:'July peaked at 46°C. School runs mornings only, and the city opens cooling shelters.'},
+ choices:[
+  {t:{ko:'냉방 쉼터에서 여름을 보낸다',en:'Spend summer in a cooling shelter'}, fx:{hp:4,h:-3,a:1}, res:{ko:'쉼터의 에어컨 아래에서 여름을 보냈다. 밖이 어떤지 모르는 채로 컸다.',en:'You spent the summer under a shelter’s air conditioning, growing up without knowing what outside felt like.'}},
+  {t:{ko:'동네 텃밭과 물 나눔을 돕는다',en:'Help the neighbourhood garden and water sharing'}, fx:{h:3,r:5,m:-100}, res:{ko:'옥상 텃밭에 물을 나르고 이웃과 물을 나눠 썼다. 더위보다 사람이 먼저 기억났다.',en:'You carried water to the rooftop garden and shared it with neighbours. You remember the people more than the heat.'}},
+  {t:{ko:'가족과 북쪽 도시 이주를 준비한다',en:'Prepare to move north with your family'}, fx:{a:6,r:2,m:-800}, res:{ko:'짐을 반쯤 싸 둔 채로 몇 해를 보냈다. 언제 떠날지 모르는 겨울이었다.',en:'Half-packed bags, recalculated every winter. Years passed without knowing when you would leave.'}}
+ ]},
+{age:17,id:'career',
+ tag:{ko:'2043 · 진로',en:'2043 · Path'},
+ title:{ko:'첫 진로, AI와 손잡을까',en:'Your first path: hold AI’s hand?'},
+ desc:{ko:'자동화율이 {auto}%를 넘었다. 대학은 AI 협업 직무를 밀고, 시장은 사람 손을 다시 찾기 시작했다.',
+       en:'Automation passed {auto}%. Universities push AI-collaboration jobs; the market quietly bids up human hands again.'},
+ choices:[
+  {t:{ko:'AI 협업 직종으로 진학한다',en:'Study an AI-collaboration trade'}, fx:{a:9,hp:2,m:-1500}, res:{ko:'데이터와 로봇을 다루는 법을 배웠다. 졸업할 때쯤 그 기술은 이미 기본 교양이 되어 있었다.',en:'You studied data and robots. By graduation the skill was basic literacy.'}},
+  {t:{ko:'손으로 하는 일을 택한다',en:'Choose work done with your hands'}, fx:{r:6,h:-1,m:800}, res:{ko:'배관과 돌봄, 요리. 기계가 대신하기 어려운 일은 오히려 값이 올랐다.',en:'Plumbing, care work, cooking. What machines could not do grew more valuable.'}},
+  {t:{ko:'기본소득 실험 지역으로 간다',en:'Move to a basic-income trial region'}, fx:{hp:5,a:3,m:-300,r:-2}, res:{ko:'매달 들어오는 작은 소득으로 살아봤다. 일과 돈이 꼭 같은 말은 아니라는 걸 배웠다.',en:'You lived on a small monthly income. You learned that work and money are not the same word.'}}
+ ]},
+{age:22,id:'robot',
+ tag:{ko:'2048 · 첫 직장',en:'2048 · First job'},
+ title:{ko:'첫 직장에 휴머노이드가 들어왔다',en:'A humanoid joined your first job'},
+ desc:{ko:'당신과 같은 팀에 로봇 세 대가 배치됐다. 사람은 로봇이 못 하는 일을 하거나, 로봇을 관리한다.',
+       en:'Three robots were assigned to your team. People either do what robots cannot, or manage the robots.'},
+ choices:[
+  {t:{ko:'로봇을 관리하는 사람이 된다',en:'Become the person who manages robots'}, fx:{a:7,m:2500,r:-3}, res:{ko:'로봇의 하루를 설계하는 일은 안정적이었지만, 동료와 이야기할 시간은 줄었다.',en:'Designing a robot’s day paid well and left little time to talk to colleagues.'}},
+  {t:{ko:'사람만 남은 부서로 간다',en:'Join the department that kept only people'}, fx:{r:6,hp:3,m:-800}, res:{ko:'월급은 적었지만, 회의실에서 웃는 소리가 났다.',en:'Less pay, but the meeting room had laughter in it.'}},
+  {t:{ko:'작은 가게를 연다',en:'Open a small shop'}, fx:{m:-2500,a:6,hp:2,r:3}, res:{ko:'동네에서 가장 작은 가게를 열었다. 손님의 얼굴을 외우는 사장이 되었다.',en:'You opened the smallest shop in the neighbourhood and learned every customer’s face.'}}
+ ]},
+{age:27,id:'migrate',
+ tag:{ko:'2053 · 이주',en:'2053 · Migration'},
+ title:{ko:'고향이 살 수 있는 곳인가',en:'Is home still livable?'},
+ desc:{ko:'한 해 폭염일수가 {heatDays}일을 넘었다. 보험사는 이 지역을 ‘장기 거주 위험’으로 분류했다.',
+       en:'Heatwave days passed {heatDays} this year. Insurers classified the region as a long-term habitability risk.'},
+ choices:[
+  {t:{ko:'먼 북쪽 도시로 이주한다',en:'Move to a city far to the north'}, fx:{m:-4000,a:6,r:-6,h:3}, res:{ko:'새 도시의 겨울은 낯설었고 언어도 조금 달랐다. 그래도 숨 쉬는 공기는 달랐다.',en:'The new city’s winter was strange, its accent a little different. The air was different too.'}},
+  {t:{ko:'남아서 마을을 다시 짓는다',en:'Stay and rebuild the village'}, fx:{r:8,h:-5,hp:3}, res:{ko:'집을 고치고 그늘을 만들고 물을 저장했다. 떠나지 않은 사람들끼리 더 가까워졌다.',en:'You repaired houses, built shade, stored water. Those who stayed grew closer.'}},
+  {t:{ko:'냉각 타워가 있는 대도시로 간다',en:'Move to a big city with cooling towers'}, fx:{m:800,a:2,r:-3,h:-2}, res:{ko:'편리했지만, 밤하늘은 잘 보이지 않았다.',en:'Convenient, though you could hardly see the night sky.'}}
+ ]},
+{age:32,id:'carbon',
+ tag:{ko:'2058 · 생활',en:'2058 · Daily life'},
+ title:{ko:'탄소세가 붙은 장바구니',en:'The carbon-taxed grocery basket'},
+ desc:{ko:'고기 한 근에 붙는 탄소세가 커졌다. 시장에는 근교 농산물과 실험실 단백질이 나란히 놓였다.',
+       en:'The carbon tax on a kilo of meat grew heavy. Market stalls now stack nearby produce beside lab protein.'},
+ choices:[
+  {t:{ko:'채식과 근교 농산물로 바꾼다',en:'Switch to vegetables and nearby farms'}, fx:{h:6,m:200,hp:-2}, res:{ko:'장보는 시간이 늘었지만, 몸은 가벼워졌다.',en:'Groceries took longer; your body felt lighter.'}},
+  {t:{ko:'익숙한 식탁을 지킨다',en:'Keep the table you know'}, fx:{hp:3,h:-2,m:-400}, res:{ko:'익숙한 맛을 지켰다. 대신 매달 나가는 돈이 조금씩 늘었다.',en:'You kept the tastes you knew. The monthly bill crept up.'}},
+  {t:{ko:'옥상 텃밭을 시작한다',en:'Start a rooftop garden'}, fx:{h:3,r:4,m:-200}, res:{ko:'상추와 토마토를 키우며 이웃과 씨앗을 나눴다.',en:'You grew lettuce and tomatoes and swapped seeds with neighbours.'}}
+ ]},
+{age:36,id:'family',
+ tag:{ko:'2062 · 가족',en:'2062 · Family'},
+ title:{ko:'가족을 이룰까',en:'Will you make a family?'},
+ desc:{ko:'수명은 길어지고 출생률은 더 낮아졌다. 주변에서도 아이를 낳는 사람과 낳지 않는 사람이 반반이다.',
+       en:'Lives got longer, births got rarer. Among your friends it is about half and half.'},
+ choices:[
+  {t:{ko:'아이를 낳아 기른다',en:'Have and raise a child'}, fx:{hp:9,r:6,m:-9000,h:-2}, res:{ko:'잠은 줄고 웃음은 늘었다. 아이는 2126년을 볼 세대다.',en:'Less sleep, more laughter. Your child will see 2126.'}},
+  {t:{ko:'둘이서 살기로 한다',en:'Build a life as a couple'}, fx:{hp:4,r:2,m:2000}, res:{ko:'여행과 취미, 조용한 저녁. 그 삶도 충분히 완성되어 있었다.',en:'Travel, hobbies, quiet evenings. That life was complete too.'}},
+  {t:{ko:'AI 반려 로봇과 산다',en:'Live with a companion robot'}, fx:{hp:2,a:4,m:-1500}, res:{ko:'말동무 로봇은 기억을 잘했고, 농담은 서툴렀다.',en:'The companion robot remembered everything and told jokes badly.'}}
+ ]},
+{age:44,id:'longevity',
+ tag:{ko:'2070 · 의료',en:'2070 · Medicine'},
+ title:{ko:'수명 연장 치료의 문턱',en:'The threshold of longevity treatment'},
+ desc:{ko:'노화 억제 치료가 상용화됐다. 한 번에 {treatCost}이 들고, 보험은 아직 적용되지 않는다.',
+       en:'Anti-ageing treatment went commercial. One course costs {treatCost}, and insurance does not cover it yet.'},
+ choices:[
+  {t:{ko:'치료를 받는다',en:'Take the treatment'}, fx:{m:-15000,h:14,a:3}, res:{ko:'몸의 시계가 조금 느려졌다. 대신 통장이 가벼워졌다.',en:'Your body’s clock slowed. Your savings did too.'}},
+  {t:{ko:'받지 않는다',en:'Decline it'}, fx:{hp:3,h:-2}, res:{ko:'자연스러운 속도를 택했다. 몸보다 하루하루가 중요해졌다.',en:'You chose the natural pace. Days mattered more than the body.'}},
+  {t:{ko:'공공 임상에 참여한다',en:'Join a public trial'}, fx:{h:7,m:-3000,r:3}, res:{ko:'실험실의 기록자가 되었다. 부작용은 있었지만 다음 세대의 값은 낮아졌다.',en:'You became a line in a trial. Side effects, but the next generation paid less.'}}
+ ]},
+{age:51,id:'care',
+ tag:{ko:'2077 · 돌봄',en:'2077 · Care'},
+ title:{ko:'중간 세대의 두 개의 돌봄',en:'Two kinds of care for the middle generation'},
+ desc:{ko:'부모는 90세, 당신은 51세. 요양 시설은 예약이 3년 밀렸고, 돌봄 로봇은 비싸다.',
+       en:'Your parent is 90; you are 51. Care homes are booked three years out, and care robots are expensive.'},
+ choices:[
+  {t:{ko:'부모를 직접 돌본다',en:'Care for your parent yourself'}, fx:{r:9,h:-7,m:-2000}, res:{ko:'밤에 두 번 일어났다. 손을 잡고 있으면 부모가 조금 안심했다.',en:'You woke twice a night. Holding a hand calmed them.'}},
+  {t:{ko:'돌봄 AI를 들인다',en:'Bring in a care AI'}, fx:{m:-6000,r:2,a:4}, res:{ko:'기계는 정확했고, 부모는 가끔 그 기계에게 옛날이야기를 했다.',en:'The machine was precise. Your parent sometimes told it old stories.'}},
+  {t:{ko:'이웃과 돌봄을 나눈다',en:'Share care with neighbours'}, fx:{r:7,a:2,m:-1000}, res:{ko:'세 집이 번갈아 밥을 지었다. 돌봄은 혼자 하는 일이 아니게 되었다.',en:'Three households took turns cooking. Care stopped being a solo job.'}}
+ ]},
+{age:59,id:'cooling',
+ tag:{ko:'2085 · 도시',en:'2085 · City'},
+ title:{ko:'도시에 냉각 타워를 세울까',en:'Should the city build cooling towers?'},
+ desc:{ko:'여름 평균기온이 {summerTemp}°C다. 시는 냉각 타워와 해벽 건설을 두고 주민 투표를 연다.',
+       en:'Summer averages {summerTemp}°C. The city votes on cooling towers and sea walls.'},
+ choices:[
+  {t:{ko:'세금을 더 내고 찬성한다',en:'Pay more tax and vote yes'}, fx:{m:-4000,h:7,hp:6,r:3}, res:{ko:'세금은 아팠지만 광장에 그늘이 생겼다. 아이들이 다시 밖에서 놀았다.',en:'The tax hurt, but the square got shade. Children played outside again.'}},
+  {t:{ko:'개인 냉방으로 버틴다',en:'Rely on your own air conditioning'}, fx:{m:-3000,h:2,hp:-1,a:1}, res:{ko:'집 안은 시원했다. 나가면 다시 40°C였다.',en:'Indoors was cool. Outside was 40°C again.'}},
+  {t:{ko:'이주를 택한다',en:'Choose to move away'}, fx:{m:-6000,a:5,r:-4}, res:{ko:'더 시원한 곳으로 옮겼다. 짐은 계속 줄었다.',en:'You moved somewhere cooler. Your belongings kept shrinking.'}}
+ ]},
+{age:67,id:'memory',
+ tag:{ko:'2093 · 기억',en:'2093 · Memory'},
+ title:{ko:'기억을 어디에 둘까',en:'Where will you keep your memory?'},
+ desc:{ko:'기억 보존 서비스가 보편화됐다. 목소리와 습관까지 남길 수 있지만, 전기는 값비싸다.',
+       en:'Memory preservation is everywhere. It can keep your voice and habits, but electricity is expensive.'},
+ choices:[
+  {t:{ko:'기억을 디지털로 백업한다',en:'Back your memory up digitally'}, fx:{m:-2000,hp:4,r:2}, res:{ko:'잊어버릴 것이 줄었다. 대신 지워지지 않는 것도 생겼다.',en:'Less to forget. Some things could no longer be deleted.'}},
+  {t:{ko:'종이 일기와 편지를 쓴다',en:'Keep paper diaries and letters'}, fx:{hp:3,h:2,r:1}, res:{ko:'손으로 쓴 글씨는 조금씩 흐려졌지만, 넘기는 소리가 좋았다.',en:'The handwriting faded a little. The sound of pages was good.'}},
+  {t:{ko:'손주 세대에게 이야기를 넘긴다',en:'Pass the stories to the next generation'}, fx:{r:7,hp:5}, res:{ko:'아이들은 당신의 2026년 이야기를 신기한 옛날이야기처럼 들었다.',en:'The children heard your 2026 like a strange old tale.'}}
+ ]},
+{age:76,id:'retire',
+ tag:{ko:'2102 · 은퇴',en:'2102 · Retirement'},
+ title:{ko:'은퇴, 아니면 계속',en:'Retire, or keep going'},
+ desc:{ko:'기대수명은 95세를 넘었다. 76세는 더 이상 은퇴의 나이가 아니다.',
+       en:'Life expectancy passed 95. Seventy-six is no longer a retirement age.'},
+ choices:[
+  {t:{ko:'일을 계속한다',en:'Keep working'}, fx:{m:6000,h:-4,hp:2}, res:{ko:'일은 여전히 당신을 필요로 했다. 몸은 느려졌지만 판단은 빨라졌다.',en:'The work still needed you. Slower body, faster judgement.'}},
+  {t:{ko:'공동체 은퇴 마을로 간다',en:'Move to a communal retirement village'}, fx:{m:-3000,r:7,hp:5}, res:{ko:'함께 밥을 먹고 함께 고치는 마을. 노년이 혼자가 아니게 되었다.',en:'A village that ate and repaired together. Old age stopped being solitary.'}},
+  {t:{ko:'미뤄 둔 여행을 떠난다',en:'Take the trip you kept postponing'}, fx:{m:-4000,hp:7,h:-2}, res:{ko:'젊을 때 가려던 곳들을 40년 늦게 갔다. 풍경은 달라져 있었고 마음은 같았다.',en:'You went where you meant to go at twenty, forty years late. The landscape had changed; the feeling had not.'}}
+ ]},
+{age:86,id:'legacy',
+ tag:{ko:'2112 · 유산',en:'2112 · Legacy'},
+ title:{ko:'남길 것',en:'What you leave behind'},
+ desc:{ko:'정리할 것이 많지 않은 나이. 그래도 남길 것은 있다.',en:'Not much left to sort out at your age. Still, there is something to leave.'},
+ choices:[
+  {t:{ko:'유산을 기후 기금에 맡긴다',en:'Leave it to a climate fund'}, fx:{r:4,hp:6,a:2}, res:{ko:'당신의 돈은 해벽과 나무가 되었다.',en:'Your money became sea walls and trees.'}},
+  {t:{ko:'가족에게 남긴다',en:'Leave it to your family'}, fx:{r:5,hp:4}, res:{ko:'가장 가까운 사람에게 가장 조용히 남겼다.',en:'You left it to those closest, quietly.'}},
+  {t:{ko:'마을 도서관에 남긴다',en:'Leave it to the village library'}, fx:{r:6,hp:5}, res:{ko:'책 몇 권과 의자가 오래 당신의 이름으로 남았다.',en:'A few books and a chair carry your name for a long time.'}}
+ ]},
+{age:94,id:'last',
+ tag:{ko:'2120 · 마지막 장',en:'2120 · Last chapter'},
+ title:{ko:'2126년을 보며',en:'Looking toward 2126'},
+ desc:{ko:'100세까지 6년. 지구는 당신이 태어났을 때와 다른 색이다.',en:'Six years to one hundred. Earth is a different colour from the year you were born.'},
+ choices:[
+  {t:{ko:'마지막 6년은 천천히 산다',en:'Live the last six years slowly'}, fx:{hp:6,h:2}, res:{ko:'아침 햇빛과 저녁 산책. 서두르지 않기로 했다.',en:'Morning light, evening walks. You decided not to hurry.'}},
+  {t:{ko:'남은 시간을 기록으로 남긴다',en:'Turn the remaining time into a record'}, fx:{r:4,hp:4,m:2000}, res:{ko:'당신의 100년은 파일이 아니라 편지가 되었다.',en:'Your century became letters, not files.'}},
+  {t:{ko:'동기들을 찾아 나선다',en:'Go looking for the people born with you'}, fx:{r:6,hp:5,h:-2}, res:{ko:'같은 해에 태어난 사람들을 찾아 나섰다. 몇 명은 이미 없었고, 몇 명은 여전히 웃고 있었다.',en:'You went looking for the people born the same year. Some were gone; some still laughed.'}}
+ ]}
+];
+
+var FLAVOR = [
+ {y:2031, ko:'세계 태양광 설치량이 처음으로 화석연료 발전 설비를 넘어섰다.', en:'Solar installations overtook fossil-fuel power capacity for the first time.'},
+ {y:2039, ko:'가정용 휴머노이드 로봇 가격이 1만 달러 아래로 내려왔다.', en:'Home humanoid robots dropped below $10,000.'},
+ {y:2047, ko:'OECD가 세계 노동시간의 20%가 자동화됐다고 발표했다.', en:'The OECD reported that 20% of the world’s working hours were automated.'},
+ {y:2056, ko:'지구 평균기온이 산업화 이전 대비 2°C를 넘어섰다.', en:'Global temperature passed 2°C above pre-industrial levels.'},
+ {y:2064, ko:'인간과 휴머노이드의 공존 헌장이 UN에서 채택됐다.', en:'The UN adopted a charter for human–humanoid coexistence.'},
+ {y:2073, ko:'첫 100세 은퇴자가 등장했다. 연금 제도는 다시 계산 중이다.', en:'The first 100-year-old retiree appeared. Pension systems went back to the maths.'},
+ {y:2081, ko:'세계 인구가 정점에 가까워졌다. 도시의 절반이 냉각 인프라를 갖췄다.', en:'World population neared its peak. Half of all cities had cooling infrastructure.'},
+ {y:2090, ko:'기후 이주민이 2억 명을 넘었다는 집계가 나왔다.', en:'Climate migrants were counted at over 200 million.'},
+ {y:2100, ko:'22세기의 첫해. 인류의 평균 기대수명은 95세를 넘었다.', en:'The first year of the 22nd century. Average life expectancy passed 95.'},
+ {y:2110, ko:'노화 억제 치료가 80세 이상 사망률을 30% 낮췄다.', en:'Anti-ageing treatment cut mortality above 80 by 30%.'},
+ {y:2119, ko:'AI 자동화율이 60%를 넘어 ‘일’의 정의가 다시 논의되고 있다.', en:'Automation passed 60%; the definition of work is being rewritten.'},
+ {y:2125, ko:'2126년이 코앞이다. 당신이 태어난 해의 기록은 박물관에 있다.', en:'2126 is almost here. Records of your birth year sit in a museum.'}
+];
+
+/* seeds */
+var SEEDS = [
+ {id:'seed1', seed:true, endYear:2098, age:72, survived:false, scen:'heat', titleId:'migrant', h:41, hp:55, a:72, r:63, money:21000, temp:4.31, auto:35},
+ {id:'seed2', seed:true, endYear:2126, age:100, survived:true, scen:'trend', titleId:'witness100', h:58, hp:71, a:64, r:70, money:64000, temp:2.78, auto:58},
+ {id:'seed3', seed:true, endYear:2087, age:61, survived:false, scen:'ai', titleId:'adapt', h:47, hp:48, a:81, r:44, money:38000, temp:2.44, auto:76}
+];
+
+/* =========================================================
+   3. helpers
+   ========================================================= */
+function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+function rand(){ return Math.random(); }
+function pickW(list){
+  var sum=0,i;
+  for(i=0;i<list.length;i++) sum+=list[i].w;
+  var r=rand()*sum;
+  for(i=0;i<list.length;i++){ r-=list[i].w; if(r<=0) return list[i]; }
+  return list[list.length-1];
+}
+function hashStr(s){ var h=2166136261; for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0); }
+function fmtMoney(v){
+  var sign = v<0?'-':''; v=Math.abs(v);
+  if(v>=1000000) return sign+'$'+(v/1000000).toFixed(1)+'M';
+  if(v>=1000) return sign+'$'+Math.round(v/1000)+'k';
+  return sign+'$'+Math.round(v);
+}
+function fmtInt(v){ return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+function $id(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fill(s){
+  if(!S) return s;
+  return s.replace(/\{auto\}/g, Math.round(S.auto))
+          .replace(/\{temp\}/g, S.temp.toFixed(2))
+          .replace(/\{year\}/g, S.year)
+          .replace(/\{heatDays\}/g, Math.round(42 + (S.temp-1.3)*22))
+          .replace(/\{summerTemp\}/g, (27 + (S.temp-1.3)*2.1).toFixed(1))
+          .replace(/\{treatCost\}/g, fmtMoney(15000));
+}
+var toastTimer=null;
+function toast(msg){
+  var el=$id('toast'); el.textContent=msg; el.classList.add('on');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ el.classList.remove('on'); }, 2200);
+}
+function showText(txt){
+  var box=$id('copyBox'); box.hidden=false;
+  var area=$id('copyArea'); area.value=txt;
+  try{ area.focus(); area.select(); document.execCommand('copy'); }catch(e){}
+  try{ box.scrollIntoView({behavior:'smooth',block:'nearest'}); }catch(e){}
+  toast(t('copyReady'));
+}
+
+/* =========================================================
+   4. state
+   ========================================================= */
+var S=null, END=null, timer=null, paused=false, mult=1, speed='fast', autoDecide=false;
+var sel={scen:'trend', speed:'fast'};
+var SPEED={fast:1200, normal:2600, slow:5200};
+var lastLogCount=0, lastMateD=-1, lastMateLang='', lastMateAge=-1;
+
+/* =========================================================
+   5. start screen
+   ========================================================= */
+function renderChips(){
+  var sc=$id('scenChips'), i, keys=['trend','ai','heat','random'], html='';
+  for(i=0;i<keys.length;i++){
+    var k=keys[i], on=sel.scen===k?' on':'';
+    html+='<button class="chip'+on+'" data-scen="'+k+'"><b>'+SCEN[k].chip[lang]+'</b><small>'+SCEN[k].sub[lang]+'</small></button>';
+  }
+  sc.innerHTML=html;
+  var sp=$id('speedChips');
+  var speeds=[['fast',3],['normal',7],['slow',15]];
+  var labels={fast:{ko:'빠르게',en:'Fast'},normal:{ko:'보통',en:'Normal'},slow:{ko:'천천히',en:'Slow'}};
+  html='';
+  for(i=0;i<speeds.length;i++){
+    var on3=sel.speed===speeds[i][0]?' on':'';
+    html+='<button class="chip'+on3+'" data-speed="'+speeds[i][0]+'"><b>'+labels[speeds[i][0]][lang]+'</b><small>'+tr('약 '+speeds[i][1]+'분','~'+speeds[i][1]+' min')+'</small></button>';
+  }
+  sp.innerHTML=html;
+}
+
+function renderBirthBars(){
+  var rows=[
+    {ko:'사하라이남 아프리카',en:'Sub-Saharan Africa',v:26.5},
+    {ko:'남아시아',en:'South Asia',v:23.5},
+    {ko:'동아시아',en:'East Asia',v:16.0},
+    {ko:'중동·북아프리카',en:'MENA',v:9.0},
+    {ko:'동남아시아',en:'Southeast Asia',v:8.0},
+    {ko:'중남미',en:'Latin America',v:8.0},
+    {ko:'유럽',en:'Europe',v:5.0},
+    {ko:'북미',en:'North America',v:3.5},
+    {ko:'한국',en:'Korea',v:1.5}
+  ];
+  var max=26.5, html='';
+  for(var i=0;i<rows.length;i++){
+    var r=rows[i];
+    var col = r.v===1.5 ? ' style="background:var(--accent)"' : '';
+    html+='<div class="bar-row"><span class="lb">'+esc(r[lang])+'</span>'+
+      '<span class="bar-track"><span class="bar-fill"'+col+' style="display:block;width:'+(r.v/max*100).toFixed(1)+'%"></span></span>'+
+      '<span class="vl">'+r.v.toFixed(1)+'%</span></div>';
+  }
+  $id('birthBars').innerHTML=html;
+}
+
+function renderAiBars(){
+  var rows=[{ko:'선진국',en:'Advanced economies',v:60},{ko:'신흥국',en:'Emerging markets',v:40},{ko:'저소득국',en:'Low-income countries',v:26}];
+  var html='';
+  for(var i=0;i<rows.length;i++){
+    html+='<div class="bar-row"><span class="lb">'+esc(rows[i][lang])+'</span>'+
+      '<span class="bar-track"><span class="bar-fill indigo" style="display:block;width:'+rows[i].v+'%"></span></span>'+
+      '<span class="vl">'+rows[i].v+'%</span></div>';
+  }
+  $id('aiBars').innerHTML=html;
+}
+
+function renderRefs(){
+  var c1='<div class="ref"><span class="tagname">IPCC AR6 · Climate</span>'+
+    '<h3>'+tr('2100년, 지구는 몇 도일까','How hot is Earth in 2100?')+'</h3>'+
+    '<span class="num">+1.8–4.4<em>°C</em></span>'+
+    '<p>'+tr('산업화 이전(1850–1900) 대비 2081–2100년 평균기온 상승 전망. 감축 속도에 따라 운명이 갈린다.','Projected warming for 2081–2100 against 1850–1900. The pace of cuts decides which line we live on.')+'</p>'+
+    '<ul><li>SSP1-2.6 <b>+1.8°C</b></li><li>SSP2-4.5 <b>+2.7°C</b></li><li>SSP5-8.5 <b>+4.4°C</b></li><li>'+tr('해수면(2100)','Sea level (2100)')+' <b>+44–77cm</b></li></ul></div>';
+  var c2='<div class="ref"><span class="tagname">UN WPP 2024 · Population</span>'+
+    '<h3>'+tr('인류는 2080년대에 정점을 찍는다','Humanity peaks in the 2080s')+'</h3>'+
+    '<span class="num">103<em>'+tr('억 명','bn')+'</em></span>'+
+    '<p>'+tr('2024년 82억 명에서 2080년대 중반 103억 명으로 늘어난 뒤, 2100년 102억 명으로 완만히 줄어든다.','From 8.2 billion in 2024 to about 10.3 billion in the mid-2080s, then a slow fall to 10.2 billion by 2100.')+'</p>'+
+    '<ul>'+(lang==='ko' ? '<li>2024 <b>82억</b></li><li>2080s <b>103억</b></li><li>2100 <b>102억</b></li><li>한국 2072 <b>3,622만</b></li>' : '<li>2024 <b>8.2bn</b></li><li>2080s <b>10.3bn</b></li><li>2100 <b>10.2bn</b></li><li>Korea 2072 <b>36.2m</b></li>')+'</ul></div>';
+  var c3='<div class="ref"><span class="tagname">IMF 2024 · Labour</span>'+
+    '<h3>'+tr('일자리 절반이 AI에 닿아 있다','Half of all jobs touch AI')+'</h3>'+
+    '<span class="num">60<em>%</em></span>'+
+    '<p>'+tr('세계 고용의 40%가 AI 노출 직무다. 선진국은 60%, 신흥국 40%, 저소득국은 26%다.','40% of global employment is in jobs exposed to AI: 60% in advanced economies, 40% in emerging markets, 26% in low-income countries.')+'</p>'+
+    '<ul><li>'+tr('선진국','Advanced')+' <b>60%</b></li><li>'+tr('신흥국','Emerging')+' <b>40%</b></li><li>'+tr('저소득국','Low-income')+' <b>26%</b></li><li>'+tr('세계','World')+' <b>40%</b></li></ul></div>';
+  $id('refs').innerHTML=c1+c2+c3;
+}
+
+function loadRuns(){
+  try{
+    var raw=localStorage.getItem('f100.runs.v1');
+    if(!raw) return null;
+    var arr=JSON.parse(raw);
+    if(!Array.isArray(arr) || !arr.length) return null;
+    return arr;
+  }catch(e){ return null; }
+}
+function renderArchive(){
+  var stored=loadRuns();
+  var list=(stored && stored.length)?stored:SEEDS;
+  var html='';
+  for(var i=0;i<list.length;i++){
+    var r=list[i];
+    var code=SCEN[r.scen]?SCEN[r.scen].code:'?';
+    html+='<div class="arch'+(r.seed?'':' mine')+'">'+
+      '<div class="top"><span>2026–'+r.endYear+'</span><span>'+esc(code)+'</span></div>'+
+      '<span class="ti">'+esc(titleOf(r.titleId))+'</span>'+
+      '<div class="meta">'+r.age+t('ageUnit')+' · '+t('health')+' '+Math.round(r.h)+' · '+t('happy')+' '+Math.round(r.hp)+' · '+t('adapt')+' '+Math.round(r.a)+' · '+t('relation')+' '+Math.round(r.r)+'</div>'+
+      '<div class="st"><span>+'+Number(r.temp).toFixed(2)+'°C</span><span>AI '+Math.round(r.auto)+'%</span>'+(r.seed?'<span class="badge">'+t('seedTag')+'</span>':'')+'</div></div>';
+  }
+  $id('archList').innerHTML=html||('<p class="small">'+t('archiveEmpty')+'</p>');
+}
+
+function renderStart(){
+  renderChips(); renderBirthBars(); renderAiBars(); renderRefs(); renderArchive();
+  $id('factBirth').textContent='4.2';
+  $id('factTemp').textContent='+1.30°C';
+  $id('factAI').textContent='8%';
+}
+
+/* =========================================================
+   6. language
+   ========================================================= */
+function setLang(l){
+  if(l!=='ko' && l!=='en') return;
+  lang=l;
+  try{ localStorage.setItem('f100.lang', l); }catch(e){}
+  document.documentElement.lang=l;
+  applyLang();
+}
+function applyLang(){
+  var nodes=document.querySelectorAll('[data-k]');
+  for(var i=0;i<nodes.length;i++){
+    var k=nodes[i].getAttribute('data-k');
+    nodes[i].textContent=t(k);
+  }
+  var lbtn=document.querySelectorAll('[data-lang]');
+  for(var j=0;j<lbtn.length;j++){
+    lbtn[j].classList.toggle('on', lbtn[j].getAttribute('data-lang')===lang);
+  }
+  document.documentElement.lang=lang;
+  renderStart();
+  lastLogCount=0; lastMateD=-1; lastMateLang=''; lastMateAge=-1;
+  if(S && $id('screen-play').classList.contains('active')){
+    buildPlayChrome();
+    $id('btnPause').innerHTML=(paused?'▶ ':'❚❚ ')+'<span>'+(paused?t('resume'):t('pause'))+'</span>';
+    renderPlay();
+  }
+  if(END && $id('screen-end').classList.contains('active')){ renderEnd(); }
+}
+
+/* =========================================================
+   7. game start
+   ========================================================= */
+function showScreen(name){
+  var ids=['start','play','end'], i;
+  for(i=0;i<ids.length;i++) $id('screen-'+ids[i]).classList.toggle('active', ids[i]===name);
+  window.scrollTo(0,0);
+}
+
+function startGame(){
+  var key=sel.scen;
+  if(key==='random'){ var opts=['trend','ai','heat']; key=opts[Math.floor(rand()*3)]; }
+  speed=sel.speed;
+  var region=pickW(REGIONS);
+  var tierIdx=0, tr2=rand(), acc=0;
+  for(var i=0;i<TIERS.length;i++){ acc+=TIERS[i].w; if(tr2<=acc){ tierIdx=i; break; } }
+  var tier=TIERS[tierIdx];
+  var baseH=72+region.h+ (tierIdx-1)*4 + (rand()*10-5);
+  S={
+    year:2026, age:0, scen:key, region:region, tier:tierIdx,
+    temp:interp(TEMP_CURVE[key],2026), auto:interp(AUTO_CURVE[key],2026),
+    stats:{h:clamp(baseH,25,95), hp:clamp(48+tierIdx*5+rand()*12-4,20,88), a:clamp(42+tierIdx*4+rand()*10,20,80), r:clamp(46+tierIdx*3+rand()*14,20,88)},
+    money:Math.round((tier.money + rand()*tier.money*0.6) * region.mult),
+    log:[], done:{}, event:null, flags:{}, alive:true,
+    endYear:2126, cause:null
+  };
+  END=null; paused=false; mult=1; lastLogCount=0; lastMateD=-1; lastMateLang=''; lastMateAge=-1;
+  S.mates=makeMates();
+  S.log.push({y:2026,kind:'birth',
+    ko:'2026년, '+region.ko+'의 '+TIERS[tierIdx].ko+'에서 태어났다. 지구 +1.30°C, AI 자동화 8%.',
+    en:'Born in 2026 into '+TIERS[tierIdx].en+' in '+region.en+'. Earth at +1.30°C, automation at 8%.'});
+  $id('btnPause').innerHTML='❚❚ <span>'+t('pause')+'</span>';
+  $id('autoDecide').checked=false; autoDecide=false;
+  var btns=document.querySelectorAll('#speedBtns [data-mult]');
+  for(var b=0;b<btns.length;b++) btns[b].classList.toggle('on', btns[b].getAttribute('data-mult')==='1');
+  $id('quitSlot').innerHTML='';
+  showScreen('play');
+  buildPlayChrome();
+  renderPlay();
+  scheduleNext();
+}
+
+function makeMates(){
+  return [
+    {id:'aditi', nameKo:'아디티', nameEn:'Aditi', placeKo:'인도 · 뭄바이', placeEn:'Mumbai', luck:0.55, tier:1, surv:0},
+    {id:'chinedu', nameKo:'치네두', nameEn:'Chinedu', placeKo:'나이지리아 · 라고스', placeEn:'Lagos', luck:0.30, tier:0, surv:0},
+    {id:'emily', nameKo:'에밀리', nameEn:'Emily', placeKo:'미국 · 텍사스', placeEn:'Texas', luck:0.80, tier:3, surv:0}
+  ];
+}
+
+/* =========================================================
+   8. simulation
+   ========================================================= */
+function scheduleNext(){
+  clearTimeout(timer);
+  if(!S || END || paused || S.event) return;
+  timer=setTimeout(tick, SPEED[speed]/mult);
+}
+function tick(){
+  if(!S || END || paused || S.event) return;
+  timer=null;
+  S.year++;
+  S.age=S.year-2026;
+  updatePlanet();
+  simulateYear();
+  pushFlavor();
+  renderPlay();
+  if(checkDeath()){ endLife(false); return; }
+  if(S.age>=100){ endLife(true); return; }
+  var ev=nextEvent();
+  if(ev){ fireEvent(ev); return; }
+  scheduleNext();
+}
+function updatePlanet(){
+  S.temp=interp(TEMP_CURVE[S.scen], S.year);
+  S.auto=interp(AUTO_CURVE[S.scen], S.year);
+}
+function simulateYear(){
+  var s=S.stats, age=S.age;
+  var decline=0;
+  if(age>35) decline += 0.05 + (age-35)*0.006;
+  if(age>72) decline += 0.10;
+  var heat=Math.max(0, S.temp-1.6);
+  decline += heat*0.075*S.region.heatSens;
+  decline -= (s.a/100)*0.02;
+  if(age>55) decline -= 0.025;
+  s.h=clamp(s.h - decline + (rand()-0.5)*0.5, 0, 100);
+
+  var target=50 + (s.r-50)*0.25 + (S.money>2000?4:-6) - heat*4;
+  s.hp=clamp(s.hp + (target-s.hp)*0.02 + (rand()-0.5)*0.6, 0, 100);
+
+  var dec=(age>22?0.12:0.03) + (S.scen==='ai'?0.16:0.03);
+  s.a=clamp(s.a - dec + (rand()-0.5)*0.35, 0, 100);
+
+  var rdec=age>55?0.11:0.04;
+  s.r=clamp(s.r - rdec + (rand()-0.5)*0.35, 0, 100);
+
+  if(age>=22 && age<=72){
+    var inc=TIERS[S.tier].inc * S.region.mult * (0.7 + s.a/100*0.9) * (1 - S.auto/220);
+    S.money += inc*0.55;
+  }else if(age>72){
+    S.money -= Math.max(200, S.money*0.02);
+  }
+}
+function pushFlavor(){
+  for(var i=0;i<FLAVOR.length;i++){
+    if(FLAVOR[i].y===S.year && !S.done['fl'+i]){
+      S.done['fl'+i]=true;
+      S.log.push({y:S.year,kind:'world',ko:FLAVOR[i].ko,en:FLAVOR[i].en});
+    }
+  }
+}
+function nextEvent(){
+  for(var i=0;i<EVENTS.length;i++){
+    if(EVENTS[i].age===S.age && !S.done[EVENTS[i].id]) return EVENTS[i];
+  }
+  return null;
+}
+function fireEvent(ev){
+  S.event=ev;
+  renderPlay();
+  if(window.innerWidth<920){
+    var slot=$id('eventSlot');
+    if(slot && slot.scrollIntoView) slot.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  if(autoDecide){
+    setTimeout(function(){
+      if(S && S.event===ev && !END){ choose(Math.floor(rand()*ev.choices.length)); }
+    }, 1500);
+  }
+}
+function choose(i){
+  if(!S || !S.event) return;
+  var ev=S.event, ch=ev.choices[i];
+  if(!ch) return;
+  var f=ch.fx||{};
+  var s=S.stats;
+  s.h=clamp(s.h+(f.h||0),0,100);
+  s.hp=clamp(s.hp+(f.hp||0),0,100);
+  s.a=clamp(s.a+(f.a||0),0,100);
+  s.r=clamp(s.r+(f.r||0),0,100);
+  S.money += (f.m||0);
+  if(ev.id==='migrate' && i===0) S.flags.migrated=true;
+  if(ev.id==='family' && i===0) S.flags.child=true;
+  if(ev.id==='cooling' && i===2) S.flags.migrated=true;
+  S.done[ev.id]=true;
+  S.log.push({y:S.year,kind:'event',ko:ev.title.ko,en:ev.title.en});
+  S.log.push({y:S.year,kind:'choice',ko:ch.res.ko,en:ch.res.en});
+  S.event=null;
+  renderPlay();
+  scheduleNext();
+}
+function checkDeath(){
+  var age=S.age, h=S.stats.h, base;
+  if(age<12) return false;
+  if(age<5) base=0.0014;
+  else if(age<40) base=0.0004;
+  else if(age<60) base=0.0012;
+  else if(age<80) base=0.0025;
+  else if(age<90) base=0.010;
+  else base=0.020;
+  var hf=0.45+(100-h)/55;
+  var cf=1+Math.max(0,S.temp-1.5)*0.28+(S.scen==='heat'?0.12:0);
+  var p=base*hf*cf;
+  if(rand()<p){
+    var causes=[
+      {ko:'열사병',en:'heatstroke',w:S.temp>2.6?3:1},
+      {ko:'심장 질환',en:'heart disease',w:2},
+      {ko:'사고',en:'an accident',w:1},
+      {ko:'호흡기 질환',en:'respiratory illness',w:S.temp>3?3:1},
+      {ko:'노환',en:'old age',w:age<55?0:2}
+    ];
+    S.cause=pickW(causes);
+    return true;
+  }
+  return false;
+}
+
+/* =========================================================
+   9. play rendering
+   ========================================================= */
+function buildPlayChrome(){
+  var m=$id('meters');
+  m.innerHTML=
+    meterHTML('h',t('health'),'h')+
+    meterHTML('hp',t('happy'),'hp')+
+    meterHTML('a',t('adapt'),'a')+
+    meterHTML('r',t('relation'),'r');
+  $id('planet').innerHTML=
+    '<div class="pcard" id="pcTemp"><div class="pl"><span>'+t('tempLabel')+'</span><span id="pcTempRef"></span></div>'+
+      '<div class="pv" id="pcTempV">+1.30<small>°C</small></div><div class="pd" id="pcTempD"></div><div id="pcTempS"></div></div>'+
+    '<div class="pcard" id="pcAuto"><div class="pl"><span>'+t('autoLabel')+'</span><span>IMF</span></div>'+
+      '<div class="pv" id="pcAutoV">8<small>%</small></div><div class="pd" id="pcAutoD"></div><div id="pcAutoS"></div></div>';
+  lastMateD=-1; lastMateLang='';
+}
+function meterHTML(id,label,cls){
+  return '<div class="meter"><div class="mt"><span>'+label+'</span><span class="mv" id="mv-'+id+'">0</span></div>'+
+    '<div class="mtr"><span class="mf '+cls+'" id="mf-'+id+'" style="display:block;width:0%"></span></div></div>';
+}
+function sparkSvg(fn,min,max,color,prog,unit){
+  var n=40, pts=[], i;
+  for(i=0;i<=n;i++){
+    var yr=2026+i*100/n, v=fn(yr), x=i/n*100, y=30-((v-min)/(max-min))*27;
+    pts.push(x.toFixed(1)+','+clamp(y,1,29).toFixed(1));
+  }
+  var cv=fn(2026+prog*100), cy=clamp(30-((cv-min)/(max-min))*27,1,29);
+  return '<svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">'+
+    '<line class="base" x1="0" y1="31" x2="100" y2="31"/>'+
+    '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+color+'" stroke-width="1" vector-effect="non-scaling-stroke"/>'+
+    '<line x1="'+(prog*100).toFixed(1)+'" y1="0" x2="'+(prog*100).toFixed(1)+'" y2="31" stroke="'+color+'" stroke-opacity=".35" stroke-width=".8" vector-effect="non-scaling-stroke"/>'+
+    '</svg>';
+}
+function renderPlay(){
+  if(!S) return;
+  $id('yearNum').textContent=S.year;
+  $id('ageNum').textContent=S.age+t('ageUnit');
+  $id('scenLabel').textContent=SCEN[S.scen].chip[lang]+' · '+SCEN[S.scen].code;
+  var p=clamp((S.temp-1.3)/(5.0-1.3),0,1);
+  $id('heatMask').style.left=(p*100).toFixed(1)+'%';
+  $id('heatMask').style.width=(100-p*100).toFixed(1)+'%';
+  $id('heatMark').style.left=(p*100).toFixed(1)+'%';
+
+  var vals={h:S.stats.h,hp:S.stats.hp,a:S.stats.a,r:S.stats.r};
+  for(var k in vals){
+    var mv=$id('mv-'+k); if(mv) mv.textContent=Math.round(vals[k]);
+    var mf=$id('mf-'+k); if(mf) mf.style.width=vals[k].toFixed(1)+'%';
+  }
+  $id('moneyVal').textContent=fmtMoney(S.money);
+  if($id('qpTemp')){ $id('qpTemp').textContent='+'+S.temp.toFixed(2)+'°C'; $id('qpAuto').textContent=Math.round(S.auto)+'%'; $id('qpYear').textContent=S.year; }
+
+  if($id('pcTempV')){
+    $id('pcTempRef').textContent='IPCC · '+SCEN[S.scen].code;
+    $id('pcTempV').innerHTML='+'+S.temp.toFixed(2)+'<small>°C</small>';
+    $id('pcTempD').textContent='+'+ (S.temp-1.30).toFixed(2)+'°C '+tr('· 시작 +1.30°C','since +1.30°C');
+    $id('pcTempS').innerHTML=sparkSvg(function(y){return interp(TEMP_CURVE[S.scen],y);},1.2,5.0,'#c2410c',p);
+    $id('pcAutoV').innerHTML=Math.round(S.auto)+'<small>%</small>';
+    $id('pcAutoD').textContent='+'+Math.round(S.auto-8)+'%p '+tr('· 2026년 대비','since 2026');
+    $id('pcAutoS').innerHTML=sparkSvg(function(y){return interp(AUTO_CURVE[S.scen],y);},0,100,'#3b4b8f',p);
+  }
+
+  renderMates();
+  renderEvent();
+  renderLog();
+}
+function renderEvent(){
+  var slot=$id('eventSlot');
+  if(!S.event){ slot.innerHTML=''; return; }
+  var ev=S.event;
+  var html='<div class="event pending"><div class="etag"><span>'+esc(fill(ev.tag[lang]))+'</span><span class="waiting">'+t('waiting')+(autoDecide?' · '+t('autoPick'):'')+'</span></div>'+
+    '<h3>'+esc(ev.title[lang])+'</h3><p class="edesc">'+esc(fill(ev.desc[lang]))+'</p><div class="choices">';
+  for(var i=0;i<ev.choices.length;i++){
+    html+='<button class="choice" data-choice="'+i+'"><span class="cn">'+(i+1)+'</span><span class="cx">'+esc(ev.choices[i].t[lang])+'</span></button>';
+  }
+  html+='</div></div>';
+  slot.innerHTML=html;
+}
+function renderLog(){
+  if(!S) return;
+  if(S.log.length===lastLogCount) return;
+  lastLogCount=S.log.length;
+  var html='';
+  for(var i=S.log.length-1;i>=0;i--){
+    var e=S.log[i];
+    html+='<li class="logline k-'+e.kind+'"><span class="ly">'+e.y+'</span><span class="lx">'+esc(e[lang])+'</span></li>';
+  }
+  $id('logList').innerHTML=html;
+}
+function mateStatus(m, d){
+  var h=hashStr(m.id+':'+d), auto=Math.round(S.auto), t2=S.temp.toFixed(1);
+  var lines;
+  if(S.age<18){
+    lines=[
+      {ko:m.placeKo+'의 학교에서 AI 튜터와 하루를 보낸다.',en:'School days with an AI tutor in '+m.placeEn+'.'},
+      {ko:m.placeKo+'에서 친구들과 운동장을 뛴다.',en:'Playing outside with friends in '+m.placeEn+'.'},
+      {ko:m.placeKo+'에서 가족의 가게를 돕는다.',en:'Helping the family shop in '+m.placeEn+'.'}
+    ];
+  }else if(S.age<35){
+    lines=[
+      {ko:m.placeKo+'에서 첫 월급을 받았다. 자동화율 '+auto+'%의 시장이다.',en:'First paycheque in '+m.placeEn+', in a market '+auto+'% automated.'},
+      {ko:'대학 대신 기술 학교에서 장비를 배운다.',en:'Learning machines at a technical school instead of university.'},
+      {ko:'물류 창고에서 로봇과 함께 일한다.',en:'Working beside robots in a logistics warehouse.'}
+    ];
+  }else if(S.age<60){
+    lines=[
+      {ko:m.placeKo+'에서 가족과 산다. 여름마다 더 북쪽을 알아본다.',en:'Living with family in '+m.placeEn+', looking further north every summer.'},
+      {ko:'작은 사업을 꾸려 겨우 버티고 있다.',en:'Running a small business that just about holds.'},
+      {ko:'돌봄 일을 하며 하루 두 집을 돈다.',en:'Doing care work, two homes a day.'}
+    ];
+  }else if(S.age<80){
+    lines=[
+      {ko:'건강 관리 앱을 켜 둔 채 하루를 천천히 보낸다.',en:'Taking the days slowly, health app running.'},
+      {ko:'손주 세대에게 옛날 지구 이야기를 해 준다.',en:'Telling the grandchildren about the old Earth.'},
+      {ko:'지역 냉각 센터에서 오후를 보낸다.',en:'Spending afternoons at the district cooling centre.'}
+    ];
+  }else{
+    lines=[
+      {ko:'요양 로봇과 지내며 창밖 날씨를 본다.',en:'Living with a care robot, watching the weather outside.'},
+      {ko:'마을 기록관에서 자기 이름을 찾아본다.',en:'Looking for their own name in the village archive.'},
+      {ko:'아직 매일 산책을 나간다.',en:'Still taking a walk every day.'}
+    ];
+  }
+  return lines[h%lines.length][lang];
+}
+function renderMates(){
+  var d=Math.floor(S.age/10);
+  if(d===lastMateD && lastMateLang===lang && S.age===lastMateAge) return;
+  lastMateD=d; lastMateLang=lang; lastMateAge=S.age;
+  var html='';
+  for(var i=0;i<S.mates.length;i++){
+    var m=S.mates[i];
+    html+='<div class="mate"><div class="mrow"><span class="mn">'+(lang==='ko'?m.nameKo:m.nameEn)+'<i>'+(lang==='ko'?m.placeKo:m.placeEn)+'</i></span>'+
+      '<span class="ma">'+S.age+t('ageUnit')+'</span></div><div class="ms">'+esc(mateStatus(m,d))+'</div></div>';
+  }
+  $id('mateList').innerHTML=html;
+}
+
+/* =========================================================
+   10. ending
+   ========================================================= */
+function computeTitle(){
+  var s=S.stats;
+  if(S.age>=100) return 'witness100';
+  if(s.a>=80) return 'adapt';
+  if(S.money>=150000 && s.a>=60) return 'wealth';
+  if(s.r>=78) return 'village';
+  if(s.hp>=78) return 'happy';
+  if(s.h>=62 && S.age>=85) return 'health';
+  if(S.flags.migrated) return 'migrant';
+  return 'survivor';
+}
+function verdictText(E){
+  var t2=E.temp.toFixed(1);
+  if(E.age>=100){
+    return tr('당신은 2126년을 살아서 보았습니다. 지구는 '+t2+'°C, AI는 노동의 '+Math.round(E.auto)+'%를 맡은 세상이었습니다. 100년을 온몸으로 통과한 사람은 많지 않습니다.',
+              'You lived to see 2126: an Earth at '+t2+'°C, an economy where AI carried '+Math.round(E.auto)+'% of the work. Not many people pass through a full century in the body.');
+  }
+  var cause=E.cause?(lang==='ko'?E.cause.ko:E.cause.en):tr('노환','old age');
+  if(E.scen==='heat'){
+    return tr(cause+'으로 '+E.age+'세에 생을 마쳤습니다. 당신이 살아낸 '+E.age+'년의 끝에서 지구는 +'+t2+'°C였습니다. 마지막 세대는 기록을 남기는 일을 했습니다.',
+              'You died of '+cause+' at '+E.age+'. At the end of your century Earth stood at +'+t2+'°C. The last generation’s work was to keep the record.');
+  }
+  return tr(cause+'으로 '+E.age+'세에 생을 마쳤습니다. 지구는 +'+t2+'°C, AI 자동화율은 '+Math.round(E.auto)+'%였습니다. 당신의 선택은 통계가 아니라 한 사람의 '+E.age+'년으로 남았습니다.',
+            'You died of '+cause+' at '+S.age+'. Earth stood at +'+t2+'°C and automation at '+Math.round(S.auto)+'%. Your choices remain a century, not a statistic.');
+}
+function endLife(survived){
+  clearTimeout(timer); timer=null;
+  if(!S) return;
+  if(survived) S.age=100;
+  S.endYear=S.year;
+  S.survived=survived;
+  updatePlanet();
+  var mates=[];
+  for(var i=0;i<S.mates.length;i++){
+    var m=S.mates[i];
+    var base=64+Math.round(m.luck*28)+(m.tier||0)*4+(S.scen==='heat'?-7:(S.scen==='ai'?2:0));
+    var hh=hashStr(m.id+'end');
+    var age=clamp(base+(hh%11)-5,55,104);
+    mates.push({id:m.id, nameKo:m.nameKo, nameEn:m.nameEn, placeKo:m.placeKo, placeEn:m.placeEn, age:age, alive:age>=S.age && age>=100});
+  }
+  END={
+    age:S.age, endYear:S.endYear, survived:survived, scen:S.scen,
+    titleId:computeTitle(), stats:{h:S.stats.h,hp:S.stats.hp,a:S.stats.a,r:S.stats.r},
+    money:S.money, temp:S.temp, auto:S.auto, log:S.log.slice(), mates:mates, cause:S.cause
+  };
+  saveRecord(END);
+  renderEnd();
+  showScreen('end');
+}
+function saveRecord(E){
+  try{
+    var stored=loadRuns();
+    var base=(stored && stored.length)?stored:SEEDS.slice();
+    var rec={id:'r'+Date.now(), seed:false, endYear:E.endYear, age:E.age, survived:E.survived, scen:E.scen,
+      titleId:E.titleId, h:E.stats.h, hp:E.stats.hp, a:E.stats.a, r:E.stats.r,
+      money:E.money, temp:E.temp, auto:E.auto};
+    base.unshift(rec);
+    localStorage.setItem('f100.runs.v1', JSON.stringify(base.slice(0,12)));
+  }catch(e){}
+}
+function esHTML(label,val,cls,width){
+  return '<div class="es"><span class="esl">'+label+'</span><span class="esv">'+val+'</span>'+
+    '<span class="esb"><i class="'+cls+'" style="display:block;width:'+clamp(width,0,100)+'%"></i></span></div>';
+}
+function renderEnd(){
+  if(!END) return;
+  $id('endTitle').textContent=titleOf(END.titleId);
+  $id('endMeta').textContent='2026 — '+END.endYear+' · '+END.age+t('ageUnit')+' · '+SCEN[END.scen].chip[lang]+' ('+SCEN[END.scen].code+')';
+  $id('endVerdict').textContent=verdictText(END);
+  var s=END.stats;
+  $id('endStats').innerHTML=
+    esHTML(t('health'),Math.round(s.h),'mf h',s.h)+
+    esHTML(t('happy'),Math.round(s.hp),'mf hp',s.hp)+
+    esHTML(t('adapt'),Math.round(s.a),'mf a',s.a)+
+    esHTML(t('relation'),Math.round(s.r),'mf r',s.r);
+  $id('planetBadge').textContent=SCEN[END.scen].code;
+  $id('endNote').textContent=tr('이 기록은 이 브라우저에 저장되었습니다. 카드를 저장해 공유해 보세요.','This record is saved in this browser. Save the card and share it.');
+  $id('endPlanet').innerHTML=
+    '<div class="kv"><span>'+t('tempLabel')+'</span><b class="hot">+'+END.temp.toFixed(2)+'°C</b></div>'+
+    '<div class="kv"><span>'+t('autoLabel')+'</span><b>'+Math.round(END.auto)+'%</b></div>'+
+    '<div class="kv"><span>'+t('netWorth')+'</span><b>'+fmtMoney(END.money)+'</b></div>'+
+    '<div class="kv"><span>'+tr('살아낸 해','years lived')+'</span><b>'+END.age+tr('년','')+'</b></div>';
+  var mh='';
+  for(var i=0;i<END.mates.length;i++){
+    var m=END.mates[i];
+    var nm=(lang==='ko'?m.nameKo:m.nameEn), pl=(lang==='ko'?m.placeKo:m.placeEn);
+    var fate=m.alive ? tr(m.age+'세, 2126년에 아직 살아 있다','alive in 2126, aged '+m.age)
+                     : tr((2026+m.age)+'년, '+m.age+'세에 세상을 떠났다','died in '+(2026+m.age)+', aged '+m.age);
+    mh+='<div class="kv"><span>'+esc(nm)+'<br><span style="font-size:10.5px;color:var(--ink3)">'+esc(pl)+'</span></span><b style="max-width:52%;font-family:Pretendard,sans-serif;font-size:11.5px;font-weight:400">'+esc(fate)+'</b></div>';
+  }
+  $id('endMates').innerHTML=mh;
+  renderCompare();
+  renderSources();
+  renderEndLog();
+}
+function renderCompare(){
+  var s=END, code=SCEN[s.scen].code;
+  var realTemp = s.scen==='heat' ? '+4.4°C' : (s.scen==='ai' ? '+2.5°C' : '+2.7°C');
+  var realNote = s.scen==='heat' ? 'IPCC SSP5-8.5' : (s.scen==='ai' ? 'IPCC SSP2-4.5' : 'IPCC SSP2-4.5');
+  var rows='';
+  rows+='<tr><td>'+tr('기온 (마지막 해)','Temperature (final year)')+'</td><td class="mid">+'+s.temp.toFixed(2)+'°C</td><td>'+realTemp+'<br><span style="color:var(--ink3);font-size:9.5px">'+realNote+' · 2100</span></td></tr>';
+  rows+='<tr><td>'+tr('AI 자동화율','Automation')+'</td><td class="mid">'+Math.round(s.auto)+'%</td><td>60/40/26%<br><span style="color:var(--ink3);font-size:9.5px">'+tr('IMF 노출도','IMF exposure')+'</span></td></tr>';
+  rows+='<tr><td>'+tr('세계 인구','World population')+'</td><td class="mid">—</td><td>'+tr('103억','10.3bn')+'<br><span style="color:var(--ink3);font-size:9.5px">UN 2080s</span></td></tr>';
+  rows+='<tr><td>'+tr('한국 인구','Korea population')+'</td><td class="mid">—</td><td>'+tr('3,622만','36.2m')+'<br><span style="color:var(--ink3);font-size:9.5px">'+tr('통계청 2072','KOSTAT 2072')+'</span></td></tr>';
+  $id('endCompare').innerHTML='<table class="cmp"><tr><th></th><th style="text-align:right">'+t('simCol')+'</th><th style="text-align:right">'+t('realCol')+'</th></tr>'+rows+'</table>'+
+    '<p class="src">'+tr('시뮬레이션 값은 게임의 단순화된 모델입니다. 인구는 게임에서 변동시키지 않습니다.','Simulation values are the game’s simplified model; population is not simulated.')+'</p>';
+}
+function renderSources(){
+  var html='<div class="kv"><span>IPCC AR6 WG1 (2021)</span><b>SPM · 2081–2100</b></div>'+
+    '<div class="kv"><span>UN DESA</span><b>WPP 2024</b></div>'+
+    '<div class="kv"><span>IMF (2024)</span><b>Gen-AI &amp; Future of Work</b></div>'+
+    '<div class="kv"><span>'+tr('통계청','KOSTAT')+'</span><b>'+tr('장래인구추계 2022–2072','Population Projections')+'</b></div>'+
+    '<div class="kv"><span>World Bank</span><b>'+tr('소득 집단 인구 비중','income-group shares')+'</b></div>';
+  $id('endSources').innerHTML=html;
+}
+function renderEndLog(){
+  var html='';
+  for(var i=0;i<END.log.length;i++){
+    var e=END.log[i];
+    if(e.kind==='event') continue;
+    html+='<li><span class="ty">'+e.y+'</span><span>'+esc(e[lang])+'</span></li>';
+  }
+  $id('endLog').innerHTML=html;
+}
+
+/* =========================================================
+   11. result card & text
+   ========================================================= */
+function resultText(){
+  var s=END;
+  var lines=[];
+  lines.push('2126 · '+tr('미래 100년 시뮬레이터','The Next Hundred Years'));
+  lines.push(tr('칭호','Title')+': '+titleOf(s.titleId));
+  lines.push('2026 — '+s.endYear+' ('+s.age+tr('세',' yrs')+') · '+SCEN[s.scen].chip[lang]+' '+SCEN[s.scen].code);
+  lines.push(t('health')+' '+Math.round(s.stats.h)+' · '+t('happy')+' '+Math.round(s.stats.hp)+' · '+t('adapt')+' '+Math.round(s.stats.a)+' · '+t('relation')+' '+Math.round(s.stats.r)+' · '+t('netWorth')+' '+fmtMoney(s.money));
+  lines.push(tr('지구','Earth')+': +'+s.temp.toFixed(2)+'°C · AI '+Math.round(s.auto)+'%');
+  lines.push('');
+  for(var i=0;i<s.log.length;i++){
+    var e=s.log[i];
+    if(e.kind==='birth'||e.kind==='event'||e.kind==='choice'||e.kind==='world') lines.push(e.y+' · '+e[lang]);
+  }
+  lines.push('');
+  lines.push('bykosh.com · 2126');
+  return lines.join('\n');
+}
+function drawCard(){
+  if(!END) return null;
+  var W=1080,H=1350, c=document.createElement('canvas');
+  c.width=W; c.height=H;
+  var x=c.getContext('2d');
+  var ink='#101a2e', muted='#5a6274', line='#d9d3c4', accent='#9e1b32', paper='#f3f0e7';
+  if(lang==='en'){ /* same palette */ }
+  x.fillStyle=paper; x.fillRect(0,0,W,H);
+  x.fillStyle=accent; x.fillRect(72,96,58,6);
+  x.fillStyle=ink; x.font='500 24px "JetBrains Mono", monospace';
+  x.fillText('2126 · '+tr('미래 100년 시뮬레이터','THE NEXT HUNDRED YEARS'), 72, 76);
+  x.textAlign='right'; x.fillStyle=muted; x.font='500 22px "JetBrains Mono", monospace';
+  x.fillText('bykosh.com', W-72, 76); x.textAlign='left';
+
+  x.fillStyle=ink; x.font='600 150px Hahmlet, Georgia, serif';
+  x.fillText('2126', 64, 268);
+
+  x.font='600 66px Hahmlet, Georgia, serif';
+  var title=titleOf(END.titleId);
+  var ty=380;
+  var yy=wrapText(x,title,72,ty,900,78);
+  x.fillStyle=muted; x.font='500 30px "JetBrains Mono", monospace';
+  x.fillText('2026 — '+END.endYear+'  ·  '+END.age+tr('세',' yrs'), 72, yy+62);
+
+  x.strokeStyle=line; x.lineWidth=2;
+  x.beginPath(); x.moveTo(72,yy+108); x.lineTo(W-72,yy+108); x.stroke();
+
+  var labels=[t('health'),t('happy'),t('adapt'),t('relation')];
+  var vals=[END.stats.h,END.stats.hp,END.stats.a,END.stats.r];
+  var sx=72, sw=228, sy=yy+236;
+  for(var i=0;i<4;i++){
+    x.fillStyle=muted; x.font='500 24px Pretendard, sans-serif'; x.fillText(labels[i], sx, sy-62);
+    x.fillStyle=ink; x.font='500 68px "JetBrains Mono", monospace'; x.fillText(String(Math.round(vals[i])), sx, sy);
+    x.fillStyle='#e2ddd0'; x.fillRect(sx, sy+26, sw-44, 6);
+    x.fillStyle=accent; x.fillRect(sx, sy+26, (sw-44)*clamp(vals[i],0,100)/100, 6);
+    sx+=sw;
+  }
+
+  var py=sy+170;
+  x.fillStyle=muted; x.font='500 24px Pretendard, sans-serif';
+  x.fillText(t('tempLabel'), 72, py);
+  x.fillText(t('autoLabel'), 560, py);
+  x.fillStyle=ink; x.font='500 64px "JetBrains Mono", monospace';
+  x.fillText('+'+END.temp.toFixed(2)+'°C', 72, py+82);
+  x.fillText(Math.round(END.auto)+'%', 560, py+82);
+
+  var ly=py+166;
+  x.fillStyle=muted; x.font='500 24px Pretendard, sans-serif';
+  x.fillText(tr('100년의 장면','Scenes from the century'), 72, ly);
+  x.fillStyle=ink; x.font='400 27px Pretendard, sans-serif';
+  var picks=[], i2;
+  for(i2=0;i2<END.log.length && picks.length<3;i2++){
+    var e=END.log[i2];
+    if(e.kind==='event'&&e[lang].length<70) picks.push(e);
+  }
+  if(!picks.length){ for(i2=0;i2<END.log.length && picks.length<3;i2++){ if(END.log[i2].kind==='world') picks.push(END.log[i2]); } }
+  var lyy=ly+48;
+  for(i2=0;i2<picks.length;i2++){
+    x.fillStyle=accent; x.font='500 24px "JetBrains Mono", monospace';
+    x.fillText(String(picks[i2].y), 72, lyy);
+    x.fillStyle=ink; x.font='400 27px Pretendard, sans-serif';
+    var txt=picks[i2][lang];
+    if(txt.length>54) txt=txt.slice(0,53)+'…';
+    x.fillText(txt, 176, lyy);
+    lyy+=54;
+  }
+
+  x.strokeStyle=line; x.beginPath(); x.moveTo(72,H-120); x.lineTo(W-72,H-120); x.stroke();
+  x.fillStyle=muted; x.font='500 23px "JetBrains Mono", monospace';
+  x.fillText('bykosh.com · '+tr('게임·생활 도구','games & tools'), 72, H-72);
+  x.textAlign='right'; x.fillStyle=accent;
+  x.fillText(SCEN[END.scen].code, W-72, H-72); x.textAlign='left';
+  return c;
+}
+function wrapText(ctx,text,x,y,maxW,lh){
+  var words=text.split(' '), line='', yy=y;
+  for(var i=0;i<words.length;i++){
+    var test=line?line+' '+words[i]:words[i];
+    if(ctx.measureText(test).width>maxW && line){ ctx.fillText(line,x,yy); line=words[i]; yy+=lh; }
+    else line=test;
+  }
+  if(line) ctx.fillText(line,x,yy);
+  return yy;
+}
+function saveCard(){
+  var c=drawCard(); if(!c) return;
+  var url=null;
+  try{ url=c.toDataURL('image/png'); }catch(e){}
+  if(!url) return;
+  var p=$id('cardPreview');
+  p.hidden=false;
+  p.innerHTML='<img id="cardImg" alt="'+t('cardSaved')+'" src="'+url+'"><div class="cap">'+t('cardCap')+'</div>';
+  $id('cardImg').addEventListener('click', function(){ downloadCard(url); });
+  downloadCard(url);
+  toast(t('saved'));
+}
+function downloadCard(url){
+  try{
+    var a=document.createElement('a');
+    a.href=url; a.download='2126-life-'+END.endYear+'.png';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); }, 1500);
+  }catch(e){}
+}
+
+/* =========================================================
+   12. events / bindings
+   ========================================================= */
+document.addEventListener('click', function(ev){
+  var el;
+  el=ev.target.closest('[data-lang]');
+  if(el){ setLang(el.getAttribute('data-lang')); return; }
+  if($id('screen-start').classList.contains('active')){
+    el=ev.target.closest('[data-scen]');
+    if(el){ sel.scen=el.getAttribute('data-scen'); renderChips(); return; }
+    el=ev.target.closest('[data-speed]');
+    if(el){ sel.speed=el.getAttribute('data-speed'); renderChips(); return; }
+  }
+  el=ev.target.closest('[data-choice]');
+  if(el){ choose(parseInt(el.getAttribute('data-choice'),10)); return; }
+  el=ev.target.closest('#speedBtns [data-mult]');
+  if(el){
+    mult=parseInt(el.getAttribute('data-mult'),10)||1;
+    var bs=document.querySelectorAll('#speedBtns [data-mult]');
+    for(var i=0;i<bs.length;i++) bs[i].classList.toggle('on', bs[i]===el);
+    if(S && !END) scheduleNext();
+    return;
+  }
+  el=ev.target.closest('[data-quit-yes]');
+  if(el){ clearTimeout(timer); S=null; $id('quitSlot').innerHTML=''; showScreen('start'); renderArchive(); return; }
+  el=ev.target.closest('[data-quit-no]');
+  if(el){ $id('quitSlot').innerHTML=''; paused=false; if(S) scheduleNext(); return; }
+});
+
+$id('btnBirth').addEventListener('click', startGame);
+$id('btnPause').addEventListener('click', function(){
+  if(!S || END) return;
+  paused=!paused;
+  this.innerHTML=(paused?'▶ ':'❚❚ ')+'<span>'+(paused?t('resume'):t('pause'))+'</span>';
+  if(!paused) scheduleNext(); else clearTimeout(timer);
+});
+$id('autoDecide').addEventListener('change', function(){
+  autoDecide=this.checked;
+  if(autoDecide && S && S.event && !END){
+    var ev=S.event;
+    setTimeout(function(){ if(S && S.event===ev && !END) choose(Math.floor(rand()*ev.choices.length)); }, 900);
+  }
+  if(S) renderEvent();
+});
+$id('btnQuit').addEventListener('click', function(){
+  if(!S) return;
+  var box=$id('quitSlot');
+  if(box.innerHTML){ box.innerHTML=''; if(!S.event){ paused=false; scheduleNext(); } return; }
+  paused=true; clearTimeout(timer);
+  box.innerHTML='<div class="quitbox"><span>'+t('quitAsk')+'</span><span class="qb">'+
+    '<button class="mini" data-quit-yes>'+t('quitYes')+'</button>'+
+    '<button class="mini on" data-quit-no>'+t('quitNo')+'</button></span></div>';
+});
+$id('btnAgain').addEventListener('click', function(){ END=null; showScreen('start'); renderStart(); });
+$id('btnArchive').addEventListener('click', function(){ showScreen('start'); renderStart(); var a=document.querySelector('.archive'); if(a) a.scrollIntoView({behavior:'smooth',block:'start'}); });
+$id('btnCard').addEventListener('click', saveCard);
+$id('btnText').addEventListener('click', function(){
+  showText(resultText());
+});
+
+/* =========================================================
+   13. init
+   ========================================================= */
+applyLang();
+})();
+</script>
+</body>
+</html>

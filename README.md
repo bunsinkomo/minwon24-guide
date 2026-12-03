@@ -5,6 +5,8 @@ bykosh에서 만들고 운영하는 개인 프로젝트 허브입니다. 게임�
 - 허브: https://bykosh.com/
 - 밤길 10km: https://bykosh.com/night/
 - 무인도 생존 시뮬레이터: https://bykosh.com/island/ (영문 https://bykosh.com/island/en/)
+- 5천만 분의 1 · 한국인 인생 시뮬레이터: https://bykosh.com/korea-life/
+- 2126 · AI·기후위기 미래 100년: https://bykosh.com/2126/ (한국어/English)
 - 알바 급여·주휴수당 계산기: https://bykosh.com/juhyu-calculator/
 - 무인민원발급기 안내: https://bykosh.com/minwon24/
 
@@ -15,6 +17,10 @@ index.html            프로젝트 허브 (게임·도구·템플릿 소개와 �
 night/index.html      밤길 10km · 좌우 선택 생존 워킹 (단일 파일 게임)
 night/og.png          밤길 10km 공유 이미지
 island/               무인도 생존 시뮬레이터 (한국어, /en/ 영문)
+korea-life/index.html 5천만 분의 1 · 한국인 인생 시뮬레이터 (단일 파일 게임)
+korea-life/og.png     5천만 분의 1 공유 이미지
+2126/index.html       2126 · AI·기후위기 미래 100년 (단일 파일, 한국어/English)
+2126/og.png           2126 공유 이미지
 juhyu-calculator/     알바 급여·주휴수당 계산기
 minwon24/index.html   무인민원발급기 공통 안내 (수수료·사용법·지문인식·중단시간·FAQ)
 asan/index.html       충남 아산시 24시간 발급기 20대 + 운영시간
