@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>밤길 10km 공략 — 등급 커트라인 S·A·B와 7가지 결말 | bykosh 가이드</title>
+<meta name="description" content="밤길 10km의 실제 정산식과 등급 커트라인(S 1,050·A 720·B 430만 원)을 게임 코드 기준으로 정리했습니다. 1km 정산, 갈림길 15종의 금액, 운 45·46·58 조건, 7가지 결말과 응급 찬스 규칙까지 한 번에 확인하세요.">
+<meta name="author" content="bykosh">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f4f5f7">
+<link rel="canonical" href="https://bykosh.com/guides/night-strategy.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="밤길 10km 공략 — 등급 커트라인 S·A·B와 7가지 결말">
+<meta property="og:description" content="1km 정산은 거의 본전, 등급은 갈림길에서 갈린다. 실제 코드로 확인한 밤길 10km의 자산 계산과 결말 7종 정리.">
+<meta property="og:url" content="https://bykosh.com/guides/night-strategy.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="밤길 10km 공략 — 등급 커트라인과 7가지 결말">
+<meta name="twitter:description" content="S 1,050 · A 720 · B 430만 원. 1km 정산식과 갈림길 선택지의 실제 금액을 정리했습니다.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "밤길 10km 공략 — 등급 커트라인 S·A·B와 7가지 결말",
+  "description": "밤길 10km의 실제 정산식과 등급 커트라인, 갈림길 15종의 금액, 7가지 결말을 게임 코드 기준으로 정리한 공략.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "author": { "@type": "Organization", "name": "bykosh", "url": "https://bykosh.com/" },
+  "publisher": { "@type": "Organization", "name": "bykosh", "url": "https://bykosh.com/" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://bykosh.com/guides/night-strategy.html" }
+}
+</script>
+<style>
+  :root{
+    --bg:#f4f5f7; --surface:#fff; --ink:#0d1526; --ink2:#39445a; --muted:#6b778c;
+    --line:#e3e7ee; --brand:#1d4ed8; --brand-soft:#eef2ff; --radius:22px;
+    --shadow:0 1px 2px rgba(16,24,40,.04); --shadow-lift:0 18px 40px -28px rgba(16,24,40,.35);
+    --amber-soft:#fff7e6; --rose-soft:#fff1f3;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.72;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .skip{position:absolute;left:-999px;top:8px;z-index:30;background:#fff;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
+  .skip:focus{left:16px}
+  .site-head{position:sticky;top:0;z-index:20;background:rgba(244,245,247,.92);border-bottom:1px solid var(--line)}
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:820px;margin:0 auto;padding:11px 20px}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:800;letter-spacing:-.03em;text-decoration:none}
+  .brand-k{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#0a1120;color:#fff;font-size:14px;font-weight:800;flex:none}
+  .site-head nav{display:flex;gap:15px;font-size:13.5px;font-weight:600;overflow-x:auto;scrollbar-width:none}
+  .site-head nav a{color:#4a5568;text-decoration:none;white-space:nowrap;padding:4px 0}
+  .site-head nav a:hover,.site-head nav a[aria-current]{color:var(--brand)}
+  .page{max-width:820px;margin:0 auto;padding:0 20px 48px}
+  .crumb{display:flex;flex-wrap:wrap;gap:6px;padding:16px 0 0;font-size:12.5px;color:var(--muted)}
+  .crumb a{color:var(--muted);text-decoration:none}
+  .crumb a:hover{color:var(--brand)}
+  .eyebrow{margin:20px 0 10px;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
+  h1{margin:0 0 14px;font-size:clamp(26px,4.9vw,38px);line-height:1.28;letter-spacing:-.035em;font-weight:800}
+  .lede{margin:0 0 10px;font-size:15.5px;color:var(--ink2)}
+  .byline{margin:0 0 22px;font-size:12.5px;color:var(--muted)}
+  .quick{margin:0 0 8px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:16px;box-shadow:var(--shadow)}
+  .quick p{margin:0;font-size:14.5px;color:var(--ink2)}
+  .quick strong{color:var(--ink)}
+  h2{margin:42px 0 10px;font-size:clamp(20px,3.1vw,24px);line-height:1.4;letter-spacing:-.03em;font-weight:800}
+  h3{margin:24px 0 6px;font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+  p{margin:0 0 14px;font-size:15px;color:var(--ink2)}
+  ul,ol{margin:0 0 16px;padding-left:20px;font-size:15px;color:var(--ink2)}
+  li{margin:0 0 6px}
+  strong{color:var(--ink);font-weight:700}
+  .tblwrap{margin:0 0 16px;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  table{width:100%;min-width:480px;border-collapse:collapse;font-size:13.5px}
+  caption{caption-side:top;padding:11px 14px 0;text-align:left;font-size:12.5px;color:var(--muted)}
+  th,td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  thead th{background:#f8fafc;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tip,.warn{display:block;margin:0 0 16px;padding:14px 16px;border-radius:16px;font-size:14px;line-height:1.72}
+  .tip{background:var(--brand-soft);color:#1e3a8a}
+  .warn{background:var(--amber-soft);color:#7a4a00}
+  .tip strong,.warn strong{color:inherit}
+  .check{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+  .check li{position:relative;margin:0;padding:10px 14px 10px 40px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:14px}
+  .check li::before{content:"✓";position:absolute;left:14px;top:10px;font-weight:800;color:var(--brand)}
+  .cta{position:relative;overflow:hidden;margin:38px 0 0;padding:26px 22px;background:#0a1120;color:#fff;border-radius:22px}
+  .cta::after{content:"";position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#2563eb 0%,rgba(37,99,235,0) 70%);opacity:.6;pointer-events:none}
+  .cta .tag{position:relative;z-index:1;display:inline-block;margin-bottom:10px;padding:3px 9px;border:1px solid rgba(187,212,255,.4);border-radius:999px;font-size:11px;font-weight:800;color:#bbd4ff}
+  .cta h2{position:relative;z-index:1;margin:0 0 8px;font-size:20px;color:#fff}
+  .cta p{position:relative;z-index:1;margin:0 0 16px;font-size:14px;color:#c9d4e3}
+  .btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:14px;background:#fff;color:#0a1120;font-size:15px;font-weight:800;text-decoration:none}
+  .btn:active{transform:scale(.99)}
+  .rel{margin:34px 0 0}
+  .rel h2{margin:0 0 10px;font-size:16px}
+  .rel ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .rel a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;font-size:14px;font-weight:700;text-decoration:none}
+  .rel a:hover{border-color:#cfd8e6;box-shadow:var(--shadow-lift)}
+  .rel span{color:var(--brand);font-weight:800}
+  footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.8}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px}
+  .foot-links a{color:var(--ink2);text-decoration:none}
+  .foot-links a:hover{color:var(--brand)}
+  @media (max-width:600px){
+    .page{padding:0 16px 40px}
+    .head-in{padding:10px 16px}
+    .site-head nav{gap:12px;font-size:12.5px}
+    p,ul,ol{font-size:14.5px}
+    h2{margin-top:34px}
+    table{min-width:0;font-size:12px}
+    th,td{padding:8px 7px}
+    caption{padding:9px 10px 0;font-size:11.5px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="/"><span class="brand-k" aria-hidden="true">K</span>bykosh</a>
+    <nav aria-label="바로가기">
+      <a href="/">허브</a>
+      <a href="/night/" aria-current="page">밤길 10km</a>
+      <a href="/island/">무인도 생존</a>
+      <a href="/juhyu-calculator/">급여 계산기</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page" id="main">
+  <nav class="crumb" aria-label="위치">
+    <a href="/">bykosh</a><span aria-hidden="true">›</span><a href="/night/">밤길 10km</a><span aria-hidden="true">›</span><span>공략</span>
+  </nav>
+
+  <article>
+    <p class="eyebrow">게임 공략 · 2026.12.03 확인</p>
+    <h1>밤길 10km 공략 — 등급 커트라인과 7가지 결말</h1>
+    <p class="lede">왼발·오른발을 번갈아 눌러 10km를 걷고, 1km마다 갈림길에서 좌우를 고르는 생존 워킹 게임입니다. 이 글은 배포된 게임 화면과 스크립트를 직접 확인해 <strong>자산 계산식·등급 커트라인·결말 7종</strong>을 그대로 옮겼습니다. 감으로 고르던 갈림길을 숫자로 고를 수 있게 정리했습니다.</p>
+    <p class="byline">bykosh · 2026년 12월 3일 기준 · 게임 버전 화면 그대로</p>
+
+    <div class="quick">
+      <p><strong>30초 요약</strong> — 완주만 하면 기본 등급은 <strong>C</strong>입니다. S는 최종 자산 <strong>1,050만 원</strong>, A는 <strong>720만 원</strong>, B는 <strong>430만 원</strong> 이상. 그런데 시작 자산은 70~380만 원이고, 1km 정산은 시작 조건에 따라 <strong>km당 +2~+12만 원</strong>에 불과합니다. 결국 등급은 갈림길 이벤트에서 나오는 큰돈이 결정합니다.</p>
+    </div>
+
+    <h2>1. 걷기와 갈림길, 실제 숫자</h2>
+    <p>걷기는 두 발을 번갈아 누르는 방식입니다. 같은 발을 연달아 누르면 한 번에 180m, 왼발·오른발을 번갈아 누르면 260m가 나아갑니다. 10km를 채우려면 <strong>번갈아 눌러 약 39번</strong>이면 됩니다. 화면의 왼쪽·오른쪽 영역을 누르거나 키보드 ←·→ 키를 쓰면 됩니다.</p>
+    <p>갈림길은 1km마다 한 번, <strong>1~9km 지점에서 모두 9번</strong> 나옵니다. 10km에 닿는 순간 그 자리에서 결과 화면으로 넘어가기 때문에 마지막 1km에는 이벤트가 없습니다. 갈림길에 들어간 직후 0.4초는 입력이 잠기므로, 걷기 연타로 엉뚱한 쪽을 고르는 일은 없습니다.</p>
+    <p>선택할 때마다 <strong>체력 −3, 멘탈 −1</strong>이 자동으로 빠집니다. 9번이면 체력 −27, 멘탈 −9를 이벤트 효과와 별개로 쓰는 셈입니다. 멘탈 60으로 시작하는 조건(코인 풀매수러)도 있으니, 회복 이벤트를 언제 끼워 넣을지가 후반의 관건입니다.</p>
+
+    <h2>2. 1km 정산 — 기대만큼 크지 않습니다</h2>
+    <p>갈림길에서 선택을 마치면 그 구간의 생활 정산이 함께 붙습니다. 계산식은 다음과 같습니다.</p>
+    <div class="tblwrap">
+      <table>
+        <caption>1km 정산 = 일당 − 월세 몫 − 생활비 (+ 체력 30 이하 페널티)</caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col">계산</th><th scope="col" class="num">금액</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>야간 일당</td><td>26 + (운 × 0.25) 버림</td><td class="num">+26 ~ +38만</td></tr>
+          <tr><td>월세 몫</td><td>출발 조건의 월세 × 0.5</td><td class="num">−15 ~ −23만</td></tr>
+          <tr><td>생활비</td><td>기본 9만 (특성 ‘집밥 금손’은 4만)</td><td class="num">−9만</td></tr>
+          <tr><td>체력 페널티</td><td>체력 30 이하일 때만</td><td class="num">−5만</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>출발 조건 6종을 식에 넣으면 1km당 손익이 이렇게 갈립니다. 9번 정산을 모두 더한 값도 함께 적었습니다.</p>
+    <div class="tblwrap">
+      <table>
+        <caption>출발 조건별 시작값과 1km 정산(만 원)</caption>
+        <thead>
+          <tr><th scope="col">출발 조건</th><th scope="col" class="num">자산</th><th scope="col" class="num">체력</th><th scope="col" class="num">멘탈</th><th scope="col" class="num">운</th><th scope="col" class="num">1km</th><th scope="col" class="num">9km 합</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>구축 투룸 룸메이트</td><td class="num">380</td><td class="num">75</td><td class="num">75</td><td class="num">45</td><td class="num">+10</td><td class="num">+90</td></tr>
+          <tr><td>중소기업 신입 인턴</td><td class="num">250</td><td class="num">74</td><td class="num">65</td><td class="num">42</td><td class="num">+12</td><td class="num">+108</td></tr>
+          <tr><td>반지하 원룸 자취생</td><td class="num">160</td><td class="num">72</td><td class="num">68</td><td class="num">35</td><td class="num">+2</td><td class="num">+18</td></tr>
+          <tr><td>프리랜서 N잡 알바러</td><td class="num">130</td><td class="num">70</td><td class="num">78</td><td class="num">38</td><td class="num">+6</td><td class="num">+54</td></tr>
+          <tr><td>학자금 대출 대학생</td><td class="num">90</td><td class="num">80</td><td class="num">72</td><td class="num">40</td><td class="num">+8</td><td class="num">+72</td></tr>
+          <tr><td>코인 −30% 풀매수러</td><td class="num">70</td><td class="num">82</td><td class="num">60</td><td class="num">50</td><td class="num">+8</td><td class="num">+72</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip"><strong>계산 예시</strong> — 인턴(250만)으로 시작해 정산만 챙기면 250 + 108 = <strong>358만 원</strong>, 등급은 C입니다. 투룸(380만)도 470만 원으로 B에 겨우 닿습니다. 특성 ‘집밥 금손’이면 km당 5만 원이 늘어 9km에 최대 +45만 원이 더 붙습니다.</div>
+
+    <h2>3. 등급 커트라인과 응급 찬스</h2>
+    <div class="tblwrap">
+      <table>
+        <caption>최종 자산 기준 등급(만 원)</caption>
+        <thead>
+          <tr><th scope="col">등급</th><th scope="col" class="num">커트라인</th><th scope="col">결말</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>S</td><td class="num">1,050 이상</td><td>자수성가 갓생 마스터</td></tr>
+          <tr><td>A</td><td class="num">720 이상</td><td>든든한 자산가 자취 고수</td></tr>
+          <tr><td>B</td><td class="num">430 이상</td><td>무난하게 완주한 워커</td></tr>
+          <tr><td>C</td><td class="num">430 미만</td><td>간신히 도착한 생존자(완주 기본값)</td></tr>
+          <tr><td>F</td><td class="num">중도 종료</td><td>파산 · 체력 방전 · 멘탈 방전</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>자산이 0 아래로 내려가거나, 체력 또는 멘탈이 0이 되면 그 자리에서 걷기가 끝납니다. 이때 <strong>응급 찬스가 1회</strong> 남아 있습니다. 쓰면 자산이 마이너스일 경우 120만 원으로 정리되고, 아니면 100만 원이 더해지며, 체력과 멘탈은 최소 35까지 회복됩니다. 두 번째 위기에는 찬스가 없으니 그대로 F 결말입니다.</p>
+
+    <h2>4. 돈이 큰 갈림길은 따로 있습니다</h2>
+    <p>갈림길 15종 가운데 자산을 크게 움직이는 선택지는 다음입니다. 괄호 안은 실제 코드에 적힌 조건입니다.</p>
+    <div class="tblwrap">
+      <table>
+        <caption>자산을 크게 바꾸는 선택지(만 원)</caption>
+        <thead>
+          <tr><th scope="col">갈림길</th><th scope="col">선택</th><th scope="col" class="num">자산</th><th scope="col">조건·부작용</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>이직 면접</td><td>이직 면접 올인</td><td class="num">+340</td><td>운 46 이상. 미만이면 +90</td></tr>
+          <tr><td>주말 대타</td><td>무조건 간다</td><td class="num">+240</td><td>체력 −18(무릎 약함이면 −30), ‘야근 체질’은 +320</td></tr>
+          <tr><td>청년 월세지원</td><td>서류 다 떼서 신청</td><td class="num">+220</td><td>체력 −5</td></tr>
+          <tr><td>코인 인증샷</td><td>100만 원 투자</td><td class="num">+220</td><td>성공 확률 운+12%, 실패하면 −120</td></tr>
+          <tr><td>로또</td><td>자동 5천 원</td><td class="num">+300</td><td>3등 확률 운×0.16%, 4등 +5</td></tr>
+          <tr><td>사이드 프로젝트</td><td>웹·앱 출시</td><td class="num">+140+운×3</td><td>운 50이면 +290</td></tr>
+          <tr><td>연말정산</td><td>월세 공제까지</td><td class="num">+120</td><td>운 40 이상. 미만이면 +35</td></tr>
+          <tr><td>청년 임대주택</td><td>청약 넣기</td><td class="num">+80</td><td>운 58 이상 또는 ‘청약통장 5년차’면 월세도 45% 인하</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>반대로 크게 새는 선택지도 분명합니다. 수상한 택배 문자에 링크를 누르면 −70만 원, 병원·영양제 풀케어는 −45만 원, 보일러를 반반 부담하면 −25만 원, 도어락 열쇠공은 −20만 원입니다. 자산 70만 원으로 시작하는 ‘코인 풀매수러’가 −70과 −45를 연달아 고르면 정산을 더해도 두 번 만에 자산이 바닥납니다.</p>
+
+    <h2>5. 운 45·46·58, 세 개의 문턱</h2>
+    <p>선택지 상당수가 운 수치로 성공과 실패가 갈립니다. 운은 시작값 35~50에 특성 ‘매주 로또 5천원’이면 +15가 붙고, 일부 선택지에서 조금씩 오릅니다.</p>
+    <ul>
+      <li><strong>운 45</strong> — 보일러 분쟁에서 “법대로”를 골랐을 때 0원 방어. 미만이면 25만 원 부담. ‘청약통장 5년차’도 같은 효과입니다.</li>
+      <li><strong>운 46</strong> — 이직 면접 성공(+340). 한 끗 차이로 90만 원과 340만 원이 갈립니다.</li>
+      <li><strong>운 58</strong> — 청년 임대주택 청약 당첨. 월세가 55%로 줄어 이후 1km 정산이 km당 6~11만 원 좋아집니다.</li>
+      <li><strong>운 40</strong> — 연말정산에서 120만 원 환급(미만은 35만 원).</li>
+    </ul>
+    <h3>특성 6종의 실제 효과</h3>
+    <ul>
+      <li><strong>야근 체질</strong> — 주말 대타 수당이 240만 원에서 320만 원으로.</li>
+      <li><strong>집밥 금손</strong> — 1km 생활비가 9만 원에서 4만 원으로(9km에 +45만 원).</li>
+      <li><strong>청약통장 5년차</strong> — 주거 갈림길 두 곳에서 사실상 확정 당첨.</li>
+      <li><strong>매주 로또 5천원</strong> — 운 +15. 이직·청약 문턱을 한 번에 넘깁니다.</li>
+      <li><strong>무릎 약함</strong> — 대타에서 체력이 12 더 깎여 −30. 돈은 크지만 후반이 위험해집니다.</li>
+      <li><strong>새벽배송 중독</strong> — 치킨 선택 시 멘탈 +22, 대신 지출이 8만 원.</li>
+    </ul>
+
+    <h2>6. 결말 일곱 가지</h2>
+    <p>완주하면 자산에 따라 S·A·B·C 네 가지, 중간에 무너지면 원인에 따라 F 세 가지가 붙습니다. F는 <strong>통장 바닥(파산)</strong>, <strong>체력 방전(응급실)</strong>, <strong>멘탈 방전(귀향)</strong>입니다. 결과 화면에서는 등급과 결말, 출발 조건, 고유 특성, 최고의 순간과 최악의 위기가 영수증 형태로 나오고, 이미지로 저장하거나 문구를 복사할 수 있습니다. 최고·최악 순간은 자산 변화와 체력·멘탈 변화를 합쳐 점수화해 뽑습니다. 도감은 7종이며 기록은 서버가 아니라 브라우저에만 저장됩니다.</p>
+
+    <h2>7. 실전 체크리스트</h2>
+    <ul class="check">
+      <li>걷기는 반드시 좌우를 번갈아. 같은 발 연타는 180m로 손해입니다.</li>
+      <li>체력·멘탈 자동 소모(−27·−9)를 계산하고, 회복 선택지를 중반에 배치합니다.</li>
+      <li>운 46 미만이면 이직보다 사이드 프로젝트(140+운×3)가 안전합니다.</li>
+      <li>자산 430만 원이 B의 마지막 선. 그 아래로 완주하면 C입니다.</li>
+      <li>−70·−45·−25가 연달아 나오는 선택은 응급 찬스를 미리 소모시킵니다.</li>
+      <li>‘청약통장 5년차’가 나오면 주거 갈림길 두 곳을 반드시 노립니다.</li>
+    </ul>
+
+    <div class="warn"><strong>참고</strong> — 이 글의 수치는 2026년 12월 3일 현재 bykosh.com에 배포된 「밤길 10km」의 화면과 스크립트를 직접 확인한 값입니다. 확률은 코드에 적힌 값을 그대로 옮겼으며, 실제 플레이에서는 무작위 추첨 순서에 따라 결과가 달라집니다.</div>
+  </article>
+
+  <aside class="cta" aria-labelledby="cta-title">
+    <span class="tag">직접 걸어 보기</span>
+    <h2 id="cta-title">설치도 로그인도 없이, 지금 10km</h2>
+    <p>랜덤 조건을 뽑고 갈림길에서 좌우를 고르면 끝. 결과는 영수증 이미지로 저장됩니다.</p>
+    <a class="btn" href="/night/">밤길 10km 시작 <span aria-hidden="true">→</span></a>
+  </aside>
+
+  <nav class="rel" aria-labelledby="rel-title">
+    <h2 id="rel-title">함께 보면 좋은 글</h2>
+    <ul>
+      <li><a href="/guides/island-survival-guide.html">무인도 생존 시뮬레이터 공략 — 4가지 결말과 구조 확률 <span aria-hidden="true">→</span></a></li>
+      <li><a href="/guides/juhyu-guide.html">2026 알바 주휴수당 계산 — 주 15시간·3.3% vs 4대보험 <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </nav>
+
+  <footer>
+    <div class="foot-links">
+      <a href="/">bykosh 허브</a>
+      <a href="/night/">밤길 10km</a>
+      <a href="/island/">무인도 생존</a>
+      <a href="/juhyu-calculator/">주휴수당 계산기</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p>bykosh 가이드 · 2026년 12월 3일 확인 · 게임 화면과 스크립트를 직접 확인해 작성했습니다. 페이지 광고는 Google AdSense로 게재되며, 쿠키와 맞춤 광고 설정은 개인정보처리방침에서 확인할 수 있습니다.</p>
+  </footer>
+</main>
+</body>
+</html>

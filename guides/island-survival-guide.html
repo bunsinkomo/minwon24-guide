@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무인도 생존 시뮬레이터 공략 — 4가지 결말과 구조 확률 | bykosh 가이드</title>
+<meta name="description" content="무인도 생존 시뮬레이터의 실제 규칙을 게임 코드로 확인해 정리했습니다. 하루 한 번 행동, 밤마다 줄어드는 수분·허기·멘탈, 제작 9종 비용, 신호별 구조 확률과 뗏목·정착 조건, 등급 점수 공식까지 한 번에 확인하세요.">
+<meta name="author" content="bykosh">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f4f5f7">
+<link rel="canonical" href="https://bykosh.com/guides/island-survival-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="무인도 생존 시뮬레이터 공략 — 4가지 결말과 구조 확률">
+<meta property="og:description" content="신호를 몇 번 쌓아야 구조선이 올까. 밤 감소량과 제작 비용, 뗏목·정착 조건을 실제 코드 기준으로 정리했습니다.">
+<meta property="og:url" content="https://bykosh.com/guides/island-survival-guide.html">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="무인도 생존 시뮬레이터 공략 — 4가지 결말과 구조 확률">
+<meta name="twitter:description" content="하루 한 번의 선택. 물·불·뗏목·구조 신호의 실제 수치와 확률을 정리했습니다.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "무인도 생존 시뮬레이터 공략 — 4가지 결말과 구조 확률",
+  "description": "무인도 생존 시뮬레이터의 하루 구조, 밤 감소량, 제작 비용, 구조 확률, 등급 점수를 게임 코드 기준으로 정리한 공략.",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-03",
+  "author": { "@type": "Organization", "name": "bykosh", "url": "https://bykosh.com/" },
+  "publisher": { "@type": "Organization", "name": "bykosh", "url": "https://bykosh.com/" },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://bykosh.com/guides/island-survival-guide.html" }
+}
+</script>
+<style>
+  :root{
+    --bg:#f4f5f7; --surface:#fff; --ink:#0d1526; --ink2:#39445a; --muted:#6b778c;
+    --line:#e3e7ee; --brand:#1d4ed8; --brand-soft:#eef2ff; --radius:22px;
+    --shadow:0 1px 2px rgba(16,24,40,.04); --shadow-lift:0 18px 40px -28px rgba(16,24,40,.35);
+    --amber-soft:#fff7e6; --rose-soft:#fff1f3;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.72;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .skip{position:absolute;left:-999px;top:8px;z-index:30;background:#fff;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
+  .skip:focus{left:16px}
+  .site-head{position:sticky;top:0;z-index:20;background:rgba(244,245,247,.92);border-bottom:1px solid var(--line)}
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:820px;margin:0 auto;padding:11px 20px}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-size:17px;font-weight:800;letter-spacing:-.03em;text-decoration:none}
+  .brand-k{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#0a1120;color:#fff;font-size:14px;font-weight:800;flex:none}
+  .site-head nav{display:flex;gap:15px;font-size:13.5px;font-weight:600;overflow-x:auto;scrollbar-width:none}
+  .site-head nav a{color:#4a5568;text-decoration:none;white-space:nowrap;padding:4px 0}
+  .site-head nav a:hover,.site-head nav a[aria-current]{color:var(--brand)}
+  .page{max-width:820px;margin:0 auto;padding:0 20px 48px}
+  .crumb{display:flex;flex-wrap:wrap;gap:6px;padding:16px 0 0;font-size:12.5px;color:var(--muted)}
+  .crumb a{color:var(--muted);text-decoration:none}
+  .crumb a:hover{color:var(--brand)}
+  .eyebrow{margin:20px 0 10px;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
+  h1{margin:0 0 14px;font-size:clamp(26px,4.9vw,38px);line-height:1.28;letter-spacing:-.035em;font-weight:800}
+  .lede{margin:0 0 10px;font-size:15.5px;color:var(--ink2)}
+  .byline{margin:0 0 22px;font-size:12.5px;color:var(--muted)}
+  .quick{margin:0 0 8px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:16px;box-shadow:var(--shadow)}
+  .quick p{margin:0;font-size:14.5px;color:var(--ink2)}
+  .quick strong{color:var(--ink)}
+  h2{margin:42px 0 10px;font-size:clamp(20px,3.1vw,24px);line-height:1.4;letter-spacing:-.03em;font-weight:800}
+  h3{margin:24px 0 6px;font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+  p{margin:0 0 14px;font-size:15px;color:var(--ink2)}
+  ul,ol{margin:0 0 16px;padding-left:20px;font-size:15px;color:var(--ink2)}
+  li{margin:0 0 6px}
+  strong{color:var(--ink);font-weight:700}
+  .tblwrap{margin:0 0 16px;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  table{width:100%;min-width:460px;border-collapse:collapse;font-size:13.5px}
+  caption{caption-side:top;padding:11px 14px 0;text-align:left;font-size:12.5px;color:var(--muted)}
+  th,td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  thead th{background:#f8fafc;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tip,.warn{display:block;margin:0 0 16px;padding:14px 16px;border-radius:16px;font-size:14px;line-height:1.72}
+  .tip{background:var(--brand-soft);color:#1e3a8a}
+  .warn{background:var(--amber-soft);color:#7a4a00}
+  .tip strong,.warn strong{color:inherit}
+  .check{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+  .check li{position:relative;margin:0;padding:10px 14px 10px 40px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:14px}
+  .check li::before{content:"✓";position:absolute;left:14px;top:10px;font-weight:800;color:var(--brand)}
+  .cta{position:relative;overflow:hidden;margin:38px 0 0;padding:26px 22px;background:#0a1120;color:#fff;border-radius:22px}
+  .cta::after{content:"";position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,#2563eb 0%,rgba(37,99,235,0) 70%);opacity:.6;pointer-events:none}
+  .cta .tag{position:relative;z-index:1;display:inline-block;margin-bottom:10px;padding:3px 9px;border:1px solid rgba(187,212,255,.4);border-radius:999px;font-size:11px;font-weight:800;color:#bbd4ff}
+  .cta h2{position:relative;z-index:1;margin:0 0 8px;font-size:20px;color:#fff}
+  .cta p{position:relative;z-index:1;margin:0 0 16px;font-size:14px;color:#c9d4e3}
+  .btn{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:14px;background:#fff;color:#0a1120;font-size:15px;font-weight:800;text-decoration:none}
+  .btn:active{transform:scale(.99)}
+  .rel{margin:34px 0 0}
+  .rel h2{margin:0 0 10px;font-size:16px}
+  .rel ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .rel a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;font-size:14px;font-weight:700;text-decoration:none}
+  .rel a:hover{border-color:#cfd8e6;box-shadow:var(--shadow-lift)}
+  .rel span{color:var(--brand);font-weight:800}
+  footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);line-height:1.8}
+  .foot-links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px}
+  .foot-links a{color:var(--ink2);text-decoration:none}
+  .foot-links a:hover{color:var(--brand)}
+  @media (max-width:600px){
+    .page{padding:0 16px 40px}
+    .head-in{padding:10px 16px}
+    .site-head nav{gap:12px;font-size:12.5px}
+    p,ul,ol{font-size:14.5px}
+    h2{margin-top:34px}
+    table{min-width:0;font-size:12px}
+    th,td{padding:8px 7px}
+    caption{padding:9px 10px 0;font-size:11.5px}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="/"><span class="brand-k" aria-hidden="true">K</span>bykosh</a>
+    <nav aria-label="바로가기">
+      <a href="/">허브</a>
+      <a href="/night/">밤길 10km</a>
+      <a href="/island/" aria-current="page">무인도 생존</a>
+      <a href="/juhyu-calculator/">급여 계산기</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page" id="main">
+  <nav class="crumb" aria-label="위치">
+    <a href="/">bykosh</a><span aria-hidden="true">›</span><a href="/island/">무인도 생존 시뮬레이터</a><span aria-hidden="true">›</span><span>공략</span>
+  </nav>
+
+  <article>
+    <p class="eyebrow">게임 공략 · 2026.12.03 확인</p>
+    <h1>무인도 생존 시뮬레이터 공략 — 4가지 결말과 구조 확률</h1>
+    <p class="lede">표류한 섬에서 <strong>하루에 한 번</strong> 행동을 고르는 텍스트 생존 게임입니다. 물과 불, 뗏목과 구조 신호 사이에서 무엇을 먼저 챙기느냐가 결말을 바꿉니다. 이 글은 배포된 게임의 화면과 스크립트를 직접 확인해 <strong>밤 감소량·제작 비용·구조 확률·등급 점수</strong>를 실제 수치로 정리했습니다.</p>
+    <p class="byline">bykosh · 2026년 12월 3일 기준 · 게임 화면과 스크립트 직접 확인</p>
+
+    <div class="quick">
+      <p><strong>30초 요약</strong> — 체력·수분·허기·멘탈 네 지표가 100에서 시작하고, 밤마다 수분 9·허기 7·멘탈 4가 빠집니다. 섬에 남는 결말은 <strong>18일 이후 · 쉘터 Lv.2 · 멘탈 35 이상</strong>, 뗏목은 부품 3개를 다 만들고 <strong>체력·수분이 45 이상일 때 성공률 80%</strong>입니다. 가장 안정적인 길은 <strong>불을 먼저 피우고 신호를 3 이상 쌓는 것</strong>입니다.</p>
+    </div>
+
+    <h2>1. 하루는 행동 하나로 끝납니다</h2>
+    <p>행동을 고르면 그날의 결과가 나오고, 이어서 밤 정산이 지나간 뒤 다음 날이 시작됩니다. 행동과 밤이 끝난 뒤 <strong>62% 확률로 이벤트</strong>가 열리고, 대개 2~3개의 선택지 중 하나를 고르게 됩니다. 이벤트는 38종이며, 조건이 맞을 때만 등장하는 것도 있습니다(예: 체력이 낮을 때 열병, 멘탈이 40 미만일 때 환각, 5일 이후 옛 야영지). 하루에 여러 번 움직일 수 없으니 “오늘 물을 구할까, 불을 만들까”를 매일 한 번씩 판단해야 합니다.</p>
+    <p>생존 일수에 고정된 목표치는 없고, <strong>최대 60일</strong>까지만 진행됩니다. 60일을 넘기면 섬에 남은 것으로 처리되어 ‘섬의 왕’ 결말이 됩니다. 그 전에 구조되거나 뗏목으로 떠나거나, 지표가 0이 되어 끝납니다. 진행은 하루마다 자동 저장되어 시작 화면의 ‘이어하기’로 이어집니다.</p>
+
+    <h2>2. 밤마다 빠지는 양과 아슬아슬한 선</h2>
+    <div class="tblwrap">
+      <table>
+        <caption>밤 정산 기본값과 조건별 감소</caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col" class="num">기본</th><th scope="col">줄여 주는 조건</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>수분</td><td class="num">−9</td><td>쉘터 Lv.2 −1, Lv.3 −1 (화산섬은 4일차부터 2 더, 산호초섬은 1 더)</td></tr>
+          <tr><td>허기</td><td class="num">−7</td><td>쉘터 Lv.1 −1, Lv.3 −1 (밀림섬은 기본 −2)</td></tr>
+          <tr><td>멘탈</td><td class="num">−4</td><td>쉘터 Lv.1 −1, Lv.2 −1, Lv.3 −2, 불 −2, 손전등 −1</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>수분은 아무리 좋아도 밤에 6, 허기는 4까지는 빠집니다. 그리고 수분이나 허기가 <strong>25 아래</strong>로 내려가면 체력이 각각 −9, −7씩 추가로 깎입니다. 멘탈이 20 아래면 −5, 10 아래면 −5가 더 붙습니다. 지표가 0이 되는 즉시 사망이고, 원인은 갈증·굶주림·탈진·절망 네 가지로 나뉩니다.</p>
+    <div class="tip"><strong>핵심</strong> — 물과 먹을 것은 ‘부족해질 때’가 아니라 <strong>40 아래로 내려가기 전</strong>에 채우는 편이 안전합니다. 밤에 9가 빠지므로 30에서 채워도 다음 날 아침 21이 되어 이미 체력이 깎입니다.</div>
+
+    <h2>3. 섬 3종은 채집 효율이 다릅니다</h2>
+    <div class="tblwrap">
+      <table>
+        <caption>섬별 자원·위험 배율</caption>
+        <thead>
+          <tr><th scope="col">섬</th><th scope="col">나무</th><th scope="col">돌</th><th scope="col">섬유</th><th scope="col">물</th><th scope="col">식량</th><th scope="col">위험</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>열대 밀림섬</td><td class="num">1.25</td><td class="num">0.6</td><td class="num">1.3</td><td class="num">0.95</td><td class="num">1.2</td><td class="num">1.15</td></tr>
+          <tr><td>화산 바위섬</td><td class="num">0.6</td><td class="num">1.5</td><td class="num">0.7</td><td class="num">0.75</td><td class="num">0.75</td><td class="num">1.0</td></tr>
+          <tr><td>산호초 모래섬</td><td class="num">0.7</td><td class="num">1.1</td><td class="num">0.8</td><td class="num">0.7</td><td class="num">1.35</td><td class="num">0.9</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>밀림섬은 나무와 섬유가 잘 나오지만 돌이 마르고 부상 위험이 큽니다. 화산 바위섬은 돌이 풍부한 대신 물과 식량이 부족해 물 관리가 어렵습니다. 산호초 모래섬은 식량이 가장 잘 나오고 위험이 낮지만, 나무와 물이 부족합니다. 어느 섬이든 <strong>첫 이틀에 불과 쉘터 Lv.1</strong>을 맞추는 것이 공통 루틴입니다.</p>
+
+    <h2>4. 행동별 실제 수치</h2>
+    <div class="tblwrap">
+      <table>
+        <caption>행동 6종의 효과(섬 배율 적용 전 기준)</caption>
+        <thead>
+          <tr><th scope="col">행동</th><th scope="col">얻는 것</th><th scope="col">잃는 것</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>🌿 탐색</td><td>나무 3~5 · 돌 1~3 · 섬유 3~5, 38% 확률로 허기 +8~13</td><td>멘탈 −2, 16%×위험도로 체력 −6~12</td></tr>
+          <tr><td>💧 물 구하기</td><td>수분 +30(생수병 +6, 봉투 +4, 방수포 +3, 정수기 보유 시 +8)</td><td>멘탈 −1, 정수기 없으면 15%로 절반만 얻고 체력 −8</td></tr>
+          <tr><td>🍖 식량 구하기</td><td>허기 +27(칼 +5, 낚싯줄 +6)</td><td>수분 −2, 18%로 체력 −4~10(낚싯줄이 있으면 8%)</td></tr>
+          <tr><td>😴 휴식</td><td>체력 +16 + 쉘터×3, 멘탈 +12(불 +2, 손전등 +2)</td><td>없음</td></tr>
+          <tr><td>📡 구조 신호</td><td>신호 +1(라디오 +2, 최대 5)</td><td>나무 1, 멘탈 −4, 불이 없으면 불가</td></tr>
+          <tr><td>🛶 뗏목 출항</td><td>부품 3개 완성 시 결말</td><td>체력 −24 · 수분 −12 · 멘탈 −8(실패 시)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>휴식은 체력과 멘탈을 동시에 올리는 유일한 행동입니다. 대신 그날 물도 식량도 얻지 못하므로, 지표가 40 안팎일 때 하루를 비우는 식으로 씁니다. 신호는 하루에 1씩만 쌓이므로, 구조를 노린다면 <strong>3일차부터 매일 신호를 보내는 계획</strong>이 필요합니다.</p>
+
+    <h2>5. 제작 9종, 재료와 효과</h2>
+    <div class="tblwrap">
+      <table>
+        <caption>제작 비용과 조건</caption>
+        <thead>
+          <tr><th scope="col">제작</th><th scope="col" class="num">나무</th><th scope="col" class="num">돌</th><th scope="col" class="num">섬유</th><th scope="col">효과·조건</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>🔥 불</td><td class="num">2</td><td class="num">1</td><td class="num">0</td><td>성공률 75%, 라이터·돋보기 보유 시 확정</td></tr>
+          <tr><td>⛺ 쉘터 Lv.1</td><td class="num">3</td><td class="num">0</td><td class="num">3</td><td>밤 멘탈 −1, 허기 −1</td></tr>
+          <tr><td>🏚️ 쉘터 Lv.2</td><td class="num">3</td><td class="num">2</td><td class="num">2</td><td>멘탈 −1, 수분 −1 추가. 정착 조건</td></tr>
+          <tr><td>🏡 쉘터 Lv.3</td><td class="num">4</td><td class="num">3</td><td class="num">3</td><td>멘탈 −2, 수분·허기 −1</td></tr>
+          <tr><td>⚗️ 정수기</td><td class="num">1</td><td class="num">3</td><td class="num">2</td><td>물 +8, 탈수 위험 제거. 불 필요</td></tr>
+          <tr><td>🔱 창</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td>멧돼지·들개·상어에 대응</td></tr>
+          <tr><td>🪵 뗏목 1</td><td class="num">4</td><td class="num">0</td><td class="num">2</td><td>부품 1/3</td></tr>
+          <tr><td>🪵 뗏목 2</td><td class="num">3</td><td class="num">1</td><td class="num">3</td><td>부품 2/3</td></tr>
+          <tr><td>⛵ 뗏목 3</td><td class="num">2</td><td class="num">0</td><td class="num">4</td><td>부품 3/3, 출항 가능</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>제작도 하루를 소모합니다. 밧줄을 들고 있으면 뗏목 재료의 섬유가 1 줄고, 방수포가 있으면 쉘터 Lv.1의 나무가 1 줄어듭니다. 시작 소지품은 12종 가운데 2개가 무작위로 정해지므로, 첫 화면에서 무엇을 들고 시작했는지부터 확인하세요.</p>
+
+    <h2>6. 구조 확률 — 신호가 곧 확률</h2>
+    <div class="tblwrap">
+      <table>
+        <caption>구조 경로별 성공 확률(신호 수치 기준)</caption>
+        <thead>
+          <tr><th scope="col">경로</th><th scope="col">공식</th><th scope="col" class="num">신호 2</th><th scope="col" class="num">신호 3</th><th scope="col" class="num">신호 5</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>새벽 구조선</td><td>5% + (신호−2)×7.5% (+라디오 15%, 최대 60%)</td><td class="num">5%</td><td class="num">12.5%</td><td class="num">27.5%</td></tr>
+          <tr><td>비행기 이벤트</td><td>12% + 신호×12% (최대 75%)</td><td class="num">36%</td><td class="num">48%</td><td class="num">72%</td></tr>
+          <tr><td>구조선 이벤트</td><td>18% + 신호×8% (최대 60%)</td><td class="num">34%</td><td class="num">42%</td><td class="num">58%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>새벽 구조는 <strong>신호 2 이상, 3일차 이후</strong>부터 매일 밤 굴러갑니다. 라디오를 고치면 확률이 15%p 오르고, 신호는 최대 5까지 쌓입니다. 비행기와 구조선 이벤트는 불을 피워 연기를 올려야 확률이 적용되고, 그렇지 않으면 손을 흔들어 10~12%의 낮은 확률에 기대야 합니다. 반면 뗏목은 확률이 고정입니다. 부품 3개를 채우고 출항하면 <strong>체력·수분이 45 이상일 때 80%, 미만이면 40%</strong>이고, 실패하면 뗏목이 2로 돌아가고 체력 −24를 잃습니다.</p>
+    <p>18일 이후 쉘터 Lv.2와 멘탈 35를 갖추면 <strong>섬에 남기</strong>를 선택할 수 있습니다. 이 선택은 곧바로 ‘섬의 왕’ 결말로 이어지므로, 구조를 기다릴지 정착할지가 후반의 갈림길입니다.</p>
+
+    <h2>7. 결말 4종과 등급 점수</h2>
+    <p>결말은 구조(🚢), 뗏목(🛶), 섬의 왕(👑), 사망(💀) 네 가지입니다. 등급은 생존 일수와 성취로 계산합니다.</p>
+    <p><strong>점수 = 생존일×6 + 결말 보너스 + 쉘터×4 + 불 3 + 정수기 5 + 라디오 8 + 뗏목×3 + 신호×2 + 업적×2</strong>. 결말 보너스는 구조 55, 뗏목 65, 왕 85, 사망 0입니다. 커트라인은 S 345, A 225, B 170, C 130, D 95이고 그 아래는 F입니다.</p>
+    <div class="tip"><strong>계산 예시</strong> — 12일째 구조, 신호 4, 쉘터 Lv.2, 불, 업적 2개라면 72 + 55 + 8 + 3 + 8 + 4 = <strong>150점, C 등급</strong>입니다. 같은 조건에서 20일을 버티면 120 + 55 + 8 + 3 + 8 + 6 = 200점으로 B에 닿습니다. 오래 버티는 것만으로도 등급이 오릅니다.</div>
+
+    <h2>8. 첫 3일 루틴</h2>
+    <ul class="check">
+      <li>1일차 — 탐색으로 나무·섬유를 모으고, 가능하면 불 제작까지.</li>
+      <li>2일차 — 쉘터 Lv.1을 세워 밤 감소를 줄입니다. 물과 식량은 40 아래로 내려가기 전에.</li>
+      <li>3일차 — 신호를 시작합니다. 불과 나무 1개가 매일 필요합니다.</li>
+      <li>돌이 부족한 섬이면 탐색을 두 번 돌려 정수기·쉘터 Lv.2 재료를 확보합니다.</li>
+      <li>체력이 30 아래로 내려가면 하루는 휴식에 씁니다. 구급상자가 있으면 체력이 26 미만일 때 자동으로 쓰입니다.</li>
+    </ul>
+    <p>같은 조건으로 겨루고 싶다면 주소 끝에 <code>?seed=코드</code>를 붙이면 됩니다. 시드가 같으면 섬·소지품·이벤트 순서가 같아집니다. 시작 화면의 ‘오늘의 챌린지’는 날짜별 시드를 제공하므로, 기록을 비교하기에 좋습니다. 결과는 카드 이미지로 저장하거나 텍스트로 복사할 수 있고, 기록은 브라우저에만 남습니다.</p>
+
+    <div class="warn"><strong>참고</strong> — 이 글의 수치는 2026년 12월 3일 현재 bykosh.com에 배포된 게임의 화면과 스크립트(data.js·core.js)를 직접 확인한 값입니다. 확률과 배율은 코드에 적힌 그대로이며, 실제 플레이에서는 무작위 추첨에 따라 달라집니다.</div>
+  </article>
+
+  <aside class="cta" aria-labelledby="cta-title">
+    <span class="tag">직접 살아남기</span>
+    <h2 id="cta-title">오늘의 시드로 표류해 보기</h2>
+    <p>한 판 5~10분. 물, 불, 뗏목, 구조 신호 — 오늘 하루 무엇을 고르시겠습니까.</p>
+    <a class="btn" href="/island/">무인도 생존 시작 <span aria-hidden="true">→</span></a>
+  </aside>
+
+  <nav class="rel" aria-labelledby="rel-title">
+    <h2 id="rel-title">함께 보면 좋은 글</h2>
+    <ul>
+      <li><a href="/guides/night-strategy.html">밤길 10km 공략 — 등급 커트라인과 7가지 결말 <span aria-hidden="true">→</span></a></li>
+      <li><a href="/guides/juhyu-guide.html">2026 알바 주휴수당 계산 — 주 15시간·3.3% vs 4대보험 <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </nav>
+
+  <footer>
+    <div class="foot-links">
+      <a href="/">bykosh 허브</a>
+      <a href="/night/">밤길 10km</a>
+      <a href="/island/">무인도 생존</a>
+      <a href="/juhyu-calculator/">주휴수당 계산기</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p>bykosh 가이드 · 2026년 12월 3일 확인 · 게임 화면과 스크립트를 직접 확인해 작성했습니다. 페이지 광고는 Google AdSense로 게재되며, 쿠키와 맞춤 광고 설정은 개인정보처리방침에서 확인할 수 있습니다.</p>
+  </footer>
+</main>
+</body>
+</html>

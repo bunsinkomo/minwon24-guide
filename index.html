@@ -38,7 +38,10 @@
         {"@type": "ListItem", "position": 1, "name": "밤길 10km · 좌우 선택 생존 워킹", "url": "https://bykosh.com/night/"},
         {"@type": "ListItem", "position": 2, "name": "무인도 생존 시뮬레이터", "url": "https://bykosh.com/island/"},
         {"@type": "ListItem", "position": 3, "name": "알바 급여·주휴수당 계산기", "url": "https://bykosh.com/juhyu-calculator/"},
-        {"@type": "ListItem", "position": 4, "name": "무인민원발급기 위치 안내", "url": "https://bykosh.com/minwon24/"}
+        {"@type": "ListItem", "position": 4, "name": "무인민원발급기 위치 안내", "url": "https://bykosh.com/minwon24/"},
+        {"@type": "ListItem", "position": 5, "name": "밤길 10km 공략 가이드", "url": "https://bykosh.com/guides/night-strategy.html"},
+        {"@type": "ListItem", "position": 6, "name": "무인도 생존 시뮬레이터 공략 가이드", "url": "https://bykosh.com/guides/island-survival-guide.html"},
+        {"@type": "ListItem", "position": 7, "name": "2026 알바 주휴수당 계산 가이드", "url": "https://bykosh.com/guides/juhyu-guide.html"}
       ]
     }
   ]
@@ -241,6 +244,7 @@
   .head-row p { margin: 0; color: var(--muted); font-size: 13.5px; }
   .grid { display: grid; gap: 18px; }
   .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
 
   /* 카드 */
   .card {
@@ -378,6 +382,9 @@
   .icon-won { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
   .icon-24 { background: linear-gradient(135deg, #14b8a6, #0b5e6e); }
   .tool h3 { margin: 0 0 8px; font-size: 20px; }
+  .guide .card-top { margin-bottom: 11px; }
+  .guide h3 { font-size: 19px; line-height: 1.45; }
+  .guide p { font-size: 14px; }
 
   /* 디지털 상품 */
   .shop {
@@ -479,6 +486,9 @@
   @media (min-width: 760px) {
     .grid-2 { grid-template-columns: 1fr 1fr; }
   }
+  @media (min-width: 920px) {
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  }
   @media (max-width: 600px) {
     .page { padding: 0 16px 36px; }
     .head { padding: 16px 2px 14px; }
@@ -509,6 +519,7 @@
     <nav aria-label="바로가기">
       <a href="#games">게임</a>
       <a href="#tools">생활 도구</a>
+      <a href="#guides">가이드</a>
       <a href="#shop">템플릿</a>
       <a href="#about">소개</a>
       <a href="#faq">FAQ</a>
@@ -606,6 +617,50 @@
           <div class="card-foot">
             <span class="micro">충남 13개 시·군 + 경기 2개 시</span>
             <span class="go">발급기 찾기 <span aria-hidden="true">→</span></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="guides" aria-labelledby="guides-title">
+      <div class="head-row">
+        <h2 id="guides-title">공략 · 가이드</h2>
+        <p>게임·급여를 숫자로 확인</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card tool guide">
+          <div class="card-top">
+            <span class="tag">밤길 10km</span>
+            <span class="meta">게임 공략</span>
+          </div>
+          <h3><a class="stretch" href="/guides/night-strategy.html">등급 커트라인 S·A·B와 7가지 결말</a></h3>
+          <p>1km 정산은 거의 본전, 등급은 갈림길에서 갈립니다. 자산 계산식과 갈림길 15종의 금액, 7가지 결말을 게임 코드 기준으로 정리했습니다.</p>
+          <div class="card-foot">
+            <span class="go">가이드 보기 <span aria-hidden="true">→</span></span>
+          </div>
+        </article>
+
+        <article class="card tool guide">
+          <div class="card-top">
+            <span class="tag">무인도 생존</span>
+            <span class="meta">게임 공략</span>
+          </div>
+          <h3><a class="stretch" href="/guides/island-survival-guide.html">4가지 결말과 구조 확률</a></h3>
+          <p>밤마다 줄어드는 수분·허기·멘탈, 제작 9종의 비용, 신호별 구조 확률과 뗏목 조건을 실제 규칙 그대로 옮겼습니다.</p>
+          <div class="card-foot">
+            <span class="go">가이드 보기 <span aria-hidden="true">→</span></span>
+          </div>
+        </article>
+
+        <article class="card tool guide">
+          <div class="card-top">
+            <span class="tag">생활 정보</span>
+            <span class="meta">급여·노무</span>
+          </div>
+          <h3><a class="stretch" href="/guides/juhyu-guide.html">주 15시간 조건과 3.3%·4대보험</a></h3>
+          <p>2026년 최저임금 10,320원 기준으로 주휴수당 조건과 계산식, 3.3%와 4대보험의 실수령액 차이를 예시로 계산했습니다.</p>
+          <div class="card-foot">
+            <span class="go">가이드 보기 <span aria-hidden="true">→</span></span>
           </div>
         </article>
       </div>
@@ -713,6 +768,9 @@
       <a href="/night/">밤길 10km</a>
       <a href="/island/">무인도 생존</a>
       <a href="/juhyu-calculator/">주휴수당 계산기</a>
+      <a href="/guides/night-strategy.html">밤길 공략</a>
+      <a href="/guides/island-survival-guide.html">무인도 공략</a>
+      <a href="/guides/juhyu-guide.html">주휴수당 가이드</a>
       <a href="/minwon24/">민원24 가이드</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </nav>
