@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://adservice.google.com; style-src 'self' 'unsafe-inline' https://*.google.com https://www.gstatic.com; img-src 'self' data: blob: https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com; font-src 'self' data: https://*.gstatic.com https://*.google.com; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://adservice.google.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://www.google.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — Island Survival Simulator</title>
 <meta name="description" content="Privacy notice for Island Survival Simulator: what is (and is not) collected, the game data kept in your browser's localStorage, cookies and advertising.">
@@ -13,6 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://bykosh.com/island/en/privacy.html">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css?v=20261203j">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="doc-wrap doc">
@@ -35,7 +36,7 @@
     <li>The game has no server of its own and does not transmit your input or play data.</li>
     <li>Your current run, recent runs and ending collection are stored only in your browser's <code>localStorage</code>.</li>
     <li>A seed challenge works by adding <code>?seed=CODE</code> to the address. The code contains no personal information.</li>
-    <li>There are no advertising or analytics tracking scripts.</li>
+    <li>The game itself runs no analytics. This site does display Google AdSense ads, and the ad provider uses its own cookies and measurement tools to serve them (see section 4).</li>
   </ul>
 
   <h2>2. Data kept in your browser</h2>
@@ -52,7 +53,14 @@
   <p>The game sets no cookies of its own. The site is hosted on GitHub Pages, and GitHub may log access information (such as IP address and browser details) for security and operations. That data is handled under GitHub's privacy statement.</p>
 
   <h2>4. Advertising</h2>
-  <p>This page currently shows no ads and loads no third-party advertising or tracking scripts. If advertising such as Google AdSense is added later, Google and its partners may use cookies to serve interest-based ads. In that case this page will explain the advertising cookies, how to turn off personalised ads (Google Ads Settings), and any consent steps required in your region.</p>
+  <p>This site displays Google AdSense ads. Google and its partners may use cookies to serve interest-based ads based on your visits to this and other sites.</p>
+  <ul>
+    <li>To turn off personalised ads, open <a href="https://adssettings.google.com/" rel="noopener">Google Ads Settings</a> and switch off personalised advertising.</li>
+    <li>To opt out of personalised ads from many ad companies at once, use <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>.</li>
+    <li>Ads keep showing after you opt out; they are then based on the page content rather than your browsing history.</li>
+    <li>Google explains its use of advertising cookies in its <a href="https://policies.google.com/technologies/ads" rel="noopener">advertising policies</a>.</li>
+  </ul>
+  <p>The site-wide privacy policy is at <a href="/privacy.html">bykosh.com/privacy.html</a> (in Korean).</p>
 
   <h2>5. External links</h2>
   <p>The source code is public in the <a href="https://github.com/bunsinkomo/minwon24-guide" rel="noopener">GitHub repository</a>. Following that link puts you under GitHub's policies.</p>
@@ -67,7 +75,7 @@
 
   <footer class="foot">
     <a href="./">Island Survival Simulator</a>
-    <span class="foot-note">Free text game · no install</span>
+    <span class="foot-note">Free text game · no install · <a href="/privacy.html">bykosh privacy policy</a></span>
   </footer>
 </div>
 </body>
