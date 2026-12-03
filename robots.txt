@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bunsinkomo.github.io/minwon24-guide/sitemap.xml
+Sitemap: https://bykosh.com/sitemap.xml

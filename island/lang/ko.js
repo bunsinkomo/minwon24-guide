@@ -4,7 +4,7 @@ window.IslandLangs = window.IslandLangs || {};
 window.IslandLangs.ko = {
   code: 'ko',
   locale: 'ko',
-  url: 'https://bunsinkomo.github.io/minwon24-guide/island/',
+  url: 'https://bykosh.com/island/',
 
   ui: {
     badgeProto: 'PROTOTYPE · 시드 챌린지',
@@ -371,7 +371,7 @@ window.IslandLangs.ko = {
     items: '표류 소지품',
     seed: 'SEED',
     footer: '무인도 생존 시뮬레이터 · 3종의 섬 · 38가지 이벤트 · 4가지 결말',
-    url: 'bunsinkomo.github.io/minwon24-guide/island/',
+    url: 'bykosh.com/island/',
     challenge: '같은 시드로 도전'
   },
 

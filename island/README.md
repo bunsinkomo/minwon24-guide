@@ -2,8 +2,8 @@
 
 표류한 무인도에서 **하루에 한 번** 행동을 고르며 버티는 텍스트 생존 게임입니다. 설치도 서버도 필요 없는 순수 정적 HTML/CSS/JS이고, 게임 기록은 브라우저에만 저장됩니다.
 
-- **한국어:** https://bunsinkomo.github.io/minwon24-guide/island/
-- **English:** https://bunsinkomo.github.io/minwon24-guide/island/en/
+- **한국어:** https://bykosh.com/island/
+- **English:** https://bykosh.com/island/en/
 - **시드 챌린지:** `?seed=코드` (예: `.../island/en/?seed=TIDE-4K2`)
 - **오늘의 챌린지:** 날짜로 고정된 시드(`DAILY-YYYYMMDD`)로 모두가 같은 섬에서 시작
 

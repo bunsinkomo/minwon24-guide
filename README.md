@@ -3,22 +3,22 @@
 24시간 무인민원발급기와 야간 민원 서류 발급에 관한 실용 안내 사이트입니다. 충남 13개 시·군과 경기 2개 시, 모두 15개 지역 16페이지입니다.
 지자체 공식 안내와 공공데이터를 원문으로 확인해 작성하며, GitHub Pages로 무료 호스팅합니다.
 
-- 배포 주소: https://bunsinkomo.github.io/minwon24-guide/
-- 아산시: https://bunsinkomo.github.io/minwon24-guide/asan/
-- 천안시: https://bunsinkomo.github.io/minwon24-guide/cheonan/
-- 서산시: https://bunsinkomo.github.io/minwon24-guide/seosan/
-- 당진시: https://bunsinkomo.github.io/minwon24-guide/dangjin/
-- 공주시: https://bunsinkomo.github.io/minwon24-guide/gongju/
-- 보령시: https://bunsinkomo.github.io/minwon24-guide/boryeong/
-- 논산시: https://bunsinkomo.github.io/minwon24-guide/nonsan/
-- 홍성군: https://bunsinkomo.github.io/minwon24-guide/hongseong/
-- 예산군: https://bunsinkomo.github.io/minwon24-guide/yesan/
-- 계룡시: https://bunsinkomo.github.io/minwon24-guide/gyeryong/
-- 부여군: https://bunsinkomo.github.io/minwon24-guide/buyeo/
-- 태안군: https://bunsinkomo.github.io/minwon24-guide/taean/
-- 금산군: https://bunsinkomo.github.io/minwon24-guide/geumsan/
-- 평택시: https://bunsinkomo.github.io/minwon24-guide/pyeongtaek/
-- 안성시: https://bunsinkomo.github.io/minwon24-guide/anseong/
+- 배포 주소: https://bykosh.com/
+- 아산시: https://bykosh.com/asan/
+- 천안시: https://bykosh.com/cheonan/
+- 서산시: https://bykosh.com/seosan/
+- 당진시: https://bykosh.com/dangjin/
+- 공주시: https://bykosh.com/gongju/
+- 보령시: https://bykosh.com/boryeong/
+- 논산시: https://bykosh.com/nonsan/
+- 홍성군: https://bykosh.com/hongseong/
+- 예산군: https://bykosh.com/yesan/
+- 계룡시: https://bykosh.com/gyeryong/
+- 부여군: https://bykosh.com/buyeo/
+- 태안군: https://bykosh.com/taean/
+- 금산군: https://bykosh.com/geumsan/
+- 평택시: https://bykosh.com/pyeongtaek/
+- 안성시: https://bykosh.com/anseong/
 
 ## 구성
 

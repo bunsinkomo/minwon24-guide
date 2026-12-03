@@ -99,7 +99,7 @@ window.IslandCore = (function () {
     const p = (n) => (n < 10 ? '0' + n : String(n));
     return 'DAILY-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate());
   }
-  function playUrl() { return (Lang && Lang.url) || 'https://bunsinkomo.github.io/minwon24-guide/island/'; }
+  function playUrl() { return (Lang && Lang.url) || 'https://bykosh.com/island/'; }
   function seedUrl(s) {
     const base = playUrl();
     return base + (base.indexOf('?') >= 0 ? '&' : '?') + 'seed=' + encodeURIComponent(s);

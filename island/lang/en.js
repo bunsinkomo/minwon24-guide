@@ -4,7 +4,7 @@ window.IslandLangs = window.IslandLangs || {};
 window.IslandLangs.en = {
   code: 'en',
   locale: 'en',
-  url: 'https://bunsinkomo.github.io/minwon24-guide/island/en/',
+  url: 'https://bykosh.com/island/en/',
 
   ui: {
     badgeProto: 'PROTOTYPE · SEED CHALLENGE',
@@ -371,7 +371,7 @@ window.IslandLangs.en = {
     items: 'DRIFTED ASHORE WITH',
     seed: 'SEED',
     footer: 'ISLAND SURVIVAL SIMULATOR · 3 islands · 38 events · 4 endings',
-    url: 'bunsinkomo.github.io/minwon24-guide/island/en/',
+    url: 'bykosh.com/island/en/',
     challenge: 'SAME SEED'
   },
 
