@@ -1,49 +1,43 @@
-# 민원24 가이드
+# bykosh.com
 
-24시간 무인민원발급기와 야간 민원 서류 발급에 관한 실용 안내 사이트입니다. 충남 13개 시·군과 경기 2개 시, 모두 15개 지역 16페이지입니다.
-지자체 공식 안내와 공공데이터를 원문으로 확인해 작성하며, GitHub Pages로 무료 호스팅합니다.
+bykosh에서 만들고 운영하는 개인 프로젝트 허브입니다. 게임·생활 도구·디지털 템플릿을 한 도메인에 모았고, GitHub Pages로 호스팅합니다.
 
-- 배포 주소: https://bykosh.com/
-- 아산시: https://bykosh.com/asan/
-- 천안시: https://bykosh.com/cheonan/
-- 서산시: https://bykosh.com/seosan/
-- 당진시: https://bykosh.com/dangjin/
-- 공주시: https://bykosh.com/gongju/
-- 보령시: https://bykosh.com/boryeong/
-- 논산시: https://bykosh.com/nonsan/
-- 홍성군: https://bykosh.com/hongseong/
-- 예산군: https://bykosh.com/yesan/
-- 계룡시: https://bykosh.com/gyeryong/
-- 부여군: https://bykosh.com/buyeo/
-- 태안군: https://bykosh.com/taean/
-- 금산군: https://bykosh.com/geumsan/
-- 평택시: https://bykosh.com/pyeongtaek/
-- 안성시: https://bykosh.com/anseong/
+- 허브: https://bykosh.com/
+- 밤길 10km: https://bykosh.com/night/
+- 무인도 생존 시뮬레이터: https://bykosh.com/island/ (영문 https://bykosh.com/island/en/)
+- 알바 급여·주휴수당 계산기: https://bykosh.com/juhyu-calculator/
+- 무인민원발급기 안내: https://bykosh.com/minwon24/
 
 ## 구성
 
 ```
-index.html          전국 공통 안내 (수수료·사용법·지문인식·중단시간·FAQ) + 지역 목록
-asan/index.html     충남 아산시 24시간 발급기 20대 + 운영시간
-cheonan/index.html  충남 천안시 24시간 발급기 10개소 + 시간제 발급기
-seosan/index.html   충남 서산시 24시간 발급기 20대 + 수수료 무료 안내
-dangjin/index.html  충남 당진시 24시간 발급기 21대 + 터미널·농협·수수료
-gongju/index.html   충남 공주시 24시간 발급기 18곳 + 수수료
-boryeong/index.html 충남 보령시 365일 24시간 발급기 16곳 + 행복민원실 야간민원
-nonsan/index.html   충남 논산시 24시간(연중무휴) 발급기 12곳 + 열린민원실
-hongseong/index.html 충남 홍성군 24시간 옥외부스 10곳 + 면 지역 확대 계획
-yesan/index.html    충남 예산군 24시간 발급기 15곳 + 무료 수수료
-gyeryong/index.html 충남 계룡시 24시간 발급기 6곳 + 계룡대 발급기 주의
-buyeo/index.html    충남 부여군 365일 24시간 발급기 18곳 + 등본 150원
-taean/index.html    충남 태안군 24시간 발급기 2곳 + 등기 1,400원 현금
-geumsan/index.html  충남 금산군 12곳 (24시간 없음) + 휴일 발급 불가 서류
+index.html            프로젝트 허브 (게임·도구·템플릿 소개와 바로가기)
+night/index.html      밤길 10km · 좌우 선택 생존 워킹 (단일 파일 게임)
+night/og.png          밤길 10km 공유 이미지
+island/               무인도 생존 시뮬레이터 (한국어, /en/ 영문)
+juhyu-calculator/     알바 급여·주휴수당 계산기
+minwon24/index.html   무인민원발급기 공통 안내 (수수료·사용법·지문인식·중단시간·FAQ)
+asan/index.html       충남 아산시 24시간 발급기 20대 + 운영시간
+cheonan/index.html    충남 천안시 24시간 발급기 10개소 + 시간제 발급기
+seosan/index.html     충남 서산시 24시간 발급기 20대 + 수수료 무료 안내
+dangjin/index.html    충남 당진시 24시간 발급기 21대 + 터미널·농협·수수료
+gongju/index.html     충남 공주시 24시간 발급기 18곳 + 수수료
+boryeong/index.html   충남 보령시 365일 24시간 발급기 16곳 + 행복민원실 야간민원
+nonsan/index.html     충남 논산시 24시간(연중무휴) 발급기 12곳 + 열린민원실
+hongseong/index.html  충남 홍성군 24시간 옥외부스 10곳 + 면 지역 확대 계획
+yesan/index.html      충남 예산군 24시간 발급기 15곳 + 무료 수수료
+gyeryong/index.html   충남 계룡시 24시간 발급기 6곳 + 계룡대 발급기 주의
+buyeo/index.html      충남 부여군 365일 24시간 발급기 18곳 + 등본 150원
+taean/index.html      충남 태안군 24시간 발급기 2곳 + 등기 1,400원 현금
+geumsan/index.html    충남 금산군 12곳 (24시간 없음) + 휴일 발급 불가 서류
 pyeongtaek/index.html 경기 평택시 24시간 발급기 18곳 (정부24 자료)
-anseong/index.html  경기 안성시 24시간 발급기 10대 + 법원 서류 중단 시간
-assets/styles.css   공용 스타일
-sitemap.xml, robots.txt, 404.html
+anseong/index.html    경기 안성시 24시간 발급기 10대 + 법원 서류 중단 시간
+pickle-room/          내부 작업용 웹 채팅방 (noindex, 허브에 노출하지 않음)
+assets/styles.css     민원24 가이드 공용 스타일
+sitemap.xml, robots.txt, 404.html, CNAME
 ```
 
-## 데이터 출처
+## 민원24 가이드 데이터 출처
 
 - 아산시청 「무인민원발급기이용」 https://asan.go.kr/main/cms/?no=99
 - 천안시청 「무인민원발급기 이용안내」 https://www.cheonan.go.kr/kor/sub01_01_04.do
@@ -67,7 +61,7 @@ sitemap.xml, robots.txt, 404.html
 
 ## 운영 원칙
 
-- 유료 도메인, 유료 API, 광고(Adsense)는 사용하지 않습니다.
 - 광고성 문구나 과장 없이, 확인된 사실만 표기합니다.
-- 새 지역 페이지는 같은 형식(hero → 요약 → 24시간 표 → 운영시간 표 → 팁 → FAQ → 출처)으로 추가합니다.
+- 민원24 가이드의 새 지역 페이지는 같은 형식(hero → 요약 → 24시간 표 → 운영시간 표 → 팁 → FAQ → 출처)으로 추가합니다.
 - 확인되지 않은 장소·운영시간은 싣지 않고, 지자체 표에 값이 비어 있으면 그 사실을 표에 적습니다.
+- 허브에는 공개 프로젝트만 노출하고, 내부 작업용 `/pickle-room/`은 노출하지 않습니다.

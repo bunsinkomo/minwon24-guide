@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'unsafe-inline' 'self' data: blob:; style-src 'unsafe-inline' 'self' data: blob:; img-src data: blob: 'self'; font-src data: blob: 'self'; media-src data: blob: 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="밤길 10km · 좌우 선택 생존 워킹">
+<meta property="og:description" content="왼발 오른발 탭해서 걸어가고, 갈림길마다 좌우를 선택하는 오리지널 생존 워킹 게임">
+<title>밤길 10km · 좌우 선택 생존 워킹</title>
+<meta name="description" content="왼발·오른발을 번갈아 탭해 10km를 걷고, 갈림길마다 좌우를 고르는 생존 워킹 게임. 랜덤 조건으로 출발해 자산·체력·멘탈을 지키며 완주하고, 결과는 영수증 이미지로 저장·공유할 수 있습니다.">
+<meta name="theme-color" content="#0b0e14">
+<link rel="canonical" href="https://bykosh.com/night/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:url" content="https://bykosh.com/night/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://bykosh.com/night/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="밤길 10km · 좌우 선택 생존 워킹">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="밤길 10km · 좌우 선택 생존 워킹">
+<meta name="twitter:description" content="왼발 오른발 탭해서 걸어가고, 갈림길마다 좌우를 선택하는 생존 워킹 게임">
+<meta name="twitter:image" content="https://bykosh.com/night/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230b0e14'/%3E%3Ctext x='50' y='70' font-size='54' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='%2360a5fa'%3E10%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "밤길 10km · 좌우 선택 생존 워킹",
+  "url": "https://bykosh.com/night/",
+  "applicationCategory": "Game",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "왼발·오른발을 번갈아 탭해 10km를 걷고, 갈림길마다 좌우를 고르는 생존 워킹 게임.",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}
+}
+</script>
+
+<style>
+  :root {
+    --bg: #0b0e14;
+    --card: #151923;
+    --card-2: #1d2331;
+    --border: #2a3245;
+    --text: #f3f5f9;
+    --muted: #98a2b3;
+    --accent: #3b82f6;
+    --accent-2: #60a5fa;
+    --green: #22c55e;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --pink: #ec4899;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100vh;
+    padding: 12px 12px calc(24px + env(safe-area-inset-bottom));
+    user-select: none;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .hero { text-align: center; padding: 26px 18px; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(59, 130, 246, 0.16);
+    color: var(--accent-2);
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-amber { background: rgba(245, 158, 11, 0.16); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.45); }
+
+  /* 상단 HUD */
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .hud-box {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .hud-k { font-size: 11px; color: var(--muted); }
+  .hud-v { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 800; margin-top: 2px; }
+
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .dist-bar {
+    height: 8px;
+    background: var(--card-2);
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .dist-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #22c55e);
+    width: 0%;
+    transition: width 0.2s ease;
+  }
+
+  /* 2D 워킹 캔버스 + 좌우 터치 존 */
+  .stage-wrap {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #0d1321;
+  }
+  #world {
+    display: block;
+    width: 100%;
+    aspect-ratio: 720 / 250;
+    height: auto;
+  }
+  .split-touch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .tap-zone {
+    min-height: 116px;
+    background: var(--card-2);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 12px;
+    color: var(--text);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.07s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .tap-zone:active { transform: scale(0.97); border-color: var(--accent); background: rgba(59, 130, 246, 0.14); }
+  .tap-zone.walk-mode {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 92px;
+  }
+  .tap-dir {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--accent-2);
+    letter-spacing: 0.04em;
+  }
+  .tap-main { font-size: 14px; font-weight: 800; margin: 4px 0; }
+  .tap-hint { font-size: 11px; color: var(--muted); }
+
+  .story-banner {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .ev-title { font-size: 17px; font-weight: 800; margin: 4px 0; }
+  .ev-desc { font-size: 13px; color: var(--muted); }
+
+  .toast {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(34, 197, 94, 0.14);
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+  }
+  .crisis-box {
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    background: rgba(239, 68, 68, 0.08);
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ad-slot {
+    border: 1px dashed var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    background: rgba(148, 163, 184, 0.05);
+  }
+  .ad-label { font-size: 10px; font-weight: 700; color: var(--amber); margin-right: 6px; }
+  .copy-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .hidden { display: none !important; }
+
+  /* 영수증 */
+  .receipt {
+    background: #fffdf7;
+    color: #18181b;
+    border-radius: 12px;
+    padding: 20px 16px;
+    font-family: 'JetBrains Mono', 'Pretendard', monospace;
+    max-width: 400px;
+    margin: 0 auto 14px;
+    border-top: 6px dashed #18181b;
+    border-bottom: 6px dashed #18181b;
+  }
+  .r-center { text-align: center; }
+  .r-title { font-size: 18px; font-weight: 900; }
+  .r-sub { font-size: 12px; color: #52525b; }
+  .r-line { border-top: 1px dashed #a1a1aa; margin: 10px 0; }
+  .r-row { display: flex; justify-content: space-between; font-size: 13px; margin: 4px 0; gap: 8px; }
+  .r-grade {
+    display: inline-block;
+    font-size: 26px;
+    font-weight: 900;
+    padding: 3px 14px;
+    border: 3px solid #18181b;
+    border-radius: 8px;
+    margin: 6px 0;
+  }
+  .meta-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+  .preview-img-box {
+    margin-top: 12px;
+    text-align: center;
+    padding: 12px;
+    background: var(--card-2);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .preview-img-box img { max-width: 100%; width: 300px; border-radius: 8px; margin-top: 8px; }
+  details.guide {
+    margin-top: 14px;
+    text-align: left;
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  details.guide summary { cursor: pointer; font-weight: 700; color: var(--text); }
+  details.guide ul { margin-top: 8px; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+
+  .back-home {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 14px;
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+  .back-home:hover { color: var(--text); background: var(--card-2); }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- 1. 시작 화면 -->
+  <section id="screen-start" class="card hero">
+    <a class="back-home" href="/">← bykosh.com</a>
+    <span class="badge">좌우 터치 횡스크롤 생존 워킹</span>
+    <h1>🚶 밤길 10km · 좌우 생존 워킹</h1>
+    <p class="sub">왼발·오른발 탭해서 직접 걸어가고,<br>갈림길마다 <strong>왼쪽·오른쪽 화면</strong>을 눌러 살아남으세요!</p>
+
+    <button id="btn-start" class="btn btn-primary" type="button">
+      👟 랜덤 조건 뽑고 출발하기
+    </button>
+
+    <div class="meta-bar">
+      <span id="meta-plays">누적 도전: 0회</span>
+      <span id="meta-best">최고 자산: -</span>
+      <span id="meta-dex">도감: 0 / 7</span>
+    </div>
+
+    <div class="ad-slot" style="margin-top: 18px;">
+      <span class="ad-label">AD</span>반응형 배너 영역
+    </div>
+
+    <details class="guide">
+      <summary>📖 조작법 및 규칙 안내</summary>
+      <ul>
+        <li><strong>걷기</strong>: 화면 왼쪽(왼발) / 오른쪽(오른발) 또는 키보드 ← / → 키를 번갈아 눌러 앞으로 걸어갑니다.</li>
+        <li><strong>갈림길 선택</strong>: 1km마다 이벤트가 등장하면 왼쪽·오른쪽 길 중 하나를 탭해 선택합니다.</li>
+        <li><strong>자산 정산</strong>: 갈림길마다 1km 정산이 함께 붙습니다. 짧은 야간 일당(+운) 에서 월세·생활비 몫을 빼는 소액 정산이라, 결국 <strong>어떤 길을 고르느냐</strong>가 등급을 가릅니다.</li>
+        <li><strong>목표</strong>: 총 10km를 완주하면 결과 영수증 이미지를 저장·공유할 수 있습니다.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- 2. 플레이 화면 -->
+  <section id="screen-play" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+    <div class="card" style="padding:12px 14px;">
+      <div class="progress-head">
+        <span id="p-profile" style="font-weight:700;">-</span>
+        <span id="p-dist" style="font-family:'JetBrains Mono',monospace; color:var(--green); font-weight:800;">0.0 / 10.0 km</span>
+      </div>
+      <div class="dist-bar"><div id="dist-fill" class="dist-fill"></div></div>
+      <div class="hud" style="margin-top:10px;">
+        <div class="hud-box"><div class="hud-k">💰 자산</div><div id="s-money" class="hud-v">-</div></div>
+        <div class="hud-box"><div class="hud-k">❤️ 체력</div><div id="s-hp" class="hud-v">-</div></div>
+        <div class="hud-box"><div class="hud-k">🧠 멘탈</div><div id="s-mp" class="hud-v">-</div></div>
+        <div class="hud-box"><div class="hud-k">🍀 운</div><div id="s-luck" class="hud-v">-</div></div>
+      </div>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="world" width="720" height="250"></canvas>
+    </div>
+
+    <div id="crisis-modal" class="crisis-box hidden">
+      <div style="font-weight:800; font-size:15px; color:var(--red); margin-bottom:4px;">🚨 주저앉기 직전입니다!</div>
+      <p id="crisis-reason" style="font-size:13px; color:var(--muted); margin-bottom:10px;"></p>
+      <div class="actions-row">
+        <button id="btn-revive" class="btn btn-amber" type="button">🍜 응급 찬스 (1회)</button>
+        <button id="btn-giveup" class="btn btn-secondary" type="button">그만 걷기</button>
+      </div>
+    </div>
+
+    <div id="story-card" class="story-banner">
+      <span id="ev-tag" class="badge">걷는 중 · 좌우를 탭하세요</span>
+      <div id="ev-title" class="ev-title">발걸음을 내딛어 보세요</div>
+      <div id="ev-desc" class="ev-desc">왼쪽(왼발) · 오른쪽(오른발)을 톡톡 누르면 앞으로 걸어갑니다.</div>
+    </div>
+
+    <div id="outcome-toast" class="toast hidden"></div>
+
+    <!-- 좌우 스플릿 터치 존 -->
+    <div id="split-touch" class="split-touch">
+      <button id="btn-left" class="tap-zone walk-mode" type="button">
+        <span class="tap-dir">◀ LEFT</span>
+        <span id="left-main" class="tap-main">👟 왼발</span>
+        <span id="left-hint" class="tap-hint">탭해서 걷기 (←)</span>
+      </button>
+      <button id="btn-right" class="tap-zone walk-mode" type="button">
+        <span class="tap-dir">RIGHT ▶</span>
+        <span id="right-main" class="tap-main">오른발 👟</span>
+        <span id="right-hint" class="tap-hint">탭해서 걷기 (→)</span>
+      </button>
+    </div>
+
+    <div class="ad-slot" style="margin-top: 6px;">
+      <span class="ad-label">AD</span>하단 배너 영역
+    </div>
+  </section>
+
+  <!-- 3. 결과 화면 -->
+  <section id="screen-result" class="card hidden">
+    <div class="ad-slot" style="margin-bottom: 16px;">
+      <span class="ad-label">AD</span>결과 페이지 상단 배너
+    </div>
+
+    <div class="receipt">
+      <div class="r-center">
+        <div class="r-title">10KM SURVIVAL LOG</div>
+        <div class="r-sub">밤길 10km 생존 워킹 영수증</div>
+        <div class="r-grade" id="r-grade">-</div>
+        <div id="r-ending-title" style="font-weight:800; font-size:15px;">-</div>
+      </div>
+      <div class="r-line"></div>
+      <div class="r-row"><span>출발 조건</span><span id="r-start">-</span></div>
+      <div class="r-row"><span>고유 특성</span><span id="r-trait">-</span></div>
+      <div class="r-row"><span>걸은 거리</span><span id="r-dist">-</span></div>
+      <div class="r-line"></div>
+      <div class="r-row"><span>최종 자산</span><strong id="r-money">-</strong></div>
+      <div class="r-row"><span>최고의 순간</span><span id="r-best">-</span></div>
+      <div class="r-row"><span>최악의 위기</span><span id="r-worst">-</span></div>
+      <div class="r-line"></div>
+      <div id="r-comment" class="r-center" style="font-size:12px; color:#3f3f46;">-</div>
+    </div>
+
+    <div class="actions-row" style="margin-bottom:10px;">
+      <button id="btn-save-img" class="btn btn-primary" type="button">🖼️ 영수증 저장</button>
+      <button id="btn-copy-text" class="btn btn-secondary" type="button">📋 결과 복사</button>
+    </div>
+    <button id="btn-restart" class="btn btn-secondary" type="button">🔁 다시 출발하기</button>
+    <a class="back-home" href="/" style="margin-top:12px;">다른 게임·도구 보러 가기 →</a>
+
+    <div id="save-toast" class="toast hidden"></div>
+    <div id="copy-box" class="copy-box hidden"></div>
+    <div id="preview-img-box" class="preview-img-box hidden">
+      <div style="font-size:12px; color:var(--muted);">모바일은 아래 이미지를 <strong>꾹 눌러 저장</strong>하세요!</div>
+      <img id="preview-img" alt="생존 워킹 영수증">
+    </div>
+
+    <details class="guide">
+      <summary>🏆 엔딩 도감 (<span id="res-dex">0 / 7</span>)</summary>
+      <ul id="dex-list"></ul>
+    </details>
+  </section>
+</div>
+
+<canvas id="rcanvas" width="720" height="920" class="hidden"></canvas>
+
+<script>
+const BACKGROUNDS = [
+  { name: "반지하 원룸 자취생", money: 160, hp: 72, mp: 68, luck: 35, rent: 45 },
+  { name: "학자금 대출 대학생", money: 90, hp: 80, mp: 72, luck: 40, rent: 38 },
+  { name: "구축 투룸 룸메이트", money: 380, hp: 75, mp: 75, luck: 45, rent: 35 },
+  { name: "중소기업 신입 인턴", money: 250, hp: 74, mp: 65, luck: 42, rent: 30 },
+  { name: "프리랜서 N잡 알바러", money: 130, hp: 70, mp: 78, luck: 38, rent: 40 },
+  { name: "코인 -30% 풀매수러", money: 70, hp: 82, mp: 60, luck: 50, rent: 42 }
+];
+
+const TRAITS = [
+  { name: "새벽배송 중독", desc: "야식 이벤트 시 멘탈 대폭 회복" },
+  { name: "청약통장 5년차", desc: "주거 갈림길에서 유리" },
+  { name: "무릎 약함", desc: "무리한 노동 시 체력 추가 감소" },
+  { name: "집밥 금손", desc: "구간마다 생활비 절약" },
+  { name: "야근 체질", desc: "추가 근무 수당 보너스" },
+  { name: "매주 로또 5천원", desc: "운 +15 보정" }
+];
+
+const ALL_ENDINGS = [
+  { id: "S", label: "S · 자수성가 갓생 마스터" },
+  { id: "A", label: "A · 든든한 자산가 자취 고수" },
+  { id: "B", label: "B · 무난하게 완주한 워커" },
+  { id: "C", label: "C · 간신히 도착한 생존자" },
+  { id: "F_MONEY", label: "F · 통장 바닥(파산) 엔딩" },
+  { id: "F_HP", label: "F · 체력 방전(응급실) 엔딩" },
+  { id: "F_MP", label: "F · 멘탈 방전(귀향) 엔딩" }
+];
+
+// 엔딩 커트라인 (최종 자산, 단위 만 원)
+const CUTS = { S: 1050, A: 720, B: 430 };
+
+const EVENTS = [
+  {
+    tag: "갈림길 · 주거",
+    title: "보일러 동파! 집주인과 통화 중",
+    desc: "한겨울 찬물만 나온다. 왼쪽 길은 법대로 따지기, 오른쪽 길은 반반 내고 바로 고치기.",
+    left: { text: "법대로 0원 방어", hint: "운/청약 높으면 전액 방어", fn: (s) => (s.luck >= 45 || s.trait.name === "청약통장 5년차") ? { money: 0, hp: -4, mp: -6, luck: 4, msg: "임대차법 조항으로 0원 방어 성공!" } : { money: -25, hp: -6, mp: -12, luck: 2, msg: "실랑이 끝에 절반(25만) 부담..." } },
+    right: { text: "30만 내고 바로 수리", hint: "자산 -30만, 멘탈 보호", fn: () => ({ money: -30, hp: 2, mp: -2, luck: 0, msg: "돈은 나갔지만 따뜻한 물 나온다!" }) }
+  },
+  {
+    tag: "갈림길 · 야식",
+    title: "골목 끝 치킨집 네온사인",
+    desc: "치킨 냄새가 코끝을 찌른다. 지갑을 열 것인가, 참고 집으로 걸을 것인가.",
+    left: { text: "치킨 포장해 가기", hint: "멘탈 회복, 자산·체력 소모", fn: (s) => ({ money: s.trait.name === "새벽배송 중독" ? -8 : -3, hp: -4, mp: s.trait.name === "새벽배송 중독" ? 22 : 12, luck: 0, msg: "바삭한 치킨에 스트레스 싹 날림!" }) },
+    right: { text: "참아내고 집밥 먹기", hint: "지출 0, 체력 +2, 멘탈 -4", fn: () => ({ money: 0, hp: 2, mp: -4, luck: 1, msg: "유혹을 이겼다. 내일 아침이 가볍다." }) }
+  },
+  {
+    tag: "갈림길 · 일",
+    title: "사장님의 주말 대타 콜",
+    desc: "수당 1.5배를 준다고 연락이 왔다. 내 무릎과 체력이 버틸 수 있을까.",
+    left: { text: "무조건 간다! 수당 챙기기", hint: "큰 수입, 체력 감소", fn: (s) => ({ money: 240 + (s.trait.name === "야근 체질" ? 80 : 0), hp: -18 + (s.trait.name === "무릎 약함" ? -12 : 0), mp: -8, luck: 4, msg: "통장은 두둑해졌는데 몸살이 왔다." }) },
+    right: { text: "거절하고 푹 쉬기", hint: "체력 +12, 멘탈 +10", fn: () => ({ money: 0, hp: 12, mp: 10, luck: 0, msg: "주말에 푹 쉬니 걸음이 가볍다." }) }
+  },
+  {
+    tag: "갈림길 · 재테크",
+    title: "친구의 코인 떡상 인증샷",
+    desc: "지금 들어가면 한 방에 월세 탈출? 아니면 안전하게 적금을 지킬까.",
+    left: { text: "100만 원만 들어가 보기", hint: "운에 따라 대박 or 손실", fn: (s) => (Math.random() * 100 < s.luck + 12) ? { money: 220, hp: 2, mp: 12, luck: 5, msg: "진짜 올라서 220만 원 익절!!" } : { money: -120, hp: -4, mp: -14, luck: -2, msg: "들어가자마자 물려서 손절했다..." } },
+    right: { text: "무시하고 파킹통장 유지", hint: "안전 이자 +45만", fn: () => ({ money: 45, hp: 2, mp: 4, luck: 2, msg: "마음 편한 이자가 최고다." }) }
+  },
+  {
+    tag: "갈림길 · 지원금",
+    title: "청년 월세지원 마감 이틀 전",
+    desc: "서류 5종을 떼야 하는 귀찮은 신청. 밤새 준비해 볼까.",
+    left: { text: "서류 다 떼서 신청하기", hint: "체력 -5, 지원금 +220만", fn: () => ({ money: 220, hp: -5, mp: 8, luck: 5, msg: "귀찮음 이기고 220만 원 입금 완료!" }) },
+    right: { text: "귀찮다... 다음에 하지 뭐", hint: "변동 없음", fn: () => ({ money: 0, hp: 2, mp: -3, luck: -2, msg: "놓치고 나중에 배가 아팠다." }) }
+  },
+  {
+    tag: "갈림길 · 건강",
+    title: "건강검진 '주의' 문자 도착",
+    desc: "피로가 쌓였다. 병원·영양제 풀케어를 받을지, 약으로 버틸지.",
+    left: { text: "병원·영양제 풀케어", hint: "자산 -45만, 체력 +20", fn: () => ({ money: -45, hp: 20, mp: 6, luck: 0, msg: "컨디션이 싹 돌아왔다!" }) },
+    right: { text: "진통제 먹고 버티기", hint: "자산 -5만, 체력 -16", fn: () => ({ money: -5, hp: -16, mp: -8, luck: 0, msg: "한 달 내내 골골댔다..." }) }
+  },
+  {
+    tag: "갈림길 · 커리어",
+    title: "이직 면접 vs 사이드 프로젝트",
+    desc: "새로운 도약의 기회! 어느 길로 방향을 틀까.",
+    left: { text: "이직 면접 올인", hint: "운/스펙 높으면 연봉 점프", fn: (s) => (s.luck >= 46) ? { money: 340, hp: -6, mp: 10, luck: 12, msg: "연봉 30% 점프 이직 성공!!" } : { money: 90, hp: -8, mp: -4, luck: 6, msg: "아쉽게 떨어졌지만 경험치 얻음." } },
+    right: { text: "사이드 웹/앱 출시하기", hint: "부수입 파이프라인 확보", fn: (s) => { const e = 140 + Math.floor(s.luck * 3); return { money: e, hp: -6, mp: 12, luck: 8, msg: `사이드 프로젝트로 ${e}만 원 수익 달성!` }; } }
+  },
+  {
+    tag: "갈림길 · 가족",
+    title: "엄마의 '밥은 먹고 다니냐'",
+    desc: "반찬 보냈다는 전화가 왔다. 이번 주말 본가 내려가 볼까.",
+    left: { text: "용돈 드리고 본가 다녀오기", hint: "자산 -30만, 멘탈 +18, 체력 +10", fn: () => ({ money: -30, hp: 10, mp: 18, luck: 4, msg: "집밥 먹고 다시 걸을 힘이 났다!" }) },
+    right: { text: "택배만 받고 통화 10분", hint: "식비 절약 +15만, 멘탈 +5", fn: () => ({ money: 15, hp: 3, mp: 5, luck: 0, msg: "엄마표 김치로 한 달 식비 굳었다." }) }
+  },
+  {
+    tag: "갈림길 · 당근",
+    title: "부잣집 무료나눔 선착순 1명!",
+    desc: "멀쩡한 모니터와 의자가 0원에 올라왔다.",
+    left: { text: "전력 질주로 업어오기", hint: "체력 -6, 생활비 18만 절약", fn: () => ({ money: 18, hp: -6, mp: 12, luck: 3, msg: "모니터 득템! 자취방 퀄리티 상승." }) },
+    right: { text: "누워서 쇼츠 보기", hint: "체력 +3", fn: () => ({ money: 0, hp: 3, mp: 0, luck: 0, msg: "편하게 누워 체력 아꼈다." }) }
+  },
+  {
+    tag: "갈림길 · 보안",
+    title: "수상한 '택배 주소 오류' 문자",
+    desc: "걷다 보니 스미싱 의심 문자가 왔다. 링크가 살짝 수상하다.",
+    left: { text: "의심하고 공식 앱 조회", hint: "피해 0, 스펙 +4", fn: () => ({ money: 0, hp: 0, mp: 4, luck: 4, msg: "사기 문자 차단! 보안 의식 레벨업." }) },
+    right: { text: "무심코 링크 눌러보기", hint: "소액결제 피해 위험!", fn: () => ({ money: -70, hp: -2, mp: -14, luck: -2, msg: "결제 뚫릴 뻔한 걸 겨우 막았다..." }) }
+  },
+  {
+    tag: "갈림길 · 주거",
+    title: "청년 임대주택 공고 떴다!",
+    desc: "역세권 신축인데 월세가 반값이다. 청약 경쟁에 뛰어들까.",
+    left: { text: "청약 넣기", hint: "청약통장 5년차면 확정!", fn: (s) => {
+      if (s.trait.name === "청약통장 5년차" || s.luck >= 58) {
+        s.bg.rent = Math.max(18, Math.floor(s.bg.rent * 0.55));
+        return { money: 80, hp: 5, mp: 14, luck: 6, msg: "당첨! 월세가 절반으로 줄었다!" };
+      }
+      return { money: -10, hp: -4, mp: -6, luck: 3, msg: "아쉽게 예비 번호... 다음을 기약." };
+    }},
+    right: { text: "이사 귀찮아서 패스", hint: "유지", fn: () => ({ money: 0, hp: 2, mp: 0, luck: 0, msg: "정든 방에서 계속 지내기로." }) }
+  },
+  {
+    tag: "갈림길 · 행운",
+    title: "길에서 주운 5천 원, 로또?",
+    desc: "집 앞 복권방 불이 켜져 있다.",
+    left: { text: "자동 5천 원 한 장!", hint: "운 좋으면 300만 원!", fn: (s) => {
+      const r = Math.random() * 100;
+      if (r < s.luck * 0.16) return { money: 300, hp: 4, mp: 20, luck: 5, msg: "3등 당첨!! 300만 원 벼락 맞았다!!" };
+      if (r < 36) return { money: 5, hp: 0, mp: 6, luck: 1, msg: "4등 5만 원 당첨! 치킨값 벌었다." };
+      return { money: -1, hp: 0, mp: -2, luck: 0, msg: "행복회로 돌린 값 5천 원." };
+    }},
+    right: { text: "따뜻한 커피 한 잔", hint: "멘탈 +4", fn: () => ({ money: 0, hp: 1, mp: 4, luck: 0, msg: "커피 한 잔이 제일 확실한 행복." }) }
+  },
+  {
+    tag: "갈림길 · 세금",
+    title: "연말정산 시즌이 돌아왔다",
+    desc: "월세 세액공제 서류를 챙길까, 그냥 자동 채우기만 할까.",
+    left: { text: "월세 공제까지 꼼꼼히", hint: "환급 +35~120만", fn: (s) => (s.luck >= 40) ? { money: 120, hp: -2, mp: 12, luck: 2, msg: "월세 공제로 120만 원 환급!" } : { money: 35, hp: -2, mp: 4, luck: 2, msg: "소소하게 35만 원 환급!" } },
+    right: { text: "대충 자동 채우기", hint: "추가 납부 위험", fn: () => ({ money: -35, hp: 0, mp: -6, luck: 0, msg: "공제 놓쳐서 35만 원 토해냈다..." }) }
+  },
+  {
+    tag: "갈림길 · 일상",
+    title: "새벽 1시, 도어락 방전!",
+    desc: "문이 안 열린다. 열쇠공을 부를까, 편의점을 뒤질까.",
+    left: { text: "열쇠공 출장 부르기", hint: "자산 -20만, 멘탈 -8", fn: () => ({ money: -20, hp: -4, mp: -8, luck: 0, msg: "20만 원 내고 문 열었다..." }) },
+    right: { text: "편의점 3곳 뛰어 9V 찾기", hint: "자산 -1만, 체력 -12", fn: () => ({ money: -1, hp: -12, mp: -4, luck: 2, msg: "30분 헤맨 끝에 9V 구해 탈출!" }) }
+  },
+  {
+    tag: "갈림길 · 힐링",
+    title: "골목길 치즈냥이의 야옹",
+    desc: "퇴근길마다 반겨주는 고양이가 앞을 막았다.",
+    left: { text: "츄르 사서 나눠주기", hint: "자산 -2만, 멘탈 +12", fn: () => ({ money: -2, hp: 2, mp: 12, luck: 3, msg: "고양이 골골송에 피로가 녹았다." }) },
+    right: { text: "눈인사만 하고 통과", hint: "체력 +2", fn: () => ({ money: 0, hp: 2, mp: 2, luck: 0, msg: "귀여웠다. 내일 또 보자!" }) }
+  }
+];
+
+let state = null;
+let usedEvents = [];
+let currentEvent = null;
+let mode = "idle"; // walk | event | crisis | done
+let eventLockUntil = 0; // 갈림길 진입 직후 오터치 방지 쿨다운 (ms 타임스탬프)
+const EVENT_INPUT_LOCK_MS = 400;
+
+// 캔버스 애니메이션 상태
+const canvas = document.getElementById("world");
+const ctx = canvas.getContext("2d");
+let scrollX = 0;
+let speed = 0;
+let stepPhase = 0;
+let lastFoot = "";
+let animId = null;
+
+function drawRoundRect(c, x, y, w, h, r) {
+  const rr = Math.max(0, Math.min(r, w / 2, h / 2));
+  if (typeof c.roundRect === "function") {
+    c.beginPath();
+    c.roundRect(x, y, w, h, rr);
+    return;
+  }
+  // 구형 인앱 웹뷰 폴백 (roundRect 미지원)
+  c.beginPath();
+  c.moveTo(x + rr, y);
+  c.lineTo(x + w - rr, y);
+  c.arcTo(x + w, y, x + w, y + rr, rr);
+  c.lineTo(x + w, y + h - rr);
+  c.arcTo(x + w, y + h, x + w - rr, y + h, rr);
+  c.lineTo(x + rr, y + h);
+  c.arcTo(x, y + h, x, y + h - rr, rr);
+  c.lineTo(x, y + rr);
+  c.arcTo(x, y, x + rr, y, rr);
+  c.closePath();
+}
+
+function safeNum(key, fallback = 0) {
+  const n = Number(localStorage.getItem(key));
+  return Number.isFinite(n) ? n : fallback;
+}
+function getDex() {
+  try {
+    const arr = JSON.parse(localStorage.getItem("k_youth_dex") || "[]");
+    return Array.isArray(arr) ? arr : [];
+  } catch { return []; }
+}
+function loadCareer() {
+  const plays = safeNum("k_youth_plays", 0);
+  const rawBest = localStorage.getItem("k_youth_best");
+  const best = rawBest !== null && Number.isFinite(Number(rawBest)) ? Number(rawBest) : null;
+  document.getElementById("meta-plays").textContent = `누적 도전: ${plays}회`;
+  document.getElementById("meta-best").textContent = `최고 자산: ${best !== null ? best.toLocaleString() + "만" : "-"}`;
+  document.getElementById("meta-dex").textContent = `도감: ${getDex().length} / ${ALL_ENDINGS.length}`;
+}
+
+function drawWorld() {
+  const w = canvas.width;
+  const h = canvas.height;
+  const progress = state ? Math.min(1, state.dist / 10000) : 0;
+
+  // 거리에 따른 하늘 색 변화 (저녁 -> 노을 -> 깊은 밤 -> 새벽)
+  const grad = ctx.createLinearGradient(0, 0, 0, h - 54);
+  if (progress < 0.3) {
+    grad.addColorStop(0, "#1e293b");
+    grad.addColorStop(1, "#f97316");
+  } else if (progress < 0.75) {
+    grad.addColorStop(0, "#090d16");
+    grad.addColorStop(1, "#1e1b4b");
+  } else {
+    grad.addColorStop(0, "#0f172a");
+    grad.addColorStop(1, "#3b82f6");
+  }
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  // 달 / 별
+  ctx.fillStyle = "rgba(255,255,255,0.65)";
+  for (let i = 0; i < 18; i++) {
+    const sx = ((i * 97 - scrollX * 0.08) % w + w) % w;
+    const sy = 18 + (i * 23) % 80;
+    ctx.fillRect(sx, sy, 2, 2);
+  }
+  ctx.fillStyle = "#fde68a";
+  ctx.beginPath();
+  ctx.arc(610, 48, 16, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 원경 빌딩 패럴랙스
+  for (let i = 0; i < 12; i++) {
+    const bx = ((i * 90 - scrollX * 0.35) % (w + 90) + (w + 90)) % (w + 90) - 90;
+    const bh = 65 + (i * 29) % 70;
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(bx, h - 54 - bh, 72, bh);
+    // 창문 불빛
+    ctx.fillStyle = "rgba(253, 224, 71, 0.35)";
+    for (let wy = h - 46 - bh; wy < h - 66; wy += 16) {
+      if ((i + wy) % 3 !== 0) ctx.fillRect(bx + 12, wy, 10, 8);
+      if ((i + wy) % 2 === 0) ctx.fillRect(bx + 42, wy, 10, 8);
+    }
+  }
+
+  // 가로등 & 나무
+  for (let i = 0; i < 5; i++) {
+    const lx = ((i * 180 - scrollX * 0.85) % (w + 180) + (w + 180)) % (w + 180) - 90;
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(lx, h - 140, 4, 86);
+    ctx.fillRect(lx, h - 140, 18, 3);
+    ctx.fillStyle = "rgba(253, 224, 71, 0.16)";
+    ctx.beginPath();
+    ctx.arc(lx + 16, h - 134, 34, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#fde047";
+    ctx.beginPath();
+    ctx.arc(lx + 16, h - 135, 5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // 도로 & 보도블록
+  ctx.fillStyle = "#1f2937";
+  ctx.fillRect(0, h - 54, w, 54);
+  ctx.fillStyle = "#374151";
+  ctx.fillRect(0, h - 54, w, 4);
+  ctx.fillStyle = "#64748b";
+  for (let i = 0; i < 14; i++) {
+    const dx = ((i * 64 - scrollX * 1.2) % (w + 64) + (w + 64)) % (w + 64) - 64;
+    ctx.fillRect(dx, h - 28, 32, 4);
+  }
+
+  // 캐릭터 (걸을 때 위아래 바운스 + 다리 교차)
+  const cx = 160;
+  const bounce = speed > 0.3 ? Math.abs(Math.sin(stepPhase)) * 5 : 0;
+  const cy = h - 54 - bounce;
+  const legSwing = speed > 0.3 ? Math.sin(stepPhase) * 9 : 0;
+
+  // 그림자
+  ctx.fillStyle = "rgba(0,0,0,0.35)";
+  ctx.beginPath();
+  ctx.ellipse(cx, h - 52, 16, 4, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 다리
+  ctx.strokeStyle = "#1e293b";
+  ctx.lineWidth = 6;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(cx - 3, cy - 22);
+  ctx.lineTo(cx - 3 + legSwing, cy - 2);
+  ctx.moveTo(cx + 3, cy - 22);
+  ctx.lineTo(cx + 3 - legSwing, cy - 2);
+  ctx.stroke();
+
+  // 몸통(후드티)
+  ctx.fillStyle = mode === "event" ? "#f59e0b" : "#3b82f6";
+  drawRoundRect(ctx, cx - 11, cy - 48, 22, 27, 6);
+  ctx.fill();
+
+  // 머리
+  ctx.fillStyle = "#fde68a";
+  ctx.beginPath();
+  ctx.arc(cx, cy - 58, 10, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 갈림길 표지판 (이벤트 모드일 때 우측에 표시)
+  if (mode === "event") {
+    ctx.fillStyle = "#fbbf24";
+    ctx.fillRect(490, h - 118, 6, 64);
+    ctx.fillStyle = "#1e293b";
+    ctx.strokeStyle = "#fbbf24";
+    ctx.lineWidth = 2;
+    ctx.fillRect(442, h - 126, 104, 28);
+    ctx.strokeRect(442, h - 126, 104, 28);
+    ctx.fillStyle = "#fef08a";
+    ctx.font = "bold 13px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("◀ 갈림길 ▶", 494, h - 107);
+  }
+
+  if (speed > 0.05) {
+    scrollX += speed * 4.5;
+    stepPhase += speed * 0.25;
+    speed *= 0.91;
+  } else {
+    speed = 0;
+  }
+
+  animId = requestAnimationFrame(drawWorld);
+}
+
+function startGame() {
+  const bg = BACKGROUNDS[Math.floor(Math.random() * BACKGROUNDS.length)];
+  const trait = TRAITS[Math.floor(Math.random() * TRAITS.length)];
+  const luckBonus = trait.name === "매주 로또 5천원" ? 15 : 0;
+
+  state = {
+    age: 20 + Math.floor(Math.random() * 5),
+    bg: { ...bg },
+    trait,
+    dist: 0,
+    nextEventDist: 1000,
+    money: bg.money,
+    hp: bg.hp,
+    mp: bg.mp,
+    luck: bg.luck + luckBonus,
+    bestScore: -9999,
+    bestMsg: "조용히 걸어감",
+    worstScore: 9999,
+    worstMsg: "큰 위기 없음",
+    reviveUsed: false
+  };
+  usedEvents = [];
+  mode = "walk";
+  lastFoot = "";
+  eventLockUntil = 0;
+
+  document.getElementById("screen-start").classList.add("hidden");
+  document.getElementById("screen-result").classList.add("hidden");
+  document.getElementById("screen-play").classList.remove("hidden");
+  document.getElementById("crisis-modal").classList.add("hidden");
+  document.getElementById("outcome-toast").classList.add("hidden");
+
+  setWalkUI();
+  updateHUD();
+  if (!animId) drawWorld();
+}
+
+function updateHUD() {
+  document.getElementById("p-profile").textContent = `${state.age}세 · ${state.bg.name} (${state.trait.name})`;
+  document.getElementById("p-dist").textContent = `${(state.dist / 1000).toFixed(1)} / 10.0 km`;
+  document.getElementById("dist-fill").style.width = `${Math.min(100, state.dist / 100)}%`;
+
+  document.getElementById("s-money").textContent = `${state.money.toLocaleString()}만`;
+  document.getElementById("s-hp").textContent = String(state.hp);
+  document.getElementById("s-mp").textContent = String(state.mp);
+  document.getElementById("s-luck").textContent = String(state.luck);
+}
+
+function setWalkUI() {
+  mode = "walk";
+  document.getElementById("ev-tag").textContent = "걷는 중 · 좌우를 번갈아 탭!";
+  document.getElementById("ev-title").textContent = `${(state.dist / 1000).toFixed(1)}km 지점을 걷고 있어요`;
+  document.getElementById("ev-desc").textContent = `다음 갈림길까지 ${(state.nextEventDist - state.dist)}m 남았어요.`;
+
+  const bl = document.getElementById("btn-left");
+  const br = document.getElementById("btn-right");
+  bl.classList.add("walk-mode");
+  br.classList.add("walk-mode");
+  document.getElementById("left-main").textContent = "👟 왼발";
+  document.getElementById("left-hint").textContent = "탭해서 전진 (←)";
+  document.getElementById("right-main").textContent = "오른발 👟";
+  document.getElementById("right-hint").textContent = "탭해서 전진 (→)";
+}
+
+function handleSideTap(side) {
+  if (!state || mode === "crisis" || mode === "done") return;
+
+  if (mode === "walk") {
+    const bonusStep = lastFoot && lastFoot !== side ? 260 : 180;
+    lastFoot = side;
+    speed = 3.2;
+    state.dist = Math.min(10000, state.dist + bonusStep);
+    updateHUD();
+
+    if (state.dist >= 10000) {
+      finishGame(true);
+      return;
+    }
+    if (state.dist >= state.nextEventDist) {
+      triggerEvent();
+    } else {
+      document.getElementById("ev-title").textContent = `${(state.dist / 1000).toFixed(1)}km 지점을 걷고 있어요`;
+      document.getElementById("ev-desc").textContent = `다음 갈림길까지 ${Math.max(0, state.nextEventDist - state.dist)}m 남았어요.`;
+    }
+    return;
+  }
+
+  if (mode === "event" && currentEvent) {
+    // 갈림길 진입 직후 400ms는 입력 잠금 (걷기 연타 오터치 방지)
+    if (performance.now() < eventLockUntil) return;
+    const choice = side === "left" ? currentEvent.left : currentEvent.right;
+    applyChoice(choice);
+  }
+}
+
+function triggerEvent() {
+  mode = "event";
+  eventLockUntil = performance.now() + EVENT_INPUT_LOCK_MS;
+  if (usedEvents.length >= EVENTS.length) usedEvents = [];
+  const pool = EVENTS.filter((_, idx) => !usedEvents.includes(idx));
+  currentEvent = pool[Math.floor(Math.random() * pool.length)];
+  usedEvents.push(EVENTS.indexOf(currentEvent));
+
+  document.getElementById("ev-tag").textContent = currentEvent.tag;
+  document.getElementById("ev-title").textContent = currentEvent.title;
+  document.getElementById("ev-desc").textContent = currentEvent.desc;
+
+  const bl = document.getElementById("btn-left");
+  const br = document.getElementById("btn-right");
+  bl.classList.remove("walk-mode");
+  br.classList.remove("walk-mode");
+
+  document.getElementById("left-main").textContent = currentEvent.left.text;
+  document.getElementById("left-hint").textContent = currentEvent.left.hint;
+  document.getElementById("right-main").textContent = currentEvent.right.text;
+  document.getElementById("right-hint").textContent = currentEvent.right.hint;
+}
+
+// 1km 구간 정산 (단위: 만 원) — 밤길을 걸어 버틴 하루의 소액 수입과 소액 지출
+// 거대한 월급 한 번이 아니라, 1km마다 조금씩 쌓이는 단위로 맞춘다.
+function kmSettlement(s) {
+  const earning = 26 + Math.floor(s.luck * 0.25);          // 짧은 야간 일당·배달 몫 (26~38만)
+  const housing = Math.round(s.bg.rent * 0.5);             // 월세·관리비의 1km 몫
+  const living = s.trait.name === "집밥 금손" ? 4 : 9;      // 물·간식 등 소액 생활비
+  const fatigue = s.hp <= 30 ? -5 : 0;                     // 몸이 무너지면 일당도 깎인다
+  return earning - housing - living + fatigue;
+}
+
+function applyChoice(choice) {
+  const res = choice.fn(state);
+  const netKm = kmSettlement(state);
+
+  state.money += res.money + netKm;
+  state.hp = Math.max(0, Math.min(100, state.hp + res.hp - 3));
+  state.mp = Math.max(0, Math.min(100, state.mp + res.mp - 1));
+  state.luck = Math.max(0, Math.min(100, state.luck + res.luck));
+
+  const impact = res.money + (res.hp + res.mp) * 4;
+  if (impact > state.bestScore) {
+    state.bestScore = impact;
+    state.bestMsg = res.msg.length > 20 ? res.msg.slice(0, 19) + "…" : res.msg;
+  }
+  if (impact < state.worstScore) {
+    state.worstScore = impact;
+    state.worstMsg = res.msg.length > 20 ? res.msg.slice(0, 19) + "…" : res.msg;
+  }
+
+  const toast = document.getElementById("outcome-toast");
+  toast.textContent = `${res.msg} (1km 정산 ${netKm >= 0 ? "+" : ""}${netKm}만)`;
+  toast.classList.remove("hidden");
+
+  state.nextEventDist += 1000;
+  updateHUD();
+
+  if (state.money < 0 || state.hp <= 0 || state.mp <= 0) {
+    if (!state.reviveUsed) {
+      mode = "crisis";
+      document.getElementById("crisis-modal").classList.remove("hidden");
+      document.getElementById("split-touch").classList.add("hidden");
+      const r = state.money < 0 ? "통장이 마이너스입니다!" : (state.hp <= 0 ? "체력이 바닥났습니다!" : "멘탈이 한계에 도달했습니다!");
+      document.getElementById("crisis-reason").textContent = `${r} 1회 응급 컵라면 찬스로 계속 걸을 수 있어요.`;
+      return;
+    }
+    finishGame(false);
+    return;
+  }
+
+  speed = 2.5;
+  setWalkUI();
+}
+
+function useRevive() {
+  state.reviveUsed = true;
+  if (state.money < 0) state.money = 120;
+  else state.money += 100;
+  state.hp = Math.max(35, state.hp + 30);
+  state.mp = Math.max(35, state.mp + 30);
+
+  document.getElementById("crisis-modal").classList.add("hidden");
+  document.getElementById("split-touch").classList.remove("hidden");
+  const toast = document.getElementById("outcome-toast");
+  toast.textContent = "🍜 응급 컵라면 찬스 발동! 체력·멘탈·자산 긴급 복구!";
+  toast.classList.remove("hidden");
+  updateHUD();
+  setWalkUI();
+}
+
+function finishGame(completed) {
+  mode = "done";
+  // 걷기 루프 정지 (엔딩 화면 전환 후에도 rAF가 계속 돌지 않도록)
+  if (animId) { cancelAnimationFrame(animId); animId = null; }
+  document.getElementById("screen-play").classList.add("hidden");
+  document.getElementById("screen-result").classList.remove("hidden");
+  document.getElementById("save-toast").classList.add("hidden");
+  document.getElementById("preview-img-box").classList.add("hidden");
+
+  let grade = "C", endingId = "C", title = "간신히 완주한 생존자", comment = "\"오늘도 무사히 집까지 걸어왔다.\"";
+  if (!completed) {
+    grade = "F";
+    if (state.money < 0) { endingId = "F_MONEY"; title = "통장 바닥(파산) 엔딩"; comment = "\"지갑이 텅 비어 발걸음을 멈췄습니다.\""; }
+    else if (state.hp <= 0) { endingId = "F_HP"; title = "체력 방전(응급실) 엔딩"; comment = "\"무리가 쌓여 응급실로 실려갔습니다.\""; }
+    else { endingId = "F_MP"; title = "멘탈 방전(귀향) 엔딩"; comment = "\"이불 속이 필요해 잠시 쉬기로 했습니다.\""; }
+  } else if (state.money >= CUTS.S) {
+    grade = "S"; endingId = "S"; title = "자수성가 갓생 마스터"; comment = "\"어두운 밤길을 걸어 내 집 앞까지 왔다!\"";
+  } else if (state.money >= CUTS.A) {
+    grade = "A"; endingId = "A"; title = "든든한 자산가 자취 고수"; comment = "\"배달비 안 보고 치킨 시키는 여유.\"";
+  } else if (state.money >= CUTS.B) {
+    grade = "B"; endingId = "B"; title = "무난하게 완주한 워커"; comment = "\"10km 완주! 이 정도면 아주 잘 버텼죠.\"";
+  }
+
+  document.getElementById("r-grade").textContent = grade;
+  document.getElementById("r-ending-title").textContent = title;
+  document.getElementById("r-start").textContent = state.bg.name;
+  document.getElementById("r-trait").textContent = state.trait.name;
+  document.getElementById("r-dist").textContent = `${(state.dist / 1000).toFixed(1)} km`;
+  document.getElementById("r-money").textContent = `${state.money.toLocaleString()}만 원`;
+  document.getElementById("r-best").textContent = state.bestMsg;
+  document.getElementById("r-worst").textContent = state.worstMsg;
+  document.getElementById("r-comment").textContent = comment;
+
+  const plays = safeNum("k_youth_plays", 0) + 1;
+  localStorage.setItem("k_youth_plays", String(plays));
+  const rawBest = localStorage.getItem("k_youth_best");
+  const prevBest = rawBest !== null && Number.isFinite(Number(rawBest)) ? Number(rawBest) : -999999;
+  if (state.money > prevBest) localStorage.setItem("k_youth_best", String(state.money));
+
+  const dex = getDex();
+  if (!dex.includes(endingId)) {
+    dex.push(endingId);
+    localStorage.setItem("k_youth_dex", JSON.stringify(dex));
+  }
+  document.getElementById("res-dex").textContent = `${dex.length} / ${ALL_ENDINGS.length}`;
+  const ul = document.getElementById("dex-list");
+  ul.textContent = "";
+  ALL_ENDINGS.forEach((e) => {
+    const li = document.createElement("li");
+    li.textContent = dex.includes(e.id) ? `✅ ${e.label}` : "🔒 ??? (미발견)";
+    ul.appendChild(li);
+  });
+}
+
+function saveReceiptImage() {
+  const c = document.getElementById("rcanvas");
+  const rctx = c.getContext("2d");
+  rctx.fillStyle = "#fffdf7";
+  rctx.fillRect(0, 0, 720, 920);
+  rctx.strokeStyle = "#18181b";
+  rctx.lineWidth = 8;
+  rctx.strokeRect(28, 28, 664, 864);
+
+  rctx.fillStyle = "#18181b";
+  rctx.textAlign = "center";
+  rctx.font = "bold 32px sans-serif";
+  rctx.fillText("10KM SURVIVAL LOG", 360, 94);
+  rctx.font = "21px sans-serif";
+  rctx.fillStyle = "#52525b";
+  rctx.fillText("밤길 10km 생존 워킹 영수증", 360, 130);
+
+  rctx.fillStyle = "#18181b";
+  rctx.strokeRect(310, 156, 100, 84);
+  rctx.font = "bold 52px sans-serif";
+  rctx.fillText(document.getElementById("r-grade").textContent, 360, 218);
+  rctx.font = "bold 26px sans-serif";
+  rctx.fillText(document.getElementById("r-ending-title").textContent, 360, 288, 620);
+
+  const rows = [
+    ["출발 조건", document.getElementById("r-start").textContent],
+    ["고유 특성", document.getElementById("r-trait").textContent],
+    ["걸은 거리", document.getElementById("r-dist").textContent],
+    ["최종 자산", document.getElementById("r-money").textContent],
+    ["최고의 순간", document.getElementById("r-best").textContent],
+    ["최악의 위기", document.getElementById("r-worst").textContent]
+  ];
+  let y = 368;
+  rctx.font = "22px sans-serif";
+  rows.forEach(([k, v]) => {
+    rctx.textAlign = "left";
+    rctx.fillStyle = "#52525b";
+    rctx.fillText(k, 64, y);
+    rctx.textAlign = "right";
+    rctx.fillStyle = "#18181b";
+    rctx.fillText(v, 656, y, 360);
+    y += 58;
+  });
+
+  rctx.textAlign = "center";
+  rctx.fillStyle = "#3f3f46";
+  rctx.font = "21px sans-serif";
+  rctx.fillText(document.getElementById("r-comment").textContent, 360, 780, 610);
+  rctx.fillStyle = "#71717a";
+  rctx.font = "18px sans-serif";
+  rctx.fillText("밤길 10km · 좌우 선택 생존 워킹", 360, 850);
+
+  const dataUrl = c.toDataURL("image/png");
+  document.getElementById("preview-img").src = dataUrl;
+  document.getElementById("preview-img-box").classList.remove("hidden");
+
+  c.toBlob(async (blob) => {
+    if (blob && navigator.share && navigator.canShare) {
+      const file = new File([blob], "워킹영수증.png", { type: "image/png" });
+      if (navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: "밤길 10km 생존 영수증" });
+          return;
+        } catch {}
+      }
+    }
+    const objUrl = blob ? URL.createObjectURL(blob) : "";
+    const a = document.createElement("a");
+    a.href = objUrl || dataUrl;
+    a.download = "워킹영수증.png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    // 만들어 둔 blob URL 정리 (저장이 시작될 시간을 준 뒤 해제)
+    if (objUrl) setTimeout(() => URL.revokeObjectURL(objUrl), 10000);
+    const toast = document.getElementById("save-toast");
+    toast.textContent = "영수증 이미지를 저장했어요! (아래 이미지를 꾹 눌러도 저장돼요)";
+    toast.classList.remove("hidden");
+  }, "image/png");
+}
+
+async function copyResultText() {
+  const txt = `[밤길 10km 생존 워킹] ${document.getElementById("r-grade").textContent}등급 · ${document.getElementById("r-ending-title").textContent} (${document.getElementById("r-dist").textContent} / ${document.getElementById("r-money").textContent})`;
+  const box = document.getElementById("copy-box");
+  const toast = document.getElementById("save-toast");
+  box.textContent = `아래 문구를 꾹 눌러 복사하세요:\n${txt}`;
+  box.classList.remove("hidden");
+
+  let copied = false;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(txt);
+      copied = true;
+    }
+  } catch { copied = false; }
+
+  toast.textContent = copied
+    ? "📋 결과를 클립보드에 복사했어요!"
+    : "자동 복사가 막힌 환경이에요. 아래 문구를 꾹 눌러 복사하세요.";
+  toast.classList.remove("hidden");
+}
+
+document.getElementById("btn-start").addEventListener("click", startGame);
+document.getElementById("btn-left").addEventListener("click", () => handleSideTap("left"));
+document.getElementById("btn-right").addEventListener("click", () => handleSideTap("right"));
+document.getElementById("btn-revive").addEventListener("click", useRevive);
+document.getElementById("btn-giveup").addEventListener("click", () => finishGame(false));
+document.getElementById("btn-save-img").addEventListener("click", saveReceiptImage);
+document.getElementById("btn-copy-text").addEventListener("click", copyResultText);
+document.getElementById("btn-restart").addEventListener("click", () => {
+  document.getElementById("screen-result").classList.add("hidden");
+  document.getElementById("screen-start").classList.remove("hidden");
+  loadCareer();
+});
+
+window.addEventListener("keydown", (e) => {
+  if (e.repeat) return;
+  if (e.key === "ArrowLeft") handleSideTap("left");
+  if (e.key === "ArrowRight") handleSideTap("right");
+});
+
+loadCareer();
+</script>
+</body>
+</html>
