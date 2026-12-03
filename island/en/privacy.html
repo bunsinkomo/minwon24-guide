@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://adservice.google.com; style-src 'self' 'unsafe-inline' https://*.google.com https://www.gstatic.com; img-src 'self' data: blob: https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com; font-src 'self' data: https://*.gstatic.com https://*.google.com; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://adservice.google.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://www.google.com; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://adservice.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://*.google.com https://www.gstatic.com; img-src 'self' data: blob: https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://www.google-analytics.com https://*.google-analytics.com; font-src 'self' data: https://*.gstatic.com https://*.google.com; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://adservice.google.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://www.google.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — Island Survival Simulator</title>
 <meta name="description" content="Privacy notice for Island Survival Simulator: what is (and is not) collected, the game data kept in your browser's localStorage, cookies and advertising.">
@@ -14,6 +14,9 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css?v=20261203j">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script src="/ga.js"></script>
 </head>
 <body>
 <div class="doc-wrap doc">
@@ -36,7 +39,7 @@
     <li>The game has no server of its own and does not transmit your input or play data.</li>
     <li>Your current run, recent runs and ending collection are stored only in your browser's <code>localStorage</code>.</li>
     <li>A seed challenge works by adding <code>?seed=CODE</code> to the address. The code contains no personal information.</li>
-    <li>The game itself runs no analytics. This site does display Google AdSense ads, and the ad provider uses its own cookies and measurement tools to serve them (see section 4).</li>
+    <li>Visit statistics use Google Analytics 4 (measurement ID <code>G-7GNNSLXB5Q</code>). Page views, scrolls and outbound-link clicks are counted in aggregate, and nothing that identifies you, such as your name or email, is sent (see section 3).</li>
   </ul>
 
   <h2>2. Data kept in your browser</h2>
@@ -45,12 +48,13 @@
     <li><code>island-survival-save-v2-ko</code> / <code>-en</code> — the run in progress. Updated at the end of each day, cleared when you reach an ending or start fresh.</li>
     <li><code>island-survival-history-v2-ko</code> / <code>-en</code> — up to 24 recent runs (island, days, ending, seed).</li>
     <li><code>island-survival-endings-v2-ko</code> / <code>-en</code> — which endings you have found.</li>
-    <li>Service worker cache (<code>island-survival-v5</code>) — a copy of the game files so it can run offline.</li>
+    <li>Service worker cache (<code>island-survival-v7</code>) — a copy of the game files so it can run offline.</li>
   </ul>
   <p>The Korean and English versions use separate keys, so their records never mix.</p>
 
   <h2>3. Cookies</h2>
   <p>The game sets no cookies of its own. The site is hosted on GitHub Pages, and GitHub may log access information (such as IP address and browser details) for security and operations. That data is handled under GitHub's privacy statement.</p>
+  <p>For visit statistics, Google Analytics 4 (measurement ID <code>G-7GNNSLXB5Q</code>) uses the cookies <code>_ga</code> and <code>_ga_*</code> to tell visitors apart with an anonymous identifier and count page views and engagement. To opt out, clear site data in your browser or install the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out add-on</a>; the game still plays normally.</p>
 
   <h2>4. Advertising</h2>
   <p>This site displays Google AdSense ads. Google and its partners may use cookies to serve interest-based ads based on your visits to this and other sites.</p>

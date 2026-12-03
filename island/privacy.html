@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://adservice.google.com; style-src 'self' 'unsafe-inline' https://*.google.com https://www.gstatic.com; img-src 'self' data: blob: https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com; font-src 'self' data: https://*.gstatic.com https://*.google.com; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://adservice.google.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://www.google.com; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://adservice.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://*.google.com https://www.gstatic.com; img-src 'self' data: blob: https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://www.google-analytics.com https://*.google-analytics.com; font-src 'self' data: https://*.gstatic.com https://*.google.com; connect-src 'self' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://adservice.google.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://www.google.com; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>개인정보 안내 — 무인도 생존 시뮬레이터</title>
 <meta name="description" content="무인도 생존 시뮬레이터의 개인정보 처리 방침. 수집하는 개인정보, 브라우저 localStorage에 저장되는 게임 기록, 쿠키와 광고에 대한 안내.">
@@ -14,6 +14,9 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css?v=20261203j">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script src="/ga.js"></script>
 </head>
 <body>
 <div class="doc-wrap doc">
@@ -36,7 +39,7 @@
     <li>게임은 자체 서버를 두지 않으며, 입력값이나 플레이 기록을 외부로 보내지 않습니다.</li>
     <li>진행 중인 판, 최근 생존 기록, 엔딩 도감은 브라우저의 <code>localStorage</code>에만 저장됩니다.</li>
     <li>시드 챌린지는 주소 뒤에 <code>?seed=코드</code>가 붙는 방식이며, 이 코드에는 개인정보가 들어가지 않습니다.</li>
-    <li>이 게임에는 자체 분석 스크립트가 없습니다. 다만 이 사이트에는 Google AdSense 광고가 게재되며, 광고 사업자가 광고 게재를 위해 자체 쿠키와 측정 도구를 사용합니다(4번 항목 참고).</li>
+    <li>방문 통계를 위해 Google Analytics 4(측정 ID <code>G-7GNNSLXB5Q</code>)를 사용합니다. 어떤 페이지를 몇 번 열었는지, 스크롤·외부 링크 클릭 같은 이용 패턴이 익명으로 집계되며, 이름·이메일 같은 이용자를 알아볼 수 있는 정보는 보내지 않습니다(3번 항목 참고).</li>
   </ul>
 
   <h2>2. 브라우저에 저장되는 기록</h2>
@@ -45,12 +48,13 @@
     <li><code>island-survival-save-v2-ko</code> / <code>-en</code> — 진행 중인 판. 하루가 끝날 때마다 갱신되고, 엔딩에 도달하거나 새로 시작하면 지워집니다.</li>
     <li><code>island-survival-history-v2-ko</code> / <code>-en</code> — 최근 생존 기록(섬, 일수, 결말, 시드) 최대 24개.</li>
     <li><code>island-survival-endings-v2-ko</code> / <code>-en</code> — 엔딩 도감 달성 여부.</li>
-    <li>서비스 워커 캐시(<code>island-survival-v5</code>) — 오프라인 실행을 위한 게임 파일 사본.</li>
+    <li>서비스 워커 캐시(<code>island-survival-v7</code>) — 오프라인 실행을 위한 게임 파일 사본.</li>
   </ul>
   <p>한국어판과 영어판의 기록은 키가 분리되어 서로 섞이지 않습니다.</p>
 
   <h2>3. 쿠키</h2>
   <p>게임은 자체적으로 쿠키를 심지 않습니다. 다만 이 사이트는 GitHub Pages로 호스팅되며, GitHub가 보안과 운영을 위해 접속 기록(IP 주소, 브라우저 정보 등)을 남길 수 있습니다. 이는 GitHub의 개인정보 처리방침을 따릅니다.</p>
+  <p>방문 통계를 위해 Google Analytics 4(측정 ID <code>G-7GNNSLXB5Q</code>)가 쿠키 <code>_ga</code>, <code>_ga_*</code>로 이용자를 익명의 식별자로 구분해 페이지 조회와 체류 같은 이용 패턴을 집계합니다. 수집을 원하지 않으면 브라우저의 사이트 데이터를 지우거나 <a href="https://tools.google.com/dlpage/gaoptout?hl=ko" rel="noopener">Google 애널리틱스 차단 부가기능</a>을 설치하면 되고, 게임 플레이에는 지장이 없습니다.</p>
 
   <h2>4. 광고</h2>
   <p>이 사이트에는 Google AdSense 광고가 게재됩니다. Google과 그 파트너는 쿠키를 사용해 이용자가 이 사이트 또는 다른 사이트를 방문한 기록을 바탕으로 관심 기반 광고를 표시할 수 있습니다.</p>
