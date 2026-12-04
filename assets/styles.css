@@ -80,12 +80,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   font-size: .8rem;
   font-weight: 800;
 }
-.nav { display: flex; gap: 4px; font-size: .93rem; }
+.nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 3px; font-size: .9rem; }
 .nav a {
-  padding: 7px 11px;
+  padding: 6px 9px;
   border-radius: 9px;
   color: var(--ink-soft);
   font-weight: 600;
+  white-space: nowrap;
 }
 .nav a:hover { background: #eef3f9; text-decoration: none; }
 .nav a[aria-current="page"] { color: var(--brand); background: #e8f2f8; }

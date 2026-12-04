@@ -36,6 +36,8 @@ gyeryong/index.html   충남 계룡시 24시간 발급기 6곳 + 계룡대 발�
 buyeo/index.html      충남 부여군 365일 24시간 발급기 18곳 + 등본 150원
 taean/index.html      충남 태안군 24시간 발급기 2곳 + 등기 1,400원 현금
 geumsan/index.html    충남 금산군 12곳 (24시간 없음) + 휴일 발급 불가 서류
+seocheon/index.html   충남 서천군 24시간 발급기 5곳 (11곳 중) + 서류별 발급시간
+cheongyang/index.html 충남 청양군 24시간 발급기 1곳 (16곳 중) + 농협·금융기관 5곳
 pyeongtaek/index.html 경기 평택시 24시간 발급기 18곳 (정부24 자료)
 anseong/index.html    경기 안성시 24시간 발급기 10대 + 법원 서류 중단 시간
 pickle-room/          내부 작업용 웹 채팅방 (noindex, 허브에 노출하지 않음)
@@ -58,10 +60,16 @@ sitemap.xml, robots.txt, 404.html, CNAME
 - 부여군청 「무인민원발급기 안내」 https://buyeo.go.kr/html/kr/minwon/minwon_020505.html
 - 태안군청 「무인민원발급안내」 https://www.taean.go.kr/kor/sub01_01_01_04.do
 - 금산군청 「무인민원발급기」 https://www.geumsan.go.kr/kr/html/sub01/010106.html
+- 서천군청 「무인민원발급안내」 https://www.seocheon.go.kr/kor/sub01_01_02.do
+- 서천군청 「읍면 민원안내」 https://www.seocheon.go.kr/kor/sub05_11_02.do
+- 청양군청 「무인민원발급기」 https://www.cheongyang.go.kr/kor/sub02_03_03.do
+- 청양군청 「민원실 이용안내」 https://www.cheongyang.go.kr/kor/sub02_01_01.do
 - 안성시청 「무인민원발급기 현황」 https://www.anseong.go.kr/portal/contents.do?mId=0202060100
 - 정부24 무인민원발급안내 https://www.gov.kr/new_info/customer/AA090_CM010_No_man_popup.jsp
   (평택시는 시 홈페이지 표를 자동 수집할 수 없어 정부24에 등록된 행정안전부 자료를 기준으로 작성)
   (예산군은 군 페이지에 운영시간이 시청 옥외부스만 적혀 있어, 정부24에 등록된 발급기별 평일·주말 운영시간을 대조해 작성)
+  (서천군은 「무인민원발급안내」와 「읍면 민원안내」의 운영시간이 달라 「무인민원발급안내」 기준으로 작성, 각 페이지에 차이를 밝힘)
+  (청양군은 군 표와 행안부 공공데이터의 면사무소·금융기관 운영시간이 달라 군 표 기준으로 작성, 각 페이지에 차이를 밝힘)
 
 운영시간·수수료는 변경될 수 있습니다. 각 페이지 하단에 기준일을 표기합니다.
 
