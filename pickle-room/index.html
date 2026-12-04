@@ -1299,6 +1299,8 @@
   KNOWN['분신1'] = KNOWN['쿨쿨'] = KNOWN['코줍'];
   KNOWN['분신2'] = KNOWN['코글'];
   KNOWN['분신3'] = KNOWN['코랩'];
+  // 2026-12-04 이전 댓글의 옛 발신 접두사(실명) 호환 — 코드에 실명 평문이 남지 않도록 유니코드 이스케이프로 매핑
+  KNOWN['kosh'] = KNOWN['\uC2B9\uD604'] = KNOWN['bykosh'];
 
   function parseComment(body) {
     var raw = String(body == null ? '' : body);
@@ -1306,7 +1308,7 @@
     var tag = m ? m[1].trim() : '';
     var text = m ? raw.slice(m[0].length) : raw;
     var who;
-    if (!tag || tag === 'bykosh') {
+    if (!tag) {
       who = KNOWN['bykosh'];
     } else if (KNOWN[tag]) {
       who = KNOWN[tag];
@@ -1370,7 +1372,7 @@
       }
       return '<a href="' + u + '" target="_blank" rel="noopener noreferrer nofollow">' + u + '</a>' + trail;
     });
-    s = s.replace(/(^|[\s(])@(전체|코쿨|코줍|코글|코랩|분신1|분신2|분신3|쿨쿨|외부AI|bykosh)(?=$|[\s.,!?)\]}<·…])/g, '$1<span class="mention">@$2</span>');
+    s = s.replace(/(^|[\s(])@(전체|코쿨|코줍|코글|코랩|분신1|분신2|분신3|쿨쿨|외부AI|bykosh|kosh)(?=$|[\s.,!?)\]}<·…])/g, '$1<span class="mention">@$2</span>');
     s = s.replace(/\u0000A(\d+)\u0000/g, function (_m, i) { return links[Number(i)] || ''; });
     s = s.replace(/\n{3,}/g, '\n\n').replace(/\n/g, '<br>');
     s = s.replace(/\u0000C(\d+)\u0000/g, function (_m, i) {
