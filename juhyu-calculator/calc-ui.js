@@ -367,10 +367,12 @@
           '<span class="srow-sum"></span>' +
         '</div>' +
         '<div class="srow-grid">' +
-          '<label class="sf">시작<input type="time" data-f="start" step="300" value="' + (ex.start || '') + '" aria-label="' + C.DAY_NAMES[i] + '요일 시작 시각"></label>' +
-          '<span class="sf" aria-hidden="true">~</span>' +
-          '<label class="sf">종료<input type="time" data-f="end" step="300" value="' + (ex.end || '') + '" aria-label="' + C.DAY_NAMES[i] + '요일 종료 시각"></label>' +
-          '<label class="sf">휴게<input type="number" data-f="brk" min="0" max="600" step="10" inputmode="numeric" value="' + (ex.brk || 0) + '" aria-label="' + C.DAY_NAMES[i] + '요일 휴게시간(분)">분</label>' +
+          '<label class="sf sf-time"><span class="sf-lab">시작</span><input type="time" data-f="start" step="300" value="' + (ex.start || '') + '" aria-label="' + C.DAY_NAMES[i] + '요일 시작 시각"></label>' +
+          '<span class="sf-tilde" aria-hidden="true">~</span>' +
+          '<label class="sf sf-time"><span class="sf-lab">종료</span><input type="time" data-f="end" step="300" value="' + (ex.end || '') + '" aria-label="' + C.DAY_NAMES[i] + '요일 종료 시각"></label>' +
+        '</div>' +
+        '<div class="srow-grid srow-grid2">' +
+          '<label class="sf sf-brk"><span class="sf-lab">휴게</span><input type="number" data-f="brk" min="0" max="600" step="10" inputmode="numeric" value="' + (ex.brk || 0) + '" aria-label="' + C.DAY_NAMES[i] + '요일 휴게시간(분)"><span class="sf-unit">분</span></label>' +
           '<label class="snext"><input type="checkbox" data-f="next"' + (ex.nextDay ? ' checked' : '') + '>다음 날 퇴근</label>' +
         '</div>' +
         '<p class="serr" data-f="err" hidden></p>' +
