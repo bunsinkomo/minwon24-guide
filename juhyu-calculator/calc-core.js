@@ -261,6 +261,8 @@
         var b0 = days[j].day * 1440 + days[j].sMin;
         var b1 = days[j].day * 1440 + days[j].capEnd;
         if (Math.max(a0, b0) < Math.min(a1, b1)) {
+          /* 먼저 시작한 행에서 이미 표시되므로, 늦게 시작한 행에만 표시합니다. */
+          if (a0 < b0) continue;
           days[i].code = 'overlap';
           days[i].message = DAY_NAMES[days[i].day] + '요일 ' + days[i].start + '~' + days[i].end +
             ' 근무가 ' + DAY_NAMES[days[j].day] + '요일 ' + days[j].start + '~' + days[j].end +
@@ -314,7 +316,20 @@
     for (var i = 0; i < 7; i++) probe.push(i === toDay ? {} : (rows[i] || {}));
     probe[toDay] = { start: fs, end: fe, brk: fbrk, nextDay: nextDay };
 
+    var before = parseShifts(rows);
     var res = parseShifts(probe);
+    if (res.errors.length > before.errors.length) {
+      var fresh = null;
+      for (var k = 0; k < res.errors.length; k++) {
+        var e = res.errors[k], seen = false;
+        for (var q = 0; q < before.errors.length; q++) {
+          if (before.errors[q].day === e.day) { seen = true; break; }
+        }
+        if (!seen) { fresh = e; break; }
+      }
+      if (!fresh) fresh = res.errors[res.errors.length - 1];
+      return { ok: false, code: fresh.code, message: fresh.message };
+    }
     var day = res.days[toDay];
     if (day.code) return { ok: false, code: day.code, message: day.message };
 
