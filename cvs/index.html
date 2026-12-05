@@ -1665,6 +1665,15 @@
   [].forEach.call(document.querySelectorAll('#modes .mode'), function(b){
     b.addEventListener('click', function(){ setModeUI(b.getAttribute('data-mode')); });
   });
+  // 같은 탭에서 해시만 바뀌며 도착하는 경우에 대비 (플레이 중에는 건드리지 않음)
+  window.addEventListener('hashchange', function(){
+    if(state.phase !== 'start') return;
+    CHALLENGE = readChallenge();
+    ENTRY = CHALLENGE.friend ? 'friend_challenge' : 'direct';
+    renderChallenge();
+    if(CHALLENGE.status === 'valid' || CHALLENGE.status === 'stale' || CHALLENGE.status === 'version') setModeUI('daily');
+    else updateStartLabel();
+  });
 
   btnMute.addEventListener('click', function(){
     muted = !muted;
