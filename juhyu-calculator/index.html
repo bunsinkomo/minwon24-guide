@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>주휴수당 계산기 2026 | 알바 시급·야간수당·실수령액 바로 계산</title>
-<meta name="description" content="2026년 최저임금 10,320원 기준 주휴수당 계산기. 시급과 근무시간만 입력하면 주 15시간 기준 주휴수당 발생 여부, 야간가산수당, 3.3% 원천징수와 4대보험 공제 후 실수령액을 바로 비교해 드립니다.">
-<meta name="keywords" content="주휴수당 계산기, 주휴수당 계산, 알바 주휴수당, 2026 최저임금, 야간수당 계산, 3.3% 실수령액, 4대보험 공제, 아르바이트 급여 계산">
+<title>주휴수당 계산기 2026 | 4주 평균·5인 미만·4대보험 실수령액 계산</title>
+<meta name="description" content="2026년 최저임금 10,320원 기준 주휴수당 계산기. 4주 평균 소정근로시간으로 주 15시간을 판정하고, 결근·5인 미만 사업장·4대보험 가입 예외까지 반영해 주휴수당과 3.3%·4대보험 실수령액을 비교합니다. 2027년 기준표도 들어 있습니다.">
+<meta name="keywords" content="주휴수당 계산기, 4주 평균 소정근로시간, 주휴수당 결근, 5인 미만 주휴수당, 초단시간 4대보험, 2026 최저임금, 2027 최저임금, 야간수당 계산, 3.3% 실수령액, 아르바이트 급여 계산">
 <meta name="author" content="주휴수당 계산기">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://bykosh.com/juhyu-calculator/">
 <meta name="theme-color" content="#3182F6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="주휴수당 계산기">
-<meta property="og:title" content="주휴수당 계산기 2026 | 알바 시급·야간수당·실수령액 바로 계산">
-<meta property="og:description" content="시급과 근무시간만 넣으면 주휴수당 발생 여부, 야간가산수당, 3.3% vs 4대보험 공제액과 실수령액이 바로 나옵니다. 2026년 최저임금 10,320원 반영.">
+<meta property="og:title" content="주휴수당 계산기 2026 | 4주 평균·5인 미만·4대보험 실수령액">
+<meta property="og:description" content="4주 평균 소정근로시간, 결근, 5인 미만 사업장, 초단시간 4대보험 예외까지 반영한 주휴수당·실수령액 계산기. 2026년 최저임금 10,320원, 2027년 기준표 포함.">
 <meta property="og:url" content="https://bykosh.com/juhyu-calculator/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
@@ -203,7 +203,23 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
   .mini{grid-template-columns:1fr 1fr}
   .table{font-size:12px}
   .seg.compact button{font-size:11.5px;padding:10px 2px}
+  .seg.three button{font-size:10.5px;padding:10px 1px;letter-spacing:-.05em}
 }
+/* 4주 평균·결근·5인·기준일 (D5) */
+.seg.three button{font-size:11.5px;padding:10px 2px}
+.inputbox input[type=date]{text-align:left;font-size:15px;padding:13px 0}
+.rbadges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.rb{font-size:11px;font-weight:800;background:rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.rb-soft{background:rgba(255,255,255,.12);color:#DCE9FF}
+.basis{font-size:11.5px;font-weight:700;color:#DCE9FF;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;margin:10px 0 0;line-height:1.55}
+.status.warn{background:#FFF7E6;color:#9A5B12}
+.assume{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.assume li{font-size:12.5px;color:var(--gray);line-height:1.6;padding-left:18px;position:relative}
+.assume li::before{content:"·";position:absolute;left:5px;font-weight:800;color:var(--blue)}
+.assume li b{color:var(--ink2)}
+.assume li.need{color:#8A5809}
+.assume li.need::before{color:#C98A12}
+.receipt .rsub{margin-top:4px}
 @media print{.top,.cta,.btn-calc{display:none}body{background:#fff}}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
@@ -217,7 +233,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
   <div class="top-in">
     <div class="logo num">₩</div>
     <div class="brand">주휴수당 계산기</div>
-    <div class="top-badge">2026년 기준</div>
+    <div class="top-badge" id="topBadge">2026년 기준</div>
   </div>
 </header>
 
@@ -226,7 +242,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
     <div class="eyebrow">알바 급여 계산</div>
     <h1>내 주휴수당, 제대로<br>받고 있나요?</h1>
     <p>시급과 근무시간만 넣으면 <b>주휴수당</b>·<b>야간가산수당</b>·<b>3.3% vs 4대보험 실수령액이</b> 바로 나옵니다.</p>
-    <div class="hero-chips"><span>2026 최저임금 10,320원</span><span>주 15시간 기준</span><span>4대보험 9.72%</span></div>
+    <div class="hero-chips"><span id="chipWage">2026 최저임금 10,320원</span><span>주 15시간 기준</span><span id="chipIns">4대보험 9.72%</span><span>2027년 기준표 포함</span></div>
   </section>
 
   <!-- 계산기 -->
@@ -239,19 +255,16 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
         <input id="hourly" type="text" inputmode="numeric" autocomplete="off" value="10,320" aria-describedby="hourly-hint">
         <span class="unit">원</span>
       </div>
-      <div class="chips">
-        <button type="button" class="chip" data-wage="10320">2026 최저임금 10,320원</button>
-        <button type="button" class="chip" data-wage="12000">12,000원</button>
-        <button type="button" class="chip" data-wage="15000">15,000원</button>
-      </div>
+      <div class="chips" id="wageChips"></div>
       <div class="hint" id="hourly-hint">기본값은 2026년 최저임금 시간급 10,320원입니다. 실제 계약 시급으로 바꿔 주세요.</div>
     </div>
 
     <div class="field">
-      <div class="label">근무 시간 <span class="opt">둘 중 하나</span></div>
-      <div class="seg" role="group" aria-label="근무시간 입력 방식">
-        <button type="button" data-mode="days" aria-pressed="true">일 근무시간 × 근무일수</button>
-        <button type="button" data-mode="week" aria-pressed="false">주 근무시간 직접 입력</button>
+      <div class="label">근무 시간 <span class="opt">셋 중 하나</span></div>
+      <div class="seg three" role="group" aria-label="근무시간 입력 방식">
+        <button type="button" data-mode="days" aria-pressed="true">일 근무시간 × 일수</button>
+        <button type="button" data-mode="week" aria-pressed="false">주 근무시간</button>
+        <button type="button" data-mode="avg4" aria-pressed="false">4주 합계</button>
       </div>
 
       <div class="mode-pane on" id="pane-days">
@@ -283,6 +296,16 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
         </div>
         <div class="hint">한 주(월~일) 동안 일한 총시간입니다. 주 15시간 이상이면 주휴수당 대상입니다.</div>
       </div>
+
+      <div class="mode-pane" id="pane-avg4">
+        <label class="label" for="total4">4주 동안 총 근무시간</label>
+        <div class="inputbox">
+          <input id="total4" type="number" inputmode="decimal" min="0" max="672" step="0.5" value="80">
+          <span class="unit">시간</span>
+        </div>
+        <div class="weekread"><span>4주 평균 1주</span><strong class="num" id="avgcalc">주 20시간</strong></div>
+        <div class="hint">주마다 근무시간이 다르다면 최근 4주 합계를 넣으세요. 합계÷4가 소정근로시간이 되어 주 15시간 기준을 판정합니다. 주휴수당은 그 주의 소정근로시간 기준으로 계산합니다.</div>
+      </div>
     </div>
 
     <div class="field">
@@ -292,6 +315,32 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
         <span class="unit">시간/주</span>
       </div>
       <div class="hint" id="night-hint">밤 10시~아침 6시에 일한 시간의 합계입니다. (예: 하루 3시간 야간 × 주 3일 = 9시간) 5인 이상 사업장만 0.5배 가산됩니다.</div>
+    </div>
+
+    <div class="field">
+      <div class="label">사업장 규모</div>
+      <div class="seg compact" role="group" aria-label="사업장 규모">
+        <button type="button" data-size="ge5" aria-pressed="true">5인 이상</button>
+        <button type="button" data-size="lt5" aria-pressed="false">5인 미만</button>
+      </div>
+      <div class="hint">야간·연장·휴일 가산(0.5배)은 5인 이상 사업장에만 의무입니다. 주휴수당은 5인 미만도 똑같이 적용됩니다. 사장님을 빼고 함께 일하는 근로자 수로 따집니다.</div>
+    </div>
+
+    <div class="field">
+      <div class="label">이번 주 개근 여부</div>
+      <div class="seg compact" role="group" aria-label="이번 주 개근 여부">
+        <button type="button" data-absence="none" aria-pressed="true">개근</button>
+        <button type="button" data-absence="yes" aria-pressed="false">결근 있음</button>
+      </div>
+      <div class="hint">결근이 한 번이라도 있으면 그 주 주휴수당은 0원입니다. 지각·조퇴는 개근으로 봅니다. 결근한 주는 실제로 일한 시간을 넣어 주세요.</div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="baseDate">급여 기준일 <span class="opt">선택</span></label>
+      <div class="inputbox">
+        <input id="baseDate" type="date">
+      </div>
+      <div class="hint" id="baseDateHint">그 날짜가 속한 해의 최저임금과 4대보험 요율을 적용합니다. 12월분 급여를 1월에 받는다면 12월 31일을 넣으세요.</div>
     </div>
 
     <div class="field">
@@ -311,9 +360,11 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
   <!-- 결과 -->
   <section id="results" aria-live="polite">
     <div class="receipt">
+      <div class="rbadges"><span class="rb" id="rbYear">2026년 기준</span><span class="rb rb-soft">추정치</span></div>
       <div class="rt" id="receiptTitle">월 예상 실수령액 · 3.3% 원천징수</div>
       <div class="big num"><span id="netMonth">0</span><span class="won-unit">원</span></div>
       <div class="rsub" id="netWeekLabel">주급 기준 실수령액 0원 · 월 환산 4.345주</div>
+      <div class="basis" id="basisLine">적용 기준 2026.01.01~2026.12.31 · 최저임금 10,320원</div>
       <div class="rgrid">
         <div><span class="k">세전 월급</span><span class="v num" id="grossMonth">0원</span></div>
         <div><span class="k">공제액</span><span class="v minus num" id="deductMonth">0원</span></div>
@@ -330,7 +381,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
       </div>
       <div class="formula" id="holidayFormula"></div>
       <div class="mini">
-        <div><span class="k">주휴수당 포함 실질 시급</span><span class="v num" id="realWage">0원</span></div>
+        <div><span class="k">주휴수당 포함 실질 시급 <span class="badge-est">주휴·야간 포함</span></span><span class="v num" id="realWage">0원</span></div>
         <div><span class="k">주휴수당으로 늘어난 급여</span><span class="v num" id="holidayGain">0원</span></div>
       </div>
     </div>
@@ -339,7 +390,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
       <h2 class="card-t"><span class="dot"></span>급여 구성</h2>
       <div class="rows">
         <div class="rowline"><span class="k">기본급 <span class="tag" id="baseHoursTag">20시간 × 시급</span></span><span class="v num" id="basePay">0원</span></div>
-        <div class="rowline"><span class="k">야간가산수당 <span class="tag">0.5배</span></span><span class="v num" id="nightPay">0원</span></div>
+        <div class="rowline"><span class="k">야간가산수당 <span class="tag" id="nightTag">0.5배</span></span><span class="v num" id="nightPay">0원</span></div>
         <div class="rowline"><span class="k">주휴수당</span><span class="v num" id="holidayPay">0원</span></div>
         <div class="rowline total"><span class="k">세전 합계 (주급)</span><span class="v num" id="grossWeek">0원</span></div>
       </div>
@@ -366,13 +417,19 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
           <div class="c3"><span class="lab">실수령액</span><span class="val num" id="cmp33Net">0원</span></div>
         </div>
         <div class="cmprow" data-cmp="ins4">
-          <div class="c1"><span class="n">4대보험 가입</span><span class="s">근로자 부담 9.72%</span></div>
+          <div class="c1"><span class="n">4대보험 가입</span><span class="s" id="insSub">근로자 부담 9.72%</span></div>
           <div class="c2"><span class="lab">공제액</span><span class="val num" id="cmpInsDeduct">0원</span></div>
           <div class="c3"><span class="lab">실수령액</span><span class="val num" id="cmpInsNet">0원</span></div>
         </div>
       </div>
-      <div class="insur-detail">4대보험 근로자 부담(2026): 국민연금 4.75% · 건강보험 3.595% · 장기요양 0.4724%(건강보험료의 13.14%) · 고용보험 0.9% = <b>9.7174%</b></div>
+      <div class="insur-detail" id="insDetail">4대보험 근로자 부담(2026): 국민연금 4.75% · 건강보험 3.595% · 장기요양 0.4724%(건강보험료의 13.14%) · 고용보험 0.9% = <b>9.7174%</b></div>
       <div class="cmp-note" id="cmpNote"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-t"><span class="dot"></span>이 결과의 가정</h2>
+      <p class="hint" style="margin:-6px 0 12px">입력만으로 판단할 수 없는 조건은 확정 금액이 아니라 추정치로 보여드립니다.</p>
+      <ul class="assume" id="assumeList"></ul>
     </div>
 
     <!-- CTA -->
@@ -433,6 +490,8 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
         </table>
       </div>
       <div class="note">시급 10,320원 기준 주휴수당: 15시간 → 30,960원 · 20시간 → 41,280원 · 40시간 → 82,560원</div>
+      <div class="note"><b>초단시간이면 4대보험도 대부분 붙지 않습니다</b> — 국민연금·건강보험은 월 소정근로시간 60시간(4.345주로 나누면 주 13.8시간) 미만이면 사업장가입 대상이 아니고, 고용보험도 1개월 소정 60시간 미만 또는 주 15시간 미만이면 적용 제외입니다. 다만 <b>같은 사업에서 3개월 이상 계속 일하면 고용보험은 적용</b>됩니다(2023.6.27 신설). 산재보험은 근로시간과 관계없이 사업주가 전액 부담합니다. 그래서 계산기에서도 주 13.8시간 미만은 4대보험 공제를 0원으로 두었습니다.</div>
+      <div class="note"><b>그래도 야간수당은 나올 수 있습니다</b> — 초단시간 근로자에게 빠지는 것은 주휴수당·연차(제55조·제60조)이고, 야간·연장·휴일 가산(제56조)은 빠지지 않습니다. 5인 이상 사업장에서 주 15시간 미만으로 밤에 일했다면 야간가산 0.5배는 받아야 합니다.</div>
     </div>
   </section>
 
@@ -446,6 +505,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
           <thead><tr><th>구분</th><th>3.3% 원천징수</th><th>4대보험 가입</th></tr></thead>
           <tbody>
             <tr><td>공제율</td><td class="num">3.3%</td><td class="num">9.72%</td></tr>
+            <tr><td>가입 기준</td><td>해당 없음</td><td>월 60시간(주 13.8시간) 이상 · 1개월 이상 근로</td></tr>
             <tr><td>떼는 돈</td><td>소득세 3% + 지방소득세 0.3%</td><td>국민연금·건강보험·장기요양·고용보험 근로자 부담</td></tr>
             <tr><td>건강보험</td><td>없음 (지역가입자로 별도 납부)</td><td>적용 — 병원비·검진 혜택</td></tr>
             <tr><td>실업급여</td><td>없음</td><td>적용 — 퇴사 후 구직급여 신청 가능</td></tr>
@@ -455,6 +515,25 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
         </table>
       </div>
       <div class="note">4대보험 방식의 실제 급여명세서에는 여기에 <b>근로소득세·지방소득세</b>가 더 붙을 수 있습니다. 급여가 적으면 0원인 경우가 많습니다. 반대로 3.3%로 떼면 근로자가 아니라 사업소득자로 처리되어 실업급여·퇴직금이 없습니다.</div>
+      <h3 style="margin-top:18px">2027년 1월부터는 숫자가 바뀝니다</h3>
+      <p style="margin:0 0 10px;font-size:13px;color:var(--gray);line-height:1.7">계산기는 <b>급여 기준일</b>이 속한 해의 기준표를 자동으로 고릅니다. 아래는 주 20시간·최저임금 기준 예시입니다.</p>
+      <div class="tblwrap">
+        <table class="table">
+          <thead><tr><th>항목</th><th class="num">2026년</th><th class="num">2027년</th></tr></thead>
+          <tbody>
+            <tr><td>최저임금(시간급)</td><td class="num">10,320원</td><td class="num">10,700원</td></tr>
+            <tr><td>국민연금(근로자)</td><td class="num">4.75%</td><td class="num">5.0%</td></tr>
+            <tr><td>건강보험(근로자)</td><td class="num">3.595%</td><td class="num">3.595%</td></tr>
+            <tr><td>장기요양(근로자)</td><td class="num">0.4724%</td><td class="num">0.4997%</td></tr>
+            <tr><td>고용보험(근로자)</td><td class="num">0.9%</td><td class="num">1.0% (확정 전)</td></tr>
+            <tr><td>근로자 부담 합계</td><td class="num">9.7174%</td><td class="num">9.9947%~10.0947%</td></tr>
+            <tr><td>세전 월급(주 20시간)</td><td class="num">1,076,170원</td><td class="num">1,115,796원</td></tr>
+            <tr><td>4대보험 공제</td><td class="num">104,576원</td><td class="num">111,520원</td></tr>
+            <tr><td>실수령액</td><td class="num">971,594원</td><td class="num">1,004,276원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">2027년 국민연금 5.0%와 장기요양 0.9994%는 확정된 값이고, 장기요양은 시행령 개정 입법예고 단계입니다. <b>고용보험 1.0%는 2026년 12월 5일 기준 공포가 확인되지 않은 정부안</b>이라 계산기에서 ‘확정 전’으로 표시합니다. 확정되면 4대보험 합계가 10.0947%가 됩니다.</div>
     </div>
   </section>
 
@@ -495,16 +574,29 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
         <summary>주휴수당을 못 받으면 어디에 신고하나요?</summary>
         <div class="a">임금체불로 <b>고용노동부 노동포털(minwon.moel.go.kr)</b>에서 진정을 넣거나, 가까운 고용노동청에 방문 신고하면 됩니다. 근로계약서·급여명세서·출퇴근 기록을 준비해 두세요. 체불임금은 3년간 청구할 수 있습니다.</div>
       </details>
+      <details>
+        <summary>요일마다 근무시간이 다르면 어떤 값을 입력하나요?</summary>
+        <div class="a">최근 4주 동안 일한 시간을 모두 더해 <b>‘4주 합계’</b>에 넣으세요. 합계÷4가 1주 소정근로시간이 되어 주 15시간 기준을 판정합니다. 예를 들어 4주에 20·18·12·16시간 일했다면 평균 16.5시간이라 모든 주에 주휴수당이 발생하고, 주휴 금액은 그 주의 소정근로시간에 따라 달라집니다.</div>
+      </details>
+      <details>
+        <summary>주 15시간 미만인데 4대보험이 떼였어요.</summary>
+        <div class="a">원칙적으로 월 60시간(주 13.8시간) 미만은 국민연금·건강보험 가입 대상이 아니고 고용보험도 적용 제외입니다. 다만 <b>같은 사업에서 3개월 이상 계속 일하면 고용보험이 적용</b>됩니다. 사업장이 자발적으로 가입시킨 경우도 있으니, 급여명세서의 4대보험 칸과 취득일을 확인하고 다르면 사업장에 문의하세요.</div>
+      </details>
+      <details>
+        <summary>5인 미만 사업장인데 야간수당이 없어요.</summary>
+        <div class="a">5인 미만이면 야간·연장·휴일 가산(0.5배) 의무가 없어 법 위반은 아닙니다. 다만 <b>주휴수당은 5인 미만에도 똑같이 적용</b>되고, 약속으로 가산을 주기로 했다면 계약대로 받아야 합니다. 계산기에서 ‘5인 미만’을 고르면 가산을 뺀 금액을 보여줍니다.</div>
+      </details>
     </div>
   </section>
 
   <div class="note">
-    <b>계산 기준</b> · 2026년 최저임금 시간급 10,320원(고용노동부 고시 제2025-47호, 월 209시간 환산 2,156,880원) · 4대보험 근로자 부담 국민연금 4.75%·건강보험 3.595%·장기요양 0.4724%(건강보험료의 13.14%)·고용보험 0.9% · 월 환산 4.345주 · 원 단위 반올림.<br>
+    <b>계산 기준</b> · 2025~2027년 기준표(최저임금·4대보험 요율)에서 <b>급여 기준일이 속한 해</b>를 자동 적용 · 4주 평균 소정근로시간으로 주 15시간 판정(4.345주 환산) · 주휴 인정시간은 통상근로자 주 40시간 가정·주 40시간 상한 · 월 환산 4.345주 · 원 단위 반올림 · 4대보험은 근로자 부담분만, 월 60시간 미만은 가입 제외로 계산.<br>
+    2026년 최저임금 시간급 10,320원(고용노동부 고시 제2025-47호, 월 209시간 환산 2,156,880원) · 국민연금 4.75%·건강보험 3.595%·장기요양 0.4724%(건강보험료의 13.14%)·고용보험 0.9%.<br>
     이 계산기는 참고용입니다. 실제 급여는 근로계약·취업규칙·회사 규정에 따라 달라질 수 있고, 법적 분쟁의 근거 자료로 사용할 수 없습니다.
   </div>
 
   <footer>
-    주휴수당 계산기 · 2026년 기준 · 최종 업데이트 2026-11-29<br>
+    주휴수당 계산기 · 2025~2027년 기준표 · 최종 업데이트 2026-12-05<br>
     급여가 명세서와 다르면 근로계약서와 출퇴근 기록을 먼저 확인하세요. 상담은 고용노동부 고객상담센터(1350).<br>
     <a href="/">bykosh.com 홈</a> · <a href="/minwon24/">민원24 가이드</a> · <a href="/privacy.html">개인정보처리방침</a>
   </footer>
@@ -520,13 +612,17 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web",
       "inLanguage": "ko-KR",
-      "description": "2026년 최저임금 10,320원 기준으로 시급과 근무시간을 입력하면 주휴수당 발생 여부, 야간가산수당, 3.3% 원천징수와 4대보험 공제 후 실수령액을 계산합니다.",
+      "description": "4주 평균 소정근로시간으로 주 15시간을 판정하고, 결근·5인 미만 사업장·초단시간 4대보험 가입 예외를 반영해 주휴수당과 3.3% 원천징수·4대보험 공제 후 실수령액을 계산합니다. 급여 기준일이 속한 해(2025~2027)의 최저임금·요율을 자동 적용합니다.",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
       "featureList": [
-        "주휴수당 발생 여부 판정 (주 15시간 기준)",
+        "주휴수당 발생 여부 판정 (4주 평균 주 15시간 기준)",
         "주휴수당 계산 (주 40시간 상한)",
+        "결근이 있는 주의 주휴수당 0원 처리",
+        "5인 미만 사업장의 야간·연장·휴일 가산 제외",
+        "주 15시간 미만 4대보험 가입 제외 안내",
         "야간근무 가산수당 계산",
-        "3.3% 원천징수와 4대보험 실수령액 비교"
+        "3.3% 원천징수와 4대보험 실수령액 비교",
+        "급여 기준일 기준 연도 자동 전환(2025~2027)"
       ]
     },
     {
@@ -556,6 +652,21 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
           "@type": "Question",
           "name": "월급은 주급에 4를 곱하면 되나요?",
           "acceptedAnswer": { "@type": "Answer", "text": "정확하지 않습니다. 한 달은 평균 4.345주(365÷7÷12)이므로 주급에 4.345를 곱해 환산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "요일마다 근무시간이 다르면 어떤 값을 입력하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "최근 4주 동안 일한 시간을 모두 더해 4주 합계로 넣으면 합계÷4가 1주 소정근로시간이 되어 주 15시간 기준을 판정합니다. 주 20·18·12·16시간이면 평균 16.5시간이라 모든 주에 주휴수당이 발생하고, 주휴 금액은 그 주의 소정근로시간에 따라 달라집니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "주 15시간 미만인데 4대보험이 떼였어요",
+          "acceptedAnswer": { "@type": "Answer", "text": "월 60시간(주 13.8시간) 미만은 국민연금·건강보험 가입 대상이 아니고 고용보험도 적용 제외가 원칙입니다. 다만 같은 사업에서 3개월 이상 계속 일하면 고용보험이 적용되므로 급여명세서와 취득일을 확인해야 합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "5인 미만 사업장인데 야간수당이 없어요",
+          "acceptedAnswer": { "@type": "Answer", "text": "5인 미만은 야간·연장·휴일 가산 의무가 없습니다. 다만 주휴수당은 5인 미만에도 적용되므로, 주 15시간 이상 개근했다면 주휴수당은 받아야 합니다." }
         }
       ]
     }
@@ -563,194 +674,90 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
 }
 </script>
 
+<script src="calc-core.js"></script>
 <script>
 (function () {
   'use strict';
 
-  var HOURLY_DEFAULT = 10320;
-  var WEEKS_PER_MONTH = 4.345;      // 365 ÷ 7 ÷ 12
-  var TAX33 = 0.033;
-  // 2026년 근로자 부담: 국민연금 4.75% + 건강보험 3.595% + 장기요양(건강보험료의 13.14% = 보수 대비 0.4724%) + 고용보험 0.9%
-  var LTC_SHARE = 0.1314;                       // 장기요양보험료율 0.9448% ÷ 건강보험료율 7.19%
-  var INSURANCE = 0.0475 + 0.03595 + 0.03595 * LTC_SHARE + 0.009; // 9.7174%
-  var HOLIDAY_MIN_HOURS = 15;
-  var HOLIDAY_CAP = 40;
+  var C = window.JuhyuCalc;
+  if (!C) return;
 
   var el = {};
-  ['hourly','dayHours','days','weekHours','night','weekcalc','calcBtn',
-   'receiptTitle','netMonth','netWeekLabel','grossMonth','deductMonth',
+  ['hourly','dayHours','days','weekHours','total4','night','weekcalc','avgcalc','calcBtn',
+   'topBadge','chipWage','chipIns','wageChips','rbYear','receiptTitle','netMonth','netWeekLabel',
+   'grossMonth','deductMonth','basisLine',
    'holidayStatus','holidayWeek','holidayMonth','holidayHours','holidayFormula','realWage','holidayGain',
-   'baseHoursTag','basePay','nightPay','holidayPay','grossWeek','grossMonth2','grossYear','nightFormula',
+   'baseHoursTag','basePay','nightPay','nightTag','holidayPay','grossWeek','grossMonth2','grossYear','nightFormula',
    'cmpNoneDeduct','cmpNoneNet','cmp33Deduct','cmp33Net','cmpInsDeduct','cmpInsNet','cmpNote','overtimeNote',
-   'night-hint'].forEach(function (id) {
-    el[id] = document.getElementById(id);
-  });
+   'insSub','insDetail','assumeList','baseDate','baseDateHint','night-hint'
+  ].forEach(function (id) { el[id] = document.getElementById(id); });
 
   var mode = 'days';
   var deduct = 'tax33';
+  var size = 'ge5';
+  var absence = 'none';
+  var wageTouched = false;
 
   function won(n) {
-    if (!isFinite(n) || n < 0) n = 0;
+    if (!isFinite(n)) n = 0;
     return Math.round(n).toLocaleString('ko-KR');
   }
+  function wonNeg(n) { return won(n) + '원'; }
+  function hrs(n) { return (Math.round(n * 10) / 10).toLocaleString('ko-KR'); }
   function num(input, fallback) {
     var v = parseFloat(String(input.value).replace(/,/g, ''));
     if (isNaN(v) || v < 0) return fallback || 0;
     return v;
   }
-  function pct(n) { return (n * 100).toFixed(2) + '%'; }
+  function pc(n, digits) { return (n * 100).toFixed(digits == null ? 2 : digits) + '%'; }
+  function pct4(n) { return (n * 100).toFixed(4).replace(/0+$/, '').replace(/\.$/, '') + '%'; }
 
-  function readState() {
-    var hourly = num(el.hourly, HOURLY_DEFAULT);
-    var dayHours = num(el.dayHours, 0);
-    var days = num(el.days, 0);
-    var weekDirect = num(el.weekHours, 0);
-    var week = mode === 'days' ? dayHours * days : weekDirect;
-    var night = num(el.night, 0);
-    var nightClamped = Math.min(night, week);
-    return {
-      hourly: hourly, dayHours: dayHours, days: days,
-      week: week, night: night, nightClamped: nightClamped,
-      nightWasClamped: night > week + 1e-9
-    };
+  function weekOf() {
+    if (mode === 'days') return num(el.dayHours, 0) * num(el.days, 0);
+    if (mode === 'week') return num(el.weekHours, 0);
+    return num(el.total4, 0) / 4;
+  }
+  function weekLabel(w) {
+    return (mode === 'avg4' ? '4주 평균 ' : '주 ') + hrs(w) + '시간';
   }
 
-  function calc() {
-    var s = readState();
-    var W = s.week, H = s.hourly;
-    var nightly = s.nightClamped;
-
-    /* 원 단위로 먼저 맞춘 뒤 합산 — 화면에 보이는 숫자가 서로 어긋나지 않도록 */
-    var baseWeek = Math.round(W * H);
-    var nightWeek = Math.round(nightly * H * 0.5);
-    var holidayHours = W >= HOLIDAY_MIN_HOURS ? Math.min(W, HOLIDAY_CAP) / 40 * 8 : 0;
-    var holidayWeek = Math.round(holidayHours * H);
-    var grossWeek = baseWeek + nightWeek + holidayWeek;
-    var grossMonth = Math.round(grossWeek * WEEKS_PER_MONTH);
-
-    var d33 = Math.round(grossMonth * TAX33);
-    var dIns = Math.round(grossMonth * INSURANCE);
-
-    return {
-      s: s, W: W, H: H, nightly: nightly,
-      baseWeek: baseWeek, nightWeek: nightWeek,
-      holidayHours: holidayHours, holidayWeek: holidayWeek,
-      grossWeek: grossWeek, grossMonth: grossMonth,
-      d33: d33, dIns: dIns
-    };
+  function currentRate() {
+    return C.rateFor(el.baseDate.value || C.todayKST());
   }
 
-  function deductLabel() {
-    return deduct === 'tax33' ? '3.3% 원천징수' : deduct === 'ins4' ? '4대보험 9.72%' : '공제 없음';
+  /* 연도별 기준을 화면 문구에 반영 (하드코딩 금지) */
+  function syncRateLabels(rate) {
+    el.topBadge.textContent = rate.year + '년 기준' + (rate.status === 'provisional' ? ' · 확정 전' : '');
+    el.chipWage.textContent = rate.year + ' 최저임금 ' + won(rate.minWage) + '원';
+    el.chipIns.textContent = '4대보험 ' + pc(rate.insTotal);
+    el.rbYear.textContent = rate.year + '년 기준' + (rate.status === 'provisional' ? ' · 확정 전' : '');
+    var p = rate.insParts;
+    el.insDetail.innerHTML = '4대보험 근로자 부담(' + rate.year + '): 국민연금 ' + pc(p.np) +
+      ' · 건강보험 ' + pc(p.hi) + ' · 장기요양 ' + pc(p.ltc, 4) + '(건강보험료의 ' + (rate.ins.ltc * 100).toFixed(2) + '%)' +
+      ' · 고용보험 ' + pc(p.ei) + ' = <b>' + pct4(rate.insTotal) + '</b>' +
+      (rate.status === 'provisional' ? ' <span class="badge-est">일부 확정 전</span>' : '');
+    el.baseDateHint.innerHTML = '그 날짜가 속한 해의 최저임금과 4대보험 요율을 적용합니다. 지금은 <b>' + rate.year +
+      '년 기준(최저임금 ' + won(rate.minWage) + '원 · 4대보험 ' + pc(rate.insTotal) + ')</b>입니다. 12월분 급여를 1월에 받는다면 12월 31일을 넣으세요.';
   }
 
-  function render() {
-    var r = calc();
-    var W = r.W, H = r.H;
-
-    /* 주 근무시간 표시 */
-    el.weekcalc.textContent = '주 ' + (Math.round(W * 10) / 10).toLocaleString('ko-KR') + '시간';
-
-    /* 야간 제한 안내 */
-    if (r.s.nightWasClamped) {
-      el['night-hint'].innerHTML = '야간 시간은 주 근무시간을 넘을 수 없어 <b>' + (Math.round(W * 10) / 10).toLocaleString('ko-KR') + '시간</b>으로 계산했습니다.';
-    } else {
-      el['night-hint'].innerHTML = '밤 10시~아침 6시에 일한 시간의 합계입니다. (예: 하루 3시간 야간 × 주 3일 = 9시간) 5인 이상 사업장만 0.5배 가산됩니다.';
-    }
-
-    /* 실수령액 카드 */
-    var effectiveDeduct = deduct === 'tax33' ? r.d33 : deduct === 'ins4' ? r.dIns : 0;
-    var netMonth = r.grossMonth - effectiveDeduct;
-    var netWeek = r.grossWeek - Math.round(r.grossWeek * (deduct === 'tax33' ? TAX33 : deduct === 'ins4' ? INSURANCE : 0));
-
-    el.receiptTitle.textContent = '월 예상 실수령액 · ' + deductLabel();
-    el.netMonth.textContent = won(netMonth);
-    el.netWeekLabel.textContent = '주급 기준 실수령액 ' + won(netWeek) + '원 · 월 환산 4.345주';
-    el.grossMonth.textContent = won(r.grossMonth) + '원';
-    el.deductMonth.textContent = '−' + won(effectiveDeduct) + '원';
-
-    /* 주휴수당 카드 */
-    var eligible = W >= HOLIDAY_MIN_HOURS;
-    if (eligible) {
-      el.holidayStatus.className = 'status yes';
-      el.holidayStatus.textContent = '✓ 발생 — 주 ' + (Math.round(W * 10) / 10).toLocaleString('ko-KR') + '시간 (15시간 이상)';
-    } else if (W > 0) {
-      el.holidayStatus.className = 'status no';
-      el.holidayStatus.textContent = '✕ 미발생 — 주 ' + (Math.round(W * 10) / 10).toLocaleString('ko-KR') + '시간 (15시간 미만)';
-    } else {
-      el.holidayStatus.className = 'status no';
-      el.holidayStatus.textContent = '근무시간을 입력해 주세요';
-    }
-    el.holidayWeek.textContent = won(r.holidayWeek) + '원';
-    el.holidayMonth.textContent = won(Math.round(r.holidayWeek * WEEKS_PER_MONTH)) + '원';
-    el.holidayHours.textContent = (Math.round(r.holidayHours * 10) / 10).toLocaleString('ko-KR') + '시간';
-    var capTag = document.getElementById('capTag');
-    capTag.hidden = !(W > HOLIDAY_CAP);
-    if (W > HOLIDAY_CAP) capTag.textContent = '주 40시간 상한 적용';
-
-    if (eligible) {
-      el.holidayFormula.innerHTML =
-        '<b>(' + (W > HOLIDAY_CAP ? 40 : Math.round(W * 10) / 10).toLocaleString('ko-KR') + ' ÷ 40) × 8 × ' +
-        won(H) + '원 = ' + won(Math.round(r.holidayHours * H)) + '원</b>' +
-        '<br>주휴 인정시간 ' + (Math.round(r.holidayHours * 10) / 10).toLocaleString('ko-KR') + '시간 × 시급';
-    } else {
-      el.holidayFormula.innerHTML = '<b>주 15시간 미만은 주휴수당이 발생하지 않습니다.</b> 주휴수당을 받으려면 1주 근무시간이 15시간 이상이어야 합니다.';
-    }
-
-    el.realWage.textContent = W > 0 ? won(r.grossWeek / W) + '원' : '0원';
-    el.holidayGain.textContent = won(Math.round(r.holidayWeek * WEEKS_PER_MONTH)) + '원';
-
-    /* 급여 구성 */
-    el.baseHoursTag.textContent = (Math.round(W * 10) / 10).toLocaleString('ko-KR') + '시간 × 시급';
-    el.basePay.textContent = won(r.baseWeek) + '원';
-    el.nightPay.textContent = won(r.nightWeek) + '원';
-    el.holidayPay.textContent = won(r.holidayWeek) + '원';
-    el.grossWeek.textContent = won(r.grossWeek) + '원';
-    el.grossMonth2.textContent = won(r.grossMonth) + '원';
-    el.grossYear.textContent = won(r.grossMonth * 12) + '원';
-
-    if (r.nightly > 0) {
-      el.nightFormula.innerHTML = '야간가산 = <b>' + (Math.round(r.nightly * 10) / 10).toLocaleString('ko-KR') + '시간 × ' +
-        won(H) + '원 × 0.5 = ' + won(r.nightWeek) + '원</b><br>야간수당은 5인 이상 사업장에만 의무입니다.';
-    } else {
-      el.nightFormula.innerHTML = '야간 근무시간을 입력하면 22:00~06:00 구간에 <b>시급의 0.5배</b>가 자동으로 더해집니다.';
-    }
-
-    var overtime = Math.max(0, Math.round((W - HOLIDAY_CAP) * 10) / 10);
-    if (overtime > 0) {
-      el.overtimeNote.hidden = false;
-      el.overtimeNote.innerHTML = '주 40시간을 넘은 <b>' + overtime.toLocaleString('ko-KR') + '시간</b>은 연장근로입니다. 5인 이상 사업장은 0.5배 가산 대상이지만, 이 계산기에는 연장수당을 넣지 않았습니다(사업장 규정에 따라 다름).';
-    } else {
-      el.overtimeNote.hidden = true;
-    }
-
-    /* 비교 */
-    el.cmpNoneDeduct.textContent = '0원';
-    el.cmpNoneNet.textContent = won(r.grossMonth) + '원';
-    el.cmp33Deduct.textContent = '−' + won(r.d33) + '원';
-    el.cmp33Net.textContent = won(r.grossMonth - r.d33) + '원';
-    el.cmpInsDeduct.textContent = '−' + won(r.dIns) + '원';
-    el.cmpInsNet.textContent = won(r.grossMonth - r.dIns) + '원';
-    el.cmpNoneNet.textContent = won(r.grossMonth) + '원';
-
-    Array.prototype.forEach.call(document.querySelectorAll('.cmprow'), function (row) {
-      row.classList.toggle('on', row.getAttribute('data-cmp') === deduct);
+  function buildWageChips() {
+    var html = C.RATES.map(function (r) {
+      return '<button type="button" class="chip" data-wage="' + r.minWage + '">' + r.year + ' 최저임금 ' +
+        won(r.minWage) + '원' + (r.status === 'provisional' ? ' (확정 전)' : '') + '</button>';
+    }).join('');
+    html += '<button type="button" class="chip" data-wage="12000">12,000원</button>' +
+            '<button type="button" class="chip" data-wage="15000">15,000원</button>';
+    el.wageChips.innerHTML = html;
+    Array.prototype.forEach.call(el.wageChips.querySelectorAll('[data-wage]'), function (b) {
+      b.addEventListener('click', function () {
+        wageTouched = true;
+        setWage(b.getAttribute('data-wage'));
+        render();
+      });
     });
-
-    var diff = r.dIns - r.d33;
-    if (r.grossMonth <= 0) {
-      el.cmpNote.textContent = '시급과 근무시간을 입력하면 3.3%와 4대보험 실수령액을 비교해 드립니다.';
-    } else {
-      el.cmpNote.innerHTML = '같은 급여에서 <b>4대보험이 3.3%보다 월 ' + won(diff) + '원 더 공제</b>됩니다. 실수령액만 보면 3.3%가 유리하지만, 4대보험은 건강보험·실업급여·퇴직금(1년 이상)·국민연금 적립이 함께 따라옵니다.';
-    }
-
-    return r;
   }
 
-  /* segmented controls */
-  function setWage(v) {
-    el.hourly.value = Number(v || 0).toLocaleString('ko-KR');
-  }
+  function setWage(v) { el.hourly.value = Number(v || 0).toLocaleString('ko-KR'); }
   function formatWage() {
     var input = el.hourly;
     var raw = input.value;
@@ -767,38 +774,213 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
     try { input.setSelectionRange(pos, pos); } catch (e) {}
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('[data-wage]'), function (b) {
-    b.addEventListener('click', function () {
-      setWage(b.getAttribute('data-wage'));
-      render();
+  function readState(rate) {
+    return {
+      hourly: wageTouched ? num(el.hourly, rate.minWage) : rate.minWage,
+      week: weekOf(),
+      night: num(el.night, 0),
+      absence: absence,
+      size: size,
+      dateKST: el.baseDate.value || C.todayKST()
+    };
+  }
+
+  function render() {
+    var rate = currentRate();
+    syncRateLabels(rate);
+    if (!wageTouched) setWage(rate.minWage);
+
+    var s = readState(rate);
+    var r = C.compute(s, rate);
+    var W = r.week, H = r.hourly;
+
+    el.weekcalc.textContent = '주 ' + hrs(W) + '시간';
+    if (el.avgcalc) el.avgcalc.textContent = '주 ' + hrs(W) + '시간';
+
+    /* 야간 제한 안내 */
+    if (r.nightWasClamped) {
+      el['night-hint'].innerHTML = '야간 시간은 주 근무시간을 넘을 수 없어 <b>' + hrs(W) + '시간</b>으로 계산했습니다.';
+    } else if (!r.over5) {
+      el['night-hint'].innerHTML = '5인 미만 사업장으로 설정되어 야간가산(0.5배)을 계산하지 않습니다. 밤 10시~아침 6시 근무시간은 기본급에 이미 포함되어 있습니다.';
+    } else {
+      el['night-hint'].innerHTML = '밤 10시~아침 6시에 일한 시간의 합계입니다. (예: 하루 3시간 야간 × 주 3일 = 9시간) 5인 이상 사업장만 0.5배 가산됩니다.';
+    }
+
+    /* 실수령액 카드 */
+    var effectiveDeduct = deduct === 'tax33' ? r.d33 : deduct === 'ins4' ? r.dIns : 0;
+    var rateForWeek = deduct === 'tax33' ? C.TAX33 : deduct === 'ins4' ? (r.insStatus === 'full' ? rate.insTotal : 0) : 0;
+    var netMonth = r.grossMonth - effectiveDeduct;
+    var netWeek = r.grossWeek - Math.round(r.grossWeek * rateForWeek);
+
+    el.receiptTitle.textContent = '월 예상 실수령액 · ' + deductLabel();
+    el.netMonth.textContent = won(netMonth);
+    el.netWeekLabel.textContent = '주급 기준 실수령액 ' + wonNeg(netWeek) + ' · 월 환산 4.345주';
+    el.grossMonth.textContent = wonNeg(r.grossMonth);
+    el.deductMonth.textContent = '−' + wonNeg(effectiveDeduct);
+    el.basisLine.innerHTML = '적용 기준 ' + rate.from.replace(/-/g, '.') + '~' + rate.to.replace(/-/g, '.') +
+      ' · 최저임금 ' + won(rate.minWage) + '원 · 4대보험 ' + pct4(rate.insTotal) +
+      (rate.status === 'provisional' ? ' <b>(일부 확정 전)</b>' : '');
+
+    /* 주휴수당 카드 */
+    if (r.holidayReason === 'ok') {
+      el.holidayStatus.className = 'status yes';
+      el.holidayStatus.textContent = '✓ 발생 — ' + weekLabel(W) + ' (15시간 이상)';
+    } else if (r.holidayReason === 'absence') {
+      el.holidayStatus.className = 'status no';
+      el.holidayStatus.textContent = '✕ 미발생 — 결근이 있는 주';
+    } else if (r.holidayReason === 'under15') {
+      el.holidayStatus.className = 'status warn';
+      el.holidayStatus.textContent = '✕ 미발생 — ' + weekLabel(W) + ' (15시간 미만)';
+    } else {
+      el.holidayStatus.className = 'status warn';
+      el.holidayStatus.textContent = '근무시간을 입력해 주세요';
+    }
+    el.holidayWeek.textContent = wonNeg(r.holidayWeek);
+    el.holidayMonth.textContent = wonNeg(Math.round(r.holidayWeek * C.WEEKS_PER_MONTH));
+    el.holidayHours.textContent = hrs(r.holidayHours) + '시간';
+    var capTag = document.getElementById('capTag');
+    capTag.hidden = !(r.holidayEligible && W > C.HOLIDAY_CAP);
+    if (W > C.HOLIDAY_CAP) capTag.textContent = '주 40시간 상한 적용';
+
+    if (r.holidayEligible) {
+      el.holidayFormula.innerHTML =
+        '<b>(' + (W > C.HOLIDAY_CAP ? 40 : hrs(W)) + ' ÷ 40) × 8 × ' + won(H) + '원 = ' + wonNeg(Math.round(r.holidayHours * H)) + '</b>' +
+        '<br>주휴 인정시간 ' + hrs(r.holidayHours) + '시간 × 시급' +
+        (mode === 'avg4'
+          ? '<br>4주 합계 ' + hrs(num(el.total4, 0)) + '시간 ÷ 4 = ' + hrs(W) + '시간으로 판정했습니다.'
+          : '<br>입력한 1주 근무시간을 4주 평균으로 보았습니다. 주마다 다르면 ‘4주 합계’ 입력을 쓰세요.');
+    } else if (r.holidayReason === 'absence') {
+      el.holidayFormula.innerHTML = '<b>결근이 있는 주는 주휴수당이 발생하지 않습니다.</b> 이번 주 주휴수당 ' +
+        wonNeg(r.holidayLossWeek) + '(월 ' + wonNeg(r.holidayLossMonth) + ')이 사라집니다. 지각·조퇴는 개근으로 봅니다.' +
+        ' 소정근로일을 모두 채우지 못한 주는 그 주만 0원이고, 다음 주 개근하면 다시 발생합니다.';
+    } else if (r.holidayReason === 'under15') {
+      el.holidayFormula.innerHTML = '<b>' + weekLabel(W) + '은 주 15시간 미만이라 주휴수당이 발생하지 않습니다.</b>' +
+        ' 기준은 4주 평균 소정근로시간입니다. 한 주만 15시간을 넘겼다고 그 주에 바로 발생하지 않습니다.';
+    } else {
+      el.holidayFormula.innerHTML = '<b>근무시간을 입력해 주세요.</b> 주 15시간 이상이면 주휴수당이 발생합니다.';
+    }
+
+    el.realWage.textContent = wonNeg(r.realWage);
+    el.holidayGain.textContent = wonNeg(Math.round(r.holidayWeek * C.WEEKS_PER_MONTH));
+
+    /* 급여 구성 */
+    el.baseHoursTag.textContent = hrs(W) + '시간 × 시급';
+    el.basePay.textContent = wonNeg(r.baseWeek);
+    el.nightPay.textContent = wonNeg(r.nightWeek);
+    el.nightTag.textContent = r.over5 ? '0.5배' : '5인 미만 제외';
+    el.holidayPay.textContent = wonNeg(r.holidayWeek);
+    el.grossWeek.textContent = wonNeg(r.grossWeek);
+    el.grossMonth2.textContent = wonNeg(r.grossMonth);
+    el.grossYear.textContent = wonNeg(r.grossMonth * 12);
+
+    if (r.nightHours > 0 && r.over5) {
+      el.nightFormula.innerHTML = '야간가산 = <b>' + hrs(r.nightHours) + '시간 × ' + won(H) + '원 × 0.5 = ' +
+        wonNeg(r.nightWeek) + '</b><br>야간수당은 5인 이상 사업장에만 의무입니다.';
+    } else if (r.nightHours > 0) {
+      el.nightFormula.innerHTML = '5인 미만 사업장이라 야간가산 <b>' + wonNeg(r.nightSkippedWeek) +
+        '</b>을 넣지 않았습니다. 5인 이상 사업장이면 0.5배가 붙습니다.';
+    } else {
+      el.nightFormula.innerHTML = '야간 근무시간을 입력하면 22:00~06:00 구간에 <b>시급의 0.5배</b>가 더해집니다(5인 이상 사업장).';
+    }
+
+    var overtime = Math.max(0, Math.round((W - C.HOLIDAY_CAP) * 10) / 10);
+    if (overtime > 0) {
+      el.overtimeNote.hidden = false;
+      el.overtimeNote.innerHTML = '주 40시간을 넘은 <b>' + hrs(overtime) + '시간</b>은 연장근로입니다. ' +
+        (r.over5
+          ? '5인 이상 사업장은 0.5배 가산 대상이지만 이 계산기의 세전 합계에는 연장수당을 넣지 않았습니다.'
+          : '5인 미만 사업장은 연장 가산 의무가 없습니다.');
+    } else {
+      el.overtimeNote.hidden = true;
+    }
+
+    /* 비교 */
+    el.cmpNoneDeduct.textContent = '0원';
+    el.cmpNoneNet.textContent = wonNeg(r.grossMonth);
+    el.cmp33Deduct.textContent = '−' + wonNeg(r.d33);
+    el.cmp33Net.textContent = wonNeg(r.grossMonth - r.d33);
+    el.cmpInsDeduct.textContent = '−' + wonNeg(r.dIns);
+    el.cmpInsNet.textContent = wonNeg(r.grossMonth - r.dIns);
+
+    el.insSub.textContent = r.insStatus === 'full'
+      ? '근로자 부담 ' + pc(rate.insTotal)
+      : r.insStatus === 'check' ? '가입 여부 확인 필요' : '월 60시간 미만 · 가입 제외';
+
+    Array.prototype.forEach.call(document.querySelectorAll('.cmprow'), function (row) {
+      row.classList.toggle('on', row.getAttribute('data-cmp') === deduct);
     });
-  });
 
-  el.hourly.addEventListener('input', formatWage);
+    var diff = r.dIns - r.d33;
+    if (r.grossMonth <= 0) {
+      el.cmpNote.textContent = '시급과 근무시간을 입력하면 3.3%와 4대보험 실수령액을 비교해 드립니다.';
+    } else if (r.insStatus === 'none') {
+      el.cmpNote.innerHTML = '4주 평균 <b>' + hrs(W) + '시간</b>은 월 60시간 미만이라 국민연금·건강보험·고용보험 가입 대상이 아닙니다. ' +
+        '그래서 4대보험 공제를 0원으로 계산했습니다. 산재보험은 전액 사업주 부담입니다. 같은 사업에서 3개월 이상 계속 일하면 고용보험은 적용될 수 있습니다.';
+    } else if (r.insStatus === 'check') {
+      el.cmpNote.innerHTML = '주 13.8~15시간 구간은 ‘주 15시간’ 기준과 ‘월 60시간’ 기준의 판정이 갈릴 수 있어 4대보험 공제를 0원으로 두었습니다. ' +
+        '사업장이 4대보험에 가입시켰다면 월 <b>' + wonNeg(r.dInsIfJoined) + '</b>이 공제됩니다. 급여명세서의 4대보험 칸을 확인하세요.';
+    } else {
+      el.cmpNote.innerHTML = '같은 급여에서 <b>4대보험이 3.3%보다 월 ' + wonNeg(diff) + ' 더 공제</b>됩니다. ' +
+        '실수령액만 보면 3.3%가 유리하지만, 4대보험은 건강보험·실업급여·퇴직금(1년 이상)·국민연금 적립이 함께 따라옵니다.';
+    }
 
+    /* 가정 */
+    var items = [];
+    items.push('<li>주 40시간을 일하는 <b>통상근로자가 있는 사업장</b>을 기준으로 했습니다. 통상근로자가 주 40시간 미만이면 주휴 인정시간이 달라집니다.</li>');
+    if (mode === 'avg4') {
+      items.push('<li>4주 합계 ' + hrs(num(el.total4, 0)) + '시간을 4로 나눈 <b>' + hrs(W) + '시간</b>으로 주 15시간을 판정했습니다. 주휴수당은 그 주의 소정근로시간 기준이라 주마다 금액이 다를 수 있습니다.</li>');
+    } else {
+      items.push('<li>입력한 1주 근무시간을 <b>4주 평균으로 가정</b>했습니다. 격주·스케줄제처럼 주마다 다르면 ‘4주 합계’로 넣어 주세요.</li>');
+    }
+    items.push(r.absence
+      ? '<li class="need">결근이 있는 주로 보고 주휴수당을 0원으로 계산했습니다.</li>'
+      : '<li>이번 주는 개근한 것으로 보고 주휴수당을 계산했습니다.</li>');
+    items.push(r.over5
+      ? '<li>5인 이상 사업장으로 보고 야간가산 0.5배를 넣었습니다.</li>'
+      : '<li>5인 미만 사업장으로 보고 야간·연장·휴일 가산을 뺐습니다.</li>');
+    if (r.insStatus === 'full') {
+      items.push('<li>4대보험은 근로자 부담 ' + pc(rate.insTotal) + '만 넣었습니다. 국민연금 기준소득월액 하한, 건강보험 보수월액 하한이 적용되면 실제 공제액이 조금 달라질 수 있습니다.</li>');
+    } else if (r.insStatus === 'check') {
+      items.push('<li class="need">주 13.8~15시간이라 4대보험 가입 여부를 확인해야 합니다. 가입되었다면 월 ' + wonNeg(r.dInsIfJoined) + '이 공제됩니다.</li>');
+    } else {
+      items.push('<li>주 15시간(월 60시간) 미만이라 4대보험 공제를 0원으로 계산했습니다. 3개월 이상 계속 근로하면 고용보험이 적용될 수 있습니다.</li>');
+    }
+    items.push('<li>근로소득세·지방소득세와 연장·휴일근로 가산은 넣지 않았습니다. 급여명세서와 다를 수 있습니다.</li>');
+    items.push('<li>월 환산은 4.345주(208.56시간) 기준입니다. 최저임금 고시 월 환산액은 209시간 기준이라 주 40시간이면 약 4,541원 차이가 납니다.</li>');
+    if (rate.status === 'provisional') {
+      items.push('<li class="need">' + rate.year + '년 요율 중 일부는 확정 전 값입니다. ' + rate.note + '</li>');
+    }
+    if (rate.beyond) {
+      items.push('<li class="need">' + rate.year + '년 이후 기준값이 아직 없어 마지막 기준표로 계산했습니다.</li>');
+    }
+    if (r.nightWasClamped) {
+      items.push('<li class="need">야간 시간이 주 근무시간보다 커서 주 근무시간까지만 반영했습니다.</li>');
+    }
+    el.assumeList.innerHTML = items.join('');
+
+    return r;
+  }
+
+  function deductLabel() {
+    return deduct === 'tax33' ? '3.3% 원천징수' : deduct === 'ins4' ? '4대보험' : '공제 없음';
+  }
+
+  /* 이벤트 */
+  el.hourly.addEventListener('input', function () { wageTouched = true; formatWage(); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (b) {
     b.addEventListener('click', function () {
       var next = b.getAttribute('data-mode');
       if (next === mode) return;
-      /* 값 이어받기 */
-      if (next === 'week') {
-        el.weekHours.value = Math.round(num(el.dayHours, 0) * num(el.days, 0) * 10) / 10;
-      } else {
-        var wh = num(el.weekHours, 0);
-        var days = Math.max(1, Math.min(7, Math.round(num(el.days, 5)) || 5));
-        el.days.value = days;
-        el.dayHours.value = Math.round((wh / days) * 10) / 10;
-      }
       mode = next;
       Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (x) {
         x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
       });
       document.getElementById('pane-days').classList.toggle('on', mode === 'days');
       document.getElementById('pane-week').classList.toggle('on', mode === 'week');
+      document.getElementById('pane-avg4').classList.toggle('on', mode === 'avg4');
       render();
     });
   });
-
   Array.prototype.forEach.call(document.querySelectorAll('[data-deduct]'), function (b) {
     b.addEventListener('click', function () {
       deduct = b.getAttribute('data-deduct');
@@ -808,24 +990,40 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
       render();
     });
   });
-
-  /* live recalculation */
-  ['hourly','dayHours','days','weekHours','night'].forEach(function (id) {
-    el[id].addEventListener('input', render);
-    el[id].addEventListener('change', function () {
-      if (id === 'hourly' && num(el.hourly, 0) <= 0) setWage(HOURLY_DEFAULT);
-      if (id === 'days') el.days.value = Math.min(7, Math.max(0, Math.round(num(el.days, 0))));
+  Array.prototype.forEach.call(document.querySelectorAll('[data-size]'), function (b) {
+    b.addEventListener('click', function () {
+      size = b.getAttribute('data-size');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-size]'), function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-absence]'), function (b) {
+    b.addEventListener('click', function () {
+      absence = b.getAttribute('data-absence');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-absence]'), function (x) {
+        x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
+      });
       render();
     });
   });
 
+  ['hourly','dayHours','days','weekHours','total4','night'].forEach(function (id) {
+    el[id].addEventListener('input', render);
+    el[id].addEventListener('change', function () {
+      if (id === 'days') el.days.value = Math.min(7, Math.max(0, Math.round(num(el.days, 0))));
+      render();
+    });
+  });
+  el.baseDate.addEventListener('change', function () { render(); });
+
   el.hourly.addEventListener('blur', function () {
-    var v = num(el.hourly, HOURLY_DEFAULT);
+    var v = num(el.hourly, currentRate().minWage);
     setWage(Math.max(1, Math.round(v)));
     render();
   });
 
-  /* calculate button */
   el.calcBtn.addEventListener('click', function () {
     render();
     var box = document.getElementById('results');
@@ -843,7 +1041,9 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
     }
   });
 
-  /* 첫 계산 */
+  /* 첫 계산 — 기준일은 한국시간 오늘 */
+  el.baseDate.value = C.todayKST();
+  buildWageChips();
   render();
 })();
 </script>
