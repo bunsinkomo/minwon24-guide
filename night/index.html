@@ -313,6 +313,36 @@
   }
   .back-home:hover { color: var(--text); background: var(--card-2); }
 
+  /* 결과 화면 · 자취 살림 추천 (자연 내부 링크) */
+  .deals-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    background: linear-gradient(180deg, #1a2233, #141a26);
+    border: 1px solid #2b3a55;
+    border-radius: 14px;
+    text-align: left;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .deals-cta:hover { border-color: var(--accent-2); background: #1b2434; }
+  .deals-cta:active { transform: scale(0.99); }
+  .deals-cta-ico {
+    flex: none;
+    width: 34px; height: 34px;
+    display: grid; place-items: center;
+    font-size: 17px;
+    background: rgba(59, 130, 246, 0.18);
+    border-radius: 10px;
+  }
+  .deals-cta-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .deals-cta-title { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.35; }
+  .deals-cta-sub { font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+  .deals-cta-arrow { flex: none; font-size: 15px; font-weight: 800; color: var(--accent-2); }
+
   /* 게임 소개·FAQ (심사용 본문) */
   .intro { text-align: left; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
   .intro h2 { font-size: 15px; font-weight: 800; margin: 18px 0 8px; color: var(--text); letter-spacing: -0.01em; }
@@ -492,6 +522,14 @@
       <button id="btn-copy-text" class="btn btn-secondary" type="button">📋 결과 복사</button>
     </div>
     <button id="btn-restart" class="btn btn-secondary" type="button">🔁 다시 출발하기</button>
+    <a class="deals-cta" href="/deals/">
+      <span class="deals-cta-ico" aria-hidden="true">🛒</span>
+      <span class="deals-cta-body">
+        <span class="deals-cta-title">오늘의 자취방 꿀템 20종 보기</span>
+        <span class="deals-cta-sub">겨울 살림부터 대용량 간식까지 · 쿠팡 파트너스 링크</span>
+      </span>
+      <span class="deals-cta-arrow" aria-hidden="true">→</span>
+    </a>
     <a class="back-home" href="/" style="margin-top:12px;">다른 게임·도구 보러 가기 →</a>
 
     <div id="save-toast" class="toast hidden"></div>

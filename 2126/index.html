@@ -324,6 +324,12 @@ button{font-family:inherit}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.primary:hover{filter:brightness(1.06)}
 .note{font-size:11px;color:var(--ink3);margin:0 0 22px;min-height:15px}
+/* 생애 리포트 하단 · 자취 살림 추천 (자연 내부 링크) */
+.end-deals{display:block;margin:0 0 10px;padding:13px 15px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;transition:.15s}
+.end-deals:hover{background:var(--paper2)}
+.end-deals .ed-k{display:block;font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:5px}
+.end-deals .ed-t{display:block;font-family:Hahmlet,Georgia,serif;font-size:15.5px;font-weight:600;line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+.end-deals .ed-s{display:block;margin-top:4px;font-size:11px;line-height:1.5;color:var(--ink3)}
 .note.ok{color:var(--cool)}
 .cardtitle{font-family:Hahmlet,Georgia,serif;font-size:14.5px;margin:0 0 10px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .cardtitle span{font-family:Pretendard,sans-serif;font-size:10.5px;color:var(--ink3);font-weight:400}
@@ -536,6 +542,11 @@ button{font-family:inherit}
           <button class="btn" id="btnAgain"><span data-k="again"></span></button>
           <button class="btn" id="btnArchive"><span data-k="toArchive"></span></button>
         </div>
+        <a class="end-deals" href="/deals/">
+          <span class="ed-k" data-k="dealsKick"></span>
+          <span class="ed-t" data-k="dealsCta"></span>
+          <span class="ed-s" data-k="dealsSub"></span>
+        </a>
         <p class="note" id="endNote"></p>
         <div class="cardpreview" id="cardPreview" hidden></div>
         <div class="copybox" id="copyBox" hidden><textarea id="copyArea" readonly></textarea></div>
@@ -613,6 +624,7 @@ ko:{
   endEyebrow:'생애 리포트',
   saveCard:'결과 카드 저장', copyText:'텍스트 복사', again:'다시 태어나기', toArchive:'기록관 보기',
   timelineHead:'100년의 기록', planetHead:'당신이 살아낸 지구',
+  dealsKick:'생활 살림', dealsCta:'자취방 겨울 살림·간식 20종 보기 →', dealsSub:'쿠팡 판매가로 100g·1개당 단가까지 정리한 목록 · 쿠팡 파트너스 링크',
   matesEndHead:'동기 3명의 결말', compareHead:'실제 전망과 비교', sourcesHead:'지표 출처',
   health:'건강', happy:'행복', adapt:'적응력', relation:'관계',
   tempLabel:'지구 평균기온', autoLabel:'AI 자동화율', qpEarth:'지구', qpAI:'AI',
@@ -664,6 +676,7 @@ en:{
   endEyebrow:'Life report',
   saveCard:'Save result card', copyText:'Copy text', again:'Be born again', toArchive:'Open archive',
   timelineHead:'A hundred years', planetHead:'The Earth you lived through',
+  dealsKick:'Home essentials', dealsCta:'20 winter picks for a one-room flat →', dealsSub:'Prices from Coupang, sorted per 100g and per unit · Coupang Partners link',
   matesEndHead:'How the other three ended', compareHead:'Against real projections', sourcesHead:'Sources',
   health:'Health', happy:'Happiness', adapt:'Adaptability', relation:'Bonds',
   tempLabel:'Global temperature', autoLabel:'AI automation', qpEarth:'Earth', qpAI:'AI',

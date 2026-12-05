@@ -563,6 +563,18 @@ textarea#shareText{
 .report-actions .btn-ghost{justify-content:center;padding:14px 8px;font-size:13.5px}
 .report-note{font-size:11px;line-height:1.7;color:var(--muted);margin:18px 0 0;text-align:center}
 .report-note b{color:var(--ink-soft)}
+/* 리포트 하단 · 자취 살림 추천 (자연 내부 링크) */
+.report-deals{
+  display:block;margin-top:14px;padding:14px 16px;text-decoration:none;color:var(--ink);
+  background:var(--surface-2);border:1px solid var(--line-2);border-left:3px solid var(--accent);
+  border-radius:0 12px 12px 0;transition:.18s;
+}
+.report-deals:hover{background:var(--surface-3)}
+.report-deals .rd-k{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:5px}
+.report-deals .rd-t{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-family:var(--serif);font-size:15px;font-weight:600;line-height:1.4;letter-spacing:-.01em;word-break:keep-all}
+.report-deals .rd-t .arrow{flex:none;font-family:var(--sans);font-weight:600;color:var(--accent);transition:transform .2s}
+.report-deals:hover .rd-t .arrow{transform:translateX(3px)}
+.report-deals .rd-s{display:block;margin-top:4px;font-size:11px;line-height:1.5;color:var(--muted)}
 
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
@@ -2900,6 +2912,11 @@ function renderReport(rec, isNew){
       <button class="btn-ghost" type="button" id="actAgain">다시 태어나기</button>
       <button class="btn-ghost" type="button" id="actHome">처음으로</button>
     </div>
+    <a class="report-deals" href="/deals/">
+      <span class="rd-k">생활 살림</span>
+      <span class="rd-t">자취방 겨울 살림·간식 20종 보기 <span class="arrow" aria-hidden="true">→</span></span>
+      <span class="rd-s">쿠팡 판매가로 100g·1개당 단가까지 정리한 목록 · 쿠팡 파트너스 링크</span>
+    </a>
     <p class="report-note">${isNew ? '이 삶은 전생 기록에 저장되었습니다. ' : ''}기록은 <b>이 브라우저</b>에만 남습니다. 통계는 하나의 가능성일 뿐, 당신의 실제 삶을 정하지 않습니다.</p>
   `;
 
