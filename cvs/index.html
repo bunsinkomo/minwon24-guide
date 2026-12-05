@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>편의점 마감 60초 — 야간알바 타임어택 미니게임 | bykosh</title>
-<meta name="description" content="마감 1분 전 편의점에 몰려오는 손님을 3방향으로 쳐내는 타임어택 아케이드. 정상 손님은 계산, 진상은 거절, 폐기 도시락은 위로! 콤보를 쌓아 피버 타임을 터뜨리세요.">
+<meta name="description" content="마감 1분 전 몰려오는 손님을 3방향으로 쳐내는 60초 타임어택. 매일 한국시간 자정에 새로 열리는 '오늘의 마감'과 친구 기록 도전에 나서 보세요.">
 <meta name="theme-color" content="#0a0b14">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://bykosh.com/cvs/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bykosh">
 <meta property="og:title" content="편의점 마감 60초 — 야간알바 타임어택">
-<meta property="og:description" content="마감 1분 전, 몰려오는 손님을 순간 판단으로 쳐내는 3방향 아케이드. 콤보 5에서 피버 ×2, 15에서 ×3!">
+<meta property="og:description" content="마감 1분 전, 몰려오는 손님을 순간 판단으로 쳐내는 3방향 아케이드. 매일 새 코스 '오늘의 마감'에서 친구 기록을 깨 보세요. 콤보 5에서 피버 ×2!">
 <meta property="og:url" content="https://bykosh.com/cvs/">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:image" content="https://bykosh.com/cvs/og.png">
@@ -352,19 +352,58 @@
   .r-best .new{color:#c2410c;font-weight:900}
   .r-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
   .r-actions button{
-    font-family:inherit;font-size:13.5px;font-weight:900;border-radius:11px;padding:13px 6px;
-    cursor:pointer;border:0;
+    font-family:inherit;font-size:12.5px;font-weight:900;border-radius:11px;padding:12px 6px;
+    cursor:pointer;border:0;line-height:1.28;word-break:keep-all;
   }
-  .btn-share{background:#22201b;color:#fbf7ec}
-  .btn-share:active{background:#3a362e}
-  .btn-retry{background:#f0e9d8;color:#22201b;box-shadow:inset 0 0 0 1.5px #cfc6b1}
-  .btn-retry:active{background:#e4dbc6}
+  .btn-retry{background:#22201b;color:#fbf7ec}
+  .btn-retry:active{background:#3a362e}
+  .btn-share{background:#f0e9d8;color:#22201b;box-shadow:inset 0 0 0 1.5px #cfc6b1}
+  .btn-share:active{background:#e4dbc6}
+  .share-card{
+    margin:12px 0 0;padding:9px 12px;border-radius:11px;
+    display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 8px;
+    background:#181626;border:1px solid rgba(255,255,255,.16);color:#f3f0e8;
+    font-family:"SF Mono",ui-monospace,Menlo,Consolas,"D2Coding",monospace;
+  }
+  .share-card .sc-date{font-size:9.5px;letter-spacing:.08em;color:#9aa3bd;font-weight:700}
+  .share-card .sc-score{font-size:20px;font-weight:900;letter-spacing:-.02em;color:#7cf7cb;font-variant-numeric:tabular-nums}
+  .share-card .sc-site{font-size:9.5px;color:#9aa3bd;font-weight:700;grid-column:2;grid-row:1 / span 2;text-align:right}
   .r-other{
     display:block;text-align:center;margin-top:13px;font-size:11.5px;font-weight:800;
     color:#6b6455;text-decoration:none;font-family:inherit;
   }
   .r-other:hover{color:#22201b}
   .r-privacy{display:block;text-align:center;margin-top:7px;font-size:10px;color:#98907f;text-decoration:none;font-weight:700}
+
+  /* ---------- 모드 선택 · 친구 기록 배너 ---------- */
+  .modes{
+    display:grid;grid-template-columns:1fr 1fr;gap:5px;
+    width:100%;max-width:330px;margin:13px 0 0;padding:4px;
+    border-radius:14px;background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.09);
+  }
+  .modes button{
+    font-family:inherit;font-size:12.5px;font-weight:900;line-height:1.2;letter-spacing:.01em;
+    color:#a9b2cb;background:transparent;border:0;border-radius:11px;
+    padding:9px 4px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
+  }
+  .modes button.on{background:linear-gradient(180deg,rgba(94,242,192,.22),rgba(34,201,143,.14));color:#ddfff4;box-shadow:inset 0 0 0 1px rgba(94,242,192,.45)}
+  .modes button i{font-style:normal;font-size:10.5px;font-weight:800;color:#7fe6c4}
+  .challenge{
+    width:100%;max-width:330px;margin:13px 0 0;padding:11px 13px;text-align:left;
+    border-radius:14px;background:linear-gradient(135deg,rgba(167,139,250,.17),rgba(94,242,192,.09));
+    border:1px solid rgba(167,139,250,.42);
+    box-shadow:0 12px 28px -22px rgba(167,139,250,1);
+  }
+  .challenge[hidden]{display:none}
+  .challenge .ch-tag{
+    display:inline-block;margin:0 0 5px;padding:2px 8px;border-radius:999px;
+    font-size:9.5px;font-weight:900;letter-spacing:.12em;color:#cbb8ff;background:rgba(167,139,250,.22);
+  }
+  .challenge .ch-main{margin:0;font-size:14px;font-weight:900;color:#fff;line-height:1.4;word-break:keep-all}
+  .challenge .ch-main b{color:#a9f7dc}
+  .challenge .ch-sub{margin:4px 0 0;font-size:11px;font-weight:700;color:#a8b0c9;line-height:1.45;word-break:keep-all}
 
   @media (max-height:680px){
     .scene{padding-top:2%}
@@ -482,12 +521,21 @@
         <span class="t2">60<span class="sec">초</span></span>
       </h1>
       <p class="lead">마감 1분 전, 손님이 몰려온다.<br>순간 판단으로 다 쳐내고 퇴근하세요.</p>
+      <div class="challenge" id="challenge" hidden>
+        <span class="ch-tag" id="chTag">친구 기록 도착</span>
+        <p class="ch-main" id="chMain"></p>
+        <p class="ch-sub" id="chSub"></p>
+      </div>
       <ul class="rules">
         <li class="right"><b>계산 ✅ →</b><span>정상 손님은 오른쪽으로 넘기기</span></li>
         <li class="left"><b>← 🚫 거절</b><span>진상 · 규정 위반은 왼쪽으로</span></li>
         <li class="up"><b>폐기 🍱 ↑</b><span>폐기 임박 상품을 위로 · 시간 +2초</span></li>
       </ul>
       <p class="hint">스와이프 &middot; 하단 버튼 &middot; 키보드 <kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd></p>
+      <div class="modes" id="modes" role="group" aria-label="게임 모드 선택">
+        <button type="button" class="mode" data-mode="normal" aria-pressed="true">자유 도전</button>
+        <button type="button" class="mode" data-mode="daily" aria-pressed="false">오늘의 마감 <i id="modeDate">12/05</i></button>
+      </div>
       <button class="btn-start" id="btnStart" type="button">마감 시작 ▶</button>
       <p class="best" id="bestLine">최고 기록 <b>₩0</b> · 최고 콤보 <b>0</b></p>
       <nav class="foot">
@@ -521,10 +569,16 @@
       </div>
       <div class="r-line"></div>
       <div class="r-best" id="rBest">최고 기록 ₩0 · 콤보 0</div>
-      <div class="r-actions">
-        <button class="btn-share" id="btnShare" type="button">결과 공유</button>
-        <button class="btn-retry" id="btnRetry" type="button">다시 도전</button>
+      <div class="share-card" id="shareCard">
+        <span class="sc-date" id="scDate">2026-12-05</span>
+        <b class="sc-score" id="scScore">₩0</b>
+        <span class="sc-site">bykosh.com/cvs/</span>
       </div>
+      <div class="r-actions">
+        <button class="btn-retry" id="btnRetry" type="button">다시 도전</button>
+        <button class="btn-share" id="btnShare" type="button">친구에게 기록 보내기</button>
+      </div>
+      <a class="r-other" href="/juhyu-calculator/">오늘 일당, 급여 계산기로 시급 환산 →</a>
       <a class="r-other" href="/">다른 게임 보기 →</a>
       <a class="r-privacy" href="/privacy.html">개인정보처리방침</a>
     </div>
@@ -542,12 +596,156 @@
   var clamp = function(v,a,b){ return v<a?a:(v>b?b:v); };
   var rand = function(a,b){ return a + (b-a)*Math.random(); };
   var fmt = function(n){ return Math.round(n).toLocaleString('ko-KR'); };
-  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function shuffle(a, rng){ var r = rng || Math.random; for(var i=a.length-1;i>0;i--){ var j=Math.floor(r()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+
+  /* =========================================================
+     날짜·시드 — 한국시간(KST) 고정, 같은 날짜+버전이면 같은 손님 배열
+     화면 효과용 난수(Math.random)와는 분리된 게임 전용 난수를 씁니다.
+  ========================================================= */
+  var GAME_VER = 1;
+  var SITE_URL = 'https://bykosh.com/cvs/';
+  var SHARE_QUERY = '?utm_source=friend_share&utm_medium=referral&utm_campaign=cvs_daily_launch';
+
+  function pad2(n){ return n < 10 ? '0' + n : '' + n; }
+  function kstDate(d){
+    var t = d || new Date();
+    try{
+      var s = new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit' }).format(t);
+      if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    }catch(e){}
+    t = new Date(t.getTime() + 9 * 3600 * 1000);
+    return t.getUTCFullYear() + '-' + pad2(t.getUTCMonth() + 1) + '-' + pad2(t.getUTCDate());
+  }
+  function kstStamp(d){
+    var t = d || new Date();
+    try{
+      var f = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false });
+      var o = {};
+      f.formatToParts(t).forEach(function(p){ o[p.type] = p.value; });
+      if(o.year && o.minute && o.hour !== undefined){
+        return o.year + '-' + o.month + '-' + o.day + ' ' + (o.hour === '24' ? '00' : o.hour) + ':' + o.minute;
+      }
+    }catch(e){}
+    t = new Date(t.getTime() + 9 * 3600 * 1000);
+    return t.getUTCFullYear() + '-' + pad2(t.getUTCMonth() + 1) + '-' + pad2(t.getUTCDate()) + ' ' + pad2(t.getUTCHours()) + ':' + pad2(t.getUTCMinutes());
+  }
+  function shortDate(s){ return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.slice(5, 7) + '/' + s.slice(8, 10) : ''; }
+  function isRealDate(s){
+    var p = String(s).split('-');
+    if(p.length !== 3) return false;
+    var y = +p[0], m = +p[1], d = +p[2];
+    if(!(y >= 2020 && y <= 2100)) return false;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+  function seedFrom(str){
+    var h = 2166136261;
+    for(var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function makeRng(str){
+    var a = seedFrom(str) >>> 0;
+    return function(){
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function seedKey(dateStr, ver){ return 'bykosh-cvs|v' + ver + '|' + dateStr; }
 
   var store = {
     get: function(k,d){ try{ var v = localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } },
     set: function(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   };
+
+  /* =========================================================
+     계측 — 게임 모드와 유입 경로만 남깁니다. 점수·개인정보는 보내지 않습니다.
+  ========================================================= */
+  function track(name, params){
+    try{ if(typeof window.gtag === 'function') window.gtag('event', name, params || {}); }catch(e){}
+  }
+
+  /* =========================================================
+     친구 도전 링크 — `?`는 UTM, `#d=날짜&s=점수&v=버전`은 브라우저가 읽습니다.
+  ========================================================= */
+  function readHash(){
+    var raw = (location.hash || '').replace(/^#/, '');
+    var out = {};
+    if(!raw) return out;
+    raw.split('&').forEach(function(kv){
+      var i = kv.indexOf('=');
+      if(i < 1) return;
+      var k = kv.slice(0, i), v = kv.slice(i + 1);
+      try{ v = decodeURIComponent(v.replace(/\+/g, ' ')); }catch(e){}
+      out[k] = v;
+    });
+    return out;
+  }
+  function readChallenge(){
+    var ch = { friend:false, status:'none', date:'', score:0, ver:0 };
+    try{
+      if(new URLSearchParams(location.search || '').get('utm_source') === 'friend_share') ch.friend = true;
+    }catch(e){
+      if(/[?&]utm_source=friend_share(&|$)/.test(location.search || '')) ch.friend = true;
+    }
+    var q = readHash();
+    if(!q.d && !q.s && !q.v) return ch;
+    ch.friend = true;
+    var d = q.d || '', s = q.s || '', v = q.v || '';
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d) || !isRealDate(d)){ ch.status = 'bad'; return ch; }
+    if(!/^\d{1,7}$/.test(s)){ ch.status = 'bad'; return ch; }
+    ch.date = d;
+    if(v !== String(GAME_VER)){ ch.status = 'version'; return ch; }
+    var today = kstDate(new Date());
+    if(d === today){ ch.status = 'valid'; ch.score = parseInt(s, 10) || 0; ch.ver = GAME_VER; }
+    else if(d < today){ ch.status = 'stale'; }
+    else { ch.status = 'future'; }
+    return ch;
+  }
+  var CHALLENGE = readChallenge();
+  var ENTRY = CHALLENGE.friend ? 'friend_challenge' : 'direct';
+
+  /* =========================================================
+     한 판의 고정값 — 시작 순간의 KST 날짜·버전·시드를 그 판 내내 유지합니다.
+  ========================================================= */
+  var run = {
+    mode: 'normal',
+    date: '',
+    ver: GAME_VER,
+    rng: null,
+    bag: { normal:[], karen:[], trash:[] },
+    startedAt: null
+  };
+  var mode = 'normal';
+
+  function todayKst(){ return kstDate(new Date()); }
+  function bestOf(m, dateStr){
+    if(m === 'daily'){
+      if(store.get('cvs.daily.date', '') !== dateStr) return { money:0, combo:0, has:false };
+      return {
+        money: parseInt(store.get('cvs.daily.money', '0'), 10) || 0,
+        combo: parseInt(store.get('cvs.daily.combo', '0'), 10) || 0,
+        has: true
+      };
+    }
+    return {
+      money: parseInt(store.get('cvs.bestMoney', '0'), 10) || 0,
+      combo: parseInt(store.get('cvs.bestCombo', '0'), 10) || 0,
+      has: true
+    };
+  }
+  function saveBest(m, dateStr, money, combo){
+    if(m === 'daily'){
+      store.set('cvs.daily.date', dateStr);
+      store.set('cvs.daily.money', String(money));
+      store.set('cvs.daily.combo', String(combo));
+    } else {
+      store.set('cvs.bestMoney', String(money));
+      store.set('cvs.bestCombo', String(combo));
+    }
+  }
 
   /* =========================================================
      사운드 (Web Audio 합성)
@@ -727,7 +925,6 @@
     busy: false
   };
   var cur = null;
-  var bags = { normal:[], karen:[], trash:[] };
   var lastType = '';
   var toastTimer = 0, feverTimer = 0;
 
@@ -955,21 +1152,22 @@
      카드
   ========================================================= */
   function drawText(type){
-    if(!bags[type].length){ bags[type] = shuffle(POOL[type].slice()); }
-    return bags[type].pop();
+    if(!run.bag[type].length){ run.bag[type] = shuffle(POOL[type].slice(), run.rng); }
+    return run.bag[type].pop();
   }
   function pickType(){
+    var rnd = run.rng || Math.random;   // 게임 전용 난수(화면 효과와 분리)
     if(state.answered < 2){
-      return Math.random() < 0.62 ? 'normal' : 'karen';
+      return rnd() < 0.62 ? 'normal' : 'karen';
     }
-    var r = Math.random();
+    var r = rnd();
     var type;
     if(r < 0.12) type = 'trash';
     else if(r < 0.52) type = 'karen';
     else type = 'normal';
     // 같은 유형 3연속 방지 (특히 폐기)
     if(type === lastType){
-      if(type === 'trash') type = Math.random() < 0.5 ? 'normal' : 'karen';
+      if(type === 'trash') type = rnd() < 0.5 ? 'normal' : 'karen';
     }
     return type;
   }
@@ -1151,8 +1349,16 @@
   /* =========================================================
      게임 흐름
   ========================================================= */
-  function startGame(){
+  function startGame(playMode){
     ensureAudio();
+    var now = new Date();
+    run.mode = (playMode === 'daily') ? 'daily' : 'normal';
+    run.date = kstDate(now);              // 게임 시작 순간 날짜를 고정 (자정을 넘겨도 유지)
+    run.ver = GAME_VER;
+    run.startedAt = now;
+    run.rng = makeRng(seedKey(run.date, run.ver));
+    run.bag = { normal:[], karen:[], trash:[] };
+
     state.runId++;
     state.phase = 'play';
     state.running = true;
@@ -1174,10 +1380,18 @@
     feverEl.classList.remove('on');
     frame.classList.remove('fever-hot');
 
+    track('game_start', { game_mode: run.mode, entry: ENTRY });
     updateHud();
     setTimeout(function(){ resizeFx(); }, 0);
-    showToast('마감 1분 전! 손님을 쳐내세요', 1400);
+    showToast(run.mode === 'daily' ? '오늘의 마감 · 같은 코스로 시작' : '마감 1분 전! 손님을 쳐내세요', 1400);
     spawnCard();
+  }
+
+  function rankOf(money){
+    for(var i=0;i<RANKS.length;i++){
+      if(money >= RANKS[i].min) return RANKS[i];
+    }
+    return RANKS[RANKS.length-1];
   }
 
   function endGame(){
@@ -1191,28 +1405,25 @@
     frame.classList.remove('fever-hot');
     updateHud();
 
-    var prevMoney = parseInt(store.get('cvs.bestMoney','0'), 10) || 0;
-    var prevCombo = parseInt(store.get('cvs.bestCombo','0'), 10) || 0;
-    var newMoney = state.money > prevMoney;
-    var newCombo = state.maxCombo > prevCombo;
-    if(newMoney) store.set('cvs.bestMoney', String(state.money));
-    if(newCombo) store.set('cvs.bestCombo', String(state.maxCombo));
+    var prev = bestOf(run.mode, run.date);
+    var newMoney = state.money > prev.money;
+    var newCombo = state.maxCombo > prev.combo;
+    var bestMoney = Math.max(prev.money, state.money);
+    var bestCombo = Math.max(prev.combo, state.maxCombo);
+    if(newMoney || newCombo) saveBest(run.mode, run.date, bestMoney, bestCombo);
 
-    renderReceipt(newMoney, newCombo, Math.max(prevMoney, state.money), Math.max(prevCombo, state.maxCombo));
+    renderReceipt(newMoney, newCombo, bestMoney, bestCombo);
     screenOver.hidden = false;
     frame.classList.add('ui-off');
     SFX.end();
+
+    track('game_complete', { game_mode: run.mode, entry: ENTRY, rank: rankOf(state.money).key });
+    setModeUI(run.mode);
   }
 
   function renderReceipt(newMoney, newCombo, bestMoney, bestCombo){
-    var rank = RANKS[RANKS.length-1];
-    for(var i=0;i<RANKS.length;i++){
-      if(state.money >= RANKS[i].min){ rank = RANKS[i]; break; }
-    }
-    var now = new Date();
-    var pad2 = function(n){ return n<10 ? '0'+n : ''+n; };
-    $('#rDate').textContent = now.getFullYear() + '-' + pad2(now.getMonth()+1) + '-' + pad2(now.getDate()) +
-      ' ' + pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+    var rank = rankOf(state.money);
+    $('#rDate').textContent = kstStamp(run.startedAt) + ' · ' + (run.mode === 'daily' ? '오늘의 마감' : '자유 도전');
 
     $('#rMoney').textContent = '₩' + fmt(state.money);
     $('#rNormal').textContent = state.counts.normal + '명';
@@ -1232,37 +1443,70 @@
     }
     $('#rComment').textContent = comment;
 
-    var bestStr = '최고 기록 ₩' + fmt(bestMoney) + ' · 콤보 ' + bestCombo;
+    var bestStr = (run.mode === 'daily' ? '오늘의 마감 최고 ₩' : '최고 기록 ₩') + fmt(bestMoney) + ' · 콤보 ' + bestCombo;
     if(newMoney) bestStr += '  <span class="new">NEW!</span>';
     $('#rBest').innerHTML = bestStr;
+
+    /* 공유 카드에는 날짜·점수·주소만 (급여계산기 링크는 아래 보조 링크로만) */
+    $('#scDate').textContent = run.date;
+    $('#scScore').textContent = '₩' + fmt(state.money);
   }
 
-  function shareText(){
-    var rank = RANKS[RANKS.length-1];
-    for(var i=0;i<RANKS.length;i++){
-      if(state.money >= RANKS[i].min){ rank = RANKS[i]; break; }
-    }
-    return '🍙 편의점 마감 60초 — 오늘의 일당 ₩' + fmt(state.money) + '\n' +
-      '정상 ' + state.counts.normal + ' · 참교육 ' + state.counts.karen + ' · 폐기 ' + state.counts.trash +
-      ' · 최대 콤보 ' + state.maxCombo + '\n' +
-      'RANK ' + rank.key + ' · ' + rank.label + '\n' +
-      'https://bykosh.com/cvs/';
+  /* ---------------------------------------------------------
+     공유 — 링크는 항상 정식 주소에서 새로 만듭니다(들어온 UTM을 물려주지 않음)
+  --------------------------------------------------------- */
+  function challengeUrl(){
+    return SITE_URL + SHARE_QUERY +
+      '#d=' + encodeURIComponent(run.date) + '&s=' + Math.round(state.money) + '&v=' + run.ver;
   }
-
-  function copyResult(){
-    var text = shareText();
+  function shareBody(){
+    return '🍙 편의점 마감 60초 · ' + (run.mode === 'daily' ? '오늘의 마감' : '자유 도전') + ' ' + shortDate(run.date) + '\n' +
+      '내 일당 ₩' + fmt(state.money) + ' · 최대 콤보 ' + state.maxCombo + '\n' +
+      '같은 조건으로 도전해 보세요!';
+  }
+  function shareDone(){
+    var btn = $('#btnShare');
+    if(!btn) return;
+    btn.textContent = '보냈어요 ✓';
+    setTimeout(function(){ btn.textContent = '친구에게 기록 보내기'; }, 1800);
+  }
+  function copyShare(text){
+    var full = text + '\n' + challengeUrl();
     var done = function(){
-      showToast('결과를 복사했어요! 붙여넣기 하세요', 1500);
-      var btn = $('#btnShare');
-      btn.textContent = '복사 완료 ✓';
-      setTimeout(function(){ btn.textContent = '결과 공유'; }, 1600);
+      track('result_share', { game_mode: run.mode, entry: ENTRY, method: 'copy' });
+      showToast('도전 링크를 복사했어요. 붙여넣기 하세요', 1700);
+      shareDone();
     };
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text, done); });
+      navigator.clipboard.writeText(full).then(done, function(){ fallbackCopy(full, done); });
     } else {
-      fallbackCopy(text, done);
+      fallbackCopy(full, done);
     }
   }
+  function onShare(){
+    var url = challengeUrl();
+    var text = shareBody();
+    if(navigator.share){
+      try{
+        var p = navigator.share({ title:'편의점 마감 60초 — 친구 기록 도전', text: text, url: url });
+        if(p && p.then){
+          p.then(function(){
+            track('result_share', { game_mode: run.mode, entry: ENTRY, method: 'webshare' });
+            shareDone();
+          }, function(err){
+            if(err && err.name === 'AbortError') return;   // 사용자가 닫은 경우는 실패가 아닙니다
+            copyShare(text);
+          });
+        } else {
+          track('result_share', { game_mode: run.mode, entry: ENTRY, method: 'webshare' });
+          shareDone();
+        }
+        return;
+      }catch(e){ /* 공유 불가 → 링크 복사로 */ }
+    }
+    copyShare(text);
+  }
+
   function fallbackCopy(text, cb){
     try{
       var ta = document.createElement('textarea');
@@ -1330,17 +1574,20 @@
 
   window.addEventListener('keydown', function(e){
     var code = e.code, key = e.key;
+    var onButton = !!(e.target && e.target.tagName === 'BUTTON');
     if(state.phase === 'start'){
+      if(onButton) return;   // 버튼 자체가 Enter를 처리합니다
       if(key === 'Enter' || key === ' ' || code === 'Space' || code === 'NumpadEnter'){
         e.preventDefault();
-        startGame();
+        startGame(mode);
       }
       return;
     }
     if(state.phase === 'over'){
+      if(onButton) return;
       if(key === 'Enter' || code === 'Enter' || code === 'NumpadEnter'){
         e.preventDefault();
-        startGame();
+        retryGame();
       }
       return;
     }
@@ -1352,9 +1599,71 @@
     else if(key === 'ArrowUp'){ e.preventDefault(); answer('up'); }
   });
 
-  btnStart.addEventListener('click', function(){ startGame(); });
-  $('#btnRetry').addEventListener('click', function(){ startGame(); });
-  $('#btnShare').addEventListener('click', copyResult);
+  function retryGame(){
+    track('game_retry', { game_mode: run.mode, entry: ENTRY });
+    startGame(run.mode);
+  }
+
+  /* ---------------------------------------------------------
+     시작 화면 — 모드 선택·친구 기록 안내
+  --------------------------------------------------------- */
+  function renderBest(){
+    if(mode === 'daily'){
+      var b = bestOf('daily', todayKst());
+      bestLine.innerHTML = b.has
+        ? '오늘의 마감 최고 <b>₩' + fmt(b.money) + '</b> · 콤보 <b>' + b.combo + '</b>'
+        : '오늘의 마감 · <b>첫 기록에 도전</b>';
+    } else {
+      var n = bestOf('normal', '');
+      bestLine.innerHTML = '최고 기록 <b>₩' + fmt(n.money) + '</b> · 최고 콤보 <b>' + n.combo + '</b>';
+    }
+  }
+  function updateStartLabel(){
+    var label = '마감 시작 ▶';
+    if(CHALLENGE.status === 'valid') label = '같은 조건으로 도전 ▶';
+    else if(mode === 'daily') label = '오늘의 마감 시작 ▶';
+    btnStart.textContent = label;
+  }
+  function setModeUI(m){
+    mode = (m === 'daily') ? 'daily' : 'normal';
+    [].forEach.call(document.querySelectorAll('#modes .mode'), function(b){
+      var on = b.getAttribute('data-mode') === mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderBest();
+    updateStartLabel();
+  }
+  function renderChallenge(){
+    var el = $('#challenge');
+    if(!el) return;
+    if(CHALLENGE.status === 'valid' || CHALLENGE.status === 'stale' || CHALLENGE.status === 'version'){
+      var tag = $('#chTag'), main = $('#chMain'), sub = $('#chSub');
+      if(CHALLENGE.status === 'valid'){
+        tag.textContent = '친구 기록 도착';
+        main.innerHTML = '친구 기록 <b>' + fmt(CHALLENGE.score) + '점</b> · 같은 조건으로 도전';
+        sub.textContent = CHALLENGE.date + ' · 오늘의 마감 · 규칙 v' + GAME_VER;
+      } else if(CHALLENGE.status === 'stale'){
+        tag.textContent = '지난 기록';
+        main.innerHTML = '지난 날짜의 친구 기록이에요';
+        sub.textContent = '오늘의 마감은 매일 새 코스로 열려요. 아래에서 바로 도전해 보세요.';
+      } else {
+        tag.textContent = '규칙 업데이트';
+        main.innerHTML = '친구 기록은 이전 규칙이라 비교할 수 없어요';
+        sub.textContent = '지금은 v' + GAME_VER + ' 규칙이에요. 오늘의 마감으로 새로 도전해 보세요.';
+      }
+      el.hidden = false;
+    } else {
+      el.hidden = true;   // #가 없거나 잘못되어도 조용히 오늘의 일반 챌린지로
+    }
+  }
+
+  btnStart.addEventListener('click', function(){ startGame(mode); });
+  $('#btnRetry').addEventListener('click', retryGame);
+  $('#btnShare').addEventListener('click', onShare);
+  [].forEach.call(document.querySelectorAll('#modes .mode'), function(b){
+    b.addEventListener('click', function(){ setModeUI(b.getAttribute('data-mode')); });
+  });
 
   btnMute.addEventListener('click', function(){
     muted = !muted;
@@ -1399,11 +1708,10 @@
   /* =========================================================
      초기화
   ========================================================= */
-  function updateBestLine(){
-    var bm = parseInt(store.get('cvs.bestMoney','0'),10) || 0;
-    var bc = parseInt(store.get('cvs.bestCombo','0'),10) || 0;
-    bestLine.innerHTML = '최고 기록 <b>₩' + fmt(bm) + '</b> · 최고 콤보 <b>' + bc + '</b>';
-  }
+  var mdEl = $('#modeDate');
+  if(mdEl) mdEl.textContent = shortDate(todayKst());
+  renderChallenge();
+  setModeUI(CHALLENGE.status === 'valid' || CHALLENGE.status === 'stale' || CHALLENGE.status === 'version' ? 'daily' : 'normal');
 
   if(window.ResizeObserver){
     new ResizeObserver(function(){ resizeFx(); }).observe(stage);
@@ -1414,7 +1722,6 @@
 
   resizeFx();
   updateHud();
-  updateBestLine();
   frame.classList.add('ui-off');
   requestAnimationFrame(frameLoop);
 })();
