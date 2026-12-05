@@ -2,7 +2,7 @@
 
 bykosh에서 만들고 운영하는 개인 프로젝트 허브입니다. 게임·생활 도구·디지털 템플릿을 한 도메인에 모았고, GitHub Pages로 호스팅합니다.
 
-무인민원발급기 안내는 충남 15개 시·군과 경기 4개 시(평택·안성·오산·화성) 모두 19개 지역을 다룹니다.
+무인민원발급기 안내는 충남 15개 시·군과 경기 6개 시(평택·안성·오산·화성·수원·용인) 모두 21개 지역을 다룹니다.
 
 - 허브: https://bykosh.com/
 - 밤길 10km: https://bykosh.com/night/
@@ -45,6 +45,8 @@ pyeongtaek/index.html 경기 평택시 24시간 발급기 18곳 (정부24 자료
 anseong/index.html    경기 안성시 24시간 발급기 10대 + 법원 서류 중단 시간
 osan/index.html       경기 오산시 24시간 발급기 13곳 (20곳 중) + 등기부등본 9곳
 hwaseong/index.html   경기 화성시 연중 24시간 발급기 44곳 (98대 중, 4개 구별)
+suwon/index.html      경기 수원시 연중 24시간 발급기 13대 (88대 중) + 등기부등본 7대·전면 무료
+yongin/index.html     경기 용인시 24시간 발급기 9대 + 07:00~23:00 40대·등기부등본 6대
 pickle-room/          내부 작업용 웹 채팅방 (noindex, 허브에 노출하지 않음)
 assets/styles.css     민원24 가이드 공용 스타일
 sitemap.xml, robots.txt, 404.html, CNAME
@@ -72,6 +74,9 @@ sitemap.xml, robots.txt, 404.html, CNAME
 - 안성시청 「무인민원발급기 현황」 https://www.anseong.go.kr/portal/contents.do?mId=0202060100
 - 오산시청 「무인민원발급기 안내」 https://www.osan.go.kr/portal/contents.do?mId=0102010000
 - 화성특례시청 「무인민원발급기」 https://www.hscity.go.kr/www/minwon/minwonGnrlzInfo/mnlssCvplInfo.jsp
+- 수원시청 「무인민원발급기」 https://www.suwon.go.kr/sw-www/www01/www01-04/www01-04-02.jsp
+- 용인시청 「무인민원발급기」 http://yongin.go.kr/home/cvIf/cvIfTotal/cvIfTotal02.jsp
+- 기흥구청 「무인민원발급기안내」 https://www.giheunggu.go.kr/_lmth/02_min/min_0501.asp
 - 화성특례시청 동탄구청 「무인민원발급기」 https://www.hscity.go.kr/dongtan/dtMinwon/dtMwMnlssCvplInfo.jsp
 - 정부24 무인민원발급안내 https://www.gov.kr/new_info/customer/AA090_CM010_No_man_popup.jsp
   (평택시는 시 홈페이지 표를 자동 수집할 수 없어 정부24에 등록된 행정안전부 자료를 기준으로 작성)
@@ -80,6 +85,8 @@ sitemap.xml, robots.txt, 404.html, CNAME
   (청양군은 군 표와 행안부 공공데이터의 면사무소·금융기관 운영시간이 달라 군 표 기준으로 작성, 각 페이지에 차이를 밝힘)
   (오산시는 시 표에 설치장소만 있고 주소가 없어, 주소는 정부24·행안부 무인민원발급기 설치정보와 대조해 적음. 청호휴먼시아아파트는 시 표 24시간·행안부 자료 평일 09:00~18:00으로 달라 각주 처리)
   (화성특례시는 2026년 8월 기준 설치 현황 98대를 그대로 옮겼고, 행안부 공공데이터(91대)와 대수가 달라 각 페이지에 밝힘. 2026년 2월 4개 구청 개청으로 주소에 구가 포함됨)
+  (수원시는 시 표 88대(수정일 2026-12-04)를 기준으로 했고, 행안부 설치정보를 모은 목록(83~85대)과 대수가 달라 각 페이지에 밝힘. 역·터미널 발급기 운영시간은 시 표(05:30~24:00)와 공공데이터(06:00~22:00 등)가 달라 시 표 기준)
+  (용인시는 시 표 59대를 기준으로 했고, 공공데이터 57대와 대수가 달라 각 페이지에 밝힘. 마북동은 시 표 07:00~23:00·기흥구청 페이지 24시간으로 달라 '방문 전 확인'으로 표기. 등기부등본 수수료는 시 표 1,400원·기흥구청 페이지 1,000원)
 
 운영시간·수수료는 변경될 수 있습니다. 각 페이지 하단에 기준일을 표기합니다.
 
