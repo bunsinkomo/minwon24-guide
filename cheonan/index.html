@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>천안시 24시간 무인민원발급기 10개소 위치·운영시간 총정리 (2026) | 민원24 가이드</title>
-<meta name="description" content="충남 천안시에서 365일 24시간 열리는 무인민원발급기 10개소를 정리했습니다. 천안시청 외부, 서북구청, 백석동, 신안동, 신방동, 시외버스터미널, 순천향대·단국대병원·천안의료원 위치와 수수료, 법원 서류 중단 시간까지.">
+<title>천안 무인민원발급기 | 24시간·주말 운영과 가족관계 서류 안내 (2026) | 민원24 가이드</title>
+<meta name="description" content="충남 천안시 무인민원발급기를 24시간·주말·가족관계 서류 조건으로 찾아보세요. 24시간 운영 10개소(동남구청·신안동·신방동 2호기·시외버스터미널·대학병원 3곳·시청 외부·서북구청·백석동 외부)와 주말에 여는 도서관·농협·마트 발급기, 가족관계 서류 발급이 원문에 확인된 곳과 방문 전 확인이 필요한 곳을 구분해 정리했습니다. 공식 출처와 확인일까지.">
 <link rel="canonical" href="https://bykosh.com/cheonan/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="article">
-<meta property="og:title" content="천안시 24시간 무인민원발급기 10개소 위치·운영시간 총정리">
-<meta property="og:description" content="천안시청 외부, 서북구청, 백석동, 신안동, 시외버스터미널, 대학병원 3곳까지 — 천안에서 밤에도 열리는 발급기 10개소 정리.">
+<meta property="og:title" content="천안 무인민원발급기 | 24시간·주말 운영과 가족관계 서류 안내">
+<meta property="og:description" content="24시간·주말·가족관계 서류 조건으로 천안시 발급기를 찾아보세요. 24시간 10개소와 주말에 여는 곳, 서류 발급이 확인된 곳과 확인이 필요한 곳을 구분했습니다.">
 <meta property="og:url" content="https://bykosh.com/cheonan/">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#0b4f6c">
@@ -57,7 +57,7 @@
           "name": "새벽에 천안에서 가족관계증명서를 뗄 수 있는 곳은?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "동남구청, 신안동행정복지센터, 신방동행정복지센터 2호기, 천안시청 외부, 서북구청, 백석동행정복지센터 외부가 24시간이며 가족관계 서류 발급이 가능합니다. 다만 목요일 21시부터 익일 6시까지는 법원 시스템 점검으로 발급이 중단됩니다."
+            "text": "천안시청 원문의 비고에 가족관계 서류 발급이 가능하다고 명시된 24시간 발급기는 동남구청 1곳입니다. 천안시청 내부·청룡동행정복지센터·두정도서관은 가족관계가 가능하다고 적혀 있지만 24시간은 아닙니다. 나머지 24시간 발급기는 원문에 서류 발급 여부가 없어 방문 전 확인이 필요합니다. 또 목요일 21시부터 익일 6시까지는 법원 시스템 점검으로 발급이 중단됩니다."
           }
         }
       ]
@@ -69,6 +69,62 @@
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
 <script src="/ga.js"></script>
+<style>
+/* 천안 발급기 빠른 찾기 (D5) */
+.finder{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 16px 18px;margin:0 0 14px}
+.finder-label{display:block;font-weight:800;font-size:.95rem;margin-bottom:2px}
+.finder-label .small{font-weight:600}
+.finder-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 10px}
+.fchip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-size:.92rem;font-weight:700;color:var(--ink-soft);cursor:pointer;background:#fff;user-select:none}
+.fchip:hover{background:#f2f7fa}
+.fchip input{width:17px;height:17px;accent-color:var(--brand);margin:0;flex:none}
+.fchip:has(input:checked){border-color:var(--brand);background:#eaf3f8;color:var(--brand)}
+.freset{border:0;background:none;color:var(--ink-soft);font:inherit;font-size:.86rem;font-weight:700;text-decoration:underline;cursor:pointer;padding:9px 6px}
+.finder-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0}
+.finder-legend .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+.finder-legend .dot.yes{background:#0f766e}
+.finder-legend .dot.unknown{background:#c98a12}
+.finder-legend .dot.no{background:#b42318}
+.finder-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:16px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.finder-head strong{font-size:1.05rem}
+.fcards{display:grid;gap:12px}
+.fcard{border:1px solid var(--line);border-radius:14px;padding:14px 15px;background:#fff}
+.fcard-top{display:flex;align-items:flex-start;gap:8px;margin-bottom:8px}
+.fcard-top h3{margin:0;font-size:1rem;line-height:1.4;flex:1;min-width:0}
+.fcard-top .farea{display:inline-block;font-size:.76rem;font-weight:700;color:var(--ink-soft);background:#eef1f5;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.fcard-badges{display:flex;flex-wrap:wrap;gap:4px;flex:none}
+.fcard-badges .badge{font-size:.75rem}
+.flabel{display:inline-block;font-size:.74rem;font-weight:800;color:var(--badge-ink);background:var(--badge);border-radius:5px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+.fcard-loc{font-size:.92rem;color:var(--ink);margin:0 0 8px;line-height:1.55}
+.fcard-loc .addr{font-weight:700}
+.fcard-map{margin:0 0 8px}
+.fmap{display:inline-flex;align-items:center;gap:5px;font-size:.86rem;font-weight:700;border:1px solid var(--line);border-radius:9px;padding:6px 11px;color:var(--brand);background:#fbfdff}
+.fmap:hover{background:#eef5fa;text-decoration:none}
+.fcard-src{font-size:.8rem;color:var(--ink-soft);line-height:1.55;margin:0 0 6px}
+.fcard-src a{color:var(--ink-soft);text-decoration:underline}
+.fcard-cond{list-style:none;display:flex;flex-wrap:wrap;gap:4px 6px;margin:8px 0 0;padding:0}
+.fcard-cond li{font-size:.79rem;font-weight:700;border-radius:999px;padding:3px 9px;margin:0}
+.fcard-cond li.yes{background:#e6f6f2;color:#0b6b5f}
+.fcard-cond li.no{background:#fff4f2;color:#b42318}
+.fcard-cond li.unknown{background:#fdf1e3;color:#8a5809}
+.fcard-note{font-size:.8rem;color:var(--ink-soft);margin:8px 0 0;line-height:1.55}
+.fmore{margin:12px 0 0}
+.fmore[hidden]{display:none}
+.fempty{margin:10px 0 0;padding:14px 15px;border-radius:12px;background:#fdf1e3;color:#8a5809;font-size:.9rem;font-weight:700}
+.fcheck{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.fcheck h3{margin:0 0 4px;font-size:1rem}
+.fcheck-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.fcheck-list li{border:1px solid #f3e2c4;background:#fffdf8;border-radius:12px;padding:10px 12px;margin:0}
+.fcheck-list .fcn{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:.9rem;font-weight:800;margin:0 0 2px}
+.fcheck-list .fcl{font-size:.8rem;color:var(--ink-soft);margin:0;line-height:1.5}
+.fcheck-list .fcr{font-size:.79rem;color:#8a5809;font-weight:700;margin:4px 0 0}
+.fcheck-more{margin:10px 0 0;font-size:.86rem;font-weight:700;border:0;background:none;color:var(--brand);text-decoration:underline;font-family:inherit;cursor:pointer;padding:0}
+@media (max-width:600px){
+  .finder{padding:14px 13px 16px}
+  .fchip{padding:8px 12px;font-size:.88rem}
+  .fcard{padding:13px 12px}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 바로가기</a>
@@ -115,7 +171,8 @@
     <h1>천안에서 밤에 열리는<br>무인민원발급기 10개소</h1>
     <p class="lead">천안시는 연중 운영 발급기 17개소 중 10개소를 24시간으로 운영합니다. 시청 옥외부스, 서북구청, 백석동, 신안동, 시외버스터미널, 그리고 대학병원 3곳까지 — 위치와 발급 가능 서류를 정리했습니다.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="#night">24시간 발급기 10개소</a>
+      <a class="btn btn-primary" href="#finder">24시간·주말·서류로 찾기</a>
+      <a class="btn btn-ghost" href="#night">24시간 발급기 10개소</a>
       <a class="btn btn-ghost" href="#hours">시간제 발급기</a>
       <a class="btn btn-ghost" href="#stop">법원 서류 중단 시간</a>
     </div>
@@ -129,6 +186,7 @@
       <strong>천안시 페이지 목차</strong>
       <ul>
         <li><a href="#summary">한눈에 보기</a></li>
+        <li><a href="#finder">조건으로 빠르게 찾기</a></li>
         <li><a href="#night">24시간 발급기 10개소</a></li>
         <li><a href="#hours">시간제·연중 발급기</a></li>
         <li><a href="#desk">평일 행정복지센터</a></li>
@@ -157,19 +215,57 @@
       <p class="small">참고: 공공데이터포털 설치정보로 집계하면 천안시는 68곳, 그중 24시간은 6곳(2026년 11월 22일 기준)으로 잡힙니다. 시청 안내는 10개소이므로, 야간 방문 전에는 시청 안내를 기준으로 삼고 관리부서에 한 번 확인하는 편이 안전합니다.</p>
     </section>
 
+    <section id="finder">
+      <h2>조건으로 빠르게 찾기 — 24시간 · 주말 · 가족관계 서류</h2>
+      <p class="section-lead">필요한 조건을 고르면, 그 조건이 <strong>천안시청 원문으로 확인된</strong> 발급기만 보여드립니다. 확인되지 않은 곳은 일치 건수에서 빼고 아래 <strong>‘방문 전 확인 필요’</strong>에 이유와 함께 모았습니다. 조건은 모두 만족해야 합니다.</p>
+      <p class="small">천안시청 세부 설치 현황 표는 “비고란에 ‘불가’라고 명시된 서류를 제외하고 모든 서류 발급 가능”이라고 적고, 동시에 “법원서류(등기부등본, 가족관계 관련 서류)는 발급 가능 장소 및 시간 확인 필요”라고 안내합니다. 그래서 <strong>가족관계 서류는 비고에 발급 가능이 명시된 행만 ‘확인됨’</strong>으로 두고, 나머지는 확인 필요로 분리했습니다.</p>
+
+      <div class="finder">
+        <span class="finder-label">조건 선택 <span class="small">(고른 조건을 모두 만족하는 곳)</span></span>
+        <div class="finder-chips">
+          <label class="fchip"><input type="checkbox" id="f24" checked><span>24시간 운영</span></label>
+          <label class="fchip"><input type="checkbox" id="fweekend"><span>주말 운영</span></label>
+          <label class="fchip"><input type="checkbox" id="ffamily"><span>가족관계 서류</span></label>
+          <button type="button" class="freset" id="freset">초기화</button>
+        </div>
+        <p class="finder-legend small">
+          <span><span class="dot yes"></span>확인됨</span>
+          <span><span class="dot unknown"></span>확인 필요</span>
+          <span><span class="dot no"></span>불가</span>
+          <span>‘지금 열림’은 표시하지 않습니다 · 공휴일은 별개입니다</span>
+        </p>
+
+        <div class="finder-head">
+          <strong id="fhead">확인된 일치 66곳</strong>
+          <span class="small" id="fheadsub">3곳 표시</span>
+        </div>
+        <div class="fcards" id="fcards"></div>
+        <p class="fmore"><button type="button" class="btn btn-ghost" id="fmore">66곳 모두 보기</button></p>
+        <p class="fempty" id="fempty" hidden></p>
+
+        <div class="fcheck" id="fcheck" hidden>
+          <h3>방문 전 확인 필요 <span class="badge badge-amber" id="fcheckcount">0곳</span></h3>
+          <p class="small" id="fchecklead">고른 조건 중 확인되지 않은 항목이 있습니다. 일치 건수에는 넣지 않았습니다.</p>
+          <ul class="fcheck-list" id="fchecklist"></ul>
+          <button type="button" class="fcheck-more" id="fcheckmore" hidden>확인 필요 전체 보기</button>
+        </div>
+      </div>
+      <p class="table-note">기준: 천안시청 「무인민원발급기 이용안내」(페이지 최종 수정 2026년 10월 23일)의 설치 현황 요약표·세부 설치 현황 표를 2026년 12월 5일 대조. 주말은 요약표의 ‘연중운영’ 표기와 세부표의 운영일 칸(연중·개원일·개점일·평일)으로 판단했습니다. 운영시간은 기관 사정으로 바뀔 수 있으니 방문 전에 천안시 자치민원과(041-521-3308)로 확인하세요.</p>
+    </section>
+
     <section id="night">
       <h2>365일 24시간 운영 발급기 10개소</h2>
       <p class="section-lead">천안시청 「무인민원발급기 이용안내」의 24시간 운영 목록입니다. 병원 발급기는 '개원일' 기준 24시간이라, 응급실 운영 시간과 함께 움직입니다.</p>
       <div class="table-wrap">
         <table>
-          <caption>천안시 24시간 무인민원발급기</caption>
+          <caption>천안시 24시간 무인민원발급기 (천안시청 원문, 2026-12-05 대조)</caption>
           <thead>
             <tr>
               <th scope="col">권역</th>
               <th scope="col">설치 장소</th>
               <th scope="col">주소</th>
               <th scope="col">운영</th>
-              <th scope="col">비고</th>
+              <th scope="col">서류(비고)</th>
             </tr>
           </thead>
           <tbody>
@@ -178,75 +274,75 @@
               <td><strong>동남구청</strong></td>
               <td>옛시청길 39(대흥동)</td>
               <td class="hours">24시간</td>
-              <td>등기부등본·가족관계 가능</td>
+              <td>등기부등본, 가족관계 발급가능</td>
             </tr>
             <tr>
               <td>동남구</td>
-              <td><strong>신안동행정복지센터</strong> (2대)</td>
+              <td><strong>신안동행정복지센터 (2대)</strong></td>
               <td>신부3길 16-6(신부동)</td>
               <td class="hours">24시간</td>
-              <td>민원실 옆</td>
+              <td>—</td>
             </tr>
             <tr>
               <td>동남구</td>
               <td><strong>신방동행정복지센터 2호기</strong></td>
               <td>천안천변길 129-41(신방동)</td>
               <td class="hours">24시간</td>
-              <td>민원실</td>
+              <td>—</td>
             </tr>
             <tr>
               <td>동남구</td>
               <td><strong>천안시외버스터미널</strong></td>
               <td>만남로 43(신부동)</td>
               <td class="hours">24시간</td>
-              <td>지하 대합실</td>
+              <td>—</td>
             </tr>
             <tr>
               <td>동남구</td>
-              <td>순천향대학교 천안병원</td>
+              <td><strong>순천향대학교 천안병원</strong></td>
               <td>순천향6길 17(봉명동)</td>
               <td class="hours">24시간<br><span class="small">개원일</span></td>
-              <td>신관 1층 응급실 맞은편</td>
+              <td>—</td>
             </tr>
             <tr>
               <td>동남구</td>
-              <td>단국대학교병원</td>
+              <td><strong>단국대학교병원</strong></td>
               <td>망향로 201(안서동)</td>
               <td class="hours">24시간<br><span class="small">개원일</span></td>
-              <td>1층 로비</td>
+              <td>—</td>
             </tr>
             <tr>
               <td>동남구</td>
-              <td>천안의료원</td>
+              <td><strong>천안의료원</strong></td>
               <td>충절로 537(삼룡동)</td>
               <td class="hours">24시간<br><span class="small">개원일</span></td>
-              <td>1층 로비</td>
+              <td>—</td>
             </tr>
             <tr>
               <td>서북구</td>
-              <td><strong>천안시청(불당동) 외부</strong></td>
+              <td><strong>천안시청 외부</strong></td>
               <td>번영로 156(불당동)</td>
               <td class="hours">24시간</td>
-              <td>주출입구 오른쪽 옥외부스</td>
+              <td>—</td>
             </tr>
             <tr>
               <td>서북구</td>
               <td><strong>서북구청</strong></td>
               <td>성거읍 봉주로 75</td>
               <td class="hours">24시간</td>
-              <td>주출입구 앞</td>
+              <td>—</td>
             </tr>
             <tr>
               <td>서북구</td>
               <td><strong>백석동행정복지센터 외부</strong></td>
               <td>번영로 208(백석동)</td>
               <td class="hours">24시간</td>
-              <td>주출입구(입구 복도 내)</td>
+              <td>—</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="table-note">출처: 천안시청 「무인민원발급기 이용안내」(최종 수정 2026년 10월 23일). '개원일'은 병원이 문을 연 날에만 24시간 운영된다는 뜻이며, 발급 가능한 서류는 병원별로 다를 수 있습니다.</p>
+      <p class="table-note">출처: 천안시청 「무인민원발급기 이용안내」(페이지 최종 수정 2026년 10월 23일, 2026년 12월 5일 대조). ‘개원일’은 병원이 문을 연 날에만 24시간 운영된다는 뜻이며, 발급 가능한 서류는 병원별로 다를 수 있습니다. ‘서류(비고)’ 칸이 ‘—’인 곳은 원문 비고에 서류 언급이 없다는 뜻으로, 발급이 안 된다는 뜻이 아닙니다.</p>
 
       <div class="callout">
         <h3>새벽에 가장 현실적인 선택</h3>
@@ -259,7 +355,7 @@
       <p class="section-lead">밤 10시 전후라면 아래 발급기도 선택지가 됩니다. 특히 두정역은 새벽 4시 30분부터 열려 첫차 시간대에 유용합니다.</p>
       <div class="table-wrap">
         <table>
-          <caption>천안시 시간제·연중 운영 발급기</caption>
+          <caption>천안시 연중·시간제 운영 발급기 (24시간 제외)</caption>
           <thead>
             <tr>
               <th scope="col">설치 장소</th>
@@ -269,27 +365,24 @@
             </tr>
           </thead>
           <tbody>
-            <tr><td>두정역 (개찰구 옆)</td><td>두정로 289</td><td class="hours">04:30~24:30</td><td>지하철역</td></tr>
-            <tr><td>양돈농협 차암지점</td><td>3공단6로 58-8(차암동)</td><td class="hours">06:00~24:00</td><td>법원 서류(등기부등본·가족관계) 발급 불가</td></tr>
-            <tr><td>천안농협 쌍용2동지점</td><td>월봉11길 20(쌍용동)</td><td class="hours">07:00~22:00</td><td>365코너</td></tr>
-            <tr><td>천안배농협 성성레이크지점</td><td>성성6로 87(성성동)</td><td class="hours">07:00~23:00</td><td>365코너</td></tr>
-            <tr><td>천안제일신협 불당지점</td><td>불당21로 40(불당동)</td><td class="hours">07:00~23:00</td><td>365코너</td></tr>
-            <tr><td>천안북부신협</td><td>1층 현금인출기 옆</td><td class="hours">07:00~24:00</td><td>설치 현황 요약 기준</td></tr>
-            <tr><td>목천읍 동천안농협</td><td>교천지산길 8(목천읍)</td><td class="hours">07:00~22:00</td><td>현금인출기 옆</td></tr>
-            <tr><td>천안추모공원</td><td>밤나무골길 38(광덕면)</td><td class="hours">07:00~16:00</td><td>연중</td></tr>
-            <tr><td>신방도서관 1층</td><td>통정4로 7(신방동)</td><td class="hours">08:00~22:00</td><td>둘째·넷째 주 월요일 휴무</td></tr>
-            <tr><td>두정도서관 1층</td><td>부성3길 9(두정동)</td><td class="hours">08:00~22:00</td><td>첫째·셋째 주 월요일 휴무, 가족관계 가능</td></tr>
-            <tr><td>충남경제종합지원센터</td><td>광장로 215(불당동)</td><td class="hours">08:00~18:30</td><td>1층 로비</td></tr>
-            <tr><td>천안세무서</td><td>청수14로 80(청당동)</td><td class="hours">08:30~18:30</td><td>민원실 앞·내부 2대</td></tr>
-            <tr><td>천안낙농농협</td><td>각원사길 60(안서동)</td><td class="hours">09:00~16:00</td><td>평일</td></tr>
-            <tr><td>롯데마트 성정점 1층</td><td>성정두정로 1(성정동)</td><td class="hours">10:00~23:00</td><td>개점일</td></tr>
-            <tr><td>이마트 천안서북점 지하 1층</td><td>삼성대로 20(백석동)</td><td class="hours">10:00~22:00</td><td>개점일</td></tr>
-            <tr><td>이마트 천안점 1층</td><td>충무로 187(쌍용동)</td><td class="hours">10:00~22:00</td><td>개점일, 정문 입구</td></tr>
-            <tr><td>갤러리아 센터시티 8층</td><td>공원로 227(불당동)</td><td class="hours">월~목 10:30~20:00<br>금~일 10:30~20:30</td><td>천안시 홍보관 내</td></tr>
+            <tr><td>목천읍 동천안농협</td><td>교천지산길 8(목천읍)</td><td class="hours">07:00~22:00</td><td>요약표의 연중운영 9개소에 포함됩니다.</td></tr>
+            <tr><td>천안추모공원</td><td>밤나무골길 38(광덕면)</td><td class="hours">07:00~16:00</td><td></td></tr>
+            <tr><td>신방도서관</td><td>통정4로 7(신방동)</td><td class="hours">평일 09:00~22:00<br><span class="small">주말 09:00~20:00 (공휴일 09:00~18:00)</span></td><td>도서관 휴관일에는 운영하지 않습니다.</td></tr>
+            <tr><td>두정도서관</td><td>부성3길 9(두정동)</td><td class="hours">평일 09:00~22:00<br><span class="small">주말 09:00~20:00 (공휴일 09:00~18:00)</span></td><td>비고에 “가족관계 발급가능”으로 적힌 곳입니다. 도서관 휴관일에는 운영하지 않습니다.</td></tr>
+            <tr><td>양돈농협 차암지점</td><td>3공단6로 58-8(차암동)</td><td class="hours">06:00~24:00</td><td></td></tr>
+            <tr><td>두정역</td><td>두정로 289</td><td class="hours">04:30~24:30</td><td>첫차 시간대(04:30부터)에 열리는 곳입니다. 원문 세부표의 운영일 칸은 비어 있고 요약표는 연중운영 8개소에 넣고 있습니다.</td></tr>
+            <tr><td>천안배농협 성성레이크지점</td><td>성성6로 87(성성동)</td><td class="hours">07:00~23:00</td><td></td></tr>
+            <tr><td>천안제일신협 불당지점</td><td>불당21로 40(불당동)</td><td class="hours">07:00~23:00</td><td></td></tr>
+            <tr><td>천안농협 쌍용2동지점</td><td>월봉11길 20(쌍용동)</td><td class="hours">07:00~22:00</td><td>비고에 “법원서류 발급불가(등기부등본, 가족관계)”로 적힌 곳입니다.</td></tr>
+            <tr><td>롯데마트 성정점</td><td>성정두정로 1(성정동)</td><td class="hours">10:00~23:00</td><td>마트가 문을 연 날(개점일)에만 운영합니다. 마트가 닫으면 함께 닫힙니다.</td></tr>
+            <tr><td>이마트 천안서북점</td><td>삼성대로 20(백석동)</td><td class="hours">10:00~22:00</td><td>마트가 문을 연 날(개점일)에만 운영합니다.</td></tr>
+            <tr><td>이마트 천안점</td><td>충무로 187(쌍용동)</td><td class="hours">10:00~22:00</td><td>마트가 문을 연 날(개점일)에만 운영합니다.</td></tr>
+            <tr><td>갤러리아 센터시티</td><td>공원로 227(불당동)</td><td class="hours">월~목 10:30~20:00<br><span class="small">금~일 10:30~20:30</span></td><td>백화점 영업일 기준입니다.</td></tr>
+            <tr><td>천안북부신협</td><td>주소 미확인</td><td class="hours">07:00~24:00</td><td>설치 현황 요약표에만 있어 소재지와 운영일이 확인되지 않습니다.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="table-note">출처: 천안시청 「무인민원발급기 이용안내」 세부 설치 현황 및 설치 현황 요약(최종 수정 2026년 10월 23일). 마트·은행·도서관 발급기는 설치 장소가 문을 닫으면 함께 닫힙니다.</p>
+      <p class="table-note">출처: 천안시청 「무인민원발급기 이용안내」 세부 설치 현황 및 설치 현황 요약(페이지 최종 수정 2026년 10월 23일, 2026년 12월 5일 대조). 마트·은행·도서관 발급기는 설치 장소가 문을 닫으면 함께 닫힙니다. 주말 운영 여부는 요약표의 ‘연중운영’ 표기와 세부표의 운영일 칸으로 판단했고, 개원일·개점일만 적힌 곳은 방문 전 확인이 필요합니다.</p>
     </section>
 
     <section id="desk">
@@ -321,31 +414,38 @@
             <tr><td>동남구</td><td>북면행정복지센터</td><td>위례성로 724(북면)</td><td></td></tr>
             <tr><td>동남구</td><td>성남면행정복지센터</td><td>신사대화로 149(성남면)</td><td></td></tr>
             <tr><td>동남구</td><td>동면행정복지센터</td><td>동산1길 15(동면)</td><td></td></tr>
+            <tr><td>동남구</td><td>신방동행정복지센터 1호기</td><td>천안천변길 129-41(신방동)</td><td>같은 주소 2대 중 24시간은 2호기입니다.</td></tr>
             <tr><td>동남구</td><td>청룡동행정복지센터 (3대)</td><td>청수14로 99(청당동)</td><td>가족관계 가능, 등기부등본 불가</td></tr>
             <tr><td>동남구</td><td>차량등록사업소</td><td>천안대로 400(삼룡동)</td><td></td></tr>
             <tr><td>동남구</td><td>법원등기소</td><td>청수14로 77(청당동)</td><td></td></tr>
             <tr><td>동남구</td><td>국민건강보험공단 천안지사</td><td>청수8로 51(청당동)</td><td></td></tr>
-            <tr><td>서북구</td><td>천안시청 내부 (민원실 입구)</td><td>번영로 156(불당동)</td><td>등기부등본·가족관계 가능</td></tr>
+            <tr><td>동남구</td><td>천안세무서 종합민원실 (2대)</td><td>청수14로 80(청당동)</td><td></td></tr>
+            <tr><td>동남구</td><td>천안낙농농협</td><td>각원사길 60(안서동)</td><td>운영 09:00~16:00</td></tr>
+            <tr><td>서북구</td><td>천안시청 내부 (민원실 입구)</td><td>번영로 156(불당동)</td><td>등기부등본, 가족관계 발급가능</td></tr>
             <tr><td>서북구</td><td>천안시청 대법원 통합무인민원발급기</td><td>번영로 156(불당동)</td><td>법인 서류 3종만 발급</td></tr>
             <tr><td>서북구</td><td>성환읍행정복지센터</td><td>성환읍 성환13길 7</td><td></td></tr>
             <tr><td>서북구</td><td>성거읍행정복지센터</td><td>성거읍 봉주로 469</td><td></td></tr>
             <tr><td>서북구</td><td>직산읍행정복지센터</td><td>직산읍 삼은4길 2</td><td></td></tr>
             <tr><td>서북구</td><td>입장면행정복지센터</td><td>입장면 입장로 129</td><td></td></tr>
             <tr><td>서북구</td><td>성정1동행정복지센터</td><td>성정8길 5(성정동)</td><td></td></tr>
-            <tr><td>서북구</td><td>성정2동행정복지센터 (2대)</td><td>서부8길 29(성정동)</td><td></td></tr>
+            <tr><td>서북구</td><td>성정2동행정복지센터 1호기</td><td>서부8길 29(성정동)</td><td></td></tr>
+            <tr><td>서북구</td><td>성정2동행정복지센터 2호기</td><td>서부8길 29(성정동)</td><td></td></tr>
             <tr><td>서북구</td><td>쌍용1동행정복지센터</td><td>미라10길 21(쌍용동)</td><td></td></tr>
             <tr><td>서북구</td><td>쌍용2동행정복지센터</td><td>쌍용14길 70(쌍용동)</td><td></td></tr>
             <tr><td>서북구</td><td>쌍용3동행정복지센터</td><td>월봉로 138(쌍용동)</td><td></td></tr>
-            <tr><td>서북구</td><td>백석동행정복지센터 내부</td><td>번영로 208(백석동)</td><td></td></tr>
-            <tr><td>서북구</td><td>불당1동행정복지센터 (2대)</td><td>봉서산로 64(불당동)</td><td></td></tr>
+            <tr><td>서북구</td><td>백석동행정복지센터 내부</td><td>번영로 208(백석동)</td><td>24시간은 외부 기기입니다.</td></tr>
+            <tr><td>서북구</td><td>불당1동행정복지센터 1호기</td><td>봉서산로 64(불당동)</td><td></td></tr>
+            <tr><td>서북구</td><td>불당1동행정복지센터 2호기</td><td>봉서산로 64(불당동)</td><td></td></tr>
             <tr><td>서북구</td><td>불당2동행정복지센터</td><td>불당25로 182(불당동)</td><td></td></tr>
             <tr><td>서북구</td><td>부성1동행정복지센터</td><td>부대중앙길 51(부대동)</td><td></td></tr>
-            <tr><td>서북구</td><td>부성2동행정복지센터 (2대)</td><td>부성7길 39-5(두정동)</td><td></td></tr>
+            <tr><td>서북구</td><td>부성2동행정복지센터 1호기</td><td>노태산로 133(성성동)</td><td></td></tr>
+            <tr><td>서북구</td><td>부성2동행정복지센터 2호기</td><td>노태산로 133(성성동)</td><td></td></tr>
             <tr><td>서북구</td><td>천안서북경찰서</td><td>번영로 705(업성동)</td><td>별관 민원실</td></tr>
+            <tr><td>서북구</td><td>충남경제종합지원센터</td><td>광장로 215(불당동)</td><td>운영 08:00~18:30, 1층 로비</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="table-note">출처: 천안시청 「무인민원발급기 이용안내」 세부 설치 현황(최종 수정 2026년 10월 23일). 시청 내부와 대법원 통합 발급기는 평일 09:00~18:00에만 열립니다.</p>
+      <p class="table-note">출처: 천안시청 「무인민원발급기 이용안내」 세부 설치 현황(페이지 최종 수정 2026년 10월 23일, 2026년 12월 5일 대조). 시청 내부와 대법원 통합 발급기는 평일 09:00~18:00에만 열립니다. 세부표는 행정복지센터 운영일을 ‘평일 09:00~18:00’ 한 칸으로 묶어 적고 있어, 주말 운영 여부는 기관에 확인하는 편이 안전습니다.</p>
     </section>
 
     <section id="stop">
@@ -415,15 +515,15 @@
       </details>
       <details>
         <summary>새벽에 가족관계증명서를 뗄 수 있나요?</summary>
-        <p>동남구청, 신안동, 신방동 2호기, 시청 외부, 서북구청, 백석동 외부에서 가능합니다. 단 목요일 21시~익일 6시와 일요일 0~2시 등 법원 시스템 점검 시간에는 나오지 않습니다.</p>
+        <p>천안시청 원문 비고에 가족관계 서류 발급이 가능하다고 <strong>명시된 24시간 발급기는 동남구청 1곳</strong>입니다. 신안동·신방동 2호기·시청 외부·서북구청·백석동 외부·대학병원은 24시간이지만 원문 비고에 서류 발급 여부가 없어 방문 전 확인이 필요합니다. 시청 내부·청룡동행정복지센터·두정도서관은 가족관계가 가능하다고 적혀 있으나 평일이나 도서관 운영시간에만 엽니다. 또 목요일 21시~익일 6시, 일요일 0~2시 등 법원 시스템 점검 시간에는 나오지 않습니다.</p>
       </details>
       <details>
         <summary>두정역 발급기는 몇 시까지인가요?</summary>
         <p>04:30~24:30입니다. 막차 이후에는 이용할 수 없으니, 자정을 넘길 것 같으면 시청 외부나 서북구청 같은 24시간 발급기로 가는 편이 안전합니다.</p>
       </details>
       <details>
-        <summary>주말에 동 행정복지센터 발급기를 쓸 수 있나요?</summary>
-        <p>대부분 평일 09:00~18:00만 운영합니다. 주말에는 24시간 발급기나 농협 365코너, 도서관 발급기를 이용하세요.</p>
+        <summary>주말(토·일)에 쓸 수 있는 발급기는 어디인가요?</summary>
+        <p>요약표에서 ‘연중운영’으로 묶인 곳과 24시간 발급기는 주말·공휴일에도 문을 엽니다. 24시간 10개소를 비롯해 목천읍 동천안농협(07:00~22:00), 천안추모공원(07:00~16:00), 양돈농협 차암지점(06:00~24:00), 두정역(04:30~24:30) 등이 해당합니다. 신방도서관·두정도서관은 주말 09:00~20:00, 갤러리아 센터시티는 금~일 10:30~20:30입니다. 행정복지센터 발급기와 시청 내부는 평일 09:00~18:00만 운영합니다. 마트·병원 발급기는 개점일·개원일에만 열리므로 방문 전에 확인하세요.</p>
       </details>
     </section>
 
@@ -484,7 +584,7 @@
       <div>
         <h2>민원24 가이드</h2>
         <p>24시간 무인민원발급기와 야간 민원 서류 발급에 관한 실용 안내를 정리합니다.</p>
-        <p class="small">천안시 내용은 천안시청 「무인민원발급기 이용안내」(최종 수정 2026년 10월 23일)를 원문으로 확인해 작성했습니다. 최종 확인 2026년 11월 28일.</p>
+        <p class="small">천안시 내용은 천안시청 「무인민원발급기 이용안내」(최종 수정 2026년 10월 23일)를 원문으로 확인해 작성했습니다. 최종 확인 2026년 12월 5일.</p>
         <p class="small"><a href="/minwon24/">민원24 가이드</a> · <a href="/">bykosh.com 홈</a> · <a href="/privacy.html">개인정보처리방침</a></p>
       </div>
       <div>
@@ -498,5 +598,244 @@
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  'use strict';
+
+  var SOURCE_URL = 'https://www.cheonan.go.kr/kor/sub01_01_04.do';
+  var SOURCE_NAME = '천안시청 「무인민원발급기 이용안내」';
+  var CHECKED = '2026년 12월 5일';
+  var SHOW_FIRST = 3;
+
+  /* d24: 24시간 운영, w: 주말 운영, f: 가족관계 서류 — 'yes' | 'no' | 'unknown' */
+  var DEVICES = [
+    { n: "동남구청", a: "동남구", addr: "옛시청길 39(대흥동)", d24: "yes", d24t: "24시간", w: "yes", wt: "주말·공휴일 포함 연중 24시간", f: "yes", note: "세부 설치 현황 표의 비고에 “등기부등본, 가족관계 발급가능”으로 적힌 곳입니다." },
+    { n: "신안동행정복지센터 (2대)", a: "동남구", addr: "신부3길 16-6(신부동)", d24: "yes", d24t: "24시간", w: "yes", wt: "주말·공휴일 포함 연중 24시간", f: "unknown", note: "요약표의 동남구 24시간 7개소에 포함됩니다. 세부표에는 운영일·비고 칸이 비어 있습니다." },
+    { n: "신방동행정복지센터 2호기", a: "동남구", addr: "천안천변길 129-41(신방동)", d24: "yes", d24t: "24시간", w: "yes", wt: "주말·공휴일 포함 연중 24시간", f: "unknown", note: "원문은 신방동 2대를 평일 09:00~18:00 한 행과 연중 24시간 한 행으로 나눠 적었습니다. 24시간은 2호기입니다." },
+    { n: "천안시외버스터미널", a: "동남구", addr: "만남로 43(신부동)", loc: "지하 대합실", d24: "yes", d24t: "24시간", w: "yes", wt: "주말·공휴일 포함 연중 24시간", f: "unknown" },
+    { n: "순천향대학교 천안병원", a: "동남구", addr: "순천향6길 17(봉명동)", loc: "신관 1층 응급실 맞은편(요약표) · 1층 로비(세부표)", d24: "yes", d24t: "개원일 24시간", w: "unknown", wt: "", f: "unknown", note: "병원이 문을 연 날에만 24시간입니다. 두 표의 위치 표기가 조금 달라 방문 전 안내데스크에 확인하는 편이 빠릅니다." },
+    { n: "단국대학교병원", a: "동남구", addr: "망향로 201(안서동)", loc: "1층 로비", d24: "yes", d24t: "개원일 24시간", w: "unknown", wt: "", f: "unknown", note: "병원이 문을 연 날에만 24시간입니다." },
+    { n: "천안의료원", a: "동남구", addr: "충절로 537(삼룡동)", loc: "1층 로비", d24: "yes", d24t: "개원일 24시간", w: "unknown", wt: "", f: "unknown", note: "병원이 문을 연 날에만 24시간입니다." },
+    { n: "천안시청 외부", a: "서북구", addr: "번영로 156(불당동)", loc: "건물 밖 옥외부스", d24: "yes", d24t: "24시간", w: "yes", wt: "주말·공휴일 포함 연중 24시간", f: "unknown", note: "시청에는 발급기가 세 대 있습니다. 24시간은 외부 옥외부스이고, 내부 민원실 입구와 대법원 통합 발급기는 평일만 운영합니다." },
+    { n: "서북구청", a: "서북구", addr: "성거읍 봉주로 75", d24: "yes", d24t: "24시간", w: "yes", wt: "주말·공휴일 포함 연중 24시간", f: "unknown", note: "요약표의 서북구 24시간 3개소에 포함됩니다." },
+    { n: "백석동행정복지센터 외부", a: "서북구", addr: "번영로 208(백석동)", loc: "입구 복도 내(요약표)", d24: "yes", d24t: "24시간", w: "yes", wt: "주말·공휴일 포함 연중 24시간", f: "unknown", note: "센터 내부 발급기는 평일만 운영합니다. 24시간은 외부 기기입니다." },
+
+    { n: "목천읍 동천안농협", a: "동남구", addr: "교천지산길 8(목천읍)", loc: "현금인출기 옆", d24: "no", h: "07:00~22:00", w: "yes", wt: "주말·공휴일 포함 연중 07:00~22:00", f: "unknown", note: "요약표의 연중운영 9개소에 포함됩니다." },
+    { n: "천안추모공원", a: "동남구", addr: "밤나무골길 38(광덕면)", d24: "no", h: "07:00~16:00", w: "yes", wt: "주말·공휴일 포함 연중 07:00~16:00", f: "unknown" },
+    { n: "신방도서관", a: "동남구", addr: "통정4로 7(신방동)", loc: "1층", d24: "no", h: "평일 09:00~22:00", w: "yes", wt: "주말 09:00~20:00 (공휴일 09:00~18:00)", f: "unknown", note: "도서관 휴관일에는 운영하지 않습니다." },
+    { n: "두정도서관", a: "서북구", addr: "부성3길 9(두정동)", loc: "1층", d24: "no", h: "평일 09:00~22:00", w: "yes", wt: "주말 09:00~20:00 (공휴일 09:00~18:00)", f: "yes", note: "비고에 “가족관계 발급가능”으로 적힌 곳입니다. 도서관 휴관일에는 운영하지 않습니다." },
+    { n: "양돈농협 차암지점", a: "서북구", addr: "3공단6로 58-8(차암동)", loc: "1층 현금인출기 옆", d24: "no", h: "06:00~24:00", w: "yes", wt: "주말·공휴일 포함 연중 06:00~24:00", f: "unknown" },
+    { n: "두정역", a: "서북구", addr: "두정로 289", loc: "개찰구 옆", d24: "no", h: "04:30~24:30", w: "yes", wt: "주말·공휴일 포함 연중 04:30~24:30", f: "unknown", note: "첫차 시간대(04:30부터)에 열리는 곳입니다. 원문 세부표의 운영일 칸은 비어 있고 요약표는 연중운영 8개소에 넣고 있습니다." },
+    { n: "천안배농협 성성레이크지점", a: "서북구", addr: "성성6로 87(성성동)", loc: "1층 현금인출기 옆", d24: "no", h: "07:00~23:00", w: "yes", wt: "주말·공휴일 포함 연중 07:00~23:00", f: "unknown" },
+    { n: "천안제일신협 불당지점", a: "서북구", addr: "불당21로 40(불당동)", d24: "no", h: "07:00~23:00", w: "yes", wt: "주말·공휴일 포함 연중 07:00~23:00", f: "unknown" },
+    { n: "천안농협 쌍용2동지점", a: "서북구", addr: "월봉11길 20(쌍용동)", loc: "1층 현금인출기 옆", d24: "no", h: "07:00~22:00", w: "yes", wt: "주말·공휴일 포함 연중 07:00~22:00", f: "no", note: "비고에 “법원서류 발급불가(등기부등본, 가족관계)”로 적힌 곳입니다." },
+    { n: "롯데마트 성정점", a: "서북구", addr: "성정두정로 1(성정동)", loc: "1층", d24: "no", h: "10:00~23:00", w: "unknown", wt: "", f: "unknown", note: "마트가 문을 연 날(개점일)에만 운영합니다. 마트가 닫으면 함께 닫힙니다." },
+    { n: "이마트 천안서북점", a: "서북구", addr: "삼성대로 20(백석동)", loc: "지하 1층", d24: "no", h: "10:00~22:00", w: "unknown", wt: "", f: "unknown", note: "마트가 문을 연 날(개점일)에만 운영합니다." },
+    { n: "이마트 천안점", a: "서북구", addr: "충무로 187(쌍용동)", loc: "정문 1층", d24: "no", h: "10:00~22:00", w: "unknown", wt: "", f: "unknown", note: "마트가 문을 연 날(개점일)에만 운영합니다." },
+    { n: "갤러리아 센터시티", a: "서북구", addr: "공원로 227(불당동)", loc: "8층 천안시 홍보관 내", d24: "no", h: "월~목 10:30~20:00", w: "yes", wt: "금~일 10:30~20:30", f: "unknown", note: "백화점 영업일 기준입니다." },
+    { n: "천안북부신협", a: "서북구", addr: "", loc: "1층 현금인출기 옆", d24: "no", h: "07:00~24:00", w: "unknown", wt: "", f: "unknown", note: "설치 현황 요약표에만 있어 소재지와 운영일이 확인되지 않습니다." },
+
+    { n: "목천읍행정복지센터", a: "동남구", addr: "서리1길 41-7(목천읍)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "풍세면행정복지센터", a: "동남구", addr: "상정1길 3(풍세면)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "광덕면행정복지센터", a: "동남구", addr: "신흥리3길 33(광덕면)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "수신면행정복지센터", a: "동남구", addr: "수신로 431(수신면)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "병천면행정복지센터", a: "동남구", addr: "병천2로 57(병천면)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "중앙동행정복지센터", a: "동남구", addr: "원성천1길 17(영성동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "문성동행정복지센터", a: "동남구", addr: "문화로 15(문화동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "원성1동행정복지센터", a: "동남구", addr: "성황로 125(원성동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "원성2동행정복지센터", a: "동남구", addr: "고재15길 15(원성동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "봉명동행정복지센터", a: "동남구", addr: "봉정로 39(봉명동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "일봉동행정복지센터", a: "동남구", addr: "신용로 48(다가동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "북면행정복지센터", a: "동남구", addr: "위례성로 724(북면)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "성남면행정복지센터", a: "동남구", addr: "신사대화로 149(성남면)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "동면행정복지센터", a: "동남구", addr: "동산1길 15(동면)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "신방동행정복지센터 1호기", a: "동남구", addr: "천안천변길 129-41(신방동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown", note: "같은 주소 2대 중 24시간은 2호기입니다." },
+    { n: "청룡동행정복지센터 (3대)", a: "동남구", addr: "청수14로 99(청당동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "yes", note: "비고에 “가족관계발급가능(등기부등본 발급불가)”으로 적혀 있습니다." },
+    { n: "차량등록사업소", a: "동남구", addr: "천안대로 400(삼룡동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "법원등기소", a: "동남구", addr: "청수14로 77(청당동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "국민건강보험공단 천안지사", a: "동남구", addr: "청수8로 51(청당동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "천안세무서 종합민원실 (2대)", a: "동남구", addr: "청수14로 80(청당동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "천안낙농농협", a: "동남구", addr: "각원사길 60(안서동)", d24: "no", h: "평일 09:00~16:00", w: "no", wt: "", f: "unknown", note: "운영 09:00~16:00" },
+    { n: "천안시청 내부 (민원실 입구)", a: "서북구", addr: "번영로 156(불당동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "yes", note: "비고에 “등기부등본, 가족관계발급가능”으로 적혀 있습니다. 원문 표에서 위 행과 같은 평일 09:00~18:00 칸입니다." },
+    { n: "천안시청 대법원 통합무인민원발급기", a: "서북구", addr: "번영로 156(불당동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "no", note: "비고에 “법인서류 3종만 발급가능(법인인감증명서·법인등기부등본·부동산등기부등본)”으로 적혀 있습니다." },
+    { n: "성환읍행정복지센터", a: "서북구", addr: "성환읍 성환13길 7", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "성거읍행정복지센터", a: "서북구", addr: "성거읍 봉주로 469", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "직산읍행정복지센터", a: "서북구", addr: "직산읍 삼은4길 2", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "입장면행정복지센터", a: "서북구", addr: "입장면 입장로 129", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "성정1동행정복지센터", a: "서북구", addr: "성정8길 5(성정동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "성정2동행정복지센터 1호기", a: "서북구", addr: "서부8길 29(성정동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "성정2동행정복지센터 2호기", a: "서북구", addr: "서부8길 29(성정동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "쌍용1동행정복지센터", a: "서북구", addr: "미라10길 21(쌍용동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "쌍용2동행정복지센터", a: "서북구", addr: "쌍용14길 70(쌍용동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "쌍용3동행정복지센터", a: "서북구", addr: "월봉로 138(쌍용동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "백석동행정복지센터 내부", a: "서북구", addr: "번영로 208(백석동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown", note: "24시간은 외부 기기입니다." },
+    { n: "불당1동행정복지센터 1호기", a: "서북구", addr: "봉서산로 64(불당동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "불당1동행정복지센터 2호기", a: "서북구", addr: "봉서산로 64(불당동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "불당2동행정복지센터", a: "서북구", addr: "불당25로 182(불당동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "부성1동행정복지센터", a: "서북구", addr: "부대중앙길 51(부대동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "부성2동행정복지센터 1호기", a: "서북구", addr: "노태산로 133(성성동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "부성2동행정복지센터 2호기", a: "서북구", addr: "노태산로 133(성성동)", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown" },
+    { n: "천안서북경찰서", a: "서북구", addr: "번영로 705(업성동)", loc: "별관 민원실", d24: "no", h: "평일 09:00~18:00", w: "no", wt: "", f: "unknown", note: "별관 민원실" },
+    { n: "충남경제종합지원센터", a: "서북구", addr: "광장로 215(불당동)", loc: "1층 로비", d24: "no", h: "평일 08:00~18:30", w: "no", wt: "", f: "unknown", note: "평일 08:00~18:30, 1층 로비" },
+  ];
+
+  var KEYS = ['d24', 'w', 'f'];
+  var LABEL = { d24: '24시간', w: '주말', f: '가족관계 서류' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { d24: true, w: false, f: false, expanded: false, checkExpanded: false };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
+  function checkboxes() { return { d24: $('f24'), w: $('fweekend'), f: $('ffamily') }; }
+  function activeKeys() { return KEYS.filter(function (k) { return state[k]; }); }
+
+  function judge(dev, keys) {
+    var unknown = [];
+    for (var i = 0; i < keys.length; i++) {
+      if (dev[keys[i]] === 'no') return { kind: 'no' };
+      if (dev[keys[i]] !== 'yes') unknown.push(keys[i]);
+    }
+    return { kind: unknown.length ? 'check' : 'match', unknown: unknown };
+  }
+
+  function reason(dev, key) {
+    if (key === 'f') {
+      if (/병원/.test(dev.n)) return '병원 발급기는 서류 종류가 병원마다 달라, 원문 비고에 가족관계 발급 여부가 없습니다';
+      if (dev.type === 'spot') return '마트·은행·역 발급기는 원문 비고에 가족관계 발급 여부가 없습니다';
+      return '세부 설치 현황 표의 비고에 가족관계 서류 발급 여부가 없고, 원문은 법원서류는 발급 가능 장소·시간을 확인해야 한다고 안내합니다';
+    }
+    if (key === 'w') {
+      if (/병원/.test(dev.n)) return '병원이 문을 연 날(개원일)에만 24시간이라 주말 운영이 주말 개원 여부에 따라 달라집니다';
+      if (/마트|갤러리아/.test(dev.n)) return '원문에 운영일이 개점일로만 적혀 있어 주말 운영 여부가 확인되지 않습니다';
+      if (dev.n === '천안북부신협') return '설치 현황 요약표에만 있어 운영일이 확인되지 않습니다';
+      return '주말 운영 여부가 원문에 적혀 있지 않습니다';
+    }
+    return '24시간 운영 여부가 확인되지 않았습니다';
+  }
+
+  function condLine(dev, key) {
+    var v = dev[key];
+    if (key === 'd24') {
+      if (v === 'yes') return { cls: 'yes', t: dev.d24t || '24시간 운영' };
+      if (v === 'no') return { cls: 'no', t: dev.h || '24시간 아님' };
+      return { cls: 'unknown', t: '24시간 확인 필요' };
+    }
+    if (key === 'w') {
+      if (v === 'yes') return { cls: 'yes', t: dev.wt || '주말 운영 확인' };
+      if (v === 'no') return { cls: 'no', t: '주말 미운영(평일만)' };
+      return { cls: 'unknown', t: '주말 확인 필요' };
+    }
+    if (v === 'yes') return { cls: 'yes', t: '가족관계 발급' };
+    if (v === 'no') return { cls: 'no', t: '가족관계 미발급' };
+    return { cls: 'unknown', t: '가족관계 확인 필요' };
+  }
+
+  function card(dev) {
+    var q = encodeURIComponent('천안시 ' + (dev.addr || dev.n));
+    var badges = '';
+    if (dev.d24 === 'yes') badges += '<span class="badge">24시간</span>';
+    var cond = KEYS.map(function (k) {
+      var c = condLine(dev, k);
+      return '<li class="' + c.cls + '">' + esc(c.t) + '</li>';
+    }).join('');
+    return '<article class="fcard">'
+      + '<div class="fcard-top"><h3>' + esc(dev.n) + '<span class="farea">' + esc(dev.a) + '</span></h3>'
+      + '<div class="fcard-badges">' + badges + '</div></div>'
+      + '<div class="fcard-loc"><span class="flabel">입구·위치</span><span class="addr">' + esc(dev.addr || '주소 미확인') + '</span>'
+      + (dev.loc ? ' · ' + esc(dev.loc) : '') + '</div>'
+      + '<div class="fcard-map"><a class="fmap" href="https://map.naver.com/p/search/' + q + '" target="_blank" rel="noopener noreferrer nofollow">지도 열기 →</a></div>'
+      + '<div class="fcard-src"><span class="flabel">공식 출처</span><a href="' + SOURCE_URL + '" target="_blank" rel="nofollow noopener">' + SOURCE_NAME + '</a> · 확인일 ' + CHECKED + '</div>'
+      + '<ul class="fcard-cond">' + cond + '</ul>'
+      + (dev.note ? '<p class="fcard-note">' + esc(dev.note) + '</p>' : '')
+      + '</article>';
+  }
+
+  function checkItem(dev, unknown) {
+    var reasons = unknown.map(function (k) { return reason(dev, k); });
+    return '<li><p class="fcn">' + esc(dev.n) + '<span class="badge badge-gray">' + esc(dev.a) + '</span></p>'
+      + '<p class="fcl">' + esc(dev.addr || '주소 미확인') + (dev.loc ? ' · ' + esc(dev.loc) : '') + '</p>'
+      + '<p class="fcr">확인 필요: ' + esc(reasons.join(' / ')) + '</p></li>';
+  }
+
+  function render() {
+    var keys = activeKeys();
+    var matches = [];
+    var checks = [];
+    DEVICES.forEach(function (dev) {
+      var r = keys.length ? judge(dev, keys) : { kind: 'match', unknown: [] };
+      if (r.kind === 'match') matches.push({ dev: dev, unknown: r.unknown });
+      else if (r.kind === 'check') checks.push({ dev: dev, unknown: r.unknown });
+    });
+
+    $('fhead').textContent = keys.length
+      ? '확인된 일치 ' + matches.length + '곳'
+      : '전체 ' + matches.length + '곳 (조건 없음)';
+
+    var shown = state.expanded ? matches.length : Math.min(SHOW_FIRST, matches.length);
+    $('fheadsub').textContent = matches.length ? '확인된 ' + matches.length + '곳 중 ' + shown + '곳 표시' : '';
+    $('fcards').innerHTML = matches.slice(0, shown).map(function (m) { return card(m.dev); }).join('');
+
+    var more = $('fmore');
+    more.hidden = matches.length <= SHOW_FIRST;
+    more.textContent = state.expanded ? '접기' : matches.length + '곳 모두 보기';
+
+    var empty = $('fempty');
+    if (!matches.length) {
+      empty.hidden = false;
+      empty.textContent = keys.length === 1
+        ? '‘' + LABEL[keys[0]] + '’ 조건이 확인된 곳이 없습니다. 조건을 바꾸거나 초기화해 보세요.'
+        : '두 조건이 모두 확인된 곳이 없습니다. 조건을 하나씩 풀어 보세요.';
+    } else {
+      empty.hidden = true;
+    }
+
+    var box = $('fcheck');
+    if (checks.length) {
+      box.hidden = false;
+      $('fcheckcount').textContent = checks.length + '곳';
+      $('fchecklead').textContent = '고른 조건 중 확인되지 않은 항목이 있어 일치 건수에서 뺐습니다. 아래 이유를 보고 방문 전에 확인하세요.';
+      var cshown = state.checkExpanded ? checks.length : Math.min(SHOW_FIRST, checks.length);
+      $('fchecklist').innerHTML = checks.slice(0, cshown).map(function (c) { return checkItem(c.dev, c.unknown); }).join('');
+      var cmore = $('fcheckmore');
+      cmore.hidden = checks.length <= SHOW_FIRST;
+      cmore.textContent = state.checkExpanded ? '접기' : '확인 필요 ' + checks.length + '곳 모두 보기';
+    } else {
+      box.hidden = true;
+    }
+  }
+
+  var boxes = checkboxes();
+  KEYS.forEach(function (k) {
+    boxes[k].addEventListener('change', function () {
+      state[k] = boxes[k].checked;
+      state.expanded = false;
+      state.checkExpanded = false;
+      render();
+    });
+  });
+
+  $('freset').addEventListener('click', function () {
+    KEYS.forEach(function (k) { state[k] = boxes[k].checked = false; });
+    state.expanded = false;
+    state.checkExpanded = false;
+    render();
+  });
+
+  $('fmore').addEventListener('click', function () {
+    state.expanded = !state.expanded;
+    render();
+  });
+  $('fcheckmore').addEventListener('click', function () {
+    state.checkExpanded = !state.checkExpanded;
+    render();
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>
