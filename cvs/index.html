@@ -697,6 +697,7 @@
     if(!/^\d{4}-\d{2}-\d{2}$/.test(d) || !isRealDate(d)){ ch.status = 'bad'; return ch; }
     if(!/^\d{1,7}$/.test(s)){ ch.status = 'bad'; return ch; }
     ch.date = d;
+    if(v === ''){ ch.status = 'bad'; return ch; }   // 버전이 유실되면 비교하지 않고 오늘의 일반 챌린지로
     if(v !== String(GAME_VER)){ ch.status = 'version'; return ch; }
     var today = kstDate(new Date());
     if(d === today){ ch.status = 'valid'; ch.score = parseInt(s, 10) || 0; ch.ver = GAME_VER; }
