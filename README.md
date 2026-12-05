@@ -24,6 +24,7 @@ korea-life/og.png     5천만 분의 1 공유 이미지
 2126/index.html       2126 · AI·기후위기 미래 100년 (단일 파일, 한국어/English)
 2126/og.png           2126 공유 이미지
 juhyu-calculator/     알바 급여·주휴수당 계산기
+juhyu/index.html      /juhyu/ → /juhyu-calculator/ 리디렉션 (noindex)
 minwon24/index.html   무인민원발급기 공통 안내 (수수료·사용법·지문인식·중단시간·FAQ)
 asan/index.html       충남 아산시 24시간 발급기 20대 + 운영시간
 cheonan/index.html    충남 천안시 24시간 발급기 10개소 + 시간제 발급기
