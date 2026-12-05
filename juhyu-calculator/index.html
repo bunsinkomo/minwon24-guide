@@ -744,9 +744,9 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
     el.chipIns.textContent = '4대보험 ' + pc(rate.insTotal);
     el.rbYear.textContent = rate.year + '년 기준' + (rate.status === 'provisional' ? ' · 확정 전' : '');
     var p = rate.insParts;
-    el.insDetail.innerHTML = '4대보험 근로자 부담(' + rate.year + '): 국민연금 ' + pc(p.np) +
-      ' · 건강보험 ' + pc(p.hi) + ' · 장기요양 ' + pc(p.ltc, 4) + '(건강보험료의 ' + (rate.ins.ltc * 100).toFixed(2) + '%)' +
-      ' · 고용보험 ' + pc(p.ei) + ' = <b>' + pct4(rate.insTotal) + '</b>' +
+    el.insDetail.innerHTML = '4대보험 근로자 부담(' + rate.year + '): 국민연금 ' + pct4(p.np) +
+      ' · 건강보험 ' + pct4(p.hi) + ' · 장기요양 ' + pct4(p.ltc) + '(건강보험료의 ' + (rate.ins.ltc * 100).toFixed(2) + '%)' +
+      ' · 고용보험 ' + pct4(p.ei) + ' = <b>' + pct4(rate.insTotal) + '</b>' +
       (rate.status === 'provisional' ? ' <span class="badge-est">일부 확정 전</span>' : '');
     el.baseDateHint.innerHTML = '그 날짜가 속한 해의 최저임금과 4대보험 요율을 적용합니다. 지금은 <b>' + rate.year +
       '년 기준(최저임금 ' + won(rate.minWage) + '원 · 4대보험 ' + pc(rate.insTotal) + ')</b>입니다. 12월분 급여를 1월에 받는다면 12월 31일을 넣으세요.';
