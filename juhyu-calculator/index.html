@@ -213,6 +213,9 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
 .rb-soft{background:rgba(255,255,255,.12);color:#DCE9FF}
 .basis{font-size:11.5px;font-weight:700;color:#DCE9FF;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px;margin:10px 0 0;line-height:1.55}
 .status.warn{background:#FFF7E6;color:#9A5B12}
+.subfield{margin-top:12px;padding:12px 12px 10px;background:#FAFBFC;border-radius:12px}
+.subfield .label{margin-bottom:6px}
+.subfield[hidden]{display:none}
 .assume{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .assume li{font-size:12.5px;color:var(--gray);line-height:1.6;padding-left:18px;position:relative}
 .assume li::before{content:"·";position:absolute;left:5px;font-weight:800;color:var(--blue)}
@@ -333,6 +336,14 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
         <button type="button" data-absence="yes" aria-pressed="false">결근 있음</button>
       </div>
       <div class="hint">결근이 한 번이라도 있으면 그 주 주휴수당은 0원입니다. 지각·조퇴는 개근으로 봅니다. 결근한 주는 실제로 일한 시간을 넣어 주세요.</div>
+      <div class="subfield" id="absenceExtra" hidden>
+        <label class="label" for="contractWeek">결근 전 1주 소정근로시간 <span class="opt">손실액 계산용</span></label>
+        <div class="inputbox">
+          <input id="contractWeek" type="number" inputmode="decimal" min="0" max="168" step="0.5" value="20">
+          <span class="unit">시간</span>
+        </div>
+        <div class="hint">결근하지 않았다면 받았을 주휴수당을 계산할 때만 씁니다. 위 근무시간은 실제로 일한 시간으로 두고, 이 칸에는 계약한 시간을 넣으세요.</div>
+      </div>
     </div>
 
     <div class="field">
@@ -525,7 +536,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
             <tr><td>국민연금(근로자)</td><td class="num">4.75%</td><td class="num">5.0%</td></tr>
             <tr><td>건강보험(근로자)</td><td class="num">3.595%</td><td class="num">3.595%</td></tr>
             <tr><td>장기요양(근로자)</td><td class="num">0.4724%</td><td class="num">0.4997%</td></tr>
-            <tr><td>고용보험(근로자)</td><td class="num">0.9%</td><td class="num">1.0% (확정 전)</td></tr>
+            <tr><td>고용보험(근로자)</td><td class="num">0.9%</td><td class="num">0.9% (인상안 1.0%·확정 전)</td></tr>
             <tr><td>근로자 부담 합계</td><td class="num">9.7174%</td><td class="num">9.9947%~10.0947%</td></tr>
             <tr><td>세전 월급(주 20시간)</td><td class="num">1,076,170원</td><td class="num">1,115,796원</td></tr>
             <tr><td>4대보험 공제</td><td class="num">104,576원</td><td class="num">111,520원</td></tr>
@@ -533,7 +544,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
           </tbody>
         </table>
       </div>
-      <div class="note">2027년 국민연금 5.0%와 장기요양 0.9994%는 확정된 값이고, 장기요양은 시행령 개정 입법예고 단계입니다. <b>고용보험 1.0%는 2026년 12월 5일 기준 공포가 확인되지 않은 정부안</b>이라 계산기에서 ‘확정 전’으로 표시합니다. 확정되면 4대보험 합계가 10.0947%가 됩니다.</div>
+      <div class="note">2027년 국민연금 5.0%와 장기요양 0.9994%는 확정된 값(장기요양은 시행령 개정 입법예고 단계)이라 계산기에서도 그대로 적용합니다. <b>고용보험 1.0% 인상안은 2026년 12월 5일 기준 공포가 확인되지 않아 현행 0.9%로 계산</b>했고, 위 표에서 ‘확정 전’으로 표시합니다. 인상안이 확정되면 4대보험 합계가 10.0947%(주 20시간 기준 월 112,636원)가 됩니다.</div>
     </div>
   </section>
 
@@ -685,7 +696,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
   var el = {};
   ['hourly','dayHours','days','weekHours','total4','night','weekcalc','avgcalc','calcBtn',
    'topBadge','chipWage','chipIns','wageChips','rbYear','receiptTitle','netMonth','netWeekLabel',
-   'grossMonth','deductMonth','basisLine',
+   'grossMonth','deductMonth','basisLine','contractWeek','absenceExtra',
    'holidayStatus','holidayWeek','holidayMonth','holidayHours','holidayFormula','realWage','holidayGain',
    'baseHoursTag','basePay','nightPay','nightTag','holidayPay','grossWeek','grossMonth2','grossYear','nightFormula',
    'cmpNoneDeduct','cmpNoneNet','cmp33Deduct','cmp33Net','cmpInsDeduct','cmpInsNet','cmpNote','overtimeNote',
@@ -697,6 +708,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
   var size = 'ge5';
   var absence = 'none';
   var wageTouched = false;
+  var contractTouched = false;
 
   function won(n) {
     if (!isFinite(n)) n = 0;
@@ -778,6 +790,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
     return {
       hourly: wageTouched ? num(el.hourly, rate.minWage) : rate.minWage,
       week: weekOf(),
+      contractWeek: num(el.contractWeek, 0),
       night: num(el.night, 0),
       absence: absence,
       size: size,
@@ -793,6 +806,14 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
     var s = readState(rate);
     var r = C.compute(s, rate);
     var W = r.week, H = r.hourly;
+
+    /* 결근 손실액 입력칸은 결근을 골랐을 때만 보여줍니다 */
+    var extra = el.absenceExtra;
+    extra.hidden = absence !== 'yes';
+    if (absence === 'yes' && !contractTouched) {
+      el.contractWeek.value = Math.round(W * 10) / 10;
+      r = C.compute(readState(rate), rate);
+    }
 
     el.weekcalc.textContent = '주 ' + hrs(W) + '시간';
     if (el.avgcalc) el.avgcalc.textContent = '주 ' + hrs(W) + '시간';
@@ -850,8 +871,9 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
           ? '<br>4주 합계 ' + hrs(num(el.total4, 0)) + '시간 ÷ 4 = ' + hrs(W) + '시간으로 판정했습니다.'
           : '<br>입력한 1주 근무시간을 4주 평균으로 보았습니다. 주마다 다르면 ‘4주 합계’ 입력을 쓰세요.');
     } else if (r.holidayReason === 'absence') {
-      el.holidayFormula.innerHTML = '<b>결근이 있는 주는 주휴수당이 발생하지 않습니다.</b> 이번 주 주휴수당 ' +
-        wonNeg(r.holidayLossWeek) + '(월 ' + wonNeg(r.holidayLossMonth) + ')이 사라집니다. 지각·조퇴는 개근으로 봅니다.' +
+      el.holidayFormula.innerHTML = '<b>결근이 있는 주는 주휴수당이 발생하지 않습니다.</b> 결근 전 계약 소정근로시간(' +
+        hrs(r.contractWeek || W) + '시간) 기준으로 이번 주 주휴수당 ' + wonNeg(r.holidayLossWeek) + '(월 ' +
+        wonNeg(r.holidayLossMonth) + ')이 사라집니다. 지각·조퇴는 개근으로 봅니다.' +
         ' 소정근로일을 모두 채우지 못한 주는 그 주만 0원이고, 다음 주 개근하면 다시 발생합니다.';
     } else if (r.holidayReason === 'under15') {
       el.holidayFormula.innerHTML = '<b>' + weekLabel(W) + '은 주 15시간 미만이라 주휴수당이 발생하지 않습니다.</b>' +
@@ -1009,8 +1031,11 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
     });
   });
 
-  ['hourly','dayHours','days','weekHours','total4','night'].forEach(function (id) {
-    el[id].addEventListener('input', render);
+  ['hourly','dayHours','days','weekHours','total4','night','contractWeek'].forEach(function (id) {
+    el[id].addEventListener('input', function () {
+      if (id === 'contractWeek') contractTouched = true;
+      render();
+    });
     el[id].addEventListener('change', function () {
       if (id === 'days') el.days.value = Math.min(7, Math.max(0, Math.round(num(el.days, 0))));
       render();

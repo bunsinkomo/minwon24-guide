@@ -26,9 +26,9 @@
       ins: { np: 0.0475, hi: 0.03595, ltc: 0.1314, ei: 0.009 },
       status: 'confirmed', note: '' },
     { year: 2027, from: '2027-01-01', to: '2027-12-31', minWage: 10700,
-      ins: { np: 0.05, hi: 0.03595, ltc: 0.1390, ei: 0.010 },
+      ins: { np: 0.05, hi: 0.03595, ltc: 0.1390, ei: 0.009 },
       status: 'provisional',
-      note: '장기요양 0.9994%는 시행령 개정 입법예고 단계이고, 고용보험 1.0%(근로자)는 2026-12-05 기준 공포가 확인되지 않은 정부안입니다.' }
+      note: '국민연금 5.0%와 장기요양 0.9994%는 확정, 고용보험은 현행 0.9%로 계산했습니다. 고용보험 1.0%(정부안·2026-12-05 공포 미확인)가 확정되면 합계가 10.0947%가 됩니다.' }
   ];
 
   function insParts(ins) {
@@ -75,12 +75,13 @@
   }
 
   /* input:
-       hourly  시급(원)
-       week    판정에 쓰는 1주 소정근로시간 (4주 평균 모드에서는 합계÷4)
-       night   주 야간근무시간 (22:00~06:00)
-       absence 'none' | 'yes'   이번 주 결근 여부
-       size    'ge5' | 'lt5'    사업장 규모
-       dateKST 급여 기준일 'YYYY-MM-DD' (없으면 한국시간 오늘)
+       hourly       시급(원)
+       week         판정에 쓰는 1주 소정근로시간 (4주 평균 모드에서는 합계÷4)
+       contractWeek 결근 전 계약 소정근로시간 (결근 손실액 계산용, 없으면 week)
+       night        주 야간근무시간 (22:00~06:00)
+       absence      'none' | 'yes'   이번 주 결근 여부
+       size         'ge5' | 'lt5'    사업장 규모
+       dateKST      급여 기준일 'YYYY-MM-DD' (없으면 한국시간 오늘)
      rate 를 직접 넘기면 그 기준으로 계산합니다(검증·2027 전환 확인용). */
   function compute(input, rate) {
     input = input || {};
@@ -88,19 +89,22 @@
 
     var hourly = Math.max(0, Number(input.hourly) || 0);
     var week = Math.max(0, Number(input.week) || 0);
+    var contractWeek = Math.max(0, Number(input.contractWeek) || 0);
     var night = Math.max(0, Number(input.night) || 0);
     var nightWasClamped = night > week + 1e-9;
     var nightHours = Math.min(night, week);
     var absent = input.absence === 'yes';
     var over5 = input.size !== 'lt5';
 
-    var holidayReason = week <= 0 ? 'empty'
+    /* 주 15시간 판정은 소정근로시간 기준. 결근한 주는 결근 전 계약시간도 함께 봅니다. */
+    var judgeWeek = absent && contractWeek > week ? contractWeek : week;
+    var holidayReason = judgeWeek <= 0 ? 'empty'
+      : judgeWeek < HOLIDAY_MIN_HOURS ? 'under15'
       : absent ? 'absence'
-      : week < HOLIDAY_MIN_HOURS ? 'under15'
       : 'ok';
     var holidayEligible = holidayReason === 'ok';
-    var holidayHoursIfPresent = week >= HOLIDAY_MIN_HOURS ? Math.min(week, HOLIDAY_CAP) / 40 * 8 : 0;
-    var holidayHours = holidayEligible ? holidayHoursIfPresent : 0;
+    var holidayHoursIfPresent = judgeWeek >= HOLIDAY_MIN_HOURS ? Math.min(judgeWeek, HOLIDAY_CAP) / 40 * 8 : 0;
+    var holidayHours = holidayEligible ? Math.min(week, HOLIDAY_CAP) / 40 * 8 : 0;
 
     var baseWeek = Math.round(week * hourly);
     var nightWeek = over5 ? Math.round(nightHours * hourly * 0.5) : 0;
@@ -120,7 +124,8 @@
 
     return {
       rate: rate,
-      hourly: hourly, week: week, nightHours: nightHours, nightWasClamped: nightWasClamped,
+      hourly: hourly, week: week, contractWeek: contractWeek, judgeWeek: judgeWeek,
+      nightHours: nightHours, nightWasClamped: nightWasClamped,
       absence: absent, over5: over5,
       holidayReason: holidayReason, holidayEligible: holidayEligible,
       holidayHours: holidayHours, holidayHoursIfPresent: holidayHoursIfPresent,
