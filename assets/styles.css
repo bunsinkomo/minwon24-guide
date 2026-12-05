@@ -110,6 +110,32 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .nav a { flex: none; padding: 6px 9px; font-size: .88rem; }
 }
 
+/* 개인 운영 안내 띠 (페이지 최상단) */
+.site-notice {
+  background: var(--brand);
+  color: #eaf7fb;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+.site-notice .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+.site-notice strong {
+  flex: none;
+  color: #fff;
+  background: rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: .8rem;
+  white-space: nowrap;
+}
+.site-notice span { flex: 1 1 260px; }
+
 /* 히어로 */
 .hero {
   background:
@@ -143,6 +169,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   color: var(--ink-soft);
   font-size: 1.03rem;
   max-width: 46em;
+}
+.hero p.hero-source {
+  margin: 0 0 18px;
+  padding-left: 11px;
+  border-left: 3px solid var(--accent);
+  font-size: .87rem;
+  color: var(--ink-soft);
+  max-width: 52em;
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn {
