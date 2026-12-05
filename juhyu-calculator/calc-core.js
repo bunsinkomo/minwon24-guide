@@ -53,7 +53,7 @@
   /* from <= date <= to 인 기준을 고릅니다. 표 범위를 벗어나면 가장 가까운 기준을
      쓰고 beyond/extended 로 표시해 화면에서 알립니다. */
   function rateFor(dateKST) {
-    var d = dateKST || todayKST();
+    var d = (typeof dateKST === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateKST)) ? dateKST : todayKST();
     var i, r;
     for (i = 0; i < RATES.length; i++) {
       r = RATES[i];
