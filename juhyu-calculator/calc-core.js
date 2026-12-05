@@ -139,6 +139,201 @@
     };
   }
 
+  /* ── 요일별 교대 근무 (D6) ──────────────────────────────────────
+     rows: 월~일 7개 [{ start:'22:00', end:'06:00', brk:30, nextDay:true }]
+     돌려주는 값은 '실근무' 시간입니다. 소정근로시간이 아니므로
+     주휴수당·4대보험 판정에 자동으로 넣지 않습니다. */
+  var DAY_NAMES = ['월', '화', '수', '목', '금', '토', '일'];
+
+  function hmToMin(s) {
+    if (typeof s !== 'string') return null;
+    var m = /^(\d{1,2}):(\d{2})$/.exec(s.replace(/\s/g, ''));
+    if (!m) return null;
+    var h = Number(m[1]), mi = Number(m[2]);
+    if (mi > 59 || h > 24 || (h === 24 && mi !== 0)) return null;
+    return h * 60 + mi;
+  }
+
+  function minText(min) {
+    min = Math.max(0, Math.round(min));
+    var h = Math.floor(min / 60), m = min % 60;
+    if (!h) return m + '분';
+    return h + '시간' + (m ? ' ' + m + '분' : '');
+  }
+
+  function hmText(min) {
+    min = Math.max(0, Math.round(min));
+    var h = Math.floor(min / 60), m = min % 60;
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+
+  function shiftMsg(code, extra) {
+    var base = {
+      partial: '시작과 종료 시각을 모두 입력해 주세요.',
+      invalid_time: '시각을 24시간 형식(HH:MM)으로 입력해 주세요.',
+      same_time: '시작과 종료가 같습니다. 퇴근 시각을 다르게 입력해 주세요.',
+      need_next_day: '종료가 시작보다 이릅니다. 다음 날 퇴근이면 ‘다음 날 퇴근’을 골라 주세요.',
+      break_too_long: '휴게시간이 근무 구간보다 길거나 같습니다. 휴게시간을 줄여 주세요.'
+    }[code] || '입력을 확인해 주세요.';
+    return extra ? base + ' (' + extra + ')' : base;
+  }
+
+  /* 완전히 빈 행만 무시하고, 일부만 입력한 행은 오류로 돌려줍니다. */
+  function parseShifts(rows) {
+    rows = rows || [];
+    var days = [], errors = [], warnings = [], total = 0, i, j;
+
+    for (i = 0; i < 7; i++) {
+      var r = rows[i] || {};
+      var startRaw = (r.start == null ? '' : String(r.start)).trim();
+      var endRaw = (r.end == null ? '' : String(r.end)).trim();
+      var brk = Number(r.brk);
+      brk = isFinite(brk) && brk > 0 ? Math.round(brk) : 0;
+      var d = {
+        day: i, name: DAY_NAMES[i], used: false,
+        start: startRaw, end: endRaw, brk: brk, nextDay: !!r.nextDay,
+        workMin: 0, countedMin: 0, excludedMin: 0,
+        code: '', message: '', warn: '',
+        sMin: null, eMin: null, durMin: 0, capEnd: null
+      };
+
+      if (!startRaw && !endRaw && !brk) { days.push(d); continue; }
+      d.used = true;
+
+      if (!startRaw || !endRaw) {
+        d.code = 'partial'; d.message = shiftMsg('partial');
+        errors.push(d); days.push(d); continue;
+      }
+      var s = hmToMin(startRaw), e = hmToMin(endRaw);
+      if (s == null || e == null) {
+        d.code = 'invalid_time'; d.message = shiftMsg('invalid_time');
+        errors.push(d); days.push(d); continue;
+      }
+      if (s === e) {
+        d.code = 'same_time'; d.message = shiftMsg('same_time');
+        errors.push(d); days.push(d); continue;
+      }
+      var dur = e - s;
+      if (dur < 0) {
+        if (!d.nextDay) {
+          d.code = 'need_next_day'; d.message = shiftMsg('need_next_day');
+          errors.push(d); days.push(d); continue;
+        }
+        dur += 1440;
+      }
+      if (brk >= dur) {
+        d.code = 'break_too_long';
+        d.message = shiftMsg('break_too_long', '근무 구간 ' + minText(dur) + ', 휴게 ' + minText(brk));
+        errors.push(d); days.push(d); continue;
+      }
+
+      d.sMin = s; d.eMin = e; d.durMin = dur;
+      d.workMin = dur - brk;
+      d.capEnd = s + dur;
+      d.countedMin = d.workMin;
+
+      /* 일 → 월 주 경계: 이번 주 합계에는 일요일 24:00까지만 넣습니다. */
+      if (i === 6 && s + dur > 1440) {
+        d.capEnd = 1440;
+        d.countedMin = Math.max(0, (1440 - s) - brk);
+        d.excludedMin = d.workMin - d.countedMin;
+        d.warn = 'week_boundary';
+        warnings.push({
+          day: i, code: 'week_boundary',
+          message: '일요일 근무가 월요일로 이어집니다. 이번 주 합계에는 24:00까지 ' + minText(d.countedMin) +
+            '만 넣었습니다.' +
+            (d.excludedMin > 0
+              ? ' 남은 ' + minText(d.excludedMin) + '은 다음 주 월요일 행에 나눠 입력하세요.'
+              : ' 계속 이어지는 시간은 다음 주 월요일 행에 입력하세요.')
+        });
+      }
+
+      days.push(d);
+    }
+
+    /* 다른 요일과의 시간 겹침 — 늦게 시작한 행을 오류로 표시합니다. */
+    for (i = 0; i < days.length; i++) {
+      if (days[i].code || !days[i].used || days[i].countedMin <= 0) continue;
+      var a0 = days[i].day * 1440 + days[i].sMin;
+      var a1 = days[i].day * 1440 + days[i].capEnd;
+      for (j = 0; j < days.length; j++) {
+        if (i === j || days[j].code || !days[j].used || days[j].countedMin <= 0 || days[j].sMin == null) continue;
+        var b0 = days[j].day * 1440 + days[j].sMin;
+        var b1 = days[j].day * 1440 + days[j].capEnd;
+        if (Math.max(a0, b0) < Math.min(a1, b1)) {
+          days[i].code = 'overlap';
+          days[i].message = DAY_NAMES[days[i].day] + '요일 ' + days[i].start + '~' + days[i].end +
+            ' 근무가 ' + DAY_NAMES[days[j].day] + '요일 ' + days[j].start + '~' + days[j].end +
+            ' 근무와 겹칩니다. 시간을 조정해 주세요.';
+          errors.push(days[i]);
+          break;
+        }
+      }
+    }
+
+    for (i = 0; i < days.length; i++) {
+      if (!days[i].code) total += days[i].countedMin;
+    }
+
+    return {
+      ok: errors.length === 0 && total > 0,
+      empty: total <= 0,
+      days: days, errors: errors, warnings: warnings,
+      totalMin: total, totalText: minText(total), hours: total / 60
+    };
+  }
+
+  /* 전날 시간 복사 — 시각·휴게만 복사하고, 같은 요일 중복·시간 겹침을 막습니다. */
+  function copyShift(rows, fromDay, toDay) {
+    rows = rows || [];
+    var from = rows[fromDay] || {}, to = rows[toDay] || {};
+    var fs = (from.start == null ? '' : String(from.start)).trim();
+    var fe = (from.end == null ? '' : String(from.end)).trim();
+    var fbrk = Number(from.brk) || 0;
+    var ts = (to.start == null ? '' : String(to.start)).trim();
+    var te = (to.end == null ? '' : String(to.end)).trim();
+    var tbrk = Number(to.brk) || 0;
+
+    if (!fs || !fe) {
+      return { ok: false, code: 'empty_source', message: '복사할 전날 시간이 없습니다. 먼저 전날 시각을 입력하세요.' };
+    }
+    if (ts || te || tbrk) {
+      return { ok: false, code: 'target_filled', message: DAY_NAMES[toDay] + '요일에 이미 입력된 값이 있습니다. 값을 지우고 다시 복사하세요.' };
+    }
+    var s = hmToMin(fs), e = hmToMin(fe);
+    if (s == null || e == null) {
+      return { ok: false, code: 'invalid_source', message: '전날 시각을 읽을 수 없습니다. 전날 시각을 먼저 고쳐 주세요.' };
+    }
+    if (s === e) {
+      return { ok: false, code: 'same_source', message: '전날 시작과 종료가 같아 복사할 수 없습니다.' };
+    }
+    var nextDay = false;
+    if (e < s) nextDay = true;
+
+    var probe = [];
+    for (var i = 0; i < 7; i++) probe.push(i === toDay ? {} : (rows[i] || {}));
+    probe[toDay] = { start: fs, end: fe, brk: fbrk, nextDay: nextDay };
+
+    var res = parseShifts(probe);
+    var day = res.days[toDay];
+    if (day.code) return { ok: false, code: day.code, message: day.message };
+
+    return { ok: true, start: fs, end: fe, brk: fbrk, nextDay: nextDay, workMin: day.workMin };
+  }
+
+  /* 실근무 합계를 시급으로 환산한 기본급 추정. 주휴·4대보험 판정 없음. */
+  function shiftEstimate(totalMin, hourly) {
+    var hours = Math.max(0, Number(totalMin) || 0) / 60;
+    hourly = Math.max(0, Number(hourly) || 0);
+    var baseWeek = Math.round(hours * hourly);
+    var baseMonth = Math.round(baseWeek * WEEKS_PER_MONTH);
+    var d33 = Math.round(baseMonth * TAX33);
+    return {
+      hours: hours, baseWeek: baseWeek, baseMonth: baseMonth,
+      d33: d33, net33: baseMonth - d33
+    };
+  }
+
   return {
     WEEKS_PER_MONTH: WEEKS_PER_MONTH,
     TAX33: TAX33,
@@ -150,6 +345,13 @@
     rateFor: rateFor,
     rateStatusLabel: rateStatusLabel,
     compute: compute,
-    todayKST: todayKST
+    todayKST: todayKST,
+    DAY_NAMES: DAY_NAMES,
+    hmToMin: hmToMin,
+    minText: minText,
+    hmText: hmText,
+    parseShifts: parseShifts,
+    copyShift: copyShift,
+    shiftEstimate: shiftEstimate
   };
 });
