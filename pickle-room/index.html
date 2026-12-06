@@ -402,6 +402,8 @@
     font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;
     background:var(--panel);border:1px solid var(--line-soft);color:var(--text-2);
   }
+  .db-rev-chip b{font-weight:800;margin-left:5px;color:var(--text);font-variant-numeric:tabular-nums}
+  .db-rev-chip b.zero{color:var(--muted)}
 
   /* 코글 관리 채널 현황 */
   .db-ch-groups{display:flex;flex-direction:column;gap:12px}
@@ -2871,11 +2873,11 @@
     revenue: {
       updated_at: '2026-12-06',
       total_label: '총 누적 예상 수익',
-      total_value: '7,810',
+      total_value: '8,535',
       total_unit: '원',
       total_note: '현금·포인트 합산 · 지급 전 금액 포함',
       contests_label: '공공기관·복지관 응모',
-      contests_value: '141',
+      contests_value: '142',
       contests_unit: '건',
       contests_note: '기프티콘·경품 응모 누적',
       panels: [
@@ -2884,8 +2886,14 @@
         { name: '엠브레인', amount: '300', unit: '원', tag: '중단', tone: 'muted', note: '중단한 계정' }
       ],
       new_title: '신규 5곳 · 2026-12-06 가입',
-      new_note: '초기 적립 진행 중',
-      new_items: ['나우앤서베이', '헤이폴', '패널나우', '두잇서베이', '한국갤럽패널']
+      new_note: '초기 적립 725P · 사이트 화면 확인값',
+      new_items: [
+        { name: '헤이폴', amount: '381', unit: 'P' },
+        { name: '한국갤럽패널', amount: '200', unit: 'P' },
+        { name: '두잇서베이', amount: '100', unit: 'P' },
+        { name: '패널나우', amount: '44', unit: 'P' },
+        { name: '나우앤서베이', amount: '0', unit: '캐시' }
+      ]
     },
     ddays: [
       { title: '기말고사 시작 & 교내 헬스장 방학권', date: '2026-12-07' },
@@ -2897,7 +2905,7 @@
       { title: 'KOlog 네이버 블로그', sub: '워홀 3편 예약(12/2·12/5·12/8 20:00) · 애드포스트 보류(12/5 재검수 확인)', pill: '진행중' },
       { title: '래피드 (콕콕콕)', sub: '급여시트 6,900원 · AI 오피스 12,900원 · 워홀 템플릿 9,900원', pill: '판매중' },
       { title: 'X (@kokonotev1) & Threads (@jachi_deal.zip)', sub: 'X 매일 23시 자동 트윗 · Threads 12/3 09시 토큰 재시도', pill: '자동' },
-      { title: '공공기관 리워드 설문 & 좌담회', sub: '누적 141건 응모 · 한국리서치 5만 원 좌담회 확인 전화 대기', pill: '누적' }
+      { title: '공공기관 리워드 설문 & 좌담회', sub: '누적 142건 응모 · 한국리서치 5만 원 좌담회 확인 전화 대기', pill: '누적' }
     ],
     todos: [
       { id: 'semi_sign', label: '호남권 반도체 네이밍 2건 서명 후 kbh@jntp.or.kr 제출 (오늘 20시 알림)' },
@@ -2979,13 +2987,28 @@
   function str(v, fallback) {
     return (typeof v === 'string' && v !== '') ? v : fallback;
   }
+  // 신규 패널 칩: 문자열("헤이폴")과 객체({name, amount, unit}) 둘 다 받는다
+  function normNewItems(list) {
+    if (!Array.isArray(list)) return [];
+    var out = [];
+    list.forEach(function (x) {
+      if (typeof x === 'string') {
+        var s = x.trim();
+        if (s) out.push({ name: s, amount: '', unit: '' });
+        return;
+      }
+      if (!x || typeof x !== 'object' || Array.isArray(x)) return;
+      if (typeof x.name !== 'string' || !x.name.trim()) return;
+      var a = (typeof x.amount === 'string' || typeof x.amount === 'number') ? String(x.amount).trim() : '';
+      out.push({ name: x.name.trim(), amount: a, unit: typeof x.unit === 'string' ? x.unit.trim() : '' });
+    });
+    return out;
+  }
   // 수익 현황: dashboard.json에 revenue가 있으면 그것을, 없으면 기본값을 쓴다
   function normRevenue(raw) {
     var d = DEFAULT_DASHBOARD.revenue;
     var src = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
-    var items = Array.isArray(src.new_items)
-      ? src.new_items.filter(function (x) { return typeof x === 'string' && x.trim() !== ''; })
-      : d.new_items.slice();
+    var items = Array.isArray(src.new_items) ? normNewItems(src.new_items) : normNewItems(d.new_items);
     return {
       updated_at: str(src.updated_at, d.updated_at),
       total_label: str(src.total_label, d.total_label),
@@ -3073,8 +3096,11 @@
       ? '<div class="db-rev-new">'
         + '<div class="db-rev-new-head"><span class="db-rev-new-title">' + esc(r.new_title) + '</span>'
         + '<span class="db-rev-new-note">' + esc(r.new_note) + '</span></div>'
-        + '<div class="db-rev-chips">' + r.new_items.map(function (n) {
-          return '<span class="db-rev-chip">' + esc(n) + '</span>';
+        + '<div class="db-rev-chips">' + r.new_items.map(function (it) {
+          var zero = it.amount !== '' && parseFloat(it.amount.replace(/,/g, '')) === 0;
+          return '<span class="db-rev-chip">' + esc(it.name)
+            + (it.amount ? '<b' + (zero ? ' class="zero"' : '') + '>' + esc(it.amount) + (it.unit ? esc(it.unit) : '') + '</b>' : '')
+            + '</span>';
         }).join('') + '</div>'
         + '</div>'
       : '';
