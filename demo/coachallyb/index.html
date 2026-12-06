@@ -50,6 +50,7 @@ h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1.06}
 p{margin:0}
 :focus-visible{outline:2.5px solid var(--lime);outline-offset:3px;border-radius:8px}
 .skip{position:absolute;left:-9999px;background:var(--lime);color:#000;padding:10px 16px;z-index:200}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .skip:focus{left:0}
 .wrap{width:100%;max-width:1140px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--lime)}
@@ -554,7 +555,8 @@ html.js .rv.in{opacity:1;transform:none}
           <p id="calcHint" style="font-size:10.5px;color:#6E737D;line-height:1.5">Estimates for healthy adults. If you&rsquo;re pregnant, under 18, or managing a medical condition, talk to a professional first.</p>
         </div>
 
-        <div class="results" aria-live="polite" aria-atomic="false">
+        <p class="sr-only" id="liveSay" role="status"></p>
+        <div class="results">
           <div class="res-top">
             <div>
               <span class="lbl">Daily target</span>
@@ -947,6 +949,12 @@ html.js .rv.in{opacity:1;transform:none}
     gain: {label:'Lean gain', factor:1.10, protein:2.0, tag:'gain'}
   };
 
+  var sayEl = document.getElementById('liveSay'), sayTimer;
+  function announce(msg){
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(function(){ sayEl.textContent = msg; }, 700);
+  }
+
   function clamp(n, lo, hi){ return Math.min(hi, Math.max(lo, n)); }
   function round5(n){ return Math.round(n); }
 
@@ -1041,6 +1049,9 @@ html.js .rv.in{opacity:1;transform:none}
     el.pP.textContent = pPct + '%';
     el.pC.textContent = cPct + '%';
     el.pF.textContent = fPct + '%';
+    announce('Daily target ' + target.toLocaleString('en-US') + ' calories. Protein ' + Math.round(proteinG) +
+      ' grams, carbs ' + Math.round(carbG) + ' grams, fat ' + Math.round(fatG) + ' grams.');
+
     el.barP.style.width = pPct + '%';
     el.barC.style.width = cPct + '%';
     el.barF.style.width = fPct + '%';
