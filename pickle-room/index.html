@@ -352,6 +352,57 @@
   .db-chk.done .db-chk-tx{text-decoration:line-through;color:var(--muted)}
   .db-note{font-size:11px;color:var(--muted);margin:9px 2px 0;line-height:1.5}
 
+  /* 용돈벌이 수익 현황 */
+  .db-rev-hero{display:grid;grid-template-columns:1.12fr .88fr;gap:8px;margin-bottom:8px}
+  @media (max-width:470px){.db-rev-hero{grid-template-columns:1fr}}
+  .db-rev-hero-cell{
+    padding:11px 12px;border-radius:12px;min-width:0;
+    background:var(--panel-2);border:1px solid var(--line-soft);
+  }
+  .db-rev-hero-cell.primary{
+    background:color-mix(in srgb,var(--accent) 7%,var(--panel-2));
+    border-color:color-mix(in srgb,var(--accent) 26%,var(--line));
+  }
+  .db-rev-k{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;line-height:1.3}
+  .db-rev-v{
+    font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.12;
+    font-variant-numeric:tabular-nums;color:var(--text);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .db-rev-v small{font-size:13px;font-weight:800;letter-spacing:-.01em;margin-left:1px}
+  .db-rev-hero-cell.primary .db-rev-v{color:color-mix(in srgb,var(--accent) 84%,var(--text))}
+  @media (prefers-color-scheme:dark){.db-rev-hero-cell.primary .db-rev-v{color:var(--accent)}}
+  .db-rev-sub{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+  .db-rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+  .db-rev-p{
+    padding:9px 10px;background:var(--panel-2);border:1px solid var(--line-soft);
+    border-radius:11px;min-width:0;
+  }
+  .db-rev-p-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:1px}
+  .db-rev-p-name{font-size:12px;font-weight:800;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .db-rev-p-amt{font-size:15px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--text)}
+  .db-rev-p-amt small{font-size:11px;font-weight:800;margin-left:1px}
+  .db-rev-p-note{font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:1px}
+  .db-rev-tag{
+    flex:0 0 auto;font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;white-space:nowrap;
+    background:var(--accent-soft);color:color-mix(in srgb,var(--accent) 82%,var(--text));
+  }
+  .db-rev-tag.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:color-mix(in srgb,var(--ok) 85%,var(--text))}
+  .db-rev-tag.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:color-mix(in srgb,var(--warn) 90%,var(--text))}
+  .db-rev-tag.muted{background:color-mix(in srgb,var(--muted) 15%,transparent);color:var(--muted)}
+  .db-rev-new{
+    margin-top:8px;padding:9px 10px;border-radius:11px;background:var(--panel-2);
+    border:1px dashed color-mix(in srgb,var(--accent) 32%,var(--line));
+  }
+  .db-rev-new-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .db-rev-new-title{font-size:11.5px;font-weight:800;letter-spacing:-.01em}
+  .db-rev-new-note{font-size:10.5px;color:var(--muted)}
+  .db-rev-chips{display:flex;flex-wrap:wrap;gap:5px}
+  .db-rev-chip{
+    font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;
+    background:var(--panel);border:1px solid var(--line-soft);color:var(--text-2);
+  }
+
   /* 코글 관리 채널 현황 */
   .db-ch-groups{display:flex;flex-direction:column;gap:12px}
   .db-ch-group{display:flex;flex-direction:column;gap:7px}
@@ -944,6 +995,12 @@
 
   <main class="dash" id="dashView" aria-label="대시보드">
     <div class="dash-grid">
+      <div class="db-card db-span2">
+        <div class="db-card-title"><span>💰 용돈벌이 수익 현황</span><span class="db-badge" id="dbRevBadge">2026-12-06 기준</span></div>
+        <div id="dbRevenue"></div>
+        <div class="db-note" id="dbRevNote">패널 잔액은 매일 10:00 · 14:15 · 18:30 · 23:15 설문 확인 기준이에요.</div>
+      </div>
+
       <div class="db-card db-span2">
         <div class="db-card-title"><span>⚡ 빠른 지시</span><span class="db-badge" id="dbQuickBadge">1클릭 전송</span></div>
         <div class="qa-grid" id="dbQuick"></div>
@@ -2811,6 +2868,25 @@
   var DASH_FILE = 'dashboard.json';
   var DEFAULT_DASHBOARD = {
     updated_at: '',
+    revenue: {
+      updated_at: '2026-12-06',
+      total_label: '총 누적 예상 수익',
+      total_value: '7,810',
+      total_unit: '원',
+      total_note: '현금·포인트 합산 · 지급 전 금액 포함',
+      contests_label: '공공기관·복지관 응모',
+      contests_value: '141',
+      contests_unit: '건',
+      contests_note: '기프티콘·경품 응모 누적',
+      panels: [
+        { name: '서베이링크', amount: '3,860', unit: 'P', tag: '403 차단', tone: 'warn', note: '12/3부터 접속 차단 · 5,000P부터 출금' },
+        { name: '한국리서치', amount: '3,650', unit: '원', tag: '보류', tone: 'warn', note: '지급예정 · 실제 입금 0원' },
+        { name: '엠브레인', amount: '300', unit: '원', tag: '중단', tone: 'muted', note: '중단한 계정' }
+      ],
+      new_title: '신규 5곳 · 2026-12-06 가입',
+      new_note: '초기 적립 진행 중',
+      new_items: ['나우앤서베이', '헤이폴', '패널나우', '두잇서베이', '한국갤럽패널']
+    },
     ddays: [
       { title: '기말고사 시작 & 교내 헬스장 방학권', date: '2026-12-07' },
       { title: '컴활 2급 실기 (14:30 천안) & 중핵영어 마감', date: '2026-12-11' },
@@ -2888,11 +2964,50 @@
     });
     return out;
   }
+  // 리스트 항목을 얕게 복사하고, 빠진 필드는 기본값으로 채운다
+  function pickList(raw, fallback) {
+    if (!Array.isArray(raw)) return cloneList(fallback);
+    var out = [];
+    raw.forEach(function (it) {
+      if (!it || typeof it !== 'object' || Array.isArray(it)) return;
+      var o = {};
+      Object.keys(it).forEach(function (k) { o[k] = it[k]; });
+      out.push(o);
+    });
+    return out;
+  }
+  function str(v, fallback) {
+    return (typeof v === 'string' && v !== '') ? v : fallback;
+  }
+  // 수익 현황: dashboard.json에 revenue가 있으면 그것을, 없으면 기본값을 쓴다
+  function normRevenue(raw) {
+    var d = DEFAULT_DASHBOARD.revenue;
+    var src = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+    var items = Array.isArray(src.new_items)
+      ? src.new_items.filter(function (x) { return typeof x === 'string' && x.trim() !== ''; })
+      : d.new_items.slice();
+    return {
+      updated_at: str(src.updated_at, d.updated_at),
+      total_label: str(src.total_label, d.total_label),
+      total_value: str(src.total_value, d.total_value),
+      total_unit: str(src.total_unit, d.total_unit),
+      total_note: str(src.total_note, d.total_note),
+      contests_label: str(src.contests_label, d.contests_label),
+      contests_value: str(src.contests_value, d.contests_value),
+      contests_unit: str(src.contests_unit, d.contests_unit),
+      contests_note: str(src.contests_note, d.contests_note),
+      panels: pickList(src.panels, d.panels).filter(function (p) { return p.name && p.amount !== undefined; }),
+      new_title: str(src.new_title, d.new_title),
+      new_note: str(src.new_note, d.new_note),
+      new_items: items
+    };
+  }
   // dashboard.json이 어떤 모양이든 필요한 키만 안전하게 받아 쓴다
   function normalizeDashboard(raw) {
     var src = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
     return {
       updated_at: typeof src.updated_at === 'string' ? src.updated_at : '',
+      revenue: normRevenue(src.revenue),
       ddays: normList(src.ddays, 'ddays', function (d) {
         return !!d.title && /^\d{4}-\d{2}-\d{2}$/.test(String(d.date || ''));
       }),
@@ -2925,6 +3040,48 @@
     if (diff === 0) return { text: 'D-DAY', cls: 'soon' };
     if (diff > 0) return { text: 'D-' + diff, cls: diff <= 5 ? 'soon' : '' };
     return { text: 'D+' + Math.abs(diff), cls: 'past' };
+  }
+
+  function renderRevenue() {
+    var el = $('dbRevenue');
+    if (!el) return;
+    var r = DASH.revenue;
+    var hero = '<div class="db-rev-hero">'
+      + '<div class="db-rev-hero-cell primary">'
+      + '<div class="db-rev-k">💰 ' + esc(r.total_label) + '</div>'
+      + '<div class="db-rev-v">약 ' + esc(r.total_value) + '<small>' + esc(r.total_unit) + '</small></div>'
+      + '<div class="db-rev-sub">' + esc(r.total_note) + '</div>'
+      + '</div>'
+      + '<div class="db-rev-hero-cell">'
+      + '<div class="db-rev-k">🎁 ' + esc(r.contests_label) + '</div>'
+      + '<div class="db-rev-v">' + esc(r.contests_value) + '<small>' + esc(r.contests_unit) + '</small></div>'
+      + '<div class="db-rev-sub">' + esc(r.contests_note) + '</div>'
+      + '</div>'
+      + '</div>';
+
+    var panels = r.panels.length ? r.panels.map(function (p) {
+      var tone = (p.tone === 'ok' || p.tone === 'warn' || p.tone === 'muted') ? p.tone : '';
+      return '<div class="db-rev-p">'
+        + '<div class="db-rev-p-head"><span class="db-rev-p-name">' + esc(p.name) + '</span>'
+        + (p.tag ? '<span class="db-rev-tag ' + tone + '">' + esc(p.tag) + '</span>' : '') + '</div>'
+        + '<div class="db-rev-p-amt">' + esc(p.amount) + (p.unit ? '<small>' + esc(p.unit) + '</small>' : '') + '</div>'
+        + (p.note ? '<div class="db-rev-p-note">' + esc(p.note) + '</div>' : '')
+        + '</div>';
+    }).join('') : '<div class="db-sub">표시할 패널이 없어요.</div>';
+
+    var fresh = r.new_items.length
+      ? '<div class="db-rev-new">'
+        + '<div class="db-rev-new-head"><span class="db-rev-new-title">' + esc(r.new_title) + '</span>'
+        + '<span class="db-rev-new-note">' + esc(r.new_note) + '</span></div>'
+        + '<div class="db-rev-chips">' + r.new_items.map(function (n) {
+          return '<span class="db-rev-chip">' + esc(n) + '</span>';
+        }).join('') + '</div>'
+        + '</div>'
+      : '';
+
+    el.innerHTML = hero + '<div class="db-rev-grid">' + panels + '</div>' + fresh;
+    var badge = $('dbRevBadge');
+    if (badge) badge.textContent = r.updated_at ? r.updated_at + ' 기준' : '집계 중';
   }
 
   function renderDdays() {
@@ -3163,6 +3320,7 @@
   }
 
   function renderDash() {
+    renderRevenue();
     renderDdays();
     renderTodos();
     renderChannels();
