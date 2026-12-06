@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마일스 일러스트 — 그림책 일러스트레이터 · 아이패드 드로잉 클래스</title>
+<meta name="description" content="그림책 일러스트레이터 마일스의 클래스 안내. 성인반·키즈반·원데이 클래스를 홍대·강남·온라인 지점에서 만나보세요.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FBF6EC">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23FBF6EC'/%3E%3Ccircle cx='50' cy='46' r='20' fill='%23D9764C'/%3E%3Cpath d='M22 74q28-16 56 0' stroke='%235F7F63' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#FBF6EC;
+  --paper-2:#F5EDDE;
+  --card:#FFFDF8;
+  --ink:#26231F;
+  --ink-2:#4B453D;
+  --muted:#8A8175;
+  --line:#E7DDCB;
+  --line-2:#F0E8DA;
+  --clay:#C2603F;
+  --clay-soft:#F3DCCF;
+  --apricot:#E9A46B;
+  --sage:#6E8B6B;
+  --sage-soft:#DDE7D9;
+  --sky:#7C9FB5;
+  --night:#26364C;
+  --radius:20px;
+  --radius-sm:14px;
+  --shadow:0 1px 2px rgba(58,44,26,.05), 0 12px 30px -12px rgba(58,44,26,.18);
+  --shadow-lg:0 2px 4px rgba(58,44,26,.05), 0 30px 60px -30px rgba(58,44,26,.35);
+  --serif:"Nanum Myeongjo","Noto Serif KR","Songti SC",Georgia,"바탕",Batang,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);font-size:16px;line-height:1.62;letter-spacing:-.012em;
+  word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:var(--noise);opacity:.5;mix-blend-mode:multiply;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:700;letter-spacing:-.04em;line-height:1.22}
+p{margin:0}
+:focus-visible{outline:2.5px solid var(--clay);outline-offset:3px;border-radius:6px}
+
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--clay);
+}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:currentColor;border-radius:2px}
+
+/* ── nav ───────────────────────────── */
+.nav{
+  position:sticky;top:0;z-index:40;
+  background:rgba(251,246,236,.82);
+  backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);
+  border-bottom:1px solid rgba(231,221,203,.7);
+}
+.nav-in{display:flex;align-items:center;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:36px;height:36px;flex:none;border-radius:12px;background:var(--clay);display:grid;place-items:center;box-shadow:0 4px 10px -4px rgba(194,96,63,.6)}
+.brand-name{font-family:var(--serif);font-weight:700;font-size:16.5px;letter-spacing:-.03em;white-space:nowrap}
+.brand-sub{display:block;font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-top:1px}
+.nav-links{display:none;margin-left:auto;gap:26px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.nav-links a{padding:6px 0;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:1.5px;background:var(--clay);transition:right .25s ease}
+.nav-links a:hover::after{right:0}
+.nav-cta{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#FFF9EE;font-size:13.5px;font-weight:700;padding:10px 16px;border-radius:999px;transition:transform .18s ease,background .18s ease}
+.nav-cta:hover{background:#3A342C;transform:translateY(-1px)}
+.nav-links + .nav-cta{margin-left:22px}
+.demo-pill{
+  display:none;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--muted);
+  border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap;
+}
+@media(min-width:900px){
+  .nav-links{display:flex}
+  .demo-pill{display:inline-block;margin-left:8px}
+}
+
+/* ── hero ──────────────────────────── */
+.hero{position:relative;padding:38px 0 8px;overflow:hidden}
+.hero::after{
+  content:"";position:absolute;z-index:0;width:420px;height:420px;right:-160px;top:-120px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,rgba(233,164,107,.28),rgba(233,164,107,0) 68%);
+}
+.hero-grid{position:relative;z-index:1;display:grid;gap:30px}
+h1{font-size:clamp(34px,9.4vw,60px);line-height:1.14;letter-spacing:-.055em}
+h1 em{font-style:normal;position:relative;white-space:nowrap;color:var(--clay)}
+h1 em::after{
+  content:"";position:absolute;left:-2px;right:-2px;bottom:.06em;height:.22em;border-radius:99px;
+  background:var(--clay-soft);z-index:-1;
+}
+.hero-lead{margin-top:18px;font-size:15.5px;color:var(--ink-2);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 22px;border-radius:999px;font-size:15px;font-weight:700;
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease;
+}
+.btn-primary{background:var(--clay);color:#FFF8F0;box-shadow:0 10px 22px -12px rgba(194,96,63,.9)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 28px -14px rgba(194,96,63,.95);background:#B2543A}
+.btn-ghost{border:1.5px solid var(--line);color:var(--ink);background:rgba(255,253,248,.6)}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.hero-meta li{
+  font-size:12.5px;font-weight:650;color:var(--ink-2);background:rgba(255,253,248,.75);
+  border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+}
+.hero-meta li b{color:var(--clay);font-weight:800}
+
+.hero-art{position:relative}
+.hero-frame{
+  position:relative;border-radius:26px;overflow:hidden;background:#F2E4CE;
+  box-shadow:var(--shadow-lg);border:1px solid rgba(231,221,203,.9);
+}
+.hero-frame::after{
+  content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.55;mix-blend-mode:multiply;pointer-events:none;
+}
+.hero-note{
+  position:absolute;right:10px;bottom:-14px;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:10px 14px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;
+  font-size:12px;font-weight:700;color:var(--ink-2);
+}
+.hero-note span{color:var(--muted);font-weight:600}
+.dot-live{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 0 4px var(--sage-soft)}
+@media(max-width:359px){
+  .hero-actions .btn{flex:1 1 100%}
+  .eyebrow{font-size:10.5px;letter-spacing:.1em}
+}
+@media(min-width:860px){
+  .hero{padding:64px 0 26px}
+  .hero-grid{grid-template-columns:1.02fr .98fr;align-items:center;gap:52px}
+  .hero-lead{font-size:17px}
+}
+
+/* ── stats strip ───────────────────── */
+.strip{margin-top:52px}
+.strip-in{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;
+}
+.strip-in div{background:var(--paper);padding:18px 16px}
+.strip-in b{display:block;font-family:var(--serif);font-size:22px;letter-spacing:-.04em;line-height:1.2}
+.strip-in span{display:block;margin-top:3px;font-size:12px;color:var(--muted);font-weight:600}
+@media(min-width:720px){.strip-in{grid-template-columns:repeat(4,1fr)}.strip-in div{padding:22px 20px}}
+
+/* ── section base ──────────────────── */
+section{position:relative;z-index:1}
+.sec{padding:64px 0 0}
+.sec-head{display:grid;gap:10px;margin-bottom:26px}
+h2{font-size:clamp(25px,6.4vw,36px);letter-spacing:-.05em}
+.sec-head p{color:var(--ink-2);font-size:14.5px;max-width:40em}
+.sec-head .eyebrow{margin-bottom:4px}
+
+/* ── tabs ──────────────────────────── */
+.filters{display:grid;gap:14px;margin-bottom:22px}
+.tabs{
+  display:flex;gap:4px;padding:4px;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:999px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:1 0 auto;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:700;
+  color:var(--ink-2);white-space:nowrap;transition:background .2s ease,color .2s ease,box-shadow .2s ease;
+}
+.tab[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(58,44,26,.12),0 6px 14px -10px rgba(58,44,26,.4)}
+.tab:hover:not([aria-selected="true"]){color:var(--ink)}
+.branches{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.branches .lbl{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-right:2px}
+.chip{
+  padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,253,248,.6);
+  font-size:12.5px;font-weight:650;color:var(--ink-2);transition:.18s ease;
+}
+.chip[aria-pressed="true"]{background:var(--ink);color:#FFF8EC;border-color:var(--ink)}
+.count{font-size:12.5px;color:var(--muted);font-weight:600;margin-left:auto}
+
+/* ── class cards ───────────────────── */
+.grid{display:grid;gap:16px}
+.cls{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.cls[hidden]{display:none}
+.cls:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#DCCFB8}
+.cls-art{position:relative;aspect-ratio:16/10;background:var(--paper-2);overflow:hidden}
+.cls-art svg{width:100%;height:100%}
+.cls-art::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.4;mix-blend-mode:multiply;pointer-events:none}
+.cls-body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1;gap:10px}
+.cls-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:800;letter-spacing:.02em;padding:4px 9px;border-radius:999px}
+.tag.adult{background:var(--clay-soft);color:#9A4526}
+.tag.kids{background:var(--sage-soft);color:#4A6A47}
+.tag.oneday{background:#E3ECF2;color:#3D6178}
+.place{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:4px}
+.cls h3{font-size:19px;letter-spacing:-.04em}
+.cls .desc{font-size:13px;color:var(--ink-2);line-height:1.6}
+.specs{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:5px;font-size:12px;color:var(--muted)}
+.specs li{display:flex;gap:8px}
+.specs b{color:var(--ink-2);font-weight:700;min-width:34px}
+.cls-foot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:10px}
+.price{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:-.03em}
+.price small{font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:600;margin-left:2px}
+.inquire-link{
+  margin-left:auto;font-size:12.5px;font-weight:800;color:var(--clay);
+  display:inline-flex;align-items:center;gap:4px;padding:4px 0;border-bottom:1px solid transparent;
+}
+.inquire-link:hover{border-bottom-color:var(--clay)}
+.inquire-link svg{transition:transform .2s ease}
+.inquire-link:hover svg{transform:translateX(3px)}
+.empty{
+  grid-column:1/-1;text-align:center;padding:48px 20px;border:1.5px dashed var(--line);
+  border-radius:var(--radius);color:var(--muted);font-size:13.5px;background:rgba(255,253,248,.5);
+}
+.empty b{display:block;font-family:var(--serif);font-size:18px;color:var(--ink-2);margin-bottom:6px}
+.empty button{margin-top:14px;font-weight:800;color:var(--clay);border-bottom:1px solid currentColor;padding-bottom:2px;font-size:13px}
+@media(min-width:680px){.grid{grid-template-columns:repeat(2,1fr);gap:18px}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+/* ── style showcase ────────────────── */
+.styles{display:grid;gap:14px}
+.style-card{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:0;overflow:hidden;text-align:left;width:100%;transition:transform .25s ease,box-shadow .25s ease;
+}
+.style-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.style-art{aspect-ratio:4/3;overflow:hidden;position:relative}
+.style-art svg{width:100%;height:100%;transition:transform .5s ease}
+.style-card:hover .style-art svg{transform:scale(1.04)}
+.style-art::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.4;mix-blend-mode:multiply}
+.style-body{padding:14px 15px 16px;display:grid;gap:4px}
+.style-body h3{font-size:17px}
+.style-body p{font-size:12px;color:var(--muted);font-weight:600}
+.use{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.use span{font-size:10.5px;font-weight:700;color:var(--ink-2);background:var(--paper-2);border-radius:6px;padding:3px 7px}
+@media(min-width:640px){.styles{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.styles{grid-template-columns:repeat(4,1fr)}.style-art{aspect-ratio:1/1}}
+
+/* ── contact ───────────────────────── */
+.contact{margin-top:64px}
+.contact-shell{
+  display:grid;gap:0;border-radius:26px;overflow:hidden;border:1px solid var(--line);
+  background:var(--card);box-shadow:var(--shadow);
+}
+.contact-copy{background:var(--night);color:#F2E9DA;padding:30px 24px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start}
+.contact-copy::before{
+  content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-90px;top:-100px;
+  background:radial-gradient(circle,rgba(233,164,107,.35),transparent 70%);
+}
+.contact-copy .eyebrow{color:var(--apricot)}
+.contact-copy h2{color:#FBF4E7;margin-top:12px;font-size:clamp(24px,6vw,32px)}
+.contact-copy p{margin-top:12px;font-size:13.5px;color:#C9C0B0;max-width:30em}
+.contact-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px;font-size:13px}
+.contact-list li{display:flex;gap:10px;align-items:flex-start;color:#DDD4C4}
+.contact-list svg{flex:none;margin-top:2px;opacity:.85}
+.quick{margin-top:auto;padding-top:20px;border-top:1px solid rgba(242,233,218,.16)}
+.quick-old{margin-top:26px;padding-top:20px;border-top:1px solid rgba(242,233,218,.16)}
+.quick h4{font-family:var(--sans);font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#94A0B4}
+.quick-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.quick-tags span{font-size:11.5px;font-weight:650;color:#E4DAC8;border:1px solid rgba(242,233,218,.22);border-radius:999px;padding:5px 11px}
+.form{padding:24px 20px 26px}
+.form h3{font-size:16px;font-family:var(--sans);font-weight:800;letter-spacing:-.02em}
+.form .hint{font-size:12px;color:var(--muted);margin-top:3px}
+.field{margin-top:14px;display:grid;gap:6px}
+.field label{font-size:12px;font-weight:750;color:var(--ink-2)}
+.field input,.field select,.field textarea{
+  width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--paper);
+  border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;transition:border-color .18s ease,background .18s ease;
+  appearance:none;-webkit-appearance:none;
+}
+.field textarea{min-height:76px;resize:vertical;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--clay);background:#FFFCF6;box-shadow:0 0 0 3.5px rgba(194,96,63,.12)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.select-wrap{position:relative}
+.select-wrap::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.summary{
+  margin-top:18px;background:var(--paper-2);border:1px dashed #D7C8AE;border-radius:14px;padding:14px 14px 12px;
+}
+.summary-head{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:var(--clay);letter-spacing:.06em}
+.summary pre{
+  margin:8px 0 0;font:inherit;font-size:12.5px;line-height:1.7;color:var(--ink-2);
+  white-space:pre-wrap;word-break:break-word;min-height:64px;
+}
+.form-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn-copy{
+  flex:1 1 150px;background:var(--clay);color:#FFF8F0;padding:13px 16px;border-radius:12px;
+  font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .18s ease,transform .18s ease;
+}
+.btn-copy:hover{background:#B2543A;transform:translateY(-1px)}
+.btn-copy.copied{background:var(--sage)}
+.btn-reset{
+  padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);font-weight:750;font-size:13.5px;color:var(--ink-2);
+}
+.btn-reset:hover{border-color:var(--ink-2)}
+.form-note{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.55}
+@media(min-width:860px){
+  .contact-shell{grid-template-columns:.92fr 1.08fr}
+  .contact-copy{padding:40px 34px}
+  .form{padding:34px 32px 32px}
+}
+
+/* ── footer ────────────────────────── */
+footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);position:relative;z-index:1}
+.foot{display:grid;gap:14px;font-size:12px;color:var(--muted);line-height:1.7}
+.foot b{color:var(--ink-2);font-weight:750}
+.foot .brand{opacity:.9}
+.sample-note{border-left:2px solid var(--line);padding-left:12px}
+@media(min-width:720px){.foot{grid-template-columns:1fr auto;align-items:end}}
+
+/* ── toast ─────────────────────────── */
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+  background:var(--ink);color:#FFF8EC;font-size:13px;font-weight:700;padding:12px 18px;border-radius:999px;
+  box-shadow:0 18px 40px -18px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+  z-index:80;max-width:calc(100vw - 32px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── reveal ────────────────────────── */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.8,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .js .reveal{opacity:1;transform:none}
+}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+.art-bob{animation:bob 6s ease-in-out infinite}
+.art-drift{animation:drift 9s ease-in-out infinite}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="마일스 일러스트 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 6.6C10 5.3 7.3 5 4.6 5.7v12.4c2.7-.7 5.4-.4 7.4.9 2-1.3 4.7-1.6 7.4-.9V5.7C16.7 5 14 5.3 12 6.6Z" stroke="#FFF4E6" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.6v12.4" stroke="#FFF4E6" stroke-width="1.7"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">마일스 일러스트</span>
+        <span class="brand-sub">miles illust</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#classes">클래스</a>
+      <a href="#styles">작업 스타일</a>
+      <a href="#contact">외주 · 출강</a>
+    </nav>
+    <span class="demo-pill">SAMPLE DEMO</span>
+    <a class="nav-cta" href="#contact">문의하기
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">그림책 일러스트레이터 · 아이패드 드로잉 강사</span>
+        <h1>그림으로,<br><em>이야기</em>를 짓습니다.</h1>
+        <p class="hero-lead">한 장의 그림이 오래 남는 이유는 기법이 아니라 장면을 기억하기 때문이라고 믿습니다. 어른의 취미에서 아이의 첫 그림책까지, 종이와 아이패드 위에 각자의 장면을 그려 드립니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#classes">클래스 둘러보기
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#contact">외주 · 출강 문의</a>
+        </div>
+        <ul class="hero-meta">
+          <li><b>홍대</b> · <b>강남</b> · <b>온라인</b> 지점</li>
+          <li>성인 · 키즈 · 원데이</li>
+          <li>최대 6인 소수정예</li>
+        </ul>
+      </div>
+
+      <div class="hero-art">
+        <div class="hero-frame">
+          <svg viewBox="0 0 520 420" role="img" aria-label="노을 지는 언덕에서 그림책을 읽는 아이와 연못의 종이배 일러스트">
+            <rect width="520" height="420" fill="#F4E6D0"/>
+            <circle cx="104" cy="86" r="44" fill="#E9A46B"/>
+            <circle cx="104" cy="86" r="62" fill="#E9A46B" opacity=".16"/>
+            <circle cx="104" cy="86" r="78" fill="#E9A46B" opacity=".07"/>
+            <g stroke="#4B453D" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".4">
+              <path d="M330 74c4-5 9-5 13 0"/><path d="M352 62c3-4 7-4 10 0"/><path d="M371 84c3-4 7-4 10 0"/>
+            </g>
+            <g class="art-drift">
+              <path d="M366 128c9-9 23-10 32-2 8-4 18-1 21 7 11 1 17 9 14 18-.2 7-6 12-14 12h-50c-11 0-17-8-16-18 0-9 5-16 13-21Z" fill="#FBF6EC" opacity=".92"/>
+            </g>
+            <path d="M0 286q66-58 148-36t122 20q84-34 162 2t88 22V420H0Z" fill="#B9C9A9"/>
+            <path d="M0 318q84-48 176-20t142 4q88-32 202 14v104H0Z" fill="#87A17C"/>
+            <path d="M0 364q108-38 226-6t136 2q82-22 158 12v48H0Z" fill="#557260"/>
+            <!-- house -->
+            <g transform="translate(46 244)">
+              <path d="M-6 36 30 8l36 28Z" fill="#C2603F"/>
+              <rect x="8" y="36" width="44" height="30" rx="3" fill="#FBF6EC"/>
+              <rect x="20" y="46" width="13" height="20" rx="2" fill="#7C6A54"/>
+              <rect x="38" y="42" width="9" height="9" rx="1.5" fill="#E9A46B"/>
+              <path d="M46 8V-2" stroke="#8A5A3B" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <!-- pines -->
+            <g fill="#41604C" opacity=".9">
+              <path d="M408 288l16-34 16 34Z"/><path d="M412 306l12-24 12 24Z"/>
+              <path d="M446 292l12-26 12 26Z"/>
+            </g>
+            <rect x="421" y="286" width="6" height="14" fill="#6B5136"/>
+            <rect x="455" y="290" width="5" height="12" fill="#6B5136"/>
+            <!-- figure reading -->
+            <g transform="translate(258 300) scale(1.12)">
+              <ellipse cx="0" cy="64" rx="46" ry="8" fill="#3E5644" opacity=".22"/>
+              <path d="M-30 60c-4-30 8-50 30-50s34 20 30 50Z" fill="#26364C"/>
+              <circle cx="0" cy="-2" r="16" fill="#F0C9A6"/>
+              <path d="M-16-6c1-13 8-19 16-19s15 6 16 19c-3-8-9-10-16-10s-13 2-16 10Z" fill="#3B322A"/>
+              <path d="M-32 40 0 32l32 8-5 24h-54Z" fill="#EBD9BE"/>
+              <path d="M0 32v32" stroke="#C9B79B" stroke-width="2.4"/>
+              <path d="M-32 40q16-6 32-8 16 2 32 8" fill="none" stroke="#FBF6EC" stroke-width="5"/>
+              <circle cx="-27" cy="56" r="5" fill="#F0C9A6"/><circle cx="27" cy="56" r="5" fill="#F0C9A6"/>
+              <path d="M-8 22h16" stroke="#F0C9A6" stroke-width="7" stroke-linecap="round"/>
+            </g>
+            <!-- pond + boat -->
+            <ellipse cx="150" cy="386" rx="96" ry="26" fill="#6E93A5" opacity=".55"/>
+            <ellipse cx="150" cy="384" rx="70" ry="15" fill="#87AFC0" opacity=".7"/>
+            <g class="art-bob" transform="translate(118 360)">
+              <path d="M0 0h58l-13 14H13Z" fill="#FBF6EC"/>
+              <path d="M27-2v-24l21 24Z" fill="#C2603F"/>
+              <ellipse cx="29" cy="17" rx="34" ry="4" fill="#3C5A66" opacity=".3"/>
+            </g>
+            <!-- reeds + flowers -->
+            <g stroke="#3F5A47" stroke-width="2.4" stroke-linecap="round">
+              <path d="M40 402v-26M50 404v-18M62 400v-22M250 402v-20M262 404v-14"/>
+            </g>
+            <g fill="#F6E7D4" opacity=".9"><circle cx="80" cy="396" r="3"/><circle cx="96" cy="404" r="2.2"/><circle cx="316" cy="398" r="2.6"/><circle cx="336" cy="406" r="2"/></g>
+            <g fill="#E9A46B" opacity=".75"><circle cx="196" cy="362" r="3.2"/><circle cx="212" cy="372" r="2.4"/></g>
+          </svg>
+        </div>
+        <div class="hero-note"><span class="dot-live" aria-hidden="true"></span>12월 클래스 <span>· 홍대 저녁반 접수 중</span></div>
+      </div>
+    </div>
+
+    <div class="wrap strip">
+      <div class="strip-in reveal">
+        <div><b>3곳</b><span>홍대 · 강남 · 온라인</span></div>
+        <div><b>9개</b><span>성인 · 키즈 · 원데이</span></div>
+        <div><b>6인</b><span>한 클래스 최대 인원</span></div>
+        <div><b>1:1</b><span>외주 · 출강 상시 협의</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="classes">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Class</span>
+        <h2>지금 열리는 클래스</h2>
+        <p>처음 붓을 드는 분도, 첫 그림책을 완성하려는 분도. 인원과 시간대는 지점마다 조금씩 다릅니다.</p>
+      </div>
+
+      <div class="filters reveal">
+        <div class="tabs" role="tablist" aria-label="클래스 종류">
+          <button class="tab" role="tab" id="tab-all" aria-controls="class-grid" aria-selected="true" data-type="all">전체</button>
+          <button class="tab" role="tab" id="tab-adult" aria-controls="class-grid" aria-selected="false" data-type="adult">성인반</button>
+          <button class="tab" role="tab" id="tab-kids" aria-controls="class-grid" aria-selected="false" data-type="kids">키즈반</button>
+          <button class="tab" role="tab" id="tab-oneday" aria-controls="class-grid" aria-selected="false" data-type="oneday">원데이</button>
+        </div>
+        <div class="branches" role="group" aria-label="지점 필터">
+          <span class="lbl">지점</span>
+          <button class="chip" data-branch="all" aria-pressed="true">전체</button>
+          <button class="chip" data-branch="hongdae" aria-pressed="false">홍대</button>
+          <button class="chip" data-branch="gangnam" aria-pressed="false">강남</button>
+          <button class="chip" data-branch="online" aria-pressed="false">온라인</button>
+        </div>
+        <p class="count" id="class-count" aria-live="polite">9개 클래스</p>
+      </div>
+
+      <div class="grid" id="class-grid" role="tabpanel" aria-labelledby="tab-all" tabindex="0">
+
+        <article class="cls reveal" data-type="adult" data-branch="hongdae">
+          <div class="cls-art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="노을 언덕과 작은 집 그림">
+              <rect width="320" height="200" fill="#F6E7D4"/>
+              <circle cx="238" cy="52" r="26" fill="#E7A06A"/>
+              <path d="M0 132q60-32 128-4t192-10v82H0Z" fill="#A9BC97"/>
+              <path d="M0 152q80-24 168 0t152-6v54H0Z" fill="#7E9B74"/>
+              <path d="M88 140 112 114l24 26Z" fill="#C2603F"/>
+              <rect x="100" y="140" width="24" height="18" fill="#FBF6EC"/>
+              <g stroke="#3F5A47" stroke-width="2.4" stroke-linecap="round"><path d="M40 190v-9M52 192v-7M270 190v-8M282 193v-6"/></g>
+            </svg>
+          </div>
+          <div class="cls-body">
+            <div class="cls-top"><span class="tag adult">성인반</span><span class="place">홍대</span></div>
+            <h3>수채 그림일기</h3>
+            <p class="desc">매주 한 장, 오늘의 장면을 물감으로 남깁니다. 붓 잡는 법부터 색 섞기까지.</p>
+            <ul class="specs">
+              <li><b>일정</b>화요일 19:30 · 8주</li>
+              <li><b>인원</b>6인 소수정예</li>
+            </ul>
+            <div class="cls-foot">
+              <span class="price">28만 원<small>/ 8주</small></span>
+              <button class="inquire-link" data-inquire="수채 그림일기 · 홍대 성인반">이 수업 문의
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cls reveal" data-type="adult" data-branch="gangnam">
+          <div class="cls-art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="창가의 고양이와 화분 그림">
+              <rect width="320" height="200" fill="#EFE3D0"/>
+              <rect x="34" y="24" width="252" height="126" rx="10" fill="#FBF6EC" stroke="#D8C7AC" stroke-width="6"/>
+              <path d="M160 24v126M34 88h252" stroke="#D8C7AC" stroke-width="6"/>
+              <circle cx="206" cy="56" r="18" fill="#E7A06A"/>
+              <path d="M56 132c0-18 10-28 24-28s24 10 24 28Z" fill="#6E8B6B"/>
+              <g transform="translate(112 96)">
+                <path d="M0 34c0-16 8-26 22-26s22 10 22 26Z" fill="#26364C"/>
+                <circle cx="22" cy="6" r="12" fill="#26364C"/>
+                <path d="M10-4 8-18l12 6Zm24 0 2-14-12 6Z" fill="#26364C"/>
+              </g>
+              <path d="M186 132c-14-6-20-18-18-30m18 30c-2-14 4-24 16-28" stroke="#6E8B6B" stroke-width="5" stroke-linecap="round"/>
+              <rect x="34" y="150" width="252" height="12" fill="#D8C7AC"/>
+            </svg>
+          </div>
+          <div class="cls-body">
+            <div class="cls-top"><span class="tag adult">성인반</span><span class="place">강남</span></div>
+            <h3>그림책 한 권 만들기</h3>
+            <p class="desc">스토리보드부터 더미북까지. 12주 뒤 손에 쥘 수 있는 나만의 그림책.</p>
+            <ul class="specs">
+              <li><b>일정</b>토요일 10:00 · 12주</li>
+              <li><b>인원</b>5인 · 포트폴리오 리뷰 포함</li>
+            </ul>
+            <div class="cls-foot">
+              <span class="price">52만 원<small>/ 12주</small></span>
+              <button class="inquire-link" data-inquire="그림책 한 권 만들기 · 강남 성인반">이 수업 문의
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cls reveal" data-type="adult" data-branch="online">
+          <div class="cls-art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="아이패드와 스타일러스 그림">
+              <rect width="320" height="200" fill="#E7ECEF"/>
+              <rect x="58" y="34" width="204" height="136" rx="14" fill="#FBFAF6" stroke="#C9D3D9" stroke-width="4"/>
+              <rect x="76" y="52" width="168" height="100" rx="6" fill="#F3E6D2"/>
+              <path d="M76 116q40-34 84-10t84-14v60H76Z" fill="#7E9B74"/>
+              <circle cx="196" cy="82" r="14" fill="#E7A06A"/>
+              <rect x="252" y="52" width="12" height="104" rx="6" fill="#26364C" transform="rotate(14 258 104)"/>
+              <rect x="120" y="178" width="80" height="8" rx="4" fill="#C9D3D9"/>
+            </svg>
+          </div>
+          <div class="cls-body">
+            <div class="cls-top"><span class="tag adult">성인반</span><span class="place">온라인</span></div>
+            <h3>아이패드 드로잉 입문</h3>
+            <p class="desc">프로크리에이트 한 개로 시작합니다. 브러시 세팅과 레이어, 실시간 피드백.</p>
+            <ul class="specs">
+              <li><b>일정</b>수요일 21:00 · 6주 (녹화 병행)</li>
+              <li><b>준비</b>아이패드 + 펜슬 (대여 안내 가능)</li>
+            </ul>
+            <div class="cls-foot">
+              <span class="price">22만 원<small>/ 6주</small></span>
+              <button class="inquire-link" data-inquire="아이패드 드로잉 입문 · 온라인 성인반">이 수업 문의
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cls reveal" data-type="kids" data-branch="hongdae">
+          <div class="cls-art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="하늘을 나는 고래와 별 그림">
+              <rect width="320" height="200" fill="#26364C"/>
+              <circle cx="62" cy="44" r="16" fill="#F6E7D4"/>
+              <g fill="#F6E7D4" opacity=".8"><circle cx="126" cy="30" r="2.2"/><circle cx="206" cy="52" r="1.8"/><circle cx="268" cy="28" r="2.4"/><circle cx="284" cy="86" r="1.6"/><circle cx="96" cy="84" r="1.7"/></g>
+              <path d="M96 132c-14 0-24-10-24-22 0-14 12-24 28-24h70c26 0 44 12 44 30 0 10-6 16-16 16h-42c-8 0-12 4-12 10 0 12-12 22-26 22-12 0-20-8-20-18 0-4 2-8 6-12" fill="#F6E7D4" opacity=".92"/>
+              <path d="M96 132c-4 4-6 8-6 12" stroke="#26364C" stroke-width="3"/>
+              <circle cx="186" cy="108" r="3" fill="#26364C"/>
+              <path d="M60 168q40-18 80 0t120-6" stroke="#F6E7D4" stroke-width="2" fill="none" opacity=".35"/>
+            </svg>
+          </div>
+          <div class="cls-body">
+            <div class="cls-top"><span class="tag kids">키즈반</span><span class="place">홍대</span></div>
+            <h3>내 이야기 그림책 <small style="font-size:11px;color:var(--muted);font-family:var(--sans)">초1~3</small></h3>
+            <p class="desc">내가 주인공인 이야기를 짓고, 여덟 장의 그림으로 책을 만듭니다.</p>
+            <ul class="specs">
+              <li><b>일정</b>수요일 16:30 · 8주</li>
+              <li><b>인원</b>6명 · 재료비 포함</li>
+            </ul>
+            <div class="cls-foot">
+              <span class="price">24만 원<small>/ 8주</small></span>
+              <button class="inquire-link" data-inquire="내 이야기 그림책 · 홍대 키즈반">이 수업 문의
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cls reveal" data-type="kids" data-branch="gangnam">
+          <div class="cls-art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="숲속 버섯과 반딧불 그림">
+              <rect width="320" height="200" fill="#E8EDDD"/>
+              <path d="M0 146q60-42 132-16t188-8v78H0Z" fill="#A9BC97"/>
+              <g transform="translate(96 116)">
+                <rect x="14" y="10" width="12" height="26" rx="5" fill="#F6E7D4"/>
+                <path d="M0 12c0-16 10-22 20-22s20 6 20 22Z" fill="#C2603F"/>
+                <circle cx="10" cy="4" r="2.6" fill="#FBF6EC"/><circle cx="26" cy="-2" r="2" fill="#FBF6EC"/>
+              </g>
+              <g transform="translate(196 126)">
+                <rect x="10" y="6" width="9" height="20" rx="4" fill="#F6E7D4"/>
+                <path d="M0 10c0-12 7-17 14-17s14 5 14 17Z" fill="#E7A06A"/>
+              </g>
+              <g fill="#F2C46B"><circle cx="58" cy="86" r="3"/><circle cx="250" cy="76" r="2.4"/><circle cx="286" cy="110" r="3.2"/><circle cx="36" cy="120" r="2"/></g>
+              <path d="M262 120c-10-8-16-18-14-30" stroke="#6E8B6B" stroke-width="5" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div class="cls-body">
+            <div class="cls-top"><span class="tag kids">키즈반</span><span class="place">강남</span></div>
+            <h3>관찰과 상상 <small style="font-size:11px;color:var(--muted);font-family:var(--sans)">5~7세</small></h3>
+            <p class="desc">사과 하나를 오래 들여다보는 시간. 보이는 것과 상상한 것을 함께 그립니다.</p>
+            <ul class="specs">
+              <li><b>일정</b>토요일 11:30 · 8주</li>
+              <li><b>인원</b>6명 · 보호자 대기 공간</li>
+            </ul>
+            <div class="cls-foot">
+              <span class="price">22만 원<small>/ 8주</small></span>
+              <button class="inquire-link" data-inquire="관찰과 상상 · 강남 키즈반">이 수업 문의
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cls reveal" data-type="kids" data-branch="online">
+          <div class="cls-art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="종이배와 파도 그림">
+              <rect width="320" height="200" fill="#DDE9EF"/>
+              <path d="M0 118q40-12 80 0t80 0 80 0 80 0v82H0Z" fill="#7C9FB5"/>
+              <path d="M0 146q40-10 80 0t80 0 80 0 80 0v54H0Z" fill="#4E748C"/>
+              <g transform="translate(112 84)">
+                <path d="M0 34h96l-20 24H20Z" fill="#FBF6EC"/>
+                <path d="M46 30V0l34 30Z" fill="#F6E7D4"/>
+                <path d="M0 34h96" stroke="#D8C7AC" stroke-width="3"/>
+              </g>
+              <circle cx="252" cy="48" r="18" fill="#F2C46B"/>
+            </svg>
+          </div>
+          <div class="cls-body">
+            <div class="cls-top"><span class="tag kids">키즈반</span><span class="place">온라인</span></div>
+            <h3>겨울 그림책 캠프</h3>
+            <p class="desc">방학 4일, 매일 한 편의 그림을 완성해 마지막 날 미니 책으로 엮습니다.</p>
+            <ul class="specs">
+              <li><b>일정</b>12/29~1/1 · 10:00 (4일)</li>
+              <li><b>준비</b>화상 수업 · 재료 택배 발송</li>
+            </ul>
+            <div class="cls-foot">
+              <span class="price">12만 원<small>/ 4일</small></span>
+              <button class="inquire-link" data-inquire="겨울 그림책 캠프 · 온라인 키즈반">이 수업 문의
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cls reveal" data-type="oneday" data-branch="hongdae">
+          <div class="cls-art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="엽서와 펜 그림">
+              <rect width="320" height="200" fill="#F2E4CE"/>
+              <g transform="rotate(-6 160 100)">
+                <rect x="72" y="52" width="176" height="112" rx="4" fill="#FBF6EC" stroke="#D8C7AC" stroke-width="2"/>
+                <circle cx="120" cy="92" r="16" fill="#E7A06A"/>
+                <path d="M88 146q32-30 64-8t64-10v24H88Z" fill="#7E9B74"/>
+                <rect x="196" y="74" width="34" height="24" rx="2" fill="none" stroke="#D8C7AC" stroke-width="2"/>
+              </g>
+              <path d="M246 160l26-44" stroke="#26364C" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="cls-body">
+            <div class="cls-top"><span class="tag oneday">원데이</span><span class="place">홍대</span></div>
+            <h3>아이패드 여행 엽서</h3>
+            <p class="desc">3시간이면 여행 사진 한 장이 손그림 엽서로. 파일은 바로 가져갑니다.</p>
+            <ul class="specs">
+              <li><b>일정</b>일요일 14:00 · 3시간</li>
+              <li><b>인원</b>8명 · 기기 대여 가능</li>
+            </ul>
+            <div class="cls-foot">
+              <span class="price">7만 원<small>/ 1회</small></span>
+              <button class="inquire-link" data-inquire="아이패드 여행 엽서 · 홍대 원데이">이 수업 문의
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cls reveal" data-type="oneday" data-branch="gangnam">
+          <div class="cls-art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="붓과 물감 팔레트 그림">
+              <rect width="320" height="200" fill="#EFE3D0"/>
+              <ellipse cx="150" cy="112" rx="86" ry="50" fill="#FBF6EC" stroke="#D8C7AC" stroke-width="3"/>
+              <circle cx="112" cy="98" r="11" fill="#C2603F"/><circle cx="146" cy="90" r="11" fill="#E7A06A"/>
+              <circle cx="180" cy="100" r="11" fill="#7E9B74"/><circle cx="136" cy="126" r="11" fill="#26364C"/>
+              <path d="M204 122l52-58" stroke="#B98D5E" stroke-width="8" stroke-linecap="round"/>
+              <path d="M252 58l10-10 8 8-10 10Z" fill="#26364C"/>
+              <path d="M60 150q40 14 80 4" stroke="#D8C7AC" stroke-width="3" fill="none"/>
+            </svg>
+          </div>
+          <div class="cls-body">
+            <div class="cls-top"><span class="tag oneday">원데이</span><span class="place">강남</span></div>
+            <h3>수채 캘리 그림엽서</h3>
+            <p class="desc">번지는 색을 골라 짧은 글귀를 얹습니다. 연말 선물로 가장 많이 나간 수업.</p>
+            <ul class="specs">
+              <li><b>일정</b>토요일 15:00 · 3시간</li>
+              <li><b>인원</b>8명 · 엽서 4장 완성</li>
+            </ul>
+            <div class="cls-foot">
+              <span class="price">7만 원<small>/ 1회</small></span>
+              <button class="inquire-link" data-inquire="수채 캘리 그림엽서 · 강남 원데이">이 수업 문의
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="cls reveal" data-type="oneday" data-branch="online">
+          <div class="cls-art">
+            <svg viewBox="0 0 320 200" role="img" aria-label="가족이 함께 책을 보는 그림">
+              <rect width="320" height="200" fill="#F6E7D4"/>
+              <rect x="58" y="118" width="204" height="40" rx="8" fill="#C9B79B"/>
+              <g fill="#26364C">
+                <circle cx="112" cy="86" r="16"/><path d="M92 132c0-20 9-30 20-30s20 10 20 30Z"/>
+              </g>
+              <g fill="#C2603F">
+                <circle cx="156" cy="94" r="12"/><path d="M141 132c0-16 7-24 15-24s15 8 15 24Z"/>
+              </g>
+              <g fill="#6E8B6B">
+                <circle cx="196" cy="98" r="10"/><path d="M184 132c0-14 6-21 12-21s12 7 12 21Z"/>
+              </g>
+              <path d="M96 122h128" stroke="#FBF6EC" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="252" cy="66" r="16" fill="#F2C46B"/>
+            </svg>
+          </div>
+          <div class="cls-body">
+            <div class="cls-top"><span class="tag oneday">원데이</span><span class="place">온라인</span></div>
+            <h3>가족 그림책 만들기</h3>
+            <p class="desc">한 화면에 모여 각자 한 장씩. 2시간 뒤 우리 집 이야기가 한 권이 됩니다.</p>
+            <ul class="specs">
+              <li><b>일정</b>주말 오전 · 2시간</li>
+              <li><b>인원</b>가족 4인 기준</li>
+            </ul>
+            <div class="cls-foot">
+              <span class="price">16만 원<small>/ 가족</small></span>
+              <button class="inquire-link" data-inquire="가족 그림책 만들기 · 온라인 원데이">이 수업 문의
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="styles">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Style</span>
+        <h2>이런 그림을 그립니다</h2>
+        <p>같은 이야기도 어떤 재료를 만나느냐에 따라 온도가 달라집니다. 용도에 맞춰 스타일을 고르세요.</p>
+      </div>
+      <div class="styles">
+        <button class="style-card reveal" data-style="수채 그림책" data-inquire-type="외주 작업">
+          <div class="style-art">
+            <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="수채화 언덕 일러스트">
+              <rect width="400" height="400" fill="#F6E7D4"/>
+              <circle cx="286" cy="96" r="52" fill="#E7A06A" opacity=".9"/>
+              <circle cx="286" cy="96" r="72" fill="#E7A06A" opacity=".16"/>
+              <path d="M0 268q90-60 190-28t210-24v184H0Z" fill="#A9BC97"/>
+              <path d="M0 306q110-40 210-4t190-12v110H0Z" fill="#7E9B74"/>
+              <path d="M96 250 140 210l44 40Z" fill="#C2603F"/>
+              <rect x="118" y="250" width="44" height="34" fill="#FBF6EC"/>
+              <g stroke="#3F5A47" stroke-width="4" stroke-linecap="round"><path d="M64 350v-18M92 354v-16M320 348v-16M348 352v-20"/></g>
+              <g fill="#FBF6EC" opacity=".7"><circle cx="210" cy="120" r="6"/><circle cx="238" cy="150" r="4"/></g>
+            </svg>
+          </div>
+          <div class="style-body">
+            <h3>수채 그림책</h3>
+            <p>번짐과 여백으로 온기를 만듭니다</p>
+            <div class="use"><span>그림책 삽화</span><span>표지</span></div>
+          </div>
+        </button>
+
+        <button class="style-card reveal" data-style="색연필 · 파스텔" data-inquire-type="외주 작업">
+          <div class="style-art">
+            <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="색연필로 그린 고양이와 화분">
+              <rect width="400" height="400" fill="#EFE3D0"/>
+              <rect x="60" y="48" width="280" height="240" rx="12" fill="#FBF6EC" stroke="#D8C7AC" stroke-width="8"/>
+              <path d="M200 48v240M60 168h280" stroke="#D8C7AC" stroke-width="8"/>
+              <circle cx="282" cy="108" r="30" fill="#E7A06A"/>
+              <g transform="translate(146 188)">
+                <path d="M-10 54c0-30 16-48 40-48s40 18 40 48Z" fill="#26364C"/>
+                <path d="M60 50c22 0 34 12 30 26-4 14-20 16-30 6" fill="none" stroke="#26364C" stroke-width="11" stroke-linecap="round"/>
+                <circle cx="30" cy="2" r="19" fill="#26364C"/>
+                <path d="M12-10 8-34l21 12Zm36 0 4-24-21 12Z" fill="#26364C"/>
+                <g fill="#E7A06A"><circle cx="22" cy="-2" r="2.8"/><circle cx="38" cy="-2" r="2.8"/></g>
+                <path d="M30 6v4" stroke="#E7A06A" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+              <path d="M292 180c-22-10-32-30-28-50m28 50c-2-22 6-38 24-44" stroke="#6E8B6B" stroke-width="8" stroke-linecap="round" fill="none"/>
+              <rect x="60" y="288" width="280" height="16" fill="#D8C7AC"/>
+            </svg>
+          </div>
+          <div class="style-body">
+            <h3>색연필 · 파스텔</h3>
+            <p>연필 선의 결을 살린 다정한 그림</p>
+            <div class="use"><span>키즈 그림책</span><span>굿즈</span></div>
+          </div>
+        </button>
+
+        <button class="style-card reveal" data-style="디지털 콜라주" data-inquire-type="브랜드 협업">
+          <div class="style-art">
+            <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="디지털 콜라주 스타일 일러스트">
+              <rect width="400" height="400" fill="#E7ECEF"/>
+              <rect x="40" y="40" width="320" height="320" rx="18" fill="#26364C"/>
+              <circle cx="268" cy="132" r="60" fill="#E9A46B"/>
+              <path d="M40 260q80-52 160-16t160-24v140H40Z" fill="#6E8B6B"/>
+              <path d="M40 300q90-34 160 0t160-14v74H40Z" fill="#4F6B55"/>
+              <g fill="#F6E7D4" opacity=".9">
+                <rect x="72" y="88" width="64" height="10" rx="5"/>
+                <rect x="72" y="108" width="40" height="10" rx="5"/>
+              </g>
+              <g fill="#E9A46B" opacity=".55"><circle cx="96" cy="200" r="3"/><circle cx="116" cy="214" r="3"/><circle cx="136" cy="198" r="3"/><circle cx="156" cy="216" r="3"/><circle cx="176" cy="200" r="3"/><circle cx="196" cy="216" r="3"/></g>
+              <circle cx="320" cy="300" r="26" fill="none" stroke="#F6E7D4" stroke-width="3" opacity=".7"/>
+            </svg>
+          </div>
+          <div class="style-body">
+            <h3>디지털 콜라주</h3>
+            <p>질감을 겹쳐 만드는 요즘의 그림</p>
+            <div class="use"><span>브랜드 일러스트</span><span>SNS</span></div>
+          </div>
+        </button>
+
+        <button class="style-card reveal" data-style="펜 드로잉" data-inquire-type="출강">
+          <div class="style-art">
+            <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="펜으로 그린 식물과 창">
+              <rect width="400" height="400" fill="#F2E4CE"/>
+              <rect x="84" y="56" width="232" height="240" rx="8" fill="#FBF6EC" stroke="#B98D5E" stroke-width="4"/>
+              <path d="M200 56v240M84 176h232" stroke="#B98D5E" stroke-width="4"/>
+              <path d="M120 296c0-60 22-96 62-108 8 54-14 92-62 108Z" fill="none" stroke="#4F6B55" stroke-width="4"/>
+              <path d="M120 296c30-30 44-64 62-108" stroke="#4F6B55" stroke-width="3"/>
+              <path d="M262 296c22-52 54-76 96-78-8 44-48 74-96 78Z" fill="none" stroke="#4F6B55" stroke-width="4"/>
+              <path d="M282 296h84" stroke="#B98D5E" stroke-width="4"/>
+              <g stroke="#8A8175" stroke-width="2.5" stroke-linecap="round" opacity=".6"><path d="M104 84h60M104 100h34M104 116h50"/></g>
+              <path d="M300 84l10-10 8 8-10 10Z" fill="#26364C"/>
+            </svg>
+          </div>
+          <div class="style-body">
+            <h3>펜 드로잉</h3>
+            <p>선 하나로 정리하는 단정한 기록</p>
+            <div class="use"><span>에세이</span><span>브랜딩</span></div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contact">
+    <div class="wrap">
+      <div class="contact-shell reveal">
+        <div class="contact-copy">
+          <span class="eyebrow">Work with me</span>
+          <h2>외주 · 출강 문의</h2>
+          <p>그림책 삽화, 브랜드 일러스트, 기관·학교 출강까지. 아래 내용을 채우면 문의 문구가 한 번에 정리됩니다.</p>
+          <ul class="contact-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>일정과 예산을 알려주시면 24시간 안에 회신드립니다.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V7.5A2.5 2.5 0 0 1 6.5 5h7A2.5 2.5 0 0 1 16 7.5V19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 9h2.5A1.5 1.5 0 0 1 20 10.5V19M2 19h20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>출강은 서울·경기 기준 2시간부터, 교재와 재료는 별도 안내드립니다.</span>
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span>작업 기간은 규모에 따라 2주~8주, 급행 일정은 별도 협의합니다.</span>
+            </li>
+          </ul>
+          <div class="quick">
+            <h4>이런 문의가 많아요</h4>
+            <div class="quick-tags">
+              <span>그림책 삽입 일러스트</span><span>브랜드 캐릭터</span><span>기관 · 학교 출강</span><span>전시 · 굿즈</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="form" id="inquiry-form" novalidate>
+          <h3>간편 문의 만들기</h3>
+          <p class="hint">작성한 내용은 전송되지 않고, 복사해서 DM으로 보내는 방식입니다.</p>
+
+          <div class="row2">
+            <div class="field">
+              <label for="f-name">이름</label>
+              <input id="f-name" name="name" type="text" placeholder="홍길동" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="f-type">문의 유형</label>
+              <div class="select-wrap">
+                <select id="f-type" name="type">
+                  <option>클래스 수강</option>
+                  <option>외주 작업</option>
+                  <option>출강 · 워크숍</option>
+                  <option>브랜드 협업</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-target">관심 클래스 · 작업</label>
+            <input id="f-target" name="target" type="text" placeholder="예: 수채 그림일기 · 홍대 성인반">
+          </div>
+
+          <div class="row2">
+            <div class="field">
+              <label for="f-when">희망 시기</label>
+              <input id="f-when" name="when" type="text" placeholder="예: 12월 중 / 내년 1월">
+            </div>
+            <div class="field">
+              <label for="f-contact">연락 방법</label>
+              <div class="select-wrap">
+                <select id="f-contact" name="contact">
+                  <option>인스타그램 DM</option>
+                  <option>문자</option>
+                  <option>이메일</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-memo">하고 싶은 이야기</label>
+            <textarea id="f-memo" name="memo" placeholder="인원, 장소, 원하는 분위기 등 자유롭게 적어주세요."></textarea>
+          </div>
+
+          <div class="summary">
+            <div class="summary-head">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              문의 요약 미리보기
+            </div>
+            <pre id="summary-text">이름과 관심 클래스를 적으면 여기에 문의 문구가 정리됩니다.</pre>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-copy" id="copy-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-6A3.5 3.5 0 0 0 3 6.5v6A2.5 2.5 0 0 0 5.5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              <span id="copy-label">문의 문구 복사</span>
+            </button>
+            <button type="reset" class="btn-reset" id="reset-btn">다시 쓰기</button>
+          </div>
+          <p class="form-note">복사한 문구를 인스타그램 DM이나 문자에 붙여넣어 보내주세요. 실제 사이트에서는 이 자리에 문의 접수 폼이 연결됩니다.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top" style="margin-bottom:10px">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 6.6C10 5.3 7.3 5 4.6 5.7v12.4c2.7-.7 5.4-.4 7.4.9 2-1.3 4.7-1.6 7.4-.9V5.7C16.7 5 14 5.3 12 6.6Z" stroke="#FFF4E6" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.6v12.4" stroke="#FFF4E6" stroke-width="1.7"/></svg>
+        </span>
+        <span><span class="brand-name">마일스 일러스트</span><span class="brand-sub">miles illust</span></span>
+      </a>
+      <p>그림책 · 브랜드 일러스트 · 아이패드 드로잉 클래스<br>홍대 · 강남 · 온라인</p>
+    </div>
+    <div class="sample-note">
+      <b>이 페이지는 샘플 데모입니다.</b><br>
+      소개 문구, 작품, 일정, 가격은 예시이며 실제 내용으로 바뀝니다.<br>
+      <span style="opacity:.75">designed &amp; built by bykosh</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add('js');
+
+  /* ── reveal on scroll ───────────────────────── */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ── toast ──────────────────────────────────── */
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+  }
+
+  /* ── class filtering ────────────────────────── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#class-grid .cls'));
+  var countEl = document.getElementById('class-count');
+  var grid = document.getElementById('class-grid');
+  var state = { type:'all', branch:'all' };
+  var emptyEl = null;
+
+  function applyFilter(){
+    var shown = 0;
+    cards.forEach(function(card){
+      var okType = state.type === 'all' || card.dataset.type === state.type;
+      var okBranch = state.branch === 'all' || card.dataset.branch === state.branch;
+      var show = okType && okBranch;
+      card.hidden = !show;
+      if(show){ shown++; }
+    });
+
+    cards.forEach(function(c){ if(c.hidden === false) c.classList.add('in'); });
+
+    if(shown === 0){
+      if(!emptyEl){
+        emptyEl = document.createElement('div');
+        emptyEl.className = 'empty';
+        emptyEl.innerHTML = '<b>해당 조건의 클래스가 아직 없어요</b>다른 지점이나 종류를 골라보시거나,<br>아래 문의로 원하는 일정을 알려주세요.' +
+          '<br><button type="button" id="empty-reset">전체 클래스 보기</button>';
+        grid.appendChild(emptyEl);
+        emptyEl.querySelector('#empty-reset').addEventListener('click', function(){
+          resetFilters();
+        });
+      }
+      emptyEl.hidden = false;
+    } else if(emptyEl){
+      emptyEl.hidden = true;
+    }
+
+    var typeLabel = {all:'전체', adult:'성인반', kids:'키즈반', oneday:'원데이'}[state.type];
+    var branchLabel = {all:'', hongdae:' · 홍대', gangnam:' · 강남', online:' · 온라인'}[state.branch];
+    countEl.textContent = shown + '개 클래스' + (state.type === 'all' ? '' : ' / ' + typeLabel) + branchLabel;
+  }
+
+  function resetFilters(){
+    state.type = 'all'; state.branch = 'all';
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', String(t.dataset.type === 'all')); t.tabIndex = t.dataset.type === 'all' ? 0 : -1; });
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c.dataset.branch === 'all')); });
+    applyFilter();
+  }
+
+  tabs.forEach(function(tab, i){
+    tab.tabIndex = tab.dataset.type === 'all' ? 0 : -1;
+    tab.addEventListener('click', function(){
+      state.type = tab.dataset.type;
+      tabs.forEach(function(t){
+        var on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      grid.setAttribute('aria-labelledby', tab.id);
+      applyFilter();
+    });
+    tab.addEventListener('keydown', function(e){
+      if(e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+      e.preventDefault();
+      var next = i;
+      if(e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      if(e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      if(e.key === 'Home') next = 0;
+      if(e.key === 'End') next = tabs.length - 1;
+      tabs[next].focus();
+      tabs[next].click();
+    });
+  });
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      state.branch = chip.dataset.branch;
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', String(c === chip)); });
+      applyFilter();
+    });
+  });
+
+  applyFilter();
+
+  /* ── inquiry form ───────────────────────────── */
+  var form = document.getElementById('inquiry-form');
+  var fName = document.getElementById('f-name');
+  var fType = document.getElementById('f-type');
+  var fTarget = document.getElementById('f-target');
+  var fWhen = document.getElementById('f-when');
+  var fContact = document.getElementById('f-contact');
+  var fMemo = document.getElementById('f-memo');
+  var summaryEl = document.getElementById('summary-text');
+  var copyBtn = document.getElementById('copy-btn');
+  var copyLabel = document.getElementById('copy-label');
+  var hasTyped = false;
+
+  function buildSummary(){
+    var name = fName.value.trim();
+    var target = fTarget.value.trim();
+    if(!name && !target && !fMemo.value.trim()){
+      return '이름과 관심 클래스를 적으면 여기에 문의 문구가 정리됩니다.';
+    }
+    var lines = [];
+    lines.push('[마일스 일러스트 문의]');
+    lines.push('· 이름: ' + (name || '(미기재)'));
+    lines.push('· 유형: ' + fType.value);
+    if(target) lines.push('· 관심: ' + target);
+    if(fWhen.value.trim()) lines.push('· 희망 시기: ' + fWhen.value.trim());
+    lines.push('· 연락: ' + fContact.value);
+    if(fMemo.value.trim()) lines.push('· 내용: ' + fMemo.value.trim());
+    return lines.join('\n');
+  }
+
+  function renderSummary(){
+    summaryEl.textContent = buildSummary();
+  }
+
+  Array.prototype.forEach.call(form.querySelectorAll('input,select,textarea'), function(el){
+    el.addEventListener('input', renderSummary);
+    el.addEventListener('change', renderSummary);
+  });
+
+  form.addEventListener('submit', function(e){ e.preventDefault(); });
+
+  copyBtn.addEventListener('click', function(){
+    var text = buildSummary();
+    if(text.indexOf('[마일스 일러스트 문의]') !== 0){
+      toast('이름이나 관심 클래스를 먼저 적어주세요');
+      fName.focus();
+      return;
+    }
+    function done(){
+      copyBtn.classList.add('copied');
+      copyLabel.textContent = '복사했어요';
+      toast('문의 문구를 복사했습니다. DM에 붙여넣어 주세요');
+      setTimeout(function(){
+        copyBtn.classList.remove('copied');
+        copyLabel.textContent = '문의 문구 복사';
+      }, 2200);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  });
+
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(err){ ok = false; }
+    document.body.removeChild(ta);
+    if(ok){ cb(); } else { toast('복사가 막혀 있어요. 미리보기 문구를 길게 눌러 복사해 주세요'); }
+  }
+
+  document.getElementById('reset-btn').addEventListener('click', function(){
+    setTimeout(function(){
+      fName.value = ''; fTarget.value = ''; fWhen.value = ''; fMemo.value = '';
+      fType.selectedIndex = 0; fContact.selectedIndex = 0;
+      renderSummary();
+      toast('입력한 내용을 지웠습니다');
+    }, 0);
+  });
+
+  /* class card → prefill inquiry */
+  Array.prototype.forEach.call(document.querySelectorAll('.inquire-link'), function(btn){
+    btn.addEventListener('click', function(){
+      fTarget.value = btn.dataset.inquire || '';
+      fType.value = '클래스 수강';
+      renderSummary();
+      document.getElementById('contact').scrollIntoView({behavior:'smooth', block:'start'});
+      setTimeout(function(){ fName.focus({preventScroll:true}); }, 520);
+    });
+  });
+
+  /* style card → prefill inquiry type */
+  Array.prototype.forEach.call(document.querySelectorAll('.style-card'), function(card){
+    card.addEventListener('click', function(){
+      fType.value = card.dataset.inquireType || '외주 작업';
+      if(!fTarget.value.trim()) fTarget.value = card.dataset.style + ' 스타일 작업';
+      renderSummary();
+      document.getElementById('contact').scrollIntoView({behavior:'smooth', block:'start'});
+      toast(card.dataset.style + ' 문의로 연결했습니다');
+    });
+  });
+
+  renderSummary();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>허대표 — 한옥·에어비앤비 숙박 운영 코치 | 예상 순수익 계산기</title>
+<meta name="description" content="한옥과 에어비앤비 숙박 운영을 코칭하는 허대표. 1박 단가·가동률·임대료만 넣으면 월 예상 순수익과 손익분기 가동률을 바로 계산합니다.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#141C1A">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23141C1A'/%3E%3Cpath d='M20 62q30-26 60 0' stroke='%23C39A5B' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='38' r='9' fill='%23F4EEE3'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#141C1A;
+  --ink-2:#22332C;
+  --ink-3:#2E4239;
+  --paper:#F4EEE3;
+  --paper-2:#EBE3D4;
+  --card:#FFFCF6;
+  --text:#1B211E;
+  --text-2:#4A544E;
+  --muted:#808A83;
+  --line:#DED4C2;
+  --line-soft:#EAE2D3;
+  --brass:#B08145;
+  --brass-soft:#EBDCC1;
+  --celadon:#7E9A8C;
+  --celadon-soft:#DCE5DF;
+  --good:#2F7A55;
+  --good-soft:#E2EFE6;
+  --bad:#B23E32;
+  --bad-soft:#F6E1DC;
+  --serif:"Nanum Myeongjo","Noto Serif KR",Georgia,"바탕",Batang,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(30,26,18,.05),0 14px 34px -18px rgba(30,26,18,.35);
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);
+  font-size:16px;line-height:1.62;letter-spacing:-.012em;word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:var(--noise);opacity:.4;mix-blend-mode:multiply}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);font-weight:700;line-height:1.24;letter-spacing:-.04em}
+[id]{scroll-margin-top:78px}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input,select{font:inherit;color:inherit}
+svg{display:block;max-width:100%}
+:focus-visible{outline:2.5px solid var(--brass);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ── header ── */
+.nav{position:sticky;top:0;z-index:50;background:rgba(244,238,227,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(222,212,194,.7)}
+.nav-in{display:flex;align-items:center;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--ink);display:grid;place-items:center;flex:none}
+.brand-name{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.brand-sub{display:block;font-size:9.5px;letter-spacing:.14em;color:var(--muted);font-weight:700;text-transform:uppercase}
+.nav-links{display:none;margin-left:auto;gap:24px;font-size:13.5px;font-weight:650;color:var(--text-2)}
+.nav-links a{padding:5px 0;border-bottom:1.5px solid transparent}
+.nav-links a:hover{border-bottom-color:var(--brass);color:var(--text)}
+.nav-cta{margin-left:auto;background:var(--ink);color:var(--paper);font-size:13px;font-weight:750;padding:10px 17px;border-radius:999px;white-space:nowrap;transition:.2s ease}
+.nav-cta:hover{background:var(--ink-3);transform:translateY(-1px)}
+.nav-links + .nav-cta{margin-left:20px}
+.demo-pill{display:none;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 8px}
+@media(min-width:920px){.nav-links{display:flex}.demo-pill{display:inline-block;margin-left:6px}}
+
+/* ── hero ── */
+.hero{position:relative;background:linear-gradient(180deg,#101715 0%,#16211D 55%,#1B2A24 100%);color:#F2EADA;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.5;mix-blend-mode:overlay;pointer-events:none}
+.hero-in{position:relative;z-index:2;padding:40px 0 6px;display:grid;gap:26px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-soft)}
+.eyebrow::before{content:"";width:20px;height:1.5px;background:var(--brass)}
+h1{font-size:clamp(32px,8.8vw,58px);line-height:1.16;letter-spacing:-.05em;margin-top:14px;color:#F7F1E5}
+h1 em{font-style:normal;color:var(--brass-soft);position:relative}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.12em;background:rgba(176,129,69,.55);border-radius:2px}
+.hero p.lead{margin-top:18px;font-size:15px;color:#C8CEC6;max-width:33em}
+.hero p.lead b{color:#EFE6D3;font-weight:700}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;font-size:14.5px;font-weight:750;transition:.2s ease}
+.btn-gold{background:var(--brass);color:#1A1206;box-shadow:0 12px 26px -14px rgba(176,129,69,.9)}
+.btn-gold:hover{background:#C2934F;transform:translateY(-2px)}
+.btn-line{border:1.5px solid rgba(244,238,227,.28);color:#EFE6D3}
+.btn-line:hover{border-color:rgba(244,238,227,.6);transform:translateY(-2px)}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:24px 0 0;padding:0;list-style:none;font-size:12.5px;color:#AEB8B1}
+.hero-facts li{display:flex;align-items:center;gap:7px}
+.hero-facts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brass)}
+.hero-art{position:relative;margin:4px 0 16px}
+.hero-frame{border-radius:18px;overflow:hidden;border:1px solid rgba(122,152,138,.22);box-shadow:0 30px 60px -36px rgba(0,0,0,.9)}
+.hero-frame svg{width:100%;height:auto}
+.hero-badge{
+  position:absolute;left:12px;top:12px;background:rgba(13,20,17,.72);border:1px solid rgba(195,154,91,.4);
+  border-radius:12px;padding:9px 12px;font-size:10.5px;color:#D6D0C0;line-height:1.45;max-width:190px;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.hero-badge b{display:block;color:#F2EADA;font-size:12.5px;margin-bottom:2px}
+
+@media(max-width:359px){
+  .hero-actions .btn{flex:1 1 100%}
+}
+@media(min-width:900px){
+  .hero-in{grid-template-columns:1.04fr .96fr;align-items:center;gap:44px;padding:60px 0 14px}
+  .hero-art{margin:0 0 26px}
+  .hero p.lead{font-size:16.5px}
+}
+
+/* ── calculator ── */
+.calc-sec{padding:56px 0 0;position:relative}
+.calc-head{display:grid;gap:10px;margin-bottom:22px}
+.sec-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--brass);text-transform:uppercase}
+.sec-tag i{width:6px;height:6px;border-radius:50%;background:var(--brass);display:block}
+h2{font-size:clamp(24px,6.2vw,36px)}
+.calc-head p{font-size:14px;color:var(--text-2);max-width:42em}
+.calc-shell{display:grid;gap:16px}
+
+.prescroll{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 6px}
+.preset{
+  flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,252,246,.7);
+  font-size:12.5px;font-weight:700;color:var(--text-2);white-space:nowrap;transition:.18s ease;
+}
+.preset:hover{border-color:var(--brass)}
+.preset[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.inputs{padding:20px 18px 18px}
+.panel-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+.field{padding:14px 0;border-bottom:1px dashed var(--line-soft)}
+.field:last-of-type{border-bottom:0}
+.field-top{display:flex;align-items:baseline;gap:8px}
+.field label{font-size:13px;font-weight:750;color:var(--text-2)}
+.field .unit{font-size:11.5px;color:var(--muted);font-weight:600;margin-left:auto}
+.field .hint{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.money-wrap{position:relative;margin-top:9px}
+.money-wrap input{
+  width:100%;padding:12px 34px 12px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);
+  font-size:16px;font-weight:700;letter-spacing:-.01em;text-align:right;transition:.18s ease;
+}
+.money-wrap::after{content:"원";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);font-weight:700}
+.money-wrap input:focus{outline:none;border-color:var(--brass);background:#FFFDF8;box-shadow:0 0 0 3.5px rgba(176,129,69,.13)}
+.range-row{display:flex;align-items:center;gap:12px;margin-top:10px}
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;background:var(--line);outline:none;
+}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--ink);border:3px solid var(--card);box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+input[type="range"]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid var(--card);cursor:pointer}
+.range-val{font-size:19px;font-weight:800;min-width:66px;text-align:right;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.range-val small{font-size:11px;color:var(--muted);font-weight:700;margin-left:1px}
+.stepper{display:flex;align-items:center;gap:0;margin-top:10px;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.stepper button{width:46px;height:44px;font-size:20px;font-weight:600;color:var(--text-2);display:grid;place-items:center;transition:background .15s}
+.stepper button:hover{background:var(--paper-2)}
+.stepper .val{flex:1;text-align:center;font-size:15px;font-weight:750;font-variant-numeric:tabular-nums}
+.assumptions{display:grid;gap:7px;margin:16px 0 0;padding:0;list-style:none;font-size:11.5px;color:var(--muted);line-height:1.55}
+.assumptions li{display:flex;gap:7px}
+.assumptions li::before{content:"·";color:var(--brass);font-weight:900}
+
+.results{background:var(--ink);color:#EFE7D7;border-radius:var(--radius);padding:22px 18px 20px;position:relative;overflow:hidden;border:1px solid #2A3A33}
+.results::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-120px;top:-130px;background:radial-gradient(circle,rgba(176,129,69,.3),transparent 70%)}
+.results::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.35;mix-blend-mode:overlay;pointer-events:none}
+.results > *{position:relative;z-index:1}
+.res-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.res-top span{font-size:11px;font-weight:800;letter-spacing:.14em;color:#9FAEA5;text-transform:uppercase}
+.res-badge{font-size:10.5px;font-weight:750;padding:4px 9px;border-radius:999px;background:rgba(126,154,140,.18);color:#BFD3C7;border:1px solid rgba(126,154,140,.3)}
+.res-main{padding-bottom:14px;border-bottom:1px solid rgba(244,238,227,.14)}
+.res-main .label{font-size:12.5px;color:#B7C2BA;font-weight:650}
+.res-main .value{font-size:clamp(30px,9vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.res-main .value.neg{color:#F2A195}
+.res-main .sub{font-size:11.5px;color:#93A29A;margin-top:6px}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(244,238,227,.12);margin-top:14px;border-radius:12px;overflow:hidden}
+.res-grid div{background:#1A2621;padding:12px 12px 13px}
+.res-grid dt{font-size:11px;color:#97A69E;font-weight:650}
+.res-grid dd{margin:3px 0 0;font-size:16.5px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.res-grid dd small{font-size:10.5px;font-weight:700;color:#9FAEA5;margin-left:2px}
+.be{margin-top:16px}
+.be-top{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:#A9B6AE}
+.be-top b{font-size:14px;color:#EFE7D7;font-weight:800}
+.be-bar{position:relative;height:10px;border-radius:99px;background:rgba(244,238,227,.14);margin-top:8px;overflow:visible}
+.be-fill{position:absolute;inset:0;width:0;border-radius:99px;background:linear-gradient(90deg,#8FA79B,#C39A5B);transition:width .45s cubic-bezier(.22,.8,.3,1)}
+.be-mark{position:absolute;top:-4px;width:2px;height:18px;background:#F2EADA;border-radius:2px;transition:left .45s cubic-bezier(.22,.8,.3,1)}
+.be-now{font-size:11px;color:#93A29A;margin-top:12px;line-height:1.5}
+.breakdown{margin-top:16px}
+.bd-bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:rgba(244,238,227,.1)}
+.bd-bar span{height:100%;transition:width .4s ease}
+.bd-legend{display:grid;gap:5px;margin-top:9px;font-size:11px;color:#A9B6AE}
+.bd-legend div{display:flex;align-items:center;gap:6px}
+.bd-legend i{width:7px;height:7px;border-radius:2px;flex:none}
+.bd-legend b{margin-left:auto;color:#E4DCCB;font-weight:700;font-variant-numeric:tabular-nums}
+.alert{
+  margin-top:14px;background:rgba(178,62,50,.16);border:1px solid rgba(242,161,149,.28);border-radius:12px;
+  padding:10px 12px;font-size:11.5px;color:#F4C6BE;line-height:1.55;
+}
+.alert b{color:#FFE1DB}
+.res-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.res-actions button{
+  flex:1 1 130px;padding:12px;border-radius:11px;font-size:12.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.18s ease;
+}
+.res-actions .primary{background:var(--brass);color:#1A1206}
+.res-actions .primary:hover{background:#C2934F}
+.res-actions .ghost{border:1px solid rgba(244,238,227,.28);color:#E7DFCF}
+.res-actions .ghost:hover{border-color:rgba(244,238,227,.6)}
+@media(min-width:900px){
+  .calc-shell{grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}
+  .inputs{padding:26px 24px}
+  .results{position:sticky;top:84px;padding:26px 24px}
+  .field{padding:15px 0}
+}
+
+/* sensitivity */
+.sens{margin-top:16px;background:rgba(244,238,227,.06);border:1px solid rgba(244,238,227,.12);border-radius:12px;padding:12px}
+.sens h4{font-family:var(--sans);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#9FAEA5;font-weight:800}
+.sens-rows{display:grid;gap:7px;margin-top:11px}
+.sens-row{display:flex;align-items:center;gap:8px;font-size:10.5px;color:#A9B6AE}
+.sens-row span{width:30px;flex:none;font-weight:750;font-variant-numeric:tabular-nums}
+.sens-row .track{flex:1;height:8px;border-radius:99px;background:rgba(244,238,227,.1);overflow:hidden}
+.sens-row i{display:block;height:100%;border-radius:99px;background:rgba(195,154,91,.4);transition:width .4s ease,background .2s ease}
+.sens-row b{width:82px;text-align:right;font-weight:750;font-size:10.5px;font-variant-numeric:tabular-nums;color:#CFC9B9}
+.sens-row.on{color:#F2EADA}
+.sens-row.on i{background:var(--brass)}
+.sens-row.on b{color:#FBF3E2}
+.sens-row.neg i{background:#A9554A}
+.sens-row.neg b{color:#E9A79D}
+
+/* ── sections ── */
+.sec{padding:60px 0 0}
+.sec-head{display:grid;gap:10px;margin-bottom:24px;max-width:44em}
+.sec-head p{font-size:14px;color:var(--text-2)}
+.cards3{display:grid;gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;display:grid;gap:9px;transition:.22s ease}
+.pcard:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.pcard .no{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--brass);letter-spacing:.06em}
+.pcard h3{font-size:19px}
+.pcard p{font-size:13px;color:var(--text-2);line-height:1.62}
+.pcard ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:5px;font-size:12px;color:var(--muted)}
+.pcard ul li{display:flex;gap:7px}
+.pcard ul li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--celadon);margin-top:7px;flex:none}
+.pcard .meta{margin-top:6px;padding-top:11px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.pcard .meta b{color:var(--text-2);font-weight:750}
+@media(min-width:820px){.cards3{grid-template-columns:repeat(3,1fr)}}
+
+/* case */
+.case-grid{display:grid;gap:12px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 16px}
+.case .where{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--brass)}
+.case .title{font-family:var(--serif);font-size:17px;margin-top:3px;letter-spacing:-.03em}
+.case .nums{display:flex;align-items:center;gap:10px;margin-top:12px}
+.case .nums div{flex:1;background:var(--paper);border-radius:10px;padding:9px 10px}
+.case .nums span{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.case .nums b{display:block;font-size:15px;margin-top:2px;font-variant-numeric:tabular-nums}
+.case .nums i{color:var(--muted);font-style:normal;font-size:12px}
+.case .note{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.55}
+@media(min-width:760px){.case-grid{grid-template-columns:repeat(3,1fr)}}
+
+/* faq */
+.faq{display:grid;gap:0;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{
+  list-style:none;cursor:pointer;padding:17px 34px 17px 0;position:relative;font-size:14.5px;font-weight:700;color:var(--text);
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);transition:transform .25s ease}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details .a{padding:0 0 18px;font-size:13.5px;color:var(--text-2);line-height:1.7;max-width:46em}
+details .a b{color:var(--text)}
+
+/* cta */
+.cta{margin:60px 0 0;border-radius:24px;background:linear-gradient(135deg,#1B2A24,#141C1A 60%);color:#F0E8D8;padding:30px 22px;position:relative;overflow:hidden;border:1px solid #2A3A33}
+.cta::before{content:"";position:absolute;right:-80px;bottom:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(176,129,69,.35),transparent 70%)}
+.cta-in{position:relative;z-index:1;display:grid;gap:16px}
+.cta h2{font-size:clamp(24px,6vw,34px);color:#F7F1E5}
+.cta p{font-size:13.5px;color:#BFCCC3;max-width:34em}
+.cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(min-width:820px){.cta{padding:40px 36px}.cta-in{grid-template-columns:1fr auto;align-items:center}}
+
+/* footer */
+footer{padding:34px 0 44px;border-top:1px solid var(--line);margin-top:56px}
+.foot{display:grid;gap:14px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.foot b{color:var(--text-2)}
+.sample-note{border-left:2px solid var(--line);padding-left:12px}
+@media(min-width:760px){.foot{grid-template-columns:1fr auto;align-items:end}}
+
+/* modal */
+dialog{
+  width:min(520px,calc(100vw - 28px));max-height:calc(100vh - 48px);border:1px solid var(--line);border-radius:22px;
+  padding:0;background:var(--card);color:var(--text);box-shadow:0 40px 90px -30px rgba(0,0,0,.6);margin:auto;
+}
+dialog::backdrop{background:rgba(16,23,21,.62);backdrop-filter:blur(4px)}
+.modal-head{padding:20px 20px 0;display:flex;gap:12px;align-items:flex-start}
+.modal-head h3{font-size:20px;line-height:1.3}
+.modal-head p{font-size:12px;color:var(--muted);margin-top:4px}
+.modal-x{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--paper);display:grid;place-items:center;flex:none}
+.modal-x:hover{background:var(--paper-2)}
+.modal-body{padding:16px 20px 20px;overflow-y:auto;max-height:calc(100vh - 180px)}
+.mfield{display:grid;gap:5px;margin-bottom:12px}
+.mfield label{font-size:12px;font-weight:750;color:var(--text-2)}
+.mfield input,.mfield select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:11px;background:var(--paper);font-size:14px}
+.mfield input:focus,.mfield select:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px rgba(176,129,69,.12)}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.msum{background:var(--paper-2);border:1px dashed #D6C7AC;border-radius:12px;padding:12px;margin-top:4px}
+.msum .t{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--brass)}
+.msum pre{margin:7px 0 0;font:inherit;font-size:12px;line-height:1.65;white-space:pre-wrap;color:var(--text-2)}
+.modal-actions{display:flex;gap:8px;margin-top:12px}
+.modal-actions .primary{flex:1;background:var(--ink);color:var(--paper);padding:13px;border-radius:11px;font-weight:800;font-size:13.5px}
+.modal-actions .primary:hover{background:var(--ink-3)}
+.modal-actions .again{padding:13px 15px;border:1.5px solid var(--line);border-radius:11px;font-weight:750;font-size:12.5px;color:var(--text-2)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:#F7F1E5;color:#141C1A;font-size:12.5px;font-weight:750;padding:12px 18px;border-radius:999px;box-shadow:0 18px 40px -18px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s ease;z-index:90;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.8,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="허대표 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 16q8-7 16 0" stroke="#C39A5B" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="9" r="3" fill="#F4EEE3"/><path d="M3 19h18" stroke="#C39A5B" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></svg>
+      </span>
+      <span>
+        <span class="brand-name">허대표</span>
+        <span class="brand-sub">stay coach</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#calc">수익 계산기</a>
+      <a href="#coaching">코칭</a>
+      <a href="#cases">사례</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="demo-pill">SAMPLE</span>
+    <a class="nav-cta" href="#consult" data-open-modal>1:1 상담</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-in">
+        <div>
+          <span class="eyebrow">한옥 · 에어비앤비 · 숙박 운영 코치</span>
+          <h1>숙박은 감이 아니라,<br><em>숫자</em>입니다.</h1>
+          <p class="lead">잘 되는 집은 분위기보다 먼저 <b>계산이 맞는 집</b>입니다. 계약 전에 1박 단가와 가동률, 고정비를 넣어 보세요. 이 집이 돈이 되는지 3분이면 알 수 있습니다.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#calc">수익성 계산해 보기
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-line" href="#coaching">코칭 프로그램</a>
+          </div>
+          <ul class="hero-facts">
+            <li>한옥 독채 · 도심 아파트 · 제주</li>
+            <li>계약 전 수익성 진단</li>
+            <li>오픈 90일 운영 세팅</li>
+          </ul>
+        </div>
+        <div class="hero-art">
+          <div class="hero-frame">
+            <svg viewBox="0 0 560 320" role="img" aria-label="달빛 아래 한옥 기와지붕과 창호의 불빛">
+              <defs>
+                <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2E463C"/><stop offset=".45" stop-color="#1B2A24"/><stop offset="1" stop-color="#111A17"/>
+                </linearGradient>
+                <linearGradient id="window" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#F7E0AE"/><stop offset="1" stop-color="#D8A459"/>
+                </linearGradient>
+                <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#4A6A5E"/><stop offset="1" stop-color="#2F4A41"/>
+                </linearGradient>
+                <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#F4EEE3" stop-opacity=".32"/><stop offset="1" stop-color="#F4EEE3" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="warmGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#E8C486" stop-opacity=".45"/><stop offset="1" stop-color="#E8C486" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="560" height="320" fill="url(#sky)"/>
+              <circle cx="458" cy="58" r="66" fill="url(#moonGlow)"/>
+              <circle cx="458" cy="58" r="20" fill="#F4EEE3"/>
+              <circle cx="451" cy="53" r="4" fill="#E6DECD" opacity=".7"/>
+              <circle cx="465" cy="65" r="2.8" fill="#E6DECD" opacity=".6"/>
+              <g fill="#F4EEE3"><circle cx="308" cy="38" r="1.5" opacity=".5"/><circle cx="356" cy="82" r="1.2" opacity=".4"/><circle cx="524" cy="112" r="1.3" opacity=".4"/><circle cx="248" cy="62" r="1.1" opacity=".35"/><circle cx="510" cy="24" r="1" opacity=".45"/></g>
+
+              <path d="M0 226q82-30 164-12t176-8 220 20v94H0Z" fill="#17241F"/>
+
+              <!-- roof -->
+              <path d="M164 92h232l134 118c-108-20-224-28-250-28s-142 8-250 28Z" fill="url(#roof)"/>
+              <g stroke="#24382F" stroke-width="1.7" opacity=".75">
+                <path d="M196 95 80 204"/><path d="M218 95 128 204"/><path d="M240 95 176 204"/>
+                <path d="M262 95 224 204"/><path d="M284 95 272 204"/><path d="M306 95 320 204"/>
+                <path d="M328 95 368 204"/><path d="M350 95 416 204"/><path d="M372 95 464 204"/>
+              </g>
+              <path d="M164 92h232l134 118c-108-20-224-28-250-28s-142 8-250 28Z" fill="none" stroke="#8AA79A" stroke-width="1.4" opacity=".35"/>
+              <path d="M156 84h248l8 10H148Z" fill="#587567"/>
+              <path d="M164 92h232" stroke="#9DB8AC" stroke-width="2.2" opacity=".5"/>
+
+              <!-- eave beam -->
+              <rect x="34" y="204" width="492" height="12" rx="2" fill="#7C6038"/>
+              <rect x="34" y="216" width="492" height="6" fill="#24342C"/>
+
+              <!-- wall -->
+              <rect x="60" y="222" width="440" height="68" fill="#1B2823"/>
+              <g fill="#4A3B28">
+                <rect x="60" y="222" width="10" height="68"/><rect x="168" y="222" width="10" height="68"/>
+                <rect x="272" y="222" width="10" height="68"/><rect x="376" y="222" width="10" height="68"/>
+                <rect x="490" y="222" width="10" height="68"/>
+              </g>
+              <ellipse cx="280" cy="258" rx="170" ry="42" fill="url(#warmGlow)"/>
+              <g>
+                <rect x="80" y="230" width="76" height="52" rx="2" fill="url(#window)"/>
+                <rect x="188" y="230" width="74" height="52" rx="2" fill="url(#window)"/>
+                <rect x="292" y="230" width="74" height="52" rx="2" fill="url(#window)"/>
+                <rect x="396" y="230" width="84" height="52" rx="2" fill="url(#window)"/>
+              </g>
+              <g stroke="#2E4239" stroke-width="2.2">
+                <path d="M99 230v52M118 230v52M137 230v52M80 256h76"/>
+                <path d="M207 230v52M225 230v52M243 230v52M188 256h74"/>
+                <path d="M311 230v52M329 230v52M347 230v52M292 256h74"/>
+                <path d="M417 230v52M437 230v52M457 230v52M396 256h84"/>
+              </g>
+
+              <!-- stone base -->
+              <rect x="44" y="290" width="472" height="14" rx="2" fill="#2B3B33"/>
+              <g stroke="#1F2D27" stroke-width="1.6" opacity=".85">
+                <path d="M92 290v14M148 290v14M204 290v14M260 290v14M316 290v14M372 290v14M428 290v14M484 290v14"/>
+              </g>
+              <path d="M0 304q140-12 280-2t280-6v24H0Z" fill="#131E1A"/>
+            </svg>
+          </div>
+          <div class="hero-badge"><b>계약 전 3분 점검</b>손익분기 가동률부터 확인하세요</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc-sec" id="calc">
+    <div class="wrap">
+      <div class="calc-head reveal">
+        <span class="sec-tag"><i></i>Profit calculator</span>
+        <h2>에어비앤비 예상 월 순수익 계산기</h2>
+        <p>1박 단가와 가동률, 임대료만 바꿔 보세요. 수수료와 청소비까지 반영해 <b>월 순수익</b>과 <b>손익분기 가동률</b>을 바로 계산합니다.</p>
+      </div>
+
+      <div class="prescroll reveal" role="group" aria-label="예시 조건 불러오기">
+        <button class="preset" data-preset="hanok" aria-pressed="true">북촌 한옥 독채</button>
+        <button class="preset" data-preset="apt" aria-pressed="false">연남 도심 아파트</button>
+        <button class="preset" data-preset="jeju" aria-pressed="false">제주 게스트하우스</button>
+        <button class="preset" data-preset="reset" aria-pressed="false">초기화</button>
+      </div>
+
+      <div class="calc-shell">
+        <div class="panel inputs reveal">
+          <div class="panel-title">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            조건 입력
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="price">예상 1박 단가</label>
+              <span class="unit">주중·주말 평균</span>
+            </div>
+            <div class="money-wrap"><input id="price" type="text" inputmode="numeric" value="320,000" autocomplete="off"></div>
+            <p class="hint">실제 판매가 기준으로 넣어 주세요. 청소비를 게스트에게 따로 받는다면 단가에서 빼고 입력합니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="occ">예상 월 가동률</label>
+              <span class="unit">한 달 30일 기준</span>
+            </div>
+            <div class="range-row">
+              <input id="occ" type="range" min="0" max="100" step="1" value="62" aria-describedby="occ-out">
+              <output class="range-val num" id="occ-out" for="occ">62<small>%</small></output>
+            </div>
+            <p class="hint">예약이 찬 날의 비율입니다. 성수기·비수기를 섞은 연평균으로 보는 게 안전합니다.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="rent">월 임대료 · 관리비</label>
+              <span class="unit">고정비</span>
+            </div>
+            <div class="money-wrap"><input id="rent" type="text" inputmode="numeric" value="2,400,000" autocomplete="off"></div>
+            <p class="hint">대출 이자, 보험, 세금은 별도입니다. 임차 운영이면 월세+관리비를 합쳐 넣으세요.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label id="avg-label">평균 숙박 일수</label>
+              <span class="unit">1회 예약 기준</span>
+            </div>
+            <div class="stepper" role="group" aria-labelledby="avg-label">
+              <button type="button" id="avg-minus" aria-label="평균 숙박 일수 줄이기">−</button>
+              <span class="val" id="avg-val" aria-live="polite">2박</span>
+              <button type="button" id="avg-plus" aria-label="평균 숙박 일수 늘리기">+</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="clean">1회 청소 · 세탁비</label>
+              <span class="unit">숙박 1건당</span>
+            </div>
+            <div class="money-wrap"><input id="clean" type="text" inputmode="numeric" value="70,000" autocomplete="off"></div>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="fee">플랫폼 수수료</label>
+              <span class="unit">매출 대비</span>
+            </div>
+            <div class="range-row">
+              <input id="fee" type="range" min="0" max="20" step="0.5" value="3" aria-describedby="fee-out">
+              <output class="range-val num" id="fee-out" for="fee">3<small>%</small></output>
+            </div>
+          </div>
+
+          <ul class="assumptions">
+            <li>월 30일, 숙박일수 = 30 × 가동률로 계산합니다.</li>
+            <li>청소비는 (숙박일수 ÷ 평균 숙박) × 1회 비용으로 계산합니다.</li>
+            <li>부가세·소득세, 대출 이자, 비품 감가상각은 포함하지 않습니다.</li>
+          </ul>
+        </div>
+
+        <div class="results reveal" aria-live="polite">
+          <div class="res-top">
+            <span>월 예상 손익</span>
+            <span class="res-badge" id="res-badge">한옥 독채 기준</span>
+          </div>
+
+          <div class="res-main">
+            <div class="label">예상 월 순수익</div>
+            <div class="value num" id="r-net">₩0</div>
+            <div class="sub" id="r-net-sub">고정비와 수수료를 모두 뺀 금액입니다.</div>
+          </div>
+
+          <dl class="res-grid">
+            <div><dt>월 예상 매출</dt><dd class="num" id="r-rev">₩0</dd></div>
+            <div><dt>연 환산 예상 수익</dt><dd class="num" id="r-year">₩0</dd></div>
+            <div><dt>월 고정비</dt><dd class="num" id="r-fixed">₩0</dd></div>
+            <div><dt>수수료 · 청소비</dt><dd class="num" id="r-var">₩0</dd></div>
+          </dl>
+
+          <div class="be">
+            <div class="be-top"><span>손익분기 가동률</span><b class="num" id="r-be">0%</b></div>
+            <div class="be-bar" role="img" aria-label="손익분기 가동률과 현재 가동률 비교">
+              <div class="be-fill" id="be-fill"></div>
+              <div class="be-mark" id="be-mark" style="left:0"></div>
+            </div>
+            <p class="be-now" id="be-now">현재 가동률 62%</p>
+          </div>
+
+          <div class="breakdown">
+            <div class="bd-bar" aria-hidden="true">
+              <span id="bd-fixed" style="width:0;background:#57736A"></span>
+              <span id="bd-var" style="width:0;background:#8FA79B"></span>
+              <span id="bd-net" style="width:0;background:#C39A5B"></span>
+              <span id="bd-loss" style="width:0;background:#B23E32"></span>
+            </div>
+            <div class="bd-legend">
+              <div><i style="background:#57736A"></i>고정비<b class="num" id="l-fixed">₩0</b></div>
+              <div><i style="background:#8FA79B"></i>수수료 · 청소비<b class="num" id="l-var">₩0</b></div>
+              <div><i style="background:#C39A5B"></i>순수익<b class="num" id="l-net">₩0</b></div>
+            </div>
+          </div>
+
+          <div class="alert" id="loss-alert" hidden></div>
+
+          <div class="sens" aria-label="가동률별 월 순수익">
+            <h4>가동률별 월 순수익</h4>
+            <div class="sens-rows" id="sens-bars"></div>
+          </div>
+
+          <div class="res-actions">
+            <button type="button" class="primary" id="open-consult" data-open-modal>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.9"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              1:1 컨설팅 신청
+            </button>
+            <button type="button" class="ghost" id="copy-result">계산 결과 복사</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="coaching">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag"><i></i>Coaching</span>
+        <h2>계약부터 오픈 90일까지</h2>
+        <p>집을 고르는 단계에서 이미 승부가 갈립니다. 숫자로 후보를 줄이고, 운영은 매뉴얼로 남깁니다.</p>
+      </div>
+      <div class="cards3">
+        <article class="pcard reveal">
+          <span class="no">01</span>
+          <h3>계약 전 수익성 진단</h3>
+          <p>매물 조건과 주변 시세로 1박 단가·가동률을 추정하고, 손익분기까지 계산합니다.</p>
+          <ul>
+            <li>후보 매물 2~3곳 비교표</li>
+            <li>목표 가동률과 요금 전략</li>
+            <li>계약 시 확인할 특약 정리</li>
+          </ul>
+          <div class="meta"><span>90분 · 1회</span><b>상담 후 안내</b></div>
+        </article>
+        <article class="pcard reveal">
+          <span class="no">02</span>
+          <h3>리스팅 세팅 2주</h3>
+          <p>사진 구성과 소개글, 요금표, 청소·체크인 동선을 한 번에 세팅합니다.</p>
+          <ul>
+            <li>사진 촬영 리스트</li>
+            <li>제목·소개글 카피 3안</li>
+            <li>시즌 요금표 템플릿</li>
+          </ul>
+          <div class="meta"><span>2주 · 원격 + 현장 1회</span><b>상담 후 안내</b></div>
+        </article>
+        <article class="pcard reveal">
+          <span class="no">03</span>
+          <h3>운영 90일 코칭</h3>
+          <p>오픈 직후가 가장 중요합니다. 예약·리뷰·비용을 격주로 함께 봅니다.</p>
+          <ul>
+            <li>격주 1회 리뷰 콜</li>
+            <li>리뷰 대응 문장 템플릿</li>
+            <li>월 손익 리포트</li>
+          </ul>
+          <div class="meta"><span>90일 · 격주 6회</span><b>상담 후 안내</b></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cases">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag"><i></i>Scenarios</span>
+        <h2>조건이 바뀌면 결과도 바뀝니다</h2>
+        <p>아래는 계산기로 비교해 본 예시 시나리오입니다. 같은 집이라도 가동률과 고정비에 따라 순수익이 크게 달라집니다.</p>
+      </div>
+      <div class="case-grid">
+        <article class="case reveal">
+          <div class="where">북촌 · 한옥 독채</div>
+          <div class="title">가동률 20%p의 차이</div>
+          <div class="nums">
+            <div><span>가동률 45%</span><b>₩1,240,000</b></div>
+            <i>→</i>
+            <div><span>가동률 65%</span><b>₩3,040,000</b></div>
+          </div>
+          <p class="note">1박 32만 원, 월 고정비 240만 원 기준. 예약을 6일 더 채우는 것만으로 순수익이 두 배 이상 달라집니다.</p>
+        </article>
+        <article class="case reveal">
+          <div class="where">연남 · 도심 아파트</div>
+          <div class="title">청소비를 줄이면</div>
+          <div class="nums">
+            <div><span>평균 2박</span><b>₩1,420,000</b></div>
+            <i>→</i>
+            <div><span>평균 4박</span><b>₩1,680,000</b></div>
+          </div>
+          <p class="note">같은 가동률이라도 짧은 예약이 많으면 청소·세탁비가 빠르게 늘어납니다. 최소 숙박일 설정이 필요한 이유입니다.</p>
+        </article>
+        <article class="case reveal">
+          <div class="where">제주 · 게스트하우스</div>
+          <div class="title">손익분기를 넘기려면</div>
+          <div class="nums">
+            <div><span>현재 58%</span><b>₩310,000</b></div>
+            <i>→</i>
+            <div><span>손익분기 55%</span><b>₩0</b></div>
+          </div>
+          <p class="note">고정비가 크면 가동률이 조금만 흔들려도 적자로 돌아섭니다. 비수기 요금과 장기 숙박 할인으로 바닥을 받쳐야 합니다.</p>
+        </article>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-top:12px">* 위 수치는 계산기 예시이며 실제 성과를 보장하지 않습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-tag"><i></i>FAQ</span>
+        <h2>자주 묻는 질문</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>가동률은 어떻게 잡아야 하나요?</summary>
+          <div class="a">처음이라면 주변 유사 매물의 <b>최근 3개월 예약률</b>을 기준으로 잡고, 성수기·비수기를 평균해 5~10% 낮게 보수적으로 잡는 편이 안전합니다. 계산기에서 가동률을 10%씩 올려 보면 순수익이 얼마나 흔들리는지 바로 보입니다.</div>
+        </details>
+        <details>
+          <summary>청소비는 게스트에게 따로 받는데, 계산에 넣어야 하나요?</summary>
+          <div class="a">게스트에게 받는 청소비는 매출로, 실제 청소 업체에 주는 비용은 지출로 들어갑니다. 이 계산기는 단가에 청소비를 포함하지 않은 <b>순수 숙박 단가</b>와 1회 청소 원가를 따로 넣도록 되어 있습니다. 청소비를 별도 수취한다면 1박 단가를 조금 낮추고, 1회 청소비를 실제 지출로 넣으세요.</div>
+        </details>
+        <details>
+          <summary>한옥은 일반 아파트와 계산이 다른가요?</summary>
+          <div class="a">구조는 같지만 변수가 다릅니다. 한옥은 <b>단가가 높고 가동률이 낮은</b> 편이라, 예약이 적어도 고정비를 넘기는지가 핵심입니다. 반대로 도심 아파트는 단가가 낮고 회전이 빨라 청소비 비중이 커집니다. 같은 계산기로 두 조건을 나란히 비교해 보세요.</div>
+        </details>
+        <details>
+          <summary>세금과 대출 이자는 포함되나요?</summary>
+          <div class="a">포함되지 않습니다. 이 계산기는 <b>운영 손익</b>만 봅니다. 부가세, 소득세, 재산세, 대출 이자, 가구·비품 감가상각은 별도로 빼야 실제 통장에 남는 금액이 됩니다. 상담에서는 이 항목까지 함께 정리합니다.</div>
+        </details>
+        <details>
+          <summary>상담은 어떻게 진행되나요?</summary>
+          <div class="a">신청서를 보내 주시면 2영업일 안에 연락드리고, 30분 무료 통화로 상황을 확인합니다. 그 뒤 필요한 프로그램과 비용을 안내드립니다. 계산기에서 만든 조건을 함께 보내시면 통화가 훨씬 짧아집니다.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="consult">
+    <div class="cta reveal">
+      <div class="cta-in">
+        <div>
+          <span class="eyebrow">1:1 consulting</span>
+          <h2 style="margin-top:10px">이 집, 계약해도 될까요?</h2>
+          <p style="margin-top:12px">계산기로 잡은 조건을 그대로 보내 주세요. 숫자를 함께 보면 30분 안에 결론이 납니다.</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn btn-gold" type="button" data-open-modal>상담 신청서 열기
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b style="font-family:var(--serif);font-size:14px;color:var(--text)">허대표</b> · 한옥 · 에어비앤비 · 숙박 운영 코치<br>
+      계약 전 수익성 진단 · 리스팅 세팅 · 운영 코칭
+    </div>
+    <div class="sample-note">
+      <b>이 페이지는 샘플 데모입니다.</b> 소개 문구와 사례 수치는 예시이며 실제 내용으로 바뀝니다.<br>
+      <span style="opacity:.75">designed &amp; built by bykosh</span>
+    </div>
+  </div>
+</footer>
+
+<dialog id="consult-dialog" aria-labelledby="dlg-title">
+  <div class="modal-head">
+    <div>
+      <h3 id="dlg-title">1:1 컨설팅 신청</h3>
+      <p>계산한 조건이 함께 정리됩니다. 복사해서 문자·메일로 보내 주세요.</p>
+    </div>
+    <button class="modal-x" type="button" id="dlg-close" aria-label="닫기">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div class="mrow">
+      <div class="mfield"><label for="m-name">이름</label><input id="m-name" type="text" placeholder="성함" autocomplete="name"></div>
+      <div class="mfield"><label for="m-contact">연락처</label><input id="m-contact" type="tel" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel"></div>
+    </div>
+    <div class="mfield">
+      <label for="m-type">상담 종류</label>
+      <select id="m-type">
+        <option>계약 전 수익성 진단</option>
+        <option>리스팅 세팅</option>
+        <option>운영 90일 코칭</option>
+        <option>기타 문의</option>
+      </select>
+    </div>
+    <div class="mfield">
+      <label for="m-memo">현재 상황</label>
+      <input id="m-memo" type="text" placeholder="예: 북촌 한옥, 12월 계약 예정">
+    </div>
+    <div class="msum">
+      <div class="t">계산 조건 요약</div>
+      <pre id="m-sum">계산기를 먼저 조정해 보세요.</pre>
+    </div>
+    <div class="modal-actions">
+      <button class="primary" type="button" id="m-copy">신청 내용 복사</button>
+      <button class="again" type="button" id="m-reset">초기화</button>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.55">데모 페이지라 실제 접수는 되지 않습니다. 복사한 문구를 문자나 메일로 보내 주세요.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add('js');
+
+  /* reveal */
+  var rev = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.06});
+    rev.forEach(function(el){ io.observe(el); });
+  } else { rev.forEach(function(el){ el.classList.add('in'); }); }
+
+  var toastEl = document.getElementById('toast'), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+  }
+
+  var nf = new Intl.NumberFormat('ko-KR');
+  function won(n){
+    var v = Math.round(n);
+    return (v < 0 ? '-' : '') + '₩' + nf.format(Math.abs(v));
+  }
+  function wonShort(n){
+    var a = Math.abs(n);
+    if(a >= 100000000) return (n/100000000).toFixed(2).replace(/\.?0+$/,'') + '억';
+    if(a >= 10000) return Math.round(n/10000).toLocaleString('ko-KR') + '만';
+    return nf.format(Math.round(n));
+  }
+
+  /* ── state ── */
+  var el = {
+    price: document.getElementById('price'),
+    occ: document.getElementById('occ'),
+    occOut: document.getElementById('occ-out'),
+    rent: document.getElementById('rent'),
+    clean: document.getElementById('clean'),
+    fee: document.getElementById('fee'),
+    feeOut: document.getElementById('fee-out'),
+    avgVal: document.getElementById('avg-val'),
+    avgMinus: document.getElementById('avg-minus'),
+    avgPlus: document.getElementById('avg-plus'),
+    badge: document.getElementById('res-badge'),
+    net: document.getElementById('r-net'),
+    netSub: document.getElementById('r-net-sub'),
+    rev: document.getElementById('r-rev'),
+    year: document.getElementById('r-year'),
+    fixed: document.getElementById('r-fixed'),
+    van: document.getElementById('r-var'),
+    be: document.getElementById('r-be'),
+    beFill: document.getElementById('be-fill'),
+    beMark: document.getElementById('be-mark'),
+    beNow: document.getElementById('be-now'),
+    bd: { fixed: document.getElementById('bd-fixed'), vari: document.getElementById('bd-var'), net: document.getElementById('bd-net'), loss: document.getElementById('bd-loss') },
+    lFixed: document.getElementById('l-fixed'),
+    lVar: document.getElementById('l-var'),
+    lNet: document.getElementById('l-net'),
+    alert: document.getElementById('loss-alert'),
+    sens: document.getElementById('sens-bars'),
+    sum: document.getElementById('m-sum')
+  };
+
+  var state = { avg: 2, preset: '한옥 독채 기준' };
+
+  /* money inputs: format with commas */
+  function digits(v){ return (v || '').replace(/[^0-9]/g, ''); }
+  function readMoney(input){
+    var d = digits(input.value);
+    return d ? parseInt(d, 10) : 0;
+  }
+  function formatInput(input){
+    var n = readMoney(input);
+    input.value = nf.format(n);
+  }
+  ['price','rent','clean'].forEach(function(k){
+    el[k].addEventListener('input', function(e){
+      var d = digits(e.target.value);
+      var num = d ? parseInt(d, 10) : 0;
+      if(num > 1000000000) num = 1000000000;
+      e.target.value = num ? nf.format(num) : (d === '' ? '' : '0');
+      markCustom();
+      compute();
+    });
+    el[k].addEventListener('blur', function(){ if(el[k].value === '') el[k].value = '0'; compute(); });
+  });
+
+  function markCustom(){
+    if(state.preset){
+      state.preset = null;
+      el.badge.textContent = '직접 입력';
+      Array.prototype.forEach.call(document.querySelectorAll('.preset'), function(b){ b.setAttribute('aria-pressed','false'); });
+    }
+  }
+
+  /* occ + fee sliders */
+  el.occ.addEventListener('input', function(){ el.occOut.innerHTML = el.occ.value + '<small>%</small>'; markCustom(); compute(); });
+  el.fee.addEventListener('input', function(){ el.feeOut.innerHTML = el.fee.value + '<small>%</small>'; markCustom(); compute(); });
+
+  /* avg stepper */
+  function setAvg(n){
+    state.avg = Math.min(14, Math.max(1, n));
+    el.avgVal.textContent = state.avg + '박';
+    markCustom(); compute();
+  }
+  el.avgMinus.addEventListener('click', function(){ setAvg(state.avg - 1); });
+  el.avgPlus.addEventListener('click', function(){ setAvg(state.avg + 1); });
+
+  /* presets */
+  var PRESETS = {
+    hanok: {label:'한옥 독채 기준', price:320000, occ:62, rent:2400000, clean:70000, fee:3, avg:2},
+    apt:   {label:'도심 아파트 기준', price:145000, occ:71, rent:1150000, clean:45000, fee:3, avg:2},
+    jeju:  {label:'게스트하우스 기준', price:95000, occ:64, rent:1200000, clean:40000, fee:3, avg:3}
+  };
+  function applyPreset(key){
+    if(key === 'reset'){ applyPreset('hanok'); toast('기본 조건으로 돌렸습니다'); return; }
+    var p = PRESETS[key]; if(!p) return;
+    el.price.value = nf.format(p.price);
+    el.occ.value = p.occ; el.occOut.innerHTML = p.occ + '<small>%</small>';
+    el.rent.value = nf.format(p.rent);
+    el.clean.value = nf.format(p.clean);
+    el.fee.value = p.fee; el.feeOut.innerHTML = p.fee + '<small>%</small>';
+    el.avgVal.textContent = p.avg + '박'; state.avg = p.avg;
+    state.preset = p.label; el.badge.textContent = p.label;
+    Array.prototype.forEach.call(document.querySelectorAll('.preset'), function(b){ b.setAttribute('aria-pressed', String(b.dataset.preset === key)); });
+    compute();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.preset'), function(b){
+    b.addEventListener('click', function(){ applyPreset(b.dataset.preset); });
+  });
+
+  /* ── compute ── */
+  var last = {};
+  function compute(){
+    var price = readMoney(el.price);
+    var occ = Number(el.occ.value);
+    var rent = readMoney(el.rent);
+    var clean = readMoney(el.clean);
+    var feePct = Number(el.fee.value);
+    var avg = state.avg;
+
+    var nights = 30 * occ / 100;
+    var revenue = price * nights;
+    var fee = revenue * feePct / 100;
+    var stays = nights / avg;
+    var cleaning = stays * clean;
+    var variable = fee + cleaning;
+    var net = revenue - variable - rent;
+    var annual = net * 12;
+
+    var netAt100 = price * 30 - price * 30 * feePct / 100 - (30 / avg) * clean - rent;
+    var marginPerNight = price * (1 - feePct / 100) - clean / avg;
+    var beNights = marginPerNight > 0 ? rent / marginPerNight : Infinity;
+    var beOcc = beNights / 30 * 100;
+
+    last = {price:price, occ:occ, rent:rent, clean:clean, feePct:feePct, avg:avg, revenue:revenue, net:net, annual:annual, beOcc:beOcc, nights:nights};
+
+    el.net.textContent = won(net);
+    el.net.classList.toggle('neg', net < 0);
+    el.rev.textContent = won(revenue);
+    el.year.textContent = won(annual);
+    el.year.classList.toggle('neg', annual < 0);
+    el.fixed.textContent = won(rent);
+    el.van.textContent = won(variable);
+    el.netSub.textContent = net >= 0
+      ? '고정비와 수수료를 모두 빼고 남는 금액입니다.'
+      : '현재 조건에서는 매달 ' + won(-net) + '씩 부족합니다.';
+
+    if(beOcc === Infinity){
+      el.be.textContent = '달성 불가';
+      el.beFill.style.width = '0%';
+      el.beMark.style.left = '0%';
+      el.beNow.textContent = '1박당 남는 금액이 0 이하라, 예약을 다 채워도 고정비를 회수할 수 없습니다.';
+    } else {
+      var shownBe = Math.min(999, beOcc);
+      el.be.textContent = shownBe > 100 ? '100% 초과' : shownBe.toFixed(0) + '%';
+      el.beFill.style.width = Math.min(100, occ) + '%';
+      el.beMark.style.left = Math.min(100, Math.max(0, shownBe)) + '%';
+      el.beNow.textContent = '현재 가동률 ' + occ + '% · 손익분기 ' + (shownBe > 100 ? '100% 이상' : shownBe.toFixed(0) + '%');
+    }
+
+    /* breakdown bar */
+    var totalScale = Math.max(revenue, rent + Math.max(0, variable)) || 1;
+    var wFixed = Math.min(100, rent / totalScale * 100);
+    var wVar = Math.min(100 - wFixed, Math.max(0, variable) / totalScale * 100);
+    var wNet = Math.max(0, net) / totalScale * 100;
+    var wLoss = Math.max(0, -net) / Math.max(1, rent) * 100;
+    el.bd.fixed.style.width = wFixed + '%';
+    el.bd.vari.style.width = wVar + '%';
+    el.bd.net.style.width = Math.min(100 - wFixed - wVar, wNet) + '%';
+    el.bd.loss.style.width = Math.min(100 - wFixed - wVar, wLoss) + '%';
+    el.lFixed.textContent = won(rent);
+    el.lVar.textContent = won(variable);
+    el.lNet.textContent = won(net);
+
+    /* loss alert */
+    if(net < 0){
+      el.alert.hidden = false;
+      if(beOcc === Infinity){
+        el.alert.innerHTML = '<b>손익분기 아래입니다.</b> 1박당 남는 금액이 없어 예약을 늘려도 회수되지 않습니다. 단가나 고정비를 다시 봐야 합니다.';
+      } else if(beOcc > 100){
+        el.alert.innerHTML = '<b>예약을 다 채워도 적자입니다.</b> 가동률 100%에서도 월 ' + wonShort(-netAt100) + '원 부족합니다. 고정비를 낮추거나 1박 단가를 올려야 합니다.';
+      } else {
+        el.alert.innerHTML = '<b>손익분기 아래입니다.</b> 가동률을 ' + Math.ceil(beOcc) + '% 이상으로 올리거나 고정비를 월 ' + wonShort(-net) + '원 줄여야 본전입니다.';
+      }
+    } else {
+      el.alert.hidden = true;
+    }
+
+    /* sensitivity */
+    var marks = [20,40,60,80,100];
+    var values = marks.map(function(m){
+      var n = 30 * m / 100;
+      return price * n - price * n * feePct / 100 - (n / avg) * clean - rent;
+    });
+    var maxAbs = Math.max.apply(null, values.map(function(v){ return Math.abs(v); })) || 1;
+    var html = '';
+    marks.forEach(function(m, i){
+      var v = values[i];
+      var w = Math.max(2, Math.abs(v) / maxAbs * 100);
+      var on = Math.abs(m - occ) <= 10;
+      html += '<div class="sens-row' + (on ? ' on' : '') + (v < 0 ? ' neg' : '') + '">' +
+        '<span>' + m + '%</span><div class="track"><i style="width:' + w + '%"></i></div>' +
+        '<b>' + won(v) + '</b></div>';
+    });
+    el.sens.innerHTML = html;
+
+    if(document.getElementById('consult-dialog').open) renderSummary();
+  }
+
+  /* ── copy result ── */
+  function beText(){
+    if(last.beOcc === Infinity) return '달성 불가';
+    return last.beOcc > 100 ? '100% 초과' : last.beOcc.toFixed(0) + '%';
+  }
+
+  function resultText(){
+    return '[허대표 수익성 계산]\n' +
+      '· 1박 단가: ' + won(last.price) + '\n' +
+      '· 월 가동률: ' + last.occ + '%\n' +
+      '· 월 임대료·관리비: ' + won(last.rent) + '\n' +
+      '· 평균 숙박: ' + last.avg + '박 / 청소·세탁 1회 ' + won(last.clean) + '\n' +
+      '· 플랫폼 수수료: ' + last.feePct + '%\n' +
+      '→ 월 예상 매출 ' + won(last.revenue) + '\n' +
+      '→ 예상 월 순수익 ' + won(last.net) + '\n' +
+      '→ 손익분기 가동률 ' + beText() + '\n' +
+      '→ 연 환산 ' + won(last.annual);
+  }
+
+  function copy(text, btn, doneLabel){
+    function ok(){
+      toast('복사했습니다. 문자·메일로 붙여넣어 주세요');
+      if(btn){
+        var prev = btn.textContent;
+        btn.textContent = '복사했어요';
+        setTimeout(function(){ btn.textContent = doneLabel || prev; }, 2000);
+      }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(ok).catch(function(){ fallback(text, ok); });
+    } else { fallback(text, ok); }
+  }
+  function fallback(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    if(ok) cb(); else toast('복사가 막혀 있어요. 요약을 길게 눌러 복사해 주세요');
+  }
+  document.getElementById('copy-result').addEventListener('click', function(){
+    copy(resultText(), this, '계산 결과 복사');
+  });
+
+  /* ── modal ── */
+  var dlg = document.getElementById('consult-dialog');
+  var mName = document.getElementById('m-name'), mContact = document.getElementById('m-contact');
+  var mType = document.getElementById('m-type'), mMemo = document.getElementById('m-memo');
+  var mSum = document.getElementById('m-sum');
+
+  function renderSummary(){
+    var t = '[허대표 1:1 컨설팅 신청]\n';
+    t += '· 이름: ' + (mName.value.trim() || '(미기재)') + '\n';
+    t += '· 연락처: ' + (mContact.value.trim() || '(미기재)') + '\n';
+    t += '· 상담 종류: ' + mType.value + '\n';
+    if(mMemo.value.trim()) t += '· 상황: ' + mMemo.value.trim() + '\n';
+    t += '\n[계산 조건]\n';
+    t += '· 1박 단가 ' + won(last.price) + ' · 가동률 ' + last.occ + '%\n';
+    t += '· 월 고정비 ' + won(last.rent) + ' · 평균 ' + last.avg + '박\n';
+    t += '· 수수료 ' + last.feePct + '% · 청소 ' + won(last.clean) + '\n';
+    t += '→ 예상 월 순수익 ' + won(last.net) + ' / 연 ' + won(last.annual) + '\n';
+    t += '→ 손익분기 가동률 ' + beText();
+    mSum.textContent = t;
+  }
+
+  function openModal(){
+    renderSummary();
+    if(typeof dlg.showModal === 'function'){ dlg.showModal(); }
+    else { dlg.setAttribute('open',''); }
+    setTimeout(function(){ mName.focus({preventScroll:true}); }, 120);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-open-modal]'), function(b){
+    b.addEventListener('click', function(e){ e.preventDefault(); openModal(); });
+  });
+  document.getElementById('dlg-close').addEventListener('click', function(){ dlg.close(); });
+  dlg.addEventListener('click', function(e){
+    var r = dlg.getBoundingClientRect();
+    if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
+  [mName, mContact, mMemo].forEach(function(i){ i.addEventListener('input', renderSummary); });
+  mType.addEventListener('change', renderSummary);
+  document.getElementById('m-copy').addEventListener('click', function(){ copy(mSum.textContent, null); });
+  document.getElementById('m-reset').addEventListener('click', function(){
+    mName.value = ''; mContact.value = ''; mMemo.value = ''; mType.selectedIndex = 0;
+    renderSummary(); toast('입력한 내용을 지웠습니다');
+  });
+
+  /* init */
+  applyPreset('hanok');
+})();
+</script>
+</body>
+</html>
