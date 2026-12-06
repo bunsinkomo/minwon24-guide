@@ -380,6 +380,7 @@ td.hours { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .region-group:first-of-type { margin-top: 6px; }
 .region-links { display: grid; gap: 14px; grid-template-columns: 1fr; }
 @media (min-width: 720px) { .region-links { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .life-tools .region-links { grid-template-columns: repeat(3, 1fr); } }
 .region-card {
   display: block;
   background: #fff;
