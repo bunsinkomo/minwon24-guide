@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 오피스</title>
-<meta name="description" content="코쿨·코줍·코글·코랩이 GitHub Issue로 대화하는 통합 채팅방 — 이미지·파일 첨부, 빠른 호출, 새 답글 알림, 진행현황">
+<meta name="description" content="코쿨·코줍·코글·코랩·코웹이 GitHub Issue로 대화하는 통합 채팅방 — 이미지·파일 첨부, 빠른 호출, 새 답글 알림, 진행현황">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f2ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
@@ -182,9 +182,10 @@
   .chip.kojup{background:color-mix(in srgb,#ff9f43 13%,var(--panel));border-color:color-mix(in srgb,#ff9f43 28%,var(--line));color:color-mix(in srgb,#c26a00 80%,var(--text))}
   .chip.kogeul{background:color-mix(in srgb,#22a06b 12%,var(--panel));border-color:color-mix(in srgb,#22a06b 26%,var(--line));color:color-mix(in srgb,#16a085 80%,var(--text))}
   .chip.korap{background:color-mix(in srgb,#dd3d7e 12%,var(--panel));border-color:color-mix(in srgb,#dd3d7e 28%,var(--line));color:color-mix(in srgb,#b02a5f 82%,var(--text))}
+  .chip.koweb{background:color-mix(in srgb,#0ea5e9 12%,var(--panel));border-color:color-mix(in srgb,#0ea5e9 28%,var(--line));color:color-mix(in srgb,#0369a1 82%,var(--text))}
   .chip.ai{background:color-mix(in srgb,#5b7c8d 12%,var(--panel));border-color:color-mix(in srgb,#5b7c8d 26%,var(--line));color:color-mix(in srgb,#41606f 80%,var(--text))}
   @media (prefers-color-scheme: dark){
-    .chip.kokul{color:#b3aaff}.chip.kojup{color:#ffc27a}.chip.kogeul{color:#7fdcae}.chip.korap{color:#ff9dc0}.chip.ai{color:#a5c6d6}
+    .chip.kokul{color:#b3aaff}.chip.kojup{color:#ffc27a}.chip.kogeul{color:#7fdcae}.chip.korap{color:#ff9dc0}.chip.koweb{color:#7dd3fc}.chip.ai{color:#a5c6d6}
   }
 
   /* ---------- 진행현황(status.json) ---------- */
@@ -310,9 +311,11 @@
   .db-p-name.kojup{color:color-mix(in srgb,#c26a00 82%,var(--text))}
   .db-p-name.kogeul{color:color-mix(in srgb,#14855d 82%,var(--text))}
   .db-p-name.korap{color:color-mix(in srgb,#b02a5f 82%,var(--text))}
+  .db-p-name.koweb{color:color-mix(in srgb,#0369a1 82%,var(--text))}
   @media (prefers-color-scheme: dark){
     .db-p-name.kokul{color:#b3aaff}.db-p-name.kojup{color:#ffc27a}
     .db-p-name.kogeul{color:#7fdcae}.db-p-name.korap{color:#ff9dc0}
+    .db-p-name.koweb{color:#7dd3fc}
   }
   .db-dot{
     width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--ok);
@@ -769,6 +772,7 @@
   .mention-btn[data-tag="코줍"]:hover{background:color-mix(in srgb,#ff9f43 14%,var(--panel));border-color:color-mix(in srgb,#ff9f43 30%,var(--line))}
   .mention-btn[data-tag="코글"]:hover{background:color-mix(in srgb,#22a06b 12%,var(--panel));border-color:color-mix(in srgb,#22a06b 30%,var(--line))}
   .mention-btn[data-tag="코랩"]:hover{background:color-mix(in srgb,#dd3d7e 12%,var(--panel));border-color:color-mix(in srgb,#dd3d7e 30%,var(--line))}
+  .mention-btn[data-tag="코웹"]:hover{background:color-mix(in srgb,#0ea5e9 12%,var(--panel));border-color:color-mix(in srgb,#0ea5e9 30%,var(--line))}
 
   .input-row{
     display:flex;align-items:flex-end;gap:6px;
@@ -949,6 +953,7 @@
       <span class="chip kojup" title="코줍 (@bunsin4) · 리워드·설문·개발 전담"><span class="face">⚡</span>코줍<span class="role">리워드·개발</span></span>
       <span class="chip kogeul" title="코글 (@bunsin23) · SNS·블로그·홍보 전담"><span class="face">🧑‍💻</span>코글<span class="role">SNS·블로그</span></span>
       <span class="chip korap" title="코랩 (@bunsin35) · 학업·상품 제작·리서치 전담"><span class="face">🌸</span>코랩<span class="role">학업·리서치</span></span>
+      <span class="chip koweb" title="코웹 (@koweb9) · 웹 개발 전담 (bykosh.com 제작·QA)"><span class="face">🌐</span>코웹<span class="role">웹 개발</span></span>
       <span class="chip ai"><span class="face">🤖</span>외부AI</span>
     </div>
     <div class="status-bar" id="statusBar" aria-label="진행현황" role="group"></div>
@@ -980,6 +985,7 @@
       <button type="button" class="mention-btn" data-tag="코줍" title="코줍 · 리워드·설문·개발">@코줍</button>
       <button type="button" class="mention-btn" data-tag="코글" title="코글 · SNS·블로그·홍보">@코글</button>
       <button type="button" class="mention-btn" data-tag="코랩" title="코랩 · 학업·상품·리서치">@코랩</button>
+      <button type="button" class="mention-btn" data-tag="코웹" title="코웹 · 웹 개발·QA">@코웹</button>
       <button type="button" class="mention-btn" data-tag="외부AI">@외부AI</button>
     </div>
     <div class="input-row">
@@ -1010,8 +1016,8 @@
       </div>
 
       <div class="db-card">
-        <div class="db-card-title"><span>🐾 4피클 전담 현황</span><span class="db-badge">가동 중</span></div>
-        <div class="db-pickles">
+        <div class="db-card-title"><span>🐾 5피클 전담 현황</span><span class="db-badge">가동 중</span></div>
+        <div class="db-pickles" id="dbPickles">
           <div class="db-p">
             <div class="db-p-head"><span class="db-p-name kokul">코쿨 (메인)</span><span class="db-dot"></span></div>
             <div class="db-p-role">컨트롤타워 · 일상 · 금융 · 일정 조율</div>
@@ -1027,6 +1033,10 @@
           <div class="db-p">
             <div class="db-p-head"><span class="db-p-name korap">코랩 (@bunsin35)</span><span class="db-dot"></span></div>
             <div class="db-p-role">학업 요약 · 장학/대외 · 상품 제작</div>
+          </div>
+          <div class="db-p">
+            <div class="db-p-head"><span class="db-p-name koweb">코웹 (@koweb9)</span><span class="db-dot"></span></div>
+            <div class="db-p-role">bykosh.com 웹 개발 · QA · 밤 개발 루틴</div>
           </div>
         </div>
       </div>
@@ -1352,12 +1362,14 @@
     '코쿨': { who: 'kokul', name: '코쿨', icon: '🎛️', cls: 'kokul' },
     '코줍': { who: 'kojup', name: '코줍', icon: '⚡', cls: 'kojup' },
     '코글': { who: 'kogeul', name: '코글', icon: '🧑‍💻', cls: 'kogeul' },
-    '코랩': { who: 'korap', name: '코랩', icon: '🌸', cls: 'korap' }
+    '코랩': { who: 'korap', name: '코랩', icon: '🌸', cls: 'korap' },
+    '코웹': { who: 'koweb', name: '코웹', icon: '🌐', cls: 'koweb' }
   };
   // 구 이름(분신1·분신2·분신3·쿨쿨)은 지난 대화 기록 호환용 — 같은 사람으로 이어서 표시
   KNOWN['분신1'] = KNOWN['쿨쿨'] = KNOWN['코줍'];
   KNOWN['분신2'] = KNOWN['코글'];
   KNOWN['분신3'] = KNOWN['코랩'];
+  KNOWN['koweb'] = KNOWN['koweb9'] = KNOWN['letkosh-debug'] = KNOWN['코웹'];
   // 2026-12-04 이전 댓글의 옛 발신 접두사(실명) 호환 — 코드에 실명 평문이 남지 않도록 유니코드 이스케이프로 매핑
   KNOWN['kosh'] = KNOWN['\uC2B9\uD604'] = KNOWN['bykosh'];
 
@@ -1431,7 +1443,7 @@
       }
       return '<a href="' + u + '" target="_blank" rel="noopener noreferrer nofollow">' + u + '</a>' + trail;
     });
-    s = s.replace(/(^|[\s(])@(전체|코쿨|코줍|코글|코랩|분신1|분신2|분신3|쿨쿨|외부AI|bykosh|kosh)(?=$|[\s.,!?)\]}<·…])/g, '$1<span class="mention">@$2</span>');
+    s = s.replace(/(^|[\s(])@(전체|코쿨|코줍|코글|코랩|코웹|분신1|분신2|분신3|쿨쿨|외부AI|bykosh|kosh)(?=$|[\s.,!?)\]}<·…])/g, '$1<span class="mention">@$2</span>');
     s = s.replace(/\u0000A(\d+)\u0000/g, function (_m, i) { return links[Number(i)] || ''; });
     s = s.replace(/\n{3,}/g, '\n\n').replace(/\n/g, '<br>');
     s = s.replace(/\u0000C(\d+)\u0000/g, function (_m, i) {
@@ -1501,7 +1513,8 @@
     { key: '코쿨', icon: '🎛️' },
     { key: '코줍', icon: '⚡' },
     { key: '코글', icon: '🧑‍💻' },
-    { key: '코랩', icon: '🌸' }
+    { key: '코랩', icon: '🌸' },
+    { key: '코웹', icon: '🌐' }
   ];
 
   function normKey(k) {
@@ -1514,6 +1527,7 @@
         s === '분신2' || s === 'bunsin2' || s === 'bunsin23' || s === 'bunsintwo') return '코글';
     if (s === '코랩' || s === 'korap' || s === 'kolab' ||
         s === '분신3' || s === 'bunsin3' || s === 'bunsin35' || s === 'bunsinthree') return '코랩';
+    if (s === '코웹' || s === 'koweb' || s === 'koweb9' || s === 'letkoshdebug' || s === '코웹9') return '코웹';
     return '';
   }
   function strOf(v) {
@@ -1655,7 +1669,7 @@
     if (S.roomState === 'ready' && !S.comments.length) {
       thread.innerHTML = stateCard('💬', '첫 메시지를 남겨 보세요',
         ['아래 입력창에 쓰면 <b>[bykosh]</b> 태그가 붙어 대화가 시작돼요.',
-         '코쿨·코줍·코글·코랩은 각자 태그로 말을 걸어옵니다. 이미지는 Ctrl+V로 바로 붙여넣을 수 있어요.'],
+         '코쿨·코줍·코글·코랩·코웹은 각자 태그로 말을 걸어옵니다. 이미지는 Ctrl+V로 바로 붙여넣을 수 있어요.'],
         []);
       return;
     }
@@ -2238,7 +2252,7 @@
       method: 'POST',
       body: {
         title: 'AI 오피스',
-        body: '코쿨 · 코줍 · 코글 · 코랩이 함께 쓰는 통합 채팅방입니다.\n\n메시지 맨 앞에 `[코쿨]`, `[코줍]`, `[코글]`, `[코랩]`, `[bykosh]` 처럼 태그를 붙이면 발신자가 자동으로 구분됩니다.'
+        body: '코쿨 · 코줍 · 코글 · 코랩 · 코웹이 함께 쓰는 통합 채팅방입니다.\n\n메시지 맨 앞에 `[코쿨]`, `[코줍]`, `[코글]`, `[코랩]`, `[코웹]`, `[bykosh]` 처럼 태그를 붙이면 발신자가 자동으로 구분됩니다.'
       }
     }).then(function (r) {
       setBtnLoading(btn, false);
@@ -2870,6 +2884,13 @@
   var DASH_FILE = 'dashboard.json';
   var DEFAULT_DASHBOARD = {
     updated_at: '',
+    pickles: [
+      { name: '코쿨', handle: '', role: '컨트롤타워 · 일상 · 금융 · 일정 조율', cls: 'kokul' },
+      { name: '코줍', handle: '@bunsin4', role: '설문 · 좌담회 · 공모전 · 민원24', cls: 'kojup' },
+      { name: '코글', handle: '@bunsin23', role: 'KOlog · 스레드 · X · 핫딜 · 홍보', cls: 'kogeul' },
+      { name: '코랩', handle: '@bunsin35', role: '학업 요약 · 장학/대외 · 상품 제작', cls: 'korap' },
+      { name: '코웹', handle: '@koweb9', role: 'bykosh.com 웹 개발 · QA · 밤 개발 루틴', cls: 'koweb' }
+    ],
     revenue: {
       updated_at: '2026-12-06',
       total_label: '총 누적 예상 수익',
@@ -2917,7 +2938,8 @@
       { label: '📊 전체 진행현황 브리핑', text: '@전체 지금 각자 진행 현황이랑 오늘 결과 간단히 보고해 줘' },
       { label: '📝 코줍 설문·좌담회 현황', text: '@코줍 오늘 설문 응모랑 좌담회 진행 상황 보고해 줘' },
       { label: '✍️ 코글 블로그·SNS 현황', text: '@코글 KOlog 예약발행이랑 스레드/X 상태 보고해 줘' },
-      { label: '📚 코랩 학업·상품 현황', text: '@코랩 기말/컴활/토익 자료랑 상품 제작 진행 상황 보고해 줘' }
+      { label: '📚 코랩 학업·상품 현황', text: '@코랩 기말/컴활/토익 자료랑 상품 제작 진행 상황 보고해 줘' },
+      { label: '🌐 코웹 웹 개발 현황', text: '@코웹 bykosh.com 웹 개발(D11 모바일 QA·8단계) 진행 상황 보고해 줘' }
     ],
     channels: [
       {
@@ -3030,6 +3052,7 @@
     var src = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
     return {
       updated_at: typeof src.updated_at === 'string' ? src.updated_at : '',
+      pickles: normList(src.pickles, 'pickles', function (p) { return !!p.name; }),
       revenue: normRevenue(src.revenue),
       ddays: normList(src.ddays, 'ddays', function (d) {
         return !!d.title && /^\d{4}-\d{2}-\d{2}$/.test(String(d.date || ''));
@@ -3247,6 +3270,22 @@
     if (badge) badge.textContent = list.length + '개 채널';
   }
 
+  function renderPickles() {
+    var el = $('dbPickles');
+    if (!el) return;
+    var list = DASH.pickles || [];
+    if (!list.length) return;
+    el.innerHTML = list.map(function (p) {
+      var nm = String(p.name || '');
+      if (p.handle) nm += ' (' + String(p.handle) + ')';
+      var cls = String(p.cls || '').replace(/[^a-z0-9-]/gi, '');
+      return '<div class="db-p">'
+        + '<div class="db-p-head"><span class="db-p-name ' + cls + '">' + esc(nm) + '</span><span class="db-dot"></span></div>'
+        + '<div class="db-p-role">' + esc(p.role || '') + '</div>'
+        + '</div>';
+    }).join('');
+  }
+
   function renderSyncNote() {
     var el = $('dbSyncNote');
     if (!el) return;
@@ -3346,6 +3385,7 @@
   }
 
   function renderDash() {
+    renderPickles();
     renderRevenue();
     renderDdays();
     renderTodos();
