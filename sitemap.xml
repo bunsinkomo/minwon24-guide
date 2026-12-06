@@ -223,6 +223,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://bykosh.com/bucheon/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bykosh.com/anyang/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bykosh.com/seongnam/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://bykosh.com/en/korea-wh/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
