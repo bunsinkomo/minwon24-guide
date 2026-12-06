@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#0a1120">
 <link rel="canonical" href="https://bykosh.com/en/korea-wh/">
 <link rel="alternate" hreflang="en" href="https://bykosh.com/en/korea-wh/">
+<link rel="alternate" hreflang="ja" href="https://bykosh.com/ja/korea-wh/">
 <link rel="alternate" hreflang="x-default" href="https://bykosh.com/en/korea-wh/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="bykosh">
@@ -110,7 +111,9 @@
   .head nav a{color:#4a5568;text-decoration:none;padding:4px 0;white-space:nowrap}
   .head nav a:hover{color:var(--ink)}
   .head .nav-cta{display:none}
-  .lang{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#6b778c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .lang{display:inline-flex;align-items:center;justify-content:center;min-width:34px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#6b778c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 9px;text-decoration:none}
+  .lang.on{background:#0a1120;border-color:#0a1120;color:#fff}
+  .langs{display:flex;align-items:center;gap:6px;flex:none}
 
   /* hero */
   .hero{position:relative;isolation:isolate;overflow:hidden;border-radius:28px;background:#0a1120;color:#fff;padding:clamp(26px,5.2vw,54px)}
@@ -294,7 +297,7 @@
     .kv{grid-template-columns:1fr;gap:1px}
     .kv dt{padding-top:8px}
     .head nav{order:3;width:100%;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;padding-bottom:2px}
-    .head .lang{order:2;margin-left:auto}
+    .head .langs{order:2;margin-left:auto}
     .head nav a{padding:2px 0}
     .head .nav-cta{display:inline-flex;font-weight:800;color:var(--brand)}
   }
@@ -327,7 +330,10 @@
       <a href="#arrival">Arrival</a>
       <a class="nav-cta" href="pay/">Pay calculator</a>
     </nav>
-    <span class="lang" aria-label="Language: English">EN</span>
+    <div class="langs" aria-label="Language">
+      <span class="lang on" lang="en" aria-current="page">EN</span>
+      <a class="lang" href="https://bykosh.com/ja/korea-wh/" hreflang="ja" lang="ja">JA</a>
+    </div>
   </header>
 
   <section class="hero">
@@ -722,6 +728,7 @@
       <a href="https://bykosh.com/">bykosh.com</a>
       <a href="pay/">Pay calculator (2027)</a>
       <a href="https://bykosh.com/minwon24/">Government services</a>
+      <a href="https://bykosh.com/ja/korea-wh/" hreflang="ja" lang="ja">日本語</a>
       <a href="https://bykosh.com/privacy.html">Privacy</a>
     </div>
     <p>Information only, not legal or immigration advice. Rates checked 6 December 2026 against Ministry of Employment and Labor Notice No. 2026-60, the National Pension Service foreign-worker table, the Justice Ministry H-1 manual and Korail fares. USD figures use ₩1,380/US$ (December 2026 planning rate). Work hours, quotas and stay limits differ by nationality — confirm with your local Korean embassy.</p>
