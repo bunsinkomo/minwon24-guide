@@ -4,10 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>마일스 일러스트 — 그림책 일러스트레이터 · 아이패드 드로잉 클래스</title>
-<meta name="description" content="그림책 일러스트레이터 마일스의 클래스 안내. 성인반·키즈반·원데이 클래스를 홍대·강남·온라인 지점에서 만나보세요.">
+<meta name="description" content="그림책 일러스트레이터 마일스의 클래스 안내. 성인반·키즈반·원데이 클래스를 분당 마일스 작업실·죽전 신세계 사우스시티·명동 신세계 본점에서 만나보세요.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FBF6EC">
 <meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="마일스 일러스트">
+<meta property="og:title" content="마일스 일러스트 — 그림책 일러스트레이터 · 아이패드 드로잉 클래스">
+<meta property="og:description" content="성인반·키즈반·원데이 클래스. 분당 마일스 작업실 / 죽전 신세계 사우스시티 / 명동 신세계 본점.">
+<meta property="og:url" content="https://bykosh.com/demo/miles-illust/">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23FBF6EC'/%3E%3Ccircle cx='50' cy='46' r='20' fill='%23D9764C'/%3E%3Cpath d='M22 74q28-16 56 0' stroke='%235F7F63' stroke-width='7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -197,20 +203,20 @@ h2{font-size:clamp(25px,6.4vw,36px);letter-spacing:-.05em}
 .cls-art svg{width:100%;height:100%}
 .cls-art::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.4;mix-blend-mode:multiply;pointer-events:none}
 .cls-body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1;gap:10px}
-.cls-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cls-top{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px}
 .tag{font-size:11px;font-weight:800;letter-spacing:.02em;padding:4px 9px;border-radius:999px}
 .tag.adult{background:var(--clay-soft);color:#9A4526}
 .tag.kids{background:var(--sage-soft);color:#4A6A47}
 .tag.oneday{background:#E3ECF2;color:#3D6178}
-.place{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:auto;display:inline-flex;align-items:center;gap:4px}
+.place{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:0;justify-self:end;text-align:right;display:inline-flex;align-items:center;gap:4px}
 .cls h3{font-size:19px;letter-spacing:-.04em}
 .cls .desc{font-size:13px;color:var(--ink-2);line-height:1.6}
 .specs{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:5px;font-size:12px;color:var(--muted)}
 .specs li{display:flex;gap:8px}
 .specs b{color:var(--ink-2);font-weight:700;min-width:34px}
-.cls-foot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:10px}
-.price{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:-.03em}
-.price small{font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:600;margin-left:2px}
+.cls-foot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.price{font-family:var(--serif);font-size:17px;font-weight:700;letter-spacing:-.03em;display:flex;flex-direction:column;line-height:1.3}
+.price small{font-family:var(--sans);font-size:10.5px;color:var(--muted);font-weight:600;margin-left:0;letter-spacing:0}
 .inquire-link{
   margin-left:auto;font-size:12.5px;font-weight:800;color:var(--clay);
   display:inline-flex;align-items:center;gap:4px;padding:4px 0;border-bottom:1px solid transparent;
@@ -292,13 +298,22 @@ h2{font-size:clamp(25px,6.4vw,36px);letter-spacing:-.05em}
   white-space:pre-wrap;word-break:break-word;min-height:64px;
 }
 .form-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.btn-copy{
+.btn-send{
   flex:1 1 150px;background:var(--clay);color:#FFF8F0;padding:13px 16px;border-radius:12px;
   font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
   transition:background .18s ease,transform .18s ease;
 }
-.btn-copy:hover{background:#B2543A;transform:translateY(-1px)}
-.btn-copy.copied{background:var(--sage)}
+.btn-send:hover{background:#B2543A;transform:translateY(-1px)}
+.btn-copy{
+  flex:1 1 130px;background:transparent;color:var(--ink-2);padding:12px 16px;border-radius:12px;
+  border:1.5px solid var(--line);font-weight:800;font-size:13.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .18s ease,color .18s ease;
+}
+.btn-copy:hover{border-color:var(--ink-2);color:var(--ink)}
+.btn-copy.copied{background:var(--sage);border-color:var(--sage);color:#FFF8F0}
+.contact-mail{color:#FBF4E7;font-weight:700;border-bottom:1px solid rgba(233,164,107,.65)}
+.contact-mail:hover{border-bottom-color:var(--apricot)}
 .btn-reset{
   padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);font-weight:750;font-size:13.5px;color:var(--ink-2);
 }
@@ -340,6 +355,8 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
 .art-bob{animation:bob 6s ease-in-out infinite}
 .art-drift{animation:drift 9s ease-in-out infinite}
 </style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script src="/ga.js"></script>
 </head>
 <body>
 <header class="nav">
@@ -379,7 +396,7 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
           <a class="btn btn-ghost" href="#contact">외주 · 출강 문의</a>
         </div>
         <ul class="hero-meta">
-          <li><b>홍대</b> · <b>강남</b> · <b>온라인</b> 지점</li>
+          <li><b>분당</b> · <b>죽전</b> · <b>명동</b> 3곳</li>
           <li>성인 · 키즈 · 원데이</li>
           <li>최대 6인 소수정예</li>
         </ul>
@@ -444,13 +461,13 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
             <g fill="#E9A46B" opacity=".75"><circle cx="196" cy="362" r="3.2"/><circle cx="212" cy="372" r="2.4"/></g>
           </svg>
         </div>
-        <div class="hero-note"><span class="dot-live" aria-hidden="true"></span>12월 클래스 <span>· 홍대 저녁반 접수 중</span></div>
+        <div class="hero-note"><span class="dot-live" aria-hidden="true"></span>12월 클래스 <span>· 분당 저녁반 접수 중</span></div>
       </div>
     </div>
 
     <div class="wrap strip">
       <div class="strip-in reveal">
-        <div><b>3곳</b><span>홍대 · 강남 · 온라인</span></div>
+        <div><b>3곳</b><span>분당 · 죽전 · 명동</span></div>
         <div><b>9개</b><span>성인 · 키즈 · 원데이</span></div>
         <div><b>6인</b><span>한 클래스 최대 인원</span></div>
         <div><b>1:1</b><span>외주 · 출강 상시 협의</span></div>
@@ -476,16 +493,16 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
         <div class="branches" role="group" aria-label="지점 필터">
           <span class="lbl">지점</span>
           <button class="chip" data-branch="all" aria-pressed="true">전체</button>
-          <button class="chip" data-branch="hongdae" aria-pressed="false">홍대</button>
-          <button class="chip" data-branch="gangnam" aria-pressed="false">강남</button>
-          <button class="chip" data-branch="online" aria-pressed="false">온라인</button>
+          <button class="chip" data-branch="bundang" aria-pressed="false">분당 작업실</button>
+          <button class="chip" data-branch="jukjeon" aria-pressed="false">죽전 사우스시티</button>
+          <button class="chip" data-branch="myeongdong" aria-pressed="false">명동 본점</button>
         </div>
         <p class="count" id="class-count" aria-live="polite">9개 클래스</p>
       </div>
 
       <div class="grid" id="class-grid" role="tabpanel" aria-labelledby="tab-all" tabindex="0">
 
-        <article class="cls reveal" data-type="adult" data-branch="hongdae">
+        <article class="cls reveal" data-type="adult" data-branch="bundang">
           <div class="cls-art">
             <svg viewBox="0 0 320 200" role="img" aria-label="노을 언덕과 작은 집 그림">
               <rect width="320" height="200" fill="#F6E7D4"/>
@@ -498,7 +515,7 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
             </svg>
           </div>
           <div class="cls-body">
-            <div class="cls-top"><span class="tag adult">성인반</span><span class="place">홍대</span></div>
+            <div class="cls-top"><span class="tag adult">성인반</span><span class="place">분당 마일스 작업실</span></div>
             <h3>수채 그림일기</h3>
             <p class="desc">매주 한 장, 오늘의 장면을 물감으로 남깁니다. 붓 잡는 법부터 색 섞기까지.</p>
             <ul class="specs">
@@ -506,15 +523,15 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
               <li><b>인원</b>6인 소수정예</li>
             </ul>
             <div class="cls-foot">
-              <span class="price">28만 원<small>/ 8주</small></span>
-              <button class="inquire-link" data-inquire="수채 그림일기 · 홍대 성인반">이 수업 문의
+              <span class="price">104,000원<small>8회 · 회당 13,000원</small></span>
+              <button class="inquire-link" data-inquire="수채 그림일기 · 분당 성인반">이 수업 문의
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </div>
           </div>
         </article>
 
-        <article class="cls reveal" data-type="adult" data-branch="gangnam">
+        <article class="cls reveal" data-type="adult" data-branch="jukjeon">
           <div class="cls-art">
             <svg viewBox="0 0 320 200" role="img" aria-label="창가의 고양이와 화분 그림">
               <rect width="320" height="200" fill="#EFE3D0"/>
@@ -532,7 +549,7 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
             </svg>
           </div>
           <div class="cls-body">
-            <div class="cls-top"><span class="tag adult">성인반</span><span class="place">강남</span></div>
+            <div class="cls-top"><span class="tag adult">성인반</span><span class="place">죽전 신세계 사우스시티</span></div>
             <h3>그림책 한 권 만들기</h3>
             <p class="desc">스토리보드부터 더미북까지. 12주 뒤 손에 쥘 수 있는 나만의 그림책.</p>
             <ul class="specs">
@@ -540,15 +557,15 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
               <li><b>인원</b>5인 · 포트폴리오 리뷰 포함</li>
             </ul>
             <div class="cls-foot">
-              <span class="price">52만 원<small>/ 12주</small></span>
-              <button class="inquire-link" data-inquire="그림책 한 권 만들기 · 강남 성인반">이 수업 문의
+              <span class="price">156,000원<small>12회 · 회당 13,000원</small></span>
+              <button class="inquire-link" data-inquire="그림책 한 권 만들기 · 죽전 성인반">이 수업 문의
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </div>
           </div>
         </article>
 
-        <article class="cls reveal" data-type="adult" data-branch="online">
+        <article class="cls reveal" data-type="adult" data-branch="myeongdong">
           <div class="cls-art">
             <svg viewBox="0 0 320 200" role="img" aria-label="아이패드와 스타일러스 그림">
               <rect width="320" height="200" fill="#E7ECEF"/>
@@ -561,7 +578,7 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
             </svg>
           </div>
           <div class="cls-body">
-            <div class="cls-top"><span class="tag adult">성인반</span><span class="place">온라인</span></div>
+            <div class="cls-top"><span class="tag adult">성인반</span><span class="place">명동 신세계 본점</span></div>
             <h3>아이패드 드로잉 입문</h3>
             <p class="desc">프로크리에이트 한 개로 시작합니다. 브러시 세팅과 레이어, 실시간 피드백.</p>
             <ul class="specs">
@@ -569,15 +586,15 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
               <li><b>준비</b>아이패드 + 펜슬 (대여 안내 가능)</li>
             </ul>
             <div class="cls-foot">
-              <span class="price">22만 원<small>/ 6주</small></span>
-              <button class="inquire-link" data-inquire="아이패드 드로잉 입문 · 온라인 성인반">이 수업 문의
+              <span class="price">78,000원<small>6회 · 회당 13,000원</small></span>
+              <button class="inquire-link" data-inquire="아이패드 드로잉 입문 · 명동 성인반">이 수업 문의
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </div>
           </div>
         </article>
 
-        <article class="cls reveal" data-type="kids" data-branch="hongdae">
+        <article class="cls reveal" data-type="kids" data-branch="bundang">
           <div class="cls-art">
             <svg viewBox="0 0 320 200" role="img" aria-label="하늘을 나는 고래와 별 그림">
               <rect width="320" height="200" fill="#26364C"/>
@@ -590,7 +607,7 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
             </svg>
           </div>
           <div class="cls-body">
-            <div class="cls-top"><span class="tag kids">키즈반</span><span class="place">홍대</span></div>
+            <div class="cls-top"><span class="tag kids">키즈반</span><span class="place">분당 마일스 작업실</span></div>
             <h3>내 이야기 그림책 <small style="font-size:11px;color:var(--muted);font-family:var(--sans)">초1~3</small></h3>
             <p class="desc">내가 주인공인 이야기를 짓고, 여덟 장의 그림으로 책을 만듭니다.</p>
             <ul class="specs">
@@ -598,15 +615,15 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
               <li><b>인원</b>6명 · 재료비 포함</li>
             </ul>
             <div class="cls-foot">
-              <span class="price">24만 원<small>/ 8주</small></span>
-              <button class="inquire-link" data-inquire="내 이야기 그림책 · 홍대 키즈반">이 수업 문의
+              <span class="price">104,000원<small>8회 · 회당 13,000원</small></span>
+              <button class="inquire-link" data-inquire="내 이야기 그림책 · 분당 키즈반">이 수업 문의
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </div>
           </div>
         </article>
 
-        <article class="cls reveal" data-type="kids" data-branch="gangnam">
+        <article class="cls reveal" data-type="kids" data-branch="jukjeon">
           <div class="cls-art">
             <svg viewBox="0 0 320 200" role="img" aria-label="숲속 버섯과 반딧불 그림">
               <rect width="320" height="200" fill="#E8EDDD"/>
@@ -625,7 +642,7 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
             </svg>
           </div>
           <div class="cls-body">
-            <div class="cls-top"><span class="tag kids">키즈반</span><span class="place">강남</span></div>
+            <div class="cls-top"><span class="tag kids">키즈반</span><span class="place">죽전 신세계 사우스시티</span></div>
             <h3>관찰과 상상 <small style="font-size:11px;color:var(--muted);font-family:var(--sans)">5~7세</small></h3>
             <p class="desc">사과 하나를 오래 들여다보는 시간. 보이는 것과 상상한 것을 함께 그립니다.</p>
             <ul class="specs">
@@ -633,15 +650,15 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
               <li><b>인원</b>6명 · 보호자 대기 공간</li>
             </ul>
             <div class="cls-foot">
-              <span class="price">22만 원<small>/ 8주</small></span>
-              <button class="inquire-link" data-inquire="관찰과 상상 · 강남 키즈반">이 수업 문의
+              <span class="price">104,000원<small>8회 · 회당 13,000원</small></span>
+              <button class="inquire-link" data-inquire="관찰과 상상 · 죽전 키즈반">이 수업 문의
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </div>
           </div>
         </article>
 
-        <article class="cls reveal" data-type="kids" data-branch="online">
+        <article class="cls reveal" data-type="kids" data-branch="myeongdong">
           <div class="cls-art">
             <svg viewBox="0 0 320 200" role="img" aria-label="종이배와 파도 그림">
               <rect width="320" height="200" fill="#DDE9EF"/>
@@ -656,23 +673,23 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
             </svg>
           </div>
           <div class="cls-body">
-            <div class="cls-top"><span class="tag kids">키즈반</span><span class="place">온라인</span></div>
+            <div class="cls-top"><span class="tag kids">키즈반</span><span class="place">명동 신세계 본점</span></div>
             <h3>겨울 그림책 캠프</h3>
             <p class="desc">방학 4일, 매일 한 편의 그림을 완성해 마지막 날 미니 책으로 엮습니다.</p>
             <ul class="specs">
               <li><b>일정</b>12/29~1/1 · 10:00 (4일)</li>
-              <li><b>준비</b>화상 수업 · 재료 택배 발송</li>
+              <li><b>준비</b>명동 본점 · 재료 제공</li>
             </ul>
             <div class="cls-foot">
-              <span class="price">12만 원<small>/ 4일</small></span>
-              <button class="inquire-link" data-inquire="겨울 그림책 캠프 · 온라인 키즈반">이 수업 문의
+              <span class="price">52,000원<small>4일 · 회당 13,000원</small></span>
+              <button class="inquire-link" data-inquire="겨울 그림책 캠프 · 명동 키즈반">이 수업 문의
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </div>
           </div>
         </article>
 
-        <article class="cls reveal" data-type="oneday" data-branch="hongdae">
+        <article class="cls reveal" data-type="oneday" data-branch="bundang">
           <div class="cls-art">
             <svg viewBox="0 0 320 200" role="img" aria-label="엽서와 펜 그림">
               <rect width="320" height="200" fill="#F2E4CE"/>
@@ -686,7 +703,7 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
             </svg>
           </div>
           <div class="cls-body">
-            <div class="cls-top"><span class="tag oneday">원데이</span><span class="place">홍대</span></div>
+            <div class="cls-top"><span class="tag oneday">원데이</span><span class="place">분당 마일스 작업실</span></div>
             <h3>아이패드 여행 엽서</h3>
             <p class="desc">3시간이면 여행 사진 한 장이 손그림 엽서로. 파일은 바로 가져갑니다.</p>
             <ul class="specs">
@@ -694,15 +711,15 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
               <li><b>인원</b>8명 · 기기 대여 가능</li>
             </ul>
             <div class="cls-foot">
-              <span class="price">7만 원<small>/ 1회</small></span>
-              <button class="inquire-link" data-inquire="아이패드 여행 엽서 · 홍대 원데이">이 수업 문의
+              <span class="price">30,000원<small>3시간</small></span>
+              <button class="inquire-link" data-inquire="아이패드 여행 엽서 · 분당 원데이">이 수업 문의
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </div>
           </div>
         </article>
 
-        <article class="cls reveal" data-type="oneday" data-branch="gangnam">
+        <article class="cls reveal" data-type="oneday" data-branch="jukjeon">
           <div class="cls-art">
             <svg viewBox="0 0 320 200" role="img" aria-label="붓과 물감 팔레트 그림">
               <rect width="320" height="200" fill="#EFE3D0"/>
@@ -715,7 +732,7 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
             </svg>
           </div>
           <div class="cls-body">
-            <div class="cls-top"><span class="tag oneday">원데이</span><span class="place">강남</span></div>
+            <div class="cls-top"><span class="tag oneday">원데이</span><span class="place">죽전 신세계 사우스시티</span></div>
             <h3>수채 캘리 그림엽서</h3>
             <p class="desc">번지는 색을 골라 짧은 글귀를 얹습니다. 연말 선물로 가장 많이 나간 수업.</p>
             <ul class="specs">
@@ -723,15 +740,15 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
               <li><b>인원</b>8명 · 엽서 4장 완성</li>
             </ul>
             <div class="cls-foot">
-              <span class="price">7만 원<small>/ 1회</small></span>
-              <button class="inquire-link" data-inquire="수채 캘리 그림엽서 · 강남 원데이">이 수업 문의
+              <span class="price">30,000원<small>3시간</small></span>
+              <button class="inquire-link" data-inquire="수채 캘리 그림엽서 · 죽전 원데이">이 수업 문의
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </div>
           </div>
         </article>
 
-        <article class="cls reveal" data-type="oneday" data-branch="online">
+        <article class="cls reveal" data-type="oneday" data-branch="myeongdong">
           <div class="cls-art">
             <svg viewBox="0 0 320 200" role="img" aria-label="가족이 함께 책을 보는 그림">
               <rect width="320" height="200" fill="#F6E7D4"/>
@@ -750,7 +767,7 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
             </svg>
           </div>
           <div class="cls-body">
-            <div class="cls-top"><span class="tag oneday">원데이</span><span class="place">온라인</span></div>
+            <div class="cls-top"><span class="tag oneday">원데이</span><span class="place">명동 신세계 본점</span></div>
             <h3>가족 그림책 만들기</h3>
             <p class="desc">한 화면에 모여 각자 한 장씩. 2시간 뒤 우리 집 이야기가 한 권이 됩니다.</p>
             <ul class="specs">
@@ -758,8 +775,8 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
               <li><b>인원</b>가족 4인 기준</li>
             </ul>
             <div class="cls-foot">
-              <span class="price">16만 원<small>/ 가족</small></span>
-              <button class="inquire-link" data-inquire="가족 그림책 만들기 · 온라인 원데이">이 수업 문의
+              <span class="price">48,000원<small>가족 4인 · 2시간</small></span>
+              <button class="inquire-link" data-inquire="가족 그림책 만들기 · 명동 원데이">이 수업 문의
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </div>
@@ -882,15 +899,15 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
           <ul class="contact-list">
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span>일정과 예산을 알려주시면 24시간 안에 회신드립니다.</span>
+              <span><a class="contact-mail" href="mailto:choisj5013@gmail.com">choisj5013@gmail.com</a> 으로 보내주시면 가장 빠릅니다.</span>
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V7.5A2.5 2.5 0 0 1 6.5 5h7A2.5 2.5 0 0 1 16 7.5V19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16 9h2.5A1.5 1.5 0 0 1 20 10.5V19M2 19h20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <span>출강은 서울·경기 기준 2시간부터, 교재와 재료는 별도 안내드립니다.</span>
+              <span>정규 클래스는 분당 작업실·죽전 사우스시티·명동 본점 세 곳에서, 출강은 서울·경기 기준 2시간부터 진행합니다.</span>
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-              <span>작업 기간은 규모에 따라 2주~8주, 급행 일정은 별도 협의합니다.</span>
+              <span>일정과 예산을 알려주시면 24시간 안에 회신드립니다. 작업 기간은 보통 2주~8주입니다.</span>
             </li>
           </ul>
           <div class="quick">
@@ -903,7 +920,7 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
 
         <form class="form" id="inquiry-form" novalidate>
           <h3>간편 문의 만들기</h3>
-          <p class="hint">작성한 내용은 전송되지 않고, 복사해서 DM으로 보내는 방식입니다.</p>
+          <p class="hint">작성한 내용은 서버로 전송되지 않습니다. 메일로 보내기나 문구 복사로 전달해 주세요.</p>
 
           <div class="row2">
             <div class="field">
@@ -925,7 +942,7 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
 
           <div class="field">
             <label for="f-target">관심 클래스 · 작업</label>
-            <input id="f-target" name="target" type="text" placeholder="예: 수채 그림일기 · 홍대 성인반">
+            <input id="f-target" name="target" type="text" placeholder="예: 수채 그림일기 · 분당 성인반">
           </div>
 
           <div class="row2">
@@ -959,13 +976,17 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
           </div>
 
           <div class="form-actions">
+            <a class="btn-send" id="mail-btn" href="mailto:choisj5013@gmail.com">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              메일로 보내기
+            </a>
             <button type="button" class="btn-copy" id="copy-btn">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.9"/><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3h-6A3.5 3.5 0 0 0 3 6.5v6A2.5 2.5 0 0 0 5.5 15" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
               <span id="copy-label">문의 문구 복사</span>
             </button>
             <button type="reset" class="btn-reset" id="reset-btn">다시 쓰기</button>
           </div>
-          <p class="form-note">복사한 문구를 인스타그램 DM이나 문자에 붙여넣어 보내주세요. 실제 사이트에서는 이 자리에 문의 접수 폼이 연결됩니다.</p>
+          <p class="form-note">메일로 보내기를 누르면 작성한 문구가 채워진 메일이 열립니다. 문자·DM으로 보내실 때는 문구를 복사해 붙여넣으시면 됩니다.</p>
         </form>
       </div>
     </div>
@@ -981,11 +1002,11 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
         </span>
         <span><span class="brand-name">마일스 일러스트</span><span class="brand-sub">miles illust</span></span>
       </a>
-      <p>그림책 · 브랜드 일러스트 · 아이패드 드로잉 클래스<br>홍대 · 강남 · 온라인</p>
+      <p>그림책 · 브랜드 일러스트 · 아이패드 드로잉 클래스<br>분당 마일스 작업실 · 죽전 신세계 사우스시티 · 명동 신세계 본점</p>
     </div>
     <div class="sample-note">
       <b>이 페이지는 샘플 데모입니다.</b><br>
-      소개 문구, 작품, 일정, 가격은 예시이며 실제 내용으로 바뀝니다.<br>
+      지점·수강료는 공개된 정보를 기준으로 했고, 작품·세부 일정·소개 문구는 실제 내용으로 바뀝니다.<br>
       <span style="opacity:.75">designed &amp; built by bykosh</span>
     </div>
   </div>
@@ -1059,7 +1080,7 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
     }
 
     var typeLabel = {all:'전체', adult:'성인반', kids:'키즈반', oneday:'원데이'}[state.type];
-    var branchLabel = {all:'', hongdae:' · 홍대', gangnam:' · 강남', online:' · 온라인'}[state.branch];
+    var branchLabel = {all:'', bundang:' · 분당', jukjeon:' · 죽전', myeongdong:' · 명동'}[state.branch];
     countEl.textContent = shown + '개 클래스' + (state.type === 'all' ? '' : ' / ' + typeLabel) + branchLabel;
   }
 
@@ -1116,7 +1137,9 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
   var summaryEl = document.getElementById('summary-text');
   var copyBtn = document.getElementById('copy-btn');
   var copyLabel = document.getElementById('copy-label');
+  var mailBtn = document.getElementById('mail-btn');
   var hasTyped = false;
+  var MAIL_TO = 'choisj5013@gmail.com';
 
   function buildSummary(){
     var name = fName.value.trim();
@@ -1137,6 +1160,32 @@ footer{margin-top:64px;padding:30px 0 42px;border-top:1px solid var(--line);posi
 
   function renderSummary(){
     summaryEl.textContent = buildSummary();
+    renderMail();
+  }
+
+  function buildMailBody(){
+    var name = fName.value.trim();
+    var target = fTarget.value.trim();
+    if(!name && !target && !fMemo.value.trim()){
+      return ['[마일스 일러스트 문의]',
+        '· 이름: ',
+        '· 유형: ' + fType.value,
+        '· 관심: ',
+        '· 희망 시기: ',
+        '· 연락: ' + fContact.value,
+        '· 내용: ',
+        '',
+        '안녕하세요, 마일스 일러스트에 문의드립니다.'].join('\n');
+    }
+    return buildSummary();
+  }
+
+  function renderMail(){
+    var name = fName.value.trim();
+    var subject = '[마일스 일러스트 문의] ' + fType.value + (name ? ' · ' + name : '');
+    mailBtn.href = 'mailto:' + MAIL_TO +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(buildMailBody());
   }
 
   Array.prototype.forEach.call(form.querySelectorAll('input,select,textarea'), function(el){
