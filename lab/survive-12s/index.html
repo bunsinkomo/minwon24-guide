@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Survive 12 Seconds — Dodge the Swarm | What If Lab</title>
+<meta name="description" content="One tap, twelve seconds to live. Drag your orb and dodge a swarm of infected balls that spreads every time one touches another. Hit 12.00s, push into endless mode, and share your score card. Free, no install, plays in your browser.">
+<meta name="theme-color" content="#05070f">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://bykosh.com/lab/survive-12s/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="What If Lab">
+<meta property="og:title" content="Survive 12 Seconds — can you outlast the swarm?">
+<meta property="og:description" content="Drag to dodge. Every ball that touches an infected one turns red and hunts you. Twelve seconds is the whole game — and it is longer than it sounds.">
+<meta property="og:url" content="https://bykosh.com/lab/survive-12s/">
+<meta property="og:image" content="https://bykosh.com/lab/survive-12s/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Survive 12 Seconds — a cyan orb surrounded by a red swarm">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Survive 12 Seconds — can you outlast the swarm?">
+<meta name="twitter:description" content="Drag to dodge. Every ball that touches an infected one turns red and hunts you. Twelve seconds is the whole game.">
+<meta name="twitter:image" content="https://bykosh.com/lab/survive-12s/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2305070f'/%3E%3Ccircle cx='50' cy='50' r='17' fill='%2338e1ff'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%23ffffff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Survive 12 Seconds",
+  "url": "https://bykosh.com/lab/survive-12s/",
+  "image": "https://bykosh.com/lab/survive-12s/og.png",
+  "applicationCategory": "Game",
+  "gamePlatform": "Web browser",
+  "operatingSystem": "Web",
+  "inLanguage": "en",
+  "playMode": "SinglePlayer",
+  "description": "A 60fps browser survival arcade: drag a cyan orb around a physics arena and dodge a swarm of infected red balls for 12 seconds. Every ball the infection touches joins the hunt.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "What If Lab", "url": "https://bykosh.com/" }
+}
+</script>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script src="/ga.js"></script>
+<style>
+  :root {
+    --bg: #05070f;
+    --ink: #eef5ff;
+    --muted: #8ea3c2;
+    --cyan: #38e1ff;
+    --cyan-soft: #7df9ff;
+    --red: #ff2d55;
+    --line: rgba(120, 165, 225, .2);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: #04060d;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+    display: flex;
+    justify-content: center;
+  }
+  #stage {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #arena { display: block; width: 100%; height: 100%; touch-action: none; }
+
+  /* ---------- HUD ---------- */
+  #hud {
+    position: absolute;
+    inset: 0;
+    padding: calc(12px + env(safe-area-inset-top)) 16px calc(10px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 2;
+  }
+  #hud::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(3, 5, 11, .82) 0%, rgba(3, 5, 11, .35) 14%, rgba(3, 5, 11, 0) 30%, rgba(3, 5, 11, 0) 76%, rgba(3, 5, 11, .55) 100%);
+    pointer-events: none;
+  }
+  .hud-stack { position: relative; }
+  .hud-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    color: var(--muted);
+  }
+  .brand { display: inline-flex; align-items: center; gap: 8px; color: #d6e8ff; }
+  .brand i {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan);
+    animation: brandPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes brandPulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  .best { color: #a8bdd9; }
+  .best b { color: #fff; font-weight: 800; letter-spacing: .04em; }
+
+  .hud-main {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .timer-wrap { min-width: 0; }
+  #timer {
+    font-size: clamp(40px, 12vw, 56px);
+    font-weight: 800;
+    line-height: .92;
+    letter-spacing: -.035em;
+    font-variant-numeric: tabular-nums;
+    color: #fff;
+    text-shadow: 0 0 28px rgba(56, 225, 255, .45), 0 2px 10px rgba(0, 0, 0, .6);
+    transition: color .2s ease;
+  }
+  #timer.low { color: #ff7f93; text-shadow: 0 0 30px rgba(255, 45, 85, .55), 0 2px 10px rgba(0, 0, 0, .6); }
+  .timer-label {
+    margin-top: 7px;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .26em;
+    color: var(--muted);
+  }
+  .infected-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 13px;
+    border-radius: 999px;
+    background: rgba(255, 45, 85, .12);
+    border: 1px solid rgba(255, 45, 85, .34);
+    color: #ffc2cd;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    white-space: nowrap;
+    box-shadow: 0 6px 22px rgba(255, 45, 85, .12) inset;
+  }
+  .infected-pill .ring {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 10px var(--red);
+    animation: beat 1s ease-in-out infinite;
+  }
+  @keyframes beat { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.72); opacity: .6; } }
+  .infected-pill b { color: #fff; font-size: 15px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  .infected-pill .tot { color: rgba(255, 194, 205, .55); font-size: 10px; letter-spacing: .04em; font-weight: 600; }
+  .bar {
+    margin-top: 11px;
+    height: 3px;
+    border-radius: 3px;
+    background: rgba(110, 150, 210, .18);
+    overflow: hidden;
+  }
+  .bar i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #1fb6e0, #7df9ff);
+    box-shadow: 0 0 12px rgba(56, 225, 255, .55);
+  }
+
+  .hint {
+    position: relative;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: rgba(11, 20, 36, .78);
+    border: 1px solid rgba(90, 145, 215, .3);
+    color: #d6ecff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .2em;
+    white-space: nowrap;
+    animation: hintPulse 2s ease-in-out infinite;
+    transition: opacity .4s ease, transform .4s ease;
+  }
+  .hint.fade { opacity: 0; transform: translateY(10px); animation: none; }
+  .hint .hint-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--cyan-soft);
+    box-shadow: 0 0 12px var(--cyan-soft);
+  }
+  @keyframes hintPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(56, 225, 255, .28); }
+    50% { box-shadow: 0 0 0 12px rgba(56, 225, 255, 0); }
+  }
+
+  /* ---------- result overlay ---------- */
+  #overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: radial-gradient(circle at 50% 38%, rgba(8, 16, 30, .55), rgba(2, 4, 9, .9));
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .28s ease;
+  }
+  #overlay.show { opacity: 1; pointer-events: auto; }
+  .panel {
+    width: 100%;
+    max-width: 372px;
+    padding: 22px 20px 18px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, #101b2f 0%, #0a1120 60%, #080e1a 100%);
+    border: 1px solid rgba(115, 160, 220, .24);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .03) inset;
+    text-align: center;
+    transform: translateY(14px) scale(.97);
+    transition: transform .32s cubic-bezier(.2, .9, .25, 1);
+  }
+  #overlay.show .panel { transform: none; }
+  .kicker {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .3em;
+    color: #7fb4e8;
+  }
+  #ovTitle {
+    margin-top: 9px;
+    font-size: clamp(26px, 8vw, 33px);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+    color: #fff;
+  }
+  #ovSub {
+    margin: 8px auto 0;
+    max-width: 300px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #9db2d0;
+  }
+  .rank {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    margin: 16px 0 4px;
+  }
+  .badge {
+    width: 62px;
+    height: 62px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: #eafcff;
+    background: linear-gradient(160deg, rgba(56, 225, 255, .22), rgba(56, 225, 255, .04));
+    border: 1px solid rgba(56, 225, 255, .5);
+    box-shadow: 0 0 30px rgba(56, 225, 255, .18) inset, 0 10px 26px rgba(0, 0, 0, .35);
+  }
+  .badge[data-rank="F"], .badge[data-rank="D"] {
+    background: linear-gradient(160deg, rgba(255, 45, 85, .22), rgba(255, 45, 85, .04));
+    border-color: rgba(255, 45, 85, .5);
+    box-shadow: 0 0 30px rgba(255, 45, 85, .16) inset, 0 10px 26px rgba(0, 0, 0, .35);
+  }
+  .rank-meta { text-align: left; }
+  .rank-meta span {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    color: #dcecff;
+  }
+  .rank-meta small { display: block; margin-top: 3px; font-size: 10px; letter-spacing: .1em; color: #6f88a8; }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 14px 0 16px;
+    padding: 12px 4px;
+    border-radius: 14px;
+    background: rgba(120, 165, 225, .07);
+    border: 1px solid rgba(120, 165, 225, .12);
+  }
+  .stats div { display: flex; flex-direction: column; gap: 4px; }
+  .stats b { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: #fff; }
+  .stats span { font-size: 8.5px; font-weight: 700; letter-spacing: .18em; color: #7b93b2; }
+  .actions { display: flex; flex-direction: column; gap: 8px; }
+  .btn {
+    width: 100%;
+    border: 0;
+    border-radius: 14px;
+    padding: 15px 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: .1em;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform .12s ease, filter .12s ease;
+  }
+  .btn:active { transform: scale(.98); filter: brightness(1.08); }
+  .btn.primary {
+    background: linear-gradient(180deg, #6cf4ff, #17b3dc);
+    color: #031019;
+    box-shadow: 0 12px 34px rgba(56, 225, 255, .3);
+  }
+  .btn.ghost {
+    background: rgba(135, 175, 225, .1);
+    color: #dbeaff;
+    border: 1px solid rgba(135, 175, 225, .26);
+  }
+  .btn.ghost.sm { font-size: 11px; padding: 12px 8px; letter-spacing: .08em; }
+  .row { display: flex; gap: 8px; }
+  .row .btn { flex: 1; }
+  .foot {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: .22em;
+    color: #5d7697;
+    text-decoration: none;
+  }
+  .foot:hover { color: #9db8dc; }
+
+  #toast {
+    position: absolute;
+    left: 50%;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 12px);
+    z-index: 9;
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: rgba(16, 30, 52, .95);
+    border: 1px solid rgba(90, 160, 230, .38);
+    color: #dff0ff;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-height: 660px) {
+    #timer { font-size: clamp(34px, 10vw, 44px); }
+    .panel { padding: 18px 16px 14px; border-radius: 20px; }
+    .badge { width: 52px; height: 52px; font-size: 25px; border-radius: 15px; }
+    .rank { margin: 12px 0 2px; }
+    .stats { margin: 11px 0 13px; padding: 10px 4px; }
+    .btn { padding: 13px 10px; }
+    .btn.ghost.sm { font-size: 10.5px; letter-spacing: .04em; white-space: nowrap; }
+    #ovSub { font-size: 11.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hint, .brand i, .infected-pill .ring { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="arena" aria-label="Survive 12 Seconds arena"></canvas>
+
+  <div id="hud">
+    <div class="hud-stack">
+      <div class="hud-top">
+        <span class="brand"><i></i>WHAT IF LAB</span>
+        <span class="best">BEST <b id="bestVal">—</b></span>
+      </div>
+      <div class="hud-main">
+        <div class="timer-wrap">
+          <div id="timer">12.00</div>
+          <div id="timerLabel" class="timer-label">SECONDS LEFT</div>
+        </div>
+        <div class="infected-pill">
+          <span class="ring"></span>
+          <b id="infCount">0</b>
+          <span>INFECTED</span>
+          <span class="tot" id="infTotal">/ 0</span>
+        </div>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+    <div id="hint" class="hint"><span class="hint-dot"></span>TAP &amp; DRAG TO START</div>
+  </div>
+
+  <div id="overlay" aria-hidden="true">
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+      <div class="kicker" id="ovKicker">WHAT IF LAB · EXPERIMENT 001</div>
+      <h1 id="ovTitle">INFECTED at 0.00s</h1>
+      <p id="ovSub"></p>
+      <div class="rank">
+        <div class="badge" id="ovBadge" data-rank="B">B</div>
+        <div class="rank-meta">
+          <span id="ovBadgeName">RANK</span>
+          <small>out of 12.00s</small>
+        </div>
+      </div>
+      <div class="stats">
+        <div><b id="ovTime">0.00s</b><span>TIME</span></div>
+        <div><b id="ovPct">0%</b><span>SURVIVAL</span></div>
+        <div><b id="ovBest">—</b><span>BEST</span></div>
+      </div>
+      <div class="actions">
+        <button id="btnPrimary" class="btn primary" data-mode="again">PLAY AGAIN</button>
+        <button id="btnAgain" class="btn ghost" hidden>PLAY AGAIN</button>
+        <div class="row">
+          <button id="btnShare" class="btn ghost sm">SHARE CHALLENGE</button>
+          <button id="btnCard" class="btn ghost sm">SAVE CARD</button>
+        </div>
+      </div>
+      <a class="foot" href="https://bykosh.com/">WHAT IF LAB · BYKOSH.COM</a>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="./game.js"></script>
+</body>
+</html>
