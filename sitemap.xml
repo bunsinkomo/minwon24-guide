@@ -211,6 +211,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://bykosh.com/siheung/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bykosh.com/gimpo/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://bykosh.com/en/korea-wh/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
