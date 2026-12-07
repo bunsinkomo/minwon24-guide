@@ -74,6 +74,7 @@
   button{font:inherit;color:inherit}
   .app{
     display:grid;
+    grid-template-columns:minmax(0,1fr);
     grid-template-rows:auto 1fr auto;
     height:100vh;
     height:100dvh;
@@ -242,6 +243,114 @@
   .s-task .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .s-task .s-when{color:var(--muted);flex:0 0 auto;font-variant-numeric:tabular-nums}
   .s-muted{color:var(--muted)}
+
+  /* ---------- ⚡ 1탭 업무 지시판 ---------- */
+  .qboard{
+    grid-column:1 / -1;
+    border:1px solid var(--line-soft);
+    border-radius:13px;
+    background:var(--panel-2);
+    overflow:hidden;
+    min-width:0;
+  }
+  .qb-head{
+    display:flex;align-items:center;gap:7px;width:100%;
+    padding:7px 10px;border:none;background:transparent;
+    color:var(--text);font-family:inherit;text-align:left;cursor:pointer;
+  }
+  .qb-head:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:-2px}
+  .qb-head .qb-ico{font-size:13px;line-height:1}
+  .qb-head .qb-title{font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .qb-head .qb-times{
+    margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:-.01em;
+    color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;min-width:0;
+  }
+  .qb-chev{font-size:9px;color:var(--muted);transition:transform .18s ease;flex:0 0 auto}
+  .qboard.is-open .qb-chev{transform:rotate(180deg)}
+  .qb-body{display:none;padding:0 10px 10px;min-width:0}
+  .qboard.is-open .qb-body{display:block}
+
+  .qb-routine{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+  .qb-r{
+    display:inline-flex;align-items:baseline;gap:4px;
+    font-size:10.5px;color:var(--text-2);line-height:1.3;
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:8px;
+    padding:3px 7px;white-space:nowrap;
+  }
+  .qb-r b{color:var(--accent);font-weight:800;font-variant-numeric:tabular-nums}
+
+  .qb-who,.qb-presets{
+    display:flex;gap:5px;align-items:center;
+    overflow-x:auto;overflow-y:hidden;
+    padding:1px 0 5px;
+    scrollbar-width:none;-ms-overflow-style:none;min-width:0;
+  }
+  .qb-who::-webkit-scrollbar,.qb-presets::-webkit-scrollbar{display:none}
+  .qb-who{flex-wrap:wrap;overflow:visible;padding-bottom:2px}
+  .qb-who .chip{
+    font-family:inherit;cursor:pointer;
+    opacity:.68;transition:opacity .15s ease,box-shadow .15s ease;
+  }
+  .qb-who .chip:hover{opacity:.9}
+  .qb-who .chip[aria-pressed="true"]{
+    opacity:1;
+    box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 34%,transparent);
+  }
+  .qb-p{
+    flex:0 0 auto;font-family:inherit;font-size:11.5px;font-weight:700;letter-spacing:-.01em;
+    padding:6px 9px;border-radius:9px;border:1px solid var(--line-soft);
+    background:var(--panel);color:var(--text-2);cursor:pointer;white-space:nowrap;
+    transition:background .15s ease,border-color .15s ease,color .15s ease,transform .1s ease;
+  }
+  .qb-p:hover{
+    background:color-mix(in srgb,var(--accent) 8%,var(--panel));
+    border-color:color-mix(in srgb,var(--accent) 32%,var(--line));
+    color:var(--text);
+  }
+  .qb-p:active{transform:scale(.97)}
+
+  .qb-inputrow{display:flex;gap:6px;align-items:stretch;margin-top:2px;min-width:0}
+  .qb-input{
+    flex:1;min-width:0;height:36px;padding:0 10px;
+    border-radius:10px;border:1px solid var(--line);
+    background:var(--panel);color:var(--text);
+    font-family:inherit;font-size:13px;outline:none;
+  }
+  .qb-input:focus{
+    border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent);
+  }
+  .qb-copy{
+    flex:0 0 auto;height:36px;padding:0 14px;border:none;border-radius:10px;cursor:pointer;
+    font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+    background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 92%,#fff 8%),var(--accent));
+    color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--accent) 26%,transparent);
+  }
+  .qb-copy:active{transform:scale(.97)}
+  .qb-issue{
+    flex:0 0 auto;display:inline-flex;align-items:center;height:36px;padding:0 10px;
+    border-radius:10px;border:1px solid var(--line);background:var(--panel);
+    color:var(--text-2);font-size:11px;font-weight:800;text-decoration:none;white-space:nowrap;
+  }
+  .qb-issue:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--line));color:var(--text)}
+  .qb-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .qb-status{flex:1 1 150px;min-width:0;font-size:10.5px;line-height:1.4;color:var(--muted)}
+  .qb-status.ok{color:color-mix(in srgb,var(--ok) 88%,var(--text));font-weight:700}
+  .qb-status.err{color:color-mix(in srgb,var(--err) 88%,var(--text));font-weight:700}
+  .qb-auto{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--muted);cursor:pointer;white-space:nowrap}
+  .qb-auto input{width:13px;height:13px;margin:0;accent-color:var(--accent);cursor:pointer}
+  .qb-recent{display:flex;flex-direction:column;gap:4px;margin-top:7px}
+  .qb-recent[hidden]{display:none}
+  .qb-rec{
+    display:flex;align-items:center;gap:6px;width:100%;min-width:0;text-align:left;
+    padding:5px 7px;border-radius:8px;border:1px solid var(--line-soft);
+    background:var(--panel);color:var(--text-2);font-family:inherit;font-size:11px;cursor:pointer;
+  }
+  .qb-rec:hover{border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+  .qb-rec .qb-rec-who{flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--accent)}
+  .qb-rec .qb-rec-tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .qb-rec .qb-rec-cp{flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--muted)}
 
   /* ---------- 화면 전환 탭 (채팅방 / 대시보드) ---------- */
   .viewtabs{
@@ -957,6 +1066,33 @@
       <span class="chip ai"><span class="face">🤖</span>외부AI</span>
     </div>
     <div class="status-bar" id="statusBar" aria-label="진행현황" role="group"></div>
+    <section class="qboard is-open" id="qboard" aria-label="1탭 업무 지시판">
+      <button type="button" class="qb-head" id="qbToggle" aria-expanded="true" aria-controls="qbBody">
+        <span class="qb-ico" aria-hidden="true">⚡</span>
+        <span class="qb-title">1탭 업무 지시판</span>
+        <span class="qb-times">⏰ 05:25 · 12:00 · 23:45</span>
+        <span class="qb-chev" aria-hidden="true">▲</span>
+      </button>
+      <div class="qb-body" id="qbBody">
+        <div class="qb-routine" aria-label="자동 루틴 시간표">
+          <span class="qb-r" title="밤사이 메일·알림·오늘 일정 브리핑"><b>05:25</b> 아침 스캔</span>
+          <span class="qb-r" title="자취딜 가격·품절 최신화"><b>12:00</b> /deals/ 핫딜</span>
+          <span class="qb-r" title="bykosh.com 개발·QA → Issue #1 보고"><b>23:45</b> 밤 개발</span>
+        </div>
+        <div class="qb-who" id="qbWho" role="group" aria-label="담당 피클"></div>
+        <div class="qb-presets" id="qbPresets" role="group" aria-label="자주 쓰는 지시"></div>
+        <div class="qb-inputrow">
+          <input class="qb-input" id="qbInput" type="text" maxlength="160" placeholder="한 줄 지시 (예: /deals/ 카드 3개만 남기고 정리)" enterkeyhint="done" autocomplete="off" autocapitalize="off">
+          <button type="button" class="qb-copy" id="qbCopy">복사</button>
+          <a class="qb-issue" id="qbIssue" href="https://github.com/bunsinkomo/pickle-chat/issues/1" target="_blank" rel="noopener noreferrer" title="Issue #1 열기">Issue #1 ↗</a>
+        </div>
+        <div class="qb-foot">
+          <div class="qb-status" id="qbStatus">담당 피클을 고르고 지시를 누르면 [지시/@피클] 문장으로 복사됩니다.</div>
+          <label class="qb-auto"><input type="checkbox" id="qbAuto"> 복사하면 Issue #1 열기</label>
+        </div>
+        <div class="qb-recent" id="qbRecent" hidden></div>
+      </div>
+    </section>
   </header>
 
   <div class="thread-wrap">
@@ -1506,6 +1642,7 @@
     var owner = parts.length > 1 ? parts[0] : '';
     var name = parts.length > 1 ? parts[1] : S.repo;
     $('repoLine').innerHTML = (owner ? '<span class="repo-owner">' + esc(owner) + '/</span>' : '') + esc(name) + ' · #' + esc(S.issue);
+    qbPaintIssue();
   }
 
   /* ================= 진행현황 (status.json) ================= */
@@ -3426,10 +3563,261 @@
     });
   }
 
+  /* ================= ⚡ 1탭 업무 지시판 ================= */
+  var QB_PRESETS = [
+    { ico: '🔍', label: '사이트 전체 점검', text: 'bykosh.com 전체 점검 돌리고 오류 있으면 고쳐줘.' },
+    { ico: '📋', label: '5피클 취합 보고', text: '지금 5피클 팀 진행 상황 취합해서 보고해줘.' },
+    { ico: '🛒', label: '/deals/ 핫딜 갱신', text: '코랩한테 오늘 /deals/ 핫딜 최신화 요청해줘.' },
+    { ico: '🏙️', label: '민원24 시군 추가', text: '민원24 가이드 다음 시군 추가 작업 진행해줘.' },
+    { ico: '🎨', label: '데모·게임 수정', text: 'bykosh.com 데모랑 웹게임 개선 작업 진행해줘.' },
+    { ico: '📝', label: '/survey/ 점검·수정', text: 'bykosh.com/survey/ 점검하고 필요한 수정 진행해줘.' },
+    { ico: '🚀', label: '사이트·기능 업그레이드', text: 'bykosh.com 지금 가장 효과 큰 기능 하나 골라서 바로 업그레이드해줘.' },
+    { ico: '✨', label: 'UI·속도 고도화', text: 'bykosh.com 모바일 UI랑 속도 아쉬운 부분 찾아서 업그레이드해줘.' },
+    { ico: '💬', label: '5피클 개선방안 논의', text: '5피클 팀 전원한테 지금 가장 시급한 개선방안 의견 모아서 최적안 1~2개로 정리해 보고해줘.' }
+  ];
+  var QB_WHO = [
+    { who: '전체', face: '🐾', cls: '' },
+    { who: '코글', face: '🧑‍💻', cls: 'kogeul' },
+    { who: '코랩', face: '🌸', cls: 'korap' },
+    { who: '코줍', face: '⚡', cls: 'kojup' },
+    { who: '코웹', face: '🌐', cls: 'koweb' }
+  ];
+  var QB_MAX_RECENT = 5;
+  var QBK = {
+    open: 'pickleRoom.dir.open',
+    pick: 'pickleRoom.dir.pick',
+    auto: 'pickleRoom.dir.auto',
+    ids: 'pickleRoom.dir.ids',
+    who: 'pickleRoom.dir.w.',
+    body: 'pickleRoom.dir.b.',
+    at: 'pickleRoom.dir.t.'
+  };
+  var QB = { who: '전체' };
+
+  function qbIssueUrl() {
+    return 'https://github.com/' + S.repo + '/issues/' + encodeURIComponent(S.issue);
+  }
+  function qbPaintIssue() {
+    var a = $('qbIssue');
+    if (!a) return;
+    a.href = qbIssueUrl();
+    a.title = S.repo + ' Issue #' + S.issue + ' 열기';
+  }
+  function qbSay(msg, kind) {
+    var el = $('qbStatus');
+    if (!el) return;
+    el.textContent = msg;
+    el.className = 'qb-status' + (kind ? ' ' + kind : '');
+  }
+  // 클립보드: 보안 컨텍스트에서는 API, 아니면 예전 방식으로도 시도
+  function qbLegacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-2000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    if (!ok) throw new Error('copy-failed');
+    return true;
+  }
+  function qbCopyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        try { qbLegacyCopy(text); return true; } catch (e) { throw new Error('copy-failed'); }
+      });
+    }
+    return new Promise(function (resolve, reject) {
+      try { qbLegacyCopy(text); resolve(true); } catch (e) { reject(e); }
+    });
+  }
+
+  function qbSetWho(who) {
+    QB.who = who;
+    store(QBK.pick, who);
+    var el = $('qbWho');
+    if (!el) return;
+    Array.prototype.forEach.call(el.querySelectorAll('.chip'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-who') === who ? 'true' : 'false');
+    });
+    qbSay('담당: ' + who + ' — 지시를 누르면 [지시/@' + who + '] 로 복사됩니다.', '');
+  }
+
+  function qbSaveRecent(who, body) {
+    var id = 'd' + Date.now();
+    try {
+      localStorage.setItem(QBK.who + id, who);
+      localStorage.setItem(QBK.body + id, body);
+      localStorage.setItem(QBK.at + id, String(Date.now()));
+      var ids = read(QBK.ids) ? JSON.parse(read(QBK.ids)) : [];
+      if (!Array.isArray(ids)) ids = [];
+      ids.unshift(id);
+      while (ids.length > QB_MAX_RECENT) {
+        var drop = ids.pop();
+        localStorage.removeItem(QBK.who + drop);
+        localStorage.removeItem(QBK.body + drop);
+        localStorage.removeItem(QBK.at + drop);
+      }
+      store(QBK.ids, JSON.stringify(ids));
+    } catch (e) {}
+    qbRenderRecent();
+  }
+
+  function qbRenderRecent() {
+    var box = $('qbRecent');
+    if (!box) return;
+    box.innerHTML = '';
+    var ids = [];
+    try { ids = JSON.parse(read(QBK.ids) || '[]'); } catch (e) { ids = []; }
+    if (!Array.isArray(ids)) ids = [];
+    var shown = 0;
+    ids.slice(0, QB_MAX_RECENT).forEach(function (id) {
+      var who = read(QBK.who + id) || '전체';
+      var body = read(QBK.body + id) || '';
+      if (!body) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qb-rec';
+      b.title = '다시 복사 · [지시/@' + who + '] ' + body;
+      var w = document.createElement('span');
+      w.className = 'qb-rec-who';
+      w.textContent = '@' + who;
+      var tx = document.createElement('span');
+      tx.className = 'qb-rec-tx';
+      tx.textContent = body;
+      var cp = document.createElement('span');
+      cp.className = 'qb-rec-cp';
+      cp.textContent = '복사';
+      b.appendChild(w);
+      b.appendChild(tx);
+      b.appendChild(cp);
+      b.addEventListener('click', function () {
+        var prev = QB.who;
+        QB.who = who;
+        qbDoCopy(body);
+        QB.who = prev;
+      });
+      box.appendChild(b);
+      shown++;
+    });
+    box.hidden = shown === 0;
+  }
+
+  function qbDoCopy(body) {
+    body = String(body == null ? '' : body).replace(/\s+$/, '').replace(/^\s+/, '');
+    if (!body) {
+      qbSay('한 줄 지시를 먼저 적어 주세요.', 'err');
+      var inp = $('qbInput');
+      if (inp) inp.focus();
+      return;
+    }
+    var who = QB.who;
+    var text = '[지시/@' + who + '] ' + body;
+    var auto = $('qbAuto');
+    if (auto && auto.checked) {
+      try { window.open(qbIssueUrl(), '_blank', 'noopener'); } catch (e) {}
+    }
+    qbCopyText(text).then(function () {
+      qbSaveRecent(who, body);
+      qbSay('[지시/@' + who + '] 복사했어요 · Issue #1에 붙여넣으면 전달됩니다.', 'ok');
+    }).catch(function () {
+      qbSay('복사가 막혔어요. 이 문장을 직접 선택해 복사해 주세요: ' + text, 'err');
+    });
+  }
+
+  function initQuickBoard() {
+    var board = $('qboard');
+    var toggle = $('qbToggle');
+    if (!board || !toggle) return;
+
+    var savedOpen = read(QBK.open);
+    var isOpen = savedOpen === '' ? true : savedOpen === '1';
+    board.classList.toggle('is-open', isOpen);
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    toggle.addEventListener('click', function () {
+      var next = !board.classList.contains('is-open');
+      board.classList.toggle('is-open', next);
+      toggle.setAttribute('aria-expanded', next ? 'true' : 'false');
+      store(QBK.open, next ? '1' : '0');
+    });
+
+    var whoEl = $('qbWho');
+    QB_WHO.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (o.cls ? ' ' + o.cls : '');
+      b.setAttribute('data-who', o.who);
+      b.setAttribute('aria-pressed', 'false');
+      var f = document.createElement('span');
+      f.className = 'face';
+      f.setAttribute('aria-hidden', 'true');
+      f.textContent = o.face;
+      b.appendChild(f);
+      b.appendChild(document.createTextNode(o.who));
+      b.addEventListener('click', function () { qbSetWho(o.who); });
+      whoEl.appendChild(b);
+    });
+    qbSetWho(read(QBK.pick) || '전체');
+
+    var presetEl = $('qbPresets');
+    QB_PRESETS.forEach(function (pr) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'qb-p';
+      b.textContent = pr.ico + ' ' + pr.label;
+      b.title = pr.text;
+      b.addEventListener('click', function () {
+        var inp = $('qbInput');
+        if (inp) inp.value = pr.text;
+        qbDoCopy(pr.text);
+      });
+      presetEl.appendChild(b);
+    });
+
+    var auto = $('qbAuto');
+    if (auto) {
+      auto.checked = read(QBK.auto) === '1';
+      auto.addEventListener('change', function () {
+        store(QBK.auto, auto.checked ? '1' : '0');
+        qbSay(auto.checked
+          ? '복사할 때마다 Issue #1을 새 탭으로 엽니다.'
+          : '복사만 하고 Issue #1은 직접 열기로 합니다.', '');
+      });
+    }
+
+    var copyBtn = $('qbCopy');
+    if (copyBtn) copyBtn.addEventListener('click', function () {
+      var inp = $('qbInput');
+      qbDoCopy(inp ? inp.value : '');
+    });
+    var inp = $('qbInput');
+    if (inp) {
+      inp.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        if (e.isComposing) return;
+        e.preventDefault();
+        qbDoCopy(inp.value);
+      });
+    }
+
+    qbPaintIssue();
+    qbRenderRecent();
+  }
+
   /* ================= 시작 ================= */
   initDash();
   loadPrefs();
   renderRepoLine();
+  initQuickBoard();
   renderStatusBar();
   paintNotifyBtn();
   autoGrow();
