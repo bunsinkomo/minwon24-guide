@@ -1,0 +1,285 @@
+#!/usr/bin/env python3
+"""bykosh.com 배포 전 검수 스크립트.
+
+정적 검사만:      python3 tools/check_site.py
+라이브 200 검사:  python3 tools/check_site.py --live
+모바일·콘솔 검사: python3 tools/check_site.py --mobile
+전체:             python3 tools/check_site.py --live --mobile
+
+--mobile 은 Playwright(chromium)가 필요합니다. 페이지를 로컬에서 띄워
+375px·320px 가로 오버플로, 콘솔 에러, 실패한 요청을 확인합니다.
+종료 코드 0 = 문제 없음, 1 = 문제 있음(CI·배포 전 게이트로 사용).
+"""
+import argparse
+import json
+import os
+import re
+import sys
+import threading
+import http.server
+import socketserver
+import urllib.request
+from urllib.parse import unquote, urljoin
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+SITE = "https://bykosh.com"
+GA_ID = "G-7GNNSLXB5Q"
+# 사이트맵에 넣지 않는 디렉터리 (noindex·내부용)
+NOINDEX_DIRS = ("demo/", "pickle-room/")
+# 사이트맵에 넣지 않는 파일 (리디렉션·검증 파일)
+SKIP_PAGES = {"404.html", "juhyu/index.html", "google6abca4ca311725f2.html"}
+# GA4를 넣지 않는 예외 (없음 — pickle-room은 NOINDEX_DIRS에서 이미 빠짐)
+GA_EXEMPT = set()
+
+problems = {"links": [], "sitemap": [], "canonical": [], "noindex": [], "ga": [], "head": []}
+
+
+def walk_html():
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if not d.startswith(".") and d not in ("tools", "node_modules")]
+        for fn in filenames:
+            if fn.endswith(".html"):
+                yield os.path.join(dirpath, fn)
+
+
+def rel(path):
+    return os.path.relpath(path, ROOT).replace(os.sep, "/")
+
+
+def url_to_file(url):
+    """https://bykosh.com/x/ → 파일 경로. 확장자 없는 경로는 디렉터리 index.html."""
+    if not url.startswith(SITE):
+        return None
+    p = url[len(SITE):] or "/"
+    p = p.split("#")[0].split("?")[0]
+    target = os.path.join(ROOT, unquote(p).lstrip("/"))
+    if p.endswith("/") or os.path.isdir(target):
+        target = os.path.join(target, "index.html")
+    return target
+
+
+def read_sitemap():
+    path = os.path.join(ROOT, "sitemap.xml")
+    if not os.path.exists(path):
+        problems["sitemap"].append("sitemap.xml 없음")
+        return []
+    xml = open(path, encoding="utf-8").read()
+    locs = re.findall(r"<loc>\s*(.*?)\s*</loc>", xml, re.S)
+    dups = sorted({u for u in locs if locs.count(u) > 1})
+    if dups:
+        problems["sitemap"].append(f"중복 URL: {dups}")
+    for loc in locs:
+        target = url_to_file(loc)
+        if target is None:
+            problems["sitemap"].append(f"도메인 불일치: {loc}")
+        elif not os.path.exists(target):
+            problems["sitemap"].append(f"파일 없음: {loc}")
+    return locs
+
+
+def check_links():
+    for path in walk_html():
+        r = rel(path)
+        if r.startswith(NOINDEX_DIRS) and r.endswith("pickle-room/index.html"):
+            pass
+        html = open(path, encoding="utf-8").read()
+        body = re.sub(r"<script.*?</script>|<style.*?</style>|<!--.*?-->", "", html, flags=re.S | re.I)
+        for m in re.finditer(r'(?:href|src)="([^"]+)"', body):
+            raw = m.group(1).strip()
+            if raw.startswith(("mailto:", "tel:", "data:", "javascript:", "//", "#")):
+                continue
+            url = raw
+            if raw.startswith(SITE):
+                url = raw[len(SITE):] or "/"
+            elif raw.startswith(("http://", "https://")):
+                continue
+            url = url.split("#")[0].split("?")[0]
+            if not url:
+                continue
+            if url.startswith("/"):
+                target = os.path.join(ROOT, unquote(url).lstrip("/"))
+            else:
+                target = os.path.normpath(os.path.join(os.path.dirname(path), unquote(url)))
+            if url.endswith("/") or os.path.isdir(target):
+                target = os.path.join(target, "index.html")
+            if not os.path.exists(target):
+                problems["links"].append(f"{r}: {raw}")
+        if re.search(r'href="(?:/|\.\./|\./)?[^"]*index\.html"', body):
+            problems["canonical"].append(f"{r}: index.html 링크")
+
+
+def check_head(locs):
+    sitemap_set = set(locs)
+    for path in walk_html():
+        r = rel(path)
+        html = open(path, encoding="utf-8").read()
+        head = html.split("</head>")[0] if "</head>" in html else html
+        robots = re.search(r'name="robots"\s+content="([^"]+)"', head)
+        is_noindex = bool(robots and "noindex" in robots.group(1))
+        if r == "index.html":
+            page_url = f"{SITE}/"
+        elif r.endswith("/index.html"):
+            page_url = f"{SITE}/{r[:-len('index.html')]}"
+        else:
+            page_url = f"{SITE}/{r}"
+        in_sitemap = page_url in sitemap_set
+
+        if r.startswith(NOINDEX_DIRS) and not is_noindex:
+            problems["noindex"].append(f"{r}: demo/pickle-room은 noindex여야 함")
+        if (r.startswith(NOINDEX_DIRS) or r in SKIP_PAGES) and in_sitemap:
+            problems["sitemap"].append(f"{r}: noindex 페이지가 사이트맵에 있음")
+        if r not in SKIP_PAGES and not r.startswith(NOINDEX_DIRS):
+            if not in_sitemap and (r.endswith("index.html") or not r.endswith(".html")):
+                problems["sitemap"].append(f"{r}: 사이트맵 누락")
+
+        for m in re.finditer(r'<link rel="canonical" href="([^"]+)"', head):
+            u = m.group(1)
+            if not u.startswith(SITE + "/") or u.endswith("index.html"):
+                problems["canonical"].append(f"{r}: canonical {u}")
+        for m in re.finditer(r'<meta property="og:url" content="([^"]+)"', head):
+            u = m.group(1)
+            if not u.startswith(SITE + "/") or u.endswith("index.html"):
+                problems["canonical"].append(f"{r}: og:url {u}")
+
+        if r in SKIP_PAGES or r.startswith(NOINDEX_DIRS):
+            continue
+        if GA_ID not in html and r not in GA_EXEMPT:
+            problems["ga"].append(r)
+        if "<title>" not in head or '<meta name="description"' not in head:
+            problems["head"].append(f"{r}: title/description 누락")
+
+
+def check_live(locs):
+    bad = []
+    for url in locs:
+        try:
+            req = urllib.request.Request(url, method="GET", headers={"User-Agent": "bykosh-check/1.0"})
+            with urllib.request.urlopen(req, timeout=20) as resp:
+                code = resp.status
+        except Exception as e:  # noqa: BLE001
+            code = getattr(e, "code", "ERR")
+        if code != 200:
+            bad.append(f"{url} → {code}")
+    problems["links"].extend(f"live {b}" for b in bad)
+    return len(locs)
+
+
+OVERFLOW_JS = """
+() => {
+  const vw = document.documentElement.clientWidth;
+  const bad = [];
+  const inScrollable = (el) => {
+    let p = el.parentElement;
+    while (p) {
+      const s = getComputedStyle(p);
+      if (['auto', 'scroll', 'hidden', 'clip'].includes(s.overflowX)) return true;
+      p = p.parentElement;
+    }
+    return false;
+  };
+  for (const el of document.querySelectorAll('body *')) {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) continue;
+    if (r.right > vw + 1 && !inScrollable(el)) {
+      bad.push({tag: el.tagName.toLowerCase(), cls: (el.className || '').toString().slice(0, 50),
+                right: Math.round(r.right), text: (el.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 40)});
+    }
+  }
+  return {vw, scrollWidth: document.documentElement.scrollWidth, offenders: bad.slice(0, 5)};
+}
+"""
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *a, **k):
+        super().__init__(*a, directory=ROOT, **k)
+
+    def log_message(self, *a):
+        pass
+
+
+def check_mobile(paths, widths=(375, 320)):
+    # 워크스페이스에 받아 둔 chromium 공유 라이브러리가 있으면 먼저 찾게 한다.
+    for up in (os.path.dirname(ROOT), os.path.dirname(os.path.dirname(ROOT))):
+        libdir = os.path.join(up, ".libs", "usr/lib/x86_64-linux-gnu")
+        if os.path.isdir(libdir):
+            os.environ["LD_LIBRARY_PATH"] = libdir + ":" + os.environ.get("LD_LIBRARY_PATH", "")
+            break
+    from playwright.sync_api import sync_playwright
+
+    socketserver.TCPServer.allow_reuse_address = True
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), QuietHandler)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    failures = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(args=["--disable-dev-shm-usage"])
+        for width in widths:
+            ctx = browser.new_context(viewport={"width": width, "height": 800})
+            page = ctx.new_page()
+            for path in paths:
+                errs, failed = [], []
+                page.on("console", lambda m, e=errs: e.append(m.text[:100]) if m.type == "error" else None)
+                page.on("requestfailed", lambda r, f=failed: f.append(r.url) if "127.0.0.1" in r.url else None)
+                try:
+                    page.goto(f"http://127.0.0.1:{port}{path}", wait_until="load", timeout=25000)
+                    page.wait_for_timeout(400)
+                    data = page.evaluate(OVERFLOW_JS)
+                except Exception as e:  # noqa: BLE001
+                    failures.append(f"{width}px {path}: 로드 실패 {str(e)[:80]}")
+                    continue
+                if data["offenders"]:
+                    failures.append(f"{width}px {path}: 가로 오버플로 {data['offenders']}")
+                if data["scrollWidth"] > data["vw"] + 1:
+                    failures.append(f"{width}px {path}: scrollWidth {data['scrollWidth']} > {data['vw']}")
+                real_errs = [e for e in errs if "googletagmanager" not in e and "googlesyndication" not in e]
+                if real_errs:
+                    failures.append(f"{width}px {path}: 콘솔 에러 {real_errs[:2]}")
+                if failed:
+                    failures.append(f"{width}px {path}: 요청 실패 {failed[:2]}")
+            ctx.close()
+        browser.close()
+    httpd.shutdown()
+    problems["head"].extend(failures)
+    return failures
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--live", action="store_true", help="사이트맵 URL을 실제로 요청해 HTTP 200 확인")
+    ap.add_argument("--mobile", action="store_true", help="Playwright로 375·320px 오버플로·콘솔 확인")
+    ap.add_argument("--paths", help="--mobile 대상 경로 제한 (쉼표 구분, 예: /,/deals/)")
+    args = ap.parse_args()
+
+    print(f"ROOT {ROOT}")
+    locs = read_sitemap()
+    check_links()
+    check_head(locs)
+    print(f"사이트맵 {len(locs)} URL · HTML {sum(1 for _ in walk_html())}개 검사")
+
+    if args.live:
+        n = check_live(locs)
+        print(f"라이브 {n} URL 요청 완료")
+
+    if args.mobile:
+        if args.paths:
+            paths = [p.strip() for p in args.paths.split(",") if p.strip()]
+        else:
+            paths = [u[len(SITE):] or "/" for u in locs if not u.endswith(".html")]
+        fails = check_mobile(paths)
+        print(f"모바일 {len(paths)}페이지 × 375·320px 검사 완료")
+
+    total = 0
+    for key, items in problems.items():
+        if items:
+            print(f"\n## {key} ({len(items)})")
+            for it in items[:40]:
+                print(" -", it)
+            total += len(items)
+
+    print("\n결과:", "통과 (문제 0)" if total == 0 else f"문제 {total}건")
+    sys.exit(0 if total == 0 else 1)
+
+
+if __name__ == "__main__":
+    main()

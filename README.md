@@ -2,7 +2,7 @@
 
 bykosh에서 만들고 운영하는 개인 프로젝트 허브입니다. 게임·생활 도구·디지털 템플릿을 한 도메인에 모았고, GitHub Pages로 호스팅합니다.
 
-무인민원발급기 안내는 충남 15개 시·군과 경기 6개 시(평택·안성·오산·화성·수원·용인) 모두 21개 지역을 다룹니다.
+무인민원발급기 안내는 충남 15개 시·군과 경기 14개 시, 모두 29개 지역을 다룹니다.
 
 - 허브: https://bykosh.com/
 - 밤길 10km: https://bykosh.com/night/
@@ -11,6 +11,7 @@ bykosh에서 만들고 운영하는 개인 프로젝트 허브입니다. 게임�
 - 2126 · AI·기후위기 미래 100년: https://bykosh.com/2126/ (한국어/English)
 - 알바 급여·주휴수당 계산기: https://bykosh.com/juhyu-calculator/
 - 무인민원발급기 안내: https://bykosh.com/minwon24/
+- 공략·생활 가이드: https://bykosh.com/guides/
 
 ## 구성
 
@@ -49,6 +50,8 @@ suwon/index.html      경기 수원시 연중 24시간 발급기 13대 (88대 �
 yongin/index.html     경기 용인시 24시간 발급기 9대 + 07:00~23:00 40대·등기부등본 6대
 pickle-room/          내부 작업용 웹 채팅방 (noindex, 허브에 노출하지 않음)
 assets/styles.css     민원24 가이드 공용 스타일
+guides/index.html      가이드 목록(게임 공략·생활 계산 3종)
+tools/check_site.py    배포 전 검수 스크립트(링크·사이트맵·모바일·콘솔)
 sitemap.xml, robots.txt, 404.html, CNAME
 ```
 
@@ -78,6 +81,10 @@ sitemap.xml, robots.txt, 404.html, CNAME
 - 용인시청 「무인민원발급기」 http://yongin.go.kr/home/cvIf/cvIfTotal/cvIfTotal02.jsp
 - 기흥구청 「무인민원발급기안내」 https://www.giheunggu.go.kr/_lmth/02_min/min_0501.asp
 - 화성특례시청 동탄구청 「무인민원발급기」 https://www.hscity.go.kr/dongtan/dtMinwon/dtMwMnlssCvplInfo.jsp
+- 파주시청 「무인민원발급」 https://www.paju.go.kr/www/petition/petition_01/petition_01_04.jsp
+- 의정부시청 「무인민원발급」 https://www.ui4u.go.kr/portal/contents.do?mId=0201060000
+- 광명시청 「무인민원발급창구 설치현황」 https://www.gm.go.kr/pt/complaint/manless_issue/PTMN020.jsp
+- 광명시청 「발급 받을 수 있는 증명」 https://www.gm.go.kr/pt/complaint/manless_issue/PTMN021.jsp
 - 정부24 무인민원발급안내 https://www.gov.kr/new_info/customer/AA090_CM010_No_man_popup.jsp
   (평택시는 시 홈페이지 표를 자동 수집할 수 없어 정부24에 등록된 행정안전부 자료를 기준으로 작성)
   (예산군은 군 페이지에 운영시간이 시청 옥외부스만 적혀 있어, 정부24에 등록된 발급기별 평일·주말 운영시간을 대조해 작성)
@@ -88,7 +95,22 @@ sitemap.xml, robots.txt, 404.html, CNAME
   (수원시는 시 표 88대(수정일 2026-12-04)를 기준으로 했고, 행안부 설치정보를 모은 목록(83~85대)과 대수가 달라 각 페이지에 밝힘. 역·터미널 발급기 운영시간은 시 표(05:30~24:00)와 공공데이터(06:00~22:00 등)가 달라 시 표 기준)
   (용인시는 시 표 59대를 기준으로 했고, 공공데이터 57대와 대수가 달라 각 페이지에 밝힘. 마북동은 시 표 07:00~23:00·기흥구청 페이지 24시간으로 달라 '방문 전 확인'으로 표기. 등기부등본 수수료는 시 표 1,400원·기흥구청 페이지 1,000원)
 
+  (파주시는 시 표 45곳·정부24 44곳으로 대수가 달라 각 페이지에 밝힘. 한울도서관·GTX운정중앙역은 시 표에만 등록. 2026-01-01부터 등기부등본을 뺀 수수료 무료)
+  (의정부시는 정부24 36곳을 기준으로 하고 시 표의 옥외 24시간 안내와 대조. 2026-02-23부터 수수료 전면 무료, 등기만 1,000원)
+  (광명시는 시 표 35개소 40대(2026-10)와 정부24 40곳을 대조. 철산2동·광명6동은 시 표 24시간·정부24 평일 09:00~18:00로 달라 각 페이지에 밝힘. 등기만 1,000원)
+
 운영시간·수수료는 변경될 수 있습니다. 각 페이지 하단에 기준일을 표기합니다.
+
+## 배포 전 검수
+
+```bash
+python3 tools/check_site.py            # 정적: 사이트맵↔파일, 내부 링크, canonical, noindex, GA4
+python3 tools/check_site.py --live     # + 사이트맵 URL 라이브 HTTP 200
+python3 tools/check_site.py --mobile   # + Playwright 375·320px 가로 오버플로·콘솔 에러
+```
+
+문제가 있으면 종료 코드 1로 끝나므로 배포 전 게이트로 쓸 수 있습니다. `--paths`로
+페이지를 좁힐 수 있습니다(예: `--paths /,/deals/,/demo/kmarketing7/`).
 
 ## 운영 원칙
 
