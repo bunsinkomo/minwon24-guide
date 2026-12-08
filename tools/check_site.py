@@ -27,7 +27,7 @@ GA_ID = "G-7GNNSLXB5Q"
 # 사이트맵에 넣지 않는 디렉터리 (noindex·내부용)
 NOINDEX_DIRS = ("demo/", "pickle-room/")
 # 사이트맵에 넣지 않는 파일 (리디렉션·검증 파일)
-SKIP_PAGES = {"404.html", "juhyu/index.html", "google6abca4ca311725f2.html"}
+SKIP_PAGES = {"404.html", "juhyu/index.html", "study/index.html", "google6abca4ca311725f2.html"}
 # GA4를 넣지 않는 예외 (없음 — pickle-room은 NOINDEX_DIRS에서 이미 빠짐)
 GA_EXEMPT = set()
 

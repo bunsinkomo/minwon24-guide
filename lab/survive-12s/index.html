@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://*.adtrafficquality.google; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.adtrafficquality.google; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.adtrafficquality.google; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Survive 12 Seconds — Dodge the Swarm | What If Lab</title>
 <meta name="description" content="One tap, twelve seconds to live. Drag your orb and dodge a swarm of infected balls that spreads every time one touches another. Hit 12.00s, push into endless mode, and share your score card. Free, no install, plays in your browser.">
@@ -356,6 +356,9 @@
     text-decoration: none;
   }
   .foot:hover { color: #9db8dc; }
+  .siteline { margin: 6px 0 0; font-size: 10px; font-weight: 700; letter-spacing: .14em; color: #5d7697; }
+  .siteline a { color: #5d7697; text-decoration: none; }
+  .siteline a:hover { color: #9db8dc; }
 
   #toast {
     position: absolute;
@@ -446,6 +449,7 @@
         </div>
       </div>
       <a class="foot" href="https://bykosh.com/">WHAT IF LAB · BYKOSH.COM</a>
+      <p class="siteline"><a href="https://bykosh.com/about/">ABOUT</a> · <a href="https://bykosh.com/contact/">CONTACT</a> · <a href="/privacy.html">PRIVACY</a></p>
     </div>
   </div>
 
