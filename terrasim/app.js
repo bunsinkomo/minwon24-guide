@@ -244,6 +244,7 @@
       fCiv: '최종 문명', fYears: '생존 연도', fTech: '기술 · 인구',
       share: '공유 문구 복사', card: 'PNG 카드 저장', again: '다시하기',
       copyOk: '공유 문구를 복사했어요', cardOk: '카드를 저장했어요', cardFail: '카드 저장에 실패했어요',
+      navSite: '사이트 안내', navAbout: '소개', navContact: '문의', navPrivacy: '개인정보처리방침',
       grades: { S: '생명의 요람', A: '번성하는 행성', B: '안정된 세계', C: '흔들리는 행성', D: '말라가는 행성', X: '폐허가 된 행성' },
       years: function (n) { return fmtInt(n) + '년'; },
       turns: function (t) { return t + '턴'; }
@@ -268,6 +269,7 @@
       fCiv: 'FINAL FORM', fYears: 'YEARS', fTech: 'TECH · POP',
       share: 'COPY SHARE TEXT', card: 'SAVE PNG CARD', again: 'PLAY AGAIN',
       copyOk: 'Share text copied', cardOk: 'Card saved', cardFail: 'Could not save the card',
+      navSite: 'Site links', navAbout: 'About', navContact: 'Contact', navPrivacy: 'Privacy',
       grades: { S: 'Cradle of Life', A: 'Thriving World', B: 'Steady World', C: 'Fragile World', D: 'Fading World', X: 'Ruined World' },
       years: function (n) { return fmtInt(n) + ' years'; },
       turns: function (t) { return t + ' turns'; }
@@ -390,6 +392,13 @@
     $('shareText').textContent = u.share;
     $('saveCard').textContent = u.card;
     $('again').textContent = u.again;
+    var navMap = { about: u.navAbout, contact: u.navContact, privacy: u.navPrivacy };
+    Array.prototype.forEach.call(document.querySelectorAll('.site-nav'), function (nav) {
+      nav.setAttribute('aria-label', u.navSite);
+      Array.prototype.forEach.call(nav.querySelectorAll('a[data-nav]'), function (a) {
+        a.textContent = navMap[a.getAttribute('data-nav')] || a.textContent;
+      });
+    });
     document.documentElement.lang = S.lang;
     btnKo.classList.toggle('on', S.lang === 'ko');
     btnEn.classList.toggle('on', S.lang === 'en');

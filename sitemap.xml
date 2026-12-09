@@ -277,6 +277,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://bykosh.com/gunpo/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://bykosh.com/en/korea-wh/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
