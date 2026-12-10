@@ -626,6 +626,11 @@
 
   ['hourly', 'dayHours', 'days', 'weekHours', 'total4', 'night', 'contractWeek'].forEach(function (id) {
     el[id].addEventListener('input', function () {
+      if (id === 'hourly') {
+        /* 직접 입력한 시급은 최저임금 기본값으로 덮어쓰지 않는다 */
+        wageTouched = true;
+        formatWage();
+      }
       if (id === 'contractWeek') contractTouched = true;
       calcStart();
       onInput();
@@ -638,8 +643,14 @@
   el.baseDate.addEventListener('change', function () { calcStart(); onInput(); if (calcMode === 'shift' && revealed.shift) renderShiftResult(C.parseShifts(shiftRows())); });
 
   el.hourly.addEventListener('blur', function () {
-    var v = num(el.hourly, currentRate().minWage);
-    setWage(Math.max(1, Math.round(v)));
+    var raw = String(el.hourly.value || '').replace(/[^0-9]/g, '');
+    if (!raw) {
+      /* 비우고 나가면 그 해 최저임금 기본값으로 돌아간다 */
+      wageTouched = false;
+      setWage(currentRate().minWage);
+    } else {
+      setWage(Math.max(1, Math.round(num(el.hourly, currentRate().minWage))));
+    }
     onInput();
   });
 
