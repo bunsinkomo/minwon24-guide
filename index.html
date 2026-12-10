@@ -480,8 +480,8 @@
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    min-height: 30px;
-    padding: 4px 0;
+    min-height: 44px;
+    padding: 7px 0;
   }
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary::after { content: "+"; color: var(--brand); font-weight: 800; }
@@ -517,6 +517,7 @@
   @media (max-width: 600px) {
     .page { padding: 0 16px 36px; }
     .head { flex-wrap: wrap; row-gap: 0; padding: 14px 2px 0; }
+    .head .brand { min-height: 40px; }
     /* 좁은 화면에서도 게임·도구·가이드·FAQ 바로가기를 쓸 수 있게 한 줄 내려 놓고, 44px 터치 영역으로 */
     .head nav {
       flex: 1 0 100%;

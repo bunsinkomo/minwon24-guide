@@ -386,8 +386,8 @@ td.hours { white-space: nowrap; font-variant-numeric: tabular-nums; }
   justify-content: space-between;
   gap: 12px;
   align-items: center;
-  min-height: 30px;
-  padding: 4px 0;
+  min-height: 40px;
+  padding: 6px 0;
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after {
