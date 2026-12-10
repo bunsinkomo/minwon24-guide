@@ -34,6 +34,15 @@
     --warn:#e0a300;
     --err:#e5484d;
     --radius:18px;
+    /* 발신자 색 — 상단 참여자 칩 색을 그대로 기준으로 쓴다 */
+    --c-lead:#e0a300;   /* bykosh · 노랑 */
+    --c-kokul:#6c5ce7;  /* 코쿨 · 보라 */
+    --c-kojup:#ff9f43;  /* 코줍 · 주황 */
+    --c-kogeul:#22a06b; /* 코글 · 초록 */
+    --c-korap:#dd3d7e;  /* 코랩 · 분홍 */
+    --c-koweb:#0ea5e9;  /* 코웹 · 파랑 */
+    --c-mumu:#64748b;   /* 뮤뮤 · 회색 */
+    --c-ext:#7d8b99;    /* 외부AI · 회색 */
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -156,15 +165,13 @@
   .icon-btn.alert{border-color:color-mix(in srgb,var(--warn) 55%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 14%,transparent)}
   @keyframes spin{to{transform:rotate(360deg)}}
 
+  /* 참여자 칩 — 잘리지 않게 줄바꿈(wrap)해서 항상 전원이 보이게 */
   .participants{
     grid-column:1 / -1;
-    display:flex;align-items:center;gap:6px;
-    overflow-x:auto;overflow-y:hidden;
+    display:flex;align-items:center;flex-wrap:wrap;gap:5px 6px;
     padding:1px 0 2px;
-    scrollbar-width:none;
-    -ms-overflow-style:none;
+    min-width:0;
   }
-  .participants::-webkit-scrollbar{display:none}
   .chip{
     display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
     padding:4px 9px 4px 6px;border-radius:999px;
@@ -184,10 +191,15 @@
   .chip.kogeul{background:color-mix(in srgb,#22a06b 12%,var(--panel));border-color:color-mix(in srgb,#22a06b 26%,var(--line));color:color-mix(in srgb,#16a085 80%,var(--text))}
   .chip.korap{background:color-mix(in srgb,#dd3d7e 12%,var(--panel));border-color:color-mix(in srgb,#dd3d7e 28%,var(--line));color:color-mix(in srgb,#b02a5f 82%,var(--text))}
   .chip.koweb{background:color-mix(in srgb,#0ea5e9 12%,var(--panel));border-color:color-mix(in srgb,#0ea5e9 28%,var(--line));color:color-mix(in srgb,#0369a1 82%,var(--text))}
-  .chip.mumu{background:color-mix(in srgb,#14b8a6 12%,var(--panel));border-color:color-mix(in srgb,#14b8a6 28%,var(--line));color:color-mix(in srgb,#0f766e 82%,var(--text))}
-  .chip.ai{background:color-mix(in srgb,#5b7c8d 12%,var(--panel));border-color:color-mix(in srgb,#5b7c8d 26%,var(--line));color:color-mix(in srgb,#41606f 80%,var(--text))}
+  .chip.mumu{background:color-mix(in srgb,#64748b 13%,var(--panel));border-color:color-mix(in srgb,#64748b 30%,var(--line));color:color-mix(in srgb,#475569 85%,var(--text))}
+  .chip.ai{background:color-mix(in srgb,#7d8b99 13%,var(--panel));border-color:color-mix(in srgb,#7d8b99 30%,var(--line));color:color-mix(in srgb,#4a5b68 85%,var(--text))}
   @media (prefers-color-scheme: dark){
-    .chip.kokul{color:#b3aaff}.chip.kojup{color:#ffc27a}.chip.kogeul{color:#7fdcae}.chip.korap{color:#ff9dc0}.chip.koweb{color:#7dd3fc}.chip.mumu{color:#5eead4}.chip.ai{color:#a5c6d6}
+    .chip.kokul{color:#b3aaff}.chip.kojup{color:#ffc27a}.chip.kogeul{color:#7fdcae}.chip.korap{color:#ff9dc0}.chip.koweb{color:#7dd3fc}.chip.mumu{color:#c3cdd8}.chip.ai{color:#b3c2cd}
+  }
+  @media (max-width:359px){
+    .participants{gap:4px 5px}
+    .participants .chip{padding:3px 8px 3px 5px;font-size:11px}
+    .participants .chip .role{display:none}
   }
 
   /* ---------- 진행현황(status.json) ---------- */
@@ -442,11 +454,11 @@
   .db-p-name.kogeul{color:color-mix(in srgb,#14855d 82%,var(--text))}
   .db-p-name.korap{color:color-mix(in srgb,#b02a5f 82%,var(--text))}
   .db-p-name.koweb{color:color-mix(in srgb,#0369a1 82%,var(--text))}
-  .db-p-name.mumu{color:color-mix(in srgb,#0f766e 82%,var(--text))}
+  .db-p-name.mumu{color:color-mix(in srgb,#475569 85%,var(--text))}
   @media (prefers-color-scheme: dark){
     .db-p-name.kokul{color:#b3aaff}.db-p-name.kojup{color:#ffc27a}
     .db-p-name.kogeul{color:#7fdcae}.db-p-name.korap{color:#ff9dc0}
-    .db-p-name.koweb{color:#7dd3fc}.db-p-name.mumu{color:#5eead4}
+    .db-p-name.koweb{color:#7dd3fc}.db-p-name.mumu{color:#c3cdd8}
   }
   .db-dot{
     width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--ok);
@@ -485,59 +497,6 @@
   .db-chk-tx{min-width:0}
   .db-chk.done .db-chk-tx{text-decoration:line-through;color:var(--muted)}
   .db-note{font-size:11px;color:var(--muted);margin:9px 2px 0;line-height:1.5}
-
-  /* 용돈벌이 수익 현황 */
-  .db-rev-hero{display:grid;grid-template-columns:1.12fr .88fr;gap:8px;margin-bottom:8px}
-  @media (max-width:470px){.db-rev-hero{grid-template-columns:1fr}}
-  .db-rev-hero-cell{
-    padding:11px 12px;border-radius:12px;min-width:0;
-    background:var(--panel-2);border:1px solid var(--line-soft);
-  }
-  .db-rev-hero-cell.primary{
-    background:color-mix(in srgb,var(--accent) 7%,var(--panel-2));
-    border-color:color-mix(in srgb,var(--accent) 26%,var(--line));
-  }
-  .db-rev-k{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;line-height:1.3}
-  .db-rev-v{
-    font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.12;
-    font-variant-numeric:tabular-nums;color:var(--text);
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  }
-  .db-rev-v small{font-size:13px;font-weight:800;letter-spacing:-.01em;margin-left:1px}
-  .db-rev-hero-cell.primary .db-rev-v{color:color-mix(in srgb,var(--accent) 84%,var(--text))}
-  @media (prefers-color-scheme:dark){.db-rev-hero-cell.primary .db-rev-v{color:var(--accent)}}
-  .db-rev-sub{font-size:10.5px;color:var(--muted);margin-top:3px;line-height:1.4}
-  .db-rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
-  .db-rev-p{
-    padding:9px 10px;background:var(--panel-2);border:1px solid var(--line-soft);
-    border-radius:11px;min-width:0;
-  }
-  .db-rev-p-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:1px}
-  .db-rev-p-name{font-size:12px;font-weight:800;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .db-rev-p-amt{font-size:15px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--text)}
-  .db-rev-p-amt small{font-size:11px;font-weight:800;margin-left:1px}
-  .db-rev-p-note{font-size:10.5px;color:var(--muted);line-height:1.4;margin-top:1px}
-  .db-rev-tag{
-    flex:0 0 auto;font-size:10px;font-weight:800;padding:1px 7px;border-radius:999px;white-space:nowrap;
-    background:var(--accent-soft);color:color-mix(in srgb,var(--accent) 82%,var(--text));
-  }
-  .db-rev-tag.ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:color-mix(in srgb,var(--ok) 85%,var(--text))}
-  .db-rev-tag.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:color-mix(in srgb,var(--warn) 90%,var(--text))}
-  .db-rev-tag.muted{background:color-mix(in srgb,var(--muted) 15%,transparent);color:var(--muted)}
-  .db-rev-new{
-    margin-top:8px;padding:9px 10px;border-radius:11px;background:var(--panel-2);
-    border:1px dashed color-mix(in srgb,var(--accent) 32%,var(--line));
-  }
-  .db-rev-new-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-  .db-rev-new-title{font-size:11.5px;font-weight:800;letter-spacing:-.01em}
-  .db-rev-new-note{font-size:10.5px;color:var(--muted)}
-  .db-rev-chips{display:flex;flex-wrap:wrap;gap:5px}
-  .db-rev-chip{
-    font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap;
-    background:var(--panel);border:1px solid var(--line-soft);color:var(--text-2);
-  }
-  .db-rev-chip b{font-weight:800;margin-left:5px;color:var(--text);font-variant-numeric:tabular-nums}
-  .db-rev-chip b.zero{color:var(--muted)}
 
   /* 코글 관리 채널 현황 */
   .db-ch-groups{display:flex;flex-direction:column;gap:12px}
@@ -649,7 +608,8 @@
   .msg[data-who="kojup"] .avatar{background:linear-gradient(140deg,#ffd9a8,#ffab5e)}
   .msg[data-who="kogeul"] .avatar{background:linear-gradient(140deg,#a8f0c6,#4fd18b)}
   .msg[data-who="korap"] .avatar{background:linear-gradient(140deg,#ffbcd5,#e8608f)}
-  .msg[data-who="mumu"] .avatar{background:linear-gradient(140deg,#a5f3e7,#2ec4b6)}
+  .msg[data-who="koweb"] .avatar{background:linear-gradient(140deg,#a5e3ff,#0ea5e9)}
+  .msg[data-who="mumu"] .avatar{background:linear-gradient(140deg,#d7dee6,#8492a1)}
   .msg[data-who="ext"] .avatar{background:linear-gradient(140deg,#d7e4ea,#9fb8c4)}
 
   .body{min-width:0;max-width:min(78%,640px);display:flex;flex-direction:column}
@@ -671,8 +631,9 @@
   .badge.kojup{background:linear-gradient(135deg,#ffe6c2,#ffc178);color:#8a4b00}
   .badge.kogeul{background:linear-gradient(135deg,#c8f7d9,#78dd9f);color:#125c36}
   .badge.korap{background:linear-gradient(135deg,#ffd9e6,#ffa3c4);color:#8a1240}
-  .badge.mumu{background:linear-gradient(135deg,#b8f5ec,#4fd6c4);color:#0b4f49}
-  .badge.ext{background:linear-gradient(135deg,#dbe7ee,#a9c4d1);color:#284450}
+  .badge.koweb{background:linear-gradient(135deg,#bfe9ff,#38bdf8);color:#04364f}
+  .badge.mumu{background:linear-gradient(135deg,#e2e8ef,#94a3b3);color:#27323d}
+  .badge.ext{background:linear-gradient(135deg,#e4edf3,#a9c0cd);color:#284450}
   .meta .time{color:var(--muted);font-size:10.5px;font-variant-numeric:tabular-nums}
 
   .bubble{
@@ -695,6 +656,26 @@
   }
   .msg.grouped:not(.me) .bubble{border-top-left-radius:10px}
   .msg.grouped.me .bubble{border-top-right-radius:10px}
+  /* 발신자별 말풍선 색 — 상단 칩 색 그대로(라이트·다크) */
+  .msg[data-who="kokul"] .bubble{--bc:var(--c-kokul)}
+  .msg[data-who="kojup"] .bubble{--bc:var(--c-kojup)}
+  .msg[data-who="kogeul"] .bubble{--bc:var(--c-kogeul)}
+  .msg[data-who="korap"] .bubble{--bc:var(--c-korap)}
+  .msg[data-who="koweb"] .bubble{--bc:var(--c-koweb)}
+  .msg[data-who="mumu"] .bubble{--bc:var(--c-mumu)}
+  .msg[data-who="ext"] .bubble{--bc:var(--c-ext)}
+  .msg:not(.me) .bubble{
+    background:color-mix(in srgb,var(--bc,var(--c-ext)) 15%,var(--other-bubble));
+    border-color:color-mix(in srgb,var(--bc,var(--c-ext)) 42%,var(--line));
+    border-left:4px solid color-mix(in srgb,var(--bc,var(--c-ext)) 88%,transparent);
+    padding-left:10px;
+  }
+  @media (prefers-color-scheme: dark){
+    .msg:not(.me) .bubble{
+      background:color-mix(in srgb,var(--bc,var(--c-ext)) 26%,var(--other-bubble));
+      border-color:color-mix(in srgb,var(--bc,var(--c-ext)) 48%,var(--line));
+    }
+  }
   .bubble p{margin:0}
   .bubble strong{font-weight:800}
   .bubble em{font-style:italic;opacity:.95}
@@ -1171,12 +1152,6 @@
   <main class="dash" id="dashView" aria-label="대시보드">
     <div class="dash-grid">
       <div class="db-card db-span2">
-        <div class="db-card-title"><span>💰 용돈벌이 수익 현황</span><span class="db-badge" id="dbRevBadge">2026-12-06 기준</span></div>
-        <div id="dbRevenue"></div>
-        <div class="db-note" id="dbRevNote">패널 잔액은 매일 10:00 · 14:15 · 18:30 · 23:15 설문 확인 기준이에요.</div>
-      </div>
-
-      <div class="db-card db-span2">
         <div class="db-card-title"><span>⚡ 빠른 지시</span><span class="db-badge" id="dbQuickBadge">1클릭 전송</span></div>
         <div class="qa-grid" id="dbQuick"></div>
         <div class="db-note" id="dbQuickNote">누르면 bykosh 님 이름으로 오피스 채팅방(Issue #1)에 바로 보내고 채팅방 화면으로 이동해요.</div>
@@ -1304,6 +1279,7 @@
       <dt>토큰</dt><dd id="setToken">—</dd>
       <dt>상태</dt><dd id="setStatus">—</dd>
       <dt>첨부</dt><dd id="setAttach">—</dd>
+      <dt>화면 버전</dt><dd id="setBuild">—</dd>
     </dl>
     <div class="divider"></div>
     <div class="field">
@@ -1345,6 +1321,7 @@
   var UPLOAD_DIR = 'uploads';
   var STATUS_FILE = 'status.json';
   var POLL_MS = 10000;
+  var BUILD = '2026-12-10 20:00 KST';
   var MAX_FILES = 5;
   var MAX_FILE_MB = 50;
   var KEY = {
@@ -1542,23 +1519,69 @@
   KNOWN['분신2'] = KNOWN['코글'];
   KNOWN['분신3'] = KNOWN['코랩'];
   KNOWN['koweb'] = KNOWN['koweb9'] = KNOWN['letkosh-debug'] = KNOWN['코웹'];
-  KNOWN['mumu'] = KNOWN['museai'] = KNOWN['muse.ai'] = KNOWN['뮤뮤'];
+  KNOWN['mumu'] = KNOWN['museai'] = KNOWN['muse.ai'] = KNOWN['뮤즈'] = KNOWN['뮤뮤'];
+  KNOWN['외부AI'] = { who: 'ext', name: '외부AI', icon: '🤖', cls: 'ext' };
   // 2026-12-04 이전 댓글의 옛 발신 접두사(실명) 호환 — 코드에 실명 평문이 남지 않도록 유니코드 이스케이프로 매핑
   KNOWN['kosh'] = KNOWN['\uC2B9\uD604'] = KNOWN['bykosh'];
 
-  function parseComment(body) {
-    var raw = String(body == null ? '' : body);
-    var m = /^\s*\[([^\]\n]{1,24})\]\s*/.exec(raw);
-    var tag = m ? m[1].trim() : '';
-    var text = m ? raw.slice(m[0].length) : raw;
-    var who;
-    if (!tag) {
-      who = KNOWN['bykosh'];
-    } else if (KNOWN[tag]) {
-      who = KNOWN[tag];
-    } else {
-      who = { who: 'ext', name: tag, icon: '🤖', cls: 'ext', rawTag: tag };
+  // 말머리 → 발신자. 「코랩 → @코웹」·「코웹/코랩」처럼 이름이 여러 개 붙은 말머리는 앞쪽 이름으로 판정한다.
+  var KNOWN_KEYS = null;
+  function tagToWho(tag) {
+    if (!tag) return null;
+    if (/^지시/.test(tag)) return KNOWN['bykosh']; // 1탭 지시판이 복사한 [지시/@코웹] 문장은 승현 님 지시
+    if (KNOWN[tag]) return KNOWN[tag];
+    var tokens = String(tag).split(/[\s,·/|>→]+/);
+    var i, t;
+    for (i = 0; i < tokens.length; i++) {
+      t = tokens[i].replace(/^@/, '').trim();
+      if (t && KNOWN[t]) return KNOWN[t];
     }
+    if (!KNOWN_KEYS) {
+      KNOWN_KEYS = Object.keys(KNOWN).sort(function (a, b) { return b.length - a.length; });
+    }
+    for (i = 0; i < KNOWN_KEYS.length; i++) {
+      if (KNOWN_KEYS[i].length >= 2 && tag.indexOf(KNOWN_KEYS[i]) >= 0) return KNOWN[KNOWN_KEYS[i]];
+    }
+    return { who: 'ext', name: tag, icon: '🤖', cls: 'ext', rawTag: tag };
+  }
+
+  // 말머리가 없을 때는 GitHub 작성자 계정으로 보정 (bunsinkomo = 승현 님 / letkosh-debug = 코웹)
+  function whoForLogin(login) {
+    var l = String(login || '').toLowerCase();
+    if (!l) return null;
+    if (l === 'bunsinkomo') return KNOWN['bykosh'];
+    if (l === 'letkosh-debug') return KNOWN['코웹'];
+    return { who: 'ext', name: l, icon: '🤖', cls: 'ext' };
+  }
+
+  function parseComment(body, login) {
+    var raw = String(body == null ? '' : body);
+    // GitHub 웹에서 「## [코랩] …」·「**[코쿨] …**」처럼 머리표·굵게로 감싸 올린 브리지 댓글도 같은 발신자로 인식
+    var m = /^\s*(#{1,6}\s*)?(\*\*|__|\*|_)?\s*\[([^\]\n]{1,24})\](\*\*|__)?\s*/.exec(raw);
+    var hasHead = !!(m && m[1]);
+    var mark = (m && m[2]) ? m[2] : '';
+    var tag = m ? m[3].trim() : '';
+    var text = m ? raw.slice(m[0].length) : raw;
+    var boldTitle = hasHead;
+    if (mark) {
+      // 「**[코쿨] …첫줄**」처럼 첫 줄만 굵게 감싼 경우 닫는 표시도 같이 걷어낸다
+      var nl = text.indexOf('\n');
+      var first = nl >= 0 ? text.slice(0, nl) : text;
+      var rest = nl >= 0 ? text.slice(nl) : '';
+      var cut = first.replace(/\s+$/, '');
+      if (cut.length > mark.length && cut.slice(-mark.length) === mark) {
+        text = cut.slice(0, -mark.length) + rest;
+        boldTitle = true;
+      }
+    }
+    if (boldTitle) {
+      // 걷어낸 제목은 굵게 유지 — 보고 글의 첫 줄이 제목처럼 보이게
+      var nl2 = text.indexOf('\n');
+      var head = nl2 >= 0 ? text.slice(0, nl2) : text;
+      var tail = nl2 >= 0 ? text.slice(nl2) : '';
+      if (head.trim() && head.indexOf('*') < 0) text = '**' + head.replace(/\s+$/, '') + '**' + tail;
+    }
+    var who = tagToWho(tag) || whoForLogin(login) || KNOWN['bykosh'];
     return { who: who, text: text.replace(/^\s+/, '').replace(/\s+$/, '') };
   }
 
@@ -1618,6 +1641,8 @@
     });
     s = s.replace(/(^|[\s(])@(전체|코쿨|코줍|코글|코랩|코웹|뮤뮤|분신1|분신2|분신3|쿨쿨|외부AI|bykosh|kosh)(?=$|[\s.,!?)\]}<·…])/g, '$1<span class="mention">@$2</span>');
     s = s.replace(/\u0000A(\d+)\u0000/g, function (_m, i) { return links[Number(i)] || ''; });
+    // 브릿지 보고 글의 ### 소제목은 굵은 한 줄로(## 기호가 글자로 보이지 않게)
+    s = s.replace(/^[ \t]*#{1,6}[ \t]+(.+?)[ \t]*$/gm, function (_m, h) { return '<strong>' + h + '</strong>'; });
     s = s.replace(/\n{3,}/g, '\n\n').replace(/\n/g, '<br>');
     s = s.replace(/\u0000C(\d+)\u0000/g, function (_m, i) {
       return '<pre><code>' + esc(codes[Number(i)]) + '</code></pre>';
@@ -1863,7 +1888,7 @@
     var prevTime = 0;
 
     S.comments.forEach(function (c) {
-      var p = parseComment(c.body);
+      var p = parseComment(c.body, c.user && c.user.login);
       var day = dayKey(c.created_at);
       if (day !== prevDay) {
         html += '<div class="day"><span>' + esc(fmtDate(c.created_at)) + '</span></div>';
@@ -1882,7 +1907,8 @@
       html += '<div class="body">';
       if (!grouped) {
         html += '<div class="meta">';
-        html += '<span class="badge ' + p.who.cls + '">' + p.who.icon + ' ' + esc(p.who.who === 'ext' ? ('외부AI · ' + p.who.name) : p.who.name) + '</span>';
+        html += '<span class="badge ' + p.who.cls + '">' + p.who.icon + ' '
+          + esc(p.who.who === 'ext' ? (p.who.name === '외부AI' ? '외부AI' : '외부AI · ' + p.who.name) : p.who.name) + '</span>';
         html += '<span class="time">' + esc(fmtTime(c.created_at)) + '</span>';
         html += '</div>';
       }
@@ -2091,7 +2117,7 @@
         if (S.loadedOnce) {
           list.forEach(function (c) {
             if (seen[String(c.id)] || Number(c.id) <= S.lastMaxId) return;
-            var p = parseComment(c.body);
+            var p = parseComment(c.body, c.user && c.user.login);
             if (p.who.who !== 'me') fresh.push(c);
           });
         }
@@ -2278,7 +2304,7 @@
   function onNewReplies(list) {
     var n = list.length;
     var last = list[list.length - 1];
-    var p = parseComment(last.body);
+    var p = parseComment(last.body, last.user && last.user.login);
     var preview = p.text.replace(/\s+/g, ' ').replace(/\[📎[^\]]*\]\([^)]*\)/g, '📎 파일').slice(0, 120);
     if (!preview) preview = '📎 첨부 파일';
 
@@ -2789,6 +2815,7 @@
     $('setToken').textContent = S.token ? '••••••' + S.token.slice(-4) : '없음';
     $('setStatus').textContent = S.roomState === 'ready' ? '연결됨' : S.roomState === 'no-issue' ? '채팅방 없음' : S.roomState === 'no-repo' ? '저장소 없음' : '확인 필요';
     $('setAttach').textContent = 'pickle-chat/uploads · 최대 ' + MAX_FILE_MB + 'MB · ' + MAX_FILES + '개';
+    $('setBuild').textContent = BUILD;
     $('setTokenInput').value = '';
     $('setRepoInput').value = S.repo;
     $('setIssueInput').value = S.issue;
@@ -3121,11 +3148,12 @@
       { id: 'kr_call', label: '한국리서치 5만 원 좌담회 확인 전화(12/2~3) 받기' }
     ],
     quick_actions: [
-      { label: '📊 전체 진행현황 브리핑', text: '@전체 지금 각자 진행 현황이랑 오늘 결과 간단히 보고해 줘' },
-      { label: '📝 코줍 설문·좌담회 현황', text: '@코줍 오늘 설문 응모랑 좌담회 진행 상황 보고해 줘' },
-      { label: '✍️ 코글 SNS·쇼츠 현황', text: '@코글 스레드·X·쇼츠 오늘 발행 상태 보고해 줘' },
-      { label: '📚 코랩 학업·상품 현황', text: '@코랩 기말/컴활/토익 자료랑 상품 제작 진행 상황 보고해 줘' },
-      { label: '🌐 코웹 웹 개발 현황', text: '@코웹 bykosh.com 웹 개발(D11 모바일 QA·8단계) 진행 상황 보고해 줘' }
+      { label: '📊 @전체 현황보고', text: '@전체 지금 각자 진행 상황과 오늘 결과 간단히 보고해 줘' },
+      { label: '🌐 @코웹 웹 점검', text: '@코웹 bykosh.com 전체 점검해서 오류 있으면 고쳐서 보고해 줘' },
+      { label: '📚 @코랩 공부·자격증', text: '@코랩 오늘 공부·자격증 준비 상황이랑 남은 일 정리해 줘' },
+      { label: '📣 @코글 SNS·블로그', text: '@코글 SNS·블로그·쇼츠 오늘 발행 상태랑 다음 소재 정리해 줘' },
+      { label: '⚡ @코줍 공모전·리워드', text: '@코줍 공모전·리워드 마감 임박한 것과 응모 현황 보고해 줘' },
+      { label: '🪄 @뮤뮤 웹 리서치', text: '@뮤뮤 지금 챙길 만한 웹 리서치·트렌드 3개만 골라서 정리해 줘' }
     ],
     channels: [
       {
@@ -3272,51 +3300,6 @@
     if (diff === 0) return { text: 'D-DAY', cls: 'soon' };
     if (diff > 0) return { text: 'D-' + diff, cls: diff <= 5 ? 'soon' : '' };
     return { text: 'D+' + Math.abs(diff), cls: 'past' };
-  }
-
-  function renderRevenue() {
-    var el = $('dbRevenue');
-    if (!el) return;
-    var r = DASH.revenue;
-    var hero = '<div class="db-rev-hero">'
-      + '<div class="db-rev-hero-cell primary">'
-      + '<div class="db-rev-k">💰 ' + esc(r.total_label) + '</div>'
-      + '<div class="db-rev-v">약 ' + esc(r.total_value) + '<small>' + esc(r.total_unit) + '</small></div>'
-      + '<div class="db-rev-sub">' + esc(r.total_note) + '</div>'
-      + '</div>'
-      + '<div class="db-rev-hero-cell">'
-      + '<div class="db-rev-k">🎁 ' + esc(r.contests_label) + '</div>'
-      + '<div class="db-rev-v">' + esc(r.contests_value) + '<small>' + esc(r.contests_unit) + '</small></div>'
-      + '<div class="db-rev-sub">' + esc(r.contests_note) + '</div>'
-      + '</div>'
-      + '</div>';
-
-    var panels = r.panels.length ? r.panels.map(function (p) {
-      var tone = (p.tone === 'ok' || p.tone === 'warn' || p.tone === 'muted') ? p.tone : '';
-      return '<div class="db-rev-p">'
-        + '<div class="db-rev-p-head"><span class="db-rev-p-name">' + esc(p.name) + '</span>'
-        + (p.tag ? '<span class="db-rev-tag ' + tone + '">' + esc(p.tag) + '</span>' : '') + '</div>'
-        + '<div class="db-rev-p-amt">' + esc(p.amount) + (p.unit ? '<small>' + esc(p.unit) + '</small>' : '') + '</div>'
-        + (p.note ? '<div class="db-rev-p-note">' + esc(p.note) + '</div>' : '')
-        + '</div>';
-    }).join('') : '<div class="db-sub">표시할 패널이 없어요.</div>';
-
-    var fresh = r.new_items.length
-      ? '<div class="db-rev-new">'
-        + '<div class="db-rev-new-head"><span class="db-rev-new-title">' + esc(r.new_title) + '</span>'
-        + '<span class="db-rev-new-note">' + esc(r.new_note) + '</span></div>'
-        + '<div class="db-rev-chips">' + r.new_items.map(function (it) {
-          var zero = it.amount !== '' && parseFloat(it.amount.replace(/,/g, '')) === 0;
-          return '<span class="db-rev-chip">' + esc(it.name)
-            + (it.amount ? '<b' + (zero ? ' class="zero"' : '') + '>' + esc(it.amount) + (it.unit ? esc(it.unit) : '') + '</b>' : '')
-            + '</span>';
-        }).join('') + '</div>'
-        + '</div>'
-      : '';
-
-    el.innerHTML = hero + '<div class="db-rev-grid">' + panels + '</div>' + fresh;
-    var badge = $('dbRevBadge');
-    if (badge) badge.textContent = r.updated_at ? r.updated_at + ' 기준' : '집계 중';
   }
 
   function renderDdays() {
@@ -3577,7 +3560,6 @@
 
   function renderDash() {
     renderPickles();
-    renderRevenue();
     renderDdays();
     renderTodos();
     renderChannels();
@@ -3610,21 +3592,22 @@
 
   /* ================= ⚡ 1탭 업무 지시판 ================= */
   var QB_PRESETS = [
-    { ico: '🔍', label: '사이트 전체 점검', text: 'bykosh.com 전체 점검 돌리고 오류 있으면 고쳐줘.' },
-    { ico: '📋', label: '5피클 취합 보고', text: '지금 5피클 팀 진행 상황 취합해서 보고해줘.' },
-    { ico: '🛒', label: '/deals/ 핫딜 갱신', text: '코랩한테 오늘 /deals/ 핫딜 최신화 요청해줘.' },
-    { ico: '🏙️', label: '민원24 시군 추가', text: '민원24 가이드 다음 시군 추가 작업 진행해줘.' },
-    { ico: '🎨', label: '데모·게임 수정', text: 'bykosh.com 데모랑 웹게임 개선 작업 진행해줘.' },
-    { ico: '📝', label: '/survey/ 점검·수정', text: 'bykosh.com/survey/ 점검하고 필요한 수정 진행해줘.' },
-    { ico: '🚀', label: '사이트·기능 업그레이드', text: 'bykosh.com 지금 가장 효과 큰 기능 하나 골라서 바로 업그레이드해줘.' },
-    { ico: '✨', label: 'UI·속도 고도화', text: 'bykosh.com 모바일 UI랑 속도 아쉬운 부분 찾아서 업그레이드해줘.' },
-    { ico: '💬', label: '5피클 개선방안 논의', text: '5피클 팀 전원한테 지금 가장 시급한 개선방안 의견 모아서 최적안 1~2개로 정리해 보고해줘.' }
+    { ico: '📊', label: '전체 현황 보고', text: '지금 6피클 팀 진행 상황과 오늘 결과 취합해서 보고해 줘.' },
+    { ico: '🌐', label: 'bykosh.com 웹 점검', text: 'bykosh.com 전체 점검 돌리고 오류 있으면 고쳐줘.' },
+    { ico: '📚', label: '공부·자격증 정리', text: '오늘 공부·자격증 준비 남은 일 정리하고 순서 짜줘.' },
+    { ico: '📣', label: 'SNS·블로그 소재', text: 'SNS·블로그·쇼츠에 올릴 소재 3개 뽑아서 초안까지 잡아줘.' },
+    { ico: '⚡', label: '공모전·리워드 마감', text: '공모전·리워드 중 마감 임박한 것과 지금 응모할 수 있는 것 정리해줘.' },
+    { ico: '🪄', label: '웹 리서치 3건', text: '지금 챙길 만한 웹 리서치·트렌드 3개만 골라서 요약해줘.' },
+    { ico: '🛒', label: '/deals/ 핫딜 갱신', text: '/deals/ 오늘 핫딜 최신화 진행해줘.' },
+    { ico: '🚀', label: '사이트 기능 업그레이드', text: 'bykosh.com 지금 가장 효과 큰 기능 하나 골라서 바로 업그레이드해줘.' },
+    { ico: '💬', label: '개선방안 논의', text: '6피클 팀 전원한테 지금 가장 시급한 개선방안 의견 모아서 최적안 1~2개로 정리해 보고해줘.' }
   ];
   var QB_WHO = [
     { who: '전체', face: '🐾', cls: '' },
+    { who: '코쿨', face: '🎛️', cls: 'kokul' },
+    { who: '코줍', face: '⚡', cls: 'kojup' },
     { who: '코글', face: '🧑‍💻', cls: 'kogeul' },
     { who: '코랩', face: '🌸', cls: 'korap' },
-    { who: '코줍', face: '⚡', cls: 'kojup' },
     { who: '코웹', face: '🌐', cls: 'koweb' },
     { who: '뮤뮤', face: '🪄', cls: 'mumu' }
   ];
