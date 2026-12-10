@@ -184,6 +184,9 @@
     font-size:10px;background:#eee;line-height:1;
   }
   .chip .role{font-weight:600;opacity:.62;font-size:10.5px}
+  /* 좁은 화면에서는 역할문을 앞 두 항목만 줄여 쓴다 — 값은 dashboard.json pickles[].role 한 곳에서 온다 */
+  .chip .role-sm{display:none;font-weight:600;opacity:.62;font-size:10.5px;white-space:nowrap}
+  @media (max-width:700px){.chip .role{display:none}.chip .role-sm{display:inline}}
   .chip.lead{background:linear-gradient(135deg,#fff5cc,#ffe9a8);border-color:#f0d98e;color:#6a4a00}
   @media (prefers-color-scheme: dark){.chip.lead{background:linear-gradient(135deg,#3a3313,#332a12);border-color:#5a4a1e;color:#ffe08a}}
   .chip.kokul{background:color-mix(in srgb,#6c5ce7 12%,var(--panel));border-color:color-mix(in srgb,#6c5ce7 28%,var(--line));color:color-mix(in srgb,#5b4bd6 80%,var(--text))}
@@ -199,7 +202,7 @@
   @media (max-width:359px){
     .participants{gap:4px 5px}
     .participants .chip{padding:3px 8px 3px 5px;font-size:11px}
-    .participants .chip .role{display:none}
+    .participants .chip .role, .participants .chip .role-sm{display:none}
   }
 
   /* ---------- 진행현황(status.json) ---------- */
@@ -1162,12 +1165,12 @@
     </div>
     <div class="participants" aria-label="참여자">
       <span class="chip lead"><span class="face">👑</span>bykosh</span>
-      <span class="chip kokul" title="코쿨 · 메인 컨트롤타워 (조율·검수)"><span class="face">🎛️</span>코쿨<span class="role">컨트롤타워</span></span>
-      <span class="chip kojup" title="코줍 (@bunsin4) · 리워드·설문·개발 전담"><span class="face">⚡</span>코줍<span class="role">리워드·개발</span></span>
-      <span class="chip kogeul" title="코글 (@bunsin23) · SNS·블로그·홍보 전담"><span class="face">🧑‍💻</span>코글<span class="role">SNS·블로그</span></span>
-      <span class="chip korap" title="코랩 (@bunsin35) · 학업·상품 제작·리서치 전담"><span class="face">🌸</span>코랩<span class="role">학업·리서치</span></span>
-      <span class="chip koweb" title="코웹 (@koweb9) · 웹 개발 전담 (bykosh.com 제작·QA)"><span class="face">🌐</span>코웹<span class="role">웹 개발</span></span>
-      <span class="chip mumu" title="뮤뮤 (@muse.ai) · 공개 웹 리서치·트렌드·상품 시세·초안 보조 전담"><span class="face">🪄</span>뮤뮤<span class="role">리서치·초안</span></span>
+      <span class="chip kokul" data-role="컨트롤타워 · 일상 · 금융 · 일정 조율" title="코쿨 · 컨트롤타워 · 일상 · 금융 · 일정 조율"><span class="face">🎛️</span>코쿨<span class="role">컨트롤타워 · 일상 · 금융 · 일정 조율</span><span class="role-sm">컨트롤타워 · 일상</span></span>
+      <span class="chip kojup" data-role="설문 · 좌담회 · 공모전 · 민원24" title="코줍 (@bunsin4) · 설문 · 좌담회 · 공모전 · 민원24"><span class="face">⚡</span>코줍<span class="role">설문 · 좌담회 · 공모전 · 민원24</span><span class="role-sm">설문 · 좌담회</span></span>
+      <span class="chip kogeul" data-role="SNS · 쇼츠 · 블로그 · 핫딜 · 홍보" title="코글 (@bunsin23) · SNS · 쇼츠 · 블로그 · 핫딜 · 홍보"><span class="face">🧑‍💻</span>코글<span class="role">SNS · 쇼츠 · 블로그 · 핫딜 · 홍보</span><span class="role-sm">SNS · 쇼츠</span></span>
+      <span class="chip korap" data-role="학업 요약 · 장학/대외 · 상품 제작" title="코랩 (@bunsin35) · 학업 요약 · 장학/대외 · 상품 제작"><span class="face">🌸</span>코랩<span class="role">학업 요약 · 장학/대외 · 상품 제작</span><span class="role-sm">학업 요약</span></span>
+      <span class="chip koweb" data-role="bykosh.com 웹 개발 · QA · 밤 개발 루틴" title="코웹 (@koweb9) · bykosh.com 웹 개발 · QA · 밤 개발 루틴"><span class="face">🌐</span>코웹<span class="role">bykosh.com 웹 개발 · QA · 밤 개발 루틴</span><span class="role-sm">bykosh.com 웹 개발</span></span>
+      <span class="chip mumu" data-role="공개 웹 리서치 · 트렌드 · 상품 시세 · 초안 보조" title="뮤뮤 (@muse.ai) · 공개 웹 리서치 · 트렌드 · 상품 시세 · 초안 보조"><span class="face">🪄</span>뮤뮤<span class="role">공개 웹 리서치 · 트렌드 · 상품 시세 · 초안 보조</span><span class="role-sm">공개 웹 리서치</span></span>
       <span class="chip ai"><span class="face">🤖</span>외부AI</span>
     </div>
     <div class="status-bar" id="statusBar" aria-label="진행현황" role="group"></div>
@@ -3322,41 +3325,6 @@
       { name: '코웹', handle: '@koweb9', role: 'bykosh.com 웹 개발 · QA · 밤 개발 루틴', cls: 'koweb' },
       { name: '뮤뮤', handle: '@muse.ai', role: '공개 웹 리서치 · 트렌드 · 상품 시세 · 초안 보조', cls: 'mumu' }
     ],
-    revenue: {
-      updated_at: '2026-12-07 19:03',
-      total_label: '총 누적 적립·지급예정',
-      total_value: '11,305',
-      total_unit: '원',
-      total_note: '현금 + 포인트 환산 · 실지급 0원',
-      contests_label: '공공기관·복지관 응모',
-      contests_value: '152',
-      contests_unit: '건',
-      contests_note: '기프티콘·경품 응모 누적',
-      panels: [
-        { name: '서베이링크', amount: '3,860', unit: 'P', tag: '403 차단', tone: 'warn', note: '12/3~ 접속 차단 · 5,000P부터 출금' },
-        { name: '한국리서치', amount: '3,650', unit: '원', tag: '보류', tone: 'warn', note: '지급예정 · 웹 보류 · 실제 입금 0원' },
-        { name: '라임(Lime)', amount: '934', unit: 'P', tag: '재설정 대기', tone: 'warn', note: '비밀번호 재설정 대기' },
-        { name: '위즈패널', amount: '884', unit: 'P', tag: '신규', tone: 'ok', note: '12/6 가입 · 10초 설문·출석 + 공익광고 조사 225P' },
-        { name: '헤이폴', amount: '475', unit: 'P', tag: '신규', tone: 'ok', note: '12/6 가입 초기 적립 + 카페·음료 조사 63P' },
-        { name: '한국갤럽패널', amount: '200', unit: 'P', tag: '신규', tone: 'ok', note: '12/6 가입 초기 적립' },
-        { name: '두잇서베이', amount: '152', unit: 'P', tag: '신규', tone: 'ok', note: '12/6 가입 · 초기 100 + 출석 1 + 설문 50' },
-        { name: '패널나우', amount: '850', unit: 'P', tag: '신규', tone: 'ok', note: '12/6 가입 · 게임조사 450 + 스크리닝 위로 50 + 초기·퀵폴 50 + 보너스 300' },
-        { name: '나우앤서베이', amount: '0', unit: '캐시', tag: '신규', tone: 'muted', note: '12/6 가입 · 적립 없음' },
-        { name: '엠브레인', amount: '300', unit: '원', tag: '중단', tone: 'muted', note: '중단한 계정' }
-      ],
-      new_title: '🎉 12/6 가입 7곳 초기 적립 내역',
-      new_note: '라임 934P · 위즈패널 884P → 7곳 현재 3,495P',
-      new_items: [
-        { name: '라임 축하', amount: '500', unit: 'P' },
-        { name: '라임 웰컴', amount: '300', unit: 'P' },
-        { name: '모두의설문', amount: '34', unit: 'P' },
-        { name: '라임 추첨', amount: '100', unit: 'P' },
-        { name: '위즈 축하', amount: '500', unit: 'P' },
-        { name: '위즈 웰컴', amount: '150', unit: 'P' },
-        { name: '위즈 10초설문', amount: '4', unit: 'P' },
-        { name: '위즈 출석', amount: '2', unit: 'P' }
-      ]
-    },
     ddays: [
       { title: '기말고사 시작 & 교내 헬스장 방학권', date: '2026-12-07' },
       { title: '컴활 2급 실기 (14:30 천안) & 중핵영어 마감', date: '2026-12-11' },
@@ -3434,66 +3402,13 @@
     });
     return out;
   }
-  // 리스트 항목을 얕게 복사하고, 빠진 필드는 기본값으로 채운다
-  function pickList(raw, fallback) {
-    if (!Array.isArray(raw)) return cloneList(fallback);
-    var out = [];
-    raw.forEach(function (it) {
-      if (!it || typeof it !== 'object' || Array.isArray(it)) return;
-      var o = {};
-      Object.keys(it).forEach(function (k) { o[k] = it[k]; });
-      out.push(o);
-    });
-    return out;
-  }
-  function str(v, fallback) {
-    return (typeof v === 'string' && v !== '') ? v : fallback;
-  }
-  // 신규 패널 칩: 문자열("헤이폴")과 객체({name, amount, unit}) 둘 다 받는다
-  function normNewItems(list) {
-    if (!Array.isArray(list)) return [];
-    var out = [];
-    list.forEach(function (x) {
-      if (typeof x === 'string') {
-        var s = x.trim();
-        if (s) out.push({ name: s, amount: '', unit: '' });
-        return;
-      }
-      if (!x || typeof x !== 'object' || Array.isArray(x)) return;
-      if (typeof x.name !== 'string' || !x.name.trim()) return;
-      var a = (typeof x.amount === 'string' || typeof x.amount === 'number') ? String(x.amount).trim() : '';
-      out.push({ name: x.name.trim(), amount: a, unit: typeof x.unit === 'string' ? x.unit.trim() : '' });
-    });
-    return out;
-  }
-  // 수익 현황: dashboard.json에 revenue가 있으면 그것을, 없으면 기본값을 쓴다
-  function normRevenue(raw) {
-    var d = DEFAULT_DASHBOARD.revenue;
-    var src = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
-    var items = Array.isArray(src.new_items) ? normNewItems(src.new_items) : normNewItems(d.new_items);
-    return {
-      updated_at: str(src.updated_at, d.updated_at),
-      total_label: str(src.total_label, d.total_label),
-      total_value: str(src.total_value, d.total_value),
-      total_unit: str(src.total_unit, d.total_unit),
-      total_note: str(src.total_note, d.total_note),
-      contests_label: str(src.contests_label, d.contests_label),
-      contests_value: str(src.contests_value, d.contests_value),
-      contests_unit: str(src.contests_unit, d.contests_unit),
-      contests_note: str(src.contests_note, d.contests_note),
-      panels: pickList(src.panels, d.panels).filter(function (p) { return p.name && p.amount !== undefined; }),
-      new_title: str(src.new_title, d.new_title),
-      new_note: str(src.new_note, d.new_note),
-      new_items: items
-    };
-  }
   // dashboard.json이 어떤 모양이든 필요한 키만 안전하게 받아 쓴다
   function normalizeDashboard(raw) {
     var src = (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
     return {
       updated_at: typeof src.updated_at === 'string' ? src.updated_at : '',
       pickles: normList(src.pickles, 'pickles', function (p) { return !!p.name; }),
-      revenue: normRevenue(src.revenue),
+      // dashboard.json에 revenue 키가 남아 있어도 읽지도 그리지도 않는다(수익 카드 삭제 지시 · 2026-12-09 19:07).
       ddays: normList(src.ddays, 'ddays', function (d) {
         return !!d.title && /^\d{4}-\d{2}-\d{2}$/.test(String(d.date || ''));
       }),
@@ -3696,6 +3611,42 @@
     }
   }
 
+  // 상단 참여자 칩의 역할 문구 — dashboard.json pickles[].role 하나만 출처로 쓴다(기본값은 DEFAULT_DASHBOARD).
+  function renderChipRoles() {
+    var host = document.querySelector('.participants');
+    if (!host) return;
+    var list = (DASH.pickles && DASH.pickles.length) ? DASH.pickles : (DEFAULT_DASHBOARD.pickles || []);
+    list.forEach(function (p) {
+      var role = String(p.role || '').trim();
+      if (!role) return;
+      var cls = String(p.cls || '').replace(/[^a-z0-9-]/gi, '');
+      var chip = cls ? host.querySelector('.chip.' + cls) : null;
+      if (!chip) {
+        // cls가 없는 구성원은 이름 첫 토큰으로 찾는다
+        var nm = String(p.name || '').split(/[\s(@\[]/)[0];
+        Array.prototype.forEach.call(host.querySelectorAll('.chip'), function (c) {
+          if (chip || c.classList.contains('lead')) return;
+          var label = c.textContent || '';
+          if (nm && label.indexOf(nm) === 0) chip = c;
+        });
+      }
+      if (!chip) return;
+      var span = chip.querySelector('.role');
+      if (span && span.textContent !== role) span.textContent = role;
+      var segs = role.split(' · ');
+      var sm = (segs.length > 1 && (segs[0] + ' · ' + segs[1]).length <= 12) ? segs[0] + ' · ' + segs[1] : segs[0];
+      var spanSm = chip.querySelector('.role-sm');
+      if (spanSm && spanSm.textContent !== sm) spanSm.textContent = sm;
+      chip.setAttribute('data-role', role);
+      var nm2 = String(p.name || '').trim();
+      if (nm2) {
+        var hd = String(p.handle || '').trim();
+        var title = nm2 + (hd ? ' (' + hd + ')' : '') + ' · ' + role;
+        if (chip.getAttribute('title') !== title) chip.setAttribute('title', title);
+      }
+    });
+  }
+
   function renderPickles() {
     var el = $('dbPickles');
     if (!el) return;
@@ -3867,6 +3818,7 @@
   }
 
   function renderDash() {
+    renderChipRoles();
     renderPickles();
     renderDdays();
     renderTodos();
