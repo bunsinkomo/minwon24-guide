@@ -229,6 +229,12 @@
   .status-card[data-kind="err"]::before{background:var(--err)}
   .s-top{display:flex;align-items:center;gap:4px;min-width:0}
   .s-face{font-size:11px;line-height:1}
+  /* 넓은 화면에서는 6피클이 한 줄에 다 들어오게 (모바일은 옆으로 스크롤) */
+  @media (min-width:860px){
+    .status-bar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible}
+    .status-card{min-width:0;max-width:none}
+    .s-top b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  }
   .s-top b{font-size:11.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
   .s-badge{
     margin-left:auto;flex:0 0 auto;
@@ -248,14 +254,44 @@
     .status-card[data-kind="warn"] .s-badge{color:#f5cf6a}
     .status-card[data-kind="err"] .s-badge{color:#ff9a9d}
   }
-  .s-task{
-    display:flex;align-items:center;gap:3px;
-    font-size:10.5px;color:var(--text-2);line-height:1.35;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+  /* 크레딧 소진 — 빨강·주황으로 한눈에 (라이트/다크 모두 대비 확보) */
+  .status-card[data-kind="credit"]{
+    background:linear-gradient(160deg,color-mix(in srgb,#e5484d 11%,var(--panel-2)),color-mix(in srgb,#ff9f43 9%,var(--panel-2)));
+    border-color:color-mix(in srgb,#d1333a 52%,var(--line));
   }
-  .s-task .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .s-task .s-when{color:var(--muted);flex:0 0 auto;font-variant-numeric:tabular-nums}
+  .status-card[data-kind="credit"]::before{background:linear-gradient(180deg,#d1333a,#e8720f);width:4px}
+  .status-card[data-kind="credit"] .s-badge{
+    background:linear-gradient(135deg,#c4242c,#b8480f);
+    color:#fff;font-weight:900;
+    box-shadow:0 1px 2px rgba(120,16,16,.28);
+  }
+  .status-card[data-kind="credit"] .s-top b{color:color-mix(in srgb,#b02329 55%,var(--text))}
+  @media (prefers-color-scheme: dark){
+    .status-card[data-kind="credit"]{
+      background:linear-gradient(160deg,color-mix(in srgb,#e5484d 24%,var(--panel-2)),color-mix(in srgb,#ff9f43 13%,var(--panel-2)));
+      border-color:color-mix(in srgb,#ff6b6f 58%,var(--line));
+    }
+    .status-card[data-kind="credit"] .s-badge{background:linear-gradient(135deg,#ff8a6b,#ffb066);color:#2a0a06;box-shadow:none}
+    .status-card[data-kind="credit"] .s-top b{color:#ffc2b8}
+  }
+  .s-when.live{color:color-mix(in srgb,#c26a00 78%,var(--muted))}
+  .s-when.live::before{content:"↻ ";font-weight:700}
+  @media (prefers-color-scheme: dark){.s-when.live{color:#ffc27a}}
+  .s-task{
+    display:block;
+    font-size:10.5px;color:var(--text-2);line-height:1.35;
+    min-width:0;
+  }
+  .s-task .tx{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .s-task .s-when{display:block;text-align:right;color:var(--muted);font-size:9.5px;line-height:1.3;font-variant-numeric:tabular-nums}
   .s-muted{color:var(--muted)}
+  /* 대시보드 피클 카드의 크레딧 소진 표시 */
+  .db-p-credit{
+    flex:0 0 auto;margin-left:auto;padding:1px 6px;border-radius:999px;
+    font-size:9.5px;font-weight:900;letter-spacing:-.01em;white-space:nowrap;
+    background:linear-gradient(135deg,#c4242c,#b8480f);color:#fff;
+  }
+  @media (prefers-color-scheme: dark){.db-p-credit{background:linear-gradient(135deg,#ff8a6b,#ffb066);color:#2a0a06}}
 
   /* ---------- ⚡ 1탭 업무 지시판 ---------- */
   .qboard{
@@ -1321,7 +1357,7 @@
   var UPLOAD_DIR = 'uploads';
   var STATUS_FILE = 'status.json';
   var POLL_MS = 10000;
-  var BUILD = '2026-12-10 20:00 KST';
+  var BUILD = '2026-12-10 19:50 KST';
   var MAX_FILES = 5;
   var MAX_FILE_MB = 50;
   var KEY = {
@@ -1352,6 +1388,7 @@
     statusData: null,
     statusSha: '',
     statusMissing: false,
+    activity: {},
     dashSha: '',
     dashUpdated: '',
     dashMissing: false,
@@ -1744,11 +1781,12 @@
       if (!k || val == null) return;
       var o;
       if (typeof val === 'string' || typeof val === 'number') {
-        o = { status: strOf(val), task: '', updated_at: '' };
+        o = { status: strOf(val), task: '', credit: '', updated_at: '' };
       } else if (typeof val === 'object') {
         o = {
           status: strOf(val.status) || strOf(val.state) || strOf(val.stage) || strOf(val.current),
           task: strOf(val.task) || strOf(val.work) || strOf(val.doing) || strOf(val.message) || strOf(val.detail) || strOf(val.summary),
+          credit: strOf(val.credit) || strOf(val.credit_status) || strOf(val.credits),
           updated_at: strOf(val.updated_at) || strOf(val.updatedAt) || strOf(val.at) || strOf(val.time) || strOf(val.since) || strOf(val.updated)
         };
       } else {
@@ -1794,29 +1832,98 @@
     if (t.length > 10) t = t.slice(0, 10) + '…';
     return t;
   }
+  // 크레딧 소진 판정: status 문자열 또는 credit 필드 어느 쪽이든 잡는다
+  function isCreditOut(st) {
+    if (!st) return false;
+    var s = String(st.status || '');
+    var c = String(st.credit || '').trim();
+    if (/크레딧\s*(소진|고갈|바닥|없음|없|부족|0)/.test(s)) return true;
+    if (/소진|고갈|바닥|없음|부족/.test(c)) return true;
+    if (/^(0|zero|none|empty|out)$/i.test(c)) return true;
+    return false;
+  }
+
+  // 공개 페이지 요약용 정리: 링크·이미지·마크다운을 걷어내고, 비공개 앱 이름·개인 식별어는 가린다
+  function cleanActivity(text) {
+    var s = String(text == null ? '' : text);
+    s = s.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ');
+    s = s.replace(/\[([^\]]{0,60})\]\([^)]*\)/g, '$1');
+    s = s.replace(/https?:\/\/\S+/g, ' ');
+    s = s.replace(/`+/g, '');
+    s = s.replace(/\*\*|__|~~/g, '');
+    s = s.replace(/^[\s>#]+/gm, '');
+    s = s.replace(/[|]/g, ' ');
+    // 보고 댓글의 머리말·메타 줄은 요약에서 띄운다
+    var META = /^(작성\s*시각|접수\s*지시|중복\s*확인|담당\s*범위|발신|출처|---|•\s*접수)/;
+    var lines = s.split(/\r?\n/).map(function (l) {
+      return l.replace(/^[\s\-*•·]+/, '').replace(/^(\[[^\]]{1,8}\]\s*)+/, '').replace(/\s+/g, ' ').trim();
+    }).filter(function (l) { return l && !META.test(l); });
+    s = lines.slice(0, 2).join(' ');
+    s = s.replace(/\s+/g, ' ').trim();
+    // 비공개 앱·상품 이름은 가린다
+    s = s.replace(/study[\s._-]*app|ko[\s._-]*study/gi, '내부 앱');
+    s = s.replace(/학습\s*앱/g, '내부 앱');
+    // 개인 이름(실명)은 익힘말로 — 코드에는 유니코드 이스케이프로만 남긴다
+    s = s.replace(/\uC2B9\uD604/g, '대표님');
+    s = s.replace(/\s+/g, ' ').trim();
+    if (s.length > 38) s = s.slice(0, 38).replace(/[\s,·:;.!?~→-]+$/, '') + '…';
+    return s;
+  }
+
+  // Issue #1 댓글에서 피클별 마지막 활동만 뽑는다 (status.json보다 최신일 때만 쓰임)
+  function buildActivity() {
+    var map = {};
+    (S.comments || []).forEach(function (c) {
+      if (!c || c.__pending || !c.created_at) return;
+      var t = Date.parse(c.created_at);
+      if (isNaN(t)) return;
+      var p = parseComment(c.body, c.user && c.user.login);
+      var who = p && p.who ? p.who.name : '';
+      if (!who) return;
+      var prev = map[who];
+      if (!prev || t > prev.t) map[who] = { t: t, iso: c.created_at, text: p.text };
+    });
+    return map;
+  }
   function renderStatusBar() {
     var bar = $('statusBar');
     if (!bar) return;
     var map = collectStatus(S.statusData);
+    var act = S.activity || {};
     var html = '';
     STATUS_ORDER.forEach(function (a) {
-      var st = map[a.key] || { status: '', task: '', updated_at: '' };
+      var st = map[a.key] || { status: '', task: '', credit: '', updated_at: '' };
+      var creditOut = isCreditOut(st);
       var status = st.status || '대기 중';
-      var kind = statusKind(status);
-      var when = st.updated_at ? fmtAgo(st.updated_at) : '';
-      var taskHtml = st.task
-        ? '<span class="tx">' + esc(st.task) + '</span>'
+      var kind = creditOut ? 'credit' : statusKind(status);
+      var stTime = Date.parse(st.updated_at || '');
+      var live = act[a.key] || null;
+      // status.json 갱신 시각보다 Issue #1 최근 댓글이 더 최신일 때만 보조 반영
+      var useLive = !!(live && live.t && (isNaN(stTime) ? true : live.t > stTime));
+      var body = useLive ? (cleanActivity(live.text) || st.task) : st.task;
+      var whenIso = useLive ? live.iso : st.updated_at;
+      var when = whenIso ? fmtAgo(whenIso) : '';
+      var label = creditOut ? '크레딧 소진' : shortStatus(status);
+      var taskHtml = body
+        ? '<span class="tx">' + esc(body) + '</span>'
         : '<span class="tx s-muted">' + (S.statusMissing ? '상태 파일 없음' : '작업 없음') + '</span>';
+      var tip = a.key + ' · ' + (creditOut ? '크레딧 소진' : status)
+        + (st.credit && !creditOut ? ' · 크레딧 ' + st.credit : '')
+        + (body ? ' · ' + body : '')
+        + (when ? ' · ' + when + (useLive ? ' (Issue #1 최근 활동)' : '') : '');
       html += '<div class="status-card" data-kind="' + kind + '" data-agent="' + esc(a.key) + '"'
-        + ' title="' + esc(a.key + ' · ' + status + (st.task ? ' · ' + st.task : '') + (st.updated_at ? ' · ' + st.updated_at : '')) + '">'
+        + ' title="' + esc(tip) + '">'
         + '<div class="s-top"><span class="s-face" aria-hidden="true">' + a.icon + '</span><b>' + esc(a.key) + '</b>'
-        + '<span class="s-badge">' + esc(shortStatus(status)) + '</span></div>'
-        + '<div class="s-task">' + taskHtml + (when ? '<span class="s-when">· ' + esc(when) + '</span>' : '') + '</div>'
+        + '<span class="s-badge">' + esc(label) + '</span></div>'
+        + '<div class="s-task">' + taskHtml + (when ? '<span class="s-when' + (useLive ? ' live' : '') + '">· ' + esc(when) + '</span>' : '') + '</div>'
         + '</div>';
     });
-    if (bar.__html === html) return;
-    bar.__html = html;
-    bar.innerHTML = html;
+    if (bar.__html !== html) {
+      bar.__html = html;
+      bar.innerHTML = html;
+    }
+    // 대시보드 탭이 열려 있으면 피클 카드의 크레딧 배지도 같이 맞춘다
+    if (document.body.classList.contains('view-dash')) renderPickles();
   }
 
   /* ================= 렌더 ================= */
@@ -2124,11 +2231,13 @@
 
         S.comments = S.comments.filter(function (c) { return c.__pending; }).concat(list);
         S.lastMaxId = maxId;
+        S.activity = buildActivity();
         var firstLoad = !S.loadedOnce;
         S.loadedOnce = true;
         S.roomState = 'ready';
         setStatus('ok', '연결됨 · ' + fmtTime(new Date().toISOString()));
         render({ force: firstLoad, smooth: !fresh.length });
+        renderStatusBar();
         if (fresh.length) onNewReplies(fresh);
       } else {
         handleLoadError(r, silent);
@@ -3039,7 +3148,7 @@
   $('clearToken').addEventListener('click', function () {
     if (!confirm('저장된 토큰을 이 브라우저에서 삭제할까요?\n대화 내용은 GitHub에 그대로 남습니다.')) return;
     S.token = ''; S.login = ''; S.comments = []; S.lastMaxId = 0; S.loadedOnce = false;
-    S.statusData = null; S.statusSha = '';
+    S.statusData = null; S.statusSha = ''; S.activity = {};
     S.dashSha = ''; S.dashUpdated = ''; S.dashMissing = false;
     DASH = normalizeDashboard(DEFAULT_DASHBOARD);
     renderDash();
@@ -3442,6 +3551,7 @@
   function renderPickles() {
     var el = $('dbPickles');
     if (!el) return;
+    var pMap = collectStatus(S.statusData);
     var list = (DASH.pickles || []).slice();
     // dashboard.json에 아직 없는 구성원도 카드가 사라지지 않도록 기본 명단으로 보충
     (DEFAULT_DASHBOARD.pickles || []).forEach(function (d) {
@@ -3453,8 +3563,13 @@
       var nm = String(p.name || '');
       if (p.handle) nm += ' (' + String(p.handle) + ')';
       var cls = String(p.cls || '').replace(/[^a-z0-9-]/gi, '');
+      var pKey = normKey(String(p.name || '').split(/[\s(\[@]/)[0]);
+      var pSt = pKey ? pMap[pKey] : null;
+      var pCredit = isCreditOut(pSt);
       return '<div class="db-p">'
-        + '<div class="db-p-head"><span class="db-p-name ' + cls + '">' + esc(nm) + '</span><span class="db-dot"></span></div>'
+        + '<div class="db-p-head"><span class="db-p-name ' + cls + '">' + esc(nm) + '</span>'
+        + (pCredit ? '<span class="db-p-credit">크레딧 소진</span>' : '')
+        + '<span class="db-dot"></span></div>'
         + '<div class="db-p-role">' + esc(p.role || '') + '</div>'
         + '</div>';
     }).join('');
