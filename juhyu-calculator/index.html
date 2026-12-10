@@ -15,6 +15,11 @@
 <meta property="og:title" content="주휴수당 계산기 2026 | 요일별 교대·4주 평균·4대보험 실수령액">
 <meta property="og:description" content="요일마다 근무시간이 달라도 요일별 출퇴근 시각으로 실근무 합계를 계산합니다. 4주 평균 소정근로시간, 결근, 5인 미만 사업장, 초단시간 4대보험 예외까지 반영한 주휴수당·실수령액 계산기. 2026년 최저임금 10,320원, 2027년 기준표 포함.">
 <meta property="og:url" content="https://bykosh.com/juhyu-calculator/">
+<meta property="og:image" content="https://bykosh.com/assets/og-juhyu-calc.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="주휴수당 계산기 — 시급과 근무시간으로 3초 계산">
+<meta name="twitter:image" content="https://bykosh.com/assets/og-juhyu-calc.png">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="주휴수당 계산기 2026 | 알바 급여 3초 계산">
@@ -79,11 +84,11 @@ body{
 .cmprow>*{min-width:0}
 .receipt .big{overflow-wrap:anywhere}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chip{border:0;background:#F2F4F6;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px;cursor:pointer;transition:.15s}
+.chip{border:0;background:#F2F4F6;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:999px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;min-height:44px}
 .chip:hover{background:#E8EBEE}
 .chip:active{transform:scale(.97)}
 .seg{display:flex;background:#F2F4F6;border-radius:12px;padding:3px;gap:2px}
-.seg button{flex:1;border:0;background:transparent;color:var(--gray);font:inherit;font-size:13px;font-weight:700;padding:10px 4px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap}
+.seg button{flex:1;border:0;background:transparent;color:var(--gray);font:inherit;font-size:13px;font-weight:700;padding:10px 4px;min-height:44px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .seg.compact button{font-size:12.5px}
 .mode-pane{display:none;margin-top:12px}
@@ -193,7 +198,7 @@ body{
 .note{font-size:12px;color:var(--gray);line-height:1.7;margin-top:18px}
 .note b{color:var(--gray)}
 footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--gray2);line-height:1.7}
-footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line)}
+footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);display:inline-block;padding:5px 0}
 
 @media (max-width:420px){
   .hero h1{font-size:24px}
@@ -297,7 +302,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
-<script src="/ga.js"></script>
+<script defer src="/ga.js"></script>
 </head>
 <body>
 

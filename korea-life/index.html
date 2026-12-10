@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101419" media="(prefers-color-scheme: dark)">
-<meta name="description" content="대한민국 실제 통계로 태어나 한평생을 살아보는 인생 시뮬레이션. 5천만 분의 1.">
+<meta name="description" content="대한민국 실제 통계로 태어나 한평생을 살아보는 인생 시뮬레이션. 출생 지역·가족·소득·성별·직업·주거·사랑·질병까지 실제 공개 통계를 바탕으로 계산하고, 15세 이상만 이용할 수 있습니다.">
 <title>5천만 분의 1 · 한국인 인생 시뮬레이터</title>
 <link rel="canonical" href="https://bykosh.com/korea-life/">
 <meta name="robots" content="index,follow">
@@ -143,13 +143,13 @@ a:hover{opacity:.8}
 .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 .brand small{font-family:var(--sans);font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.14em;margin-left:2px}
 .icon-btn{
-  width:40px;height:40px;display:inline-grid;place-items:center;
+  width:44px;height:44px;display:inline-grid;place-items:center;
   background:transparent;border:1px solid var(--line);border-radius:50%;
   color:var(--ink-soft);cursor:pointer;transition:.18s;font-size:16px;line-height:1;
 }
 .icon-btn:hover{border-color:var(--line-2);background:var(--surface-2)}
 .icon-btn:active{transform:scale(.96)}
-.hub-back{display:inline-block;font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:0;letter-spacing:.01em;white-space:nowrap;padding:6px 2px}
+.hub-back{display:inline-flex;align-items:center;min-height:40px;font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:0;letter-spacing:.01em;white-space:nowrap;padding:6px 2px}
 .hub-back:hover{color:var(--accent);opacity:1}
 @media(max-width:480px){.topbar .brand small{display:none}}
 
@@ -233,7 +233,7 @@ h1.hero-title em{font-style:normal;color:var(--accent)}
 .ind-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
 .ind-row .l{color:var(--muted);white-space:nowrap}
 .ind-row .v{font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);text-align:right;line-height:1.5}
-.ind-row .v small{display:block;font-family:var(--sans);font-size:9.5px;color:var(--muted);font-weight:400}
+.ind-row .v small{display:block;font-family:var(--sans);font-size:10.5px;color:var(--muted);font-weight:400}
 .snapshot-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:14px}
 
 /* distribution */
@@ -582,7 +582,7 @@ textarea#shareText{
 </style>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
-<script src="/ga.js"></script>
+<script defer src="/ga.js"></script>
 </head>
 <body>
 

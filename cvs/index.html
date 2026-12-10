@@ -24,7 +24,7 @@
 <meta name="twitter:image" content="https://bykosh.com/cvs/og.png">
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
-<script src="/ga.js"></script>
+<script defer src="/ga.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b14'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle'%3E%F0%9F%8D%B1%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -79,7 +79,7 @@
     position:relative;z-index:6;
   }
   .stat{display:flex;flex-direction:column;gap:1px;min-width:0}
-  .stat .lab{font-size:9.5px;font-weight:800;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
+  .stat .lab{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--muted);white-space:nowrap}
   .stat b{font-size:19px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
   .stat.time b{color:#fff}
   .stat.money{justify-self:center;align-items:center;text-align:center}
@@ -90,7 +90,7 @@
   .stat.combo b i{font-style:normal;font-size:11px;vertical-align:2px;margin-right:1px}
   .hud.low .stat.time b{color:var(--hot);animation:blink .6s steps(2,end) infinite}
   .mute{
-    width:38px;height:38px;flex:none;border-radius:12px;border:1px solid var(--line);
+    width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);
     background:rgba(255,255,255,.05);color:#fff;font-size:17px;line-height:1;cursor:pointer;
     display:grid;place-items:center;padding:0;
   }
@@ -228,7 +228,7 @@
   .act:active,.act.press{transform:translateY(3px) scale(.985);filter:brightness(1.12);box-shadow:0 4px 0 rgba(0,0,0,.34)}
   .act .k{font-size:19px;line-height:1.1}
   .act .n{font-size:15px;line-height:1.15;letter-spacing:.02em}
-  .act .s{font-size:9.5px;font-weight:800;opacity:.82;letter-spacing:.06em}
+  .act .s{font-size:10.5px;font-weight:800;opacity:.82;letter-spacing:.06em}
   .act-left{background:linear-gradient(180deg,#ff7189,#d61e46)}
   .act-right{background:linear-gradient(180deg,#4ade80,#0d9e63)}
   .act-up{
@@ -305,8 +305,8 @@
   .btn-start:active{transform:translateY(4px);box-shadow:0 4px 0 #0d7d58}
   .best{margin:15px 0 0;font-size:11px;color:#7f88a3;font-weight:700}
   .best b{color:#c9d0e4}
-  .foot{margin-top:14px;display:flex;align-items:center;gap:8px;font-size:11px;color:#6f7893;font-weight:700}
-  .foot a{color:#8f98b3;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:1px}
+  .foot{margin-top:14px;display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;font-size:11px;color:#6f7893;font-weight:700}
+  .foot a{display:inline-flex;align-items:center;min-height:34px;padding:0 2px;color:#8f98b3;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.14)}
   .foot a:hover{color:#cfd6e8}
 
   /* ---------- RECEIPT ---------- */
@@ -402,7 +402,7 @@
   .modes button{
     font-family:inherit;font-size:12.5px;font-weight:900;line-height:1.2;letter-spacing:.01em;
     color:#a9b2cb;background:transparent;border:0;border-radius:11px;
-    padding:9px 4px;cursor:pointer;
+    min-height:44px;padding:9px 4px;cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
   }
   .modes button.on{background:linear-gradient(180deg,rgba(94,242,192,.22),rgba(34,201,143,.14));color:#ddfff4;box-shadow:inset 0 0 0 1px rgba(94,242,192,.45)}

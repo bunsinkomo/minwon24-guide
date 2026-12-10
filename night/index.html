@@ -298,17 +298,20 @@
     font-size: 13px;
     color: var(--muted);
   }
-  details.guide summary { cursor: pointer; font-weight: 700; color: var(--text); }
+  details.guide summary { cursor: pointer; font-weight: 700; color: var(--text); min-height: 32px; display: flex; align-items: center; }
   details.guide ul { margin-top: 8px; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
 
   .back-home {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: fit-content;
+    min-height: 40px;
     margin: 0 auto 14px;
     font-size: 12px;
     color: var(--muted);
     text-decoration: none;
-    padding: 4px 8px;
+    padding: 4px 10px;
     border-radius: 8px;
   }
   .back-home:hover { color: var(--text); background: var(--card-2); }
@@ -356,16 +359,16 @@
   .intro .faq-a { font-size: 13px; color: var(--muted); line-height: 1.65; margin: 0; }
   .page-foot {
     margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border);
-    display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center;
+    display: flex; flex-wrap: wrap; gap: 0 14px; justify-content: center;
     font-size: 12px; color: var(--muted);
   }
-  .page-foot a { color: var(--muted); text-decoration: none; }
+  .page-foot a { display: inline-flex; align-items: center; min-height: 34px; padding: 2px 2px; color: var(--muted); text-decoration: none; }
   .page-foot a:hover { color: var(--text); }
   .page-foot .copy { width: 100%; text-align: center; margin-top: 4px; font-size: 11.5px; }
 </style>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
-<script src="/ga.js"></script>
+<script defer src="/ga.js"></script>
 </head>
 <body>
 

@@ -369,6 +369,9 @@
   .secondary {
     position: relative;
     z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
     color: #55607a;
     font-size: 12.5px;
     text-decoration: underline;
@@ -475,7 +478,10 @@
     list-style: none;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
+    min-height: 30px;
+    padding: 4px 0;
   }
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary::after { content: "+"; color: var(--brand); font-weight: 800; }
@@ -498,8 +504,8 @@
     font-size: 13px;
   }
   footer strong { color: var(--ink); font-size: 14px; letter-spacing: -0.02em; }
-  .foot-links { display: flex; flex-wrap: wrap; gap: 6px 14px; }
-  .foot-links a { color: var(--ink-2); text-decoration: none; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 0 14px; }
+  .foot-links a { display: inline-flex; align-items: center; min-height: 32px; color: var(--ink-2); text-decoration: none; }
   .foot-links a:hover { color: var(--brand); }
 
   @media (min-width: 760px) {
@@ -510,8 +516,22 @@
   }
   @media (max-width: 600px) {
     .page { padding: 0 16px 36px; }
-    .head { padding: 16px 2px 14px; }
-    .head nav { display: none; }
+    .head { flex-wrap: wrap; row-gap: 0; padding: 14px 2px 0; }
+    /* 좁은 화면에서도 게임·도구·가이드·FAQ 바로가기를 쓸 수 있게 한 줄 내려 놓고, 44px 터치 영역으로 */
+    .head nav {
+      flex: 1 0 100%;
+      order: 2;
+      justify-content: flex-start;
+      gap: 2px;
+      overflow-x: auto;
+      margin: 0 -16px;
+      padding: 0 30px 4px 16px;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%);
+    }
+    .head nav::-webkit-scrollbar { display: none; }
+    .head nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 10px; white-space: nowrap; }
     .hero { border-radius: 24px; }
     .hero-actions .btn { flex: 1 1 100%; }
     .hero-facts { gap: 6px 14px; }
@@ -530,7 +550,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
-<script src="/ga.js"></script>
+<script defer src="/ga.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -573,7 +593,7 @@
       <div class="grid grid-2">
         <article class="card">
           <div class="cover">
-            <img src="/night/og.png" alt="밤길 10km — 좌우 선택 생존 워킹" width="1200" height="630" loading="lazy">
+            <img src="/assets/cards/night-800.webp" srcset="/assets/cards/night-400.webp 400w, /assets/cards/night-800.webp 800w" sizes="(min-width:760px) 520px, calc(100vw - 40px)" alt="밤길 10km — 좌우 선택 생존 워킹" width="1200" height="630" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
             <div class="card-top">
@@ -591,7 +611,7 @@
 
         <article class="card">
           <div class="cover">
-            <img src="/island/og.png" alt="무인도 생존 시뮬레이터 — 하루 한 번의 선택으로 살아남기" width="1200" height="630" loading="lazy">
+            <img src="/assets/cards/island-800.webp" srcset="/assets/cards/island-400.webp 400w, /assets/cards/island-800.webp 800w" sizes="(min-width:760px) 520px, calc(100vw - 40px)" alt="무인도 생존 시뮬레이터 — 하루 한 번의 선택으로 살아남기" width="1200" height="630" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
             <div class="card-top">
@@ -609,7 +629,7 @@
 
         <article class="card">
           <div class="cover">
-            <img src="/korea-life/og.png" alt="5천만 분의 1 — 한국인 인생 시뮬레이터" width="1200" height="630" loading="lazy">
+            <img src="/assets/cards/korea-life-800.webp" srcset="/assets/cards/korea-life-400.webp 400w, /assets/cards/korea-life-800.webp 800w" sizes="(min-width:760px) 520px, calc(100vw - 40px)" alt="5천만 분의 1 — 한국인 인생 시뮬레이터" width="1200" height="630" loading="lazy" decoding="async">
             <span class="pill pill-new pill-right">NEW</span>
           </div>
           <div class="card-body">
@@ -628,7 +648,7 @@
 
         <article class="card">
           <div class="cover">
-            <img src="/2126/og.png" alt="2126 — AI·기후위기 미래 100년 시뮬레이터" width="1200" height="630" loading="lazy">
+            <img src="/assets/cards/2126-800.webp" srcset="/assets/cards/2126-400.webp 400w, /assets/cards/2126-800.webp 800w" sizes="(min-width:760px) 520px, calc(100vw - 40px)" alt="2126 — AI·기후위기 미래 100년 시뮬레이터" width="1200" height="630" loading="lazy" decoding="async">
             <span class="pill pill-new pill-right">NEW</span>
           </div>
           <div class="card-body">
@@ -647,7 +667,7 @@
 
         <article class="card">
           <div class="cover">
-            <img src="/cvs/og.png" alt="편의점 마감 60초 — 야간알바 타임어택 미니게임" width="1200" height="630" loading="lazy">
+            <img src="/assets/cards/cvs-800.webp" srcset="/assets/cards/cvs-400.webp 400w, /assets/cards/cvs-800.webp 800w" sizes="(min-width:760px) 520px, calc(100vw - 40px)" alt="편의점 마감 60초 — 야간알바 타임어택 미니게임" width="1200" height="630" loading="lazy" decoding="async">
             <span class="pill pill-new pill-right">NEW</span>
           </div>
           <div class="card-body">
@@ -666,7 +686,7 @@
 
         <article class="card">
           <div class="cover">
-            <img src="/terrasim/og.png" alt="테라심 TerraSim — 행성·문명 진화 시뮬레이터" width="1200" height="630" loading="lazy">
+            <img src="/assets/cards/terrasim-800.webp" srcset="/assets/cards/terrasim-400.webp 400w, /assets/cards/terrasim-800.webp 800w" sizes="(min-width:760px) 520px, calc(100vw - 40px)" alt="테라심 TerraSim — 행성·문명 진화 시뮬레이터" width="1200" height="630" loading="lazy" decoding="async">
             <span class="pill pill-new pill-right">NEW</span>
           </div>
           <div class="card-body">
@@ -685,7 +705,7 @@
 
         <article class="card">
           <div class="cover">
-            <img src="/lab/survive-12s/og.png" alt="Survive 12 Seconds — 12초 동안 몰려오는 적을 피하는 아케이드" width="1200" height="630" loading="lazy">
+            <img src="/assets/cards/survive12-800.webp" srcset="/assets/cards/survive12-400.webp 400w, /assets/cards/survive12-800.webp 800w" sizes="(min-width:760px) 520px, calc(100vw - 40px)" alt="Survive 12 Seconds — 12초 동안 몰려오는 적을 피하는 아케이드" width="1200" height="630" loading="lazy" decoding="async">
             <span class="pill pill-new pill-right">NEW</span>
           </div>
           <div class="card-body">

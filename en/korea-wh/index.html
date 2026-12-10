@@ -81,7 +81,7 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
-<script src="/ga.js"></script>
+<script defer src="/ga.js"></script>
 <style>
   :root{
     --bg:#f4f5f7; --surface:#ffffff; --ink:#0c1322; --ink2:#333f55; --muted:#66738a;
@@ -112,7 +112,7 @@
   .head nav a{color:#4a5568;text-decoration:none;padding:4px 0;white-space:nowrap}
   .head nav a:hover{color:var(--ink)}
   .head .nav-cta{display:none}
-  .lang{display:inline-flex;align-items:center;justify-content:center;min-width:34px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#6b778c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 9px;text-decoration:none}
+  .lang{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#6b778c;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px;text-decoration:none}
   .lang.on{background:#0a1120;border-color:#0a1120;color:#fff}
   .langs{display:flex;align-items:center;gap:6px;flex:none}
 
@@ -221,7 +221,7 @@
   .calc-head h3{margin:0 0 4px;font-size:19px;font-weight:800;letter-spacing:-.025em}
   .calc-head p{margin:0;color:var(--muted);font-size:13.5px}
   .presets{display:flex;flex-wrap:wrap;gap:7px;padding:14px 20px 0}
-  .preset{border:1px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:999px;cursor:pointer}
+  .preset{border:1px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;padding:10px 13px;min-height:44px;border-radius:999px;cursor:pointer}
   .preset[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
   .fields{display:grid;grid-template-columns:1fr;gap:12px;padding:16px 20px 0}
   .field{min-width:0}
@@ -268,7 +268,7 @@
   .kit-fine{position:relative;margin:10px 0 0;font-size:11.5px;color:#8fa0bd}
 
   /* usd */
-  .usd{color:var(--muted);font-size:.86em;font-weight:600;white-space:nowrap}
+  .usd{color:var(--muted);font-size:max(.86em,11px);font-weight:600;white-space:nowrap}
   .city-rent .usd{color:rgba(255,255,255,.72)}
   .total-card .usd{color:#bfd6ff}
 
@@ -300,9 +300,10 @@
     td:first-child::before{content:none}
     .kv{grid-template-columns:1fr;gap:1px}
     .kv dt{padding-top:8px}
-    .head nav{order:3;width:100%;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;padding-bottom:2px}
+    /* 320~375px에서도 6개 바로가기가 한 줄에 다 보이지 않아도 스크롤로 닿게, 터치 영역은 40px */
+    .head nav{order:3;width:100%;flex-wrap:wrap;gap:0 2px;font-size:13px;padding-bottom:2px}
     .head .langs{order:2;margin-left:auto}
-    .head nav a{padding:2px 0}
+    .head nav a{display:inline-flex;align-items:center;min-height:40px;padding:6px 9px;scroll-snap-align:start}
     .head .nav-cta{display:inline-flex;font-weight:800;color:var(--brand)}
   }
   @media (min-width:720px){

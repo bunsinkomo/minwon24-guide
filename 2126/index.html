@@ -99,13 +99,13 @@ button{font-family:inherit}
 
 /* ---------- top bar ---------- */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.brand{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);font-weight:600}
+.brand{display:inline-flex;align-items:center;min-height:40px;font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);font-weight:600}
 .brand-dot{color:var(--accent)}
 .topbar-right{display:flex;align-items:center;gap:12px}
 .ver{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.06em;color:var(--ink3);display:none}
 @media(min-width:640px){.ver{display:inline}}
 .langs{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card);gap:2px}
-.lang{border:0;background:transparent;color:var(--ink2);font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer;font-weight:600;letter-spacing:.01em}
+.lang{border:0;background:transparent;color:var(--ink2);font-size:12px;min-height:40px;padding:5px 13px;border-radius:999px;cursor:pointer;font-weight:600;letter-spacing:.01em}
 .lang.on{background:var(--ink);color:var(--paper)}
 
 /* ---------- start ---------- */
@@ -191,7 +191,8 @@ button{font-family:inherit}
 .arch.mine{border-color:var(--accent)}
 .foot{margin:40px 0 0;padding:22px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3)}
 .foot p{margin:0 0 6px}
-.foot-links{display:flex;flex-wrap:wrap;gap:6px 14px}
+.foot-links{display:flex;flex-wrap:wrap;gap:0 14px}
+.foot-links a{display:inline-block;padding:6px 0}
 .foot a{text-decoration:none;border-bottom:1px solid var(--line)}
 
 /* ---------- play ---------- */
@@ -363,7 +364,7 @@ button{font-family:inherit}
 </style>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
-<script src="/ga.js"></script>
+<script defer src="/ga.js"></script>
 </head>
 <body>
 <div id="app">

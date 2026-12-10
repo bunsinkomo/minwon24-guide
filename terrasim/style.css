@@ -85,8 +85,8 @@ h1, h2, p, dl, dt, dd { margin: 0; }
   border: 1px solid var(--line); background: rgba(20, 22, 50, .6);
 }
 .lang button {
-  font-size: 9.5px; font-weight: 900; letter-spacing: .08em;
-  color: #8d97c4; padding: 4px 7px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 900; letter-spacing: .08em;
+  color: #8d97c4; padding: 4px 9px; min-height: 34px; border-radius: 999px;
 }
 .lang button.on { background: linear-gradient(180deg, #6ff0bd, #34c48d); color: #04120d; }
 .lang button:focus-visible { outline: 2px solid var(--mint); outline-offset: 1px; }
@@ -335,7 +335,7 @@ h1, h2, p, dl, dt, dd { margin: 0; }
   text-align: center;
   font-size: 9.5px; font-weight: 600; letter-spacing: .02em; line-height: 1.7;
 }
-.site-nav a { color: #7d88b0; text-decoration: none; padding: 2px 1px; border-radius: 4px; }
+.site-nav a { display: inline-block; color: #7d88b0; text-decoration: none; padding: 8px 3px; min-height: 32px; border-radius: 4px; }
 .site-nav a:hover, .site-nav a:focus-visible { color: #c9d1f5; text-decoration: underline; text-underline-offset: 2px; }
 .site-nav a:focus-visible { outline: 1px solid rgba(140, 160, 255, .55); outline-offset: 1px; }
 .site-nav a + a { margin-left: 5px; }
