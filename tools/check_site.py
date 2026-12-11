@@ -18,6 +18,7 @@ import sys
 import threading
 import http.server
 import socketserver
+import subprocess
 import urllib.request
 from urllib.parse import unquote, urljoin
 
@@ -245,20 +246,20 @@ def check_mobile(paths, widths=(375, 320)):
 
 
 def check_deals_editorial():
-    """매일 12:00 쿠팡 핫딜 갱신본이 /deals/ 에디토리얼을 지웠는지 확인한다.
+    """매일 12:00 쿠팡 핫딜 갱신본이 /deals/ 에디토리얼·FAQ 본문·FAQPage JSON-LD 를 지웠는지 확인한다.
     지워졌으면 tools/apply_deals_editorial.py 로 복원한 뒤 배포해야 한다."""
     path = os.path.join(ROOT, "deals", "index.html")
     if not os.path.exists(path):
         return
-    html = open(path, encoding="utf-8").read()
-    missing = []
-    if "DEALS-EDITORIAL:START" not in html:
-        missing.append("에디토리얼 2섹션")
-    if "DEALS-EDITORIAL-FAQ:START" not in html:
-        missing.append("FAQ 2문항")
-    if missing:
+    # 판정은 복원 스크립트 한 곳에서 한다(--check): 에디토리얼 2섹션·FAQ 2문항·FAQPage JSON-LD·가격 확인일 불일치.
+    chk = subprocess.run(
+        [sys.executable, os.path.join(ROOT, "tools", "apply_deals_editorial.py"), "--check"],
+        capture_output=True, text=True,
+    )
+    if chk.returncode != 0:
+        msg = (chk.stdout or chk.stderr).strip() or "apply_deals_editorial.py --check 실패"
         problems["head"].append(
-            "deals/index.html: " + "·".join(missing) + " 누락 — python3 tools/apply_deals_editorial.py 로 복원 후 배포"
+            f"deals/index.html: {msg} — python3 tools/apply_deals_editorial.py 로 복원 후 배포"
         )
 
 

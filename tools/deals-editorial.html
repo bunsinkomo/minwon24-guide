@@ -39,3 +39,53 @@
         <p data-i18n-html="faq.a5">이 페이지는 <b>매일 12시</b>에 쿠팡 판매가를 다시 확인해 갱신합니다. 그래도 쿠폰·카드 할인은 페이지에 반영되지 않으니, 결제 직전 상품 페이지에서 한 번 더 확인하세요.</p>
       </details>
 <!-- DEALS-EDITORIAL-FAQ:END -->
+
+<!-- DEALS-FAQ-SCHEMA:START — /deals/ 가 매일 갱신되며 FAQPage JSON-LD 가 통째로 빠졌을 때 @graph 끝에 되돌려 넣는다.
+     {{PRICE_DATE}} 는 페이지의 "가격 확인일 YYYY-MM-DD" 값으로 치환된다. -->
+  {
+   "@type": "FAQPage",
+   "@id": "https://bykosh.com/deals/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "가격은 언제 기준이고, 지금도 같나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "표시된 가격은 {{PRICE_DATE}}에 쿠팡에서 확인한 판매가입니다. 쿠폰·행사·카드 할인에 따라 달라질 수 있으니 결제 직전 쿠팡 상품 페이지의 가격을 확인하세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "이 링크로 사면 가격이 더 비싸지나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아니요. 쿠팡 파트너스 링크로 구매해도 구매 가격은 같고, 이 페이지가 쿠팡으로부터 일정액의 수수료를 받습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "배송은 언제 오나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "배송 조건과 도착 예정일은 쿠팡 상품 페이지에 표시된 기준을 따릅니다. 상품마다 로켓배송·판매자배송 여부가 달라 도착일이 다를 수 있습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "표에 없는 상품은 왜 없나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "혼자 사는 1인 가구가 한 달에 한 번 이상 쓰는 것만 넣었습니다. 계절이 지나면 자취템·트렌드 칸은 그 시즌 상품으로 바뀝니다. 다뤘으면 하는 품목은 문의로 보내 주시면 다음 갱신 때 검토합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "가격은 얼마나 자주 바뀌나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "이 페이지는 매일 12시에 쿠팡 판매가를 다시 확인해 갱신합니다. 그래도 쿠폰·카드 할인은 페이지에 반영되지 않으니, 결제 직전 상품 페이지에서 한 번 더 확인하세요."
+     }
+    }
+   ]
+  }
+<!-- DEALS-FAQ-SCHEMA:END -->
