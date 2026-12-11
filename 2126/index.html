@@ -350,7 +350,7 @@ button{font-family:inherit}
 .tl li:last-child{border-bottom:0}
 .tl .ty{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--ink3);padding-top:2px}
 .cardpreview{margin-top:16px}
-.cardpreview img{width:100%;max-width:340px;border:1px solid var(--line);border-radius:10px;display:block}
+.cardpreview img{width:100%;height:auto;max-width:340px;border:1px solid var(--line);border-radius:10px;display:block}
 .cardpreview .cap{font-size:10.5px;color:var(--ink3);margin-top:5px}
 .copybox{margin-top:10px}
 .copybox textarea{width:100%;height:180px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:10px;font-family:"JetBrains Mono",monospace;font-size:11px;line-height:1.6;resize:vertical}
@@ -1682,7 +1682,7 @@ function saveCard(){
   if(!url) return;
   var p=$id('cardPreview');
   p.hidden=false;
-  p.innerHTML='<img id="cardImg" alt="'+t('cardSaved')+'" src="'+url+'"><div class="cap">'+t('cardCap')+'</div>';
+  p.innerHTML='<img id="cardImg" alt="'+t('cardSaved')+'" src="'+url+'" width="1080" height="1350" loading="lazy" decoding="async"><div class="cap">'+t('cardCap')+'</div>';
   $id('cardImg').addEventListener('click', function(){ downloadCard(url); });
   downloadCard(url);
   toast(t('saved'));

@@ -495,7 +495,7 @@ h1.hero-title em{font-style:normal;color:var(--accent)}
 .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .sheet-head h2{font-family:var(--serif);font-size:20px;margin:0;font-weight:600}
 .card-sheet{max-width:520px}
-#cardImg{width:100%;display:block;border-radius:14px;border:1px solid var(--line);background:var(--surface-2)}
+#cardImg{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:var(--surface-2)}
 .card-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
 .card-actions .btn-primary{margin-top:0;padding:14px}
 textarea#shareText{
@@ -774,7 +774,7 @@ textarea#shareText{
 <div id="cardOverlay" class="overlay" hidden>
   <div class="sheet card-sheet" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
     <div class="sheet-head"><h2 id="cardTitle">결과 카드</h2><button class="icon-btn" id="cardClose" aria-label="닫기">×</button></div>
-    <img id="cardImg" alt="인생 결과 카드 이미지">
+    <img id="cardImg" alt="인생 결과 카드 이미지" width="1080" height="1350" loading="lazy" decoding="async">
     <div class="card-actions">
       <a id="cardDownload" class="btn-primary" download="5천만분의1-인생카드.png">이미지 저장</a>
       <button class="btn-ghost" id="cardToText">텍스트로 공유</button>
@@ -2869,7 +2869,7 @@ function renderReport(rec, isNew){
     <div class="report-hero">
       <p class="kicker" style="margin-bottom:10px">${escapeHtml(rec.eraLabel || '')} · 인생 시뮬레이션</p>
       <div class="report-years">${rec.birthYear} — ${rec.deathYear}<small>${rec.age}세</small></div>
-      <h1 class="epithet"><span class="q">「</span>${escapeHtml(rec.epithet)}<span class="q">」</span></h1>
+      <h2 class="epithet"><span class="q">「</span>${escapeHtml(rec.epithet)}<span class="q">」</span></h2>
       <p class="report-sub">${escapeHtml(rec.region)} · ${rec.q}분위 · ${rec.gender === 'f' ? '여성' : '남성'} · ${escapeHtml(rec.talent || '')}</p>
       <p class="report-summary">${escapeHtml(rec.summary || '')}</p>
     </div>

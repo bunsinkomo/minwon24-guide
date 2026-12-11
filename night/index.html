@@ -287,7 +287,7 @@
     border-radius: 12px;
     border: 1px solid var(--border);
   }
-  .preview-img-box img { max-width: 100%; width: 300px; border-radius: 8px; margin-top: 8px; }
+  .preview-img-box img { max-width: 100%; width: 300px; height: auto; border-radius: 8px; margin-top: 8px; }
   details.guide {
     margin-top: 14px;
     text-align: left;
@@ -540,7 +540,7 @@
     <div id="copy-box" class="copy-box hidden"></div>
     <div id="preview-img-box" class="preview-img-box hidden">
       <div style="font-size:12px; color:var(--muted);">모바일은 아래 이미지를 <strong>꾹 눌러 저장</strong>하세요!</div>
-      <img id="preview-img" alt="생존 워킹 영수증">
+      <img id="preview-img" alt="생존 워킹 영수증" width="720" height="920" loading="lazy" decoding="async">
     </div>
 
     <details class="guide">
