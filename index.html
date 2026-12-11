@@ -366,6 +366,11 @@
   .go span { transition: transform 0.2s ease; }
   .card:hover .go span { transform: translateX(3px); }
   .micro { color: #5f6b80; font-size: 12px; }
+  /* 허브 → 인기 시군 바로가기(크롤 깊이 1) */
+  .region-links { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 2px; font-size: 12px; }
+  .region-links span { color: #5f6b80; font-weight: 700; margin-right: 2px; }
+  .region-links a { display: inline-flex; align-items: center; min-height: 30px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: #1c2436; text-decoration: none; font-weight: 700; }
+  .region-links a:hover { border-color: #c3d0e6; color: #1d4ed8; background: #f8fafc; }
   .secondary {
     position: relative;
     z-index: 2;
@@ -753,6 +758,10 @@
           </div>
           <h3><a class="stretch" href="/minwon24/">무인민원발급기 위치 안내</a></h3>
           <p>충남·경기 34개 시군에서 밤에도 열리는 무인민원발급기 위치와 운영시간, 수수료, 지문인식 대처법을 정리했습니다.</p>
+          <nav class="region-links" aria-label="인기 지역 무인민원발급기 안내">
+            <span>인기 지역</span>
+            <a href="/cheonan/">천안</a><a href="/asan/">아산</a><a href="/suwon/">수원</a><a href="/yongin/">용인</a><a href="/pyeongtaek/">평택</a>
+          </nav>
           <div class="card-foot">
             <span class="micro">충남 15개 시·군 + 경기 19개 시</span>
             <span class="go">발급기 찾기 <span aria-hidden="true">→</span></span>
@@ -808,6 +817,19 @@
           <div class="card-foot">
             <span class="micro">1인 1계정 · 출금 조건 비교</span>
             <span class="go">가이드 보기 <span aria-hidden="true">→</span></span>
+          </div>
+        </article>
+
+        <article class="card tool">
+          <div class="tool-head">
+            <span class="icon icon-deal" aria-hidden="true">N</span>
+            <span class="tag">안드로이드 앱</span>
+          </div>
+          <h3><a class="stretch" href="/notevy/">Notevy (노트비) — PDF 필기·즉시 채점</a></h3>
+          <p>시험지 PDF에 펜으로 풀면 그 자리에서 채점하고 틀린 문항을 오답노트로 모아 줍니다. 회원가입 없이 PDF·필기는 기기 안에서만 처리하고, AI 기능은 직접 실행할 때 고른 부분만 전송합니다.</p>
+          <div class="card-foot">
+            <span class="micro">출시 준비 중 · 방침·약관 공개</span>
+            <span class="go">앱 소개 <span aria-hidden="true">→</span></span>
           </div>
         </article>
       </div>

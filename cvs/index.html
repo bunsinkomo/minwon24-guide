@@ -432,6 +432,21 @@
     .rules li{padding:7px 10px}
     .btn-start{margin-top:12px;padding:13px}
   }
+
+  /* 게임 소개(심사용 본문) — 얇은 페이지 보강, 라이트/다크 공통 */
+  .gintro{margin:22px 0 0;padding:18px 16px;border:1px solid rgba(128,128,128,.28);border-radius:16px;background:rgba(128,128,128,.06);text-align:left;font-size:14.5px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+  .gintro h2{margin:16px 0 6px;font-size:16.5px;line-height:1.35;letter-spacing:-.01em;color:inherit}
+  .gintro h2:first-child{margin-top:0}
+  .gintro p{margin:6px 0;color:inherit;opacity:.9}
+  .gintro ul,.gintro ol{margin:6px 0 0;padding-left:20px}
+  .gintro li{margin:4px 0;color:inherit;opacity:.9}
+  .gintro b{color:inherit;opacity:1}
+  .gintro a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .gintro .gi-links{margin-top:14px;padding-top:10px;border-top:1px solid rgba(128,128,128,.22);font-size:12.5px;opacity:.85}
+  .gintro .gi-en{display:none}
+  html[lang="en"] .gintro .gi-ko{display:none}
+  html[lang="en"] .gintro .gi-en{display:block}
+  @media(max-width:480px){.gintro{padding:14px 12px;font-size:14px;line-height:1.7;border-radius:14px}.gintro h2{font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -555,6 +570,21 @@
       </div>
       <button class="btn-start" id="btnStart" type="button">마감 시작 ▶</button>
       <p class="best" id="bestLine">최고 기록 <b>₩0</b> · 최고 콤보 <b>0</b></p>
+
+    <section class="gintro" aria-labelledby="gi-cvs-1">
+      <h2 id="gi-cvs-1">편의점 마감 60초는 어떤 게임인가요</h2>
+      <p>편의점 야간 아르바이트 마감 1분 전을 배경으로 한 타임어택 아케이드입니다. 손님이 한 명씩 밀려오고, 60초 안에 정상 손님은 계산으로, 진상 손님은 거절로, 폐기 임박 상품은 폐기로 쳐내야 합니다. 한 판이 정확히 1분이라 잠깐 쉬는 시간에 한 번씩 돌리기 좋습니다.</p>
+      <h2>이렇게 플레이합니다</h2>
+      <ul>
+        <li><b>계산(→)</b> — 정상 손님. 카드를 오른쪽으로 넘기거나 오른쪽 버튼, 키보드 →.</li>
+        <li><b>거절(←)</b> — 진상·규정 위반 손님. 민증 없이 담배를 달라거나, 다 먹은 도시락을 환불해 달라는 손님입니다.</li>
+        <li><b>폐기(↑)</b> — 유통기한이 임박한 상품. 위로 넘기면 보너스 금액과 함께 시간 +2초를 받습니다.</li>
+      </ul>
+      <p>정답을 연속으로 맞히면 콤보가 쌓이고, 5콤보부터 피버 타임(×2), 15콤보부터 ×3이 붙습니다. 반대로 오답이면 시간이 3초 줄고 콤보가 초기화됩니다. 60초가 끝나면 그날의 일당·처리 건수·최대 콤보가 영수증으로 정산됩니다.</p>
+      <h2>한 번 더 잘하려면</h2>
+      <p>손님 문장의 <b>첫 단어</b>만 보세요. "민증", "환불", "외상"이 나오면 거절, "찍어", "충전", "봉투"는 계산입니다. 폐기 상품은 놓치면 그냥 지나가지만 잡으면 시간이 늘어나므로, 판이 길어질수록 폐기를 우선하는 편이 점수가 높습니다.</p>
+      <p class="gi-links">다른 게임: <a href="/night/">밤길 10km</a> · <a href="/island/">무인도 생존 시뮬레이터</a> · <a href="/terrasim/">테라심</a> · <a href="/2126/">2126</a> · <a href="/lab/survive-12s/">Survive 12 Seconds</a></p>
+    </section>
       <nav class="foot">
         <a href="/">다른 게임 보기</a><span aria-hidden="true">·</span><a href="/about/">소개</a><span aria-hidden="true">·</span><a href="/contact/">문의</a><span aria-hidden="true">·</span><a href="/privacy.html">개인정보처리방침</a>
       </nav>

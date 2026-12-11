@@ -395,6 +395,34 @@
   @media (prefers-reduced-motion: reduce) {
     .hint, .brand i, .infected-pill .ring { animation: none; }
   }
+
+  /* 게임 소개(심사용 본문) — 얇은 페이지 보강, 라이트/다크 공통 */
+  .gintro{margin:22px 0 0;padding:18px 16px;border:1px solid rgba(128,128,128,.28);border-radius:16px;background:rgba(128,128,128,.06);text-align:left;font-size:14.5px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+  .gintro h2{margin:16px 0 6px;font-size:16.5px;line-height:1.35;letter-spacing:-.01em;color:inherit}
+  .gintro h2:first-child{margin-top:0}
+  .gintro p{margin:6px 0;color:inherit;opacity:.9}
+  .gintro ul,.gintro ol{margin:6px 0 0;padding-left:20px}
+  .gintro li{margin:4px 0;color:inherit;opacity:.9}
+  .gintro b{color:inherit;opacity:1}
+  .gintro a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .gintro .gi-links{margin-top:14px;padding-top:10px;border-top:1px solid rgba(128,128,128,.22);font-size:12.5px;opacity:.85}
+  .gintro .gi-en{display:none}
+  html[lang="en"] .gintro .gi-ko{display:none}
+  html[lang="en"] .gintro .gi-en{display:block}
+  @media(max-width:480px){.gintro{padding:14px 12px;font-size:14px;line-height:1.7;border-radius:14px}.gintro h2{font-size:15.5px}}
+
+  /* 소개 섹션을 게임 화면 아래에 둔다(본문 크롤링·심사용). 게임 영역은 100dvh 그대로 */
+  body{position:static;overflow-x:hidden;overflow-y:auto;display:block;background:#04060d}
+  #stage{margin:0 auto}
+  #about{max-width:560px;margin:0 auto;padding:26px 18px calc(34px + env(safe-area-inset-bottom));background:#04060d;color:#c9d8ee;font-size:14.5px;line-height:1.75;text-align:left}
+  #about h2{font-size:17px;color:#eef5ff;margin:20px 0 6px}
+  #about h2:first-child{margin-top:0}
+  #about p,#about li{color:#b9c9df}
+  #about ul{padding-left:20px;margin:6px 0}
+  #about a{color:#7df9ff}
+  #about .gi-links{margin-top:16px;padding-top:12px;border-top:1px solid rgba(120,165,225,.2);font-size:12.5px}
+  .about-link{pointer-events:auto;color:#8ea3c2;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.18em}
+  .about-link:hover{color:#7df9ff}
 </style>
 </head>
 <body>
@@ -406,6 +434,7 @@
       <div class="hud-top">
         <span class="brand"><i></i>WHAT IF LAB</span>
         <span class="best">BEST <b id="bestVal">—</b></span>
+        <a class="about-link" href="#about">ABOUT</a>
       </div>
       <div class="hud-main">
         <div class="timer-wrap">
@@ -456,6 +485,20 @@
 
   <div id="toast" role="status" aria-live="polite"></div>
 </div>
+
+<section id="about" class="about" aria-labelledby="aboutTitle">
+  <h2 id="aboutTitle">What is Survive 12 Seconds?</h2>
+  <p>Survive 12 Seconds is the first entry in the What If Lab series: a single-screen survival test where you drag to dodge a growing swarm for twelve seconds. There is no score, no upgrade, and no second life. The only number that matters is how long you stay untouched.</p>
+  <h2>How it works</h2>
+  <ul>
+    <li>Tap or drag anywhere to start, and keep dragging to steer.</li>
+    <li>One touch ends the run. The result screen shows survival time and a rank from F to S+.</li>
+    <li>Clearing the full twelve seconds counts as a win; your best time is saved in the browser.</li>
+  </ul>
+  <h2>Why twelve seconds</h2>
+  <p>Twelve seconds is short enough to retry immediately and long enough that panic decides the outcome. The rank ladder is where the replay value sits — three seconds is a rookie, nine seconds is a close call, and twenty seconds earns S. If you can clear it twice in a row without hugging the edge, you have learned the pattern: stay near the middle and move in small arcs instead of long dashes.</p>
+  <p class="gi-links">More from bykosh: <a href="/night/">Night Walk 10km</a> · <a href="/island/">Island Survival</a> · <a href="/terrasim/">TerraSim</a> · <a href="/2126/">2126</a> · <a href="/cvs/">Convenience Store 60s</a></p>
+</section>
 <script src="./game.js"></script>
 </body>
 </html>

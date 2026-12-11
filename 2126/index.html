@@ -361,6 +361,21 @@ button{font-family:inherit}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+  /* 게임 소개(심사용 본문) — 얇은 페이지 보강, 라이트/다크 공통 */
+  .gintro{margin:22px 0 0;padding:18px 16px;border:1px solid rgba(128,128,128,.28);border-radius:16px;background:rgba(128,128,128,.06);text-align:left;font-size:14.5px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+  .gintro h2{margin:16px 0 6px;font-size:16.5px;line-height:1.35;letter-spacing:-.01em;color:inherit}
+  .gintro h2:first-child{margin-top:0}
+  .gintro p{margin:6px 0;color:inherit;opacity:.9}
+  .gintro ul,.gintro ol{margin:6px 0 0;padding-left:20px}
+  .gintro li{margin:4px 0;color:inherit;opacity:.9}
+  .gintro b{color:inherit;opacity:1}
+  .gintro a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .gintro .gi-links{margin-top:14px;padding-top:10px;border-top:1px solid rgba(128,128,128,.22);font-size:12.5px;opacity:.85}
+  .gintro .gi-en{display:none}
+  html[lang="en"] .gintro .gi-ko{display:none}
+  html[lang="en"] .gintro .gi-en{display:block}
+  @media(max-width:480px){.gintro{padding:14px 12px;font-size:14px;line-height:1.7;border-radius:14px}.gintro h2{font-size:15.5px}}
 </style>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
@@ -436,6 +451,35 @@ button{font-family:inherit}
       <div class="arch-list" id="archList"></div>
     </section>
 
+
+    <section class="gintro" aria-labelledby="gi-2126-1">
+      <div class="gi-ko">
+        <h2 id="gi-2126-1">2126은 어떤 게임인가요</h2>
+        <p>2026년에 태어난 한 사람이 2126년까지 100년을 사는 인생 시뮬레이터입니다. 15번의 선택으로 교육·직업·이주 같은 갈림길을 지나고, 그 선택이 기온과 AI 자동화율이 바뀐 세계에서 어떤 삶으로 이어지는지 봅니다. 배속(1x·2x·4x)을 바꾸면 100년이 몇십 초 만에 지나갑니다.</p>
+        <h2>숫자는 어디서 가져왔나요</h2>
+        <ul>
+          <li><b>인구</b> — UN 세계인구전망(WPP 2024). 2024년 82억 명에서 2080년대 중반 103억 명으로 늘고, 2100년 102억 명으로 완만히 줄어드는 전망입니다. <b>게임 안에서 인구는 변동시키지 않습니다.</b></li>
+          <li><b>평균기온</b> — IPCC의 산업화 이전(1850–1900) 대비 2081–2100년 상승 전망. 2026년 현재 +1.30℃에서 출발합니다.</li>
+          <li><b>AI 자동화율</b> — IMF 자료에서 세계 고용의 40%가 AI 노출 직무라는 값을 참고했습니다. 게임에서는 2026년 8%에서 2126년 58%로 올라가는 곡선을 씁니다.</li>
+        </ul>
+        <h2>이렇게 봅니다</h2>
+        <p>선택지마다 기온·자동화율이 다른 구간으로 갈라지므로, 같은 선택을 반복해도 판마다 결말이 달라집니다. 먼저 4x로 한 번 끝까지 보며 어떤 선택이 어떤 결말로 이어지는지 익히고, 그다음 1x로 천천히 읽는 편이 이해가 빠릅니다. 값은 공개 전망을 단순화한 게임 모델이라 실제 미래와 다를 수 있습니다. 언어는 우측 상단에서 한국어·English로 바꿉니다.</p>
+        <p class="gi-links">다른 게임: <a href="/night/">밤길 10km</a> · <a href="/island/">무인도 생존 시뮬레이터</a> · <a href="/terrasim/">테라심</a> · <a href="/cvs/">편의점 마감 60초</a> · <a href="/lab/survive-12s/">Survive 12 Seconds</a></p>
+      </div>
+      <div class="gi-en" lang="en">
+        <h2>What is 2126?</h2>
+        <p>2126 is a life simulator: a person born in 2026 lives a hundred years to 2126. Fifteen choices take you through school, work and moving country, and the game shows where those choices lead in a world of rising temperatures and growing AI automation. Change the pace (1x, 2x, 4x) and a century passes in seconds.</p>
+        <h2>Where do the numbers come from?</h2>
+        <ul>
+          <li><b>Population</b> — UN World Population Prospects 2024: 8.2 billion in 2024, peaking near 10.3 billion in the mid-2080s and easing to 10.2 billion by 2100. <b>Population does not change during a run.</b></li>
+          <li><b>Temperature</b> — the IPCC projection for 2081–2100 against 1850–1900. The game starts at +1.30°C in 2026.</li>
+          <li><b>AI automation</b> — IMF figures putting 40% of global jobs at high AI exposure. The game draws a curve from 8% in 2026 to 58% in 2126.</li>
+        </ul>
+        <h2>How to read a run</h2>
+        <p>Each choice sends temperature and automation down a different path, so the same choice can end differently. Watch one full run at 4x to learn which choices lead where, then replay at 1x to read the story. The figures simplify public projections for a game, so they are not a forecast. Use the language switch at the top right for Korean or English.</p>
+        <p class="gi-links">More games: <a href="/night/">Night Walk 10km</a> · <a href="/island/">Island Survival</a> · <a href="/terrasim/">TerraSim</a> · <a href="/cvs/">Convenience Store 60s</a> · <a href="/lab/survive-12s/">Survive 12 Seconds</a></p>
+      </div>
+    </section>
     <footer class="foot">
       <p data-k="foot"></p>
       <p class="foot-links">

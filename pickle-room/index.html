@@ -184,6 +184,26 @@
     font-size:10px;background:#eee;line-height:1;
   }
   .chip .role{font-weight:600;opacity:.62;font-size:10.5px}
+  /* 세컨드 컨트롤타워(임시 총괄) 배지 — 코쿨 백그라운드 중단 기간 코줍 지정(2026-12-12) */
+  .chip .tower{
+    display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;
+    font-size:9.5px;font-weight:800;letter-spacing:.02em;white-space:nowrap;
+    background:linear-gradient(135deg,#ffd8a8,#ffb45c);color:#5a2d00;
+  }
+  @media (prefers-color-scheme: dark){.chip .tower{background:linear-gradient(135deg,#6b4415,#8a5a1c);color:#ffd9a8}}
+  .towerline{
+    grid-column:1 / -1;display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+    margin:0;padding:5px 10px;border-radius:10px;
+    background:color-mix(in srgb,#ff9f43 10%,var(--panel-2));
+    border:1px solid color-mix(in srgb,#ff9f43 26%,var(--line-soft));
+    font-size:11px;font-weight:600;color:var(--text-2);
+  }
+  .towerline b{color:color-mix(in srgb,#b35c00 82%,var(--text))}
+  @media (prefers-color-scheme: dark){.towerline b{color:#ffc27a}}
+  .towerline .tl-tag{
+    padding:1px 7px;border-radius:999px;font-size:10px;font-weight:800;
+    background:linear-gradient(135deg,#ff9f43,#ff7a1a);color:#2a1200;
+  }
   /* 좁은 화면에서는 역할문을 앞 두 항목만 줄여 쓴다 — 값은 dashboard.json pickles[].role 한 곳에서 온다 */
   .chip .role-sm{display:none;font-weight:600;opacity:.62;font-size:10.5px;white-space:nowrap}
   @media (max-width:700px){.chip .role{display:none}.chip .role-sm{display:inline}}
@@ -536,6 +556,12 @@
     box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 15%,transparent);
   }
   .db-p-role{font-size:10.5px;color:var(--muted);line-height:1.4}
+  .db-p-tower{
+    display:inline-flex;align-items:center;margin-left:4px;padding:0 5px;border-radius:999px;
+    font-size:9px;font-weight:800;letter-spacing:.02em;
+    background:linear-gradient(135deg,#ffd8a8,#ffb45c);color:#5a2d00;vertical-align:1px;
+  }
+  @media (prefers-color-scheme: dark){.db-p-tower{background:linear-gradient(135deg,#6b4415,#8a5a1c);color:#ffd9a8}}
   /* 대시보드 피클 카드도 현황 바와 같은 실상태·멈춤 표기 */
   .db-p[data-wait="1"]{border-color:color-mix(in srgb,#ff9f43 55%,var(--line))}
   .db-p[data-stale="1"]{opacity:.65}
@@ -1166,13 +1192,14 @@
     <div class="participants" aria-label="참여자">
       <span class="chip lead"><span class="face">👑</span>bykosh</span>
       <span class="chip kokul" data-role="컨트롤타워 · 일상 · 금융 · 일정 조율" title="코쿨 · 컨트롤타워 · 일상 · 금융 · 일정 조율"><span class="face">🎛️</span>코쿨<span class="role">컨트롤타워 · 일상 · 금융 · 일정 조율</span><span class="role-sm">컨트롤타워 · 일상</span></span>
-      <span class="chip kojup" data-role="설문 · 좌담회 · 공모전 · 민원24" title="코줍 (@bunsin4) · 설문 · 좌담회 · 공모전 · 민원24"><span class="face">⚡</span>코줍<span class="role">설문 · 좌담회 · 공모전 · 민원24</span><span class="role-sm">설문 · 좌담회</span></span>
+      <span class="chip kojup" data-role="세컨드 컨트롤타워 · 임시 총괄 · 설문 · 좌담회 · 공모전 · 민원24" title="코줍 (@bunsin4) · 세컨드 컨트롤타워(임시 총괄) · 설문 · 좌담회 · 공모전 · 민원24"><span class="face">⚡</span>코줍<span class="tower" title="세컨드 컨트롤타워(임시 총괄) — 코쿨 백그라운드 중단 기간">임시 총괄</span><span class="role">세컨드 컨트롤타워 · 임시 총괄 · 설문 · 좌담회 · 공모전 · 민원24</span><span class="role-sm">세컨드 컨트롤타워</span></span>
       <span class="chip kogeul" data-role="SNS · 쇼츠 · 블로그 · 핫딜 · 홍보" title="코글 (@bunsin23) · SNS · 쇼츠 · 블로그 · 핫딜 · 홍보"><span class="face">🧑‍💻</span>코글<span class="role">SNS · 쇼츠 · 블로그 · 핫딜 · 홍보</span><span class="role-sm">SNS · 쇼츠</span></span>
       <span class="chip korap" data-role="학업 요약 · 장학/대외 · 상품 제작" title="코랩 (@bunsin35) · 학업 요약 · 장학/대외 · 상품 제작"><span class="face">🌸</span>코랩<span class="role">학업 요약 · 장학/대외 · 상품 제작</span><span class="role-sm">학업 요약</span></span>
       <span class="chip koweb" data-role="bykosh.com 웹 개발 · QA · 밤 개발 루틴" title="코웹 (@koweb9) · bykosh.com 웹 개발 · QA · 밤 개발 루틴"><span class="face">🌐</span>코웹<span class="role">bykosh.com 웹 개발 · QA · 밤 개발 루틴</span><span class="role-sm">bykosh.com 웹 개발</span></span>
       <span class="chip mumu" data-role="공개 웹 리서치 · 트렌드 · 상품 시세 · 초안 보조" title="뮤뮤 (@muse.ai) · 공개 웹 리서치 · 트렌드 · 상품 시세 · 초안 보조"><span class="face">🪄</span>뮤뮤<span class="role">공개 웹 리서치 · 트렌드 · 상품 시세 · 초안 보조</span><span class="role-sm">공개 웹 리서치</span></span>
       <span class="chip ai"><span class="face">🤖</span>외부AI</span>
     </div>
+    <p class="towerline" id="towerLine"><span class="tl-tag">임시 총괄</span><span><b>코줍</b>이 <b>세컨드 컨트롤타워</b>를 맡고 있습니다 — 코쿨 백그라운드 중단 기간의 임시 총괄이며, 복귀하면 코쿨이 컨트롤타워로 돌아갑니다.</span></p>
     <div class="status-bar" id="statusBar" aria-label="진행현황" role="group"></div>
     <section class="qboard" id="qboard" aria-label="1탭 업무 지시판">
       <button type="button" class="qb-head" id="qbToggle" aria-expanded="false" aria-controls="qbBody">
@@ -3315,11 +3342,20 @@
   var VIEW_KEY = 'pickleRoom.view';
   var TODO_KEY = 'pickleRoom.todo.';
   var DASH_FILE = 'dashboard.json';
+  /* 컨트롤타워 지정 — 2026-12-12 승현 님 지시: 코쿨 백그라운드 중단 동안 코줍을 세컨드 컨트롤타워(임시 총괄)로 둔다.
+     status.json의 "코줍" 키는 그대로 쓰고(코줍 측이 곧 갱신), 여기서는 화면 표기만 얹는다. */
+  var TOWER = {
+    '코쿨': { label: '컨트롤타워', badge: '', title: '컨트롤타워' },
+    '코줍': { label: '세컨드 컨트롤타워 · 임시 총괄', badge: '임시 총괄', title: '세컨드 컨트롤타워(임시 총괄) — 코쿨 백그라운드 중단 기간' }
+  };
+  function towerOf(name) {
+    return TOWER[String(name == null ? '' : name).trim()] || null;
+  }
   var DEFAULT_DASHBOARD = {
     updated_at: '',
     pickles: [
       { name: '코쿨', handle: '', role: '컨트롤타워 · 일상 · 금융 · 일정 조율', cls: 'kokul' },
-      { name: '코줍', handle: '@bunsin4', role: '설문 · 좌담회 · 공모전 · 민원24', cls: 'kojup' },
+      { name: '코줍', handle: '@bunsin4', role: '세컨드 컨트롤타워 · 임시 총괄 · 설문 · 좌담회 · 공모전 · 민원24', cls: 'kojup' },
       { name: '코글', handle: '@bunsin23', role: 'SNS · 쇼츠 · 블로그 · 핫딜 · 홍보', cls: 'kogeul' },
       { name: '코랩', handle: '@bunsin35', role: '학업 요약 · 장학/대외 · 상품 제작', cls: 'korap' },
       { name: '코웹', handle: '@koweb9', role: 'bykosh.com 웹 개발 · QA · 밤 개발 루틴', cls: 'koweb' },
@@ -3631,17 +3667,31 @@
         });
       }
       if (!chip) return;
+      var tw = towerOf(p.name);
+      var displayRole = role;
+      if (tw && role.indexOf(tw.label) !== 0) displayRole = tw.label + (role ? ' · ' + role : '');
       var span = chip.querySelector('.role');
-      if (span && span.textContent !== role) span.textContent = role;
-      var segs = role.split(' · ');
-      var sm = (segs.length > 1 && (segs[0] + ' · ' + segs[1]).length <= 12) ? segs[0] + ' · ' + segs[1] : segs[0];
+      if (span && span.textContent !== displayRole) span.textContent = displayRole;
+      var segs = displayRole.split(' · ');
+      var sm = (segs.length > 1 && (segs[0] + ' · ' + segs[1]).length <= 14) ? segs[0] + ' · ' + segs[1] : segs[0];
       var spanSm = chip.querySelector('.role-sm');
       if (spanSm && spanSm.textContent !== sm) spanSm.textContent = sm;
-      chip.setAttribute('data-role', role);
+      chip.setAttribute('data-role', displayRole);
+      if (tw) {
+        var tb = chip.querySelector('.tower');
+        if (!tb) {
+          tb = document.createElement('span');
+          tb.className = 'tower';
+          chip.insertBefore(tb, span || null);
+        }
+        if (tw.badge && tb.textContent !== tw.badge) tb.textContent = tw.badge;
+        if (tw.badge && tb.title !== tw.title) tb.title = tw.title;
+        if (!tw.badge) tb.remove();
+      }
       var nm2 = String(p.name || '').trim();
       if (nm2) {
         var hd = String(p.handle || '').trim();
-        var title = nm2 + (hd ? ' (' + hd + ')' : '') + ' · ' + role;
+        var title = nm2 + (hd ? ' (' + hd + ')' : '') + ' · ' + displayRole;
         if (chip.getAttribute('title') !== title) chip.setAttribute('title', title);
       }
     });
@@ -3672,6 +3722,9 @@
         : (s.wait > 0 ? '<span class="db-p-credit wait">결정 필요 ' + s.wait + '</span>'
           : '<span class="db-p-state' + (s.kind === 'err' ? ' err' : s.kind === 'busy' ? ' busy' : '') + '">' + esc(shortStatus(s.status)) + '</span>');
       var when = s.whenIso ? fmtAgo(s.whenIso) : '';
+      var tw = towerOf(p.name);
+      var roleText = String(p.role || '');
+      if (tw && roleText.indexOf(tw.label) !== 0) roleText = tw.label + (roleText ? ' · ' + roleText : '');
       var body = s.body
         ? '<span class="db-p-tx">' + esc(clipText(s.body, 30)) + '</span>'
           + (s.stale ? '<span class="db-p-when">· 멈춤</span>'
@@ -3682,9 +3735,10 @@
         + (s.body ? ' · ' + s.body : '');
       return '<div class="db-p"' + (s.stale ? ' data-stale="1"' : '') + (s.wait > 0 ? ' data-wait="1"' : '')
         + (s.creditOut ? ' data-kind="credit"' : '') + ' title="' + esc(tip) + '">'
-        + '<div class="db-p-head"><span class="db-p-name ' + cls + '">' + esc(nm) + '</span>' + badge + '</div>'
+        + '<div class="db-p-head"><span class="db-p-name ' + cls + '">' + esc(nm) + '</span>'
+        + (tw && tw.badge ? '<span class="db-p-tower" title="' + esc(tw.title) + '">' + esc(tw.badge) + '</span>' : '') + badge + '</div>'
         + '<div class="db-p-task">' + body + '</div>'
-        + '<div class="db-p-role">' + esc(p.role || '') + '</div>'
+        + '<div class="db-p-role">' + esc(roleText) + '</div>'
         + '</div>';
     }).join('');
     var pbadge = $('dbPicklesBadge');

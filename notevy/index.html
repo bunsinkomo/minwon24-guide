@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://www.googletagmanager.com https://www.google-analytics.com; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notevy (노트비) — PDF 필기·즉시 채점 학습 앱 | bykosh</title>
+<meta name="description" content="Notevy(노트비)는 시험지 PDF에 펜으로 풀고 바로 채점·오답노트를 만드는 안드로이드 학습 앱입니다. 회원가입 없이 PDF와 필기는 기기 안에서만 처리하며, AI 기능은 직접 실행할 때 고른 부분만 전송합니다.">
+<meta name="robots" content="index,follow">
+<meta name="author" content="bykosh">
+<meta name="theme-color" content="#0a1120">
+<link rel="canonical" href="https://bykosh.com/notevy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="Notevy (노트비) — PDF 필기·즉시 채점 학습 앱">
+<meta property="og:description" content="시험지 PDF에 펜으로 풀면 바로 채점하고 오답노트로 모아 줍니다. 회원가입 없음, PDF·필기는 기기 안에서만. 개인정보처리방침·이용약관·문의처 안내.">
+<meta property="og:url" content="https://bykosh.com/notevy/">
+<meta property="og:image" content="https://bykosh.com/assets/og-bykosh.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Notevy (노트비) — PDF 필기·즉시 채점 학습 앱">
+<meta name="twitter:description" content="시험지 PDF에 펜으로 풀면 바로 채점·오답노트. 회원가입 없이 기기 안에서만 처리하는 학습 앱.">
+<meta name="twitter:image" content="https://bykosh.com/assets/og-bykosh.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a1120'/%3E%3Ctext x='50' y='70' font-size='58' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Notevy (노트비)",
+  "url": "https://bykosh.com/notevy/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Android",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "description": "시험지 PDF에 펜으로 답을 쓰면 기기 안에서 채점하고 오답노트로 모아 주는 학습 앱. 회원가입이 없고 PDF·필기는 외부로 전송하지 않습니다.",
+  "publisher": { "@type": "Organization", "name": "bykosh", "url": "https://bykosh.com/" }
+}
+</script>
+<style>
+  :root{--bg:#f4f5f7;--surface:#fff;--ink:#0d1526;--ink2:#39445a;--muted:#626e84;--line:#e3e7ee;--brand:#1d4ed8;--radius:20px}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.72;word-break:keep-all;overflow-wrap:break-word}
+  .page{max-width:800px;margin:0 auto;padding:28px 18px 56px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+  .brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:16px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+  .brand-k{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#0a1120;color:#fff;font-size:14px;font-weight:800}
+  .top a.back{display:inline-flex;align-items:center;min-height:40px;padding:0 4px;font-size:13px;color:var(--muted);text-decoration:none}
+  .top a.back:hover{color:var(--brand)}
+  main{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .kicker{display:inline-block;margin:0 0 10px;padding:3px 10px;border-radius:999px;background:#eef2ff;color:#2947a3;font-size:11.5px;font-weight:800;letter-spacing:.04em}
+  h1{font-size:26px;line-height:1.32;letter-spacing:-.02em;margin:0 0 8px}
+  .doc-sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+  .lead{background:#f7f9fc;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 20px;color:var(--ink2);font-size:14.5px}
+  .lead p{margin:0}
+  .lead p+p{margin-top:8px}
+  h2{font-size:16.5px;letter-spacing:-.01em;margin:28px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+  p,li{font-size:14.5px;color:var(--ink2)}
+  p{margin:8px 0}
+  ul{margin:8px 0 0;padding-left:20px}
+  li{margin:5px 0}
+  a{color:var(--brand)}
+  strong,b{color:var(--ink)}
+  .links{display:grid;gap:10px;margin:22px 0 0}
+  .links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;text-decoration:none;color:var(--ink);font-weight:700}
+  .links a:hover{border-color:#c3d0e6;background:#f8fafc}
+  .links small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px}
+  .links .go{font-size:13px;color:var(--brand);font-weight:800;white-space:nowrap}
+  .contact{margin:22px 0 0;padding:16px 18px;border-radius:14px;background:#f7f9fc;border:1px solid var(--line);font-size:14px;color:var(--ink2)}
+  .contact p{margin:0;font-size:14px}
+  .contact p+p{margin-top:6px}
+  footer{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px 14px;font-size:13px;color:var(--muted)}
+  footer a{color:var(--ink2);text-decoration:none;display:inline-block;padding:6px 0}
+  footer a:hover{color:var(--brand)}
+  footer .copy{width:100%;margin-top:6px;font-size:12.5px;color:var(--muted)}
+  @media(max-width:480px){
+    .page{padding:22px 14px 48px}
+    main{padding:24px 16px;border-radius:16px}
+    h1{font-size:21px}
+    p,li{font-size:14px}
+    .lead{padding:14px 15px}
+  }
+</style>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script defer src="/ga.js"></script>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a class="brand" href="/"><span class="brand-k" aria-hidden="true">K</span>bykosh</a>
+    <a class="back" href="/">← 홈으로</a>
+  </div>
+
+  <main>
+    <p class="kicker">Notevy (노트비)</p>
+    <h1>PDF에 펜으로 풀면, 바로 채점하고 오답노트로 모읍니다</h1>
+    <p class="doc-sub">안드로이드 학습 앱 · 운영자 bykosh · 출시 준비 중</p>
+
+    <div class="lead">
+      <p>
+        Notevy(노트비)는 <strong>시험지 PDF를 열어 펜으로 답을 쓰면 그 자리에서 채점</strong>하고,
+        틀린 문항을 오답노트로 모아 주는 학습 앱입니다. 인쇄하거나 따로 답안지를 옮겨 적지 않아도 됩니다.
+      </p>
+      <p>
+        <strong>회원가입과 로그인이 없습니다.</strong> 이용자가 여는 PDF와 필기는 기기 안에서만 처리되고
+        운영자 서버로 전송되지 않습니다. AI 기능은 이용자가 직접 실행할 때 고른 부분만 Google Gemini로 보냅니다.
+      </p>
+    </div>
+
+    <h2>무엇을 할 수 있나요</h2>
+    <ul>
+      <li><b>PDF 필기</b> — 교재·기출 시험지를 그대로 열어 펜으로 표시하고 메모합니다. 필기는 기기에 저장됩니다.</li>
+      <li><b>즉시 채점</b> — 보기 번호를 덮어 표시하거나 답안 칸에 쓴 숫자를 기기 안에서 읽어 정답·오답 후보를 보여 줍니다. 1탭 정정으로 직접 고칠 수 있습니다.</li>
+      <li><b>오답노트</b> — 틀린 문항을 모아 두고 다시 풉니다. 복습 레이어에서 내 답과 AI 답을 나란히 비교할 수 있습니다.</li>
+      <li><b>AI 문제 만들기·AI 튜터</b> — 직접 실행한 경우에 한해 고른 페이지의 문제를 바탕으로 예상·유사문제를 만들거나, 고른 문항의 힌트·오답 원인을 받습니다. 전송 범위는 실행 전에 확인합니다.</li>
+    </ul>
+
+    <h2>개인정보와 약관</h2>
+    <p>
+      Notevy(노트비)가 어떤 정보를 기기 안에서만 처리하는지, AI 기능을 실행할 때 무엇이 전송되는지,
+      문의와 권리 행사는 어떻게 하는지는 아래 문서에 정리해 두었습니다.
+    </p>
+    <div class="links">
+      <a href="/notevy/privacy/">
+        <span>개인정보처리방침<small>처리 항목·보유 기간·국외 이전 범위와 거부 방법</small></span>
+        <span class="go">보기 →</span>
+      </a>
+      <a href="/notevy/terms/">
+        <span>이용약관<small>서비스 내용·이용자 의무·책임 범위</small></span>
+        <span class="go">보기 →</span>
+      </a>
+      <a href="/contact/">
+        <span>문의하기<small>오류 신고·개인정보 열람·정정·삭제 요구</small></span>
+        <span class="go">보기 →</span>
+      </a>
+    </div>
+
+    <div class="contact">
+      <p><strong>문의: <a href="mailto:notevy00@gmail.com">notevy00@gmail.com</a></strong></p>
+      <p>앱 화면의 <b>더보기</b>에서도 개인정보처리방침·이용약관·오픈소스 라이선스를 확인할 수 있습니다.</p>
+    </div>
+
+    <h2>안내</h2>
+    <p>
+      Notevy(노트비)는 만 18세 이상만 이용할 수 있습니다. 본인이 적법하게 보유한 자료만 불러와야 하며,
+      채점 결과는 학습 보조 수단이므로 시험 정답이나 법령 해석의 근거로 사용해서는 안 됩니다.
+      자세한 내용은 <a href="/notevy/terms/">이용약관</a>에 있습니다.
+    </p>
+  </main>
+
+  <footer>
+    <a href="/">홈</a>
+    <a href="/notevy/privacy/">Notevy 개인정보처리방침</a>
+    <a href="/notevy/terms/">Notevy 이용약관</a>
+    <a href="/about/">소개</a>
+    <a href="/contact/">문의</a>
+    <a href="/privacy.html">사이트 개인정보처리방침</a>
+    <span class="copy">© 2026 bykosh · Notevy (노트비)</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -402,3 +402,19 @@ h1, h2, p, dl, dt, dd { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+  /* 게임 소개(심사용 본문) — 얇은 페이지 보강, 라이트/다크 공통 */
+  .gintro{margin:22px 0 0;padding:18px 16px;border:1px solid rgba(128,128,128,.28);border-radius:16px;background:rgba(128,128,128,.06);text-align:left;font-size:14.5px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
+  .gintro h2{margin:16px 0 6px;font-size:16.5px;line-height:1.35;letter-spacing:-.01em;color:inherit}
+  .gintro h2:first-child{margin-top:0}
+  .gintro p{margin:6px 0;color:inherit;opacity:.9}
+  .gintro ul,.gintro ol{margin:6px 0 0;padding-left:20px}
+  .gintro li{margin:4px 0;color:inherit;opacity:.9}
+  .gintro b{color:inherit;opacity:1}
+  .gintro a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .gintro .gi-links{margin-top:14px;padding-top:10px;border-top:1px solid rgba(128,128,128,.22);font-size:12.5px;opacity:.85}
+  .gintro .gi-en{display:none}
+  html[lang="en"] .gintro .gi-ko{display:none}
+  html[lang="en"] .gintro .gi-en{display:block}
+  @media(max-width:480px){.gintro{padding:14px 12px;font-size:14px;line-height:1.7;border-radius:14px}.gintro h2{font-size:15.5px}}
+
