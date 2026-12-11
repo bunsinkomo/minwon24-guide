@@ -184,6 +184,18 @@
   .btn-dark{background:#0a1120;border-color:#0a1120;color:#fff}
   .btn:active{transform:scale(.985)}
 
+  /* kit */
+  .kit{position:relative;overflow:hidden;margin-top:18px;border-radius:22px;background:#0a1120;color:#fff;padding:clamp(22px,4.6vw,34px)}
+  .kit::after{content:"";position:absolute;right:-10%;bottom:-60%;width:56%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.55),transparent 68%)}
+  .kit .eyebrow{position:relative;color:#8fb3ff}
+  .kit h2{position:relative;margin:10px 0 8px;font-size:clamp(20px,3.4vw,26px);letter-spacing:-.03em;font-weight:800}
+  .kit p{position:relative;margin:0;color:#b8c4d9;font-size:14px;max-width:560px}
+  .kit-btn{position:relative;margin-top:16px;display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;border-radius:13px;padding:12px 18px;font-size:14px;font-weight:700;text-decoration:none}
+  .kit-btn:hover{background:rgba(255,255,255,.18)}
+  .kit-meta{position:relative;display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .kit-meta span{font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#dbe7ff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 11px}
+  .kit-fine{position:relative;margin:10px 0 0;font-size:11.5px;color:#8fa0bd}
+
   .foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
   .foot a{color:var(--ink2);font-weight:600;text-decoration:none;display:inline-block;padding:6px 0}
   .foot a:hover{text-decoration:underline}
@@ -341,6 +353,15 @@
       </details>
     </div>
   </div>
+
+  <section class="kit" aria-labelledby="kit-title">
+    <p class="eyebrow">The full guide</p>
+    <h2 id="kit-title">2027 Korea Working Holiday Survival Guide</h2>
+    <p>This page gives you the number for an ordinary month. The 57-page PDF covers what a calculator cannot: the ARC chain reaction, the deposit traps, the nine scams that work on foreigners, the month-six insurance bill, and the 1350 labour hotline route when a payslip comes up short — with a pay tracker for the weeks that are not ordinary. <b>$14.90</b>, instant download.</p>
+    <div class="kit-meta"><span>57-page PDF</span><span>Pay tracker (CSV)</span><span>Budget sheet (CSV)</span><span>$14.90 · one payment</span></div>
+    <a class="kit-btn" href="https://lgpks.gumroad.com/l/korea-working-holiday-2027" target="_blank" rel="noopener noreferrer">Get the guide — $14.90 →</a>
+    <p class="kit-fine">Checkout and delivery are handled by Gumroad.</p>
+  </section>
 
   <div class="cta">
     <a class="btn btn-dark" href="../">Cities, seasons &amp; first-month budget →</a>

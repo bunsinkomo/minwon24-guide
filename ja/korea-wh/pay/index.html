@@ -184,6 +184,18 @@
   .btn-dark{background:#0a1120;border-color:#0a1120;color:#fff}
   .btn:active{transform:scale(.985)}
 
+  /* kit */
+  .kit{position:relative;overflow:hidden;margin-top:18px;border-radius:22px;background:#0a1120;color:#fff;padding:clamp(22px,4.6vw,34px)}
+  .kit::after{content:"";position:absolute;right:-10%;bottom:-60%;width:56%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.55),transparent 68%)}
+  .kit .eyebrow{position:relative;color:#8fb3ff}
+  .kit h2{position:relative;margin:10px 0 8px;font-size:clamp(20px,3.4vw,26px);letter-spacing:-.03em;font-weight:800}
+  .kit p{position:relative;margin:0;color:#b8c4d9;font-size:14.5px;max-width:580px}
+  .kit-btn{position:relative;margin-top:16px;display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#fff;border-radius:13px;padding:12px 18px;font-size:14px;font-weight:700;text-decoration:none}
+  .kit-btn:hover{background:rgba(255,255,255,.18)}
+  .kit-meta{position:relative;display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+  .kit-meta span{font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#dbe7ff;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 11px}
+  .kit-fine{position:relative;margin:10px 0 0;font-size:11.5px;color:#8fa0bd}
+
   .foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
   .foot a{color:var(--ink2);font-weight:600;text-decoration:none;display:inline-block;padding:6px 0}
   .foot a:hover{text-decoration:underline}
@@ -341,6 +353,15 @@
       </details>
     </div>
   </div>
+
+  <section class="kit" aria-labelledby="kit-title">
+    <p class="eyebrow">完全版ガイド</p>
+    <h2 id="kit-title">2027年 韓国ワーホリ・サバイバルガイド</h2>
+    <p>このページが出すのは「ふつうの月」の金額です。57ページのPDFには計算機に入らない部分を載せました。ARC取得の連鎖、敷金の落とし穴、外国人を狙う9つの手口、6か月目に届く健康保険料、給与明細が合わないときの1350（勤労相談）まで。イレギュラーな週を検算する給与トラッカー付き。<b>$14.90</b>、決済後すぐダウンロードできます。</p>
+    <div class="kit-meta"><span>57ページPDF</span><span>給与トラッカー（CSV）</span><span>予算シート（CSV）</span><span>$14.90・買い切り</span></div>
+    <a class="kit-btn" href="https://lgpks.gumroad.com/l/korea-working-holiday-2027" target="_blank" rel="noopener noreferrer">ガイドを購入する — $14.90 →</a>
+    <p class="kit-fine">決済と配信はGumroadで行います。ガイド本体は英語です。</p>
+  </section>
 
   <div class="cta">
     <a class="btn btn-dark" href="../">街・季節・初月予算を見る →</a>
