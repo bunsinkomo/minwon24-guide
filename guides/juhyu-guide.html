@@ -38,6 +38,46 @@
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://bykosh.com/guides/juhyu-guide.html" }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "주 15시간 미만이면 주휴수당이 아예 없나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 4주 평균 소정근로시간이 15시간 미만이면 0원입니다. 두 곳에서 일해도 합산하지 않고 사업장별로 따로 판단합니다. A 편의점 주 10시간, B 카페 주 10시간이면 합쳐 20시간이어도 양쪽 모두 15시간 미만이라 주휴수당이 나오지 않습니다. 반대로 4주 평균이 15시간을 넘으면 한 주만 12시간이어도 그 주에 주휴수당이 붙습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "3.3%와 4대보험 중 어느 쪽이 유리한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "받는 돈만 보면 3.3%입니다. 시급 10,320원·주 20시간이면 세전 월 1,076,170원에서 3.3%는 1,040,656원, 4대보험은 971,594원으로 월 69,062원 차이가 납니다. 대신 3.3%는 사업소득자로 처리돼 실업급여·퇴직금이 없고 건강보험 혜택도 붙지 않습니다. 다음 직장·실업급여·대출 심사까지 생각하면 4대보험이 유리한 경우가 많습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "5인 미만 사업장이면 야간수당을 못 받나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "근로기준법상 야간·연장·휴일 가산(제56조)은 5인 이상 사업장에만 의무라, 5인 미만은 사업주가 주지 않아도 법 위반이 아닙니다. 다만 주휴수당(제55조)은 5인 미만에도 적용됩니다. 또 주 15시간 미만이라도 5인 이상 사업장에서 밤 10시 이후 일했다면 야간가산 0.5배는 받아야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "결근하면 그 주만 주휴수당이 사라지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 결근한 주만 0원이고 다른 주에는 영향이 없습니다. 주 20시간(하루 4시간 × 5일) 중 하루를 결근하면 그 주 주휴수당은 0원이고, 기본급도 실제 일한 16시간 기준 165,120원으로 줄어듭니다. 지각·조퇴는 개근으로 보므로 주휴수당은 그대로 나오고 늦은 시간만큼 임금만 깎입니다."
+      }
+    }
+  ]
+}
+</script>
 <style>
   :root{
     --bg:#f4f5f7; --surface:#fff; --ink:#0d1526; --ink2:#39445a; --muted:#626e84;
@@ -126,6 +166,19 @@
     caption{padding:9px 10px 0;font-size:11.5px}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  section.faq{margin:38px 0 0}
+  section.faq h2{margin-top:0}
+  section.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin:0 0 8px;padding:0 16px}
+  section.faq summary{display:flex;align-items:center;min-height:44px;padding:11px 0;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:-.02em}
+  section.faq details p{margin:0 0 14px;font-size:14.5px}
+  .tblwrap{margin:0 0 16px;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  table{width:100%;min-width:520px;border-collapse:collapse;font-size:13.5px}
+  caption{caption-side:top;padding:11px 14px 0;text-align:left;font-size:12.5px;color:var(--muted)}
+  th,td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  thead th{background:#f8fafc;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  tbody a{color:var(--brand);text-decoration:none;font-weight:700}
+  @media (max-width:600px){table{min-width:0;font-size:12.5px}}
 </style>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
@@ -313,6 +366,27 @@
     <a class="btn" href="/juhyu-calculator/">급여 계산기 열기 <span aria-hidden="true">→</span></a>
   </aside>
 
+  <section class="faq">
+    <h2>주휴수당 자주 묻는 질문</h2>
+    <p>계산기와 글이 갈리는 지점, 사업장 조건에 따라 달라지는 부분만 모았습니다.</p>
+      <details>
+        <summary>주 15시간 미만이면 주휴수당이 아예 없나요?</summary>
+        <p>네, 4주 평균 소정근로시간이 15시간 미만이면 0원입니다. 두 곳에서 일해도 합산하지 않고 사업장별로 따로 판단합니다. A 편의점 주 10시간, B 카페 주 10시간이면 합쳐 20시간이어도 양쪽 모두 15시간 미만이라 주휴수당이 나오지 않습니다. 반대로 4주 평균이 15시간을 넘으면 한 주만 12시간이어도 그 주에 주휴수당이 붙습니다.</p>
+      </details>
+      <details>
+        <summary>3.3%와 4대보험 중 어느 쪽이 유리한가요?</summary>
+        <p>받는 돈만 보면 3.3%입니다. 시급 10,320원·주 20시간이면 세전 월 1,076,170원에서 3.3%는 1,040,656원, 4대보험은 971,594원으로 월 69,062원 차이가 납니다. 대신 3.3%는 사업소득자로 처리돼 실업급여·퇴직금이 없고 건강보험 혜택도 붙지 않습니다. 다음 직장·실업급여·대출 심사까지 생각하면 4대보험이 유리한 경우가 많습니다.</p>
+      </details>
+      <details>
+        <summary>5인 미만 사업장이면 야간수당을 못 받나요?</summary>
+        <p>근로기준법상 야간·연장·휴일 가산(제56조)은 5인 이상 사업장에만 의무라, 5인 미만은 사업주가 주지 않아도 법 위반이 아닙니다. 다만 주휴수당(제55조)은 5인 미만에도 적용됩니다. 또 주 15시간 미만이라도 5인 이상 사업장에서 밤 10시 이후 일했다면 야간가산 0.5배는 받아야 합니다.</p>
+      </details>
+      <details>
+        <summary>결근하면 그 주만 주휴수당이 사라지나요?</summary>
+        <p>네, 결근한 주만 0원이고 다른 주에는 영향이 없습니다. 주 20시간(하루 4시간 × 5일) 중 하루를 결근하면 그 주 주휴수당은 0원이고, 기본급도 실제 일한 16시간 기준 165,120원으로 줄어듭니다. 지각·조퇴는 개근으로 보므로 주휴수당은 그대로 나오고 늦은 시간만큼 임금만 깎입니다.</p>
+      </details>
+  </section>
+
   <nav class="rel" aria-labelledby="rel-title">
     <h2 id="rel-title">함께 보면 좋은 글</h2>
     <ul>
@@ -331,7 +405,7 @@
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>bykosh 가이드 · 2026년 12월 5일 확인 · 2026년 최저임금·4대보험 요율과 계산기 로직을 직접 확인해 작성했습니다. 페이지에는 Google AdSense 등 맞춤형 광고를 운영·도입할 수 있으며, 쿠키와 맞춤 광고 설정은 개인정보처리방침에서 확인할 수 있습니다.</p>
+    <p>bykosh 가이드 · 2026년 12월 5일 확인 · 2026년 최저임금·4대보험 요율과 계산기 로직을 직접 확인해 작성했습니다. 페이지에는 Google AdSense 등 맞춤형 광고가 게재될 수 있으며, 쿠키와 맞춤 광고 설정은 개인정보처리방침에서 확인할 수 있습니다.</p>
   </footer>
 </main>
 </body>

@@ -38,6 +38,46 @@
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://bykosh.com/guides/island-survival-guide.html" }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "구조 확률을 가장 높이는 방법은 무엇인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "불을 피우고 구조 신호를 3 이상 쌓는 것입니다. 비행기 이벤트는 12% + 신호×12%(최대 75%)라 신호 5면 72%, 구조선 이벤트는 18% + 신호×8%(최대 60%)라 신호 5면 58%입니다. 라디오를 고치면 새벽 구조선 확률이 15%p 오릅니다. 불이 없으면 연기가 올라가지 않아 손을 흔드는 10~12%에 기대야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "뗏목은 언제 타는 게 좋나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "뗏목 부품 3개를 다 만들고 체력·수분이 45 이상일 때입니다. 성공률이 80%이고, 45 미만이면 40%로 떨어집니다. 실패하면 뗏목이 2로 돌아가고 체력 −24를 잃습니다. 확률을 확정으로 바꿀 수 있는 구조 신호와 달리 뗏목은 조건이 고정이라, 지표가 낮을 때는 하루 쉬어 체력을 올린 뒤 출항하는 편이 낫습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "며칠 만에 끝나나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "최대 60일이고, 60일을 넘기면 섬에 남은 것으로 처리돼 '섬의 왕' 결말이 됩니다. 18일 이후에 쉘터 Lv.2와 멘탈 35를 갖추면 남기를 선택할 수 있습니다. 참고로 12일째 구조·신호 4·쉘터 Lv.2·업적 2개면 150점으로 C, 같은 조건에서 20일을 버티면 200점으로 B입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "같은 조건으로 다시 해 볼 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "주소 끝에 ?seed=코드를 붙이면 섬·소지품·이벤트 순서가 같아집니다. 시작 화면의 '오늘의 챌린지'는 날짜별 시드를 주므로 기록을 비교하기에 좋습니다. 진행은 하루마다 자동 저장되고, 기록은 서버가 아니라 브라우저에만 남습니다."
+      }
+    }
+  ]
+}
+</script>
 <style>
   :root{
     --bg:#f4f5f7; --surface:#fff; --ink:#0d1526; --ink2:#39445a; --muted:#626e84;
@@ -125,6 +165,19 @@
     caption{padding:9px 10px 0;font-size:11.5px}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  section.faq{margin:38px 0 0}
+  section.faq h2{margin-top:0}
+  section.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin:0 0 8px;padding:0 16px}
+  section.faq summary{display:flex;align-items:center;min-height:44px;padding:11px 0;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:-.02em}
+  section.faq details p{margin:0 0 14px;font-size:14.5px}
+  .tblwrap{margin:0 0 16px;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  table{width:100%;min-width:520px;border-collapse:collapse;font-size:13.5px}
+  caption{caption-side:top;padding:11px 14px 0;text-align:left;font-size:12.5px;color:var(--muted)}
+  th,td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  thead th{background:#f8fafc;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  tbody a{color:var(--brand);text-decoration:none;font-weight:700}
+  @media (max-width:600px){table{min-width:0;font-size:12.5px}}
 </style>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
@@ -280,6 +333,27 @@
     <a class="btn" href="/island/">무인도 생존 시작 <span aria-hidden="true">→</span></a>
   </aside>
 
+  <section class="faq">
+    <h2>무인도 생존 자주 묻는 질문</h2>
+    <p>구조와 뗏목 사이에서 가장 많이 갈리는 지점만 모았습니다.</p>
+      <details>
+        <summary>구조 확률을 가장 높이는 방법은 무엇인가요?</summary>
+        <p>불을 피우고 구조 신호를 3 이상 쌓는 것입니다. 비행기 이벤트는 12% + 신호×12%(최대 75%)라 신호 5면 72%, 구조선 이벤트는 18% + 신호×8%(최대 60%)라 신호 5면 58%입니다. 라디오를 고치면 새벽 구조선 확률이 15%p 오릅니다. 불이 없으면 연기가 올라가지 않아 손을 흔드는 10~12%에 기대야 합니다.</p>
+      </details>
+      <details>
+        <summary>뗏목은 언제 타는 게 좋나요?</summary>
+        <p>뗏목 부품 3개를 다 만들고 체력·수분이 45 이상일 때입니다. 성공률이 80%이고, 45 미만이면 40%로 떨어집니다. 실패하면 뗏목이 2로 돌아가고 체력 −24를 잃습니다. 확률을 확정으로 바꿀 수 있는 구조 신호와 달리 뗏목은 조건이 고정이라, 지표가 낮을 때는 하루 쉬어 체력을 올린 뒤 출항하는 편이 낫습니다.</p>
+      </details>
+      <details>
+        <summary>며칠 만에 끝나나요?</summary>
+        <p>최대 60일이고, 60일을 넘기면 섬에 남은 것으로 처리돼 '섬의 왕' 결말이 됩니다. 18일 이후에 쉘터 Lv.2와 멘탈 35를 갖추면 남기를 선택할 수 있습니다. 참고로 12일째 구조·신호 4·쉘터 Lv.2·업적 2개면 150점으로 C, 같은 조건에서 20일을 버티면 200점으로 B입니다.</p>
+      </details>
+      <details>
+        <summary>같은 조건으로 다시 해 볼 수 있나요?</summary>
+        <p>주소 끝에 ?seed=코드를 붙이면 섬·소지품·이벤트 순서가 같아집니다. 시작 화면의 '오늘의 챌린지'는 날짜별 시드를 주므로 기록을 비교하기에 좋습니다. 진행은 하루마다 자동 저장되고, 기록은 서버가 아니라 브라우저에만 남습니다.</p>
+      </details>
+  </section>
+
   <nav class="rel" aria-labelledby="rel-title">
     <h2 id="rel-title">함께 보면 좋은 글</h2>
     <ul>
@@ -298,7 +372,7 @@
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>bykosh 가이드 · 2026년 12월 3일 확인 · 게임 화면과 스크립트를 직접 확인해 작성했습니다. 페이지에는 Google AdSense 등 맞춤형 광고를 운영·도입할 수 있으며, 쿠키와 맞춤 광고 설정은 개인정보처리방침에서 확인할 수 있습니다.</p>
+    <p>bykosh 가이드 · 2026년 12월 3일 확인 · 게임 화면과 스크립트를 직접 확인해 작성했습니다. 페이지에는 Google AdSense 등 맞춤형 광고가 게재될 수 있으며, 쿠키와 맞춤 광고 설정은 개인정보처리방침에서 확인할 수 있습니다.</p>
   </footer>
 </main>
 </body>

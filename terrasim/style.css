@@ -335,7 +335,7 @@ h1, h2, p, dl, dt, dd { margin: 0; }
   text-align: center;
   font-size: 9.5px; font-weight: 600; letter-spacing: .02em; line-height: 1.7;
 }
-.site-nav a { display: inline-block; color: #7d88b0; text-decoration: none; padding: 8px 3px; min-height: 32px; border-radius: 4px; }
+.site-nav a { display: inline-flex; align-items: center; justify-content: center; color: #7d88b0; text-decoration: none; padding: 9px 4px; min-height: 40px; border-radius: 4px; }
 .site-nav a:hover, .site-nav a:focus-visible { color: #c9d1f5; text-decoration: underline; text-underline-offset: 2px; }
 .site-nav a:focus-visible { outline: 1px solid rgba(140, 160, 255, .55); outline-offset: 1px; }
 .site-nav a + a { margin-left: 5px; }

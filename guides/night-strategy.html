@@ -38,6 +38,46 @@
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://bykosh.com/guides/night-strategy.html" }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "완주만 하면 등급이 C인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "네, 최종 자산 430만 원 미만이면 완주해도 C입니다. B는 430만 원, A는 720만 원, S는 1,050만 원 이상입니다. 시작 자산이 70~380만 원이고 1km 정산이 km당 +2~+12만 원이라, 9번 정산을 다 챙겨도 470만 원 안팎입니다. 등급은 갈림길 이벤트에서 나오는 큰돈이 결정합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "이직 면접은 운이 얼마여야 하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "운 46 이상이면 +340만 원, 46 미만이면 +90만 원입니다. 운은 출발 조건에 따라 35~50에서 시작하고, 특성 '매주 로또 5천원'이면 +15가 붙습니다. 운 46 미만이면 같은 갈림길의 사이드 프로젝트(140 + 운×3)가 안전합니다. 운 50이면 +290만 원입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "응급 찬스는 몇 번 쓸 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "한 판에 한 번입니다. 자산이 마이너스면 120만 원으로 정리되고, 아니면 100만 원이 더해지며 체력·멘탈이 최소 35까지 회복됩니다. 두 번째로 자산 0이나 체력·멘탈 0이 되면 그대로 F 결말입니다. 그래서 −70·−45 같은 큰 지출 선택지를 연달아 고르면 찬스를 먼저 써 버립니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "같은 발을 연달아 누르면 왜 손해인가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "같은 발을 연달아 누르면 한 번에 180m, 왼발·오른발을 번갈아 누르면 260m입니다. 10km를 채우려면 교대로 약 39번, 같은 발로는 56번가량 눌러야 합니다. 걷기 속도가 등급을 바꾸지는 않지만, 갈림길에 늦게 닿을수록 남은 판단 시간이 줄어듭니다."
+      }
+    }
+  ]
+}
+</script>
 <style>
   :root{
     --bg:#f4f5f7; --surface:#fff; --ink:#0d1526; --ink2:#39445a; --muted:#626e84;
@@ -125,6 +165,19 @@
     caption{padding:9px 10px 0;font-size:11.5px}
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  section.faq{margin:38px 0 0}
+  section.faq h2{margin-top:0}
+  section.faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin:0 0 8px;padding:0 16px}
+  section.faq summary{display:flex;align-items:center;min-height:44px;padding:11px 0;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:-.02em}
+  section.faq details p{margin:0 0 14px;font-size:14.5px}
+  .tblwrap{margin:0 0 16px;overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+  table{width:100%;min-width:520px;border-collapse:collapse;font-size:13.5px}
+  caption{caption-side:top;padding:11px 14px 0;text-align:left;font-size:12.5px;color:var(--muted)}
+  th,td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  thead th{background:#f8fafc;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+  tbody tr:last-child td{border-bottom:0}
+  tbody a{color:var(--brand);text-decoration:none;font-weight:700}
+  @media (max-width:600px){table{min-width:0;font-size:12.5px}}
 </style>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
@@ -281,6 +334,27 @@
     <a class="btn" href="/night/">밤길 10km 시작 <span aria-hidden="true">→</span></a>
   </aside>
 
+  <section class="faq">
+    <h2>밤길 10km 자주 묻는 질문</h2>
+    <p>공략을 읽고도 남는 것들만 모았습니다. 수치는 배포된 게임 스크립트 기준입니다.</p>
+      <details>
+        <summary>완주만 하면 등급이 C인가요?</summary>
+        <p>네, 최종 자산 430만 원 미만이면 완주해도 C입니다. B는 430만 원, A는 720만 원, S는 1,050만 원 이상입니다. 시작 자산이 70~380만 원이고 1km 정산이 km당 +2~+12만 원이라, 9번 정산을 다 챙겨도 470만 원 안팎입니다. 등급은 갈림길 이벤트에서 나오는 큰돈이 결정합니다.</p>
+      </details>
+      <details>
+        <summary>이직 면접은 운이 얼마여야 하나요?</summary>
+        <p>운 46 이상이면 +340만 원, 46 미만이면 +90만 원입니다. 운은 출발 조건에 따라 35~50에서 시작하고, 특성 '매주 로또 5천원'이면 +15가 붙습니다. 운 46 미만이면 같은 갈림길의 사이드 프로젝트(140 + 운×3)가 안전합니다. 운 50이면 +290만 원입니다.</p>
+      </details>
+      <details>
+        <summary>응급 찬스는 몇 번 쓸 수 있나요?</summary>
+        <p>한 판에 한 번입니다. 자산이 마이너스면 120만 원으로 정리되고, 아니면 100만 원이 더해지며 체력·멘탈이 최소 35까지 회복됩니다. 두 번째로 자산 0이나 체력·멘탈 0이 되면 그대로 F 결말입니다. 그래서 −70·−45 같은 큰 지출 선택지를 연달아 고르면 찬스를 먼저 써 버립니다.</p>
+      </details>
+      <details>
+        <summary>같은 발을 연달아 누르면 왜 손해인가요?</summary>
+        <p>같은 발을 연달아 누르면 한 번에 180m, 왼발·오른발을 번갈아 누르면 260m입니다. 10km를 채우려면 교대로 약 39번, 같은 발로는 56번가량 눌러야 합니다. 걷기 속도가 등급을 바꾸지는 않지만, 갈림길에 늦게 닿을수록 남은 판단 시간이 줄어듭니다.</p>
+      </details>
+  </section>
+
   <nav class="rel" aria-labelledby="rel-title">
     <h2 id="rel-title">함께 보면 좋은 글</h2>
     <ul>
@@ -299,7 +373,7 @@
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>bykosh 가이드 · 2026년 12월 3일 확인 · 게임 화면과 스크립트를 직접 확인해 작성했습니다. 페이지에는 Google AdSense 등 맞춤형 광고를 운영·도입할 수 있으며, 쿠키와 맞춤 광고 설정은 개인정보처리방침에서 확인할 수 있습니다.</p>
+    <p>bykosh 가이드 · 2026년 12월 3일 확인 · 게임 화면과 스크립트를 직접 확인해 작성했습니다. 페이지에는 Google AdSense 등 맞춤형 광고가 게재될 수 있으며, 쿠키와 맞춤 광고 설정은 개인정보처리방침에서 확인할 수 있습니다.</p>
   </footer>
 </main>
 </body>
