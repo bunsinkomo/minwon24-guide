@@ -244,6 +244,24 @@ def check_mobile(paths, widths=(375, 320)):
     return failures
 
 
+def check_deals_editorial():
+    """매일 12:00 쿠팡 핫딜 갱신본이 /deals/ 에디토리얼을 지웠는지 확인한다.
+    지워졌으면 tools/apply_deals_editorial.py 로 복원한 뒤 배포해야 한다."""
+    path = os.path.join(ROOT, "deals", "index.html")
+    if not os.path.exists(path):
+        return
+    html = open(path, encoding="utf-8").read()
+    missing = []
+    if "DEALS-EDITORIAL:START" not in html:
+        missing.append("에디토리얼 2섹션")
+    if "DEALS-EDITORIAL-FAQ:START" not in html:
+        missing.append("FAQ 2문항")
+    if missing:
+        problems["head"].append(
+            "deals/index.html: " + "·".join(missing) + " 누락 — python3 tools/apply_deals_editorial.py 로 복원 후 배포"
+        )
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true", help="사이트맵 URL을 실제로 요청해 HTTP 200 확인")
@@ -255,6 +273,7 @@ def main():
     locs = read_sitemap()
     check_links()
     check_head(locs)
+    check_deals_editorial()
     print(f"사이트맵 {len(locs)} URL · HTML {sum(1 for _ in walk_html())}개 검사")
 
     if args.live:
