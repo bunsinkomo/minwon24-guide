@@ -384,6 +384,11 @@ def apply_tools():
         html = html.replace(extra, "", 1)
         html = replace_once(html, r'<header class="site-head">.*?</header>',
                             bar("ko", "자취핫딜", extra=extra, stack=True))
+    else:
+        # 이미 심은 바도 새 메뉴로 갱신한다(2026-12-12: 메뉴에서 민원24를 뺀 뒤 deals 바가 옛 메뉴로 남던 문제).
+        em = re.search(r'<div class="bk-bar-extra">(.*?)</div>\s*(?=<nav class="bk-menu")', html, re.S)
+        extra = em.group(1) if em else ""
+        html = replace_marked(html, bar("ko", "자취핫딜", extra=extra, stack=bool(extra)))
     html = place_rel(html, rel(["calc", "roi", "minwon"]))
     commit(path, html)
 
@@ -416,14 +421,17 @@ def apply_korea_wh():
             inner_clean = re.sub(r'<a class="brand".*?</a>\s*', "", inner, count=1, flags=re.S)
             inner_clean = re.sub(r'<div class="langs".*?</div>\s*', "", inner_clean, count=1, flags=re.S)
             head_block = '  <header class="head head--local">' + inner_clean + "</header>"
+            # 줄 앞 들여쓰기는 새 블록의 들여쓰기로 대체한다(재적용마다 들여쓰기가 2칸씩 늘던 문제, 2026-12-12).
+            ls = html.rfind("\n", 0, hm.start()) + 1
+            lead = html[:ls] if not html[ls:hm.start()].strip() else html[:hm.start()]
             if BAR_START in html:
                 em = re.search(r'<div class="bk-bar-extra">(.*?)</div>\s*(?=<nav class="bk-menu")', html, re.S)
                 extra = em.group(1) if em else langs
-                html = html[:hm.start()] + "@@BKHEAD@@" + html[hm.end():]
+                html = lead + "@@BKHEAD@@" + html[hm.end():]
                 html = replace_marked(html, bar(lang, extra=extra, stack=bool(extra)))
                 html = html.replace("@@BKHEAD@@", head_block, 1)
             else:
-                html = html[:hm.start()] + bar(lang, extra=langs, stack=bool(langs)) + "\n" + head_block + html[hm.end():]
+                html = lead + bar(lang, extra=langs, stack=bool(langs)) + "\n" + head_block + html[hm.end():]
         else:
             tm = re.search(r'<div class="top[^"]*">\s*<div class="top-in">(.*?)</div>\s*</div>', html, re.S)
             if not tm:
