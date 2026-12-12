@@ -24,10 +24,11 @@ CHIP_END = "<!-- BK-CHIPS:END -->"
 # 사이트 공통 메뉴: bykosh.com 로고(홈) + 핵심 5개
 # 2026-12-12: AdSense '가치가 별로 없는 콘텐츠' 대응 — 메뉴 비중을 정보·가이드 중심으로
 # 바꾸고 소개(/about/)를 메뉴에 올렸다. 게임은 가이드 뒤로 내렸다.
+# 2026-12-12: 공통 메뉴에서 민원24 제거(홈·메뉴에서만 숨김). 페이지·사이트맵은 유지.
 NAV = {
-    "ko": [("생활도구", "/#tools"), ("민원24", "/minwon24/"), ("자취핫딜", "/deals/"), ("가이드", "/guides/"), ("게임", "/#games"), ("소개", "/about/")],
-    "en": [("Tools", "/#tools"), ("Minwon24", "/minwon24/"), ("Deals", "/deals/"), ("Guides", "/guides/"), ("Games", "/#games"), ("About", "/about/")],
-    "ja": [("ツール", "/#tools"), ("ミョンウォン24", "/minwon24/"), ("お買い得", "/deals/"), ("ガイド", "/guides/"), ("ゲーム", "/#games"), ("サイト紹介", "/about/")],
+    "ko": [("생활도구", "/#tools"), ("자취핫딜", "/deals/"), ("가이드", "/guides/"), ("게임", "/#games"), ("소개", "/about/")],
+    "en": [("Tools", "/#tools"), ("Deals", "/deals/"), ("Guides", "/guides/"), ("Games", "/#games"), ("About", "/about/")],
+    "ja": [("ツール", "/#tools"), ("お買い得", "/deals/"), ("ガイド", "/guides/"), ("ゲーム", "/#games"), ("サイト紹介", "/about/")],
 }
 NAV_ARIA = {"ko": "주요 메뉴", "en": "Main menu", "ja": "メインメニュー"}
 BRAND_ARIA = {"ko": "bykosh.com 홈", "en": "bykosh.com home", "ja": "bykosh.com ホーム"}
@@ -263,13 +264,13 @@ def apply_region_pages():
     for slug in REGION_SLUGS:
         path = f"{slug}/index.html"
         html = ensure_css(read(path), path)
-        html = apply_bar(html, r'<header class="site-header">.*?</header>', bar("ko", "민원24"))
+        html = apply_bar(html, r'<header class="site-header">.*?</header>', bar("ko"))
         html = place_rel(html, rel(["calc", "roi", "deals"]) + "\n" + cities(slug))
         commit(path, html)
 
     path = "minwon24/index.html"
     html = ensure_css(read(path), path)
-    html = apply_bar(html, r'<header class="site-header">.*?</header>', bar("ko", "민원24"))
+    html = apply_bar(html, r'<header class="site-header">.*?</header>', bar("ko"))
     html = place_rel(html, rel(["calc", "roi", "deals"]))
     commit(path, html)
 
