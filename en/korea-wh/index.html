@@ -41,7 +41,7 @@
       "inLanguage": "en",
       "description": "Cities, seasons, transport and a first-month budget for H-1 working holiday makers in Korea.",
       "isPartOf": {"@type": "WebSite", "@id": "https://bykosh.com/#website", "name": "bykosh", "url": "https://bykosh.com/"},
-      "dateModified": "2026-12-06"
+      "dateModified": "2026-12-12"
     },
     {
       "@type": "BreadcrumbList",
@@ -56,22 +56,66 @@
         {
           "@type": "Question",
           "name": "How much is the minimum wage in Korea in 2027?",
-          "acceptedAnswer": {"@type": "Answer", "text": "₩10,700 per hour from 1 January 2027, fixed by Ministry of Employment and Labor Notice No. 2026-60. On an H-1 visa the usual limit is 25 hours a week, which with 5 hours of weekly holiday pay is about ₩1,394,745 a month gross (30 paid hours × 4.345 weeks). The statutory 209-hour figure of ₩2,236,300 a month applies only to a 40-hour week — in practice Canadian nationals or another contract that allows 40 hours."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "₩10,700 per hour from 1 January 2027, fixed by Ministry of Employment and Labor Notice No. 2026-60. On an H-1 visa the usual limit is 25 hours a week, which with 5 hours of weekly holiday pay is about ₩1,394,745 a month gross (30 paid hours × 4.345 weeks). The statutory 209-hour figure of ₩2,236,300 a month applies only to a 40-hour week — in practice Canadian nationals or another contract that allows 40 hours."
+          }
         },
         {
           "@type": "Question",
           "name": "How many hours can I work on a working holiday visa in Korea?",
-          "acceptedAnswer": {"@type": "Answer", "text": "25 hours a week for most nationalities. Only Canadian nationals may work up to 40 hours a week (Youth Mobility Arrangement, 2024). The cap is on hours worked and does not include your paid weekly holiday."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "25 hours a week for most nationalities. Only Canadian nationals may work up to 40 hours a week (Youth Mobility Arrangement, 2024). The cap is on hours worked and does not include your paid weekly holiday."
+          }
         },
         {
           "@type": "Question",
           "name": "Can I get weekly holiday pay on a working holiday visa?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Yes. If you are scheduled for 15 hours or more a week and your workplace has five or more employees, you are entitled to paid weekly holiday allowance (juhyu su-dang) — 8 hours of pay for a 40-hour week, so 5 hours at the 25-hour H-1 cap, scaled down for shorter weeks."}
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If you are scheduled for 15 hours or more a week and your workplace has five or more employees, you are entitled to paid weekly holiday allowance (juhyu su-dang) — 8 hours of pay for a 40-hour week, so 5 hours at the 25-hour H-1 cap, scaled down for shorter weeks."
+          }
         },
         {
           "@type": "Question",
-          "name": "How much money do I need for my first month in Korea?",
-          "acceptedAnswer": {"@type": "Answer", "text": "Budget for a deposit plus the first month's rent, agency fees, a SIM, a transport card and about four weeks of food. In Seoul that is commonly ₩12–13 million up front (about US$9,000); a no-deposit goshiwon or sharehouse cuts that to roughly ₩1.5–2 million, Cheonan or Asan can sit under ₩5 million, and a guesthouse job in Jeju may include housing."}
+          "name": "How much money do I need for a working holiday in Korea?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two different numbers. To enter, you must show at least ₩3,000,000 for the first part of your stay plus a return ticket or funds to buy one — the visa floor, not a spending target. To land and live, budget for a deposit plus the first month's rent, agency fees, a SIM, a transport card and about four weeks of food: in Seoul that is commonly ₩12–13 million up front (about US$9,000); a no-deposit goshiwon or sharehouse cuts that to roughly ₩1.5–2 million, Cheonan or Asan can sit under ₩5 million, and a guesthouse job in Jeju may include housing. Rent is the item that decides the real total."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the cost of living in Korea on a working holiday?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single official figure. Budget from checkable parts: transport (Seoul base fare KRW 1,550 a ride), the Residence Card fee (KRW 35,000), and a written rent quote for your city and room type."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I support myself with part-time work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only partly. With the usual 25-hour weekly limit at the 2026 minimum wage (KRW 10,320/hour), gross pay is about KRW 1,118,000 a month before tax. Treat work as a top-up to savings, which is also how the H-1 is designed: holiday first, work second. The 2027 rate and the ceiling including weekly holiday pay are in the rules section above."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What do I do in my first week in Korea?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Get a T-money card, lock in an address with proof of residence, book your immigration appointment on HiKorea, and check your passport's exact work limits before job hunting. The checklist above walks through all five in order."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When must I register after arrival?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Within 90 days of entry if you stay more than 90 days. Registering in week 1 is not required, but booking the appointment in week 1 is the practical move."
+          }
         }
       ]
     }
@@ -279,6 +323,20 @@
   .steps li::before{content:counter(step);position:absolute;left:18px;top:16px;width:26px;height:26px;border-radius:9px;background:var(--brand-soft);color:var(--brand-deep);font-size:13px;font-weight:800;display:grid;place-items:center}
   .steps li b{color:var(--ink);font-weight:800}
 
+  /* checklist + faq */
+  .checklist{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+  .checklist li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 44px;font-size:14px;color:var(--ink2)}
+  .checklist li::before{content:"\2713";position:absolute;left:16px;top:13px;font-weight:800;color:var(--brand)}
+  .checklist li b{color:var(--ink);font-weight:800}
+  .faq{margin-top:44px}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin:0 0 9px;padding:0 18px}
+  .faq summary{display:flex;align-items:center;gap:9px;min-height:48px;padding:13px 0;font-size:14.5px;font-weight:700;cursor:pointer;letter-spacing:-.01em;list-style:none}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"Q";flex:none;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-deep);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+  .faq details[open] summary{border-bottom:1px solid var(--line);margin-bottom:12px}
+  .faq details p{margin:0 0 16px;font-size:14px;color:var(--ink2)}
+  .faq details a{color:var(--brand);font-weight:600}
+
   /* footer */
   .foot{margin-top:40px;padding:24px 4px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
   .foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:12px;font-weight:600}
@@ -352,6 +410,7 @@
       <a href="#transport">Transport</a>
       <a href="#budget">Budget</a>
       <a href="#arrival">Arrival</a>
+      <a href="#firstweek">First week</a>
       <a class="nav-cta" href="pay/">Pay calculator</a>
     </nav>
     </header>
@@ -710,6 +769,27 @@
         <p class="runline" id="b-run">After move-in, monthly living runs about <b>₩1,045,000</b> ≈ US$757/mo before transport: rent, utilities, and food. Add ₩62,000 to cap your Seoul transit with Modu Card, or ride with 20% refunds elsewhere.</p>
       </div>
     </div>
+
+    <h3 style="margin:34px 0 10px;font-size:20px;letter-spacing:-.02em">First-month cost: what you can actually budget</h3>
+    <p class="section-lead" style="margin:0 0 14px">Do not budget from a single "average cost of living" number. Your first month in Korea is mostly fixed, checkable items plus rent, and rent varies too much by city and room type to print as one figure here. Every row below is either an official figure or a stated assumption you can replace with your own quote.</p>
+    <div class="table-wrap">
+      <table>
+        <caption>First-month cost lines · checked 2026-12-12 · assumption-based where marked</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Seoul (assumption-based)</th><th scope="col">Smaller city e.g. Cheonan/Asan (assumption-based)</th><th scope="col">Basis</th></tr></thead>
+        <tbody>
+          <tr><td><b>Proof of funds you must show for H-1</b></td><td data-label="Seoul">KRW 3,000,000</td><td data-label="Cheonan/Asan">KRW 3,000,000</td><td data-label="Basis">Working Holiday Info Center general requirement</td></tr>
+          <tr><td><b>Residence Card fee</b></td><td data-label="Seoul">KRW 35,000</td><td data-label="Cheonan/Asan">KRW 35,000</td><td data-label="Basis">Jung-gu Seoul office guide, fee from 2025-01-01</td></tr>
+          <tr><td><b>Subway/bus, 40 rides</b></td><td data-label="Seoul">KRW 62,000</td><td data-label="Cheonan/Asan">Local fare differs (unverified)</td><td data-label="Basis">Seoul adult card base fare KRW 1,550 × 40</td></tr>
+          <tr><td><b>Subway/bus, 60 rides</b></td><td data-label="Seoul">KRW 93,000</td><td data-label="Cheonan/Asan">Local fare differs (unverified)</td><td data-label="Basis">KRW 1,550 × 60, within 10 km</td></tr>
+          <tr><td><b>Part-time ceiling at the 2026 minimum wage</b></td><td data-label="Seoul">about KRW 1,118,000/month</td><td data-label="Cheonan/Asan">Same nationwide</td><td data-label="Basis">25 h/week × KRW 10,320 (2026 minimum wage), before tax</td></tr>
+          <tr><td><b>Rent + deposit</b></td><td data-label="Seoul">Get a written quote (unverified)</td><td data-label="Cheonan/Asan">Get a written quote (unverified)</td><td data-label="Basis">Varies by room type; do not rely on averages</td></tr>
+          <tr><td><b>Food</b></td><td data-label="Seoul">Your own budget line</td><td data-label="Cheonan/Asan">Your own budget line</td><td data-label="Basis">No official single figure</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-lead" style="margin:0 0 12px">Two numbers matter most. First, the KRW 3,000,000 proof of funds is a visa requirement, not a spending target. Second, most H-1 holders may work up to 25 hours a week, so even at the 2026 minimum wage of KRW 10,320 an hour, part-time work alone is roughly KRW 1.12 million a month before tax and before any weekly-holiday pay. Plan your first month as if you earn nothing.</p>
+    <p class="section-lead" style="margin:0 0 12px">The table uses the 2026 minimum wage. The 2027 rate is KRW 10,700, and the H-1 ceiling including weekly holiday pay is KRW 1,394,745 a month gross — the rules are in <a href="#rules">2027 pay, and the rules that bite</a>.</p>
+    <p style="margin:0;font-size:11.5px;color:var(--muted);line-height:1.55">Sources (checked 2026-12-12): <a href="https://koreastarterkit.com/live/working-holiday-visa-korea-h1/" style="color:var(--brand)">Working Holiday Info Center requirements</a> · <a href="https://www.junggu.seoul.kr/english/content.do?cmsid=14873" style="color:var(--brand)">Jung-gu Seoul Office, alien registration</a> · <a href="https://english.visitseoul.net/seoul-transportation" style="color:var(--brand)">Visit Seoul transportation</a> · <a href="https://labor.moel.go.kr/minwonSysInfo/minwagesys.do" style="color:var(--brand)">Ministry of Employment and Labor, 2026 minimum wage</a></p>
   </section>
 
   <a class="bk-buybar" href="https://lgpks.gumroad.com/l/korea-working-holiday-2027?utm_source=bykosh&amp;utm_medium=kwhhub" target="_blank" rel="noopener noreferrer sponsored">
@@ -810,6 +890,62 @@
     </ol>
     <p class="section-lead" style="margin-top:16px">After <b>six months</b>, if your employer has not enrolled you as a workplace-insured employee, you move onto <b>regional health insurance</b> (지역가입자) and pay the premium yourself — budget for it from month seven.</p>
     <p class="section-lead">Everything else — certificates, local office visits, translations — is walked through in the <a href="https://bykosh.com/minwon24/">bykosh government services hub</a>.</p>
+  </section>
+
+  <!-- FIRST WEEK -->
+  <section class="section" id="firstweek">
+    <div class="head-row">
+      <h2>Your first week in Korea: checklist</h2>
+      <p>Five things, in order</p>
+    </div>
+    <p class="section-lead">The first week decides whether the first month stays cheap. None of these needs Korean, and each one costs less done early.</p>
+    <ul class="checklist">
+      <li><b>Day 1–2: Get connected and mobile.</b> Buy a T-money card at the airport, a station machine or a convenience store, and top it up. In Seoul an adult ride is KRW 1,550 by card for the first 10 km, versus KRW 1,650 for a single-journey ticket.</li>
+      <li><b>Day 1–3: Secure an address you can prove.</b> You will need proof of where you live (for example a rental contract or dormitory/gosiwon confirmation) for residence registration. Keep the document; a screenshot of a booking may not be enough (unverified per office).</li>
+      <li><b>Within week 1: Book your immigration visit.</b> If you stay more than 90 days you must register within 90 days of entry and get a Residence Card. Book through HiKorea early; Seoul slots fill fast. Bring your passport, application form, one 3.5×4.5 cm photo, proof of residence and the fee.</li>
+      <li><b>Week 1: Keep your insurance and funds documents reachable.</b> H-1 applicants show at least KRW 3,000,000 and insurance covering at least KRW 40,000,000 in the general document list. Conditions differ by nationality, so your embassy or consulate has the final word.</li>
+      <li><b>Before any job: check the work limits for your passport.</b> The usual limit is 25 hours a week and some jobs are off limits; the length of one job also varies by country. Confirm before you sign anything.</li>
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="head-row">
+      <h2>Questions before you book the flight</h2>
+      <p>Visa floor, first month, first week</p>
+    </div>
+    <details>
+      <summary>How much is the minimum wage in Korea in 2027?</summary>
+      <p>₩10,700 per hour from 1 January 2027, fixed by Ministry of Employment and Labor Notice No. 2026-60. On an H-1 visa the usual limit is 25 hours a week, which with 5 hours of weekly holiday pay is about ₩1,394,745 a month gross (30 paid hours × 4.345 weeks). The statutory 209-hour figure of ₩2,236,300 a month applies only to a 40-hour week — in practice Canadian nationals or another contract that allows 40 hours.</p>
+    </details>
+    <details>
+      <summary>How many hours can I work on a working holiday visa in Korea?</summary>
+      <p>25 hours a week for most nationalities. Only Canadian nationals may work up to 40 hours a week (Youth Mobility Arrangement, 2024). The cap is on hours worked and does not include your paid weekly holiday.</p>
+    </details>
+    <details>
+      <summary>Can I get weekly holiday pay on a working holiday visa?</summary>
+      <p>Yes. If you are scheduled for 15 hours or more a week and your workplace has five or more employees, you are entitled to paid weekly holiday allowance (juhyu su-dang) — 8 hours of pay for a 40-hour week, so 5 hours at the 25-hour H-1 cap, scaled down for shorter weeks.</p>
+    </details>
+    <details>
+      <summary>How much money do I need for a working holiday in Korea?</summary>
+      <p>Two different numbers. To enter, you must show at least ₩3,000,000 for the first part of your stay plus a return ticket or funds to buy one — the visa floor, not a spending target. To land and live, budget for a deposit plus the first month's rent, agency fees, a SIM, a transport card and about four weeks of food: in Seoul that is commonly ₩12–13 million up front (about US$9,000); a no-deposit goshiwon or sharehouse cuts that to roughly ₩1.5–2 million, Cheonan or Asan can sit under ₩5 million, and a guesthouse job in Jeju may include housing. Rent is the item that decides the real total.</p>
+    </details>
+    <details>
+      <summary>What is the cost of living in Korea on a working holiday?</summary>
+      <p>There is no single official figure. Budget from checkable parts: transport (Seoul base fare KRW 1,550 a ride), the Residence Card fee (KRW 35,000), and a written rent quote for your city and room type.</p>
+    </details>
+    <details>
+      <summary>Can I support myself with part-time work?</summary>
+      <p>Only partly. With the usual 25-hour weekly limit at the 2026 minimum wage (KRW 10,320/hour), gross pay is about KRW 1,118,000 a month before tax. Treat work as a top-up to savings, which is also how the H-1 is designed: holiday first, work second. The 2027 rate and the ceiling including weekly holiday pay are in the rules section above.</p>
+    </details>
+    <details>
+      <summary>What do I do in my first week in Korea?</summary>
+      <p>Get a T-money card, lock in an address with proof of residence, book your immigration appointment on HiKorea, and check your passport's exact work limits before job hunting. The checklist above walks through all five in order.</p>
+    </details>
+    <details>
+      <summary>When must I register after arrival?</summary>
+      <p>Within 90 days of entry if you stay more than 90 days. Registering in week 1 is not required, but booking the appointment in week 1 is the practical move.</p>
+    </details>
   </section>
 
   <!-- KIT -->
