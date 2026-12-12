@@ -37,6 +37,7 @@ PAGES = (
        ("/life-roi/", "0.8", "weekly"),
        ("/guides/", "0.8", "weekly"),
        ("/guides/juhyu-guide.html", "0.8", "monthly"),
+       ("/guides/minwon24-night-guide.html", "0.8", "monthly"),
        ("/about/", "0.6", "monthly"),
        ("/contact/", "0.5", "yearly"),
        ("/privacy.html", "0.3", "yearly"),

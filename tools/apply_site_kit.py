@@ -303,6 +303,7 @@ def apply_guides():
         "guides/juhyu-guide.html": ["calc", "roi", "deals"],
         "guides/night-strategy.html": ["night", "cvs", "terrasim"],
         "guides/island-survival-guide.html": ["island", "night", "survive"],
+        "guides/minwon24-night-guide.html": ["minwon", "calc", "deals"],
     }
     for path, keys in pages.items():
         html = ensure_css(read(path), path)
@@ -312,11 +313,14 @@ def apply_guides():
 
 
 def remove_marked(html):
+    """마커 블록을 지우되, 앞뒤 빈 줄을 하나로 정리해 여러 번 돌려도 결과가 같게 한다."""
     if BAR_START not in html:
         return html
     a = html.index(BAR_START)
     b = html.index(BAR_END, a) + len(BAR_END)
-    return html[:a] + html[b:]
+    head = html[:a].rstrip("\n")
+    tail = html[b:].lstrip("\n")
+    return head + "\n\n" + tail
 
 
 def apply_docs():
@@ -490,7 +494,8 @@ def apply_games():
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
     "juhyu-calculator/index.html", "ai-office/index.html", "guides/index.html", "guides/juhyu-guide.html",
-    "guides/night-strategy.html", "guides/island-survival-guide.html", "notevy/index.html",
+    "guides/night-strategy.html", "guides/island-survival-guide.html",
+    "guides/minwon24-night-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
     "night/index.html", "cvs/index.html", "2126/index.html", "terrasim/index.html",
     "lab/survive-12s/index.html", "korea-life/index.html",
