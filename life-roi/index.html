@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>라이프 ROI 계산기 | 실질 시급·자취 정산·시간 vs 돈 손익</title>
+<meta name="description" content="시급 10,320원이 통장에 남는 돈은 왜 7,255원일까요. 왕복 90분 출퇴근, 하루 8,000원 교통·식비, 3.3% 원천징수까지 반영한 실질 시급 계산기, 자취·원룸 고정비 정산기, 직접 처리와 대행의 손익 비교기를 한 페이지에 담았습니다. 2026·2027 최저임금 기준표와 계산 예시 포함.">
+<meta name="keywords" content="실질 시급 계산기, 라이프 ROI, 시간 가치 계산, 출퇴근 시간 기회비용, 자취 생활비 정산, 원룸 고정비, 대행 손익 비교, 2026 최저임금, 2027 최저임금, 주휴수당, 야간수당, 3.3% 원천징수, 4대보험 실수령액, 생활비 계산">
+<meta name="author" content="bykosh">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bykosh.com/life-roi/">
+<meta name="theme-color" content="#4338CA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="라이프 ROI 계산기 | 실질 시급·자취 정산·시간 vs 돈 손익">
+<meta property="og:description" content="명목 시급과 실질 시급은 30% 다릅니다. 출퇴근 시간·교통·식비·세금을 넣어 내 시간의 실제 값을 계산하고, 자취 고정비와 대행 손익까지 한 번에 비교하세요.">
+<meta property="og:url" content="https://bykosh.com/life-roi/">
+<meta property="og:image" content="https://bykosh.com/assets/og-life-roi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="라이프 ROI 계산기 — 실질 시급·자취 정산·시간 vs 돈 손익">
+<meta name="twitter:image" content="https://bykosh.com/assets/og-life-roi.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="라이프 ROI 계산기 | 실질 시급·자취 정산">
+<meta name="twitter:description" content="시급 10,320원이 실제로는 7,255원이 되는 이유. 출퇴근·세금·생활비까지 넣은 실질 시급을 3초에 계산합니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234338CA'/%3E%3Ctext x='50' y='72' font-size='58' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%E2%9A%96%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#4338CA; --brand-d:#3730A3; --brand-deep:#312E81; --brand-soft:#EEF0FF;
+  --bg:#F2F4F6; --card:#FFFFFF;
+  --ink:#191F28; --ink2:#333D4B; --gray:#5C6673; --gray2:#59636F; --line:#E5E8EB;
+  --green:#007A4B; --green-soft:#E5F8F0;
+  --red:#C62F3C; --amber:#B45309; --amber-soft:#FFF6E5;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(23,23,23,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:16px; line-height:1.6; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
+.skip:focus{left:0}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(242,244,246,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.04)}
+.top-in{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:16px;letter-spacing:-.03em;flex:none;min-height:44px}
+.brand .bk{width:28px;height:28px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800}
+.top nav{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 8px;font-size:12.5px;font-weight:700;color:var(--ink2);text-decoration:none;border-radius:8px}
+.top nav a:hover{background:#fff;color:var(--brand-d)}
+.top nav a[aria-current]{color:var(--brand-d)}
+
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gray);padding:6px 2px 0}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);text-decoration:none;font-weight:700}
+.crumb a:hover{color:var(--brand-d)}
+
+/* hero */
+.hero{padding:18px 2px 6px}
+.hero .eyebrow{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.01em;margin:0 0 8px}
+.hero h1{margin:0 0 12px;font-size:clamp(25px,7.4vw,32px);line-height:1.3;letter-spacing:-.045em;font-weight:800}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.68}
+.hero p b{color:var(--ink);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border-radius:999px;padding:7px 11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+
+/* tabs */
+.calcwrap{margin-top:18px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#E6E9ED;border-radius:16px;padding:4px;margin-bottom:12px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;border:0;border-radius:12px;background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;padding:6px 2px;transition:background .15s,color .15s,box-shadow .15s}
+.tab .tnum{font-size:10.5px;font-weight:800;color:var(--gray2);letter-spacing:.04em}
+.tab[aria-selected="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(16,24,40,.1)}
+.tab[aria-selected="true"] .tnum{color:var(--brand)}
+.tab:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* card */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:12px}
+.card-t{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:15.5px;font-weight:800;letter-spacing:-.03em}
+.card-t .dot{width:5px;height:15px;border-radius:3px;background:var(--brand);flex:none}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:6px}
+.label .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+.hint{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.5}
+.inputbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 12px;transition:border-color .15s,background .15s}
+.inputbox:focus-within{border-color:var(--brand);background:#fff}
+.inputbox input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:inherit;font-size:17px;font-weight:700;color:var(--ink);padding:13px 0;text-align:right;letter-spacing:-.02em}
+.inputbox input::-webkit-outer-spin-button,.inputbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inputbox input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.inputbox .unit{font-size:13.5px;font-weight:700;color:var(--gray);margin-left:6px;flex:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row>div{min-width:0}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.row3>div{min-width:0}
+.seg{display:flex;background:#F2F4F6;border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:13px;font-weight:700;min-height:44px;padding:8px 4px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap;letter-spacing:-.02em}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.seg.compact button{font-size:12.5px}
+.chips-fill{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{border:0;background:var(--brand-soft);color:var(--brand-d);font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;transition:.15s}
+.chip:hover{background:#E0E3FF}
+.btn-calc{width:100%;margin-top:4px;border:0;border-radius:16px;background:var(--brand);color:#fff;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;padding:16px;cursor:pointer;transition:.15s;box-shadow:0 6px 16px rgba(67,56,202,.26);min-height:52px}
+.btn-calc:hover{background:var(--brand-d)}
+.btn-calc:active{transform:translateY(1px)}
+.calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
+.panel[hidden]{display:none}
+#panel-wage[data-mode="hour"] .day-only{display:none}
+#panel-wage[data-mode="day"] .hour-only{display:none}
+
+/* receipt */
+.receipt{background:linear-gradient(160deg,#4F46E5 0%,#4338CA 58%,#3730A3 100%);color:#fff;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(49,46,129,.24);scroll-margin-top:70px}
+.receipt .rbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.receipt .rb{font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.14);color:#fff}
+.receipt .rb.soft{background:rgba(255,255,255,.1);color:#fff}
+.receipt .rt{font-size:13px;font-weight:700;color:#D9D6FF;letter-spacing:-.01em}
+.receipt .big{font-size:clamp(32px,9.4vw,44px);font-weight:800;letter-spacing:-.05em;line-height:1.12;margin:4px 0 4px;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.receipt .big .won-unit{font-size:19px;font-weight:700;color:#E4E1FF}
+.receipt .big .verdict{font-size:clamp(18px,5.2vw,23px);line-height:1.35;letter-spacing:-.04em;display:block;width:100%}
+.receipt .rsub{font-size:12.5px;color:#DCD9FF;font-weight:600;line-height:1.55}
+.receipt .rsub b{color:#fff;font-weight:800}
+.receipt .bar{margin-top:14px;height:9px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.receipt .bar i{display:block;height:100%;width:70%;border-radius:99px;background:#C7F0D8;transition:width .25s ease}
+.receipt .barlabel{display:block;margin-top:6px;font-size:11px;font-weight:700;color:#DCD9FF}
+.receipt .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.22)}
+.receipt .rgrid div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.receipt .rgrid .k{font-size:11px;color:#D3CFFF;font-weight:700}
+.receipt .rgrid .v{font-size:14.5px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.receipt .rgrid .v.minus{color:#FFD9DC}
+
+/* rows */
+.rows{border-top:1px solid var(--line)}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rowline:last-child{border-bottom:0}
+.rowline .k{font-size:13.5px;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.rowline .k .tag{font-size:10.5px;font-weight:800;color:var(--gray2);background:#F2F4F6;border-radius:5px;padding:2px 6px}
+.rowline .v{font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.rowline.total{background:#FAFBFC;margin:0 -18px;padding:13px 18px;border-bottom:0}
+.rowline.total .k{color:var(--ink);font-weight:800}
+.rowline.total .v{font-size:16.5px;color:var(--brand-d)}
+.rowline .v.minus{color:var(--red)}
+.rowline .v.good{color:var(--green)}
+.rowline .v.warn{color:var(--amber)}
+.rowline .v.bad{color:var(--red)}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mini div{background:#F7F8FA;border-radius:12px;padding:10px 12px;min-width:0}
+.mini .k{display:block;font-size:11px;color:var(--gray2);font-weight:700;margin-bottom:2px}
+.mini .v{font-size:14.5px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.formula{font-size:12px;color:var(--gray);background:#F7F8FA;border-radius:10px;padding:10px 12px;margin-top:12px;line-height:1.65;word-break:break-all}
+.formula b{color:var(--ink2);font-weight:700}
+.note-sm{font-size:12px;color:var(--gray);margin:10px 0 0;line-height:1.6}
+#wHint:empty{display:none}
+#wHint{font-size:12px;color:var(--brand-d);font-weight:700;background:var(--brand-soft);border-radius:10px;padding:9px 12px;margin-top:10px;line-height:1.55}
+.flash{animation:flash .8s ease}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(67,56,202,.4)}100%{box-shadow:0 0 0 16px rgba(67,56,202,0)}}
+.bars{margin:14px 0 0}
+.bars .track{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#EEF0F3}
+.bars .track i{display:block;height:100%}
+.bars .fixed{background:#4338CA}
+.bars .var{background:#9EA7F5}
+.bars .legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.bars .legend i{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:4px;vertical-align:-1px}
+
+/* sections */
+.sec{margin:34px 0 0}
+.sec h2{font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.sec .sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.sec h3{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:18px 0 8px}
+.info{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.info>p{margin:0 0 10px;font-size:14px;line-height:1.75;color:var(--ink2)}
+.info>p:last-child{margin-bottom:0}
+.info b{color:var(--ink);font-weight:800}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.list li{position:relative;padding:12px 14px 12px 40px;background:#F7F8FA;border-radius:14px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.list li::before{content:attr(data-n);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.list li b{color:var(--ink);font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid2 .cell{background:#F7F8FA;border-radius:14px;padding:13px 14px}
+.grid2 .cell h4{margin:0 0 4px;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.grid2 .cell p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.tblwrap{margin:0 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+caption{caption-side:top;padding:12px 14px 2px;text-align:left;font-size:12px;color:var(--gray);font-weight:700}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#F7F8FA;font-size:11.5px;font-weight:800;color:var(--gray2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr.hi td{background:#F5F4FF;font-weight:800}
+tbody a{color:var(--brand-d);text-decoration:none;font-weight:700}
+.note{font-size:12.5px;color:var(--gray);background:#F7F8FA;border-radius:12px;padding:12px 14px;margin:0 0 10px;line-height:1.65}
+.note b{color:var(--ink2)}
+.faq details{background:#fff;border-radius:14px;box-shadow:var(--shadow);margin:0 0 8px;padding:0 16px}
+.faq summary{display:flex;align-items:center;min-height:52px;padding:12px 0;font-size:14.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;list-style:none;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";flex:none;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.faq details[open] summary{border-bottom:1px solid var(--line)}
+.faq .a{padding:12px 0 14px 28px;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.faq .a b{color:var(--ink);font-weight:800}
+
+/* tool links */
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool-card{display:flex;flex-direction:column;gap:4px;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:14px;text-decoration:none;color:var(--ink);transition:.15s;border:1.5px solid transparent}
+.tool-card:hover{border-color:#C7CBFF;transform:translateY(-1px)}
+.tool-card .kind{font-size:11px;font-weight:800;color:var(--brand);letter-spacing:.01em}
+.tool-card strong{font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.tool-card span:last-child{font-size:12px;color:var(--gray);line-height:1.5}
+.tool-card .go{margin-top:6px;font-size:12px;font-weight:800;color:var(--brand-d)}
+
+/* footer */
+footer{margin-top:34px;padding:20px 2px 0;border-top:1px solid var(--line);font-size:12px;color:var(--gray);line-height:1.75}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+footer .fl a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none;font-weight:700;font-size:12.5px}
+footer .fl a:hover{color:var(--brand-d)}
+footer p{margin:0 0 8px}
+@media (max-width:400px){
+  .row3{grid-template-columns:1fr}
+  .mini{grid-template-columns:1fr}
+  .grid2,.tools-grid{grid-template-columns:1fr}
+  .top nav a{padding:4px 6px;font-size:12px}
+  .tab{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script defer src="/ga.js"></script>
+</head>
+<body>
+<a class="skip" href="#calculators">계산기로 바로 가기</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><span class="bk" aria-hidden="true">K</span>bykosh</a>
+    <nav aria-label="사이트 메뉴">
+      <a href="/">허브</a>
+      <a href="/guides/">가이드</a>
+      <a href="/juhyu-calculator/">급여 계산기</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <nav class="crumb" aria-label="위치">
+    <a href="/">bykosh</a><span aria-hidden="true">›</span><span>라이프 ROI 계산기</span>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">라이프 ROI · 시간과 돈의 손익</p>
+    <h1>시급 10,320원,<br>손에 남는 건 7,255원입니다</h1>
+    <p>명목 시급은 계약서에 적힌 숫자이고, <b>실질 시급</b>은 내 시간과 돈을 모두 넣고 남은 숫자입니다. 왕복 90분 출퇴근, 하루 8,000원 교통·식비, 3.3% 원천징수까지 반영하면 시급은 <b>약 30%</b> 줄어듭니다. 세 가지 계산기로 내 숫자를 확인하세요.</p>
+    <div class="chips">
+      <span>출퇴근 시간 포함</span>
+      <span>세후·비용 차감</span>
+      <span>2026 최저임금 10,320원</span>
+      <span>2027 10,700원</span>
+    </div>
+  </section>
+
+  <section class="calcwrap" id="calculators" aria-label="라이프 ROI 계산기 3종">
+    <div class="tabs" role="tablist" aria-label="계산기 선택">
+      <button class="tab" role="tab" id="tab-wage" data-tab="wage" aria-selected="true" aria-controls="panel-wage" tabindex="0"><span class="tnum">01</span>실질 시급</button>
+      <button class="tab" role="tab" id="tab-home" data-tab="home" aria-selected="false" aria-controls="panel-home" tabindex="-1"><span class="tnum">02</span>자취 정산</button>
+      <button class="tab" role="tab" id="tab-swap" data-tab="swap" aria-selected="false" aria-controls="panel-swap" tabindex="-1"><span class="tnum">03</span>시간 vs 돈</button>
+    </div>
+
+    <div id="results" data-tab="wage">
+
+      <!-- ── 계산기 1 ── -->
+      <div class="panel" id="panel-wage" role="tabpanel" aria-labelledby="tab-wage" data-mode="hour">
+        <div class="card">
+          <h2 class="card-t"><span class="dot"></span>내 조건 넣기</h2>
+
+          <div class="field">
+            <div class="label">입력 방식</div>
+            <div class="seg compact" role="group" aria-label="입력 방식">
+              <button type="button" data-wage-mode="hour" aria-pressed="true">시급으로</button>
+              <button type="button" data-wage-mode="day" aria-pressed="false">일당으로</button>
+            </div>
+          </div>
+
+          <div class="field hour-only">
+            <label class="label" for="wHourly">세전 시급</label>
+            <div class="inputbox">
+              <input id="wHourly" type="number" inputmode="numeric" min="0" step="10" value="10320">
+              <span class="unit">원</span>
+            </div>
+            <div class="chips-fill">
+              <button type="button" class="chip" data-fill-wage="10320">2026 최저 10,320원</button>
+              <button type="button" class="chip" data-fill-wage="10700">2027 최저 10,700원</button>
+            </div>
+          </div>
+
+          <div class="field day-only">
+            <label class="label" for="wDaily">세전 일당</label>
+            <div class="inputbox">
+              <input id="wDaily" type="number" inputmode="numeric" min="0" step="1000" value="82400">
+              <span class="unit">원</span>
+            </div>
+            <div class="hint">일당 ÷ 하루 근무시간으로 시급을 구해 계산합니다.</div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label class="label" for="wDayHours">하루 근무</label>
+              <div class="inputbox">
+                <input id="wDayHours" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="4">
+                <span class="unit">시간</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="wDays">주 근무일</label>
+              <div class="inputbox">
+                <input id="wDays" type="number" inputmode="numeric" min="0" max="7" step="1" value="5">
+                <span class="unit">일</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="wNight">야간 근무시간 <span class="opt">주 단위 · 선택</span></label>
+            <div class="inputbox">
+              <input id="wNight" type="number" inputmode="decimal" min="0" step="0.5" value="0">
+              <span class="unit">시간/주</span>
+            </div>
+            <div class="hint">22시~06시에 실제로 일한 시간의 주 합계입니다. 5인 이상 사업장이면 시급의 0.5배를 더 줍니다(1.5배).</div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label class="label" for="wCommute">왕복 출퇴근</label>
+              <div class="inputbox">
+                <input id="wCommute" type="number" inputmode="numeric" min="0" step="5" value="90">
+                <span class="unit">분</span>
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="wTransport">교통비 <span class="opt">왕복</span></label>
+              <div class="inputbox">
+                <input id="wTransport" type="number" inputmode="numeric" min="0" step="100" value="3000">
+                <span class="unit">원/일</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="label" for="wMeal">근무일 식비·커피 <span class="opt">선택</span></label>
+            <div class="inputbox">
+              <input id="wMeal" type="number" inputmode="numeric" min="0" step="500" value="5000">
+              <span class="unit">원/일</span>
+            </div>
+            <div class="hint">집에서 싸 간 날은 빼고, 회사 근처에서 실제로 쓰는 금액만 넣으세요.</div>
+          </div>
+
+          <div class="field">
+            <div class="label">공제 방식</div>
+            <div class="seg compact" role="group" aria-label="공제 방식">
+              <button type="button" data-deduct="none" aria-pressed="false">공제 없음</button>
+              <button type="button" data-deduct="tax33" aria-pressed="true">3.3%</button>
+              <button type="button" data-deduct="ins4" aria-pressed="false">4대보험</button>
+            </div>
+            <div class="hint">급여명세서에 찍힌 방식 그대로 고르세요. 4대보험은 2026년 근로자 부담 9.7174%(2027년 9.9947%)로 계산합니다.</div>
+          </div>
+
+          <button type="button" class="btn-calc" data-calc="res-wage">내 실질 시급 계산하기</button>
+          <p class="calc-note">입력하면 바로 다시 계산됩니다. 결과는 추정치입니다.</p>
+        </div>
+
+        <div class="receipt" id="res-wage">
+          <div class="rbadges"><span class="rb">실질 시급</span><span class="rb soft">출퇴근·비용 반영</span></div>
+          <div class="rt">내 시간 1시간의 실제 값</div>
+          <div class="big num"><span id="wReal">7,255</span><span class="won-unit">원</span></div>
+          <div class="rsub" id="wRealSub">명목 시급 <b class="num">10,320원</b>보다 <b class="num">3,065원</b> 적습니다 · <span class="num">29.7%</span> 차이</div>
+          <div class="bar" role="img" aria-label="명목 시급 대비 실질 시급 비율"><i id="wBar" style="width:70.3%"></i></div>
+          <span class="barlabel" id="wBarLabel">명목 100% 중 실질 70%</span>
+          <div class="rgrid">
+            <div><span class="k">월 순수익</span><span class="v" id="wLeft">866,856원</span></div>
+            <div><span class="k">월 세후 수입</span><span class="v" id="wNet">1,040,656원</span></div>
+            <div><span class="k">월 출퇴근·식비</span><span class="v minus" id="wSpend">−173,800원</span></div>
+            <div><span class="k">월 총투입 시간</span><span class="v" id="wHours">119.5시간</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-t"><span class="dot"></span>월급이 만들어지는 순서</h2>
+          <div class="rows">
+            <div class="rowline"><span class="k">주 근무시간</span><span class="v num" id="wWeekHours">20.0시간</span></div>
+            <div class="rowline"><span class="k">주휴 인정시간 <span class="tag">주 15시간 이상</span></span><span class="v num" id="wHolidayHours">4.0시간</span></div>
+            <div class="rowline"><span class="k">주휴수당 <span class="tag">주급 기준</span></span><span class="v num" id="wHoliday">41,280원</span></div>
+            <div class="rowline"><span class="k">야간가산 <span class="tag">0.5배</span></span><span class="v num" id="wNightPay">0원</span></div>
+            <div class="rowline"><span class="k">월 세전 급여 <span class="tag">×4.345주</span></span><span class="v num" id="wGross">1,076,170원</span></div>
+            <div class="rowline"><span class="k">공제 <span class="tag" id="wDeductName">3.3% 원천징수</span></span><span class="v minus num" id="wDeduct">−35,514원</span></div>
+            <div class="rowline"><span class="k">월 출퇴근·식비 지출</span><span class="v minus num" id="wSpend2">−173,800원</span></div>
+            <div class="rowline total"><span class="k">월 순수익</span><span class="v num" id="wLeft2">866,856원</span></div>
+          </div>
+          <div class="formula">실질 시급 = (세후 월 수입 − 월 출퇴근·식비) ÷ (월 근무시간 + 월 출퇴근 시간)<br>월 환산은 <b>주급 × 4.345주</b>(365÷7÷12)입니다. 원 단위 반올림 때문에 1~2원 차이가 날 수 있습니다.</div>
+          <p id="wHint">주 20.0시간 · 주휴 인정 4.0시간이 반영됐습니다.</p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-t"><span class="dot"></span>출퇴근이 가져간 몫</h2>
+          <div class="rows">
+            <div class="rowline"><span class="k">월 출퇴근 시간</span><span class="v num" id="wCommuteHours">32.6시간</span></div>
+            <div class="rowline"><span class="k">그 시간의 기회비용 <span class="tag">명목 시급 기준</span></span><span class="v num" id="wCommuteCost">336,303원</span></div>
+            <div class="rowline"><span class="k">출퇴근이 0분이면 실질 시급</span><span class="v good num" id="wNoCommute">9,975원</span></div>
+          </div>
+          <p class="note-sm">월 출퇴근 시간은 <b>하루 왕복 시간 × 월 근무일수</b>입니다. 기회비용은 그 시간에 명목 시급을 곱한 값으로, 실제로 지급되는 돈은 아닙니다.</p>
+        </div>
+      </div>
+
+      <!-- ── 계산기 2 ── -->
+      <div class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" hidden>
+        <div class="card">
+          <h2 class="card-t"><span class="dot"></span>한 달 주거비 넣기</h2>
+          <div class="row">
+            <div class="field">
+              <label class="label" for="hRent">월세</label>
+              <div class="inputbox"><input id="hRent" type="number" inputmode="numeric" min="0" step="10000" value="450000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label class="label" for="hMaint">관리비</label>
+              <div class="inputbox"><input id="hMaint" type="number" inputmode="numeric" min="0" step="5000" value="70000"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label class="label" for="hElec">전기</label>
+              <div class="inputbox"><input id="hElec" type="number" inputmode="numeric" min="0" step="1000" value="35000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label class="label" for="hGas">가스</label>
+              <div class="inputbox"><input id="hGas" type="number" inputmode="numeric" min="0" step="1000" value="45000"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label class="label" for="hWater">수도</label>
+              <div class="inputbox"><input id="hWater" type="number" inputmode="numeric" min="0" step="1000" value="8000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label class="label" for="hNet">인터넷 <span class="opt">선택</span></label>
+              <div class="inputbox"><input id="hNet" type="number" inputmode="numeric" min="0" step="1000" value="22000"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label class="label" for="hPeople">함께 사는 인원 <span class="opt">나 포함</span></label>
+              <div class="inputbox"><input id="hPeople" type="number" inputmode="numeric" min="1" max="20" step="1" value="1"><span class="unit">명</span></div>
+            </div>
+            <div class="field">
+              <label class="label" for="hShare">내 부담 비율</label>
+              <div class="inputbox"><input id="hShare" type="number" inputmode="numeric" min="0" max="100" step="5" value="100"><span class="unit">%</span></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label class="label" for="hStay">한 달 체류일수</label>
+              <div class="inputbox"><input id="hStay" type="number" inputmode="numeric" min="1" max="31" step="1" value="30"><span class="unit">일</span></div>
+            </div>
+            <div class="field">
+              <label class="label" for="hIncome">월 소득(세후) <span class="opt">선택</span></label>
+              <div class="inputbox"><input id="hIncome" type="number" inputmode="numeric" min="0" step="100000" value="0"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <div class="hint">관리비에 포함된 항목은 0원으로 두세요. 두 번 넣으면 총액이 부풀려집니다. 2인 이상이면 모든 항목을 <b>가구 전체 금액</b>으로 넣고 부담 비율을 50%처럼 조정합니다.</div>
+          <button type="button" class="btn-calc" data-calc="res-home">내 거주 비용 계산하기</button>
+          <p class="calc-note">전기·가스는 사용량에 따라 달라지므로 지난달 고지서 금액을 넣는 편이 정확합니다.</p>
+        </div>
+
+        <div class="receipt" id="res-home">
+          <div class="rbadges"><span class="rb">하루 거주 비용</span><span class="rb soft">내 부담 100%</span></div>
+          <div class="rt">내가 사는 하루의 값</div>
+          <div class="big num"><span id="hPerDayBig">21,000</span><span class="won-unit">원</span></div>
+          <div class="rsub" id="hPerDaySub">월 <b class="num">630,000원</b> · 연 <b class="num">7,560,000원</b> · 체류 30일 · 내 부담 100%</div>
+          <div class="rgrid">
+            <div><span class="k">내 월 주거비</span><span class="v" id="hMy">630,000원</span></div>
+            <div><span class="k" id="hPerPersonLabel">1인당 (1명)</span><span class="v" id="hPerPerson">630,000원</span></div>
+            <div><span class="k">고정비 비중</span><span class="v" id="hFixedBig">86.0%</span></div>
+            <div><span class="k">가구 전체</span><span class="v" id="hTotal">630,000원</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-t"><span class="dot"></span>고정비와 사용량 비중</h2>
+          <div class="rows">
+            <div class="rowline"><span class="k">고정비 <span class="tag">월세·관리비·인터넷</span></span><span class="v num" id="hFixed">542,000원 · 86%</span></div>
+            <div class="rowline"><span class="k">사용량비 <span class="tag">전기·가스·수도</span></span><span class="v num" id="hVar">88,000원 · 14%</span></div>
+            <div class="rowline"><span class="k">주거비 부담률 <span class="tag">세후 소득 대비</span></span><span class="v" id="hBurden">—</span></div>
+          </div>
+          <div class="bars">
+            <div class="track"><i class="fixed" id="hBarFixed" style="width:86%"></i><i class="var" id="hBarVar" style="width:14%"></i></div>
+            <div class="legend"><span><i class="fixed"></i>고정비</span><span><i class="var"></i>사용량비</span></div>
+          </div>
+          <p class="note-sm" id="hBurdenNote">월 소득(세후)을 넣으면 주거비 부담률이 나옵니다. 흔히 말하는 30% 선과 비교해 보세요.</p>
+        </div>
+      </div>
+
+      <!-- ── 계산기 3 ── -->
+      <div class="panel" id="panel-swap" role="tabpanel" aria-labelledby="tab-swap" hidden>
+        <div class="card">
+          <h2 class="card-t"><span class="dot"></span>직접 할까, 맡길까</h2>
+          <div class="field">
+            <label class="label" for="sWage">내 기준 시급 <span class="opt">실질 시급 권장</span></label>
+            <div class="inputbox"><input id="sWage" type="number" inputmode="numeric" min="0" step="100" value="7255"><span class="unit">원/시간</span></div>
+            <div class="chips-fill">
+              <button type="button" class="chip" id="sApply">계산기 1의 실질 시급 넣기</button>
+            </div>
+            <p class="hint" id="sApplied">명목 시급이 아니라 <b>실질 시급</b>을 넣어야 판정이 맞습니다.</p>
+          </div>
+
+          <h3 style="margin-top:18px">A · 내가 직접 할 때</h3>
+          <div class="row">
+            <div class="field">
+              <label class="label" for="sDirectMin">걸리는 시간</label>
+              <div class="inputbox"><input id="sDirectMin" type="number" inputmode="numeric" min="0" step="5" value="90"><span class="unit">분</span></div>
+            </div>
+            <div class="field">
+              <label class="label" for="sDirectExtra">부대비용 <span class="opt">교통·재료</span></label>
+              <div class="inputbox"><input id="sDirectExtra" type="number" inputmode="numeric" min="0" step="500" value="0"><span class="unit">원</span></div>
+            </div>
+          </div>
+
+          <h3>B · 돈을 주고 맡길 때</h3>
+          <div class="row">
+            <div class="field">
+              <label class="label" for="sOutCost">서비스 비용</label>
+              <div class="inputbox"><input id="sOutCost" type="number" inputmode="numeric" min="0" step="500" value="8000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label class="label" for="sOutMin">내가 쓰는 시간</label>
+              <div class="inputbox"><input id="sOutMin" type="number" inputmode="numeric" min="0" step="5" value="5"><span class="unit">분</span></div>
+            </div>
+          </div>
+          <div class="hint">주문·응대·수령에 실제로 쓰는 시간만 넣으세요. 0분으로 두면 시간 비용 없이 비교합니다.</div>
+          <button type="button" class="btn-calc" data-calc="res-swap">어느 쪽이 이득인지 보기</button>
+          <p class="calc-note">가격이 아니라 <b>시간 가치를 포함한 총비용</b>으로 비교합니다.</p>
+        </div>
+
+        <div class="receipt" id="res-swap">
+          <div class="rbadges"><span class="rb">판정</span><span class="rb soft" id="sWageUsed">7,255원/시간 기준</span></div>
+          <div class="rt">시간 가치를 넣은 총비용 비교</div>
+          <div class="big"><span class="verdict win" id="sVerdict">맡기는 쪽이 2,278원 이득</span></div>
+          <div class="rsub" id="sVerdictSub">직접 처리 10,883원 vs 맡기기 8,605원 · 시간은 1시간 25분 줄어듭니다</div>
+          <div class="rgrid">
+            <div><span class="k">직접 처리 총비용</span><span class="v" id="sDirect">10,883원</span></div>
+            <div><span class="k">맡기기 총비용</span><span class="v" id="sOut">8,605원</span></div>
+            <div><span class="k">차액</span><span class="v" id="sSaved">맡기기 2,278원</span></div>
+            <div><span class="k">아끼는 시간</span><span class="v" id="sTimeSaved">1시간 25분</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-t"><span class="dot"></span>손익분기 시급</h2>
+          <div class="rows">
+            <div class="rowline"><span class="k">두 방법이 같아지는 시급</span><span class="v num" id="sBreak">5,647원/시간</span></div>
+          </div>
+          <p class="note-sm" id="sBreakNote">내 시간가치가 손익분기보다 높으니, 시간을 아끼는 쪽이 유리합니다.</p>
+          <div class="formula">손익분기 시급 = (서비스 비용 − 직접 부대비용) ÷ ((직접 시간 − 서비스 시간) ÷ 60)<br>내 기준 시급이 이 값보다 높으면 맡기는 쪽, 낮으면 직접 하는 쪽이 이득입니다.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="why-title">
+    <h2 id="why-title">실질 시급이 줄어드는 네 가지</h2>
+    <p class="sub">명목 시급에서 빠지는 것은 세금만이 아닙니다. 아래 네 가지가 순서대로 깎습니다.</p>
+    <div class="info">
+      <ol class="list">
+        <li data-n="1"><b>출퇴근 시간</b> — 왕복 90분을 주 5일 다니면 한 달에 <b>32.6시간</b>을 길 위에서 보냅니다. 8시간 근무로 치면 나흘치입니다. 이 시간에 명목 시급을 곱하면 <b>336,303원</b>이고, 실질 시급은 이 시간까지 나눠서 계산합니다.</li>
+        <li data-n="2"><b>교통비와 식비</b> — 하루 8,000원이면 월 21.7일 기준 <b>173,800원</b>입니다. 세전 월급 1,076,170원의 <b>16.2%</b>가 회사 근처에서 나갑니다. 재택이나 집밥으로 바꾸면 이 항목이 가장 먼저 줄어듭니다.</li>
+        <li data-n="3"><b>세금과 4대보험</b> — 3.3% 원천징수면 월 <b>35,514원</b>, 4대보험이면 <b>104,576원</b>이 빠집니다. 같은 급여라도 사업소득으로 처리되면 실업급여·퇴직금이 없고, 근로자로 처리되면 당장은 적게 받아도 그 몫이 쌓입니다.</li>
+        <li data-n="4"><b>준비·대기 시간</b> — 계약서 소정근로시간과 매장 체류시간이 다르면 그 차이만큼 실제 시급이 낮아집니다. 8시간을 매장에서 보내는데 7시간만 인정되면 시간당 값은 <b>12.5%</b> 떨어집니다. 유니폼 갈아입기, 오픈 준비, 손님 없는 대기 시간이 여기에 들어갑니다.</li>
+      </ol>
+      <p style="margin-top:12px">계산기는 1~3번까지 숫자로 넣습니다. 4번은 계약서와 실제 근무표를 비교해야 알 수 있어서, 소정근로시간 대신 실제 체류시간을 넣어 보는 편이 현실에 가깝습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="ex-title">
+    <h2 id="ex-title">같은 시급, 다른 하루 — 계산 예시 3가지</h2>
+    <p class="sub">아래 값은 모두 이 페이지의 계산기로 다시 뽑을 수 있는 숫자입니다. 3.3% 원천징수 기준입니다.</p>
+
+    <h3>① 야간 7시간×주 3일 vs 주간 4시간×주 5일</h3>
+    <p class="sub" style="margin-bottom:8px">시급은 둘 다 10,320원, 출퇴근 왕복 40분·하루 6,800원(교통 2,800 + 식비 4,000)으로 같게 두었습니다.</p>
+    <div class="tblwrap">
+      <table>
+        <caption>같은 시급 10,320원 · 3.3% 원천징수 · 2026년 기준</caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col" class="num">주간 4h×5일</th><th scope="col" class="num">야간 7h×3일</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>주 근무시간<br><span style="color:#5C6673">(야간 시간)</span></td><td class="num">20시간<br>(0)</td><td class="num">21시간<br>(21)</td></tr>
+          <tr><td>주 세전</td><td class="num">247,680원</td><td class="num">368,424원</td></tr>
+          <tr><td>월 세전</td><td class="num">1,076,170원</td><td class="num">1,600,802원</td></tr>
+          <tr><td>3.3% 공제</td><td class="num">35,514원</td><td class="num">52,826원</td></tr>
+          <tr><td>월 세후</td><td class="num">1,040,656원</td><td class="num">1,547,976원</td></tr>
+          <tr><td>월 교통·식비</td><td class="num">147,730원</td><td class="num">88,638원</td></tr>
+          <tr><td>월 순수익</td><td class="num">892,926원</td><td class="num">1,459,338원</td></tr>
+          <tr><td>월 총투입 시간<br><span style="color:#5C6673">(출퇴근 포함)</span></td><td class="num">101.4시간</td><td class="num">99.9시간</td></tr>
+          <tr class="hi"><td>실질 시급</td><td class="num">8,807원</td><td class="num">14,603원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">차이는 두 가지에서 나옵니다. 하나는 <b>야간가산</b>으로 주 21시간에 시급의 0.5배(<b>108,360원</b>)가 붙는 것, 다른 하나는 <b>출퇴근 횟수</b>가 5회에서 3회로 줄어 지출이 59,092원 줄고 총투입 시간도 1.5시간 짧아지는 것입니다. 다만 야간 근무는 회복 시간이 줄어드는 비용이 있습니다. 낮잠·식사·병원비를 넣으면 격차는 표보다 줄어듭니다. 실질 시급이 높다는 것이 몸에 좋다는 뜻은 아닙니다.</p>
+
+    <h3>② 왕복 90분 통근 vs 20분 통근</h3>
+    <p class="sub" style="margin-bottom:8px">시급 12,000원, 하루 8시간·주 5일, 식비 5,000원으로 같게 두고 교통비만 3,600원과 1,500원으로 나눴습니다.</p>
+    <div class="tblwrap">
+      <table>
+        <caption>통근 시간이 실질 시급에 미치는 영향 (3.3%)</caption>
+        <thead>
+          <tr><th scope="col">항목</th><th scope="col" class="num">왕복 90분</th><th scope="col" class="num">왕복 20분</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>월 세후</td><td class="num">2,420,130원</td><td class="num">2,420,130원</td></tr>
+          <tr><td>월 교통·식비</td><td class="num">186,835원</td><td class="num">141,212원</td></tr>
+          <tr><td>월 순수익</td><td class="num">2,233,295원</td><td class="num">2,278,918원</td></tr>
+          <tr><td>월 총투입 시간</td><td class="num">206.4시간</td><td class="num">181.0시간</td></tr>
+          <tr class="hi"><td>실질 시급</td><td class="num">10,821원</td><td class="num">12,588원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">월급은 같지만 실질 시급은 <b>1,767원</b> 차이입니다. 월 순수익 차이는 45,623원, 연으로는 약 <b>54만 원</b>이고, 한 달에 <b>25.4시간</b>을 더 길에서 보냅니다. 월세가 5만 원 싸다고 40분 멀리 이사하면, 늘어난 통근 25.4시간을 실질 시급 12,588원으로 환산하는 것만으로 <b>32만 원</b>이 넘고 교통비까지 붙습니다. 이득이 아니라 손해입니다.</p>
+
+    <h3>③ 자취 고정비, 어디부터 줄일까</h3>
+    <p class="sub" style="margin-bottom:8px">원룸 한 달 고정 지출을 계산기에 그대로 넣은 값입니다.</p>
+    <div class="tblwrap">
+      <table>
+        <caption>원룸 한 달 주거비 구성 (1인·30일 체류)</caption>
+        <thead><tr><th scope="col">항목</th><th scope="col" class="num">금액</th><th scope="col">분류</th></tr></thead>
+        <tbody>
+          <tr><td>월세</td><td class="num">450,000원</td><td>고정비</td></tr>
+          <tr><td>관리비</td><td class="num">70,000원</td><td>고정비</td></tr>
+          <tr><td>인터넷</td><td class="num">22,000원</td><td>고정비</td></tr>
+          <tr><td>전기</td><td class="num">35,000원</td><td>사용량비</td></tr>
+          <tr><td>가스</td><td class="num">45,000원</td><td>사용량비</td></tr>
+          <tr><td>수도</td><td class="num">8,000원</td><td>사용량비</td></tr>
+          <tr class="hi"><td>합계</td><td class="num">630,000원</td><td>하루 21,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>고정비가 86%(542,000원)</b>입니다. 전기·가스를 아껴 사용량이 절반이 되어도 총액은 7%밖에 줄지 않습니다. 반대로 월세를 5만 원 낮추면 하루 <b>1,667원</b>, 1년 <b>60만 원</b>이 줄어듭니다. 그래서 자취 살림에서 가장 큰 레버는 사용량이 아니라 <b>월세·관리비</b>입니다. 소득 180만 원이면 부담률은 <b>35.0%</b>로, 흔히 권하는 30% 선을 넘습니다. 2인 분담이면 같은 집이 315,000원, 하루 10,500원이 됩니다.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="lever-title">
+    <h2 id="lever-title">실질 시급 1,000원을 올리는 순서</h2>
+    <p class="sub">기본값(시급 10,320원·주 20시간·왕복 90분·하루 8,000원 지출·3.3%)에서 하나씩만 바꿔 본 값입니다.</p>
+    <div class="tblwrap">
+      <table>
+        <caption>같은 조건에서 바꾸는 항목별 효과 (2026년 기준·3.3%)</caption>
+        <thead>
+          <tr><th scope="col">바꾸는 것</th><th scope="col" class="num">실질 시급</th><th scope="col" class="num">변화</th><th scope="col" class="num">월 순수익</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>기본값</td><td class="num">7,255원</td><td class="num">—</td><td class="num">866,856원</td></tr>
+          <tr><td>출퇴근 90분 → 60분</td><td class="num">7,980원</td><td class="num">+725원</td><td class="num">866,856원</td></tr>
+          <tr><td>출퇴근 90분 → 30분</td><td class="num">8,867원</td><td class="num">+1,612원</td><td class="num">866,856원</td></tr>
+          <tr><td>식비 5,000원 → 3,000원</td><td class="num">7,618원</td><td class="num">+363원</td><td class="num">910,306원</td></tr>
+          <tr><td>시급 10,320원 → 10,820원</td><td class="num">7,677원</td><td class="num">+422원</td><td class="num">917,275원</td></tr>
+          <tr><td>야간 4시간 추가</td><td class="num">7,981원</td><td class="num">+726원</td><td class="num">953,577원</td></tr>
+          <tr><td>근무일 5일 → 4일 (주 16시간)</td><td class="num">7,255원</td><td class="num">0원</td><td class="num">693,485원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">출퇴근을 30분 줄이는 것만으로 시급 500원을 올리는 것(<b>+422원</b>)보다 큰 폭(<b>+725원</b>)이 오릅니다. 세금도, 교통비도 붙지 않는 시간이기 때문입니다. 반대로 근무일을 하루 줄이면 실질 시급은 <b>7,255원 그대로</b>인데 월 순수익은 <b>173,371원</b> 줄어듭니다. 출퇴근도 함께 줄어 시간당 값은 유지되지만 통장에 남는 돈은 줄어드는 것입니다. 생활비가 고정돼 있다면 근무일을 줄이는 선택은 실질 시급이 아니라 월 순수익을 먼저 보게 만듭니다.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="formula-title">
+    <h2 id="formula-title">계산 공식</h2>
+    <p class="sub">숫자가 어떻게 나오는지 그대로 적었습니다. 직접 검산해 보세요.</p>
+    <div class="tblwrap">
+      <table>
+        <caption>라이프 ROI 계산기 3종의 계산식</caption>
+        <thead><tr><th scope="col">계산기</th><th scope="col">식</th></tr></thead>
+        <tbody>
+          <tr><td>실질 시급</td><td>(세후 월 수입 − 월 교통·식비) ÷ (월 근무시간 + 월 출퇴근 시간)</td></tr>
+          <tr><td>월 환산</td><td>주급 × 4.345 (365 ÷ 7 ÷ 12)</td></tr>
+          <tr><td>주휴 인정시간</td><td>min(주 근무시간, 40) ÷ 40 × 8 · 주 15시간 이상만</td></tr>
+          <tr><td>야간가산</td><td>시급 × 0.5 × 야간 근무시간 (5인 이상 사업장)</td></tr>
+          <tr><td>공제</td><td>3.3%(소득세 3% + 지방소득세 0.3%) 또는 4대보험 9.7174%(2026년 근로자 부담)</td></tr>
+          <tr><td>하루 거주비</td><td>내 부담액 ÷ 한 달 체류일수</td></tr>
+          <tr><td>고정비 비중</td><td>(월세 + 관리비 + 인터넷) ÷ 총액</td></tr>
+          <tr><td>손익분기 시급</td><td>(서비스 비용 − 직접 부대비용) ÷ ((직접 시간 − 서비스 시간) ÷ 60)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <b>기준</b> — 2026년 최저임금 시간급 10,320원(고용노동부 고시 제2025-47호, 월 209시간 환산 2,156,880원), 2027년 10,700원. 4대보험 근로자 부담은 2026년 9.7174%(국민연금 4.75% · 건강보험 3.595% · 장기요양 0.4724% · 고용보험 0.9%), 2027년 9.9947%(국민연금 5.0% · 장기요양 0.4997% 기준, 고용보험 인상안은 미확정). 계산기는 2026년 요율로 계산합니다.<br>
+      이 계산기는 참고용입니다. 실제 급여·청구 금액은 근로계약·취업규칙·고지서에 따르며, 법적 분쟁의 근거 자료로 쓸 수 없습니다.
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="check-title">
+    <h2 id="check-title">넣기 전에 확인할 것</h2>
+    <p class="sub">같은 사람이라도 어떻게 넣느냐에 따라 실질 시급이 1,000원 이상 달라집니다.</p>
+    <div class="grid2">
+      <div class="cell"><h4>교통비는 정기권으로</h4><p>월 정기권을 쓴다면 정기권 금액 ÷ 월 근무일수로 하루 비용을 만드세요. 회사에서 교통비를 지원하면 지원분을 빼고 넣습니다.</p></div>
+      <div class="cell"><h4>식비는 실제 지출만</h4><p>집에서 싸 간 날, 회사 식대가 나온 날은 빼세요. 하루 5,000원을 넣으면 월 10만 원 이상 차이가 납니다.</p></div>
+      <div class="cell"><h4>야간은 실제 시간만</h4><p>22시~06시에 일한 시간의 주 합계입니다. 8시간 근무 중 2시간만 야간이면 2시간만 넣으세요. 5인 미만 사업장은 가산이 없습니다.</p></div>
+      <div class="cell"><h4>공제는 명세서 기준</h4><p>3.3%로 떼이는지, 4대보험이 붙는지는 급여명세서에 답이 있습니다. 주 15시간 미만이면 4대보험이 대부분 붙지 않습니다.</p></div>
+      <div class="cell"><h4>관리비 포함 항목은 0원</h4><p>관리비에 전기·수도가 포함돼 있으면 해당 칸을 0원으로 두세요. 같은 돈을 두 번 세게 됩니다.</p></div>
+      <div class="cell"><h4>체류일수는 실제로</h4><p>주중에만 지내고 주말엔 본가에 간다면 20~22일로 넣으세요. 하루 비용이 그만큼 올라가는 게 실제 부담입니다.</p></div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="tools-title">
+    <h2 id="tools-title">함께 쓰는 계산기와 가이드</h2>
+    <p class="sub">급여·생활비·민원 정보는 아래 페이지에서 더 자세히 다룹니다.</p>
+    <div class="tools-grid">
+      <a class="tool-card" href="/juhyu-calculator/">
+        <span class="kind">급여</span>
+        <strong>알바 급여·주휴수당 계산기</strong>
+        <span>요일별 교대 근무, 결근, 5인 미만 사업장, 3.3%와 4대보험 실수령액까지 계산합니다.</span>
+        <span class="go">계산하기 →</span>
+      </a>
+      <a class="tool-card" href="/guides/juhyu-guide.html">
+        <span class="kind">가이드</span>
+        <strong>2026 주휴수당 조건 정리</strong>
+        <span>주 15시간·개근 조건과 최저시급 기준 계산 예시를 표로 정리했습니다.</span>
+        <span class="go">읽기 →</span>
+      </a>
+      <a class="tool-card" href="/deals/">
+        <span class="kind">자취 살림</span>
+        <strong>자취방 살림·겨울나기 20종</strong>
+        <span>롤화장지·세제·즉석밥부터 전기요금 계산 예시까지, 첫 달 예산표로 정리했습니다.</span>
+        <span class="go">목록 보기 →</span>
+      </a>
+      <a class="tool-card" href="/minwon24/">
+        <span class="kind">생활 정보</span>
+        <strong>무인민원발급기 위치 안내</strong>
+        <span>충남·경기 시군별 발급기 위치와 운영시간, 수수료를 정리했습니다.</span>
+        <span class="go">찾아보기 →</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sec faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+    <p class="sub">계산기를 쓰면서 가장 많이 나오는 질문 다섯 가지입니다.</p>
+    <details open>
+      <summary>실질 시급은 어떻게 계산하나요?</summary>
+      <div class="a">세후 월 수입에서 출퇴근 교통비와 근무일 식비를 빼고, 근무시간에 출퇴근 시간을 더한 값으로 나눕니다. 기본값(시급 10,320원·주 20시간·왕복 90분·하루 8,000원 지출·3.3% 원천징수)이면 명목 10,320원이 <b>실질 7,255원</b>이 됩니다. 화면 위 계산기 1의 결과 카드에 같은 값이 나옵니다.</div>
+    </details>
+    <details>
+      <summary>주휴수당은 자동으로 들어가나요?</summary>
+      <div class="a">주 근무시간이 15시간 이상이면 자동으로 넣습니다. 주휴 인정시간은 <b>주 근무시간 ÷ 40 × 8</b>(최대 8시간)이고, 5인 미만 사업장에도 똑같이 적용됩니다. 15시간 미만이면 0원으로 계산하고 결과 아래에 안내가 나옵니다.</div>
+    </details>
+    <details>
+      <summary>야간 1.5배는 누구에게 적용되나요?</summary>
+      <div class="a">22시부터 06시 사이에 일한 시간에 시급의 0.5배를 더 주는 것으로, <b>5인 이상 사업장</b>에 의무가 있습니다. 5인 미만은 가산 의무가 없어 계산 결과와 실제 급여가 다를 수 있습니다. 야간 근무시간은 주 단위 합계로 넣습니다.</div>
+    </details>
+    <details>
+      <summary>관리비에 전기·가스가 포함되어 있으면 어떻게 넣나요?</summary>
+      <div class="a">관리비에 포함된 항목은 <b>0원</b>으로 두고, 따로 고지되는 것만 넣으세요. 두 번 넣으면 총액이 부풀려집니다. 2인 이상이 함께 살면 모든 항목을 가구 전체 금액으로 넣고 <b>내 부담 비율</b>을 50%처럼 조정하면 내 몫이 나옵니다.</div>
+    </details>
+    <details>
+      <summary>시간 vs 돈 비교에는 어떤 시급을 넣어야 하나요?</summary>
+      <div class="a">명목 시급이 아니라 <b>실질 시급</b>을 넣어야 판정이 맞습니다. 계산기 1에서 계산한 뒤 ‘계산기 1의 실질 시급 넣기’를 누르면 자동으로 들어갑니다. 결과의 <b>손익분기 시급</b>보다 내 시간가치가 높으면 맡기는 쪽, 낮으면 직접 하는 쪽이 이득입니다.</div>
+    </details>
+  </section>
+
+  <footer>
+    <div class="fl">
+      <a href="/">bykosh 허브</a>
+      <a href="/juhyu-calculator/">주휴수당 계산기</a>
+      <a href="/guides/">가이드</a>
+      <a href="/deals/">자취딜</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p>라이프 ROI 계산기 · 2026년 기준 · 최종 업데이트 2026-12-12</p>
+    <p>이 페이지에는 Google AdSense 등 맞춤형 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+    <p>계산 결과는 참고용 추정치입니다. 실제 급여는 근로계약·취업규칙·회사 규정에, 실제 청구액은 고지서에 따릅니다.</p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "라이프 ROI 계산기",
+      "url": "https://bykosh.com/life-roi/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "description": "세전 시급에 출퇴근 시간·교통비·식비·원천징수를 반영해 실질 시급과 월 순수익을 계산하고, 자취·원룸의 1인당·하루당 주거비와 고정비 비중을 정리하며, 직접 처리와 대행 서비스의 시간 가치를 포함한 총비용을 비교합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "실질 시급 역산 (출퇴근 시간·교통비·식비·원천징수 반영)",
+        "주휴수당 자동 반영 (주 15시간 이상, 주 40시간 상한)",
+        "야간근무 1.5배 가산 계산",
+        "월 순수익과 출퇴근 시간 기회비용 표시",
+        "자취·원룸 1인당·하루당 주거비 정산",
+        "고정비·사용량비 비중과 소득 대비 주거비 부담률",
+        "직접 처리와 대행의 총비용 비교",
+        "손익분기 시급 계산",
+        "2026·2027 최저임금 기준 참고치"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "실질 시급은 어떻게 계산하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "세후 월 수입에서 출퇴근 교통비와 근무일 식비를 빼고, 근무시간에 출퇴근 시간을 더한 값으로 나눕니다. 기본값(시급 10,320원·주 20시간·왕복 90분·하루 8,000원 지출·3.3% 원천징수)이면 명목 10,320원이 실질 7,255원이 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "주휴수당은 자동으로 들어가나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "주 근무시간이 15시간 이상이면 자동으로 넣습니다. 주휴 인정시간은 주 근무시간÷40×8(최대 8시간)이고, 5인 미만 사업장에도 똑같이 적용됩니다. 15시간 미만이면 0원으로 계산합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "야간 1.5배는 누구에게 적용되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "22시부터 06시 사이에 일한 시간에 시급의 0.5배를 더 주는 것으로, 5인 이상 사업장에 의무가 있습니다. 5인 미만은 가산 의무가 없어 계산 결과와 실제 급여가 다를 수 있습니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "관리비에 전기·가스가 포함되어 있으면 어떻게 넣나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "관리비에 포함된 항목은 0원으로 두고 따로 고지되는 것만 넣습니다. 두 번 넣으면 총액이 부풀려집니다. 2인 이상이 함께 살면 모든 항목을 가구 전체 금액으로 넣고 내 부담 비율을 50%처럼 조정합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "시간 vs 돈 비교에는 어떤 시급을 넣어야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "명목 시급이 아니라 실질 시급을 넣어야 판정이 맞습니다. 계산기 1에서 계산한 값을 기준 시급에 넣으면 됩니다. 손익분기 시급보다 내 시간가치가 높으면 맡기는 쪽, 낮으면 직접 하는 쪽이 이득입니다." }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "bykosh", "item": "https://bykosh.com/" },
+        { "@type": "ListItem", "position": 2, "name": "라이프 ROI 계산기", "item": "https://bykosh.com/life-roi/" }
+      ]
+    }
+  ]
+}
+</script>
+
+<script src="/life-roi/life-roi.js" defer></script>
+</body>
+</html>
