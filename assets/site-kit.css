@@ -278,6 +278,58 @@ html { scroll-padding-top: calc(var(--bk-bar-h) + 6px); }
 .bk-rel--dark .bk-rel-go { color: #7dd3fc; }
 .bk-rel--dark .bk-rel-card--buy { background: linear-gradient(150deg, #16294f, #1d3a6b 60%, #101d38); }
 
+/* ---------- 3. 구매 전환 배너 (본문 중간·상단 CTA) ----------
+   통짜 <a> 로 쓰는 배너. 터치 타깃은 배너 전체(최소 48px 버튼 포함),
+   흰 글자 대비는 배경 #0a1120 대비 12:1, 버튼 #2563eb 대비 5.1:1 로 WCAG AA 를 넘긴다. */
+.bk-buybar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin: 20px 0 0;
+  padding: 16px 18px;
+  max-width: 1040px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #0a1120 0%, #16294f 55%, #0a1120 100%);
+  border: 1px solid #23407a;
+  box-shadow: 0 14px 30px rgba(10, 17, 32, .16);
+  color: #eaf0ff;
+  text-decoration: none;
+}
+.bk-buybar:hover { text-decoration: none; border-color: #3a63b0; }
+.bk-buybar:focus-visible { outline: 3px solid #a9c6ff; outline-offset: 2px; }
+.bk-buybar-txt { display: flex; flex-direction: column; gap: 4px; flex: 1 1 260px; min-width: 0; }
+.bk-buybar-k {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #8fb3ff;
+}
+.bk-buybar-b { font-size: 15.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; color: #fff; }
+.bk-buybar-s { font-size: 12.5px; line-height: 1.5; color: #b9c8e6; }
+.bk-buybar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1 1 100%;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.bk-buybar:hover .bk-buybar-btn { background: #1d4ed8; }
+.bk-buybar--tight { margin-top: 14px; }
+@media (min-width: 640px) {
+  .bk-buybar-btn { flex: 0 0 auto; }
+}
+
 /* 어두운 페이지 위에 흰 카드를 얹을 때: 제목만 밝게 */
 .bk-rel--darkpage .bk-rel-h { color: #eaf0ff; }
 .bk-rel--darkpage .bk-rel-h::after { background: rgba(255, 255, 255, .18); }

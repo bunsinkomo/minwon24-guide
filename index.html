@@ -479,6 +479,7 @@
     border-top: 1px solid #eef1f5;
     text-decoration: none;
     color: inherit;
+    position: relative;
     transition: background 0.15s ease;
   }
   .prod:first-child { border-top: 0; }
@@ -501,6 +502,28 @@
     line-height: 1.4;
   }
   .prod-main small { display: block; margin-top: 1px; color: var(--muted); font-size: 11.5px; }
+  /* 카드 전체 클릭은 .prod-hit 의 ::after 로 깔고, 미리보기 링크는 그 위로 올린다 */
+  .prod-hit { display: block; text-decoration: none; color: inherit; }
+  .prod-hit::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .prod-prev {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: max-content;
+    max-width: 100%;
+    align-items: center;
+    min-height: 40px;
+    margin-top: 4px;
+    padding: 3px 11px;
+    border: 1px solid #d7dee8;
+    border-radius: 999px;
+    background: #fff;
+    color: #0b4f6c;
+    font-size: 11.5px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .prod-prev:hover { border-color: #b9d4e4; background: #f4f9fc; }
   .prod-go { flex: 0 0 auto; color: var(--brand); font-size: 12px; font-weight: 700; }
   .shop-note { margin: 8px 2px 0; color: var(--muted); font-size: 11.5px; }
 
@@ -894,30 +917,31 @@
     <section class="section" id="shop" aria-labelledby="shop-title">
       <div class="head-row">
         <h2 id="shop-title">디지털 템플릿 3종</h2>
-        <p>콕콕콕에서 판매 중</p>
+        <p>bykosh가 만든 3종 · 콕콕콕에서 판매 중</p>
       </div>
       <div class="shop">
-        <a class="prod" href="https://www.latpeed.com/products/mdcw2" target="_blank" rel="noopener">
+        <a class="prod" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored">
           <span class="prod-badge">시트</span>
           <span class="prod-main">
             <strong>알바 급여·주휴수당 자동 계산 시트</strong>
-            <small>엑셀·구글시트 · 사용가이드 PDF 13쪽</small>
+            <small>엑셀·구글시트 · 사용가이드 PDF 13쪽 · bykosh</small>
           </span>
           <span class="prod-go">보기 ↗</span>
         </a>
-        <a class="prod" href="https://www.latpeed.com/products/XE8V0" target="_blank" rel="noopener">
+        <div class="prod">
           <span class="prod-badge">전자책</span>
           <span class="prod-main">
-            <strong>AI 오피스 구축 키트</strong>
-            <small>전자책 75쪽 + 프롬프트 10종 + 웹 채팅방 HTML</small>
+            <a class="prod-hit" href="https://www.latpeed.com/products/XE8V0?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored"><strong>AI 오피스 구축 키트</strong></a>
+            <small>전자책 75쪽 + 프롬프트 10종 + 웹 채팅방 HTML · bykosh</small>
+            <a class="prod-prev" href="/preview/ai-office-10p.pdf" target="_blank" rel="noopener">10쪽 미리보기 PDF</a>
           </span>
-          <span class="prod-go">보기 ↗</span>
-        </a>
-        <a class="prod" href="https://www.latpeed.com/products/RUHMH" target="_blank" rel="noopener">
+          <a class="prod-go" href="https://www.latpeed.com/products/XE8V0?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored">보기 ↗</a>
+        </div>
+        <a class="prod" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored">
           <span class="prod-badge">노션</span>
           <span class="prod-main">
             <strong>2027 뉴질랜드 워홀 노션 템플릿</strong>
-            <small>출국 준비부터 IRD 환급까지 노션 데이터베이스 7종</small>
+            <small>출국 준비부터 IRD 환급까지 노션 데이터베이스 7종 · bykosh</small>
           </span>
           <span class="prod-go">보기 ↗</span>
         </a>

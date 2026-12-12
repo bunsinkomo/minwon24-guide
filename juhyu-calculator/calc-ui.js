@@ -113,7 +113,8 @@
   }
 
   function syncRateLabels(rate) {
-    el.topBadge.textContent = rate.year + '년 기준' + (rate.status === 'provisional' ? ' · 확정 전' : '');
+    /* 2안 개편에서 상단 기준 배지(topBadge)를 걷어냈다 — 없으면 건너뛴다(없다고 계산이 멈추면 안 됨). */
+    if (el.topBadge) el.topBadge.textContent = rate.year + '년 기준' + (rate.status === 'provisional' ? ' · 확정 전' : '');
     el.chipWage.textContent = rate.year + ' 최저임금 ' + won(rate.minWage) + '원';
     el.chipIns.textContent = '4대보험 ' + pc(rate.insTotal);
     el.rbYear.textContent = rate.year + '년 기준' + (rate.status === 'provisional' ? ' · 확정 전' : '');

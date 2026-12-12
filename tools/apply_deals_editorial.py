@@ -27,6 +27,10 @@ I18N = os.path.join(ROOT, "tools", "deals-editorial-i18n.json")
 
 START = "<!-- DEALS-EDITORIAL:START"
 FAQ_START = "<!-- DEALS-EDITORIAL-FAQ:START"
+FOOT_AD = "<!-- DEALS-FOOT-AD -->"
+FOOT_AD_ANCHOR = '    <p class="aff-foot" data-i18n="foot.aff">'
+FOOT_AD_KO = ('이 페이지는 Google AdSense 광고가 게재될 수 있으며, 광고 쿠키로 맞춤 광고가 표시될 수 있습니다. '
+              '쿠키 사용과 맞춤 광고 끄는 방법은 <a href="/privacy.html">개인정보처리방침</a>에 있습니다.')
 SCHEMA_START = "<!-- DEALS-FAQ-SCHEMA:START"
 SCHEMA_END = "<!-- DEALS-FAQ-SCHEMA:END -->"
 LD_OPEN = '<script type="application/ld+json">'
@@ -190,6 +194,8 @@ def main():
             page_node = None
         if page_node is not None:
             break
+    if FOOT_AD not in html:
+        missing.append("푸터 광고 고지(foot.ad)")
     if page_node is None:
         missing.append("FAQPage 구조화 데이터")
     elif date and faq_answer_date(page_node) and faq_answer_date(page_node) != date:
@@ -223,6 +229,11 @@ def main():
             return 2
         at = faq_anchor.start()
         html = html[:at] + "\n" + faq + html[at:]
+
+    # 2-2) 푸터 광고 고지 — 갱신본이 푸터를 다시 써도 한 줄은 남긴다.
+    if FOOT_AD not in html and FOOT_AD_ANCHOR in html:
+        html = html.replace(FOOT_AD_ANCHOR,
+                            FOOT_AD + '\n    <p class="foot-ad" data-i18n-html="foot.ad">' + FOOT_AD_KO + '</p>\n' + FOOT_AD_ANCHOR, 1)
 
     # 3) FAQPage JSON-LD — 갱신본이 구조화 데이터를 통째로 지웠으면 @graph 끝에 되돌려 넣는다.
     node_text = schema_parts()

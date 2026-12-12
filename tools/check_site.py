@@ -221,6 +221,8 @@ def check_mobile(paths, widths=(375, 320)):
             for path in paths:
                 errs, failed = [], []
                 page.on("console", lambda m, e=errs: e.append(m.text[:100]) if m.type == "error" else None)
+                # 처리되지 않은 예외는 console 이벤트가 아니라 pageerror 로만 온다(2026-12-12 juhyu 계산기 사고).
+                page.on("pageerror", lambda e, err=errs: err.append("pageerror: " + str(e)[:120]))
                 page.on("requestfailed", lambda r, f=failed: f.append(r.url) if "127.0.0.1" in r.url else None)
                 try:
                     page.goto(f"http://127.0.0.1:{port}{path}", wait_until="load", timeout=25000)

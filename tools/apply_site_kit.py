@@ -65,7 +65,7 @@ CARDS_JA = {
     "pay": ("給与", "2027年 給与計算", "ワーホリ給与の手取り計算", "pay/"),
 }
 BUY = {
-    "ko": ("유료 템플릿", "알바 급여·주휴수당 자동 계산 시트", "6,900원 · 결근·교대·야간까지 한 파일로 정산", "https://www.latpeed.com/products/mdcw2", "시트 보기 →"),
+    "ko": ("유료 템플릿", "알바 급여·주휴수당 자동 계산 시트", "6,900원 · 한 달 5분이면 정산 끝 · 결근·교대·야간까지 한 파일로", "https://www.latpeed.com/products/mdcw2?utm_source=bykosh&utm_medium=rel", "시트 보기 →"),
     "en": ("Template", "Shift pay & weekly-holiday sheet", "6,900 KRW · absences, shifts and night pay in one file", "https://www.latpeed.com/products/mdcw2", "See the sheet →"),
 }
 
@@ -136,7 +136,7 @@ def rel(keys, lang="ko", dark=False, heading=None, buy=None, on_dark=False):
                 '    </a>']
     if buy:
         tag, title, sub, href, go_label = BUY[buy]
-        out += [f'    <a class="bk-rel-card bk-rel-card--buy" href="{href}" target="_blank" rel="noopener sponsored">',
+        out += [f'    <a class="bk-rel-card bk-rel-card--buy" href="{href}" target="_blank" rel="noopener noreferrer sponsored">',
                 f'      <span class="bk-rel-tag">{tag}</span>',
                 f'      <b>{title}</b>',
                 f'      <span class="bk-rel-sub">{sub}</span>',
