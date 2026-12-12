@@ -14,11 +14,13 @@ FAQPage 의 답변에 들어가는 가격 확인일(`표시된 가격은 YYYY-MM
 구조화 데이터는 지난 날짜로 남는 일을 막는다.
 """
 import argparse
+import html as htmlmod
 import io
 import json
 import os
 import re
 import sys
+from urllib.parse import parse_qs, urlparse
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 PAGE = os.path.join(ROOT, "deals", "index.html")
@@ -38,6 +40,18 @@ LD_CLOSE = "</script>"
 PRICE_DATE_RE = re.compile(r"가격 확인일?\s*(\d{4}-\d{2}-\d{2})")
 ANSWER_DATE_RE = re.compile(r"(표시된 가격은 )(\d{4}-\d{2}-\d{2})에")
 LANGS = ("en", "zh", "ja")
+
+# ── 6,900원 급여 시트 버튼(래피드) 가드 ──────────────────────────────
+# 매일 12:00 쿠팡 핫딜 갱신본이 페이지를 다시 쓰면 버튼의 rel·UTM·터치 타깃이
+# 예전 상태로 되돌아간다. 아래 세 가지를 복원하고, --check 에서는 빠지면 실패한다.
+PAY_BTN_TAG = '<a class="pt-btn"'
+PAY_BTN_URL = "https://www.latpeed.com/products/mdcw2"
+PAY_BTN_REL = ("noopener", "noreferrer", "sponsored")
+PAY_UTM = {"utm_source": "bykosh", "utm_medium": "deals"}
+TOUCH_MARK = "/* DEALS-TOUCH-44"
+TOUCH_CSS = (TOUCH_MARK + " — /deals/ 6,900원 시트 버튼 터치 타깃(최소 44px). "
+             "tools/apply_deals_editorial.py 로 복원 */\n"
+             ".pt-btn{min-height:44px;padding-top:12px;padding-bottom:12px}")
 
 
 def read(path):
@@ -172,6 +186,118 @@ def patch_schema(html, node_text, date):
     return html[:head_end] + newblock + html[head_end:], "schema added"
 
 
+def pay_btn_span(html):
+    """6,900원 시트 버튼(<a class="pt-btn" …>) 의 (start, end). 없으면 None."""
+    s = html.find(PAY_BTN_TAG)
+    if s < 0:
+        return None
+    e = html.find(">", s)
+    if e < 0:
+        return None
+    return s, e + 1
+
+
+def tag_attr(tag, name):
+    m = re.search(r'\b' + name + r'="([^"]*)"', tag)
+    return m.group(1) if m else None
+
+
+def pay_href_ok(href_raw):
+    if not href_raw:
+        return False
+    u = urlparse(htmlmod.unescape(href_raw))
+    base = urlparse(PAY_BTN_URL)
+    if u.scheme != "https" or u.netloc != base.netloc or u.path != base.path:
+        return False
+    q = parse_qs(u.query)
+    return all(q.get(k, [""])[0] == v for k, v in PAY_UTM.items())
+
+
+def pay_rel_ok(rel_raw):
+    if not rel_raw:
+        return False
+    return set(htmlmod.unescape(rel_raw).split()) >= set(PAY_BTN_REL)
+
+
+def pt_btn_touch_ok(html):
+    """`.pt-btn{…}` 규칙 중 min-height 가 44px 이상인 것이 있는지."""
+    for m in re.finditer(r'\.pt-btn\s*\{([^}]*)\}', html):
+        mm = re.search(r'min-height:\s*(\d+)px', m.group(1))
+        if mm and int(mm.group(1)) >= 44:
+            return True
+    return False
+
+
+def pay_btn_missing(html):
+    """버튼의 세 가지 가드 중 빠진 것 목록(비어 있으면 정상)."""
+    span = pay_btn_span(html)
+    if span is None:
+        return ["6,900원 시트 버튼 없음"]
+    tag = html[span[0]:span[1]]
+    missing = []
+    if not pay_rel_ok(tag_attr(tag, "rel")):
+        missing.append("6,900원 시트 버튼 rel=noopener noreferrer sponsored")
+    if not pay_href_ok(tag_attr(tag, "href")):
+        missing.append("6,900원 시트 버튼 utm_source=bykosh&utm_medium=deals")
+    if not pt_btn_touch_ok(html):
+        missing.append("6,900원 시트 버튼 44px 터치 타깃")
+    return missing
+
+
+def normalize_pay_href(href_raw):
+    """래피드 시트 URL 로 고정하고 utm_source=bykosh·utm_medium=deals 를 보장한다."""
+    plain = htmlmod.unescape(href_raw or "")
+    u = urlparse(plain)
+    keep = []
+    for part in u.query.split("&"):
+        if not part:
+            continue
+        if part.split("=")[0] in PAY_UTM:
+            continue
+        keep.append(part)
+    query = "&".join([f"{k}={v}" for k, v in PAY_UTM.items()] + keep)
+    return f"{PAY_BTN_URL}?{query}" if query else PAY_BTN_URL
+
+
+def restore_pay_btn(html):
+    """버튼 태그의 rel·UTM·target 과 44px 규칙을 되돌린다. (html, 상태문자열)"""
+    span = pay_btn_span(html)
+    if span is None:
+        return html, "pay button missing"
+    s, e = span
+    tag = html[s:e]
+    new = tag
+
+    href = tag_attr(new, "href")
+    want_href = normalize_pay_href(href).replace("&", "&amp;")
+    if href is None:
+        new = new[:2] + f' href="{want_href}"' + new[2:]
+    elif href != want_href:
+        new = new.replace(f'href="{href}"', f'href="{want_href}"', 1)
+
+    rel = tag_attr(new, "rel")
+    if rel is None:
+        new = new[:-1] + f' rel="{" ".join(PAY_BTN_REL)}">'
+    elif not pay_rel_ok(rel):
+        new = new.replace(f'rel="{rel}"', f'rel="{" ".join(PAY_BTN_REL)}"', 1)
+
+    if tag_attr(new, "target") is None:
+        new = new[:-1] + ' target="_blank">'
+
+    html = html[:s] + new + html[e:]
+
+    if not pt_btn_touch_ok(html):
+        head_end = html.find("</head>")
+        style_at = html.rfind("</style>", 0, head_end) if head_end > 0 else -1
+        if style_at >= 0:
+            html = html[:style_at] + "\n" + TOUCH_CSS + "\n" + html[style_at:]
+        elif head_end >= 0:
+            html = html[:head_end] + "<style>\n" + TOUCH_CSS + "\n</style>\n" + html[head_end:]
+        else:
+            return html, "touch css not inserted"
+    return html, "pay button restored" if new != tag else "pay button ok"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true", help="없으면 1로 종료")
@@ -200,6 +326,7 @@ def main():
         missing.append("FAQPage 구조화 데이터")
     elif date and faq_answer_date(page_node) and faq_answer_date(page_node) != date:
         missing.append(f"FAQPage 날짜 불일치({faq_answer_date(page_node)} ≠ {date})")
+    missing.extend(pay_btn_missing(html))
 
     if args.check:
         print("deals editorial restore needed: " + " · ".join(missing) if missing else "deals editorial ok")
@@ -234,6 +361,10 @@ def main():
     if FOOT_AD not in html and FOOT_AD_ANCHOR in html:
         html = html.replace(FOOT_AD_ANCHOR,
                             FOOT_AD + '\n    <p class="foot-ad" data-i18n-html="foot.ad">' + FOOT_AD_KO + '</p>\n' + FOOT_AD_ANCHOR, 1)
+
+    # 2-3) 6,900원 시트 버튼 — rel·UTM·44px 터치 타깃을 되돌린다.
+    html, pay_state = restore_pay_btn(html)
+    print("pay button:", pay_state)
 
     # 3) FAQPage JSON-LD — 갱신본이 구조화 데이터를 통째로 지웠으면 @graph 끝에 되돌려 넣는다.
     node_text = schema_parts()
