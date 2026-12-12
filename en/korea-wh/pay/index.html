@@ -206,19 +206,30 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="../../../assets/site-kit.css">
 </head>
 <body>
 <a class="skip" href="#calc">Skip to the calculator</a>
 
-<div class="top">
-  <div class="top-in">
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com home"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="Main menu">
+      <a href="/#tools">Tools</a>
+      <a href="/minwon24/">Minwon24</a>
+      <a href="/deals/">Deals</a>
+      <a href="/#games">Games</a>
+      <a href="/guides/">Guides</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
+<div class="top top--local"><div class="top-in">
     <a class="back" href="../" aria-label="Back to the Korea working holiday guide">← Guide</a>
-    <span class="logo" aria-hidden="true">K</span>
-    <span class="brandname">bykosh</span>
     <span class="top-badge">2027 rates</span>
     <a class="lang" href="https://bykosh.com/ja/korea-wh/pay/" hreflang="ja" lang="ja">日本語</a>
-  </div>
-</div>
+  </div></div>
 
 <div class="wrap">
   <section class="hero">
@@ -368,7 +379,32 @@
     <a class="btn" href="https://bykosh.com/minwon24/">Government services hub</a>
   </div>
 
-  <footer class="foot">
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="Keep exploring">
+  <h2 class="bk-rel-h">Keep exploring</h2>
+  <div class="bk-rel-grid">
+    <a class="bk-rel-card" href="/juhyu-calculator/">
+      <span class="bk-rel-tag">Pay</span>
+      <b>Shift pay & weekly-holiday calculator</b>
+      <span class="bk-rel-sub">Weekday shifts, absences, 3.3% vs four insurances</span>
+      <span class="bk-rel-go">Open →</span>
+    </a>
+    <a class="bk-rel-card" href="/guides/">
+      <span class="bk-rel-tag">Guides</span>
+      <b>bykosh guide collection</b>
+      <span class="bk-rel-sub">Weekly holiday pay, night walk and island survival</span>
+      <span class="bk-rel-go">Open →</span>
+    </a>
+    <a class="bk-rel-card" href="/deals/">
+      <span class="bk-rel-tag">Living</span>
+      <b>20 winter picks for a first flat</b>
+      <span class="bk-rel-sub">First-month budget and power-bill examples</span>
+      <span class="bk-rel-go">Open →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+<footer class="foot">
     <p>An estimate, not a payslip. Deductions depend on your contract, residence status and municipality; pension also depends on your nationality (see the National Pension Service foreign-worker list). USD at ₩1,380/US$ (Dec 2026 planning rate). Rates checked 6 December 2026.</p>
     <p><a href="https://bykosh.com/">bykosh.com</a> · <a href="../">Korea Working Holiday guide</a> · <a href="https://bykosh.com/ja/korea-wh/pay/" hreflang="ja" lang="ja">日本語</a> · <a href="https://bykosh.com/about/">About</a> · <a href="https://bykosh.com/contact/">Contact</a> · <a href="https://bykosh.com/privacy.html">Privacy</a></p>
     <p>This page may show personalised ads through Google AdSense. Cookies used for ads and how to turn off personalised ads are described in the <a href="https://bykosh.com/privacy.html">Privacy Policy</a>.</p>

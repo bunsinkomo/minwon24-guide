@@ -424,6 +424,7 @@
   .about-link{pointer-events:auto;color:#8ea3c2;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.18em}
   .about-link:hover{color:#7df9ff}
 </style>
+<link rel="stylesheet" href="../../assets/site-kit.css">
 </head>
 <body>
 <div id="stage">
@@ -497,7 +498,43 @@
   </ul>
   <h2>Why twelve seconds</h2>
   <p>Twelve seconds is short enough to retry immediately and long enough that panic decides the outcome. The rank ladder is where the replay value sits — three seconds is a rookie, nine seconds is a close call, and twenty seconds earns S. If you can clear it twice in a row without hugging the edge, you have learned the pattern: stay near the middle and move in small arcs instead of long dashes.</p>
-  <p class="gi-links">More from bykosh: <a href="/night/">Night Walk 10km</a> · <a href="/island/">Island Survival</a> · <a href="/terrasim/">TerraSim</a> · <a href="/2126/">2126</a> · <a href="/cvs/">Convenience Store 60s</a></p>
+<!-- BK-CHIPS:START -->
+<nav aria-label="Main menu">
+  <ul class="bk-chips bk-chips--dark">
+    <li><a class="bk-chip" href="/#tools">Tools</a></li>
+    <li><a class="bk-chip" href="/minwon24/">Minwon24</a></li>
+    <li><a class="bk-chip" href="/deals/">Deals</a></li>
+    <li><a class="bk-chip" href="/#games">Games</a></li>
+    <li><a class="bk-chip" href="/guides/">Guides</a></li>
+  </ul>
+</nav>
+<!-- BK-CHIPS:END -->
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel bk-rel--dark" aria-label="Keep exploring">
+  <h2 class="bk-rel-h">Keep exploring</h2>
+  <div class="bk-rel-grid">
+    <a class="bk-rel-card" href="/night/">
+      <span class="bk-rel-tag">Game</span>
+      <b>Night Walk 10km</b>
+      <span class="bk-rel-sub">Tap left and right to walk out of the night</span>
+      <span class="bk-rel-go">Open →</span>
+    </a>
+    <a class="bk-rel-card" href="/terrasim/">
+      <span class="bk-rel-tag">Game</span>
+      <b>TerraSim planet simulator</b>
+      <span class="bk-rel-sub">Grow a planet through ten turns</span>
+      <span class="bk-rel-go">Open →</span>
+    </a>
+    <a class="bk-rel-card" href="/cvs/">
+      <span class="bk-rel-tag">Game</span>
+      <b>Convenience Store 60s</b>
+      <span class="bk-rel-sub">Clear a 60-second closing shift</span>
+      <span class="bk-rel-go">Open →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+<p class="gi-links">More from bykosh: <a href="/night/">Night Walk 10km</a> · <a href="/island/">Island Survival</a> · <a href="/terrasim/">TerraSim</a> · <a href="/2126/">2126</a> · <a href="/cvs/">Convenience Store 60s</a></p>
 </section>
 <script src="./game.js"></script>
 </body>

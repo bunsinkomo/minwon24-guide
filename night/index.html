@@ -369,8 +369,23 @@
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
 <script defer src="/ga.js"></script>
+<link rel="stylesheet" href="../assets/site-kit.css">
 </head>
 <body>
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar bk-bar--game">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools">생활도구</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/deals/">자취핫딜</a>
+      <a href="/#games" aria-current="page">게임</a>
+      <a href="/guides/">가이드</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
 
 <div class="wrap">
   <!-- 1. 시작 화면 -->
@@ -434,7 +449,32 @@
         <p class="faq-a">도메인과 호스팅 같은 운영비를 충당하려고 Google AdSense 등 맞춤형 광고를 운영·도입할 수 있습니다. 광고가 게재될 때 쓰이는 쿠키와 맞춤 광고를 끄는 방법은 <a href="/privacy.html" style="color:var(--accent-2)">개인정보처리방침</a>에 정리해 두었습니다.</p>
       </div>
 
-      <div class="page-foot">
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel bk-rel--darkpage" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid">
+    <a class="bk-rel-card" href="/cvs/">
+      <span class="bk-rel-tag">게임</span>
+      <b>편의점 마감 60초</b>
+      <span class="bk-rel-sub">손님을 넘겨 60초 마감을 버티는 타임어택</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/island/">
+      <span class="bk-rel-tag">게임</span>
+      <b>무인도 생존 시뮬레이터</b>
+      <span class="bk-rel-sub">무인도에서 버티는 선택형 생존 게임</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/juhyu-calculator/">
+      <span class="bk-rel-tag">급여</span>
+      <b>알바 급여·주휴수당 계산기</b>
+      <span class="bk-rel-sub">요일별 교대·결근·3.3%와 4대보험 실수령액까지</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+<div class="page-foot">
         <a href="/">bykosh.com 홈</a>
         <a href="/island/">무인도 생존 시뮬레이터</a>
         <a href="/juhyu-calculator/">주휴수당 계산기</a>

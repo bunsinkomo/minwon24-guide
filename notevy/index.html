@@ -84,13 +84,33 @@
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
 <script defer src="/ga.js"></script>
+<link rel="stylesheet" href="../assets/site-kit.css">
 </head>
 <body>
-<div class="page">
-  <div class="top">
-    <a class="brand" href="/"><span class="brand-k" aria-hidden="true">K</span>bykosh</a>
-    <a class="back" href="/">← 홈으로</a>
+
+
+
+
+
+
+
+
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools">생활도구</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/deals/">자취핫딜</a>
+      <a href="/#games">게임</a>
+      <a href="/guides/">가이드</a>
+    </nav>
   </div>
+</header>
+<!-- BK-BAR:END -->
+<div class="page">
+  
 
   <main>
     <p class="kicker">Notevy (노트비)</p>
@@ -147,9 +167,34 @@
       채점 결과는 학습 보조 수단이므로 시험 정답이나 법령 해석의 근거로 사용해서는 안 됩니다.
       자세한 내용은 <a href="/notevy/terms/">이용약관</a>에 있습니다.
     </p>
-  </main>
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid">
+    <a class="bk-rel-card" href="/life-roi/">
+      <span class="bk-rel-tag">생활도구</span>
+      <b>라이프 ROI 계산기</b>
+      <span class="bk-rel-sub">실질 시급·자취 정산·시간과 돈 비교</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/deals/">
+      <span class="bk-rel-tag">자취 살림</span>
+      <b>자취방 살림·겨울나기 20종</b>
+      <span class="bk-rel-sub">첫 달 예산표와 겨울 전기요금 예시까지</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/juhyu-calculator/">
+      <span class="bk-rel-tag">급여</span>
+      <b>알바 급여·주휴수당 계산기</b>
+      <span class="bk-rel-sub">요일별 교대·결근·3.3%와 4대보험 실수령액까지</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+</main>
 
-  <footer>
+<footer>
     <a href="/">홈</a>
     <a href="/notevy/privacy/">Notevy 개인정보처리방침</a>
     <a href="/notevy/terms/">Notevy 이용약관</a>

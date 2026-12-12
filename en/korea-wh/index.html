@@ -320,13 +320,31 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="../../assets/site-kit.css">
 </head>
 <body>
 <a class="skip" href="#cities">Skip to the city guide</a>
 <div class="page">
 
-  <header class="head">
-    <a class="brand" href="https://bykosh.com/"><span class="brand-k">K</span>bykosh</a>
+  <!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar bk-bar--stack">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com home"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <div class="bk-bar-extra"><div class="langs" aria-label="Language">
+      <span class="lang on" lang="en" aria-current="page">EN</span>
+      <a class="lang" href="https://bykosh.com/ja/korea-wh/" hreflang="ja" lang="ja">JA</a>
+    </div></div>
+    <nav class="bk-menu" aria-label="Main menu">
+      <a href="/#tools">Tools</a>
+      <a href="/minwon24/">Minwon24</a>
+      <a href="/deals/">Deals</a>
+      <a href="/#games">Games</a>
+      <a href="/guides/">Guides</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
+                      <header class="head head--local">
     <nav aria-label="Sections">
       <a href="#cities">Cities</a>
       <a href="#seasons">Seasons</a>
@@ -335,11 +353,7 @@
       <a href="#arrival">Arrival</a>
       <a class="nav-cta" href="pay/">Pay calculator</a>
     </nav>
-    <div class="langs" aria-label="Language">
-      <span class="lang on" lang="en" aria-current="page">EN</span>
-      <a class="lang" href="https://bykosh.com/ja/korea-wh/" hreflang="ja" lang="ja">JA</a>
-    </div>
-  </header>
+    </header>
 
   <section class="hero">
     <div class="mesh" aria-hidden="true"></div>
@@ -789,7 +803,32 @@
     <p class="kit-fine">Checkout and delivery are handled by Gumroad — the download link arrives as soon as payment clears.</p>
   </section>
 
-  <footer class="foot">
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="Keep exploring">
+  <h2 class="bk-rel-h">Keep exploring</h2>
+  <div class="bk-rel-grid">
+    <a class="bk-rel-card" href="pay/">
+      <span class="bk-rel-tag">Pay</span>
+      <b>2027 pay calculator</b>
+      <span class="bk-rel-sub">Take-home pay for a working-holiday job</span>
+      <span class="bk-rel-go">Open →</span>
+    </a>
+    <a class="bk-rel-card" href="/juhyu-calculator/">
+      <span class="bk-rel-tag">Pay</span>
+      <b>Shift pay & weekly-holiday calculator</b>
+      <span class="bk-rel-sub">Weekday shifts, absences, 3.3% vs four insurances</span>
+      <span class="bk-rel-go">Open →</span>
+    </a>
+    <a class="bk-rel-card" href="/deals/">
+      <span class="bk-rel-tag">Living</span>
+      <b>20 winter picks for a first flat</b>
+      <span class="bk-rel-sub">First-month budget and power-bill examples</span>
+      <span class="bk-rel-go">Open →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+<footer class="foot">
     <div class="foot-links">
       <a href="https://bykosh.com/">bykosh.com</a>
       <a href="pay/">Pay calculator (2027)</a>

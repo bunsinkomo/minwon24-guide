@@ -483,3 +483,21 @@ td.hours { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .skip-link:focus { left: 0; }
 .mt-0 { margin-top: 0; }
 .nowrap { white-space: nowrap; }
+
+/* ---------- 2안: 좁은 화면 첫 화면 압축 (민원24 시군·허브) ----------
+   개인 운영 안내 띠 + 공통 슬림 바를 얹어도 시군 페이지의 제목·핵심 요약·찾기 버튼이
+   첫 화면 안에 들어오도록 여백과 글자 크기만 줄인다. 문구·구조는 그대로 둔다. */
+@media (max-width: 560px) {
+  .site-notice { font-size: .8rem; line-height: 1.5; }
+  .site-notice .wrap { padding-top: 7px; padding-bottom: 7px; gap: 2px 8px; }
+  .site-notice strong { font-size: .74rem; padding: 1px 8px; }
+  .hero { padding: 24px 0 22px; }
+  .hero .eyebrow { font-size: .76rem; padding: 4px 10px; margin-bottom: 11px; }
+  .hero h1 { font-size: clamp(1.42rem, 5.9vw, 1.86rem); line-height: 1.3; margin-bottom: 10px; }
+  .hero p.lead { font-size: .96rem; line-height: 1.6; margin-bottom: 14px; }
+  .hero p.hero-source { font-size: .8rem; line-height: 1.52; margin-bottom: 14px; }
+  .hero-actions { gap: 8px; }
+  .hero-actions .btn { padding: 10px 14px; font-size: .9rem; }
+  main { padding-top: 24px; }
+  .toc { padding: 13px 14px; margin-bottom: 26px; }
+}

@@ -575,29 +575,33 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="../assets/site-kit.css">
 </head>
 <body>
 <a class="skip" href="#deals" data-i18n="skip">상품 목록으로 바로가기</a>
 
 <p class="ad-strip" role="note"><span class="in"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 11v5M12 8h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span data-i18n="adnotice">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</span></span></p>
 
-<header class="site-head">
-  <div class="head-in">
-    <a class="brand" href="https://bykosh.com/"><span class="brand-k" aria-hidden="true">K</span>bykosh <small data-i18n="brandTag">자취딜집</small></a>
-    <nav aria-label="사이트 메뉴" data-i18n-aria="nav.aria">
-      <a href="https://bykosh.com/" data-i18n="nav.home">홈</a>
-      <a href="https://bykosh.com/#guides" data-i18n="nav.guides">가이드</a>
-      <a href="https://bykosh.com/deals/" aria-current="page" data-i18n="nav.deals">자취딜</a>
-      <a href="/juhyu-calculator/" data-i18n="nav.calc">급여 계산기</a>
-    </nav>
-    <div class="lang-switch" role="group" aria-label="언어" data-i18n-aria="lang.aria">
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar bk-bar--stack">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span>bykosh<span class="bk-brand-tld">.com</span></a>
+    <div class="bk-bar-extra"><div class="lang-switch" role="group" aria-label="언어" data-i18n-aria="lang.aria">
       <button type="button" data-lang="ko" aria-pressed="true" lang="ko">한국어</button>
       <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
       <button type="button" data-lang="zh" aria-pressed="false" lang="zh-Hans">中文</button>
       <button type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
-    </div>
+    </div></div>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools">생활도구</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/deals/" aria-current="page">자취핫딜</a>
+      <a href="/#games">게임</a>
+      <a href="/guides/">가이드</a>
+    </nav>
   </div>
 </header>
+<!-- BK-BAR:END -->
 
 <main>
   <section class="hero" aria-labelledby="page-title">
@@ -1347,6 +1351,31 @@
     </div>
   </section>
 
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid">
+    <a class="bk-rel-card" href="/juhyu-calculator/">
+      <span class="bk-rel-tag">급여</span>
+      <b>알바 급여·주휴수당 계산기</b>
+      <span class="bk-rel-sub">요일별 교대·결근·3.3%와 4대보험 실수령액까지</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/life-roi/">
+      <span class="bk-rel-tag">생활도구</span>
+      <b>라이프 ROI 계산기</b>
+      <span class="bk-rel-sub">실질 시급·자취 정산·시간과 돈 비교</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/minwon24/">
+      <span class="bk-rel-tag">민원24</span>
+      <b>무인민원발급기 위치 안내</b>
+      <span class="bk-rel-sub">충남·경기 34개 시군 설치장소와 운영시간</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
   <footer class="site-foot">
     <p class="aff-foot" data-i18n="foot.aff">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     <p data-i18n="foot.note">가격·재고·배송 조건은 쿠팡 판매 페이지 기준이며, 확인일(2026-12-11) 이후 변동될 수 있습니다. 상품명과 이미지는 판매처가 제공한 정보입니다.</p>

@@ -583,8 +583,23 @@ textarea#shareText{
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
 <script defer src="/ga.js"></script>
+<link rel="stylesheet" href="../assets/site-kit.css">
 </head>
 <body>
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar bk-bar--game">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools">생활도구</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/deals/">자취핫딜</a>
+      <a href="/#games" aria-current="page">게임</a>
+      <a href="/guides/">가이드</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
 
 <div id="app">
   <section id="start" class="screen">
@@ -683,7 +698,32 @@ textarea#shareText{
         <p class="panel-note">기록은 이 브라우저의 이 기기에만 저장됩니다. 지운 삶은 되돌릴 수 없어요.</p>
       </section>
 
-      <footer class="footer">
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid">
+    <a class="bk-rel-card" href="/night/">
+      <span class="bk-rel-tag">게임</span>
+      <b>밤길 10km 생존 워킹</b>
+      <span class="bk-rel-sub">좌우 탭으로 걸어서 살아남는 횡스크롤 게임</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/terrasim/">
+      <span class="bk-rel-tag">게임</span>
+      <b>TerraSim 행성 시뮬레이터</b>
+      <span class="bk-rel-sub">10턴 동안 행성 문명을 키우는 게임</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/cvs/">
+      <span class="bk-rel-tag">게임</span>
+      <b>편의점 마감 60초</b>
+      <span class="bk-rel-sub">손님을 넘겨 60초 마감을 버티는 타임어택</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+<footer class="footer">
         <strong>5천만 분의 1</strong>은 실제 전생이나 미래를 알려 주지 않습니다. 통계로 만든 하나의 가능성일 뿐입니다.<br>
         통계 출처: 통계청 「2024년 출생·사망통계(잠정)」, 「2023년 생명표」, 「2024년 사망원인통계」, 「2024년 가계금융복지조사」, 「2024년 혼인·이혼통계」, 「2024 통계로 보는 1인가구」, 교육부·한국교육개발원 「2024년 교육통계」, KB금융지주경영연구소 「2024 한국 1인가구 보고서」. 게임의 임금·집값·생활비는 2026년 현재가를 단순화한 가정입니다. 원자료는 <a href="https://kosis.kr" target="_blank" rel="noopener">국가통계포털(kosis.kr)</a>에서 확인할 수 있습니다.
         <div class="help">힘든 마음이 들면 혼자 견디지 않아도 됩니다. <b>자살예방상담 109</b>, 정신건강상담 <b>1577-0199</b>, 청소년상담 <b>1388</b>.</div>

@@ -210,13 +210,19 @@ def main():
             return 2
         html = html.replace(anchor, "\n" + block + anchor, 1)
 
-    # 2) FAQ 마지막 details 뒤
-    faq_anchor = "\n    </div>\n  </section>\n\n  <footer class=\"site-foot\">"
+    # 2) FAQ 마지막 details 뒤 — 푸터 앞 가장 가까운 FAQ 컨테이너 닫힘에 넣는다.
+    #    푸터와 섹션 사이에 다른 블록(공통 슬림 바·연관 카드 등)이 들어와도 같은 자리를 찾는다.
     if FAQ_START not in html:
-        if faq_anchor not in html:
+        foot_at = html.find('<footer class="site-foot">')
+        faq_anchor = None
+        if foot_at >= 0:
+            for m in re.finditer(r"\n    </div>\n  </section>", html[:foot_at]):
+                faq_anchor = m
+        if faq_anchor is None:
             print("ERROR: faq end anchor not found", file=sys.stderr)
             return 2
-        html = html.replace(faq_anchor, "\n" + faq + faq_anchor, 1)
+        at = faq_anchor.start()
+        html = html[:at] + "\n" + faq + html[at:]
 
     # 3) FAQPage JSON-LD — 갱신본이 구조화 데이터를 통째로 지웠으면 @graph 끝에 되돌려 넣는다.
     node_text = schema_parts()

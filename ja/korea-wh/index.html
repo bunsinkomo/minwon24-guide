@@ -322,13 +322,31 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="../../assets/site-kit.css">
 </head>
 <body>
 <a class="skip" href="#cities">街のガイドへスキップ</a>
 <div class="page">
 
-  <header class="head">
-    <a class="brand" href="https://bykosh.com/"><span class="brand-k">K</span>bykosh</a>
+  <!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar bk-bar--stack">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com ホーム"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <div class="bk-bar-extra"><div class="langs" aria-label="言語">
+      <a class="lang" href="https://bykosh.com/en/korea-wh/" hreflang="en" lang="en">EN</a>
+      <span class="lang on" lang="ja" aria-current="page">JA</span>
+    </div></div>
+    <nav class="bk-menu" aria-label="メインメニュー">
+      <a href="/#tools">ツール</a>
+      <a href="/minwon24/">ミョンウォン24</a>
+      <a href="/deals/">お買い得</a>
+      <a href="/#games">ゲーム</a>
+      <a href="/guides/">ガイド</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
+                      <header class="head head--local">
     <nav aria-label="ページ内">
       <a href="#cities">街</a>
       <a href="#seasons">季節</a>
@@ -338,11 +356,7 @@
       <a href="#arrival">入国後</a>
       <a class="nav-cta" href="pay/">給与計算</a>
     </nav>
-    <div class="langs" aria-label="言語">
-      <a class="lang" href="https://bykosh.com/en/korea-wh/" hreflang="en" lang="en">EN</a>
-      <span class="lang on" lang="ja" aria-current="page">JA</span>
-    </div>
-  </header>
+    </header>
 
   <section class="hero">
     <div class="mesh" aria-hidden="true"></div>
@@ -743,7 +757,32 @@
     <p class="kit-fine">決済と配信はGumroadで行います。ガイド本体は英語です。</p>
   </section>
 
-  <footer class="foot">
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="続けて見る">
+  <h2 class="bk-rel-h">続けて見る</h2>
+  <div class="bk-rel-grid">
+    <a class="bk-rel-card" href="pay/">
+      <span class="bk-rel-tag">給与</span>
+      <b>2027年 給与計算</b>
+      <span class="bk-rel-sub">ワーホリ給与の手取り計算</span>
+      <span class="bk-rel-go">開く →</span>
+    </a>
+    <a class="bk-rel-card" href="/juhyu-calculator/">
+      <span class="bk-rel-tag">給与</span>
+      <b>アルバイト給与・週休手当計算機</b>
+      <span class="bk-rel-sub">曜日別シフト・欠勤・3.3%と4大保険の手取りまで</span>
+      <span class="bk-rel-go">開く →</span>
+    </a>
+    <a class="bk-rel-card" href="/deals/">
+      <span class="bk-rel-tag">暮らし</span>
+      <b>一人暮らし冬の必需品20選</b>
+      <span class="bk-rel-sub">初月予算表と電気代の例まで</span>
+      <span class="bk-rel-go">開く →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+<footer class="foot">
     <div class="foot-links">
       <a href="https://bykosh.com/">bykosh.com</a>
       <a href="pay/">給与計算機（2027）</a>

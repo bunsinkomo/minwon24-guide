@@ -1,0 +1,526 @@
+#!/usr/bin/env python3
+"""bykosh.com 공통 슬림 네비 · 연관 카드(디자인 2안)를 공개 페이지 전체에 다시 심는다.
+
+디자인 2안(전 페이지 네비·컬러·연관 카드 통일)의 실제 적용 도구.
+페이지별 CSS는 그대로 두고 assets/site-kit.css 한 장만 링크해 .bk-* 규격으로 맞춘다.
+
+  python3 tools/apply_site_kit.py            # 적용
+  python3 tools/apply_site_kit.py --check    # 적용 상태만 확인 (배포 전 게이트)
+"""
+import io
+import os
+import re
+import sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+BAR_START = "<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->"
+BAR_END = "<!-- BK-BAR:END -->"
+REL_START = "<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->"
+REL_END = "<!-- BK-REL:END -->"
+CHIP_START = "<!-- BK-CHIPS:START -->"
+CHIP_END = "<!-- BK-CHIPS:END -->"
+
+# 사이트 공통 메뉴: bykosh.com 로고(홈) + 핵심 5개
+NAV = {
+    "ko": [("생활도구", "/#tools"), ("민원24", "/minwon24/"), ("자취핫딜", "/deals/"), ("게임", "/#games"), ("가이드", "/guides/")],
+    "en": [("Tools", "/#tools"), ("Minwon24", "/minwon24/"), ("Deals", "/deals/"), ("Games", "/#games"), ("Guides", "/guides/")],
+    "ja": [("ツール", "/#tools"), ("ミョンウォン24", "/minwon24/"), ("お買い得", "/deals/"), ("ゲーム", "/#games"), ("ガイド", "/guides/")],
+}
+NAV_ARIA = {"ko": "주요 메뉴", "en": "Main menu", "ja": "メインメニュー"}
+BRAND_ARIA = {"ko": "bykosh.com 홈", "en": "bykosh.com home", "ja": "bykosh.com ホーム"}
+
+# 연관 카드 문구: 키 → (태그, 제목, 한 줄 설명, 링크)
+CARDS = {
+    "calc": ("급여", "알바 급여·주휴수당 계산기", "요일별 교대·결근·3.3%와 4대보험 실수령액까지", "/juhyu-calculator/"),
+    "roi": ("생활도구", "라이프 ROI 계산기", "실질 시급·자취 정산·시간과 돈 비교", "/life-roi/"),
+    "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
+    "minwon": ("민원24", "무인민원발급기 위치 안내", "충남·경기 34개 시군 설치장소와 운영시간", "/minwon24/"),
+    "guides": ("가이드", "bykosh 가이드 모음", "주휴수당 조건·밤길 공략·무인도 생존", "/guides/"),
+    "juhyu-guide": ("가이드", "2026 주휴수당 조건 정리", "주 15시간·개근 조건과 계산 예시", "/guides/juhyu-guide.html"),
+    "night": ("게임", "밤길 10km 생존 워킹", "좌우 탭으로 걸어서 살아남는 횡스크롤 게임", "/night/"),
+    "cvs": ("게임", "편의점 마감 60초", "손님을 넘겨 60초 마감을 버티는 타임어택", "/cvs/"),
+    "island": ("게임", "무인도 생존 시뮬레이터", "무인도에서 버티는 선택형 생존 게임", "/island/"),
+    "terrasim": ("게임", "TerraSim 행성 시뮬레이터", "10턴 동안 행성 문명을 키우는 게임", "/terrasim/"),
+    "2126": ("게임", "2126 인생 시뮬레이터", "2026년에 태어난 사람의 100년", "/2126/"),
+    "survive": ("게임", "Survive 12 Seconds", "12초를 버티는 원터치 생존 실험", "/lab/survive-12s/"),
+}
+CARDS_EN = {
+    "calc": ("Pay", "Shift pay & weekly-holiday calculator", "Weekday shifts, absences, 3.3% vs four insurances", "/juhyu-calculator/"),
+    "roi": ("Tools", "Life ROI calculator", "Real hourly wage, flat costs and time vs money", "/life-roi/"),
+    "deals": ("Living", "20 winter picks for a first flat", "First-month budget and power-bill examples", "/deals/"),
+    "minwon": ("Minwon24", "24h self-service kiosk map", "Kiosk locations and hours across 34 cities", "/minwon24/"),
+    "guides": ("Guides", "bykosh guide collection", "Weekly holiday pay, night walk and island survival", "/guides/"),
+    "pay": ("Pay", "2027 pay calculator", "Take-home pay for a working-holiday job", "pay/"),
+    "night": ("Game", "Night Walk 10km", "Tap left and right to walk out of the night", "/night/"),
+    "cvs": ("Game", "Convenience Store 60s", "Clear a 60-second closing shift", "/cvs/"),
+    "terrasim": ("Game", "TerraSim planet simulator", "Grow a planet through ten turns", "/terrasim/"),
+}
+CARDS_JA = {
+    "calc": ("給与", "アルバイト給与・週休手当計算機", "曜日別シフト・欠勤・3.3%と4大保険の手取りまで", "/juhyu-calculator/"),
+    "roi": ("ツール", "ライフROI計算機", "実質時給・一人暮らし精算・時間とお金の比較", "/life-roi/"),
+    "deals": ("暮らし", "一人暮らし冬の必需品20選", "初月予算表と電気代の例まで", "/deals/"),
+    "minwon": ("ミョンウォン24", "無人証明発給機の案内", "忠南・京畿34市郡の設置場所と運営時間", "/minwon24/"),
+    "guides": ("ガイド", "bykosh ガイド集", "週休手当の条件・夜道攻略・無人島サバイバル", "/guides/"),
+    "pay": ("給与", "2027年 給与計算", "ワーホリ給与の手取り計算", "pay/"),
+}
+BUY = {
+    "ko": ("유료 템플릿", "알바 급여·주휴수당 자동 계산 시트", "6,900원 · 결근·교대·야간까지 한 파일로 정산", "https://www.latpeed.com/products/mdcw2", "시트 보기 →"),
+    "en": ("Template", "Shift pay & weekly-holiday sheet", "6,900 KRW · absences, shifts and night pay in one file", "https://www.latpeed.com/products/mdcw2", "See the sheet →"),
+}
+
+# 민원24 지역 34곳 (충남 15 · 경기 19) — 접힌 목록으로 모든 지역 링크를 유지한다
+REGIONS = [
+    ("충남", [("asan", "아산시"), ("cheonan", "천안시"), ("seosan", "서산시"), ("dangjin", "당진시"),
+              ("gongju", "공주시"), ("boryeong", "보령시"), ("nonsan", "논산시"), ("hongseong", "홍성군"),
+              ("yesan", "예산군"), ("gyeryong", "계룡시"), ("buyeo", "부여군"), ("taean", "태안군"),
+              ("geumsan", "금산군"), ("seocheon", "서천군"), ("cheongyang", "청양군")]),
+    ("경기", [("pyeongtaek", "평택시"), ("anseong", "안성시"), ("osan", "오산시"), ("hwaseong", "화성시"),
+              ("suwon", "수원시"), ("yongin", "용인시"), ("siheung", "시흥시"), ("gimpo", "김포시"),
+              ("bucheon", "부천시"), ("anyang", "안양시"), ("seongnam", "성남시"), ("paju", "파주시"),
+              ("uijeongbu", "의정부시"), ("gwangmyeong", "광명시"), ("gunpo", "군포시"), ("uiwang", "의왕시"),
+              ("hanam", "하남시"), ("gwacheon", "과천시"), ("guri", "구리시")]),
+]
+REGION_SLUGS = [slug for _, items in REGIONS for slug, _ in items]
+
+
+def bar(lang="ko", current=None, game=False, extra="", stack=False):
+    links = []
+    for label, href in NAV[lang]:
+        cur = ' aria-current="page"' if current and current == label else ""
+        links.append(f'      <a href="{href}"{cur}>{label}</a>')
+    cls = "bk-bar"
+    if game:
+        cls += " bk-bar--game"
+    if stack:
+        cls += " bk-bar--stack"
+    out = [
+        BAR_START,
+        f'<header class="{cls}">',
+        '  <div class="bk-bar-in">',
+        f'    <a class="bk-brand" href="/" aria-label="{BRAND_ARIA[lang]}"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>',
+    ]
+    if extra:
+        out.append(f'    <div class="bk-bar-extra">{extra}</div>')
+    out += [
+        f'    <nav class="bk-menu" aria-label="{NAV_ARIA[lang]}">',
+        *links,
+        '    </nav>',
+        '  </div>',
+        '</header>',
+        BAR_END,
+    ]
+    return "\n".join(out)
+
+
+def chips(lang="ko", dark=True):
+    links = "\n".join(f'    <li><a class="bk-chip" href="{href}">{label}</a></li>' for label, href in NAV[lang])
+    cls = "bk-chips bk-chips--dark" if dark else "bk-chips"
+    return "\n".join([CHIP_START, f'<nav aria-label="{NAV_ARIA[lang]}">', f'  <ul class="{cls}">', links, '  </ul>', '</nav>', CHIP_END])
+
+
+def rel(keys, lang="ko", dark=False, heading=None, buy=None, on_dark=False):
+    table = CARDS_EN if lang == "en" else CARDS_JA if lang == "ja" else CARDS
+    head = heading or ("Keep exploring" if lang == "en" else "続けて見る" if lang == "ja" else "이어서 보기")
+    go = "Open →" if lang == "en" else "開く →" if lang == "ja" else "열어보기 →"
+    cls = " bk-rel--dark" if dark else (" bk-rel--darkpage" if on_dark else "")
+    out = [REL_START, f'<aside class="bk-rel{cls}" aria-label="{head}">',
+           f'  <h2 class="bk-rel-h">{head}</h2>', '  <div class="bk-rel-grid">']
+    for key in keys:
+        tag, title, sub, href = table[key]
+        out += [f'    <a class="bk-rel-card" href="{href}">',
+                f'      <span class="bk-rel-tag">{tag}</span>',
+                f'      <b>{title}</b>',
+                f'      <span class="bk-rel-sub">{sub}</span>',
+                f'      <span class="bk-rel-go">{go}</span>',
+                '    </a>']
+    if buy:
+        tag, title, sub, href, go_label = BUY[buy]
+        out += [f'    <a class="bk-rel-card bk-rel-card--buy" href="{href}" target="_blank" rel="noopener sponsored">',
+                f'      <span class="bk-rel-tag">{tag}</span>',
+                f'      <b>{title}</b>',
+                f'      <span class="bk-rel-sub">{sub}</span>',
+                f'      <span class="bk-rel-go">{go_label}</span>',
+                '    </a>']
+    out += ['  </div>', '</aside>', REL_END]
+    return "\n".join(out)
+
+
+def cities(current_slug=None):
+    out = ['<!-- BK-CITIES:START — 민원24 지역 34곳 전체 목록(접힘). tools/apply_site_kit.py 로 재적용 -->',
+           '<details class="bk-cities">',
+           '  <summary>무인민원발급기 안내 지역 34곳 전체 보기</summary>']
+    for group, items in REGIONS:
+        out.append(f'  <div class="bk-city-group"><b>{group}</b><ul>')
+        for slug, name in items:
+            cur = ' aria-current="page"' if slug == current_slug else ""
+            out.append(f'    <li><a href="/{slug}/"{cur}>{name}</a></li>')
+        out.append('  </ul></div>')
+    out += ['</details>', '<!-- BK-CITIES:END -->']
+    return "\n".join(out)
+
+
+def css_link(depth=0):
+    return f'<link rel="stylesheet" href="{"../" * depth}assets/site-kit.css">'
+
+
+def read(rel_path):
+    return io.open(os.path.join(ROOT, rel_path), encoding="utf-8").read()
+
+
+def write(rel_path, text):
+    io.open(os.path.join(ROOT, rel_path), "w", encoding="utf-8").write(text)
+
+
+def ensure_css(html, path=""):
+    """site-kit.css 링크를 페이지 깊이에 맞는 상대 경로로 보장한다."""
+    depth = path.count("/")
+    want = css_link(depth)
+    if "assets/site-kit.css" in html:
+        return re.sub(r'href="[^"]*assets/site-kit\.css"', f'href="{"../" * depth}assets/site-kit.css"', html)
+    if "</head>" not in html:
+        raise SystemExit("</head> 없음")
+    return html.replace("</head>", want + "\n</head>", 1)
+
+
+def put_before(html, anchor, block, count=1):
+    """anchor 줄 앞에 block 을 넣는다. anchor 의 들여쓰기는 그대로 남긴다."""
+    if html.count(anchor) < 1:
+        raise SystemExit(f"앵커 없음: {anchor[:70]}")
+    idx = html.index(anchor)
+    line_start = html.rfind("\n", 0, idx) + 1
+    indent = html[line_start:idx]
+    if indent.strip():
+        indent = ""
+    return html[:line_start] + block + "\n" + indent + html[idx:]
+
+
+def replace_once(html, pattern, new, flags=re.S):
+    m = re.search(pattern, html, flags)
+    if not m:
+        raise SystemExit(f"패턴 없음: {pattern[:70]}")
+    return html[:m.start()] + new + html[m.end():]
+
+
+def apply_bar(html, pattern, new):
+    """공통 슬림 네비를 심는다. 이미 있으면 같은 자리에서 새 마크업으로 갈아 끼운다."""
+    if BAR_START in html:
+        a = html.index(BAR_START)
+        b = html.index(BAR_END, a) + len(BAR_END)
+        return html[:a] + new + html[b:]
+    return replace_once(html, pattern, new)
+
+
+def refresh_bar(html, new):
+    """본문에 이미 심은 슬림 바(게임 페이지)도 새 마크업으로 맞춘다."""
+    if BAR_START not in html:
+        return html
+    a = html.index(BAR_START)
+    b = html.index(BAR_END, a) + len(BAR_END)
+    return html[:a] + new + html[b:]
+
+
+def remove_block(html, start, end):
+    if start not in html:
+        return html
+    a = html.index(start)
+    b = html.index(end, a) + len(end)
+    line_start = html.rfind("\n", 0, a) + 1
+    return html[:line_start] + html[b:].lstrip("\n")
+
+
+def place_rel(html, block, anchor=None):
+    """연관 카드(+지역 목록)를 본문 끝에 다시 놓는다. 이미 있으면 옮긴다."""
+    html = remove_block(html, REL_START, REL_END)
+    html = remove_block(html, "<!-- BK-CITIES:START", "<!-- BK-CITIES:END -->")
+    if anchor:
+        target = anchor
+    else:
+        main_at = html.find("</main>")
+        foot_at = html.find("<footer")
+        # 푸터가 </main> 안쪽이면 푸터 앞, 바깥이면 </main> 앞(= 본문 끝)에 둔다
+        if main_at < 0:
+            target = "<footer"
+        elif foot_at < 0 or main_at < foot_at:
+            target = "</main>"
+        else:
+            target = "<footer"
+    return put_before(html, target, block)
+
+
+changed = []
+
+
+def commit(path, html):
+    write(path, html)
+    changed.append(path)
+
+
+def apply_region_pages():
+    """민원24 시군 34곳 + 허브: 34개 지역 네비 → 공통 슬림 네비, 하단에 지역 전체 목록·연관 카드."""
+    for slug in REGION_SLUGS:
+        path = f"{slug}/index.html"
+        html = ensure_css(read(path), path)
+        html = apply_bar(html, r'<header class="site-header">.*?</header>', bar("ko", "민원24"))
+        html = place_rel(html, rel(["calc", "roi", "deals"]) + "\n" + cities(slug))
+        commit(path, html)
+
+    path = "minwon24/index.html"
+    html = ensure_css(read(path), path)
+    html = apply_bar(html, r'<header class="site-header">.*?</header>', bar("ko", "민원24"))
+    html = place_rel(html, rel(["calc", "roi", "deals"]))
+    commit(path, html)
+
+
+def apply_hub():
+    """허브: 로고·메뉴만 있던 머리를 공통 슬림 바로 바꾸고, 내용 폭 밖으로 뺀다."""
+    path = "index.html"
+    html = ensure_css(read(path), path)
+    html = remove_marked(html)
+    if re.search(r'<header class="head">', html):
+        html = replace_once(html, r'\s*<header class="head">.*?</header>', "")
+    html = put_before(html, '<div class="page">', bar("ko"))
+    if ".bk-bar + .page > main" not in html:
+        html = html.replace("</style>", "  .bk-bar + .page > main { padding-top: 16px; }\n</style>", 1)
+    commit(path, html)
+
+
+def apply_guides():
+    pages = {
+        "guides/index.html": ["minwon", "calc", "deals"],
+        "guides/juhyu-guide.html": ["calc", "roi", "deals"],
+        "guides/night-strategy.html": ["night", "cvs", "terrasim"],
+        "guides/island-survival-guide.html": ["island", "night", "survive"],
+    }
+    for path, keys in pages.items():
+        html = ensure_css(read(path), path)
+        html = apply_bar(html, r'<header class="site-head">.*?</header>', bar("ko", "가이드"))
+        html = place_rel(html, rel(keys))
+        commit(path, html)
+
+
+def remove_marked(html):
+    if BAR_START not in html:
+        return html
+    a = html.index(BAR_START)
+    b = html.index(BAR_END, a) + len(BAR_END)
+    return html[:a] + html[b:]
+
+
+def apply_docs():
+    """소개·문의·방침·노트비 문서: 페이지 폭(780px) 밖에 공통 슬림 바를 둔다."""
+    for path in ("about/index.html", "contact/index.html", "privacy.html",
+                 "notevy/index.html", "notevy/privacy/index.html", "notevy/terms/index.html"):
+        html = ensure_css(read(path), path)
+        html = remove_marked(html)
+        if re.search(r'<div class="top">', html):
+            html = replace_once(html, r'\s*<div class="top">.*?</div>', "")
+        html = put_before(html, '<div class="page">', bar("ko"))
+        commit(path, html)
+
+    path = "notevy/index.html"
+    html = read(path)
+    html = place_rel(html, rel(["roi", "deals", "calc"]))
+    commit(path, html)
+
+    path = "survey/index.html"
+    html = ensure_css(read(path), path)
+    html = replace_once(html, r'<header class="site-head">.*?</header>', bar("ko")) \
+        if BAR_START not in html else replace_marked(html, bar("ko"))
+    html = place_rel(html, rel(["calc", "deals", "minwon"]))
+    commit(path, html)
+
+    path = "404.html"
+    html = ensure_css(read(path), path)
+    html = replace_once(html, r'<header class="site-header">.*?</header>', bar("ko")) \
+        if BAR_START not in html else replace_marked(html, bar("ko"))
+    commit(path, html)
+
+
+def apply_tools():
+    # 라이프 ROI: 계산기 바로 아래에 도구 2종 + 실상품 CTA
+    path = "life-roi/index.html"
+    html = ensure_css(read(path), path)
+    html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
+    if REL_START not in html:
+        anchor = '  <section class="sec">\n  <details class="acc">'
+        if anchor not in html:
+            raise SystemExit("life-roi 앵커 없음")
+        html = html.replace(anchor, rel(["calc", "deals"], buy="ko") + "\n" + anchor, 1)
+    commit(path, html)
+
+    # 주휴수당 계산기
+    path = "juhyu-calculator/index.html"
+    html = ensure_css(read(path), path)
+    html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
+    html = place_rel(html, rel(["roi", "juhyu-guide", "deals"]))
+    commit(path, html)
+
+    # 자취 핫딜 — 12:00 갱신 뒤에도 살아남도록 에디토리얼 마커 바깥에 둔다
+    path = "deals/index.html"
+    html = ensure_css(read(path), path)
+    if BAR_START not in html:
+        mm = re.search(r'<div class="lang-switch".*?</div>', html, re.S)
+        if not mm:
+            raise SystemExit("deals 언어 전환 없음")
+        extra = mm.group(0)
+        html = html.replace(extra, "", 1)
+        html = replace_once(html, r'<header class="site-head">.*?</header>',
+                            bar("ko", "자취핫딜", extra=extra, stack=True))
+    html = place_rel(html, rel(["calc", "roi", "minwon"]))
+    commit(path, html)
+
+
+def replace_marked(html, new):
+    a = html.index(BAR_START)
+    b = html.index(BAR_END, a) + len(BAR_END)
+    return html[:a] + new + html[b:]
+
+
+def apply_korea_wh():
+    """영문·일문 워홀 가이드: 전역 슬림 바 + 페이지 안 목차(로컬 헤더) 유지.
+
+    언어 전환은 슬림 바 오른쪽으로 옮기고, 로컬 헤더에서는 로고를 뺀다(로고 중복 제거).
+    """
+    for path, lang, keys in (
+        ("en/korea-wh/index.html", "en", ["pay", "calc", "deals"]),
+        ("en/korea-wh/pay/index.html", "en", ["calc", "guides", "deals"]),
+        ("ja/korea-wh/index.html", "ja", ["pay", "calc", "deals"]),
+        ("ja/korea-wh/pay/index.html", "ja", ["calc", "guides", "deals"]),
+    ):
+        html = ensure_css(read(path), path)
+        if path.endswith("korea-wh/index.html"):
+            hm = re.search(r'<header class="head[^"]*">(.*?)</header>', html, re.S)
+            if not hm:
+                raise SystemExit(f"{path}: 로컬 헤더 없음")
+            inner = hm.group(1)
+            lm = re.search(r'<div class="langs".*?</div>', inner, re.S)
+            langs = lm.group(0) if lm else ""
+            inner_clean = re.sub(r'<a class="brand".*?</a>\s*', "", inner, count=1, flags=re.S)
+            inner_clean = re.sub(r'<div class="langs".*?</div>\s*', "", inner_clean, count=1, flags=re.S)
+            head_block = '  <header class="head head--local">' + inner_clean + "</header>"
+            if BAR_START in html:
+                em = re.search(r'<div class="bk-bar-extra">(.*?)</div>\s*(?=<nav class="bk-menu")', html, re.S)
+                extra = em.group(1) if em else langs
+                html = html[:hm.start()] + "@@BKHEAD@@" + html[hm.end():]
+                html = replace_marked(html, bar(lang, extra=extra, stack=bool(extra)))
+                html = html.replace("@@BKHEAD@@", head_block, 1)
+            else:
+                html = html[:hm.start()] + bar(lang, extra=langs, stack=bool(langs)) + "\n" + head_block + html[hm.end():]
+        else:
+            tm = re.search(r'<div class="top[^"]*">\s*<div class="top-in">(.*?)</div>\s*</div>', html, re.S)
+            if not tm:
+                raise SystemExit(f"{path}: 상단 바 없음")
+            inner = tm.group(1)
+            inner_clean = re.sub(r'<span class="logo".*?</span>\s*|<span class="brandname">.*?</span>\s*', "", inner, flags=re.S)
+            top_block = '<div class="top top--local"><div class="top-in">' + inner_clean + "</div></div>"
+            if BAR_START in html:
+                html = html[:tm.start()] + "@@BKTOP@@" + html[tm.end():]
+                html = replace_marked(html, bar(lang))
+                html = html.replace("@@BKTOP@@", top_block, 1)
+            else:
+                html = html[:tm.start()] + bar(lang) + "\n" + top_block + html[tm.end():]
+        html = place_rel(html, rel(keys, lang=lang))
+        commit(path, html)
+
+
+def apply_games():
+    # 밤길 10km — 스크롤되는 페이지라 공통 슬림 바를 그대로 얹는다
+    path = "night/index.html"
+    html = ensure_css(read(path), path)
+    html = refresh_bar(html, bar("ko", "게임", game=True))
+    if BAR_START not in html:
+        html = html.replace("<body>", "<body>\n" + bar("ko", "게임", game=True), 1)
+    html = place_rel(html, rel(["cvs", "island", "calc"], on_dark=True), anchor='<div class="page-foot">')
+    commit(path, html)
+
+    # 5천만 분의 1
+    path = "korea-life/index.html"
+    html = ensure_css(read(path), path)
+    html = refresh_bar(html, bar("ko", "게임", game=True))
+    if BAR_START not in html:
+        html = html.replace("<body>", "<body>\n" + bar("ko", "게임", game=True), 1)
+    html = place_rel(html, rel(["night", "terrasim", "cvs"]), anchor='<footer class="footer">')
+    commit(path, html)
+
+    # 2126
+    path = "2126/index.html"
+    html = ensure_css(read(path), path)
+    html = refresh_bar(html, bar("ko", "게임", game=True))
+    if BAR_START not in html:
+        html = html.replace("<body>", "<body>\n" + bar("ko", "게임", game=True), 1)
+    html = place_rel(html, rel(["night", "terrasim", "cvs"]), anchor='<footer class="foot">')
+    commit(path, html)
+
+    # 테라심 — 고정 레이아웃이라 시작 화면 안에 메뉴 칩 + 연관 카드만
+    path = "terrasim/index.html"
+    html = ensure_css(read(path), path)
+    block = chips("ko") + "\n" + rel(["night", "2126", "cvs"], on_dark=True)
+    html = place_rel(remove_block(html, CHIP_START, CHIP_END), block, anchor='<nav class="site-nav" aria-label="사이트 안내">')
+    commit(path, html)
+
+    # 편의점 마감 60초 — 플레이 UI는 그대로, 시작 화면 소개 아래에 메뉴·연관 카드
+    path = "cvs/index.html"
+    html = ensure_css(read(path), path)
+    html = remove_block(html, CHIP_START, CHIP_END)
+    html = place_rel(html, rel(["night", "terrasim", "calc"], on_dark=True), anchor='<nav class="foot">')
+    html = put_before(html, '<section class="gintro"', chips("ko"))
+    commit(path, html)
+
+    # Survive 12 Seconds — 소개 섹션 끝에 메뉴·연관 카드
+    path = "lab/survive-12s/index.html"
+    html = ensure_css(read(path), path)
+    block = chips("en", dark=True) + "\n" + rel(["night", "terrasim", "cvs"], lang="en", dark=True)
+    html = place_rel(remove_block(html, CHIP_START, CHIP_END), block, anchor='<p class="gi-links">More from bykosh:')
+    commit(path, html)
+
+
+CHECK_TARGETS = [
+    "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
+    "juhyu-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "guides/night-strategy.html", "guides/island-survival-guide.html", "notevy/index.html",
+    "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
+    "night/index.html", "cvs/index.html", "2126/index.html", "terrasim/index.html",
+    "lab/survive-12s/index.html", "korea-life/index.html",
+] + [f"{s}/index.html" for s in REGION_SLUGS]
+CHECK_NO_REL = {"index.html", "404.html", "privacy.html", "about/index.html", "contact/index.html",
+                "notevy/privacy/index.html", "notevy/terms/index.html"}
+
+
+def check():
+    bad = []
+    for path in CHECK_TARGETS + ["privacy.html", "about/index.html", "contact/index.html",
+                                 "notevy/privacy/index.html", "notevy/terms/index.html",
+                                 "en/korea-wh/pay/index.html", "ja/korea-wh/pay/index.html"]:
+        html = read(path)
+        if "assets/site-kit.css" not in html:
+            bad.append(f"{path}: site-kit.css 없음")
+        if 'class="bk-bar' not in html and 'class="bk-chips' not in html:
+            bad.append(f"{path}: 공통 슬림 네비 없음")
+        if path not in CHECK_NO_REL and REL_START not in html:
+            bad.append(f"{path}: 연관 카드 없음")
+    print("검사", len(CHECK_TARGETS) + 7, "페이지")
+    if bad:
+        print("\n".join(" - " + b for b in bad))
+        print("결과: 문제", len(bad), "건")
+        return 1
+    print("결과: 통과 (문제 0)")
+    return 0
+
+
+def main():
+    if "--check" in sys.argv:
+        sys.exit(check())
+    apply_region_pages()
+    apply_hub()
+    apply_guides()
+    apply_docs()
+    apply_tools()
+    apply_korea_wh()
+    apply_games()
+    print(f"{len(changed)}개 파일 갱신")
+    sys.exit(check())
+
+
+if __name__ == "__main__":
+    main()

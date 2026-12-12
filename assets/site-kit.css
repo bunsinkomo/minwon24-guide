@@ -1,0 +1,327 @@
+/* ==========================================================================
+   bykosh.com 공용 슬림 네비 · 연관 카드 · 디자인 토큰  (2026-12 디자인 2안)
+   - 모든 페이지가 이 파일 하나를 링크한다. 페이지 고유 CSS와 충돌하지 않도록
+     클래스는 전부 .bk- 접두사를 쓰고, 변수도 --bk- 로만 정의한다.
+   - 광고 iframe과 겹칠 때 생기는 흐림 아티팩트를 피하려고 backdrop-filter 는 쓰지 않는다.
+   ========================================================================== */
+:root {
+  --bk-ink: #14213d;
+  --bk-soft: #43536f;
+  --bk-line: #dfe5ee;
+  --bk-surface: #ffffff;
+  --bk-bg: #f6f8fb;
+  --bk-brand: #0b4f6c;
+  --bk-brand-2: #0f766e;
+  --bk-brand-soft: #e8f2f8;
+  --bk-accent: #f4a261;
+  --bk-badge-bg: #e6f6f2;
+  --bk-badge-ink: #0b6b5f;
+  --bk-radius: 14px;
+  --bk-shadow: 0 10px 26px rgba(20, 33, 61, .07);
+  --bk-bar-h: 52px;
+}
+
+html { scroll-padding-top: calc(var(--bk-bar-h) + 6px); }
+
+/* ---------- 1. 상단 슬림 네비 ---------- */
+.bk-bar {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  background: var(--bk-surface);
+  border-bottom: 1px solid var(--bk-line);
+}
+.bk-bar-in {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 14px;
+  min-height: var(--bk-bar-h);
+}
+.bk-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  min-height: 44px;
+  color: var(--bk-ink);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  text-decoration: none;
+}
+.bk-brand:hover { text-decoration: none; }
+.bk-brand-k {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: linear-gradient(140deg, var(--bk-brand), var(--bk-brand-2));
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.bk-brand-tld { color: #5b6879; font-size: 12px; font-weight: 700; margin-left: 1px; }
+
+.bk-menu {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+.bk-menu::-webkit-scrollbar { display: none; }
+.bk-menu li { margin: 0; flex: none; }
+.bk-menu a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--bk-line);
+  border-radius: 999px;
+  background: var(--bk-surface);
+  color: var(--bk-soft);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+.bk-menu a:hover { background: #f2f6fa; color: var(--bk-ink); text-decoration: none; }
+.bk-menu a[aria-current="page"] {
+  background: var(--bk-brand);
+  border-color: var(--bk-brand);
+  color: #fff;
+}
+.bk-menu a:focus-visible,
+.bk-chip:focus-visible,
+.bk-rel-card:focus-visible {
+  outline: 3px solid #7cc4ff;
+  outline-offset: 2px;
+}
+
+/* 좁은 화면: 로고는 그대로 두고 메뉴만 한 줄 가로 스크롤 (오른쪽은 흐리게) */
+@media (max-width: 760px) {
+  .bk-bar-in { gap: 6px; padding: 0 12px; }
+  .bk-brand { font-size: 14.5px; }
+  .bk-menu {
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), transparent 100%);
+    padding-right: 22px;
+  }
+  .bk-menu a { min-height: 44px; padding: 0 12px; font-size: 12.5px; }
+}
+
+/* 오른쪽 슬롯(언어 전환 등 페이지 고유 컨트롤) */
+.bk-bar-extra { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+/* 두 줄로 접히는 페이지(언어 전환 4개처럼 폭을 많이 쓰는 경우) */
+@media (max-width: 760px) {
+  .bk-bar--stack .bk-bar-in { flex-wrap: wrap; row-gap: 2px; padding-top: 6px; padding-bottom: 6px; min-height: 0; }
+  .bk-bar--stack .bk-brand { order: 1; }
+  .bk-bar--stack .bk-bar-extra { order: 2; margin-left: auto; }
+  .bk-bar--stack .bk-menu {
+    order: 3;
+    flex: 1 0 100%;
+    margin: 0 -12px;
+    padding: 0 22px 0 12px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), transparent 100%);
+  }
+  .bk-bar--stack .bk-menu a { min-height: 40px; }
+}
+
+/* 게임처럼 화면 전체를 쓰는 페이지: 스크롤을 따라오지 않는 얇은 줄 */
+.bk-bar--game {
+  position: static;
+  background: #0b1120;
+  border-bottom: 1px solid rgba(255, 255, 255, .10);
+}
+.bk-bar--game .bk-brand { color: #eef5ff; font-size: 13.5px; min-height: 40px; }
+.bk-bar--game .bk-brand-k { width: 22px; height: 22px; font-size: 11px; border-radius: 7px; }
+.bk-bar--game .bk-brand-tld { color: #8a99b5; font-size: 11px; }
+.bk-bar--game .bk-bar-in { min-height: 40px; max-width: 720px; }
+.bk-bar--game .bk-menu { gap: 4px; }
+.bk-bar--game .bk-menu a {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 11.5px;
+  color: #b7c4dc;
+  background: rgba(255, 255, 255, .05);
+  border-color: rgba(255, 255, 255, .12);
+}
+.bk-bar--game .bk-menu a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.bk-bar--game .bk-menu a[aria-current="page"] { background: #2b6cb0; border-color: #2b6cb0; color: #fff; }
+@media (max-width: 760px) {
+  .bk-bar--game .bk-menu a { min-height: 36px; font-size: 11px; }
+}
+
+/* 게임 시작 화면에 넣는 메뉴 칩 줄 (플레이 화면은 건드리지 않는다) */
+.bk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+}
+.bk-chips li { margin: 0; }
+.bk-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--bk-line);
+  border-radius: 999px;
+  background: var(--bk-surface);
+  color: var(--bk-soft);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.bk-chip:hover { background: #f2f6fa; color: var(--bk-ink); text-decoration: none; }
+.bk-chips--dark .bk-chip {
+  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .14);
+  color: #c7d4ea;
+}
+.bk-chips--dark .bk-chip:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+
+/* ---------- 2. 연관 순환 카드 ---------- */
+.bk-rel {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 30px 18px 10px;
+}
+.bk-rel-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: .95rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--bk-ink);
+}
+.bk-rel-h::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--bk-line); }
+.bk-rel-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 620px) { .bk-rel-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.bk-rel-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 15px;
+  min-height: 44px;
+  background: var(--bk-surface);
+  border: 1px solid var(--bk-line);
+  border-radius: var(--bk-radius);
+  box-shadow: var(--bk-shadow);
+  color: var(--bk-ink);
+  text-decoration: none;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.bk-rel-card:hover { text-decoration: none; border-color: #b9d4e4; transform: translateY(-1px); }
+.bk-rel-tag {
+  align-self: flex-start;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--bk-badge-bg);
+  color: var(--bk-badge-ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+.bk-rel-card b { font-size: .97rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; }
+.bk-rel-sub { font-size: .85rem; line-height: 1.5; color: var(--bk-soft); }
+.bk-rel-go { margin-top: auto; padding-top: 6px; font-size: .85rem; font-weight: 800; color: var(--bk-brand); }
+
+/* 실상품(유료 시트) 카드 — 다른 카드와 같은 규격, 어두운 톤으로만 구분 */
+.bk-rel-card--buy {
+  background: linear-gradient(150deg, #0f1e3d, #172b53 58%, #0b1730);
+  border-color: #1d3363;
+  color: #eaf0ff;
+}
+.bk-rel-card--buy:hover { border-color: #35538f; }
+.bk-rel-card--buy .bk-rel-tag {
+  background: rgba(120, 160, 255, .16);
+  border: 1px solid rgba(140, 175, 255, .32);
+  color: #a9c6ff;
+}
+.bk-rel-card--buy .bk-rel-sub { color: #b9c8e6; }
+.bk-rel-card--buy .bk-rel-go { color: #9fc0ff; }
+
+/* 어두운 페이지(게임)용 */
+.bk-rel--dark .bk-rel-h { color: #eaf0ff; }
+.bk-rel--dark .bk-rel-h::after { background: rgba(255, 255, 255, .14); }
+.bk-rel--dark .bk-rel-card {
+  background: #121a2b;
+  border-color: rgba(255, 255, 255, .12);
+  color: #eaf0ff;
+  box-shadow: none;
+}
+.bk-rel--dark .bk-rel-card:hover { border-color: rgba(125, 211, 252, .45); }
+.bk-rel--dark .bk-rel-tag { background: rgba(125, 211, 252, .14); color: #9fe6ff; }
+.bk-rel--dark .bk-rel-sub { color: #a9b8d0; }
+.bk-rel--dark .bk-rel-go { color: #7dd3fc; }
+.bk-rel--dark .bk-rel-card--buy { background: linear-gradient(150deg, #16294f, #1d3a6b 60%, #101d38); }
+
+/* 어두운 페이지 위에 흰 카드를 얹을 때: 제목만 밝게 */
+.bk-rel--darkpage .bk-rel-h { color: #eaf0ff; }
+.bk-rel--darkpage .bk-rel-h::after { background: rgba(255, 255, 255, .18); }
+
+/* 지역 페이지: 34개 시군 전체 목록(접힘) */
+.bk-cities {
+  background: var(--bk-surface);
+  border: 1px solid var(--bk-line);
+  border-radius: var(--bk-radius);
+  margin: 18px 0 0;
+  padding: 0 16px;
+  box-shadow: var(--bk-shadow);
+}
+.bk-cities > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 8px 0;
+  font-size: .92rem;
+  font-weight: 800;
+  color: var(--bk-ink);
+}
+.bk-cities > summary::-webkit-details-marker { display: none; }
+.bk-cities > summary::after { content: "+"; color: var(--bk-brand); font-weight: 800; font-size: 1.1rem; }
+.bk-cities[open] > summary::after { content: "–"; }
+.bk-cities .bk-city-group { margin: 0 0 12px; }
+.bk-cities .bk-city-group b { display: block; font-size: .8rem; letter-spacing: .04em; color: var(--bk-soft); margin: 0 0 6px; }
+.bk-cities ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.bk-cities li { margin: 0; }
+.bk-cities a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--bk-line);
+  border-radius: 999px;
+  font-size: .84rem;
+  font-weight: 700;
+  color: var(--bk-soft);
+  text-decoration: none;
+}
+.bk-cities a:hover { background: #f2f6fa; color: var(--bk-ink); text-decoration: none; }
+.bk-cities a[aria-current="page"] { background: var(--bk-brand-soft); border-color: #bcd9e8; color: var(--bk-brand); }

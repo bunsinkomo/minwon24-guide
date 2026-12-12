@@ -50,6 +50,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
 <script defer src="/ga.js"></script>
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="../assets/site-kit.css">
 </head>
 <body>
 <header class="bar">
@@ -141,7 +142,43 @@
         <p class="gi-links">More games: <a href="/night/">Night Walk 10km</a> · <a href="/island/">Island Survival</a> · <a href="/2126/">2126</a> · <a href="/cvs/">Convenience Store 60s</a> · <a href="/lab/survive-12s/">Survive 12 Seconds</a></p>
       </div>
     </section>
-    <nav class="site-nav" aria-label="사이트 안내">
+<!-- BK-CHIPS:START -->
+<nav aria-label="주요 메뉴">
+  <ul class="bk-chips bk-chips--dark">
+    <li><a class="bk-chip" href="/#tools">생활도구</a></li>
+    <li><a class="bk-chip" href="/minwon24/">민원24</a></li>
+    <li><a class="bk-chip" href="/deals/">자취핫딜</a></li>
+    <li><a class="bk-chip" href="/#games">게임</a></li>
+    <li><a class="bk-chip" href="/guides/">가이드</a></li>
+  </ul>
+</nav>
+<!-- BK-CHIPS:END -->
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel bk-rel--darkpage" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid">
+    <a class="bk-rel-card" href="/night/">
+      <span class="bk-rel-tag">게임</span>
+      <b>밤길 10km 생존 워킹</b>
+      <span class="bk-rel-sub">좌우 탭으로 걸어서 살아남는 횡스크롤 게임</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/2126/">
+      <span class="bk-rel-tag">게임</span>
+      <b>2126 인생 시뮬레이터</b>
+      <span class="bk-rel-sub">2026년에 태어난 사람의 100년</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/cvs/">
+      <span class="bk-rel-tag">게임</span>
+      <b>편의점 마감 60초</b>
+      <span class="bk-rel-sub">손님을 넘겨 60초 마감을 버티는 타임어택</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+<nav class="site-nav" aria-label="사이트 안내">
       <a href="/">bykosh.com</a>
       <a href="/about/" data-nav="about">소개</a>
       <a href="/contact/" data-nav="contact">문의</a>

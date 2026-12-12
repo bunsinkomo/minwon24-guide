@@ -277,6 +277,7 @@
   }
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="../assets/site-kit.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 바로가기</a>
@@ -285,16 +286,20 @@
   <div class="in"><b>알림</b> · 이 페이지에는 추천인(제휴) 링크가 들어 있습니다. 링크를 통해 가입하면 bykosh에 소정의 리워드가 지급될 수 있고, 가입자 쪽에 추가 비용은 없습니다. 조건은 2026년 12월 6일 각 사이트 공식 안내 기준입니다.</div>
 </div>
 
-<header class="site-head">
-  <div class="head-in">
-    <a class="brand" href="/"><span class="brand-k" aria-hidden="true">K</span>bykosh</a>
-    <nav aria-label="바로가기">
-      <a href="/">허브</a>
-      <a href="/juhyu-calculator/">급여 계산기</a>
-      <a href="/deals/">자취딜</a>
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools">생활도구</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/deals/">자취핫딜</a>
+      <a href="/#games">게임</a>
+      <a href="/guides/">가이드</a>
     </nav>
   </div>
 </header>
+<!-- BK-BAR:END -->
 
 <main class="page" id="main">
   <nav class="crumb" aria-label="위치">
@@ -574,7 +579,32 @@
     </div>
   </article>
 
-  <footer>
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid">
+    <a class="bk-rel-card" href="/juhyu-calculator/">
+      <span class="bk-rel-tag">급여</span>
+      <b>알바 급여·주휴수당 계산기</b>
+      <span class="bk-rel-sub">요일별 교대·결근·3.3%와 4대보험 실수령액까지</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/deals/">
+      <span class="bk-rel-tag">자취 살림</span>
+      <b>자취방 살림·겨울나기 20종</b>
+      <span class="bk-rel-sub">첫 달 예산표와 겨울 전기요금 예시까지</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/minwon24/">
+      <span class="bk-rel-tag">민원24</span>
+      <b>무인민원발급기 위치 안내</b>
+      <span class="bk-rel-sub">충남·경기 34개 시군 설치장소와 운영시간</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+<footer>
     <div class="foot-links">
       <a href="/">bykosh 허브</a>
       <a href="/juhyu-calculator/">알바 급여 계산기</a>

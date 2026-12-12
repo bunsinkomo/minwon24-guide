@@ -206,19 +206,30 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="../../../assets/site-kit.css">
 </head>
 <body>
 <a class="skip" href="#calc">計算機へスキップ</a>
 
-<div class="top">
-  <div class="top-in">
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com ホーム"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="メインメニュー">
+      <a href="/#tools">ツール</a>
+      <a href="/minwon24/">ミョンウォン24</a>
+      <a href="/deals/">お買い得</a>
+      <a href="/#games">ゲーム</a>
+      <a href="/guides/">ガイド</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
+<div class="top top--local"><div class="top-in">
     <a class="back" href="../" aria-label="韓国ワーキングホリデーガイドに戻る">← ガイド</a>
-    <span class="logo" aria-hidden="true">K</span>
-    <span class="brandname">bykosh</span>
     <span class="top-badge">2027年賃金</span>
     <a class="lang" href="https://bykosh.com/en/korea-wh/pay/" hreflang="en" lang="en">EN</a>
-  </div>
-</div>
+  </div></div>
 
 <div class="wrap">
   <section class="hero">
@@ -368,7 +379,32 @@
     <a class="btn" href="https://bykosh.com/minwon24/">行政サービス</a>
   </div>
 
-  <footer class="foot">
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="続けて見る">
+  <h2 class="bk-rel-h">続けて見る</h2>
+  <div class="bk-rel-grid">
+    <a class="bk-rel-card" href="/juhyu-calculator/">
+      <span class="bk-rel-tag">給与</span>
+      <b>アルバイト給与・週休手当計算機</b>
+      <span class="bk-rel-sub">曜日別シフト・欠勤・3.3%と4大保険の手取りまで</span>
+      <span class="bk-rel-go">開く →</span>
+    </a>
+    <a class="bk-rel-card" href="/guides/">
+      <span class="bk-rel-tag">ガイド</span>
+      <b>bykosh ガイド集</b>
+      <span class="bk-rel-sub">週休手当の条件・夜道攻略・無人島サバイバル</span>
+      <span class="bk-rel-go">開く →</span>
+    </a>
+    <a class="bk-rel-card" href="/deals/">
+      <span class="bk-rel-tag">暮らし</span>
+      <b>一人暮らし冬の必需品20選</b>
+      <span class="bk-rel-sub">初月予算表と電気代の例まで</span>
+      <span class="bk-rel-go">開く →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+<footer class="foot">
     <p>給与明細ではなく概算です。控除は契約・在留資格・自治体で変わり、国民年金は国籍によっても変わります（国民年金公団の外国人給付案内を参照）。円換算は₩1,000≒¥110（2026年12月の参考レート）。制度は2026年12月6日に確認。</p>
     <p><a href="https://bykosh.com/">bykosh.com</a> · <a href="../">韓国ワーキングホリデーガイド</a> · <a href="https://bykosh.com/about/">運営者情報</a> · <a href="https://bykosh.com/contact/">お問い合わせ</a> · <a href="https://bykosh.com/privacy.html">プライバシー</a></p>
     <p>このページにはGoogle AdSenseによるパーソナライズ広告が表示される場合があります。広告用クッキーとパーソナライズ広告の停止方法は<a href="https://bykosh.com/privacy.html">プライバシーポリシー</a>に記載しています。</p>
