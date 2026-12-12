@@ -272,6 +272,16 @@ def apply_region_pages():
     commit(path, html)
 
 
+def apply_ai_office():
+    """AI 오피스 구축 키트 랜딩(/ai-office/): 공통 슬림 네비 + 연관 카드."""
+    path = "ai-office/index.html"
+    html = ensure_css(read(path), path)
+    html = remove_marked(html)
+    html = put_before(html, '<div class="page">', bar("ko"))
+    html = place_rel(html, rel(["calc", "roi", "deals"]))
+    commit(path, html)
+
+
 def apply_hub():
     """허브: 로고·메뉴만 있던 머리를 공통 슬림 바로 바꾸고, 내용 폭 밖으로 뺀다."""
     path = "index.html"
@@ -477,7 +487,7 @@ def apply_games():
 
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
-    "juhyu-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "juhyu-calculator/index.html", "ai-office/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
     "night/index.html", "cvs/index.html", "2126/index.html", "terrasim/index.html",
@@ -513,6 +523,7 @@ def main():
         sys.exit(check())
     apply_region_pages()
     apply_hub()
+    apply_ai_office()
     apply_guides()
     apply_docs()
     apply_tools()
