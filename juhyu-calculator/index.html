@@ -318,6 +318,12 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
   .sec .acc[open]>summary .chev::before{content:"\2212"}
   .sec .acc[open]>summary{border-bottom:1px solid var(--line)}
   .sec .acc .acc-body{padding:14px 18px 18px}
+  /* 2026-12-12: 핵심 해설 2편(주휴 조건·3.3% vs 4대보험)은 접지 않고 상시 노출 */
+  .sec .acc-open>.acc-sum{display:flex;align-items:center;gap:10px;min-height:52px;padding:15px 18px 4px}
+  .sec .acc-open>.acc-sum h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.42}
+  .sec .acc-open>.acc-body{padding:8px 18px 18px}
+  .sec .acc-open .info{background:transparent;box-shadow:none;padding:0}
+  .sec .acc-open .tblwrap{box-shadow:none;border:1px solid var(--line)}
   .sec .acc .acc-body>.sub:first-child{margin-top:0}
   .sec .acc .info{background:transparent;box-shadow:none;padding:0}
   .sec .acc .tblwrap{box-shadow:none;border:1px solid var(--line)}
@@ -325,6 +331,8 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
   @media (max-width:600px){
     .sec{margin-top:20px}
     .sec .acc>summary{padding:12px 15px;min-height:50px}
+    .sec .acc-open>.acc-sum{padding:13px 15px 3px}
+    .sec .acc-open>.acc-body{padding:7px 15px 15px}
     .sec .acc>summary h2{font-size:14.6px}
     .sec .acc .acc-body{padding:12px 15px 15px}
   }
@@ -345,8 +353,9 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
       <a href="/#tools" aria-current="page">생활도구</a>
       <a href="/minwon24/">민원24</a>
       <a href="/deals/">자취핫딜</a>
-      <a href="/#games">게임</a>
       <a href="/guides/">가이드</a>
+      <a href="/#games">게임</a>
+      <a href="/about/">소개</a>
     </nav>
   </div>
 </header>
@@ -650,10 +659,9 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
 
   <!-- 주휴수당 조건 -->
   <section class="sec">
-    <details class="acc">
-      <summary><h2>주휴수당 받는 조건 3가지</h2><span class="chev" aria-hidden="true"></span></summary>
-      <div class="acc-body">
-    <h2>주휴수당 받는 조건 3가지</h2>
+    <section class="acc acc-open">
+    <div class="acc-sum"><h2>주휴수당 받는 조건 3가지</h2></div>
+    <div class="acc-body">
     <p class="sub">세 가지를 모두 채워야 받을 수 있습니다. 하나라도 빠지면 0원입니다.</p>
     <div class="info">
       <div class="cond">
@@ -678,7 +686,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
     </div>
   
       </div>
-    </details>
+    </section>
   </section>
 
   <!-- 15시간 -->
@@ -713,10 +721,9 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
 
   <!-- 3.3% vs 4대보험 -->
   <section class="sec">
-    <details class="acc">
-      <summary><h2>3.3%와 4대보험, 뭐가 유리할까</h2><span class="chev" aria-hidden="true"></span></summary>
-      <div class="acc-body">
-    <h2>3.3%와 4대보험, 뭐가 유리할까</h2>
+    <section class="acc acc-open">
+    <div class="acc-sum"><h2>3.3%와 4대보험, 뭐가 유리할까</h2></div>
+    <div class="acc-body">
     <p class="sub">실수령액만 보면 3.3%, 복지까지 보면 4대보험입니다.</p>
     <div class="info">
       <div class="tblwrap">
@@ -756,7 +763,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
     </div>
   
       </div>
-    </details>
+    </section>
   </section>
 
   <!-- FAQ -->

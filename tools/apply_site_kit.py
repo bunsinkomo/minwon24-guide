@@ -22,10 +22,12 @@ CHIP_START = "<!-- BK-CHIPS:START -->"
 CHIP_END = "<!-- BK-CHIPS:END -->"
 
 # 사이트 공통 메뉴: bykosh.com 로고(홈) + 핵심 5개
+# 2026-12-12: AdSense '가치가 별로 없는 콘텐츠' 대응 — 메뉴 비중을 정보·가이드 중심으로
+# 바꾸고 소개(/about/)를 메뉴에 올렸다. 게임은 가이드 뒤로 내렸다.
 NAV = {
-    "ko": [("생활도구", "/#tools"), ("민원24", "/minwon24/"), ("자취핫딜", "/deals/"), ("게임", "/#games"), ("가이드", "/guides/")],
-    "en": [("Tools", "/#tools"), ("Minwon24", "/minwon24/"), ("Deals", "/deals/"), ("Games", "/#games"), ("Guides", "/guides/")],
-    "ja": [("ツール", "/#tools"), ("ミョンウォン24", "/minwon24/"), ("お買い得", "/deals/"), ("ゲーム", "/#games"), ("ガイド", "/guides/")],
+    "ko": [("생활도구", "/#tools"), ("민원24", "/minwon24/"), ("자취핫딜", "/deals/"), ("가이드", "/guides/"), ("게임", "/#games"), ("소개", "/about/")],
+    "en": [("Tools", "/#tools"), ("Minwon24", "/minwon24/"), ("Deals", "/deals/"), ("Guides", "/guides/"), ("Games", "/#games"), ("About", "/about/")],
+    "ja": [("ツール", "/#tools"), ("ミョンウォン24", "/minwon24/"), ("お買い得", "/deals/"), ("ガイド", "/guides/"), ("ゲーム", "/#games"), ("サイト紹介", "/about/")],
 }
 NAV_ARIA = {"ko": "주요 메뉴", "en": "Main menu", "ja": "メインメニュー"}
 BRAND_ARIA = {"ko": "bykosh.com 홈", "en": "bykosh.com home", "ja": "bykosh.com ホーム"}

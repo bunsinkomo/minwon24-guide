@@ -4,6 +4,14 @@
      (tools/deals-editorial.html → tools/apply_deals_editorial.py) */
   .ed-acc{max-width:1140px;margin:22px auto 0;padding:0 22px}
   .ed-acc > details{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+  /* 2026-12-12: 에디토리얼은 접지 않고 상시 노출 (AdSense 심사관·첫 화면에서 바로 읽히게) */
+  .ed-acc--open{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+  .ed-acc--open .ed-open-head{padding:17px 20px 1px}
+  .ed-acc--open .ed-open-head h2{margin:0 0 5px;font-size:16.5px;font-weight:820;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}
+  .ed-acc--open .ed-open-head p{margin:0;color:var(--muted);font-size:12.4px;line-height:1.62}
+  .ed-acc--open .ed-open-list{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+  .ed-acc--open .ed-open-list a{display:inline-flex;align-items:center;min-height:36px;padding:0 11px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink2);font-size:11.6px;font-weight:700;text-decoration:none}
+  .ed-acc--open .ed-open-list a:hover{border-color:#c4d0e2;color:var(--ink)}
   .ed-acc summary{
     display:flex;align-items:center;gap:10px;min-height:56px;padding:14px 18px;cursor:pointer;
     list-style:none;font-size:15px;font-weight:820;letter-spacing:-.03em;color:var(--ink);
@@ -38,6 +46,11 @@
     .ed-acc{padding:0 14px;margin-top:16px}
     .ed-acc summary{min-height:52px;padding:12px 15px;font-size:13.6px}
     .ed-acc summary .edhint{display:none}
+    .ed-acc--open .ed-open-head{padding:14px 15px 0}
+    .ed-acc--open .ed-open-head h2{font-size:15.2px}
+    .ed-acc--open .ed-open-head p{font-size:11.6px}
+    .ed-acc--open .ed-open-list{margin-top:8px;gap:5px}
+    .ed-acc--open .ed-open-list a{min-height:34px;font-size:11px;padding:0 9px}
     .ed-acc .how-in{padding:16px 15px 14px}
     .ed-acc .how p{font-size:12.4px;line-height:1.72}
     .how-in table.bud{font-size:11.4px}
@@ -116,13 +129,17 @@
   }
 </style>
 
-<section class="ed-acc" aria-label="자취 장바구니 읽을거리">
-<details class="edacc">
-  <summary>
-    <span data-i18n="edit.accQ">사는 순서 · 단가 보는 법 · 겨울 전기요금 · 5만 원 예산표</span>
-    <span class="edhint" data-i18n="edit.accH">글 4개 펼치기</span>
-    <span class="chev" aria-hidden="true"></span>
-  </summary>
+<section class="ed-acc ed-acc--open" aria-labelledby="deals-reading">
+  <div class="ed-open-head">
+    <h2 id="deals-reading" data-i18n="edit.accQ">사는 순서 · 단가 보는 법 · 겨울 전기요금 · 5만 원 예산표</h2>
+    <p data-i18n="edit.openLead">가격표보다 먼저 읽으면 좋은 네 편입니다. 사는 순서, 단가 보는 법, 겨울 전기요금 계산, 첫 달 5만 원 예산표를 이 페이지 안에 그대로 실었습니다.</p>
+    <ul class="ed-open-list">
+      <li><a href="#order" data-i18n="edit.h1">첫 자취 장바구니, 사는 순서</a></li>
+      <li><a href="#pick" data-i18n="edit.h2">같은 값이면 이렇게 고릅니다</a></li>
+      <li><a href="#bill" data-i18n="edit.billH">겨울 전기요금, W 숫자를 원으로 바꾸면</a></li>
+      <li><a href="#budget" data-i18n="edit.budH">첫 달 5만 원, 어디에 얼마씩</a></li>
+    </ul>
+  </div>
 <section class="how" aria-labelledby="order">
   <div class="how-in">
     <h2 id="order" data-i18n="edit.h1">첫 자취 장바구니, 사는 순서</h2>
@@ -189,7 +206,6 @@
     <p data-i18n-html="edit.budP3">5만 원 밖으로 미룰 것도 정해 두면 덜 흔들립니다. 순서는 <b>뽁뽁이(9,680원) → 전기요(39,900원) → 멀티탭(7,500원) → 미니히터(19,900원)</b>입니다. 뽁뽁이와 문풍지는 한 번 사면 매달 요금을 깎아 주는 지출이고, 히터는 사는 값보다 쓰는 값이 큰 지출입니다. 400W 히터를 하루 4시간씩 한 달 쓰면 제품값의 3분의 1이 전기요금으로 더 나갑니다.</p>
   </div>
 </section>
-</details>
 </section>
 <!-- DEALS-EDITORIAL:END -->
 

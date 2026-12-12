@@ -337,7 +337,16 @@ def main():
 
     # 1) 「이렇게 골랐습니다」 위에 두 섹션
     anchor = '\n  <section class="how" aria-labelledby="how-title">'
-    if START not in html:
+    if START in html:
+        # 원본(tools/deals-editorial.html)이 바뀌었으면 페이지 블록도 같은 내용으로 맞춘다.
+        a = html.index(START)
+        b = html.index("<!-- DEALS-EDITORIAL:END", a) + len("<!-- DEALS-EDITORIAL:END -->")
+        current = html[a:b].strip()
+        want = block.strip()
+        if current != want:
+            html = html[:a] + want + html[b:]
+            print("editorial block synced from tools/deals-editorial.html")
+    else:
         if anchor not in html:
             print("ERROR: how-title anchor not found", file=sys.stderr)
             return 2
@@ -345,7 +354,13 @@ def main():
 
     # 2) FAQ 마지막 details 뒤 — 푸터 앞 가장 가까운 FAQ 컨테이너 닫힘에 넣는다.
     #    푸터와 섹션 사이에 다른 블록(공통 슬림 바·연관 카드 등)이 들어와도 같은 자리를 찾는다.
-    if FAQ_START not in html:
+    if FAQ_START in html:
+        a = html.index(FAQ_START)
+        b = html.index("<!-- DEALS-EDITORIAL-FAQ:END", a) + len("<!-- DEALS-EDITORIAL-FAQ:END -->")
+        if html[a:b].strip() != faq.strip():
+            html = html[:a] + faq.strip() + html[b:]
+            print("editorial FAQ synced")
+    else:
         foot_at = html.find('<footer class="site-foot">')
         faq_anchor = None
         if foot_at >= 0:

@@ -244,6 +244,12 @@ footer p{margin:0 0 8px}
 .sec .acc[open]>summary .chev::before{content:"\2212"}
 .sec .acc[open]>summary{border-bottom:1px solid var(--line)}
 .sec .acc .acc-body{padding:14px 18px 18px}
+/* 2026-12-12: 핵심 해설 3편은 접지 않고 상시 노출 */
+.sec .acc-open>.acc-sum{display:flex;align-items:center;gap:10px;min-height:54px;padding:15px 18px 4px}
+.sec .acc-open>.acc-sum h2{margin:0;font-size:clamp(15.5px,4.2vw,17px);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.sec .acc-open>.acc-body{padding:8px 18px 18px}
+.sec .acc-open .info{background:transparent;box-shadow:none;padding:0}
+.sec .acc-open .tblwrap{box-shadow:none;border:1px solid var(--line)}
 .sec .acc .acc-body>.sub:first-child{margin-top:0}
 .sec .acc .info{background:transparent;box-shadow:none;padding:0}
 .sec .acc .tblwrap{box-shadow:none;border:1px solid var(--line)}
@@ -260,6 +266,8 @@ footer p{margin:0 0 8px}
   .calcwrap{margin-top:12px}
   .sec{margin-top:20px}
   .sec .acc>summary{min-height:50px;padding:12px 15px}
+  .sec .acc-open>.acc-sum{padding:13px 15px 3px}
+  .sec .acc-open>.acc-body{padding:7px 15px 15px}
   .sec .acc .acc-body{padding:12px 15px 15px}
 }
 </style>
@@ -280,8 +288,9 @@ footer p{margin:0 0 8px}
       <a href="/#tools" aria-current="page">생활도구</a>
       <a href="/minwon24/">민원24</a>
       <a href="/deals/">자취핫딜</a>
-      <a href="/#games">게임</a>
       <a href="/guides/">가이드</a>
+      <a href="/#games">게임</a>
+      <a href="/about/">소개</a>
     </nav>
   </div>
 </header>
@@ -610,34 +619,10 @@ footer p{margin:0 0 8px}
     </div>
   </section>
 
-<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
-<aside class="bk-rel" aria-label="이어서 보기">
-  <h2 class="bk-rel-h">이어서 보기</h2>
-  <div class="bk-rel-grid">
-    <a class="bk-rel-card" href="/juhyu-calculator/">
-      <span class="bk-rel-tag">급여</span>
-      <b>알바 급여·주휴수당 계산기</b>
-      <span class="bk-rel-sub">요일별 교대·결근·3.3%와 4대보험 실수령액까지</span>
-      <span class="bk-rel-go">열어보기 →</span>
-    </a>
-    <a class="bk-rel-card" href="/deals/">
-      <span class="bk-rel-tag">자취 살림</span>
-      <b>자취방 살림·겨울나기 20종</b>
-      <span class="bk-rel-sub">첫 달 예산표와 겨울 전기요금 예시까지</span>
-      <span class="bk-rel-go">열어보기 →</span>
-    </a>
-    <a class="bk-rel-card bk-rel-card--buy" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=life-roi" target="_blank" rel="noopener noreferrer sponsored">
-      <span class="bk-rel-tag">유료 템플릿</span>
-      <b>알바 급여·주휴수당 자동 계산 시트</b>
-      <span class="bk-rel-sub">6,900원 · 한 달 5분이면 정산 끝 · 결근·교대·야간까지 한 파일로</span>
-      <span class="bk-rel-go">시트 보기 →</span>
-    </a>
-  </div>
-</aside>
-<!-- BK-REL:END -->
+
   <section class="sec">
-  <details class="acc">
-    <summary><h2 id="why-title">실질 시급이 줄어드는 네 가지</h2><span class="chev" aria-hidden="true"></span></summary>
+  <section class="acc acc-open" aria-labelledby="why-title">
+    <div class="acc-sum"><h2 id="why-title">실질 시급이 줄어드는 네 가지</h2></div>
     <div class="acc-body">
     
     <p class="sub">명목 시급에서 빠지는 것은 세금만이 아닙니다. 아래 네 가지가 순서대로 깎습니다.</p>
@@ -652,12 +637,12 @@ footer p{margin:0 0 8px}
     </div>
   
     </div>
-  </details>
+  </section>
 </section>
 
   <section class="sec">
-  <details class="acc">
-    <summary><h2 id="ex-title">같은 시급, 다른 하루 — 계산 예시 3가지</h2><span class="chev" aria-hidden="true"></span></summary>
+  <section class="acc acc-open" aria-labelledby="ex-title">
+    <div class="acc-sum"><h2 id="ex-title">같은 시급, 다른 하루 — 계산 예시 3가지</h2></div>
     <div class="acc-body">
     
     <p class="sub">아래 값은 모두 이 페이지의 계산기로 다시 뽑을 수 있는 숫자입니다. 3.3% 원천징수 기준입니다.</p>
@@ -724,12 +709,12 @@ footer p{margin:0 0 8px}
     <p class="note"><b>고정비가 86%(542,000원)</b>입니다. 전기·가스를 아껴 사용량이 절반이 되어도 총액은 7%밖에 줄지 않습니다. 반대로 월세를 5만 원 낮추면 하루 <b>1,667원</b>, 1년 <b>60만 원</b>이 줄어듭니다. 그래서 자취 살림에서 가장 큰 레버는 사용량이 아니라 <b>월세·관리비</b>입니다. 소득 180만 원이면 부담률은 <b>35.0%</b>로, 흔히 권하는 30% 선을 넘습니다. 2인 분담이면 같은 집이 315,000원, 하루 10,500원이 됩니다.</p>
   
     </div>
-  </details>
+  </section>
 </section>
 
   <section class="sec">
-  <details class="acc">
-    <summary><h2 id="lever-title">실질 시급 1,000원을 올리는 순서</h2><span class="chev" aria-hidden="true"></span></summary>
+  <section class="acc acc-open" aria-labelledby="lever-title">
+    <div class="acc-sum"><h2 id="lever-title">실질 시급 1,000원을 올리는 순서</h2></div>
     <div class="acc-body">
     
     <p class="sub">기본값(시급 10,320원·주 20시간·왕복 90분·하루 8,000원 지출·3.3%)에서 하나씩만 바꿔 본 값입니다.</p>
@@ -753,7 +738,7 @@ footer p{margin:0 0 8px}
     <p class="note">출퇴근을 30분 줄이는 것만으로 시급 500원을 올리는 것(<b>+422원</b>)보다 큰 폭(<b>+725원</b>)이 오릅니다. 세금도, 교통비도 붙지 않는 시간이기 때문입니다. 반대로 근무일을 하루 줄이면 실질 시급은 <b>7,255원 그대로</b>인데 월 순수익은 <b>173,371원</b> 줄어듭니다. 출퇴근도 함께 줄어 시간당 값은 유지되지만 통장에 남는 돈은 줄어드는 것입니다. 생활비가 고정돼 있다면 근무일을 줄이는 선택은 실질 시급이 아니라 월 순수익을 먼저 보게 만듭니다.</p>
   
     </div>
-  </details>
+  </section>
 </section>
 
   <section class="sec">
@@ -883,6 +868,31 @@ footer p{margin:0 0 8px}
     <p>이 페이지에는 Google AdSense 등 맞춤형 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
     <p>계산 결과는 참고용 추정치입니다. 실제 급여는 근로계약·취업규칙·회사 규정에, 실제 청구액은 고지서에 따릅니다.</p>
   </footer>
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid">
+    <a class="bk-rel-card" href="/juhyu-calculator/">
+      <span class="bk-rel-tag">급여</span>
+      <b>알바 급여·주휴수당 계산기</b>
+      <span class="bk-rel-sub">요일별 교대·결근·3.3%와 4대보험 실수령액까지</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/deals/">
+      <span class="bk-rel-tag">자취 살림</span>
+      <b>자취방 살림·겨울나기 20종</b>
+      <span class="bk-rel-sub">첫 달 예산표와 겨울 전기요금 예시까지</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card bk-rel-card--buy" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=life-roi" target="_blank" rel="noopener noreferrer sponsored">
+      <span class="bk-rel-tag">유료 템플릿</span>
+      <b>알바 급여·주휴수당 자동 계산 시트</b>
+      <span class="bk-rel-sub">6,900원 · 한 달 5분이면 정산 끝 · 결근·교대·야간까지 한 파일로</span>
+      <span class="bk-rel-go">시트 보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
 </main>
 
 <script type="application/ld+json">
