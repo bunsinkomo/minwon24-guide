@@ -298,6 +298,28 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
 .preview .fine{font-size:11px;color:var(--gray2);padding:6px 20px 0;line-height:1.6;margin:0}
 .preview .cta{margin:14px 20px 0;padding:14px 16px}
 .preview .cta p.fine{padding:8px 0 0;text-align:center;color:#96A4B8}
+
+  /* 1안 — 하단 긴 가이드는 접어 두고 계산기를 먼저 */
+  .sec .acc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .sec .acc>summary{display:flex;align-items:center;gap:10px;min-height:52px;padding:14px 18px;cursor:pointer;list-style:none}
+  .sec .acc>summary::-webkit-details-marker{display:none}
+  .sec .acc>summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+  .sec .acc>summary h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.42}
+  .sec .acc>summary .chev{margin-left:auto;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue-soft);color:var(--blue);font-size:14px;font-weight:800;line-height:1}
+  .sec .acc>summary .chev::before{content:"+"}
+  .sec .acc[open]>summary .chev::before{content:"\2212"}
+  .sec .acc[open]>summary{border-bottom:1px solid var(--line)}
+  .sec .acc .acc-body{padding:14px 18px 18px}
+  .sec .acc .acc-body>.sub:first-child{margin-top:0}
+  .sec .acc .info{background:transparent;box-shadow:none;padding:0}
+  .sec .acc .tblwrap{box-shadow:none;border:1px solid var(--line)}
+  .sec .acc .acc-body>:last-child{margin-bottom:0}
+  @media (max-width:600px){
+    .sec{margin-top:20px}
+    .sec .acc>summary{padding:12px 15px;min-height:50px}
+    .sec .acc>summary h2{font-size:14.6px}
+    .sec .acc .acc-body{padding:12px 15px 15px}
+  }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
@@ -604,6 +626,9 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
 
   <!-- 주휴수당 조건 -->
   <section class="sec">
+    <details class="acc">
+      <summary><h2>주휴수당 받는 조건 3가지</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
     <h2>주휴수당 받는 조건 3가지</h2>
     <p class="sub">세 가지를 모두 채워야 받을 수 있습니다. 하나라도 빠지면 0원입니다.</p>
     <div class="info">
@@ -627,10 +652,16 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
       </div>
       <div class="note" style="margin-top:12px">주휴수당은 <b>5인 미만 사업장에도 적용</b>됩니다. 편의점·카페처럼 직원이 몇 명 없는 곳도 주 15시간 이상이면 받을 수 있습니다.</div>
     </div>
+  
+      </div>
+    </details>
   </section>
 
   <!-- 15시간 -->
   <section class="sec">
+    <details class="acc">
+      <summary><h2>주 15시간 미만이면?</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
     <h2>주 15시간 미만이면?</h2>
     <p class="sub">‘초단시간 근로자’로 분류되어 주휴수당이 발생하지 않습니다.</p>
     <div class="info">
@@ -651,10 +682,16 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
       <div class="note"><b>초단시간이면 4대보험도 대부분 붙지 않습니다</b> — 국민연금·건강보험은 월 소정근로시간 60시간(4.345주로 나누면 주 13.8시간) 미만이면 사업장가입 대상이 아니고, 고용보험도 1개월 소정 60시간 미만 또는 주 15시간 미만이면 적용 제외입니다. 다만 <b>같은 사업에서 3개월 이상 계속 일하면 고용보험은 적용</b>됩니다(2023.6.27 신설). 산재보험은 근로시간과 관계없이 사업주가 전액 부담합니다. 그래서 계산기에서도 주 13.8시간 미만은 4대보험 공제를 0원으로 두었습니다.</div>
       <div class="note"><b>그래도 야간수당은 나올 수 있습니다</b> — 초단시간 근로자에게 빠지는 것은 주휴수당·연차(제55조·제60조)이고, 야간·연장·휴일 가산(제56조)은 빠지지 않습니다. 5인 이상 사업장에서 주 15시간 미만으로 밤에 일했다면 야간가산 0.5배는 받아야 합니다.</div>
     </div>
+  
+      </div>
+    </details>
   </section>
 
   <!-- 3.3% vs 4대보험 -->
   <section class="sec">
+    <details class="acc">
+      <summary><h2>3.3%와 4대보험, 뭐가 유리할까</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
     <h2>3.3%와 4대보험, 뭐가 유리할까</h2>
     <p class="sub">실수령액만 보면 3.3%, 복지까지 보면 4대보험입니다.</p>
     <div class="info">
@@ -693,6 +730,9 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
       </div>
       <div class="note">2027년 국민연금 5.0%와 장기요양 0.9994%는 확정된 값(장기요양은 시행령 개정 입법예고 단계)이라 계산기에서도 그대로 적용합니다. <b>고용보험 1.0% 인상안은 2026년 12월 5일 기준 공포가 확인되지 않아 현행 0.9%로 계산</b>했고, 위 표에서 ‘확정 전’으로 표시합니다. 인상안이 확정되면 4대보험 합계가 10.0947%(주 20시간 기준 월 112,636원)가 됩니다.</div>
     </div>
+  
+      </div>
+    </details>
   </section>
 
   <!-- FAQ -->
@@ -700,7 +740,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
     <h2>자주 묻는 질문</h2>
     <p class="sub">계산하면서 가장 많이 나오는 질문만 모았습니다.</p>
     <div class="info faq">
-      <details open>
+      <details>
         <summary>요일마다 근무시간이 다르면 어떤 값을 입력하나요?</summary>
         <div class="a">두 가지 방법이 있습니다. ① 간편 계산의 <b>‘4주 합계’</b>에 최근 4주 동안 일한 시간을 모두 더해 넣으면 합계÷4가 1주 소정근로시간이 되어 주 15시간 기준을 판정합니다(4주에 20·18·12·16시간이면 평균 16.5시간). ② 요일마다 출퇴근 시각이 정해져 있다면 계산 방식에서 <b>‘요일마다 근무시간이 달라요’</b>를 골라 요일별 시각·휴게를 넣으세요. 이 모드는 요일별 <b>실근무 합계</b>를 보여주며, 그 값을 소정근로시간에 자동으로 대입하지 않습니다.</div>
       </details>

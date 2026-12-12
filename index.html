@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>bykosh — 게임·생활 도구·디지털 템플릿</title>
-<meta name="description" content="밤길 10km, 무인도 생존, 5천만 분의 1 한국인 인생 시뮬레이터, 2126 미래 100년, 편의점 마감 60초, 알바 급여·주휴수당 계산기, 무인민원발급기 안내까지. 로그인 없이 바로 쓰는 게임과 도구를 한곳에 모았습니다.">
+<title>bykosh — 알바 급여 계산기·무인민원발급기·자취 핫딜·웹게임</title>
+<meta name="description" content="주휴수당·실질 시급 계산기, 무인민원발급기 안내(충남·경기 34개 시군), 자취 살림 핫딜 20종, 설문 패널 가이드, 그리고 밤길 10km·무인도 생존·2126 등 짧은 웹게임 7종까지. 로그인 없이 바로 쓰는 도구를 한 화면에 모았습니다.">
 <link rel="canonical" href="https://bykosh.com/">
 <meta name="google-site-verification" content="ptZsnTQ9row0QLBh8gQFKnQ40yWvyzxS7UQ-XuCHuDs">
 <meta name="robots" content="index,follow">
@@ -12,8 +12,8 @@
 <meta name="theme-color" content="#0a1120">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bykosh">
-<meta property="og:title" content="bykosh — 게임·생활 도구·디지털 템플릿">
-<meta property="og:description" content="밤길 10km, 무인도 생존, 5천만 분의 1, 2126 미래 100년, 알바 급여 계산기, 무인민원발급기 안내까지. 로그인 없이 바로 쓰는 것들을 모았습니다.">
+<meta property="og:title" content="bykosh — 알바 급여 계산기·무인민원발급기·자취 핫딜·웹게임">
+<meta property="og:description" content="주휴수당·실질 시급 계산기, 무인민원발급기 안내, 자취 핫딜 20종, 짧은 웹게임 7종. 로그인 없이 바로 쓰는 것들을 한 화면에.">
 <meta property="og:url" content="https://bykosh.com/">
 <meta property="og:image" content="https://bykosh.com/assets/og-bykosh.png">
 <meta property="og:image:width" content="1200">
@@ -21,8 +21,8 @@
 <meta property="og:image:alt" content="bykosh — 심심할 땐 게임, 급할 땐 도구">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="bykosh — 게임·생활 도구·디지털 템플릿">
-<meta name="twitter:description" content="밤길 10km, 무인도 생존, 5천만 분의 1, 2126, 알바 급여 계산기, 무인민원발급기 안내. 바로 켜서 쓰는 것들.">
+<meta name="twitter:title" content="bykosh — 알바 급여 계산기·무인민원발급기·자취 핫딜·웹게임">
+<meta name="twitter:description" content="주휴수당·실질 시급 계산기, 무인민원발급기, 자취 핫딜 20종, 웹게임 7종. 바로 켜서 쓰는 것들.">
 <meta name="twitter:image" content="https://bykosh.com/assets/og-bykosh.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a1120'/%3E%3Ctext x='50' y='70' font-size='58' font-family='sans-serif' font-weight='800' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -68,14 +68,15 @@
     --surface: #ffffff;
     --ink: #0d1526;
     --ink-2: #39445a;
-    --muted: #626e84;
+    --muted: #5d697f;
     --line: #e3e7ee;
     --brand: #1d4ed8;
-    --radius: 22px;
+    --radius: 18px;
     --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
-    --shadow-lift: 0 20px 44px -26px rgba(16, 24, 40, 0.38);
+    --shadow-lift: 0 18px 38px -26px rgba(16, 24, 40, 0.38);
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
   body {
     margin: 0;
@@ -101,20 +102,20 @@
     text-decoration: none;
   }
   .skip:focus { left: 16px; }
-  .page { max-width: 1040px; margin: 0 auto; padding: 0 20px 44px; }
+  .page { max-width: 1060px; margin: 0 auto; padding: 0 20px 40px; }
 
   /* 상단 */
   .head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 22px 2px 18px;
+    gap: 14px;
+    padding: 18px 2px 12px;
   }
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 9px;
     font-size: 18px;
     font-weight: 800;
     letter-spacing: -0.03em;
@@ -123,299 +124,346 @@
   .brand-k {
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 9px;
     background: #0a1120;
     color: #fff;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 800;
     letter-spacing: 0;
   }
-  .head nav { display: flex; gap: 20px; font-size: 14px; font-weight: 600; }
+  .head nav { display: flex; gap: 18px; font-size: 13.5px; font-weight: 650; }
   .head nav a { color: #4a5568; text-decoration: none; padding: 4px 0; }
   .head nav a:hover { color: var(--ink); }
 
-  /* 히어로 */
+  /* 히어로 — 모바일에서도 첫 화면 아래를 먹지 않게 압축 */
   .hero {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    border-radius: 30px;
+    border-radius: 24px;
     background: #0a1120;
     color: #fff;
-    padding: clamp(28px, 5.4vw, 58px);
+    padding: clamp(20px, 3.4vw, 34px) clamp(18px, 3.4vw, 36px);
   }
   .hero::before {
     content: "";
     position: absolute;
     z-index: -1;
-    top: -42%;
-    right: -14%;
-    width: 68%;
+    top: -46%;
+    right: -12%;
+    width: 62%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(37, 99, 235, 0.62) 0%, rgba(37, 99, 235, 0) 66%);
-    filter: blur(14px);
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.55) 0%, rgba(37, 99, 235, 0) 66%);
+    filter: blur(12px);
   }
   .hero::after {
     content: "";
     position: absolute;
     z-index: -1;
-    bottom: -46%;
+    bottom: -50%;
     left: -12%;
-    width: 62%;
+    width: 56%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(13, 148, 136, 0.45) 0%, rgba(13, 148, 136, 0) 68%);
-    filter: blur(14px);
+    background: radial-gradient(circle, rgba(13, 148, 136, 0.4) 0%, rgba(13, 148, 136, 0) 68%);
+    filter: blur(12px);
   }
   .hero .mesh {
     position: absolute;
     inset: 0;
     z-index: -1;
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-    background-size: 46px 46px;
-    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 78%);
-    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 78%);
+      linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 82%);
+    mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 82%);
   }
   .eyebrow {
     margin: 0;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: #8fb3ff;
   }
   .hero h1 {
-    margin: 16px 0 14px;
-    font-size: clamp(31px, 5.4vw, 50px);
-    line-height: 1.16;
+    margin: 10px 0 8px;
+    font-size: clamp(26px, 4.6vw, 40px);
+    line-height: 1.18;
     letter-spacing: -0.035em;
     font-weight: 800;
   }
   .hero-lead {
     margin: 0;
-    max-width: 560px;
-    color: #b8c4d9;
-    font-size: clamp(14.5px, 1.7vw, 16.5px);
-    line-height: 1.68;
+    max-width: 620px;
+    color: #b6c2d7;
+    font-size: clamp(13px, 1.5vw, 15px);
+    line-height: 1.62;
   }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    min-height: 50px;
-    padding: 13px 21px;
-    border-radius: 14px;
-    font-size: 15px;
+    gap: 7px;
+    min-height: 44px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 14px;
     font-weight: 700;
     text-decoration: none;
-    transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    transition: transform 0.16s ease, background 0.16s ease;
   }
   .btn:active { transform: scale(0.985); }
   .btn-light { background: #fff; color: #0a1120; }
   .btn-light:hover { background: #eaf0ff; }
-  .btn-ghost { border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(255, 255, 255, 0.05); color: #fff; }
+  .btn-ghost { border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.05); color: #fff; }
   .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
   .hero-facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 18px;
-    margin: 26px 0 0;
+    gap: 4px 14px;
+    margin: 14px 0 0;
     padding: 0;
     list-style: none;
     color: #8d9bb4;
-    font-size: 12.5px;
+    font-size: 11.5px;
   }
-  .hero-facts li { display: flex; align-items: center; gap: 8px; }
+  .hero-facts li { display: flex; align-items: center; gap: 7px; }
   .hero-facts li::before {
     content: "";
-    width: 5px;
-    height: 5px;
+    width: 4px;
+    height: 4px;
     border-radius: 50%;
     background: #3f6fd8;
   }
 
+  /* 자주 쓰는 4종 숏컷 */
+  .quick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin: 12px 0 0;
+  }
+  .q {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 10px;
+    align-items: center;
+    padding: 11px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .q:hover { transform: translateY(-2px); border-color: #cfd8e6; box-shadow: var(--shadow-lift); }
+  .q:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  .qi {
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .qi-24 { background: linear-gradient(135deg, #14b8a6, #0b5e6e); }
+  .qi-roi { background: linear-gradient(135deg, #6366f1, #4338ca); font-size: 9.5px; }
+  .qi-won { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+  .qi-deal { background: linear-gradient(135deg, #f59e0b, #b45309); }
+  .qt { font-size: 13.2px; font-weight: 750; letter-spacing: -0.02em; line-height: 1.3; }
+  .qs { font-size: 11px; color: var(--muted); line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* 필터 칩 */
+  .filters {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 16px -20px 0;
+    padding: 9px 20px;
+    background: rgba(244, 245, 247, 0.94);
+    backdrop-filter: saturate(1.4) blur(8px);
+    -webkit-backdrop-filter: saturate(1.4) blur(8px);
+    border-bottom: 1px solid transparent;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters.is-stuck { border-bottom-color: var(--line); }
+  .filters button {
+    flex: 0 0 auto;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 38px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #4d5a70;
+    font-family: inherit;
+    font-size: 12.8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .filters button:hover { border-color: #c4d0e2; color: var(--ink); }
+  .filters button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .filters button[aria-pressed="true"] { background: #0d1526; border-color: #0d1526; color: #fff; }
+  .fcount { font-size: 10.5px; font-weight: 800; opacity: 0.62; }
+  .filters button[aria-pressed="true"] .fcount { opacity: 0.78; }
+  .filters .fnow { margin-left: auto; flex: 0 0 auto; color: var(--muted); font-size: 11px; font-weight: 700; white-space: nowrap; }
+
+  /* 카드 그리드 — 375px·320px에서도 2열 */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1fr;
+    gap: 10px;
+    margin: 12px 0 0;
+    scroll-margin-top: 54px;
+  }
+  .c {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 13px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .c:hover { transform: translateY(-2px); border-color: #cfd8e6; box-shadow: var(--shadow-lift); }
+  .c:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  .c-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+  .cicon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    flex: 0 0 auto;
+  }
+  .ic-tool { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+  .ic-minwon { background: linear-gradient(135deg, #14b8a6, #0b5e6e); }
+  .ic-game { background: linear-gradient(135deg, #6366f1, #3730a3); }
+  .ic-guide { background: linear-gradient(135deg, #64748b, #334155); }
+  .ic-small { font-size: 10px; letter-spacing: 0.01em; }
+  .cnew {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: #dbeafe;
+    color: #1e3a8a;
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+  }
+  .ctitle {
+    font-size: 13.8px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.32;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.64em;
+  }
+  .cdesc {
+    font-size: 11.6px;
+    color: #55607a;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 3em;
+  }
+  .ctag {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #2947a3;
+    font-size: 10.2px;
+    font-weight: 700;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .anchor { display: block; height: 0; scroll-margin-top: 54px; }
+  .empty { margin: 14px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
+
+  /* 인기 지역 */
+  .regions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 12px 0 0;
+    font-size: 11.5px;
+  }
+  .regions > span { color: var(--muted); font-weight: 700; }
+  .regions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 3px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 11.5px;
+  }
+  .regions a:hover { border-color: #c3d0e6; color: var(--brand); }
+
   /* 섹션 */
-  .section { padding: 48px 0 2px; }
+  .section { padding: 30px 0 0; }
   .head-row {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 14px;
-    margin: 0 4px 16px;
+    gap: 12px;
+    margin: 0 2px 12px;
   }
   .head-row h2 {
     margin: 0;
-    font-size: clamp(21px, 2.7vw, 26px);
+    font-size: clamp(18px, 2.4vw, 22px);
     letter-spacing: -0.025em;
     font-weight: 800;
   }
-  .head-row p { margin: 0; color: var(--muted); font-size: 13.5px; }
-  .grid { display: grid; gap: 18px; }
-  .grid-2 { grid-template-columns: 1fr; }
-  .grid-3 { grid-template-columns: 1fr; }
+  .head-row p { margin: 0; color: var(--muted); font-size: 12.5px; }
+  .section .grid { margin-top: 0; }
 
-  /* 카드 */
-  .card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-  }
-  .card:hover {
-    transform: translateY(-3px);
-    border-color: #cfd8e6;
-    box-shadow: var(--shadow-lift);
-  }
-  .card:focus-within { outline: 2px solid #2563eb; outline-offset: 3px; }
-  .stretch::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    border-radius: var(--radius);
-  }
-  .stretch { text-decoration: none; color: inherit; }
-  .cover {
-    position: relative;
-    display: block;
-    aspect-ratio: 40 / 21;
-    overflow: hidden;
-    background: #0a1120;
-  }
-  .cover img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transform: scale(1.005);
-    transition: transform 0.5s ease;
-  }
-  .card:hover .cover img { transform: scale(1.03); }
-  .pill {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    z-index: 2;
-    padding: 5px 10px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    background: #fff;
-    color: #0a1120;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-    pointer-events: none;
-  }
-  .pill-new { background: #60a5fa; color: #06122b; }
-  .pill-right { left: auto; right: 12px; }
-  .card-body { display: flex; flex-direction: column; flex: 1; padding: 20px 20px 18px; }
-  .card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 12px;
-  }
-  .tag {
-    display: inline-block;
-    padding: 4px 9px;
-    border-radius: 999px;
-    background: #eef2ff;
-    color: #2947a3;
-    font-size: 11.5px;
-    font-weight: 700;
-  }
-  .meta { color: #5f6b80; font-size: 12px; }
-  .card h3 {
-    margin: 11px 0 8px;
-    font-size: 21px;
-    line-height: 1.35;
-    letter-spacing: -0.025em;
-    font-weight: 800;
-  }
-  .card p { margin: 0; color: #55607a; font-size: 14.5px; line-height: 1.68; }
-  .card-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid #eef1f5;
-  }
-  .card-body { position: relative; }
-  .go {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--brand);
-    font-size: 14px;
-    font-weight: 700;
-  }
-  .go span { transition: transform 0.2s ease; }
-  .card:hover .go span { transform: translateX(3px); }
-  .micro { color: #5f6b80; font-size: 12px; }
-  /* 허브 → 인기 시군 바로가기(크롤 깊이 1) */
-  .region-links { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 2px; font-size: 12px; }
-  .region-links span { color: #5f6b80; font-weight: 700; margin-right: 2px; }
-  .region-links a { display: inline-flex; align-items: center; min-height: 30px; padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: #1c2436; text-decoration: none; font-weight: 700; }
-  .region-links a:hover { border-color: #c3d0e6; color: #1d4ed8; background: #f8fafc; }
-  .secondary {
-    position: relative;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    min-height: 32px;
-    color: #55607a;
-    font-size: 12.5px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
+  /* 글로벌(영문·일문) */
+  .c-intl .cicon { background: linear-gradient(135deg, #6366f1, #4338ca); }
+  .c-intl.ja .cicon { background: linear-gradient(135deg, #f43f5e, #9f1239); }
 
-  /* 도구 카드 */
-  .tool { padding: 22px; }
-  .tool-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-  }
-  .icon {
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-    color: #fff;
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-  .icon-won { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
-  .icon-24 { background: linear-gradient(135deg, #14b8a6, #0b5e6e); }
-  .icon-deal { background: linear-gradient(135deg, #f59e0b, #b45309); }
-  .icon-en { background: linear-gradient(135deg, #6366f1, #4338ca); font-size: 16px; letter-spacing: 0.02em; }
-  .icon-ja { background: linear-gradient(135deg, #f43f5e, #9f1239); font-size: 15px; letter-spacing: 0.02em; }
-  .icon-survey { background: linear-gradient(135deg, #10b981, #065f46); }
-  .icon-roi { background: linear-gradient(135deg, #6366f1, #4338ca); font-size: 12px; letter-spacing: 0.03em; }
-  .tool h3 { margin: 0 0 8px; font-size: 20px; }
-  .guide .card-top { margin-bottom: 11px; }
-  .guide h3 { font-size: 19px; line-height: 1.45; }
-  .guide p { font-size: 14px; }
-
-  /* 디지털 상품 */
+  /* 디지털 템플릿 */
   .shop {
     background: var(--surface);
     border: 1px solid var(--line);
@@ -426,8 +474,8 @@
   .prod {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 18px 20px;
+    gap: 12px;
+    padding: 13px 16px;
     border-top: 1px solid #eef1f5;
     text-decoration: none;
     color: inherit;
@@ -437,50 +485,84 @@
   .prod:hover { background: #f8fafc; }
   .prod-badge {
     flex: 0 0 auto;
-    padding: 5px 8px;
-    border-radius: 8px;
+    padding: 4px 7px;
+    border-radius: 7px;
     background: #fef3c7;
     color: #7c4a03;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
   }
   .prod-main { flex: 1; min-width: 0; }
   .prod-main strong {
     display: block;
-    font-size: 15.5px;
+    font-size: 13.8px;
     letter-spacing: -0.012em;
     font-weight: 700;
+    line-height: 1.4;
   }
-  .prod-main small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; }
-  .prod-go { flex: 0 0 auto; color: var(--brand); font-size: 13px; font-weight: 700; }
-  .shop-note { margin: 10px 4px 0; color: #5f6b80; font-size: 12.5px; }
+  .prod-main small { display: block; margin-top: 1px; color: var(--muted); font-size: 11.5px; }
+  .prod-go { flex: 0 0 auto; color: var(--brand); font-size: 12px; font-weight: 700; }
+  .shop-note { margin: 8px 2px 0; color: var(--muted); font-size: 11.5px; }
 
-  /* 사이트 소개 */
-  .about {
+  /* 접히는 소개·FAQ */
+  .acc {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 26px 26px 22px;
     box-shadow: var(--shadow);
   }
-  .about p { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; line-height: 1.75; }
-  .about p:last-child { margin-bottom: 0; }
-  .about strong { color: var(--ink); }
-  .about a { color: var(--brand); }
+  .acc > summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 13px 16px;
+    cursor: pointer;
+    list-style: none;
+  }
+  .acc > summary::-webkit-details-marker { display: none; }
+  .acc > summary h2 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .acc > summary .hint { margin-left: auto; color: var(--muted); font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .acc > summary .chev {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #eef2f8;
+    color: var(--brand);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .acc > summary .chev::before { content: "+"; }
+  .acc[open] > summary .chev::before { content: "−"; }
+  .acc > summary:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; border-radius: var(--radius); }
+  .acc-body { padding: 2px 16px 16px; }
+  .acc-body p { margin: 0 0 10px; color: var(--ink-2); font-size: 13.5px; line-height: 1.75; }
+  .acc-body p:last-child { margin-bottom: 0; }
+  .acc-body strong { color: var(--ink); }
+  .acc-body a { color: var(--brand); }
 
   /* 자주 묻는 질문 */
-  .faq { display: flex; flex-direction: column; gap: 10px; }
+  .faq { display: flex; flex-direction: column; gap: 8px; }
   .faq details {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 15px 18px;
+    border-radius: 14px;
+    padding: 4px 15px;
     box-shadow: var(--shadow);
   }
   .faq summary {
     cursor: pointer;
     font-weight: 700;
-    font-size: 15px;
+    font-size: 13.8px;
     color: var(--ink);
     list-style: none;
     display: flex;
@@ -488,14 +570,14 @@
     align-items: center;
     gap: 12px;
     min-height: 44px;
-    padding: 7px 0;
+    padding: 6px 0;
   }
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary::after { content: "+"; color: var(--brand); font-weight: 800; }
   .faq details[open] summary::after { content: "−"; }
-  .faq details p { margin: 10px 0 0; color: var(--ink-2); font-size: 14.5px; line-height: 1.75; }
+  .faq details p { margin: 2px 0 10px; color: var(--ink-2); font-size: 13px; line-height: 1.72; }
   .faq details a { color: var(--brand); }
-  .faq code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: #eef1f6; border-radius: 5px; padding: 1px 5px; }
+  .faq code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #eef1f6; border-radius: 5px; padding: 1px 5px; }
 
   /* 푸터 */
   footer {
@@ -504,57 +586,83 @@
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px 16px;
-    margin-top: 58px;
-    padding-top: 22px;
+    margin-top: 40px;
+    padding-top: 20px;
     border-top: 1px solid var(--line);
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12.5px;
   }
-  footer strong { color: var(--ink); font-size: 14px; letter-spacing: -0.02em; }
-  .foot-links { display: flex; flex-wrap: wrap; gap: 0 14px; }
-  .foot-links a { display: inline-flex; align-items: center; min-height: 40px; color: var(--ink-2); text-decoration: none; }
+  footer strong { color: var(--ink); font-size: 13.5px; letter-spacing: -0.02em; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 0 13px; }
+  .foot-links a { display: inline-flex; align-items: center; min-height: 36px; color: var(--ink-2); text-decoration: none; font-size: 12.5px; }
   .foot-links a:hover { color: var(--brand); }
-  .foot-ad { flex: 1 0 100%; margin: 0; font-size: 12.5px; line-height: 1.65; }
+  .foot-ad { flex: 1 0 100%; margin: 0; font-size: 12px; line-height: 1.65; }
   .foot-ad a { color: var(--ink-2); }
 
-  @media (min-width: 760px) {
-    .grid-2 { grid-template-columns: 1fr 1fr; }
+  @media (min-width: 720px) {
+    .quick { grid-template-columns: repeat(4, 1fr); margin-top: 14px; }
+    .q { grid-template-columns: 36px minmax(0, 1fr); padding: 12px 13px; }
+    .grid { grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; grid-auto-rows: auto; }
+    .ctitle { font-size: 14.6px; }
+    .cdesc { font-size: 12.2px; }
+    .c { padding: 14px; min-height: 128px; }
   }
-  @media (min-width: 920px) {
-    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  @media (min-width: 960px) {
+    .grid { grid-template-columns: repeat(4, 1fr); }
   }
   @media (max-width: 600px) {
-    .page { padding: 0 16px 36px; }
-    .head { flex-wrap: wrap; row-gap: 0; padding: 14px 2px 0; }
+    .page { padding: 0 16px 34px; }
+    .head { flex-wrap: wrap; row-gap: 0; padding: 12px 2px 0; }
     .head .brand { min-height: 40px; }
-    /* 좁은 화면에서도 게임·도구·가이드·FAQ 바로가기를 쓸 수 있게 한 줄 내려 놓고, 44px 터치 영역으로 */
     .head nav {
       flex: 1 0 100%;
       order: 2;
       justify-content: flex-start;
-      gap: 2px;
+      gap: 0;
       overflow-x: auto;
       margin: 0 -16px;
-      padding: 0 30px 4px 16px;
+      padding: 0 28px 2px 16px;
       scrollbar-width: none;
-      -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%);
-      mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 30px), transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
     }
     .head nav::-webkit-scrollbar { display: none; }
-    .head nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 10px; white-space: nowrap; }
-    .hero { border-radius: 24px; }
-    .hero-actions .btn { flex: 1 1 100%; }
-    .hero-facts { gap: 6px 14px; }
-    .section { padding-top: 38px; }
-    .head-row { flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 14px; }
-    .head-row p { font-size: 12.5px; }
-    .prod { align-items: flex-start; gap: 10px; padding: 16px; }
-    .prod-go { padding-top: 2px; }
+    .head nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 9px; white-space: nowrap; font-size: 13px; }
+    .hero { border-radius: 20px; margin-top: 4px; }
+    .hero h1 { margin: 8px 0 6px; }
+    .hero-lead { font-size: 12.8px; line-height: 1.58; }
+    .hero-actions { margin-top: 13px; }
+    .hero-actions .btn { flex: 1 1 0; padding: 9px 10px; font-size: 13.2px; }
+    .hero-facts { margin-top: 11px; font-size: 11px; }
+    .filters { margin: 14px -16px 0; padding: 8px 16px; }
+    .filters button { min-height: 38px; padding: 6px 11px; font-size: 12.2px; }
+    .grid { gap: 9px; margin-top: 10px; }
+    .c { padding: 11px; gap: 5px; border-radius: 15px; }
+    .cicon { width: 30px; height: 30px; border-radius: 9px; font-size: 11px; }
+    .ctitle { font-size: 13.2px; }
+    .cdesc { font-size: 11.2px; }
+    .ctag { font-size: 9.8px; padding: 2px 7px; }
+    .prod { padding: 12px 14px; gap: 10px; }
+    .prod-main strong { font-size: 13.2px; }
+    .acc > summary { padding: 12px 14px; }
+    .acc-body { padding: 0 14px 14px; }
+    .section { padding-top: 26px; }
+    .head-row { flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 10px; }
+  }
+  @media (max-width: 360px) {
+    .q { grid-template-columns: 28px minmax(0, 1fr); column-gap: 8px; padding: 9px 10px; }
+    .qi { width: 28px; height: 28px; border-radius: 8px; font-size: 10px; }
+    .qi-roi { font-size: 8.6px; }
+    .qt { font-size: 12.2px; }
+    .qs { font-size: 9.4px; }
+    .c { padding: 10px; }
+    .ctitle { font-size: 12.6px; }
+    .cdesc { font-size: 10.8px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition: none !important; animation: none !important; }
-    .card:hover { transform: none; }
+    .c:hover, .q:hover { transform: none; }
   }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
@@ -563,16 +671,16 @@
 <script defer src="/ga.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 바로가기</a>
+<a class="skip" href="#catalog">도구·게임 목록으로 바로가기</a>
 
 <div class="page">
   <header class="head">
     <a class="brand" href="/"><span class="brand-k" aria-hidden="true">K</span>bykosh</a>
     <nav aria-label="바로가기">
-      <a href="#games">게임</a>
       <a href="#tools">생활 도구</a>
+      <a href="#minwon24">민원24</a>
+      <a href="#games">게임</a>
       <a href="#guides">가이드</a>
-      <a href="#shop">템플릿</a>
       <a href="#about">소개</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -582,11 +690,11 @@
     <section class="hero" aria-labelledby="hero-title">
       <span class="mesh" aria-hidden="true"></span>
       <p class="eyebrow">By kosh · 만들고 쓰는 것들</p>
-      <h1 id="hero-title">심심할 땐 게임,<br>급할 땐 도구.</h1>
-      <p class="hero-lead">로그인도 설치도 없이 바로 시작하세요. 밤길을 걷거나 무인도에서 하루를 버티고, 태어나 한평생을 살아보거나 100년 뒤 미래까지 가볼 수 있습니다. 급여 계산과 민원 발급기는 3초 만에 확인합니다.</p>
+      <h1 id="hero-title">심심할 땐 게임, 급할 땐 도구.</h1>
+      <p class="hero-lead">로그인도 설치도 없이 바로. 급여·민원 발급기는 3초, 게임은 한 판 1~15분입니다.</p>
       <div class="hero-actions">
-        <a class="btn btn-light" href="/night/">밤길 10km 시작 <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="/island/">무인도 생존 시작</a>
+        <a class="btn btn-light" href="/juhyu-calculator/">급여 계산하기 <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/night/">게임 한 판</a>
       </div>
       <ul class="hero-facts">
         <li>설치 없음</li>
@@ -595,309 +703,185 @@
       </ul>
     </section>
 
-    <section class="section" id="games" aria-labelledby="games-title">
-      <div class="head-row">
-        <h2 id="games-title">게임</h2>
-        <p>한 판 1~15분</p>
-      </div>
-      <div class="grid grid-2">
-        <article class="card">
-          <div class="cover">
-            <img src="/assets/cards/night-800.webp" srcset="/assets/cards/night-400.webp 400w, /assets/cards/night-800.webp 800w" sizes="(min-width:760px) 520px, calc(100vw - 40px)" alt="밤길 10km — 좌우 선택 생존 워킹" width="1200" height="630" loading="lazy" decoding="async">
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="tag">생존 워킹</span>
-              <span class="meta">10km · 7가지 결말</span>
-            </div>
-            <h3><a class="stretch" href="/night/">밤길 10km</a></h3>
-            <p>왼발·오른발을 번갈아 탭해 걷고, 갈림길마다 좌우를 고르는 게임. 랜덤 조건으로 출발해 자산·체력·멘탈을 지키며 10km를 완주합니다.</p>
-            <div class="card-foot">
-              <span class="go">걷기 시작 <span aria-hidden="true">→</span></span>
-              <span class="micro">키보드 ← → 지원</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="cover">
-            <img src="/assets/cards/island-800.webp" srcset="/assets/cards/island-400.webp 400w, /assets/cards/island-800.webp 800w" sizes="(min-width:760px) 520px, calc(100vw - 40px)" alt="무인도 생존 시뮬레이터 — 하루 한 번의 선택으로 살아남기" width="1200" height="630" loading="lazy" decoding="async">
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="tag">텍스트 생존</span>
-              <span class="meta">3종의 섬 · 38가지 이벤트</span>
-            </div>
-            <h3><a class="stretch" href="/island/">무인도 생존 시뮬레이터</a></h3>
-            <p>표류한 무인도에서 하루에 한 번 행동을 고르는 생존 게임. 물과 불, 뗏목과 구조 신호 사이에서 오늘의 선택이 결말을 바꿉니다.</p>
-            <div class="card-foot">
-              <span class="go">플레이하기 <span aria-hidden="true">→</span></span>
-              <a class="secondary" href="/island/en/">English version</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="cover">
-            <img src="/assets/cards/korea-life-800.webp" srcset="/assets/cards/korea-life-400.webp 400w, /assets/cards/korea-life-800.webp 800w" sizes="(min-width:760px) 520px, calc(100vw - 40px)" alt="5천만 분의 1 — 한국인 인생 시뮬레이터" width="1200" height="630" loading="lazy" decoding="async">
-            <span class="pill pill-new pill-right">NEW</span>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="tag">인생 시뮬레이션</span>
-              <span class="meta">태어남 → 노후 · 3~15분</span>
-            </div>
-            <h3><a class="stretch" href="/korea-life/">5천만 분의 1 · 한국인 인생 시뮬레이터</a></h3>
-            <p>통계청 실제 지표로 태어나는 한국인 인생 시뮬레이션. 출생 지역·소득분위부터 입시·자취·취업·노후까지 한 판 3~15분.</p>
-            <div class="card-foot">
-              <span class="go">태어나기 <span aria-hidden="true">→</span></span>
-              <span class="micro">2023~2024 통계 기반</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="cover">
-            <img src="/assets/cards/2126-800.webp" srcset="/assets/cards/2126-400.webp 400w, /assets/cards/2126-800.webp 800w" sizes="(min-width:760px) 520px, calc(100vw - 40px)" alt="2126 — AI·기후위기 미래 100년 시뮬레이터" width="1200" height="630" loading="lazy" decoding="async">
-            <span class="pill pill-new pill-right">NEW</span>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="tag">미래 시뮬레이션</span>
-              <span class="meta">2026 → 2126 · 15가지 선택</span>
-            </div>
-            <h3><a class="stretch" href="/2126/">2126 · AI·기후위기 미래 100년</a></h3>
-            <p>2026년에 태어나 2126년까지. AI와 기후위기가 지나간 100년을 15개의 선택으로 살아봅니다. 한/영 지원 · IPCC·UN·IMF 전망 기반.</p>
-            <div class="card-foot">
-              <span class="go">살아보기 <span aria-hidden="true">→</span></span>
-              <span class="micro">한국어 / English</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="cover">
-            <img src="/assets/cards/cvs-800.webp" srcset="/assets/cards/cvs-400.webp 400w, /assets/cards/cvs-800.webp 800w" sizes="(min-width:760px) 520px, calc(100vw - 40px)" alt="편의점 마감 60초 — 야간알바 타임어택 미니게임" width="1200" height="630" loading="lazy" decoding="async">
-            <span class="pill pill-new pill-right">NEW</span>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="tag">타임어택 아케이드</span>
-              <span class="meta">한 판 60초 · 매일 오늘의 마감</span>
-            </div>
-            <h3><a class="stretch" href="/cvs/">편의점 마감 60초</a></h3>
-            <p>마감 1분 전 편의점에 몰려오는 손님을 순간 판단으로 쳐내는 타임어택. 정상 손님은 계산, 진상은 거절, 폐기 도상은 위로 넘기고 콤보를 쌓아 피버를 터뜨립니다. 매일 한국시간 자정에 새로 열리는 '오늘의 마감'과 친구 기록 도전도 있습니다.</p>
-            <div class="card-foot">
-              <span class="go">마감 시작 <span aria-hidden="true">→</span></span>
-              <span class="micro">스와이프 · 키보드 ← ↑ →</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="cover">
-            <img src="/assets/cards/terrasim-800.webp" srcset="/assets/cards/terrasim-400.webp 400w, /assets/cards/terrasim-800.webp 800w" sizes="(min-width:760px) 520px, calc(100vw - 40px)" alt="테라심 TerraSim — 행성·문명 진화 시뮬레이터" width="1200" height="630" loading="lazy" decoding="async">
-            <span class="pill pill-new pill-right">NEW</span>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="tag">행성 시뮬레이션</span>
-              <span class="meta">10턴 · 3종 문명 · 4가지 재앙</span>
-            </div>
-            <h3><a class="stretch" href="/terrasim/">테라심 TerraSim</a></h3>
-            <p>원숭이·물고기·하늘섬 문명 중 하나를 골라 10턴 동안 진화와 운석·빙하기 같은 재앙을 선택합니다. 행성이 실시간으로 변하고 마지막에 행성 등급 카드를 저장할 수 있습니다.</p>
-            <div class="card-foot">
-              <span class="go">행성 만들기 <span aria-hidden="true">→</span></span>
-              <span class="micro">한국어 / English</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="cover">
-            <img src="/assets/cards/survive12-800.webp" srcset="/assets/cards/survive12-400.webp 400w, /assets/cards/survive12-800.webp 800w" sizes="(min-width:760px) 520px, calc(100vw - 40px)" alt="Survive 12 Seconds — 12초 동안 몰려오는 적을 피하는 아케이드" width="1200" height="630" loading="lazy" decoding="async">
-            <span class="pill pill-new pill-right">NEW</span>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <span class="tag">생존 아케이드</span>
-              <span class="meta">한 판 12초 · 순위 기록</span>
-            </div>
-            <h3><a class="stretch" href="/lab/survive-12s/">Survive 12 Seconds</a></h3>
-            <p>12초 동안 쏟아지는 적을 피해 최대한 오래 버티는 짧은 아케이드. 드래그나 방향키로 움직이고, 살아남은 시간과 감염 수로 등급이 갈립니다. 영문 화면으로 만든 실험작입니다.</p>
-            <div class="card-foot">
-              <span class="go">12초 버티기 <span aria-hidden="true">→</span></span>
-              <span class="micro">영문 · 터치/키보드</span>
-            </div>
-          </div>
-        </article>
-      </div>
+    <section class="quick" aria-label="자주 쓰는 도구 바로가기">
+      <a class="q" href="/minwon24/">
+        <span class="qi qi-24" aria-hidden="true">24</span>
+        <span class="qt">무인민원발급기</span>
+        <span class="qs">밤에도 열리는 곳</span>
+      </a>
+      <a class="q" href="/life-roi/">
+        <span class="qi qi-roi" aria-hidden="true">ROI</span>
+        <span class="qt">라이프 ROI</span>
+        <span class="qs">실질 시급·자취 정산</span>
+      </a>
+      <a class="q" href="/juhyu-calculator/">
+        <span class="qi qi-won" aria-hidden="true">₩</span>
+        <span class="qt">주휴수당 계산기</span>
+        <span class="qs">주휴·야간·실수령액</span>
+      </a>
+      <a class="q" href="/deals/">
+        <span class="qi qi-deal" aria-hidden="true">%</span>
+        <span class="qt">자취 핫딜 20종</span>
+        <span class="qs">매일 12시 갱신</span>
+      </a>
     </section>
 
-    <section class="section" id="tools" aria-labelledby="tools-title">
-      <div class="head-row">
-        <h2 id="tools-title">생활 도구</h2>
-        <p>필요할 때 바로</p>
-      </div>
-      <div class="grid grid-2">
-        <article class="card tool">
-          <div class="tool-head">
-            <span class="icon icon-won" aria-hidden="true">₩</span>
-            <span class="tag">계산</span>
-          </div>
-          <h3><a class="stretch" href="/juhyu-calculator/">알바 급여·주휴수당 계산기</a></h3>
-          <p>시급과 근무시간만 넣으면 주휴수당, 야간·연장 가산, 3.3%와 4대보험 실수령액까지 바로 계산합니다.</p>
-          <div class="card-foot">
-            <span class="micro">2026 최저임금 10,320원 반영</span>
-            <span class="go">계산하기 <span aria-hidden="true">→</span></span>
-          </div>
-        </article>
+    <div class="filters" id="filters" role="group" aria-label="카테고리 필터">
+      <button type="button" data-filter="all" aria-pressed="true">전체 <span class="fcount">17</span></button>
+      <button type="button" data-filter="tool" aria-pressed="false">생활도구 <span class="fcount">5</span></button>
+      <button type="button" data-filter="minwon" aria-pressed="false">민원24 <span class="fcount">1</span></button>
+      <button type="button" data-filter="game" aria-pressed="false">웹게임 <span class="fcount">7</span></button>
+      <button type="button" data-filter="guide" aria-pressed="false">가이드 <span class="fcount">4</span></button>
+      <span class="fnow" id="fnow" aria-live="polite">17개</span>
+    </div>
 
-        <article class="card tool">
-          <div class="tool-head">
-            <span class="icon icon-roi" aria-hidden="true">ROI</span>
-            <span class="tag">계산</span>
-          </div>
-          <h3><a class="stretch" href="/life-roi/">라이프 ROI 계산기</a></h3>
-          <p>왕복 90분 출퇴근과 교통·식비, 3.3% 원천징수까지 넣어 실질 시급을 뽑습니다. 자취 고정비 정산과 ‘직접 할까, 맡길까’ 손익 비교도 같은 페이지에 있습니다.</p>
-          <div class="card-foot">
-            <span class="micro">실질 시급 · 자취 정산 · 시간 vs 돈</span>
-            <span class="go">계산하기 <span aria-hidden="true">→</span></span>
-          </div>
-        </article>
+    <span id="all" class="anchor" aria-hidden="true"></span>
+    <span id="tools" class="anchor" aria-hidden="true"></span>
+    <span id="minwon24" class="anchor" aria-hidden="true"></span>
+    <span id="games" class="anchor" aria-hidden="true"></span>
+    <span id="guides" class="anchor" aria-hidden="true"></span>
 
-        <article class="card tool">
-          <div class="tool-head">
-            <span class="icon icon-24" aria-hidden="true">24</span>
-            <span class="tag">생활 정보</span>
-          </div>
-          <h3><a class="stretch" href="/minwon24/">무인민원발급기 위치 안내</a></h3>
-          <p>충남·경기 34개 시군에서 밤에도 열리는 무인민원발급기 위치와 운영시간, 수수료, 지문인식 대처법을 정리했습니다.</p>
-          <nav class="region-links" aria-label="인기 지역 무인민원발급기 안내">
-            <span>인기 지역</span>
-            <a href="/cheonan/">천안</a><a href="/asan/">아산</a><a href="/suwon/">수원</a><a href="/yongin/">용인</a><a href="/pyeongtaek/">평택</a>
-          </nav>
-          <div class="card-foot">
-            <span class="micro">충남 15개 시·군 + 경기 19개 시</span>
-            <span class="go">발급기 찾기 <span aria-hidden="true">→</span></span>
-          </div>
-        </article>
-
-        <article class="card tool">
-          <div class="tool-head">
-            <span class="icon icon-deal" aria-hidden="true">20</span>
-            <span class="tag">자취 살림</span>
-          </div>
-          <h3><a class="stretch" href="/deals/">자취방 살림 + 인간사료 + 겨울나기 + 12월 트렌드 20종</a></h3>
-          <p>롤화장지·액체세제·즉석밥·생수·멀티탭에 대용량 간식 5종, 겨울 자취·방한템 5종, 12월 트렌드 5종(곰팡이 제거제·제로 탄산 30캔·컵누들·GaN 65W 충전기·충전식 손난로)을 더해 20가지. 2026년 12월 쿠팡 판매가로 정리했습니다.</p>
-          <div class="card-foot">
-            <span class="micro">쿠팡 파트너스 · 매일 갱신</span>
-            <span class="go">목록 보기 <span aria-hidden="true">→</span></span>
-          </div>
-        </article>
-
-        <article class="card tool">
-          <div class="tool-head">
-            <span class="icon icon-en" aria-hidden="true">EN</span>
-            <span class="tag">English</span>
-          </div>
-          <h3><a class="stretch" href="/en/korea-wh/">2027 Korea Working Holiday Guide (EN)</a></h3>
-          <p>외국인 워홀러(H-1)를 위한 영문 가이드. 주 25시간 근무 제한, 서울·부산·천안아산·제주 첫 달 예산, 시급에서 실수령액을 뽑는 급여 계산기까지 한 페이지에 정리했습니다.</p>
-          <div class="card-foot">
-            <span class="micro">H-1 25h rule · budget · pay calculator</span>
-            <span class="go">영문 가이드 <span aria-hidden="true">→</span></span>
-          </div>
-        </article>
-
-        <article class="card tool">
-          <div class="tool-head">
-            <span class="icon icon-ja" aria-hidden="true">JA</span>
-            <span class="tag">日本語</span>
-          </div>
-          <h3><a class="stretch" href="/ja/korea-wh/">2027 韓国ワーホリ完全ガイド (JA)</a></h3>
-          <p>일본 국적 워홀러를 위한 일본어 가이드. 18〜25세(특례 30세)·2회 참가, 주 25시간 상한, 엔화로 환산한 첫 달 예산, 주휴수당과 국민연금(일본은 반환일시금 대상 아님)까지 한 페이지에 정리했습니다.</p>
-          <div class="card-foot">
-            <span class="micro">18〜25歳 · 週25時間 · 給与計算</span>
-            <span class="go">일본어로 보기 <span aria-hidden="true">→</span></span>
-          </div>
-        </article>
-
-        <article class="card tool">
-          <div class="tool-head">
-            <span class="icon icon-survey" aria-hidden="true">7</span>
-            <span class="tag">용돈 벌기</span>
-          </div>
-          <h3><a class="stretch" href="/survey/">설문 패널 7곳 · 한 달 5만 원 현실 가이드</a></h3>
-          <p>나우앤서베이·두잇서베이·위즈패널·한국갤럽패널·헤이폴·라임·패널나우 7곳의 적립 단위와 출금 조건, 시작 순서와 하루 20분 루틴을 2026년 12월 기준으로 정리했습니다.</p>
-          <div class="card-foot">
-            <span class="micro">1인 1계정 · 출금 조건 비교</span>
-            <span class="go">가이드 보기 <span aria-hidden="true">→</span></span>
-          </div>
-        </article>
-
-        <article class="card tool">
-          <div class="tool-head">
-            <span class="icon icon-deal" aria-hidden="true">N</span>
-            <span class="tag">안드로이드 앱</span>
-          </div>
-          <h3><a class="stretch" href="/notevy/">Notevy (노트비) — PDF 필기·즉시 채점</a></h3>
-          <p>시험지 PDF에 펜으로 풀면 그 자리에서 채점하고 틀린 문항을 오답노트로 모아 줍니다. 회원가입 없이 PDF·필기는 기기 안에서만 처리하고, AI 기능은 직접 실행할 때 고른 부분만 전송합니다.</p>
-          <div class="card-foot">
-            <span class="micro">출시 준비 중 · 방침·약관 공개</span>
-            <span class="go">앱 소개 <span aria-hidden="true">→</span></span>
-          </div>
-        </article>
-      </div>
+    <section class="grid" id="catalog" aria-label="도구·게임·가이드 목록">
+      <a class="c" href="/life-roi/" data-cat="tool">
+        <span class="c-top"><span class="cicon ic-tool ic-small" aria-hidden="true">ROI</span><span class="cnew">NEW</span></span>
+        <span class="ctitle">라이프 ROI 계산기</span>
+        <span class="cdesc">출퇴근·식비 빼고 남는 실질 시급과 자취 정산</span>
+        <span class="ctag">실질 시급</span>
+      </a>
+      <a class="c" href="/juhyu-calculator/" data-cat="tool">
+        <span class="c-top"><span class="cicon ic-tool" aria-hidden="true">₩</span></span>
+        <span class="ctitle">알바 급여·주휴수당 계산기</span>
+        <span class="cdesc">시급만 넣으면 주휴·야간·실수령액까지</span>
+        <span class="ctag">급여 계산</span>
+      </a>
+      <a class="c" href="/minwon24/" data-cat="minwon">
+        <span class="c-top"><span class="cicon ic-minwon" aria-hidden="true">24</span></span>
+        <span class="ctitle">무인민원발급기 위치 안내</span>
+        <span class="cdesc">충남·경기 34개 시군 운영시간·수수료·지문</span>
+        <span class="ctag">민원24</span>
+      </a>
+      <a class="c" href="/deals/" data-cat="tool">
+        <span class="c-top"><span class="cicon ic-tool ic-small" aria-hidden="true">20</span></span>
+        <span class="ctitle">자취 살림 핫딜 20종</span>
+        <span class="cdesc">화장지·즉석밥·겨울템을 쿠팡 판매가로</span>
+        <span class="ctag">매일 갱신</span>
+      </a>
+      <a class="c" href="/survey/" data-cat="tool">
+        <span class="c-top"><span class="cicon ic-tool" aria-hidden="true">7</span></span>
+        <span class="ctitle">설문 패널 7곳 가이드</span>
+        <span class="cdesc">한 달 5만 원, 출금 조건과 하루 20분 루틴</span>
+        <span class="ctag">용돈 벌기</span>
+      </a>
+      <a class="c" href="/notevy/" data-cat="tool">
+        <span class="c-top"><span class="cicon ic-tool" aria-hidden="true">N</span></span>
+        <span class="ctitle">Notevy (노트비)</span>
+        <span class="cdesc">PDF에 펜으로 풀면 그 자리에서 채점하는 앱</span>
+        <span class="ctag">안드로이드</span>
+      </a>
+      <a class="c" href="/night/" data-cat="game">
+        <span class="c-top"><span class="cicon ic-game" aria-hidden="true">밤</span></span>
+        <span class="ctitle">밤길 10km</span>
+        <span class="cdesc">좌우만 골라 걷는 생존 워킹, 7가지 결말</span>
+        <span class="ctag">생존 워킹</span>
+      </a>
+      <a class="c" href="/island/" data-cat="game">
+        <span class="c-top"><span class="cicon ic-game" aria-hidden="true">섬</span></span>
+        <span class="ctitle">무인도 생존 시뮬레이터</span>
+        <span class="cdesc">하루 한 번 선택으로 버티는 텍스트 생존</span>
+        <span class="ctag">텍스트 생존</span>
+      </a>
+      <a class="c" href="/korea-life/" data-cat="game">
+        <span class="c-top"><span class="cicon ic-game ic-small" aria-hidden="true">5천</span></span>
+        <span class="ctitle">5천만 분의 1</span>
+        <span class="cdesc">통계로 태어나 한평생 사는 인생 시뮬레이션</span>
+        <span class="ctag">인생 시뮬</span>
+      </a>
+      <a class="c" href="/2126/" data-cat="game">
+        <span class="c-top"><span class="cicon ic-game ic-small" aria-hidden="true">26</span></span>
+        <span class="ctitle">2126 미래 100년</span>
+        <span class="cdesc">AI·기후위기가 지나간 100년, 15가지 선택</span>
+        <span class="ctag">미래 시뮬</span>
+      </a>
+      <a class="c" href="/cvs/" data-cat="game">
+        <span class="c-top"><span class="cicon ic-game ic-small" aria-hidden="true">60</span></span>
+        <span class="ctitle">편의점 마감 60초</span>
+        <span class="cdesc">마감 1분 전 손님을 쳐내는 타임어택</span>
+        <span class="ctag">타임어택</span>
+      </a>
+      <a class="c" href="/terrasim/" data-cat="game">
+        <span class="c-top"><span class="cicon ic-game" aria-hidden="true">행</span></span>
+        <span class="ctitle">테라심 TerraSim</span>
+        <span class="cdesc">10턴 동안 행성과 문명을 키우는 시뮬레이션</span>
+        <span class="ctag">행성 시뮬</span>
+      </a>
+      <a class="c" href="/lab/survive-12s/" data-cat="game">
+        <span class="c-top"><span class="cicon ic-game ic-small" aria-hidden="true">12</span></span>
+        <span class="ctitle">Survive 12 Seconds</span>
+        <span class="cdesc">12초 동안 적을 피해 버티는 짧은 아케이드</span>
+        <span class="ctag">아케이드</span>
+      </a>
+      <a class="c" href="/guides/night-strategy.html" data-cat="guide">
+        <span class="c-top"><span class="cicon ic-guide ic-small" aria-hidden="true">S</span></span>
+        <span class="ctitle">밤길 10km 공략</span>
+        <span class="cdesc">등급 커트라인 S·A·B와 갈림길 15종 금액</span>
+        <span class="ctag">게임 공략</span>
+      </a>
+      <a class="c" href="/guides/island-survival-guide.html" data-cat="guide">
+        <span class="c-top"><span class="cicon ic-guide" aria-hidden="true">섬</span></span>
+        <span class="ctitle">무인도 생존 공략</span>
+        <span class="cdesc">4가지 결말과 신호별 구조 확률, 제작 9종</span>
+        <span class="ctag">게임 공략</span>
+      </a>
+      <a class="c" href="/guides/juhyu-guide.html" data-cat="guide">
+        <span class="c-top"><span class="cicon ic-guide" aria-hidden="true">₩</span></span>
+        <span class="ctitle">주휴수당 계산 가이드</span>
+        <span class="cdesc">주 15시간 조건과 3.3%·4대보험 차이</span>
+        <span class="ctag">급여·노무</span>
+      </a>
+      <a class="c" href="/guides/" data-cat="guide">
+        <span class="c-top"><span class="cicon ic-guide ic-small" aria-hidden="true">전체</span></span>
+        <span class="ctitle">가이드 모음</span>
+        <span class="cdesc">게임 공략과 급여·생활 정보 글을 한곳에</span>
+        <span class="ctag">전체 보기</span>
+      </a>
     </section>
+    <p class="empty" id="empty" hidden>이 카테고리에 아직 글이 없습니다. 다른 탭을 눌러 보세요.</p>
 
-    <section class="section" id="guides" aria-labelledby="guides-title">
+    <nav class="regions" aria-label="인기 지역 무인민원발급기 안내">
+      <span>무인민원발급기 인기 지역</span>
+      <a href="/cheonan/">천안</a>
+      <a href="/asan/">아산</a>
+      <a href="/suwon/">수원</a>
+      <a href="/yongin/">용인</a>
+      <a href="/pyeongtaek/">평택</a>
+      <a href="/minwon24/">34개 시군 전체</a>
+    </nav>
+
+    <section class="section" id="global" aria-labelledby="global-title">
       <div class="head-row">
-        <h2 id="guides-title">공략 · 가이드</h2>
-        <p>게임·급여를 숫자로 확인</p>
+        <h2 id="global-title">For Global Visitors</h2>
+        <p>Working holiday in Korea</p>
       </div>
-      <div class="grid grid-3">
-        <article class="card tool guide">
-          <div class="card-top">
-            <span class="tag">밤길 10km</span>
-            <span class="meta">게임 공략</span>
-          </div>
-          <h3><a class="stretch" href="/guides/night-strategy.html">등급 커트라인 S·A·B와 7가지 결말</a></h3>
-          <p>1km 정산은 거의 본전, 등급은 갈림길에서 갈립니다. 자산 계산식과 갈림길 15종의 금액, 7가지 결말을 게임 코드 기준으로 정리했습니다.</p>
-          <div class="card-foot">
-            <span class="go">가이드 보기 <span aria-hidden="true">→</span></span>
-          </div>
-        </article>
-
-        <article class="card tool guide">
-          <div class="card-top">
-            <span class="tag">무인도 생존</span>
-            <span class="meta">게임 공략</span>
-          </div>
-          <h3><a class="stretch" href="/guides/island-survival-guide.html">4가지 결말과 구조 확률</a></h3>
-          <p>밤마다 줄어드는 수분·허기·멘탈, 제작 9종의 비용, 신호별 구조 확률과 뗏목 조건을 실제 규칙 그대로 옮겼습니다.</p>
-          <div class="card-foot">
-            <span class="go">가이드 보기 <span aria-hidden="true">→</span></span>
-          </div>
-        </article>
-
-        <article class="card tool guide">
-          <div class="card-top">
-            <span class="tag">생활 정보</span>
-            <span class="meta">급여·노무</span>
-          </div>
-          <h3><a class="stretch" href="/guides/juhyu-guide.html">주 15시간 조건과 3.3%·4대보험</a></h3>
-          <p>2026년 최저임금 10,320원 기준으로 주휴수당 조건과 계산식, 3.3%와 4대보험의 실수령액 차이를 예시로 계산했습니다.</p>
-          <div class="card-foot">
-            <span class="go">가이드 보기 <span aria-hidden="true">→</span></span>
-          </div>
-        </article>
+      <div class="grid">
+        <a class="c c-intl" href="/en/korea-wh/">
+          <span class="c-top"><span class="cicon" aria-hidden="true">EN</span></span>
+          <span class="ctitle">2027 Korea Working Holiday Guide</span>
+          <span class="cdesc">H-1 25-hour rule, first-month budget, pay calculator</span>
+          <span class="ctag">English</span>
+        </a>
+        <a class="c c-intl ja" href="/ja/korea-wh/">
+          <span class="c-top"><span class="cicon" aria-hidden="true">JA</span></span>
+          <span class="ctitle">2027 韓国ワーホリ完全ガイド</span>
+          <span class="cdesc">18〜25歳・週25時間・初月予算・給与計算</span>
+          <span class="ctag">日本語</span>
+        </a>
       </div>
     </section>
 
     <section class="section" id="shop" aria-labelledby="shop-title">
       <div class="head-row">
-        <h2 id="shop-title">디지털 템플릿 &amp; 툴킷</h2>
-        <p>래피드 콕콕콕에서 판매 중</p>
+        <h2 id="shop-title">디지털 템플릿 3종</h2>
+        <p>콕콕콕에서 판매 중</p>
       </div>
       <div class="shop">
         <a class="prod" href="https://www.latpeed.com/products/mdcw2" target="_blank" rel="noopener">
@@ -925,39 +909,43 @@
           <span class="prod-go">보기 ↗</span>
         </a>
       </div>
-      <p class="shop-note">가격과 구성은 판매 페이지에서 확인하세요.</p>
+      <p class="shop-note">가격과 구성은 판매 페이지에서 확인하세요. 무료로 쓰는 계산기는 위 목록에 있습니다.</p>
     </section>
 
     <section class="section" id="about" aria-labelledby="about-title">
-      <div class="head-row">
-        <h2 id="about-title">bykosh는 어떤 사이트인가요</h2>
-        <p>만들고 쓰는 것들</p>
-      </div>
-      <div class="about">
-        <p>
-          bykosh는 <strong>직접 만들고 매일 쓰는 것들</strong>을 한곳에 모아 둔 개인 프로젝트 사이트입니다.
-          딱히 대단한 서비스라기보다는, 생활하다가 불편해서 만든 작은 도구와 심심할 때 꺼내는 게임을 조금씩 늘려 가는 공간입니다.
-          모든 페이지는 설치나 회원가입 없이 열자마자 쓸 수 있고, 휴대폰 화면에서 먼저 써 보고 데스크톱에서도 어색하지 않게 다듬습니다.
-        </p>
-        <p>
-          <strong>게임</strong>은 한 판에 1~15분 정도 걸리는 짧은 것들입니다. 밤길 10km는 왼발·오른발을 번갈아 눌러 걷고 갈림길에서 좌우를 고르는
-          생존 워킹 게임이고, 무인도 생존 시뮬레이터는 하루에 한 번 행동을 골라 결말까지 가는 텍스트 게임입니다. 5천만 분의 1은 통계청 지표로 태어나 한평생을
-          살아보는 인생 시뮬레이션이고, 2126은 AI와 기후위기가 지나간 100년을 15개의 선택으로 따라가는 미래 시뮬레이터입니다. 편의점 마감 60초는 마감 1분 전
-          편의점에 몰려오는 손님을 계산·거절·폐기 세 방향으로 순간 판단해 쳐내는 타임어택 아케이드입니다. 테라심은 종족을 고르고 10턴 동안 진화와 재앙을
-          선택해 행성과 문명을 키우는 시뮬레이션이고, Survive 12 Seconds는 12초 동안 적을 피해 버티는 짧은 아케이드입니다. 일곱 게임 모두 기록이 브라우저에만
-          저장되어 서버로 올라가지 않습니다.
-        </p>
-        <p>
-          <strong>생활 도구</strong>는 실제로 급할 때 쓰려고 만든 것입니다. 알바 급여·주휴수당 계산기는 2026년 최저임금을 기준으로 주휴수당, 야간·연장 가산,
-          3.3% 원천징수와 4대보험 공제 후 실수령액을 계산합니다. 무인민원발급기 안내는 충남 15개 시·군과 경기 19개 시의 발급기 위치와 운영시간을
-          지자체 공개 자료를 원문으로 확인해 정리했고, 각 페이지에 확인 날짜와 출처를 적어 두었습니다.
-        </p>
-        <p>
-          사이트 운영비는 광고로 충당할 예정입니다. Google AdSense 등 맞춤형 광고를 운영·도입할 수 있으며, 광고가 게재될 경우 쓰이는 쿠키와 맞춤 광고를 끄는 방법은
-          <a href="/privacy.html">개인정보처리방침</a>에 정리해 두었습니다. 페이지가 늘거나 내용이 바뀌면 그때마다 이 허브와 사이트맵을 함께 갱신합니다.
-        </p>
-        <p style="margin-top:4px"><a href="/about/"><strong>사이트 소개 자세히</strong></a> · <a href="/contact/">문의하기</a> · <a href="/privacy.html">개인정보처리방침</a></p>
-      </div>
+      <details class="acc">
+        <summary>
+          <h2 id="about-title">bykosh는 어떤 사이트인가요</h2>
+          <span class="hint">소개·운영·광고 안내</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="acc-body">
+          <p>
+            bykosh는 <strong>직접 만들고 매일 쓰는 것들</strong>을 한곳에 모아 둔 개인 프로젝트 사이트입니다.
+            딱히 대단한 서비스라기보다는, 생활하다가 불편해서 만든 작은 도구와 심심할 때 꺼내는 게임을 조금씩 늘려 가는 공간입니다.
+            모든 페이지는 설치나 회원가입 없이 열자마자 쓸 수 있고, 휴대폰 화면에서 먼저 써 보고 데스크톱에서도 어색하지 않게 다듬습니다.
+          </p>
+          <p>
+            <strong>게임</strong>은 한 판에 1~15분 정도 걸리는 짧은 것들입니다. 밤길 10km는 왼발·오른발을 번갈아 눌러 걷고 갈림길에서 좌우를 고르는
+            생존 워킹 게임이고, 무인도 생존 시뮬레이터는 하루에 한 번 행동을 골라 결말까지 가는 텍스트 게임입니다. 5천만 분의 1은 통계청 지표로 태어나 한평생을
+            살아보는 인생 시뮬레이션이고, 2126은 AI와 기후위기가 지나간 100년을 15개의 선택으로 따라가는 미래 시뮬레이터입니다. 편의점 마감 60초는 마감 1분 전
+            편의점에 몰려오는 손님을 계산·거절·폐기 세 방향으로 순간 판단해 쳐내는 타임어택 아케이드입니다. 테라심은 종족을 고르고 10턴 동안 진화와 재앙을
+            선택해 행성과 문명을 키우는 시뮬레이션이고, Survive 12 Seconds는 12초 동안 적을 피해 버티는 짧은 아케이드입니다. 일곱 게임 모두 기록이 브라우저에만
+            저장되어 서버로 올라가지 않습니다.
+          </p>
+          <p>
+            <strong>생활 도구</strong>는 실제로 급할 때 쓰려고 만든 것입니다. 알바 급여·주휴수당 계산기는 2026년 최저임금을 기준으로 주휴수당, 야간·연장 가산,
+            3.3% 원천징수와 4대보험 공제 후 실수령액을 계산합니다. 라이프 ROI 계산기는 왕복 출퇴근 시간과 교통·식비까지 넣어 실질 시급을 뽑고, 자취 고정비와
+            ‘직접 할까, 맡길까’를 같은 페이지에서 비교합니다. 무인민원발급기 안내는 충남 15개 시·군과 경기 19개 시의 발급기 위치와 운영시간을
+            지자체 공개 자료를 원문으로 확인해 정리했고, 각 페이지에 확인 날짜와 출처를 적어 두었습니다.
+          </p>
+          <p>
+            사이트 운영비는 광고로 충당할 예정입니다. Google AdSense 등 맞춤형 광고를 운영·도입할 수 있으며, 광고가 게재될 경우 쓰이는 쿠키와 맞춤 광고를 끄는 방법은
+            <a href="/privacy.html">개인정보처리방침</a>에 정리해 두었습니다. 페이지가 늘거나 내용이 바뀌면 그때마다 이 허브와 사이트맵을 함께 갱신합니다.
+          </p>
+          <p><a href="/about/"><strong>사이트 소개 자세히</strong></a> · <a href="/contact/">문의하기</a> · <a href="/privacy.html">개인정보처리방침</a></p>
+        </div>
+      </details>
     </section>
 
     <section class="section" id="faq" aria-labelledby="faq-title">
@@ -1005,6 +993,7 @@
       <a href="/terrasim/">테라심</a>
       <a href="/lab/survive-12s/">Survive 12 Seconds</a>
       <a href="/juhyu-calculator/">주휴수당 계산기</a>
+      <a href="/life-roi/">라이프 ROI</a>
       <a href="/guides/night-strategy.html">밤길 공략</a>
       <a href="/guides/island-survival-guide.html">무인도 공략</a>
       <a href="/guides/juhyu-guide.html">주휴수당 가이드</a>
@@ -1020,5 +1009,73 @@
     <span>게임과 도구를 조금씩 늘려 갑니다 · © 2026</span>
   </footer>
 </div>
+
+<script>
+(function () {
+  var grid = document.getElementById('catalog');
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.c'));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('#filters button'));
+  var empty = document.getElementById('empty');
+  var now = document.getElementById('fnow');
+  var bar = document.getElementById('filters');
+  var HASH = { all: 'all', tool: 'tools', minwon: 'minwon24', game: 'games', guide: 'guides' };
+
+  function apply(cat, syncHash) {
+    if (!HASH[cat]) cat = 'all';
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = cat === 'all' || card.getAttribute('data-cat') === cat;
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === cat ? 'true' : 'false');
+    });
+    if (now) now.textContent = shown + '개';
+    if (empty) empty.hidden = shown > 0;
+    if (syncHash && window.history && history.replaceState) {
+      history.replaceState(null, '', '#' + HASH[cat]);
+    }
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      apply(b.getAttribute('data-filter'), true);
+    });
+  });
+
+  // 칩 개수는 카드에서 다시 센다(카드를 추가·삭제해도 숫자가 어긋나지 않게)
+  buttons.forEach(function (b) {
+    var f = b.getAttribute('data-filter');
+    var n = f === 'all' ? cards.length : cards.filter(function (c) { return c.getAttribute('data-cat') === f; }).length;
+    var tag = b.querySelector('.fcount');
+    if (tag) tag.textContent = n;
+  });
+
+  function fromHash() {
+    var h = (location.hash || '').replace('#', '');
+    var map = { all: 'all', tools: 'tool', tool: 'tool', minwon24: 'minwon', minwon: 'minwon', games: 'game', game: 'game', guides: 'guide', guide: 'guide' };
+    if (map[h]) {
+      apply(map[h], false);
+      var anchor = document.getElementById(h);
+      if (anchor) {
+        var y = anchor.getBoundingClientRect().top + window.scrollY - 54;
+        window.scrollTo({ top: Math.max(y, 0), behavior: 'auto' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+
+  if (bar) {
+    var onScroll = function () {
+      bar.classList.toggle('is-stuck', bar.getBoundingClientRect().top <= 0);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+})();
+</script>
 </body>
 </html>

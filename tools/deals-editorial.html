@@ -1,4 +1,128 @@
 <!-- DEALS-EDITORIAL:START — 매일 12:00 쿠팡 핫딜 갱신 뒤에도 tools/apply_deals_editorial.py 로 복원한다 -->
+<style id="deals-skin">
+  /* 1안 컴팩트 스킨 — 매일 12:00 갱신본이 페이지 스타일을 덮어써도 이 블록과 함께 복원된다.
+     (tools/deals-editorial.html → tools/apply_deals_editorial.py) */
+  .ed-acc{max-width:1140px;margin:22px auto 0;padding:0 22px}
+  .ed-acc > details{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+  .ed-acc summary{
+    display:flex;align-items:center;gap:10px;min-height:56px;padding:14px 18px;cursor:pointer;
+    list-style:none;font-size:15px;font-weight:820;letter-spacing:-.03em;color:var(--ink);
+  }
+  .ed-acc summary::-webkit-details-marker{display:none}
+  .ed-acc summary:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+  .ed-acc summary .edhint{margin-left:auto;color:var(--muted);font-size:11.5px;font-weight:700;white-space:nowrap}
+  .ed-acc summary .chev{
+    flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;
+    background:#eef2f8;color:var(--brand);font-size:14px;font-weight:800;line-height:1;
+  }
+  .ed-acc summary .chev::before{content:"+"}
+  .ed-acc details[open] summary .chev::before{content:"−"}
+  .ed-acc .how{max-width:none;margin:0;padding:0}
+  .ed-acc .how + .how{border-top:1px solid var(--line)}
+  .ed-acc .how-in{border:0;border-radius:0;box-shadow:none;padding:18px 20px 16px}
+  .ed-acc .how:first-child .how-in{border-top:1px solid var(--line)}
+  .ed-acc .how p{margin:0 0 9px;font-size:13.2px;line-height:1.78;color:var(--ink2)}
+  .ed-acc .how p:last-child{margin-bottom:0}
+
+  /* 단가 예산표 (에디토리얼 본문 스타일) */
+  .how-in table.bud{width:100%;border-collapse:collapse;margin:10px 0 2px;font-size:12.4px;line-height:1.6;color:var(--ink2)}
+  .how-in table.bud caption{caption-side:top;text-align:left;font-size:12px;color:var(--ink2);padding:0 0 6px}
+  .how-in table.bud th,.how-in table.bud td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .how-in table.bud th{font-size:11.6px;font-weight:700;color:var(--ink);background:var(--bg);white-space:nowrap}
+  .how-in table.bud td:nth-child(1){width:33%}
+  .how-in table.bud td:nth-child(2){width:20%;text-align:right;white-space:nowrap;font-weight:700;color:var(--ink)}
+  .how-in table.bud tr.tot td{border-top:1.5px solid var(--line);border-bottom:0;font-weight:800;color:var(--ink)}
+
+  /* 모바일: 상단 1스크린에 필터 + 2열 상품 카드가 바로 보이게 압축 */
+  @media (max-width:640px){
+    .ed-acc{padding:0 14px;margin-top:16px}
+    .ed-acc summary{min-height:52px;padding:12px 15px;font-size:13.6px}
+    .ed-acc summary .edhint{display:none}
+    .ed-acc .how-in{padding:16px 15px 14px}
+    .ed-acc .how p{font-size:12.4px;line-height:1.72}
+    .how-in table.bud{font-size:11.4px}
+    .how-in table.bud th,.how-in table.bud td{padding:5px 4px}
+
+    /* 히어로 압축 — 제목·요약·칩만 남기고 긴 설명은 데스크톱에서 */
+    .ad-strip .in{padding:6px 14px;font-size:11px;line-height:1.4}
+    .hero{padding:10px 14px 6px;row-gap:7px}
+    .hero h1{font-size:17.6px;line-height:1.28;margin:5px 0 4px}
+    .hero .lede{
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+      font-size:11.8px;line-height:1.5;
+    }
+    .hero-side{padding:7px 9px;border-radius:12px}
+    .meta{gap:4px}
+    .chip{font-size:9.6px;padding:2px 7px}
+    .hero .human-note{display:none}
+
+    /* 시트 배너 — 한 줄 요약 + 하나의 버튼 */
+    .paytool{padding:8px 12px 0}
+    .pt-in{padding:10px 12px;gap:8px;border-radius:13px}
+    .pt-tag{margin-bottom:4px;font-size:9.6px;padding:2px 8px}
+    .pt-txt h2{font-size:12.8px;margin:0;line-height:1.4}
+    .pt-txt p{display:none}
+    .pt-act{flex-direction:column;gap:0;min-width:0}
+    .pt-btn{width:100%;font-size:12.2px;padding:8px 12px;border-radius:9px}
+    .pt-free{display:none}
+
+    /* 필터바 — 두 줄 칩만, 링크 복사는 데스크톱에서 */
+    .fb-in{padding:6px 12px;gap:0}
+    .fb-side{display:none}
+    .filters button{font-size:11.6px;padding:5px 9px}
+
+    /* 2열 상품 카드 */
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:11px 12px 4px}
+    .card{display:flex;flex-direction:column;padding:8px;border-radius:13px;gap:0}
+    .card:hover{transform:none}
+    .media{aspect-ratio:4/3;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff;margin:0 0 7px}
+    .media a{padding:4px}
+    .pct{top:5px;left:5px;font-size:9.4px;padding:2px 5px;border-radius:6px}
+    .head{padding:0;gap:3px}
+    .tags{gap:3px}
+    .cat,.tag-human,.tag-winter,.tag-trend{font-size:9.2px;padding:1px 5px;border-radius:5px}
+    .card h2{
+      font-size:12.2px;line-height:1.34;letter-spacing:-.02em;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    }
+    .price{gap:4px;row-gap:3px;margin-top:3px}
+    .price strong{font-size:15.5px}
+    .was{font-size:9.6px}
+    .unit{margin-left:0;font-size:9.4px;padding:1px 5px;border-radius:5px}
+    .unit span{font-size:8.6px;margin-right:3px}
+    .extra{padding:6px 0 0;gap:3px}
+    .reason{
+      font-size:10.9px;line-height:1.46;
+      display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+    }
+    .tip{display:none}
+    .checked{font-size:9px;line-height:1.3}
+    .cta{
+      width:auto;margin:7px 0 0;height:32px;border-radius:8px;font-size:11.2px;gap:4px;
+    }
+    .cta svg{width:11px;height:11px}
+    .empty{margin:12px 14px 0}
+  }
+  @media (max-width:360px){
+    .hero{padding:9px 12px 4px}
+    .hero h1{font-size:16.8px}
+    .hero .lede{font-size:11.4px;-webkit-line-clamp:2}
+    .grid{padding:10px 10px 4px;gap:8px}
+    .card{padding:7px}
+    .card h2{font-size:11.6px}
+    .price strong{font-size:14.4px}
+    .reason{font-size:10.3px;-webkit-line-clamp:3}
+    .cta{height:30px;font-size:10.6px}
+  }
+</style>
+
+<section class="ed-acc" aria-label="자취 장바구니 읽을거리">
+<details class="edacc">
+  <summary>
+    <span data-i18n="edit.accQ">사는 순서 · 단가 보는 법 · 겨울 전기요금 · 5만 원 예산표</span>
+    <span class="edhint" data-i18n="edit.accH">글 4개 펼치기</span>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
 <section class="how" aria-labelledby="order">
   <div class="how-in">
     <h2 id="order" data-i18n="edit.h1">첫 자취 장바구니, 사는 순서</h2>
@@ -27,17 +151,6 @@
     </ul>
   </div>
 </section>
-
-<style>
-  .how-in table.bud{width:100%;border-collapse:collapse;margin:10px 0 2px;font-size:12.4px;line-height:1.6;color:var(--ink2)}
-  .how-in table.bud caption{caption-side:top;text-align:left;font-size:12px;color:var(--ink2);padding:0 0 6px}
-  .how-in table.bud th,.how-in table.bud td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-  .how-in table.bud th{font-size:11.6px;font-weight:700;color:var(--ink);background:var(--bg);white-space:nowrap}
-  .how-in table.bud td:nth-child(1){width:33%}
-  .how-in table.bud td:nth-child(2){width:20%;text-align:right;white-space:nowrap;font-weight:700;color:var(--ink)}
-  .how-in table.bud tr.tot td{border-top:1.5px solid var(--line);border-bottom:0;font-weight:800;color:var(--ink)}
-  @media (max-width:640px){.how-in table.bud{font-size:11.4px}.how-in table.bud th,.how-in table.bud td{padding:5px 4px}}
-</style>
 
 <section class="how" aria-labelledby="bill">
   <div class="how-in">
@@ -75,6 +188,8 @@
     <p data-i18n-html="edit.budP2">3만 원만 있다면 화장지·세제·수세미·생수 네 칸(26,980원)까지만 사고, 즉석밥과 문풍지는 다음 급여일에 사세요. 즉석밥이 없으면 첫 2주를 편의점 삼각김밥으로 버티게 되는데, 그 차액이 즉석밥 열두 개 값보다 큽니다. 그래서 즉석밥이 생수보다 앞입니다.</p>
     <p data-i18n-html="edit.budP3">5만 원 밖으로 미룰 것도 정해 두면 덜 흔들립니다. 순서는 <b>뽁뽁이(9,680원) → 전기요(39,900원) → 멀티탭(7,500원) → 미니히터(19,900원)</b>입니다. 뽁뽁이와 문풍지는 한 번 사면 매달 요금을 깎아 주는 지출이고, 히터는 사는 값보다 쓰는 값이 큰 지출입니다. 400W 히터를 하루 4시간씩 한 달 쓰면 제품값의 3분의 1이 전기요금으로 더 나갑니다.</p>
   </div>
+</section>
+</details>
 </section>
 <!-- DEALS-EDITORIAL:END -->
 

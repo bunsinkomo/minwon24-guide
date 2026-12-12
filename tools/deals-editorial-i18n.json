@@ -47,7 +47,9 @@
     "edit.budTotL": "Total — the ₩3,110 left is the buffer",
     "edit.budTotC": "Keep this order and you will not cross the street to the shops more than three times in December.",
     "edit.budP2": "With only ₩30,000, stop after toilet paper, detergent, scourers and water (₩26,980) and buy the rice and weatherstrip on your next payday. Without the rice the first two weeks run on convenience-store triangles, and that gap costs more than the twelve packs. That is why rice comes before water.",
-    "edit.budP3": "Decide what waits, too, so you do not drift: <b>insulation film (₩9,680) → heated mat (₩39,900) → power strip (₩7,500) → mini heater (₩19,900)</b>. Film and weatherstrip are one-off buys that cut every month's bill; a heater costs more to run than to buy — four hours a day for a month adds about a third of its price in electricity."
+    "edit.budP3": "Decide what waits, too, so you do not drift: <b>insulation film (₩9,680) → heated mat (₩39,900) → power strip (₩7,500) → mini heater (₩19,900)</b>. Film and weatherstrip are one-off buys that cut every month's bill; a heater costs more to run than to buy — four hours a day for a month adds about a third of its price in electricity.",
+    "edit.accQ": "Buying order, unit prices, winter power bills and a ₩50,000 budget",
+    "edit.accH": "4 posts"
   },
   "zh": {
     "edit.h1": "第一次独居，购物顺序",
@@ -97,7 +99,9 @@
     "edit.budTotL": "合计 —— 剩下的 3,110 韩元作应急",
     "edit.budTotC": "按这个顺序买，12 月里不必往超市跑三趟以上。",
     "edit.budP2": "只有三万韩元的话，买到卷纸、洗衣液、海绵和矿泉水四格（26,980 韩元）就停，即食米饭和密封条等下次发工资。没有米饭，头两周只能靠便利店三角饭团，那个差价超过十二个即食米饭的钱——所以米饭排在矿泉水前面。",
-    "edit.budP3": "也要定好什么往后放：<b>保温膜（9,680）→ 电热毯（39,900）→ 插排（7,500）→ 小暖风机（19,900）</b>。保温膜和密封条是一次性支出、每月都在省钱；暖风机是买着便宜、用着贵——每天四小时开一个月，电费差不多是机身价的三分之一。"
+    "edit.budP3": "也要定好什么往后放：<b>保温膜（9,680）→ 电热毯（39,900）→ 插排（7,500）→ 小暖风机（19,900）</b>。保温膜和密封条是一次性支出、每月都在省钱；暖风机是买着便宜、用着贵——每天四小时开一个月，电费差不多是机身价的三分之一。",
+    "edit.accQ": "购买顺序 · 单价比较 · 冬季电费 · 5万韩元预算表",
+    "edit.accH": "4 篇"
   },
   "ja": {
     "edit.h1": "初めてのひとり暮らし、買う順番",
@@ -147,6 +151,8 @@
     "edit.budTotL": "合計 —— 残り 3,110ウォンは予備",
     "edit.budTotC": "この順番なら、12月にスーパーを3往復以上しなくて済みます。",
     "edit.budP2": "3万ウォンしかなければ、トイレットペーパー・洗剤・スポンジ・水の4枠（26,980ウォン）で止め、パックごはんとすきまテープは次の給料日に。ごはんがないと最初の2週間はコンビニのおにぎりでしのぐことになり、その差額はパックごはん12個より高くつきます。だからごはんが水より先です。",
-    "edit.budP3": "先送りするものも決めておくとぶれません。<b>断熱フィルム（9,680）→ 電気マット（39,900）→ 電源タップ（7,500）→ ミニヒーター（19,900）</b>の順です。フィルムとすきまテープは一度買えば毎月の請求を削る支出、ヒーターは買う値段より使う値段が高い支出です。400W を1日4時間で1か月使うと、本体価格のおよそ3分の1が電気代として上乗せされます。"
+    "edit.budP3": "先送りするものも決めておくとぶれません。<b>断熱フィルム（9,680）→ 電気マット（39,900）→ 電源タップ（7,500）→ ミニヒーター（19,900）</b>の順です。フィルムとすきまテープは一度買えば毎月の請求を削る支出、ヒーターは買う値段より使う値段が高い支出です。400W を1日4時間で1か月使うと、本体価格のおよそ3分の1が電気代として上乗せされます。",
+    "edit.accQ": "買う順番・単価の見方・冬の電気代・5万ウォン予算表",
+    "edit.accH": "4本"
   }
 }
