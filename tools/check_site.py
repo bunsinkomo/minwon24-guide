@@ -31,8 +31,13 @@ NOINDEX_DIRS = ("demo/", "pickle-room/")
 SKIP_PAGES = {"404.html", "juhyu/index.html", "study/index.html", "google6abca4ca311725f2.html"}
 # GA4를 넣지 않는 예외 (없음 — pickle-room은 NOINDEX_DIRS에서 이미 빠짐)
 GA_EXEMPT = set()
+# 판매자 목록(Product·Offer) 마크업을 둘 수 있는 페이지 — 자체 결제가 되는 제품 페이지만.
+# 래피드·쿠팡처럼 결제가 다른 사이트로 넘어가는 페이지(/ai-office/·/deals/)는
+# Google 판매자 목록 기술 지침상 쓸 수 없고, Search Console 경고의 원인이었다.
+# (2026-12-07 /deals/ · 2026-12-13 /ai-office/ ‘category’ 값 오류)
+PRODUCT_ALLOWED = set()
 
-problems = {"links": [], "sitemap": [], "canonical": [], "noindex": [], "ga": [], "head": []}
+problems = {"links": [], "sitemap": [], "canonical": [], "noindex": [], "ga": [], "jsonld": [], "head": []}
 
 
 def walk_html():
@@ -148,6 +153,46 @@ def check_head(locs):
             problems["ga"].append(r)
         if "<title>" not in head or '<meta name="description"' not in head:
             problems["head"].append(f"{r}: title/description 누락")
+
+
+def check_jsonld():
+    """JSON-LD 블록을 파싱해 문법을 확인하고, 허용되지 않은 페이지의 Product 마크업을 잡는다.
+
+    무료 도구·게임의 `Offer`(price 0, WebApplication/VideoGame 안)는 판매자 목록 대상이 아니라 그대로 둔다.
+    """
+    spans_re = re.compile(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.S | re.I)
+
+    def walk(node):
+        if isinstance(node, dict):
+            yield node
+            for v in node.values():
+                yield from walk(v)
+        elif isinstance(node, list):
+            for v in node:
+                yield from walk(v)
+
+    for path in walk_html():
+        r = rel(path)
+        html = open(path, encoding="utf-8").read()
+        for i, m in enumerate(spans_re.finditer(html)):
+            try:
+                data = json.loads(m.group(1))
+            except ValueError as e:
+                problems["jsonld"].append(f"{r} #{i}: JSON 파싱 실패 {str(e)[:60]}")
+                continue
+            if r in PRODUCT_ALLOWED:
+                continue
+            types = set()
+            for node in walk(data):
+                t = node.get("@type")
+                for name in (t if isinstance(t, list) else [t]):
+                    if name == "Product":
+                        types.add(name)
+            if types:
+                problems["jsonld"].append(
+                    f"{r}: Product 마크업 — 자체 결제 페이지가 아니면 넣지 않는다"
+                    " (PRODUCT_ALLOWED 참고)"
+                )
 
 
 def check_live(locs):
@@ -276,6 +321,7 @@ def main():
     locs = read_sitemap()
     check_links()
     check_head(locs)
+    check_jsonld()
     check_deals_editorial()
     print(f"사이트맵 {len(locs)} URL · HTML {sum(1 for _ in walk_html())}개 검사")
 

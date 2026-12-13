@@ -25,28 +25,28 @@
 <meta name="twitter:title" content="AI 오피스 구축 키트 | AI 비서 3명 팀">
 <meta name="twitter:description" content="프롬프트 하나로는 안 됩니다. 판단 1 + 실행 2 구조로 AI를 굴리는 전자책 75쪽과 프롬프트 10종.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f1e3d'/%3E%3Ctext x='50' y='72' font-size='56' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<!-- 구조화 데이터: FAQPage·BreadcrumbList·WebPage 만 둔다.
+     이 페이지는 래피드(외부 판매 페이지)로 결제가 넘어가므로 Product·Offer(판매자 목록) 마크업을 넣지 않는다.
+     Google 판매자 목록 기술 지침: 제품을 판매하는 다른 사이트로 연결되는 페이지에는 사용할 수 없음.
+     (2026-12-13 Search Console ‘category’ 값 오류 대응 — tools/check_site.py 의 상품 마크업 가드 참고) -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Product",
-      "name": "AI 오피스 구축 키트",
-      "description": "판단하는 컨트롤타워 1명과 실행 비서 2명에게 일을 나눠 맡기는 구조를 담은 전자책 A4 75쪽, 복붙 프롬프트 10종, 웹 채팅방 HTML 템플릿, README를 묶은 디지털 상품입니다. 기본 구성은 무료 도구만으로 동작합니다.",
-      "image": "https://bykosh.com/assets/og-ai-office.png",
-      "brand": { "@type": "Brand", "name": "bykosh" },
-      "category": "디지털 전자책·템플릿",
-      "offers": {
-        "@type": "Offer",
-        "url": "https://www.latpeed.com/products/XE8V0?utm_source=bykosh&utm_medium=aioffice",
-        "price": "12900",
-        "priceCurrency": "KRW",
-        "availability": "https://schema.org/InStock",
-        "seller": { "@type": "Organization", "name": "bykosh" }
-      }
+      "@type": "WebPage",
+      "@id": "https://bykosh.com/ai-office/#webpage",
+      "url": "https://bykosh.com/ai-office/",
+      "name": "AI 오피스 구축 키트 | 컨트롤타워 1 + 실행 비서 2, AI 3명 팀으로 일하기",
+      "description": "판단하는 컨트롤타워 1명과 실행 비서 2명에게 일을 나눠 맡기는 구조를 담은 전자책 A4 75쪽, 복붙 프롬프트 10종, 웹 채팅방 HTML 템플릿. 기본 구성은 무료 도구만으로 동작합니다.",
+      "inLanguage": "ko",
+      "isPartOf": { "@id": "https://bykosh.com/#website" },
+      "primaryImageOfPage": { "@type": "ImageObject", "url": "https://bykosh.com/assets/og-ai-office.png" },
+      "mainEntity": { "@id": "https://bykosh.com/ai-office/#faq" }
     },
     {
       "@type": "FAQPage",
+      "@id": "https://bykosh.com/ai-office/#faq",
       "mainEntity": [
         {
           "@type": "Question",
