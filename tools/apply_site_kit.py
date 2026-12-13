@@ -39,6 +39,8 @@ CARDS = {
     "roi": ("생활도구", "라이프 ROI 계산기", "실질 시급·자취 정산·시간과 돈 비교", "/life-roi/"),
     "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
     "minwon": ("민원24", "무인민원발급기 위치 안내", "충남·경기 34개 시군 설치장소와 운영시간", "/minwon24/"),
+    "ai-office": ("AI 오피스", "AI 오피스 구축 키트", "10쪽 무료 미리보기 · AI 비서 3명 팀 만드는 75쪽", "/ai-office/"),
+    "sheet": ("유료 템플릿", "2027 급여·주휴수당 정산 시트", "6,900원 · 결근·교대·야간까지 한 파일로 한 달 정산", "https://www.latpeed.com/products/mdcw2"),
     "guides": ("가이드", "bykosh 가이드 모음", "주휴수당 조건·밤길 공략·무인도 생존", "/guides/"),
     "juhyu-guide": ("가이드", "2026 주휴수당 조건 정리", "주 15시간·개근 조건과 계산 예시", "/guides/juhyu-guide.html"),
     "night": ("게임", "밤길 10km 생존 워킹", "좌우 탭으로 걸어서 살아남는 횡스크롤 게임", "/night/"),
@@ -53,6 +55,8 @@ CARDS_EN = {
     "roi": ("Tools", "Life ROI calculator", "Real hourly wage, flat costs and time vs money", "/life-roi/"),
     "deals": ("Living", "20 winter picks for a first flat", "First-month budget and power-bill examples", "/deals/"),
     "minwon": ("Minwon24", "24h self-service kiosk map", "Kiosk locations and hours across 34 cities", "/minwon24/"),
+    "ai-office": ("AI office", "AI office build kit", "Free 10-page preview · 75-page guide to a 3-assistant team", "/ai-office/"),
+    "sheet": ("Template", "2027 shift pay & holiday sheet", "6,900 KRW · shifts, absences and night pay in one file", "https://www.latpeed.com/products/mdcw2"),
     "guides": ("Guides", "bykosh guide collection", "Weekly holiday pay, night walk and island survival", "/guides/"),
     "pay": ("Pay", "2027 pay calculator", "Take-home pay for a working-holiday job", "pay/"),
     "night": ("Game", "Night Walk 10km", "Tap left and right to walk out of the night", "/night/"),
@@ -64,13 +68,15 @@ CARDS_JA = {
     "roi": ("ツール", "ライフROI計算機", "実質時給・一人暮らし精算・時間とお金の比較", "/life-roi/"),
     "deals": ("暮らし", "一人暮らし冬の必需品20選", "初月予算表と電気代の例まで", "/deals/"),
     "minwon": ("ミョンウォン24", "無人証明発給機の案内", "忠南・京畿34市郡の設置場所と運営時間", "/minwon24/"),
+    "ai-office": ("AIオフィス", "AIオフィス構築キット", "10ページ無料プレビュー・AI秘書3人チームの75ページ", "/ai-office/"),
+    "sheet": ("有料テンプレート", "2027年 給与・週休手当シート", "6,900ウォン・欠勤・交代・夜勤まで1ファイルで月次精算", "https://www.latpeed.com/products/mdcw2"),
     "guides": ("ガイド", "bykosh ガイド集", "週休手当の条件・夜道攻略・無人島サバイバル", "/guides/"),
     "pay": ("給与", "2027年 給与計算", "ワーホリ給与の手取り計算", "pay/"),
 }
-BUY = {
-    "ko": ("유료 템플릿", "알바 급여·주휴수당 자동 계산 시트", "6,900원 · 한 달 5분이면 정산 끝 · 결근·교대·야간까지 한 파일로", "https://www.latpeed.com/products/mdcw2?utm_source=bykosh&utm_medium=rel", "시트 보기 →"),
-    "en": ("Template", "Shift pay & weekly-holiday sheet", "6,900 KRW · absences, shifts and night pay in one file", "https://www.latpeed.com/products/mdcw2", "See the sheet →"),
-}
+# 실상품(래피드) 카드 — 외부 결제 링크. target·sponsored rel 을 붙이고 utm_medium 은 페이지별로 받는다.
+SPONSORED = {"sheet"}
+GO = {"sheet": {"ko": "시트 보기 →", "en": "See the sheet →", "ja": "シートを見る →"}}
+UTM_SOURCE = "bykosh"
 
 # 민원24 지역 34곳 (충남 15 · 경기 19) — 접힌 목록으로 모든 지역 링크를 유지한다
 REGIONS = [
@@ -122,24 +128,30 @@ def chips(lang="ko", dark=True):
     return "\n".join([CHIP_START, f'<nav aria-label="{NAV_ARIA[lang]}">', f'  <ul class="{cls}">', links, '  </ul>', '</nav>', CHIP_END])
 
 
-def rel(keys, lang="ko", dark=False, heading=None, buy=None, on_dark=False):
+def rel(keys, lang="ko", dark=False, heading=None, medium="rel", on_dark=False):
+    """연관 순환 카드. keys 순서대로 카드를 깔고, 유료 카드(sheet)는 sponsored 외부 링크로 낸다.
+
+    medium 은 유료 카드의 utm_medium — 페이지별 전환을 구분하려고 넘긴다(기본 rel).
+    카드가 4장이면 .bk-rel-grid--four 로 2×2(좁은 화면 1열)로 깔린다.
+    """
     table = CARDS_EN if lang == "en" else CARDS_JA if lang == "ja" else CARDS
     head = heading or ("Keep exploring" if lang == "en" else "続けて見る" if lang == "ja" else "이어서 보기")
     go = "Open →" if lang == "en" else "開く →" if lang == "ja" else "열어보기 →"
     cls = " bk-rel--dark" if dark else (" bk-rel--darkpage" if on_dark else "")
+    grid = "bk-rel-grid bk-rel-grid--four" if len(keys) >= 4 else "bk-rel-grid"
     out = [REL_START, f'<aside class="bk-rel{cls}" aria-label="{head}">',
-           f'  <h2 class="bk-rel-h">{head}</h2>', '  <div class="bk-rel-grid">']
+           f'  <h2 class="bk-rel-h">{head}</h2>', f'  <div class="{grid}">']
     for key in keys:
         tag, title, sub, href = table[key]
-        out += [f'    <a class="bk-rel-card" href="{href}">',
-                f'      <span class="bk-rel-tag">{tag}</span>',
-                f'      <b>{title}</b>',
-                f'      <span class="bk-rel-sub">{sub}</span>',
-                f'      <span class="bk-rel-go">{go}</span>',
-                '    </a>']
-    if buy:
-        tag, title, sub, href, go_label = BUY[buy]
-        out += [f'    <a class="bk-rel-card bk-rel-card--buy" href="{href}" target="_blank" rel="noopener noreferrer sponsored">',
+        go_label = GO.get(key, {}).get(lang, go)
+        if key in SPONSORED:
+            href = f'{href}?utm_source={UTM_SOURCE}&utm_medium={medium}'.replace("&", "&amp;")
+            attrs = ' target="_blank" rel="noopener noreferrer sponsored"'
+            card_cls = "bk-rel-card bk-rel-card--buy"
+        else:
+            attrs = ""
+            card_cls = "bk-rel-card"
+        out += [f'    <a class="{card_cls}" href="{href}"{attrs}>',
                 f'      <span class="bk-rel-tag">{tag}</span>',
                 f'      <b>{title}</b>',
                 f'      <span class="bk-rel-sub">{sub}</span>',
@@ -261,17 +273,19 @@ def commit(path, html):
 
 def apply_region_pages():
     """민원24 시군 34곳 + 허브: 34개 지역 네비 → 공통 슬림 네비, 하단에 지역 전체 목록·연관 카드."""
+    # 검색 유입이 가장 많은 페이지군 — 도구 → 자체 상품(ai-office) → 유료 시트(래피드) 순으로 깐다.
+    cards = ["calc", "roi", "ai-office", "sheet"]
     for slug in REGION_SLUGS:
         path = f"{slug}/index.html"
         html = ensure_css(read(path), path)
         html = apply_bar(html, r'<header class="site-header">.*?</header>', bar("ko"))
-        html = place_rel(html, rel(["calc", "roi", "deals"]) + "\n" + cities(slug))
+        html = place_rel(html, rel(cards, medium="region") + "\n" + cities(slug))
         commit(path, html)
 
     path = "minwon24/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="site-header">.*?</header>', bar("ko"))
-    html = place_rel(html, rel(["calc", "roi", "deals"]))
+    html = place_rel(html, rel(cards, medium="minwon"))
     commit(path, html)
 
 
@@ -300,16 +314,16 @@ def apply_hub():
 
 def apply_guides():
     pages = {
-        "guides/index.html": ["minwon", "calc", "deals"],
-        "guides/juhyu-guide.html": ["calc", "roi", "deals"],
+        "guides/index.html": ["calc", "ai-office", "sheet"],
+        "guides/juhyu-guide.html": ["calc", "roi", "sheet"],
         "guides/night-strategy.html": ["night", "cvs", "terrasim"],
         "guides/island-survival-guide.html": ["island", "night", "survive"],
-        "guides/minwon24-night-guide.html": ["minwon", "calc", "deals"],
+        "guides/minwon24-night-guide.html": ["minwon", "calc", "ai-office", "sheet"],
     }
     for path, keys in pages.items():
         html = ensure_css(read(path), path)
         html = apply_bar(html, r'<header class="site-head">.*?</header>', bar("ko", "가이드"))
-        html = place_rel(html, rel(keys))
+        html = place_rel(html, rel(keys, medium="guides"))
         commit(path, html)
 
 
@@ -344,7 +358,7 @@ def apply_docs():
     html = ensure_css(read(path), path)
     html = replace_once(html, r'<header class="site-head">.*?</header>', bar("ko")) \
         if BAR_START not in html else replace_marked(html, bar("ko"))
-    html = place_rel(html, rel(["calc", "deals", "minwon"]))
+    html = place_rel(html, rel(["calc", "deals", "ai-office"], medium="survey"))
     commit(path, html)
 
     path = "404.html"
@@ -355,22 +369,18 @@ def apply_docs():
 
 
 def apply_tools():
-    # 라이프 ROI: 계산기 바로 아래에 도구 2종 + 실상품 CTA
+    # 라이프 ROI: 본문(계산기 아래)에 실상품 CTA가 이미 있고, 하단 순환 카드는 페이지 끝에 다시 깐다
     path = "life-roi/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    if REL_START not in html:
-        anchor = '  <section class="sec">\n  <details class="acc">'
-        if anchor not in html:
-            raise SystemExit("life-roi 앵커 없음")
-        html = html.replace(anchor, rel(["calc", "deals"], buy="ko") + "\n" + anchor, 1)
+    html = place_rel(html, rel(["calc", "deals", "ai-office", "sheet"], medium="life-roi"))
     commit(path, html)
 
-    # 주휴수당 계산기
+    # 주휴수당 계산기 — 시트 CTA 는 계산 결과 직후(#sheetCta)에 있고, 하단 카드로 AI 오피스를 잇는다
     path = "juhyu-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["roi", "juhyu-guide", "deals"]))
+    html = place_rel(html, rel(["roi", "juhyu-guide", "ai-office"], medium="juhyu"))
     commit(path, html)
 
     # 자취 핫딜 — 12:00 갱신 뒤에도 살아남도록 에디토리얼 마커 바깥에 둔다
@@ -389,7 +399,7 @@ def apply_tools():
         em = re.search(r'<div class="bk-bar-extra">(.*?)</div>\s*(?=<nav class="bk-menu")', html, re.S)
         extra = em.group(1) if em else ""
         html = replace_marked(html, bar("ko", "자취핫딜", extra=extra, stack=bool(extra)))
-    html = place_rel(html, rel(["calc", "roi", "minwon"]))
+    html = place_rel(html, rel(["calc", "roi", "ai-office"], medium="deals"))
     commit(path, html)
 
 
@@ -525,6 +535,8 @@ def check():
             bad.append(f"{path}: 공통 슬림 네비 없음")
         if path not in CHECK_NO_REL and REL_START not in html:
             bad.append(f"{path}: 연관 카드 없음")
+        bad += check_sponsored(path, html)
+    bad += check_deals_rel()
     print("검사", len(CHECK_TARGETS) + 7, "페이지")
     if bad:
         print("\n".join(" - " + b for b in bad))
@@ -532,6 +544,42 @@ def check():
         return 1
     print("결과: 통과 (문제 0)")
     return 0
+
+
+def rel_block(html):
+    if REL_START not in html:
+        return ""
+    a = html.index(REL_START)
+    b = html.index(REL_END, a)
+    return html[a:b]
+
+
+def check_sponsored(path, html):
+    """유료 카드(sheet)는 외부 결제 링크다 — 새 탭·sponsored rel·utm_source=bykosh&utm_medium 이 빠지면 실패."""
+    bad = []
+    for m in re.finditer(r'<a class="bk-rel-card bk-rel-card--buy"[^>]*>', rel_block(html)):
+        tag = m.group(0)
+        attrs = dict(re.findall(r'([a-z-]+)="([^"]*)"', tag))
+        if attrs.get("target") != "_blank":
+            bad.append(f"{path}: 유료 카드 target=_blank 없음")
+        if not {"noopener", "noreferrer", "sponsored"} <= set(attrs.get("rel", "").split()):
+            bad.append(f"{path}: 유료 카드 rel=noopener noreferrer sponsored 없음")
+        href = attrs.get("href", "")
+        if not href.startswith("https://www.latpeed.com/products/mdcw2?"):
+            bad.append(f"{path}: 유료 카드 래피드 mdcw2 링크 아님")
+        if "utm_source=bykosh" not in href or "utm_medium=" not in href:
+            bad.append(f"{path}: 유료 카드 utm_source=bykosh&utm_medium 없음")
+    return bad
+
+
+def check_deals_rel():
+    """ /deals/ 하단 카드는 수익·순환 페이지로만 — 비수익 민원24 카드가 다시 들어오면 실패."""
+    block = rel_block(read("deals/index.html"))
+    if not block:
+        return ["deals/index.html: 연관 카드 없음"]
+    if 'href="/minwon24/"' in block:
+        return ["deals/index.html: 하단 카드에 민원24(비수익) 카드가 들어감"]
+    return []
 
 
 def main():
