@@ -11,6 +11,7 @@
 종료 코드 0 = 문제 없음, 1 = 문제 있음(CI·배포 전 게이트로 사용).
 """
 import argparse
+import html as html_lib
 import json
 import os
 import re
@@ -171,8 +172,32 @@ def check_jsonld():
     """JSON-LD 블록을 파싱해 문법을 확인하고, 허용되지 않은 페이지의 Product 마크업을 잡는다.
 
     무료 도구·게임의 `Offer`(price 0, WebApplication/VideoGame 안)는 판매자 목록 대상이 아니라 그대로 둔다.
+    `FAQPage`의 질문은 화면의 `<details><summary>`와 문장이 같아야 한다
+    (Google은 화면에 없는 FAQ 구조화 데이터를 허용하지 않는다 — 2026-12-13 asan·cheonan 불일치 수정).
     """
     spans_re = re.compile(r'<script[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', re.S | re.I)
+    faq_open_re = re.compile(
+        r'<(section|div)\b[^>]*\b(?:id="faq"|class="[^"]*\bfaq\b[^"]*")[^>]*>', re.I)
+    summary_re = re.compile(r'<summary[^>]*>(.*?)</summary>', re.S)
+
+    def faq_region(doc):
+        """id/class가 faq인 컨테이너를 같은 태그 깊이로 끊어서 돌려준다(중첩 <section> 안전)."""
+        m = faq_open_re.search(doc)
+        if not m:
+            return None
+        tag = m.group(1).lower()
+        depth = 0
+        for t in re.finditer(r'<(/?)%s\b[^>]*>' % tag, doc[m.start():], re.I):
+            if t.group(0).startswith('</'):
+                depth -= 1
+                if depth == 0:
+                    return doc[m.start():m.start() + t.end()]
+            else:
+                depth += 1
+        return doc[m.start():]
+
+    def plain(s):
+        return re.sub(r'\s+', '', html_lib.unescape(re.sub(r'<[^>]+>', '', s)))
 
     def walk(node):
         if isinstance(node, dict):
@@ -186,12 +211,35 @@ def check_jsonld():
     for path in walk_html():
         r = rel(path)
         html = open(path, encoding="utf-8").read()
+        faq_sec = faq_region(html)
+        visible_q = [plain(s) for s in summary_re.findall(faq_sec)] if faq_sec else []
         for i, m in enumerate(spans_re.finditer(html)):
             try:
                 data = json.loads(m.group(1))
             except ValueError as e:
                 problems["jsonld"].append(f"{r} #{i}: JSON 파싱 실패 {str(e)[:60]}")
                 continue
+            for node in walk(data):
+                if node.get("@type") != "FAQPage":
+                    continue
+                entities = node.get("mainEntity") or []
+                if isinstance(entities, dict):
+                    entities = [entities]
+                names = [plain(str(n.get("name", ""))) for n in entities if isinstance(n, dict)]
+                missing_ans = sum(1 for n in entities if isinstance(n, dict)
+                                  and not (n.get("acceptedAnswer") or {}).get("text"))
+                if missing_ans:
+                    problems["jsonld"].append(f"{r}: FAQPage acceptedAnswer {missing_ans}건 누락")
+                if not faq_sec or not visible_q:
+                    continue  # 화면 FAQ 컨테이너를 특정할 수 없는 페이지는 비교하지 않는다
+                if len(names) != len(visible_q):
+                    problems["jsonld"].append(
+                        f"{r}: FAQPage {len(names)}문항 ≠ 화면 FAQ {len(visible_q)}문항")
+                else:
+                    extra = [n for n in names if n not in visible_q]
+                    if extra:
+                        problems["jsonld"].append(
+                            f"{r}: FAQPage 질문이 화면 summary와 다름 → {extra[0][:40]}")
             if r in PRODUCT_ALLOWED:
                 continue
             types = set()
