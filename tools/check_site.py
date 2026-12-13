@@ -394,6 +394,11 @@ def main():
             paths = [p.strip() for p in args.paths.split(",") if p.strip()]
         else:
             paths = [u[len(SITE):] or "/" for u in locs if not u.endswith(".html")]
+            # 사이트맵에서 뺀 noindex 페이지(웹게임)도 화면은 계속 쓰는 페이지라 모바일 검사는 유지한다.
+            for p in sorted(NOINDEX_PAGES):
+                screen = "/" + p[:-len("index.html")]
+                if screen not in paths:
+                    paths.append(screen)
         fails = check_mobile(paths)
         print(f"모바일 {len(paths)}페이지 × 375·320px 검사 완료")
 
