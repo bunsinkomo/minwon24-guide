@@ -3,8 +3,8 @@
 
 AdSense 「가치가 별로 없는 콘텐츠」 대응 — 게임·실험 페이지가 민원24 허브와 같은
 priority 0.9 를 받고 사이트맵 앞쪽에 몰려 있던 구성을, 생활 정보·도구·가이드를
-앞세우고 게임은 뒤로 내린다. URL 목록 자체는 그대로 두고(모든 색인 대상 유지)
-순서·priority·changefreq 만 조정한다.
+앞세우고 게임은 뒤로 내린다. 2026-12-13부터는 게임 8종을 `noindex, follow`로 돌리고
+사이트맵에서 아예 빼서, 색인되는 URL은 정보·도구·가이드만 남긴다.
 
     python3 tools/rebuild_sitemap.py           # 다시 쓰기
     python3 tools/rebuild_sitemap.py --check   # 규칙과 다르면 종료 코드 1
@@ -53,22 +53,21 @@ PAGES = (
        ("/ja/korea-wh/pay/", "0.6", "monthly"),
        ("/guides/night-strategy.html", "0.6", "monthly"),
        ("/guides/island-survival-guide.html", "0.6", "monthly"),
-       ("/night/", "0.5", "monthly"),
-       ("/island/", "0.5", "monthly"),
-       ("/korea-life/", "0.5", "monthly"),
-       ("/2126/", "0.4", "monthly"),
-       ("/cvs/", "0.4", "monthly"),
-       ("/terrasim/", "0.3", "monthly"),
-       ("/island/en/", "0.3", "monthly"),
-       ("/lab/survive-12s/", "0.3", "monthly"),
        ]
 )
+
+# 웹게임 8종(게임 7종 + /island/en/)은 2026-12-13부터 `noindex, follow`다.
+# AdSense 「가치가 별로 없는 콘텐츠」 방어 — 화면은 메뉴·허브 카드로 그대로 열리지만
+# 검색 색인·사이트맵에서는 뺀다. 다시 색인하려면 여기와 GAME_NOINDEX_PAGES를 함께 고친다.
+GAME_NOINDEX_PAGES = ("/night/", "/island/", "/island/en/", "/korea-life/",
+                      "/2126/", "/cvs/", "/terrasim/", "/lab/survive-12s/")
 
 
 def build():
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, prio, freq in PAGES:
+        assert path not in GAME_NOINDEX_PAGES, path
         out += ["  <url>",
                 f"    <loc>{SITE}{path}</loc>",
                 f"    <lastmod>{LASTMOD}</lastmod>",
@@ -90,6 +89,9 @@ def main():
     old = io.open(path, encoding="utf-8").read()
     old_urls = sorted(current_urls())
     new_urls = sorted(f"{SITE}{p}" for p, _, _ in PAGES)
+    stray = [u for u in old_urls if u.replace(SITE, "") in GAME_NOINDEX_PAGES]
+    if stray and "--check" in sys.argv:
+        print("  noindex 게임이 사이트맵에 남아 있음:", stray)
     if "--check" in sys.argv:
         ok = old == want and old_urls == new_urls
         print("sitemap:", "일치" if ok else "재생성 필요")

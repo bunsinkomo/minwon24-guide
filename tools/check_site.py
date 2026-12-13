@@ -27,6 +27,13 @@ SITE = "https://bykosh.com"
 GA_ID = "G-7GNNSLXB5Q"
 # 사이트맵에 넣지 않는 디렉터리 (noindex·내부용)
 NOINDEX_DIRS = ("demo/", "pickle-room/")
+# 사이트맵에서 빼고 `noindex, follow`로 두는 웹게임 (2026-12-13, AdSense 「가치가 별로 없는 콘텐츠」 대응)
+# 메뉴·허브 카드로는 그대로 열리지만 검색 색인 대상은 아니다. 되돌릴 때는 tools/rebuild_sitemap.py의
+# GAME_NOINDEX_PAGES와 같이 고친다.
+NOINDEX_PAGES = {
+    "night/index.html", "island/index.html", "island/en/index.html", "korea-life/index.html",
+    "2126/index.html", "cvs/index.html", "terrasim/index.html", "lab/survive-12s/index.html",
+}
 # 사이트맵에 넣지 않는 파일 (리디렉션·검증 파일)
 SKIP_PAGES = {"404.html", "juhyu/index.html", "study/index.html", "google6abca4ca311725f2.html"}
 # GA4를 넣지 않는 예외 (없음 — pickle-room은 NOINDEX_DIRS에서 이미 빠짐)
@@ -132,9 +139,14 @@ def check_head(locs):
 
         if r.startswith(NOINDEX_DIRS) and not is_noindex:
             problems["noindex"].append(f"{r}: demo/pickle-room은 noindex여야 함")
+        if r in NOINDEX_PAGES:
+            if not is_noindex:
+                problems["noindex"].append(f"{r}: 게임 페이지는 noindex여야 함")
+            if in_sitemap:
+                problems["sitemap"].append(f"{r}: noindex 게임이 사이트맵에 있음")
         if (r.startswith(NOINDEX_DIRS) or r in SKIP_PAGES) and in_sitemap:
             problems["sitemap"].append(f"{r}: noindex 페이지가 사이트맵에 있음")
-        if r not in SKIP_PAGES and not r.startswith(NOINDEX_DIRS):
+        if r not in SKIP_PAGES and not r.startswith(NOINDEX_DIRS) and r not in NOINDEX_PAGES:
             if not in_sitemap and (r.endswith("index.html") or not r.endswith(".html")):
                 problems["sitemap"].append(f"{r}: 사이트맵 누락")
 
