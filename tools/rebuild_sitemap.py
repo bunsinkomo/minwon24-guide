@@ -16,7 +16,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SITE = "https://bykosh.com"
-LASTMOD = "2026-12-12"
+LASTMOD = "2026-12-13"
 
 CITIES = [
     # 충남 15
@@ -35,6 +35,7 @@ PAGES = (
     + [(f"/{c}/", "0.8", "weekly") for c in CITIES]
     + [("/juhyu-calculator/", "0.8", "weekly"),
        ("/life-roi/", "0.8", "weekly"),
+       ("/refund-calculator/", "0.8", "weekly"),
        ("/guides/", "0.8", "weekly"),
        ("/guides/juhyu-guide.html", "0.8", "monthly"),
        ("/guides/minwon24-night-guide.html", "0.8", "monthly"),

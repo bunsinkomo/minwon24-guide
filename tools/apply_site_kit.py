@@ -37,6 +37,7 @@ BRAND_ARIA = {"ko": "bykosh.com 홈", "en": "bykosh.com home", "ja": "bykosh.com
 CARDS = {
     "calc": ("급여", "알바 급여·주휴수당 계산기", "요일별 교대·결근·3.3%와 4대보험 실수령액까지", "/juhyu-calculator/"),
     "roi": ("생활도구", "라이프 ROI 계산기", "실질 시급·자취 정산·시간과 돈 비교", "/life-roi/"),
+    "refund": ("세금 환급", "월세·3.3% 환급 계산기", "월세 세액공제 17%와 5월 종소세 환급", "/refund-calculator/"),
     "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
     "minwon": ("민원24", "무인민원발급기 위치 안내", "충남·경기 34개 시군 설치장소와 운영시간", "/minwon24/"),
     "ai-office": ("AI 오피스", "AI 오피스 구축 키트", "10쪽 무료 미리보기 · AI 비서 3명 팀 만드는 75쪽", "/ai-office/"),
@@ -53,6 +54,7 @@ CARDS = {
 CARDS_EN = {
     "calc": ("Pay", "Shift pay & weekly-holiday calculator", "Weekday shifts, absences, 3.3% vs four insurances", "/juhyu-calculator/"),
     "roi": ("Tools", "Life ROI calculator", "Real hourly wage, flat costs and time vs money", "/life-roi/"),
+    "refund": ("Refunds", "Rent tax credit & 3.3% refund", "Rent credit 17% and May income tax refund", "/refund-calculator/"),
     "deals": ("Living", "20 winter picks for a first flat", "First-month budget and power-bill examples", "/deals/"),
     "minwon": ("Minwon24", "24h self-service kiosk map", "Kiosk locations and hours across 34 cities", "/minwon24/"),
     "ai-office": ("AI office", "AI office build kit", "Free 10-page preview · 75-page guide to a 3-assistant team", "/ai-office/"),
@@ -66,6 +68,7 @@ CARDS_EN = {
 CARDS_JA = {
     "calc": ("給与", "アルバイト給与・週休手当計算機", "曜日別シフト・欠勤・3.3%と4大保険の手取りまで", "/juhyu-calculator/"),
     "roi": ("ツール", "ライフROI計算機", "実質時給・一人暮らし精算・時間とお金の比較", "/life-roi/"),
+    "refund": ("税金還付", "家賃・3.3%還付計算機", "家賃税額控除17%と5月の所得税還付", "/refund-calculator/"),
     "deals": ("暮らし", "一人暮らし冬の必需品20選", "初月予算表と電気代の例まで", "/deals/"),
     "minwon": ("ミョンウォン24", "無人証明発給機の案内", "忠南・京畿34市郡の設置場所と運営時間", "/minwon24/"),
     "ai-office": ("AIオフィス", "AIオフィス構築キット", "10ページ無料プレビュー・AI秘書3人チームの75ページ", "/ai-office/"),
@@ -380,7 +383,14 @@ def apply_tools():
     path = "juhyu-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["roi", "juhyu-guide", "ai-office"], medium="juhyu"))
+    html = place_rel(html, rel(["roi", "refund", "juhyu-guide", "ai-office"], medium="juhyu"))
+    commit(path, html)
+
+    # 월세·3.3% 환급 계산기 — 이 페이지의 카드는 다른 도구·상품으로 잇는다
+    path = "refund-calculator/index.html"
+    html = ensure_css(read(path), path)
+    html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
+    html = place_rel(html, rel(["calc", "roi", "ai-office", "sheet"], medium="refund"))
     commit(path, html)
 
     # 자취 핫딜 — 12:00 갱신 뒤에도 살아남도록 에디토리얼 마커 바깥에 둔다
@@ -512,7 +522,7 @@ def apply_games():
 
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
-    "juhyu-calculator/index.html", "ai-office/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "juhyu-calculator/index.html", "refund-calculator/index.html", "ai-office/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
     "guides/minwon24-night-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
