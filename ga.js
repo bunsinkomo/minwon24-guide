@@ -9,7 +9,11 @@ gtag('config', 'G-7GNNSLXB5Q');
    문서 단위 위임 리스너 1개로 잡습니다. 페이지마다 코드를 심지 않으므로 버튼 id·클래스가 바뀌어도
    누락되지 않고, 리스너가 하나뿐이라 같은 클릭이 두 번 발송되지 않습니다.
    보내는 값은 링크 주소에서만 뽑습니다 — 입력값·개인정보는 보내지 않습니다.
-   파라미터: page(location.pathname) · product(상품 키) · utm_medium(href 쿼리, 없으면 none) · link_domain(호스트) */
+   파라미터: page(location.pathname) · product(상품 키) · utm_medium(href 쿼리, 없으면 none) · link_domain(호스트) · cta_pos(링크 위치)
+
+   cta_pos(2026-12-14 추가): 같은 상품이라도 화면 어디를 눌러 나갔는지 비교하려고 넣었습니다.
+   값은 hero / result / bottom / inline 넷 — 링크에 data-cta-pos(또는 data-cta)가 있으면 그 값을,
+   없으면 DOM 자리로 추정합니다(결과 영역 → result, 하단 연관 카드·푸터 → bottom, 상단·히어로 → hero, 나머지 inline). */
 (function () {
   var BRANDS = {
     'latpeed.com': 'latpeed',
@@ -53,6 +57,20 @@ gtag('config', 'G-7GNNSLXB5Q');
     return PRODUCTS[key] || (key ? brand + '_' + key : brand);
   }
 
+  // 링크가 화면 어디에 있는지. 페이지마다 마크업이 달라도 네 값 중 하나로는 떨어지게 합니다.
+  var POS_RESULT = '#results, #shiftResults, .receipt';
+  var POS_BOTTOM = '.bk-rel, .bk-rel-card--buy, footer, .foot, .page-foot, .fl, .bk-foot';
+  var POS_HERO = 'header, .hero, .bk-bar, .top, .head';
+  function ctaPosition(a) {
+    var explicit = a.getAttribute('data-cta-pos') || a.getAttribute('data-cta');
+    if (explicit) return explicit.trim().toLowerCase();
+    if (!a.closest) return 'inline';
+    if (a.closest(POS_RESULT)) return 'result';
+    if (a.closest(POS_BOTTOM)) return 'bottom';
+    if (a.closest(POS_HERO)) return 'hero';
+    return 'inline';
+  }
+
   function anchorFrom(node) {
     while (node && node.nodeType === 1) {
       if (node.tagName === 'A' && node.getAttribute('href')) return node;
@@ -82,6 +100,7 @@ gtag('config', 'G-7GNNSLXB5Q');
           product: productKey(url, brand),
           utm_medium: utm,
           link_domain: domain,
+          cta_pos: ctaPosition(a),
           transport_type: 'beacon'
         });
       }

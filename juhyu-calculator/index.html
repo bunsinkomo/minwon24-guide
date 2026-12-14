@@ -167,6 +167,12 @@ body{
 .alt-cta b{color:var(--blue-dark);font-weight:800}
 .alt-cta:hover{border-color:#C6D9F5}
 .alt-cta:active{transform:translateY(1px)}
+/* 결과 최상단 1줄 CTA (2026-12-14) — 계산 직후 스크롤 없이 보이는 유료 동선. 하단 #sheetCta 와 같은 상품 */
+.res-cta{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 14px;padding:11px 14px;background:var(--blue-soft);border:1.5px solid #C6D9F5;border-radius:14px;color:var(--blue-dark);font-size:13.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;line-height:1.35}
+.res-cta-t{flex:1;min-width:0}
+.res-cta-p{flex:none;color:var(--blue);white-space:nowrap}
+.res-cta:hover{border-color:var(--blue)}
+.res-cta:active{transform:translateY(1px)}
 .cta .fine{font-size:11px;color:#96A4B8;margin:10px 0 0;text-align:center}
 
 /* info */
@@ -524,6 +530,14 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
       </div>
     </div>
 
+    <!-- RES-CTA:START — 결과 최상단 1줄 CTA (2026-12-14). 결과 카드 바로 아래라 스크롤 없이 첫 화면에서 보인다.
+         하단 #sheetCta 와 같은 상품(mdcw2 6,900원)이고, 클릭은 cta_pos=result / bottom 으로 갈라서 본다. -->
+    <a class="res-cta" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=juhyu_result" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
+      <span class="res-cta-t">이 결과, 한 달 정산은 시트로</span>
+      <span class="res-cta-p">6,900원 →</span>
+    </a>
+    <!-- RES-CTA:END -->
+
     <div class="card">
       <h2 class="card-t"><span class="dot"></span>주휴수당</h2>
       <div id="holidayStatus" class="status yes">발생 — 주 15시간 이상</div>
@@ -598,6 +612,13 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
       <div class="basis" id="shiftBasis"></div>
     </div>
 
+    <!-- RES-CTA:START — 교대 모드 결과 상단 1줄 CTA (2026-12-14) -->
+    <a class="res-cta" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=juhyu_result" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
+      <span class="res-cta-t">이 계산, 한 달 정산은 시트로</span>
+      <span class="res-cta-p">6,900원 →</span>
+    </a>
+    <!-- RES-CTA:END -->
+
     <div class="card">
       <h2 class="card-t"><span class="dot"></span>요일별 실근무</h2>
       <div class="rows" id="shiftTable"></div>
@@ -649,7 +670,7 @@ footer a{color:var(--gray);text-decoration:none;border-bottom:1px solid var(--li
     </ul>
     <p class="fine">엑셀 시트 3장 + 사용가이드 PDF 13쪽 · 엑셀 2016 이상 / 구글시트 호환 · 시급·요율 기준값 14개 직접 수정</p>
     <div class="cta">
-      <a class="btn-cta" id="sheetBtn" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=juhyu" target="_blank" rel="noopener noreferrer sponsored">6,900원 · 급여 정산 시트 받기</a>
+      <a class="btn-cta" id="sheetBtn" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=juhyu" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="bottom">6,900원 · 급여 정산 시트 받기</a>
       <p class="fine">결제 즉시 다운로드 · 래피드 · 위 무료 계산 결과는 그대로 유지됩니다</p>
     </div>
     <a class="alt-cta" href="/deals/"><b>자취방 살림·겨울나기 특가 20종</b> — 화장지·세제·즉석밥 단가 비교하기 →</a>

@@ -111,6 +111,13 @@ body{
 .calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
 .panel[hidden]{display:none}
 
+/* 결과 최상단 1줄 CTA (2026-12-14) — 계산 결과 바로 아래 유료 동선. cta_pos=result */
+.res-cta{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 12px;padding:11px 14px;background:var(--brand-soft);border:1.5px solid #C7C9F5;border-radius:14px;color:var(--brand-d);font-size:13.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;line-height:1.35}
+.res-cta-t{flex:1;min-width:0}
+.res-cta-p{flex:none;color:var(--brand);white-space:nowrap}
+.res-cta:hover{border-color:var(--brand)}
+.res-cta:active{transform:translateY(1px)}
+
 /* receipt */
 .receipt{background:linear-gradient(160deg,#4F46E5 0%,#4338CA 58%,#3730A3 100%);color:#fff;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(49,46,129,.24);scroll-margin-top:70px}
 .receipt .rbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -366,6 +373,13 @@ footer a{color:var(--brand-d)}
           <div class="warnbox" id="rentWarn"></div>
         </div>
 
+        <!-- RES-CTA:START — 월세 세액공제 결과 바로 아래 1줄 유료 동선 (2026-12-14). cta_pos=result -->
+        <a class="res-cta" href="https://www.latpeed.com/products/XE8V0?utm_source=bykosh&amp;utm_medium=refund_result" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
+          <span class="res-cta-t">연말정산 정리는 오피스킷으로</span>
+          <span class="res-cta-p">12,900원 →</span>
+        </a>
+        <!-- RES-CTA:END -->
+
         <div class="card">
           <h2 class="card-t"><span class="dot"></span>계산 과정</h2>
           <div class="rows">
@@ -433,6 +447,13 @@ footer a{color:var(--brand-d)}
           </div>
           <div class="warnbox" id="taxWarn"></div>
         </div>
+
+        <!-- RES-CTA:START — 3.3% 환급 결과 바로 아래 1줄 유료 동선 (2026-12-14). cta_pos=result -->
+        <a class="res-cta" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=refund_result" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
+          <span class="res-cta-t">3.3% 급여 정산은 시트로</span>
+          <span class="res-cta-p">6,900원 →</span>
+        </a>
+        <!-- RES-CTA:END -->
 
         <div class="card">
           <h2 class="card-t"><span class="dot"></span>계산 과정</h2>
