@@ -108,28 +108,39 @@ a:hover{text-decoration:underline}
 /* ── 히어로 ── */
 .ao-hero{
   background:linear-gradient(160deg,#0b1730 0%,#0f1e3d 46%,#14395c 100%);
-  color:#eef4ff;padding:26px 18px 24px;border-radius:0 0 22px 22px;
+  color:#eef4ff;padding:22px 18px 20px;border-radius:0 0 22px 22px;
 }
 .ao-eyebrow{display:inline-block;margin:0 0 10px;padding:4px 10px;border-radius:999px;
   background:rgba(126,231,203,.14);border:1px solid rgba(126,231,203,.32);color:#9ff0dc;
   font-size:11.5px;font-weight:800;letter-spacing:.08em}
 .ao-hero h1{margin:0 0 10px;font-size:clamp(1.42rem,6.4vw,2.05rem);line-height:1.34;letter-spacing:-.035em;color:#fff}
 .ao-hero h1 em{font-style:normal;color:#7ee7cb}
-.ao-lede{margin:0;font-size:.95rem;line-height:1.68;color:#c3d1e8}
-.ao-kit{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
-.ao-kit li{border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
-  padding:5px 11px;font-size:11.5px;font-weight:700;color:#dce8fb}
-.ao-cta{display:flex;flex-direction:column;gap:8px;margin:16px 0 0}
+/* 첫 화면 공식(교재 7장 ⑧): 제목 3각도 → 3줄 설명 → 가격·구매 → 버튼 3개 → 망설임 제거 1문장 */
+.ao-angles{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.ao-angles li{display:flex;gap:8px;align-items:baseline;font-size:.85rem;line-height:1.5;color:#ccd9ee}
+.ao-angles b{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#9ff0dc;
+  background:rgba(126,231,203,.12);border:1px solid rgba(126,231,203,.3);border-radius:999px;padding:1px 8px}
+.ao-angles strong{color:#fff;font-weight:800}
+.ao-3l{margin:13px 0 0;padding:11px 13px;border-left:3px solid rgba(126,231,203,.5);
+  background:rgba(255,255,255,.05);border-radius:0 12px 12px 0;font-size:.86rem;line-height:1.62;color:#c6d5ee}
+.ao-3l span{display:block}
+.ao-3l b{color:#fff;font-weight:800}
+.ao-deal{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;margin:12px 0 0;color:#a9bbd6;font-size:12px}
+.ao-deal b{color:#fff;font-size:1.3rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ao-deal s{color:#8fa2c1;font-size:12.5px;text-decoration-thickness:1px}
+.ao-deal span{flex-basis:100%;font-size:11.5px;color:#9fb0cc;line-height:1.45}
+.ao-cta{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
+.ao-cta2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ao-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 16px;
   border-radius:13px;background:var(--blue);color:#fff;font-size:15.5px;font-weight:800;
   text-decoration:none;letter-spacing:-.01em;box-shadow:0 10px 22px rgba(37,99,235,.28)}
 .ao-btn:hover{background:#1d4ed8;text-decoration:none}
 .ao-btn small{font-weight:800;font-size:11.5px;color:#fff;background:rgba(8,18,36,.34);
   border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:2px 8px}
-.ao-btn--ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.34);color:#eef4ff;box-shadow:none;font-size:14.5px}
+.ao-btn--ghost{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.34);color:#eef4ff;box-shadow:none;font-size:13.5px;min-height:46px;padding:10px 8px}
 .ao-btn--ghost:hover{background:rgba(255,255,255,.14)}
-.ao-price{margin:10px 0 0;font-size:12px;color:#a9bbd6}
-.ao-price b{color:#fff;font-size:13.5px}
+.ao-proof{margin:10px 0 0;font-size:11.8px;line-height:1.6;color:#a9bbd6}
+.ao-proof b{color:#e9f1ff;font-weight:700}
 
 /* ── 본문 ── */
 .ao-sec{padding:20px 18px 0}
@@ -240,19 +251,26 @@ a:hover{text-decoration:underline}
 
   <section class="ao-hero" aria-labelledby="ao-title">
     <span class="ao-eyebrow">AI 오피스 구축 키트 · 2026 EDITION</span>
-    <h1 id="ao-title">프롬프트 하나로는 안 됩니다.<br><em>판단 1 + 실행 2</em>, AI 비서 3명 팀</h1>
-    <p class="ao-lede">잘 된 AI가 사흘째 무너지는 이유는 성능이 아니라 구조입니다. 한 명에게 모든 일을 맡기지 말고, 판단하는 컨트롤타워 1명과 실행 비서 2명에게 나눠 맡기는 방법을 전자책 75쪽에 담았습니다.</p>
-    <ul class="ao-kit">
-      <li>PDF 전자책 75쪽</li>
-      <li>복붙 프롬프트 10종</li>
-      <li>웹 채팅방 HTML</li>
-      <li>기본 구성 0원</li>
+    <h1 id="ao-title">프롬프트 하나로는 안&nbsp;됩니다.<br><em>판단 1 + 실행 2</em>, AI 비서 3명&nbsp;팀</h1>
+    <ul class="ao-angles">
+      <li><b>구조</b><span>일을 <strong>판단 1 + 실행 2</strong>로 나눕니다</span></li>
+      <li><b>재료</b><span>복사해 붙이면 끝, <strong>프롬프트 10종</strong> + 전자책 75쪽</span></li>
+      <li><b>비용</b><span>기본 구성 <strong>0원</strong> — 무료 계정만으로 동작</span></li>
     </ul>
+    <p class="ao-3l">
+      <span>매번 처음부터 다시 설명하는 분께</span>
+      <span>판단 1 + 실행 2로 일을 나누는 방법을</span>
+      <span>다시 설명할 시간, 하루 15분 안팎으로</span>
+    </p>
+    <p class="ao-deal"><b>12,900원</b><s>16,900원</s><span>얼리버드 가격 · 결제는 판매 페이지(콕콕콕)에서 · 2026-12-12 확인</span></p>
     <div class="ao-cta">
       <a class="ao-btn" href="https://www.latpeed.com/products/XE8V0?utm_source=bykosh&amp;utm_medium=aioffice" target="_blank" rel="noopener noreferrer sponsored">키트 받기 <small>12,900원</small></a>
-      <a class="ao-btn ao-btn--ghost" href="/preview/ai-office-10p.pdf" target="_blank" rel="noopener">10쪽 미리보기 PDF 바로 보기</a>
+      <div class="ao-cta2">
+        <a class="ao-btn ao-btn--ghost" href="/preview/ai-office-10p.pdf" target="_blank" rel="noopener">미리보기 PDF</a>
+        <a class="ao-btn ao-btn--ghost" href="#what">구성 확인하기</a>
+      </div>
     </div>
-    <p class="ao-price"><b>얼리버드 12,900원</b> · 정가 16,900원 · 가격은 판매 페이지 기준(2026-12-12 확인)</p>
+    <p class="ao-proof"><b>10쪽 무료 미리보기를 먼저 읽어 보고</b> 결정하세요 — 결제하면 압축 파일을 바로 받고, 파일이 열리지 않으면 확인 후 환불해 드립니다.</p>
   </section>
 
   <section class="ao-sec" aria-labelledby="why-title">
@@ -276,7 +294,7 @@ a:hover{text-decoration:underline}
     </div>
   </section>
 
-  <section class="ao-sec" aria-labelledby="what-title">
+  <section class="ao-sec" id="what" aria-labelledby="what-title">
     <h2 class="ao-h2" id="what-title"><span>3</span>받는 것 4가지</h2>
     <div class="ao-grid ao-grid--2">
       <div class="ao-item"><em>① PDF 전자책</em><b>A4 75쪽</b><span>Part 1~4 + 부록 A·B. 개념 → 작업판 세팅 → 실전 레시피 4선 → 자동화 원리와 체크리스트. 맨 앞 ‘첫 30분 시작 가이드’ 1쪽.</span></div>
