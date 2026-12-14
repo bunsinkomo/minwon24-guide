@@ -20,6 +20,25 @@
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#0b4f6c">
 <link rel="stylesheet" href="../assets/styles.css">
+<style>
+/* 2026-12-15: 좁은 화면에서 표의 핵심 열(운영시간·등기)이 잘리지 않도록 한 줄씩 펴서 보여준다 */
+@media (max-width:700px){
+  .tbl-cards{overflow-x:visible;background:transparent;border:0}
+  .tbl-cards table{min-width:0;background:transparent}
+  .tbl-cards table,.tbl-cards tbody,.tbl-cards tr,.tbl-cards td{display:block;width:100%}
+  .tbl-cards thead{display:none}
+  .tbl-cards caption{display:block;width:100%;padding:12px 14px 6px;font-size:.92rem}
+  .tbl-cards tbody tr{background:#fff;box-shadow:none;border:1px solid #e3e8ef;border-radius:12px;padding:11px 13px;margin:0 0 8px}
+  .tbl-cards tbody tr:last-child{margin-bottom:0}
+  .tbl-cards td{padding:0;border:0;text-align:left;white-space:normal;font-size:13.2px;line-height:1.55}
+  .tbl-cards td::before{content:attr(data-label);display:block;color:#6b7789;font-weight:700;font-size:11px;letter-spacing:.01em;margin:7px 0 1px}
+  .tbl-cards td:first-child{position:static;box-shadow:none;font-weight:800;color:#0d1526;border-bottom:1px solid #e3e8ef;padding:0 0 8px;font-size:14.5px}
+  .tbl-cards td:first-child::before{content:none;margin:0}
+  .tbl-cards td br{display:none}
+  .tbl-cards td .small{display:block;color:#6b7789;font-size:11.5px;margin-top:1px}
+}
+</style>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -199,14 +218,14 @@
     <section id="night">
       <h2>24시간 열리는 곳은 시청 제1청사 하나</h2>
       <p class="section-lead">남양주시 표와 정부24가 똑같이 00:00~24:00로 적은 곳은 시청 제1청사 종합민원실 뒤 기기 한 곳입니다. 남양주시 이용안내에도 "365일 24시간 이용가능"으로 적혀 있고, 주말 문의는 당직실(031-590-2222)로 받습니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap tbl-cards">
         <table>
           <caption>남양주시 24시간 무인민원발급기</caption>
           <thead>
             <tr><th scope="col">설치장소</th><th scope="col">소재지</th><th scope="col">형태</th><th scope="col">운영시간</th><th scope="col">가족관계</th><th scope="col">등기</th></tr>
           </thead>
           <tbody>
-<tr><td>남양주시청 제1청사</td><td>경춘로 1037(금곡동)<br><span class="small">1층 종합민원실 뒤</span></td><td>청사 내</td><td class="hours">00:00~24:00</td><td>●</td><td>●</td></tr>
+<tr><td>남양주시청 제1청사</td><td data-label="소재지">경춘로 1037(금곡동)<br><span class="small">1층 종합민원실 뒤</span></td><td data-label="형태">청사 내</td><td data-label="운영시간" class="hours">00:00~24:00</td><td data-label="가족관계">●</td><td data-label="등기">●<br><span class="small">두 출처 모두 24시간</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -217,50 +236,50 @@
     <section id="late">
       <h2>새벽 1시까지 여는 역 네 곳</h2>
       <p class="section-lead">남양주는 24시간 기기가 하나뿐인 대신 경춘선·8호선 역무실에 놓인 기기가 늦게까지 열립니다. 덕소역·도농역·진접역·별내별가람역은 05:00~01:00으로, 자정을 넘겨 새벽 1시까지 쓸 수 있습니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap tbl-cards">
         <table>
           <caption>자정을 넘겨 여는 역 발급기 4곳</caption>
           <thead>
             <tr><th scope="col">설치장소</th><th scope="col">소재지</th><th scope="col">운영시간</th><th scope="col">가족관계</th><th scope="col">등기</th><th scope="col">비고</th></tr>
           </thead>
           <tbody>
-<tr><td>덕소역</td><td>와부읍 덕소로 56<br><span class="small">3층 입구</span></td><td class="hours">05:00~01:00</td><td>—</td><td>—</td><td>경의중앙선</td></tr>
-<tr><td>도농역</td><td>경춘로 433(다산동)<br><span class="small">내부 로비</span></td><td class="hours">05:00~01:00</td><td>—</td><td>—</td><td>경의중앙선</td></tr>
-<tr><td>진접역</td><td>진접읍 경복대로 지하244<br><span class="small">지하 역사 내부</span></td><td class="hours">05:00~01:00</td><td>●</td><td>—</td><td>경춘선 · 역 중 유일하게 가족관계</td></tr>
-<tr><td>별내별가람역</td><td>별내3로 지하345(별내동)<br><span class="small">1번출구 에스컬레이터 앞</span></td><td class="hours">05:00~01:00</td><td>—</td><td>—</td><td>경춘선</td></tr>
+<tr><td>덕소역</td><td data-label="소재지">와부읍 덕소로 56<br><span class="small">3층 입구</span></td><td data-label="운영시간" class="hours">05:00~01:00</td><td data-label="가족관계">—</td><td data-label="등기">—</td><td data-label="비고">경의중앙선</td></tr>
+<tr><td>도농역</td><td data-label="소재지">경춘로 433(다산동)<br><span class="small">내부 로비</span></td><td data-label="운영시간" class="hours">05:00~01:00</td><td data-label="가족관계">—</td><td data-label="등기">—</td><td data-label="비고">경의중앙선</td></tr>
+<tr><td>진접역</td><td data-label="소재지">진접읍 경복대로 지하244<br><span class="small">지하 역사 내부</span></td><td data-label="운영시간" class="hours">05:00~01:00</td><td data-label="가족관계">●</td><td data-label="등기">—</td><td data-label="비고">경춘선 · 역 중 유일하게 가족관계</td></tr>
+<tr><td>별내별가람역</td><td data-label="소재지">별내3로 지하345(별내동)<br><span class="small">1번출구 에스컬레이터 앞</span></td><td data-label="운영시간" class="hours">05:00~01:00</td><td data-label="가족관계">—</td><td data-label="등기">—</td><td data-label="비고">경춘선</td></tr>
           </tbody>
         </table>
       </div>
       <p class="table-note">출처: 남양주시청 설치장소 표(평일·주말 같은 시간으로 표기)와 정부24 설치정보(평일·주말 05:00~01:00). 두 표가 일치합니다. 역 기기는 역사가 닫히면 함께 꺼지므로, 막차 이후 이용은 역무실 상황에 따라 달라질 수 있습니다.</p>
 
       <h3 id="tomidnight">자정까지 여는 세 곳</h3>
-      <div class="table-wrap">
+      <div class="table-wrap tbl-cards">
         <table>
           <caption>자정까지 여는 역 발급기 3곳</caption>
           <thead>
             <tr><th scope="col">설치장소</th><th scope="col">소재지</th><th scope="col">운영시간</th><th scope="col">가족관계</th><th scope="col">등기</th><th scope="col">비고</th></tr>
           </thead>
           <tbody>
-<tr><td>다산역</td><td>다산중앙로123번길 22-80(다산동)<br><span class="small">3번출구 지하1층 화장실 우측</span></td><td class="hours">05:00~24:00</td><td>—</td><td>—</td><td>8호선</td></tr>
-<tr><td>평내호평역</td><td>경춘로 1375(평내동)<br><span class="small">1층 역사 내부</span></td><td class="hours">06:00~24:00</td><td>—</td><td>—</td><td>경춘선</td></tr>
-<tr><td>별내역</td><td>경춘북로 375(별내동)<br><span class="small">1층 로비 정문 좌측</span></td><td class="hours">06:00~23:50</td><td>—</td><td>—</td><td>경춘선</td></tr>
+<tr><td>다산역</td><td data-label="소재지">다산중앙로123번길 22-80(다산동)<br><span class="small">3번출구 지하1층 화장실 우측</span></td><td data-label="운영시간" class="hours">05:00~24:00</td><td data-label="가족관계">—</td><td data-label="등기">—</td><td data-label="비고">8호선</td></tr>
+<tr><td>평내호평역</td><td data-label="소재지">경춘로 1375(평내동)<br><span class="small">1층 역사 내부</span></td><td data-label="운영시간" class="hours">06:00~24:00</td><td data-label="가족관계">—</td><td data-label="등기">—</td><td data-label="비고">경춘선</td></tr>
+<tr><td>별내역</td><td data-label="소재지">경춘북로 375(별내동)<br><span class="small">1층 로비 정문 좌측</span></td><td data-label="운영시간" class="hours">06:00~23:50</td><td data-label="가족관계">—</td><td data-label="등기">—</td><td data-label="비고">경춘선</td></tr>
           </tbody>
         </table>
       </div>
       <p class="table-note">세 곳 모두 등기사항증명서와 가족관계증명서는 나오지 않습니다. 주민등록등·초본, 토지·건축물대장, 자동차등록원부 같은 기본 서류용입니다.</p>
 
       <h3 id="bank">밤 11시 넘게 여는 은행 365코너 4곳</h3>
-      <div class="table-wrap">
+      <div class="table-wrap tbl-cards">
         <table>
           <caption>밤 11시 이후까지 여는 새마을금고 발급기</caption>
           <thead>
             <tr><th scope="col">설치장소</th><th scope="col">소재지</th><th scope="col">운영시간</th><th scope="col">가족관계</th><th scope="col">등기</th><th scope="col">비고</th></tr>
           </thead>
           <tbody>
-<tr><td>별내 새마을금고 365코너</td><td>별내3로 328(별내동)<br><span class="small">365 입구 우측</span></td><td class="hours">07:00~23:30</td><td>●</td><td>—</td><td>정부24는 '주말·공휴일 운영안함' 비고</td></tr>
-<tr><td>다산새마을금고</td><td>다산중앙로 109(다산동)<br><span class="small">1층 입구 우측</span></td><td class="hours">07:00~23:00</td><td>●</td><td>—</td><td>주말도 같은 시간</td></tr>
-<tr><td>중부새마을금고 금곡점</td><td>금곡로 64(금곡동)<br><span class="small">1층 ATM부스</span></td><td class="hours">07:00~23:00</td><td>●</td><td>—</td><td>주말도 같은 시간</td></tr>
-<tr><td>중부새마을금고 본점(와부)</td><td>와부읍 덕소로116번길 12<br><span class="small">상가동 1층 ATM실</span></td><td class="hours">07:00~23:00</td><td>—</td><td>—</td><td>주말도 같은 시간</td></tr>
+<tr><td>별내 새마을금고 365코너</td><td data-label="소재지">별내3로 328(별내동)<br><span class="small">365 입구 우측</span></td><td data-label="운영시간" class="hours">07:00~23:30</td><td data-label="가족관계">●</td><td data-label="등기">—</td><td data-label="비고">정부24는 '주말·공휴일 운영안함' 비고</td></tr>
+<tr><td>다산새마을금고</td><td data-label="소재지">다산중앙로 109(다산동)<br><span class="small">1층 입구 우측</span></td><td data-label="운영시간" class="hours">07:00~23:00</td><td data-label="가족관계">●</td><td data-label="등기">—</td><td data-label="비고">주말도 같은 시간</td></tr>
+<tr><td>중부새마을금고 금곡점</td><td data-label="소재지">금곡로 64(금곡동)<br><span class="small">1층 ATM부스</span></td><td data-label="운영시간" class="hours">07:00~23:00</td><td data-label="가족관계">●</td><td data-label="등기">—</td><td data-label="비고">주말도 같은 시간</td></tr>
+<tr><td>중부새마을금고 본점(와부)</td><td data-label="소재지">와부읍 덕소로116번길 12<br><span class="small">상가동 1층 ATM실</span></td><td data-label="운영시간" class="hours">07:00~23:00</td><td data-label="가족관계">—</td><td data-label="등기">—</td><td data-label="비고">주말도 같은 시간</td></tr>
           </tbody>
         </table>
       </div>
@@ -281,48 +300,48 @@
         </div>
       </div>
       <h3 id="reg-weekend">주말·공휴일에도 등기 되는 18곳</h3>
-      <div class="table-wrap">
+      <div class="table-wrap tbl-cards">
         <table>
           <caption>남양주시 주말·공휴일 등기 발급기 18곳</caption>
           <thead>
             <tr><th scope="col">설치장소</th><th scope="col">소재지</th><th scope="col">주말·공휴일</th><th scope="col">비고</th></tr>
           </thead>
           <tbody>
-<tr><td>남양주시청 제1청사</td><td>경춘로 1037(금곡동)</td><td class="hours">00:00~24:00</td><td>24시간 · 가족관계까지</td></tr>
-<tr><td>별내면도서관</td><td>별내면 청학로 86</td><td class="hours">08:00~22:00</td><td>매월 2·4주 토 08:00~18:00, 첫째 주 목 휴무</td></tr>
-<tr><td>호평·평내 행정복지센터 2번 기</td><td>호평로68번길 21(호평동)</td><td class="hours">09:00~21:00</td><td>같은 건물 1번 기는 주말 09:00~18:00</td></tr>
-<tr><td>다산 행정복지센터</td><td>다산중앙로 7(다산동)</td><td class="hours">09:00~18:00</td><td>1층 현관</td></tr>
-<tr><td>별내 행정복지센터</td><td>별내3로 64-21(별내동)</td><td class="hours">09:00~18:00</td><td>1·2·3번 기 모두 주말 운영</td></tr>
-<tr><td>와부·조안 행정복지센터</td><td>와부읍 월문천로 35</td><td class="hours">09:00~18:00</td><td>1·2·3번 기 모두 주말 운영</td></tr>
-<tr><td>진접·오남 행정복지센터</td><td>진접읍 금강로 1509-26</td><td class="hours">09:00~18:00</td><td>1·2·3번 기 모두 주말 운영</td></tr>
-<tr><td>화도·수동 행정복지센터 1·2번 기</td><td>화도읍 비룡로 59</td><td class="hours">09:00~18:00</td><td>3번 기는 주말 운영·등기 미발급</td></tr>
-<tr><td>진건·퇴계원 행정복지센터</td><td>진건읍 진건오남로 41-19</td><td class="hours">09:00~18:00</td><td>1층 민원실 앞</td></tr>
-<tr><td>금곡·양정 행정복지센터</td><td>경춘로 899(금곡동)</td><td class="hours">09:00~18:00</td><td>정부24는 평일 08:00부터</td></tr>
-<tr><td>호평·평내 행정복지센터 1번 기</td><td>호평로68번길 21(호평동)</td><td class="hours">09:00~18:00</td><td>센터 정문 입구</td></tr>
+<tr><td>남양주시청 제1청사</td><td data-label="소재지">경춘로 1037(금곡동)</td><td data-label="주말·공휴일" class="hours">00:00~24:00</td><td data-label="비고">24시간 · 가족관계까지</td></tr>
+<tr><td>별내면도서관</td><td data-label="소재지">별내면 청학로 86</td><td data-label="주말·공휴일" class="hours">08:00~22:00</td><td data-label="비고">매월 2·4주 토 08:00~18:00, 첫째 주 목 휴무</td></tr>
+<tr><td>호평·평내 행정복지센터 2번 기</td><td data-label="소재지">호평로68번길 21(호평동)</td><td data-label="주말·공휴일" class="hours">09:00~21:00</td><td data-label="비고">같은 건물 1번 기는 주말 09:00~18:00</td></tr>
+<tr><td>다산 행정복지센터</td><td data-label="소재지">다산중앙로 7(다산동)</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="비고">1층 현관</td></tr>
+<tr><td>별내 행정복지센터</td><td data-label="소재지">별내3로 64-21(별내동)</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="비고">1·2·3번 기 모두 주말 운영</td></tr>
+<tr><td>와부·조안 행정복지센터</td><td data-label="소재지">와부읍 월문천로 35</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="비고">1·2·3번 기 모두 주말 운영</td></tr>
+<tr><td>진접·오남 행정복지센터</td><td data-label="소재지">진접읍 금강로 1509-26</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="비고">1·2·3번 기 모두 주말 운영</td></tr>
+<tr><td>화도·수동 행정복지센터 1·2번 기</td><td data-label="소재지">화도읍 비룡로 59</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="비고">3번 기는 주말 운영·등기 미발급</td></tr>
+<tr><td>진건·퇴계원 행정복지센터</td><td data-label="소재지">진건읍 진건오남로 41-19</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="비고">1층 민원실 앞</td></tr>
+<tr><td>금곡·양정 행정복지센터</td><td data-label="소재지">경춘로 899(금곡동)</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="비고">정부24는 평일 08:00부터</td></tr>
+<tr><td>호평·평내 행정복지센터 1번 기</td><td data-label="소재지">호평로68번길 21(호평동)</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="비고">센터 정문 입구</td></tr>
           </tbody>
         </table>
       </div>
       <p class="table-note">출처: 정부24 설치정보의 등기부등본 발급 표시와 주말 운영시간. 시 표도 같은 기기를 등기 가능으로 적고 있습니다. 남양주시 표의 일부 칸은 화면에 보이는 아이콘(o)과 화면낭독기 문구(해당안됨)가 서로 어긋나 있어, 등기·가족관계 여부는 두 표가 일치하는 기기만 이 표에 담았습니다.</p>
 
       <h3 id="reg-weekday">평일만 등기 되는 11곳</h3>
-      <div class="table-wrap">
+      <div class="table-wrap tbl-cards">
         <table>
           <caption>남양주시 평일 등기 발급기 11곳</caption>
           <thead>
             <tr><th scope="col">설치장소</th><th scope="col">소재지</th><th scope="col">평일 운영시간</th><th scope="col">비고</th></tr>
           </thead>
           <tbody>
-<tr><td>시청 2청사 부동산관리과</td><td>경춘로 522(지금동)</td><td class="hours">09:00~18:00</td><td>토지정보과 민원실</td></tr>
-<tr><td>고용복지센터</td><td>경춘로 953 3층(금곡동)</td><td class="hours">08:00~18:00</td><td>금마루빌딩 3층</td></tr>
-<tr><td>다산2동 주민센터</td><td>다산지금로16번길 75(다산동)</td><td class="hours">08:00~21:00</td><td>평일 밤 9시까지 · 주말 미운영</td></tr>
-<tr><td>다산 행정복지센터 3번 기</td><td>다산중앙로 7(다산동)</td><td class="hours">09:00~18:00</td><td>1층 민원실</td></tr>
-<tr><td>평내동 주민센터</td><td>경춘로 1286(평내동)</td><td class="hours">08:00~21:00</td><td>평일 밤 9시까지 · 주말 미운영</td></tr>
-<tr><td>퇴계원읍사무소</td><td>퇴계원읍 도제원로 13</td><td class="hours">09:00~18:00</td><td>주민자치센터 출입구 좌측</td></tr>
-<tr><td>오남읍사무소</td><td>오남읍 진건오남로 806-34</td><td class="hours">09:00~18:00</td><td>읍사무소 1층</td></tr>
-<tr><td>수동면 종합행정타운</td><td>수동면 비룡로 729</td><td class="hours">08:00~21:00</td><td>정부24는 평일 08:00~21:00</td></tr>
-<tr><td>별내면사무소</td><td>별내면 청학로8번길 22</td><td class="hours">08:00~18:00</td><td>면사무소 1층</td></tr>
-<tr><td>화도읍 동부출장소</td><td>화도읍 경춘로2192번길 8-11</td><td class="hours">09:00~18:00</td><td>화도복지회관 2층</td></tr>
-<tr><td>화도읍 남부출장소</td><td>화도읍 가구단지중앙길 108</td><td class="hours">09:00~18:00</td><td>2층 민원실</td></tr>
+<tr><td>시청 2청사 부동산관리과</td><td data-label="소재지">경춘로 522(지금동)</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="비고">토지정보과 민원실</td></tr>
+<tr><td>고용복지센터</td><td data-label="소재지">경춘로 953 3층(금곡동)</td><td data-label="주말·공휴일" class="hours">08:00~18:00</td><td data-label="비고">금마루빌딩 3층</td></tr>
+<tr><td>다산2동 주민센터</td><td data-label="소재지">다산지금로16번길 75(다산동)</td><td data-label="주말·공휴일" class="hours">08:00~21:00</td><td data-label="비고">평일 밤 9시까지 · 주말 미운영</td></tr>
+<tr><td>다산 행정복지센터 3번 기</td><td data-label="소재지">다산중앙로 7(다산동)</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="비고">1층 민원실</td></tr>
+<tr><td>평내동 주민센터</td><td data-label="소재지">경춘로 1286(평내동)</td><td data-label="주말·공휴일" class="hours">08:00~21:00</td><td data-label="비고">평일 밤 9시까지 · 주말 미운영</td></tr>
+<tr><td>퇴계원읍사무소</td><td data-label="소재지">퇴계원읍 도제원로 13</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="비고">주민자치센터 출입구 좌측</td></tr>
+<tr><td>오남읍사무소</td><td data-label="소재지">오남읍 진건오남로 806-34</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="비고">읍사무소 1층</td></tr>
+<tr><td>수동면 종합행정타운</td><td data-label="소재지">수동면 비룡로 729</td><td data-label="주말·공휴일" class="hours">08:00~21:00</td><td data-label="비고">정부24는 평일 08:00~21:00</td></tr>
+<tr><td>별내면사무소</td><td data-label="소재지">별내면 청학로8번길 22</td><td data-label="주말·공휴일" class="hours">08:00~18:00</td><td data-label="비고">면사무소 1층</td></tr>
+<tr><td>화도읍 동부출장소</td><td data-label="소재지">화도읍 경춘로2192번길 8-11</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="비고">화도복지회관 2층</td></tr>
+<tr><td>화도읍 남부출장소</td><td data-label="소재지">화도읍 가구단지중앙길 108</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="비고">2층 민원실</td></tr>
           </tbody>
         </table>
       </div>
@@ -332,33 +351,33 @@
     <section id="weekend">
       <h2>주말·공휴일에 여는 곳은 38곳</h2>
       <p class="section-lead">정부24 설치정보에 주말·공휴일 운영시간이 따로 적힌 곳이 38곳입니다. 등기 되는 18곳은 위 표에 정리했고, 여기에는 등기가 안 되는 나머지 20곳을 담았습니다. 이 가운데 가족관계증명서까지 되는 곳은 7곳입니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap tbl-cards">
         <table>
           <caption>남양주시 주말·공휴일 운영 발급기 20곳 (등기 미발급)</caption>
           <thead>
             <tr><th scope="col">설치장소</th><th scope="col">소재지</th><th scope="col">주말·공휴일</th><th scope="col">가족관계</th></tr>
           </thead>
           <tbody>
-<tr><td>다산 행정복지센터 2번 기</td><td>다산중앙로 7(다산동)</td><td class="hours">09:00~18:00</td><td>●</td></tr>
-<tr><td>별내 행정복지센터 4번 기</td><td>별내3로 64-21(별내동)</td><td class="hours">08:00~18:00</td><td>●</td></tr>
-<tr><td>화도·수동 행정복지센터 3번 기</td><td>화도읍 비룡로 59</td><td class="hours">08:00~18:00</td><td>—</td></tr>
-<tr><td>화도체육문화센터</td><td>화도읍 수레로 1259</td><td class="hours">09:00~18:00</td><td>—</td></tr>
-<tr><td>청소년수련관</td><td>다산지금로 51-47(이패동)</td><td class="hours">09:00~19:00</td><td>●</td></tr>
-<tr><td>호평동 이마트</td><td>늘을2로 27(호평동)</td><td class="hours">10:00~20:00</td><td>—</td></tr>
-<tr><td>화도농협 본점</td><td>화도읍 마석중앙로 72</td><td class="hours">09:00~18:00</td><td>—</td></tr>
-<tr><td>화도농협365 묵현리</td><td>화도읍 먹갓로28번길 3</td><td class="hours">09:00~18:00</td><td>—</td></tr>
-<tr><td>별내 새마을금고 365코너</td><td>별내3로 328(별내동)</td><td class="hours">07:00~23:30</td><td>●</td></tr>
-<tr><td>다산새마을금고</td><td>다산중앙로 109(다산동)</td><td class="hours">07:00~23:00</td><td>●</td></tr>
-<tr><td>중부새마을금고 금곡점</td><td>금곡로 64(금곡동)</td><td class="hours">07:00~23:00</td><td>●</td></tr>
-<tr><td>중부새마을금고 본점(와부)</td><td>와부읍 덕소로116번길 12</td><td class="hours">07:00~23:00</td><td>—</td></tr>
-<tr><td>진접역</td><td>진접읍 경복대로 지하244</td><td class="hours">05:00~01:00</td><td>●</td></tr>
-<tr><td>별내별가람역</td><td>별내3로 지하345(별내동)</td><td class="hours">05:00~01:00</td><td>—</td></tr>
-<tr><td>도농역</td><td>경춘로 433(다산동)</td><td class="hours">05:00~01:00</td><td>—</td></tr>
-<tr><td>덕소역</td><td>와부읍 덕소로 56</td><td class="hours">05:00~01:00</td><td>—</td></tr>
-<tr><td>다산역</td><td>다산중앙로123번길 22-80(다산동)</td><td class="hours">05:00~24:00</td><td>—</td></tr>
-<tr><td>평내호평역</td><td>경춘로 1375(평내동)</td><td class="hours">06:00~24:00</td><td>—</td></tr>
-<tr><td>별내역</td><td>경춘북로 375(별내동)</td><td class="hours">06:00~23:50</td><td>—</td></tr>
-<tr><td>도심역</td><td>와부읍 덕소로 237</td><td class="hours">07:00~22:00</td><td>—</td></tr>
+<tr><td>다산 행정복지센터 2번 기</td><td data-label="소재지">다산중앙로 7(다산동)</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="가족관계">●</td></tr>
+<tr><td>별내 행정복지센터 4번 기</td><td data-label="소재지">별내3로 64-21(별내동)</td><td data-label="주말·공휴일" class="hours">08:00~18:00</td><td data-label="가족관계">●</td></tr>
+<tr><td>화도·수동 행정복지센터 3번 기</td><td data-label="소재지">화도읍 비룡로 59</td><td data-label="주말·공휴일" class="hours">08:00~18:00</td><td data-label="가족관계">—</td></tr>
+<tr><td>화도체육문화센터</td><td data-label="소재지">화도읍 수레로 1259</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="가족관계">—</td></tr>
+<tr><td>청소년수련관</td><td data-label="소재지">다산지금로 51-47(이패동)</td><td data-label="주말·공휴일" class="hours">09:00~19:00</td><td data-label="가족관계">●</td></tr>
+<tr><td>호평동 이마트</td><td data-label="소재지">늘을2로 27(호평동)</td><td data-label="주말·공휴일" class="hours">10:00~20:00</td><td data-label="가족관계">—</td></tr>
+<tr><td>화도농협 본점</td><td data-label="소재지">화도읍 마석중앙로 72</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="가족관계">—</td></tr>
+<tr><td>화도농협365 묵현리</td><td data-label="소재지">화도읍 먹갓로28번길 3</td><td data-label="주말·공휴일" class="hours">09:00~18:00</td><td data-label="가족관계">—</td></tr>
+<tr><td>별내 새마을금고 365코너</td><td data-label="소재지">별내3로 328(별내동)</td><td data-label="주말·공휴일" class="hours">07:00~23:30</td><td data-label="가족관계">●</td></tr>
+<tr><td>다산새마을금고</td><td data-label="소재지">다산중앙로 109(다산동)</td><td data-label="주말·공휴일" class="hours">07:00~23:00</td><td data-label="가족관계">●</td></tr>
+<tr><td>중부새마을금고 금곡점</td><td data-label="소재지">금곡로 64(금곡동)</td><td data-label="주말·공휴일" class="hours">07:00~23:00</td><td data-label="가족관계">●</td></tr>
+<tr><td>중부새마을금고 본점(와부)</td><td data-label="소재지">와부읍 덕소로116번길 12</td><td data-label="주말·공휴일" class="hours">07:00~23:00</td><td data-label="가족관계">—</td></tr>
+<tr><td>진접역</td><td data-label="소재지">진접읍 경복대로 지하244</td><td data-label="주말·공휴일" class="hours">05:00~01:00</td><td data-label="가족관계">●</td></tr>
+<tr><td>별내별가람역</td><td data-label="소재지">별내3로 지하345(별내동)</td><td data-label="주말·공휴일" class="hours">05:00~01:00</td><td data-label="가족관계">—</td></tr>
+<tr><td>도농역</td><td data-label="소재지">경춘로 433(다산동)</td><td data-label="주말·공휴일" class="hours">05:00~01:00</td><td data-label="가족관계">—</td></tr>
+<tr><td>덕소역</td><td data-label="소재지">와부읍 덕소로 56</td><td data-label="주말·공휴일" class="hours">05:00~01:00</td><td data-label="가족관계">—</td></tr>
+<tr><td>다산역</td><td data-label="소재지">다산중앙로123번길 22-80(다산동)</td><td data-label="주말·공휴일" class="hours">05:00~24:00</td><td data-label="가족관계">—</td></tr>
+<tr><td>평내호평역</td><td data-label="소재지">경춘로 1375(평내동)</td><td data-label="주말·공휴일" class="hours">06:00~24:00</td><td data-label="가족관계">—</td></tr>
+<tr><td>별내역</td><td data-label="소재지">경춘북로 375(별내동)</td><td data-label="주말·공휴일" class="hours">06:00~23:50</td><td data-label="가족관계">—</td></tr>
+<tr><td>도심역</td><td data-label="소재지">와부읍 덕소로 237</td><td data-label="주말·공휴일" class="hours">07:00~22:00</td><td data-label="가족관계">—</td></tr>
           </tbody>
         </table>
       </div>
@@ -369,14 +388,35 @@
     <section id="day">
       <h2>평일 낮에만 여는 22곳</h2>
       <p class="section-lead">주말 운영시간이 없는 22곳입니다. 관공서·은행·농협 건물 안에 있어 건물 운영시간을 그대로 따릅니다. 이 가운데 11곳은 등기까지 되고, 18곳은 가족관계증명서가 나옵니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap tbl-cards">
         <table>
           <caption>남양주시 평일 운영 발급기 22곳</caption>
           <thead>
             <tr><th scope="col">설치장소</th><th scope="col">소재지</th><th scope="col">평일 운영시간</th><th scope="col">가족관계</th><th scope="col">등기</th></tr>
           </thead>
           <tbody>
-<tr><td>다산2동 주민센터</td><td>다산지금로16번길 75(다산동)</td><td class="hours">08:00~21:00</td><td>●</td><td>●</td></tr><tr><td>평내동 주민센터</td><td>경춘로 1286(평내동)</td><td class="hours">08:00~21:00</td><td>●</td><td>●</td></tr><tr><td>수동면 종합행정타운</td><td>수동면 비룡로 729</td><td class="hours">08:00~21:00</td><td>●</td><td>●</td></tr><tr><td>퇴계원읍사무소</td><td>퇴계원읍 도제원로 13</td><td class="hours">09:00~18:00</td><td>●</td><td>●</td></tr><tr><td>오남읍사무소</td><td>오남읍 진건오남로 806-34</td><td class="hours">09:00~18:00</td><td>●</td><td>●</td></tr><tr><td>별내면사무소</td><td>별내면 청학로8번길 22</td><td class="hours">08:00~18:00</td><td>●</td><td>●</td></tr><tr><td>화도읍 동부출장소</td><td>화도읍 경춘로2192번길 8-11</td><td class="hours">09:00~18:00</td><td>●</td><td>●</td></tr><tr><td>화도읍 남부출장소</td><td>화도읍 가구단지중앙길 108</td><td class="hours">09:00~18:00</td><td>●</td><td>●</td></tr><tr><td>시청 2청사 부동산관리과</td><td>경춘로 522(지금동)</td><td class="hours">09:00~18:00</td><td>●</td><td>●</td></tr><tr><td>고용복지센터</td><td>경춘로 953 3층(금곡동)</td><td class="hours">08:00~18:00</td><td>●</td><td>●</td></tr><tr><td>다산 행정복지센터 3번 기</td><td>다산중앙로 7(다산동)</td><td class="hours">09:00~18:00</td><td>●</td><td>●</td></tr><tr><td>의정부지방법원 남양주지원</td><td>다산중앙로82번안길 161(다산동)</td><td class="hours">09:00~18:00</td><td>●</td><td>—</td></tr><tr><td>진접읍 현장민원실</td><td>진접읍 해밀예당1로 96</td><td class="hours">08:00~18:00</td><td>●</td><td>—</td></tr><tr><td>다산2동 국민건강보험공단</td><td>다산지금로163번길 87(다산동)</td><td class="hours">09:00~18:00</td><td>●</td><td>—</td></tr><tr><td>다산2동 새마을금고 지금지점</td><td>다산지금로 141(다산동)</td><td class="hours">07:00~23:00</td><td>●</td><td>—</td></tr><tr><td>화도새마을금고 가곡지점</td><td>화도읍 가곡로 1</td><td class="hours">09:00~21:00</td><td>—</td><td>—</td></tr><tr><td>남양주 세무서</td><td>화도읍 경춘로 1807 3층</td><td class="hours">09:00~18:00</td><td>—</td><td>—</td></tr><tr><td>진접농협 풍양지점</td><td>진접읍 내각1로 70</td><td class="hours">09:00~16:30</td><td>●</td><td>—</td></tr><tr><td>진접농협 광릉지점</td><td>진접읍 부마로6번길 5</td><td class="hours">09:00~16:30</td><td>—</td><td>—</td></tr><tr><td>진접농협 연평지점</td><td>진접읍 해밀예당1로 28</td><td class="hours">09:00~17:00</td><td>—</td><td>—</td></tr><tr><td>진접농협 오남지점</td><td>오남읍 진건오남로 520</td><td class="hours">09:00~17:00</td><td>●</td><td>—</td></tr><tr><td>별내농협 퇴계원지점</td><td>퇴계원읍 퇴계원로 47</td><td class="hours">09:00~17:00</td><td>●</td><td>—</td></tr>
+<tr><td>다산2동 주민센터</td><td data-label="소재지">다산지금로16번길 75(다산동)</td><td data-label="평일 운영시간" class="hours">08:00~21:00</td><td data-label="가족관계">●</td><td data-label="등기">●</td></tr>
+<tr><td>평내동 주민센터</td><td data-label="소재지">경춘로 1286(평내동)</td><td data-label="평일 운영시간" class="hours">08:00~21:00</td><td data-label="가족관계">●</td><td data-label="등기">●</td></tr>
+<tr><td>수동면 종합행정타운</td><td data-label="소재지">수동면 비룡로 729</td><td data-label="평일 운영시간" class="hours">08:00~21:00</td><td data-label="가족관계">●</td><td data-label="등기">●</td></tr>
+<tr><td>퇴계원읍사무소</td><td data-label="소재지">퇴계원읍 도제원로 13</td><td data-label="평일 운영시간" class="hours">09:00~18:00</td><td data-label="가족관계">●</td><td data-label="등기">●</td></tr>
+<tr><td>오남읍사무소</td><td data-label="소재지">오남읍 진건오남로 806-34</td><td data-label="평일 운영시간" class="hours">09:00~18:00</td><td data-label="가족관계">●</td><td data-label="등기">●</td></tr>
+<tr><td>별내면사무소</td><td data-label="소재지">별내면 청학로8번길 22</td><td data-label="평일 운영시간" class="hours">08:00~18:00</td><td data-label="가족관계">●</td><td data-label="등기">●</td></tr>
+<tr><td>화도읍 동부출장소</td><td data-label="소재지">화도읍 경춘로2192번길 8-11</td><td data-label="평일 운영시간" class="hours">09:00~18:00</td><td data-label="가족관계">●</td><td data-label="등기">●</td></tr>
+<tr><td>화도읍 남부출장소</td><td data-label="소재지">화도읍 가구단지중앙길 108</td><td data-label="평일 운영시간" class="hours">09:00~18:00</td><td data-label="가족관계">●</td><td data-label="등기">●</td></tr>
+<tr><td>시청 2청사 부동산관리과</td><td data-label="소재지">경춘로 522(지금동)</td><td data-label="평일 운영시간" class="hours">09:00~18:00</td><td data-label="가족관계">●</td><td data-label="등기">●</td></tr>
+<tr><td>고용복지센터</td><td data-label="소재지">경춘로 953 3층(금곡동)</td><td data-label="평일 운영시간" class="hours">08:00~18:00</td><td data-label="가족관계">●</td><td data-label="등기">●</td></tr>
+<tr><td>다산 행정복지센터 3번 기</td><td data-label="소재지">다산중앙로 7(다산동)</td><td data-label="평일 운영시간" class="hours">09:00~18:00</td><td data-label="가족관계">●</td><td data-label="등기">●</td></tr>
+<tr><td>의정부지방법원 남양주지원</td><td data-label="소재지">다산중앙로82번안길 161(다산동)</td><td data-label="평일 운영시간" class="hours">09:00~18:00</td><td data-label="가족관계">●</td><td data-label="등기">—</td></tr>
+<tr><td>진접읍 현장민원실</td><td data-label="소재지">진접읍 해밀예당1로 96</td><td data-label="평일 운영시간" class="hours">08:00~18:00</td><td data-label="가족관계">●</td><td data-label="등기">—</td></tr>
+<tr><td>다산2동 국민건강보험공단</td><td data-label="소재지">다산지금로163번길 87(다산동)</td><td data-label="평일 운영시간" class="hours">09:00~18:00</td><td data-label="가족관계">●</td><td data-label="등기">—</td></tr>
+<tr><td>다산2동 새마을금고 지금지점</td><td data-label="소재지">다산지금로 141(다산동)</td><td data-label="평일 운영시간" class="hours">07:00~23:00</td><td data-label="가족관계">●</td><td data-label="등기">—</td></tr>
+<tr><td>화도새마을금고 가곡지점</td><td data-label="소재지">화도읍 가곡로 1</td><td data-label="평일 운영시간" class="hours">09:00~21:00</td><td data-label="가족관계">—</td><td data-label="등기">—</td></tr>
+<tr><td>남양주 세무서</td><td data-label="소재지">화도읍 경춘로 1807 3층</td><td data-label="평일 운영시간" class="hours">09:00~18:00</td><td data-label="가족관계">—</td><td data-label="등기">—</td></tr>
+<tr><td>진접농협 풍양지점</td><td data-label="소재지">진접읍 내각1로 70</td><td data-label="평일 운영시간" class="hours">09:00~16:30</td><td data-label="가족관계">●</td><td data-label="등기">—</td></tr>
+<tr><td>진접농협 광릉지점</td><td data-label="소재지">진접읍 부마로6번길 5</td><td data-label="평일 운영시간" class="hours">09:00~16:30</td><td data-label="가족관계">—</td><td data-label="등기">—</td></tr>
+<tr><td>진접농협 연평지점</td><td data-label="소재지">진접읍 해밀예당1로 28</td><td data-label="평일 운영시간" class="hours">09:00~17:00</td><td data-label="가족관계">—</td><td data-label="등기">—</td></tr>
+<tr><td>진접농협 오남지점</td><td data-label="소재지">오남읍 진건오남로 520</td><td data-label="평일 운영시간" class="hours">09:00~17:00</td><td data-label="가족관계">●</td><td data-label="등기">—</td></tr>
+<tr><td>별내농협 퇴계원지점</td><td data-label="소재지">퇴계원읍 퇴계원로 47</td><td data-label="평일 운영시간" class="hours">09:00~17:00</td><td data-label="가족관계">●</td><td data-label="등기">—</td></tr>
           </tbody>
         </table>
       </div>
@@ -396,14 +436,30 @@
           <p>역 8곳 중 7곳, 농협 4곳, 새마을금고 2곳, 화도체육문화센터, 화도·수동 3번 기, 남양주 세무서, 호평동 이마트에서는 가족관계증명서가 나오지 않습니다. 주민등록등·초본용으로 보면 됩니다.</p>
         </div>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap tbl-cards">
         <table>
           <caption>남양주시 가족관계증명서 미발급 발급기 17곳</caption>
           <thead>
             <tr><th scope="col">설치장소</th><th scope="col">소재지</th><th scope="col">구분</th></tr>
           </thead>
           <tbody>
-<tr><td>덕소역</td><td>와부읍 덕소로 56</td><td>역</td></tr><tr><td>도농역</td><td>경춘로 433(다산동)</td><td>역</td></tr><tr><td>도심역</td><td>와부읍 덕소로 237</td><td>역</td></tr><tr><td>평내호평역</td><td>경춘로 1375(평내동)</td><td>역</td></tr><tr><td>별내역</td><td>경춘북로 375(별내동)</td><td>역</td></tr><tr><td>별내별가람역</td><td>별내3로 지하345(별내동)</td><td>역</td></tr><tr><td>다산역</td><td>다산중앙로123번길 22-80(다산동)</td><td>역</td></tr><tr><td>화도농협 본점</td><td>화도읍 마석중앙로 72</td><td>농협</td></tr><tr><td>화도농협365 묵현리</td><td>화도읍 먹갓로28번길 3</td><td>농협</td></tr><tr><td>진접농협 광릉지점</td><td>진접읍 부마로6번길 5</td><td>농협</td></tr><tr><td>진접농협 연평지점</td><td>진접읍 해밀예당1로 28</td><td>농협</td></tr><tr><td>화도새마을금고 가곡지점</td><td>화도읍 가곡로 1</td><td>새마을금고</td></tr><tr><td>중부새마을금고 본점(와부)</td><td>와부읍 덕소로116번길 12</td><td>새마을금고</td></tr><tr><td>화도·수동 행정복지센터 3번 기</td><td>화도읍 비룡로 59</td><td>행정복지센터</td></tr><tr><td>화도체육문화센터</td><td>화도읍 수레로 1259</td><td>공공시설</td></tr><tr><td>남양주 세무서</td><td>화도읍 경춘로 1807 3층</td><td>관공서</td></tr><tr><td>호평동 이마트</td><td>늘을2로 27(호평동)</td><td>마트</td></tr>
+<tr><td>덕소역</td><td data-label="소재지">와부읍 덕소로 56</td><td data-label="구분">역</td></tr>
+<tr><td>도농역</td><td data-label="소재지">경춘로 433(다산동)</td><td data-label="구분">역</td></tr>
+<tr><td>도심역</td><td data-label="소재지">와부읍 덕소로 237</td><td data-label="구분">역</td></tr>
+<tr><td>평내호평역</td><td data-label="소재지">경춘로 1375(평내동)</td><td data-label="구분">역</td></tr>
+<tr><td>별내역</td><td data-label="소재지">경춘북로 375(별내동)</td><td data-label="구분">역</td></tr>
+<tr><td>별내별가람역</td><td data-label="소재지">별내3로 지하345(별내동)</td><td data-label="구분">역</td></tr>
+<tr><td>다산역</td><td data-label="소재지">다산중앙로123번길 22-80(다산동)</td><td data-label="구분">역</td></tr>
+<tr><td>화도농협 본점</td><td data-label="소재지">화도읍 마석중앙로 72</td><td data-label="구분">농협</td></tr>
+<tr><td>화도농협365 묵현리</td><td data-label="소재지">화도읍 먹갓로28번길 3</td><td data-label="구분">농협</td></tr>
+<tr><td>진접농협 광릉지점</td><td data-label="소재지">진접읍 부마로6번길 5</td><td data-label="구분">농협</td></tr>
+<tr><td>진접농협 연평지점</td><td data-label="소재지">진접읍 해밀예당1로 28</td><td data-label="구분">농협</td></tr>
+<tr><td>화도새마을금고 가곡지점</td><td data-label="소재지">화도읍 가곡로 1</td><td data-label="구분">새마을금고</td></tr>
+<tr><td>중부새마을금고 본점(와부)</td><td data-label="소재지">와부읍 덕소로116번길 12</td><td data-label="구분">새마을금고</td></tr>
+<tr><td>화도·수동 행정복지센터 3번 기</td><td data-label="소재지">화도읍 비룡로 59</td><td data-label="구분">행정복지센터</td></tr>
+<tr><td>화도체육문화센터</td><td data-label="소재지">화도읍 수레로 1259</td><td data-label="구분">공공시설</td></tr>
+<tr><td>남양주 세무서</td><td data-label="소재지">화도읍 경춘로 1807 3층</td><td data-label="구분">관공서</td></tr>
+<tr><td>호평동 이마트</td><td data-label="소재지">늘을2로 27(호평동)</td><td data-label="구분">마트</td></tr>
           </tbody>
         </table>
       </div>
