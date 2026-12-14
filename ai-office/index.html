@@ -131,6 +131,11 @@ a:hover{text-decoration:underline}
 .ao-deal span{flex-basis:100%;font-size:11.5px;color:#9fb0cc;line-height:1.45}
 .ao-cta{display:flex;flex-direction:column;gap:8px;margin:12px 0 0}
 .ao-cta2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ao-inline-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 0}
+.ao-inline-cta .ao-btn{min-height:46px;font-size:13.5px}
+.ao-inline-cta .ao-btn--ghost{background:#fff;border:1.5px solid #c3d1e6;color:#16233c;box-shadow:none}
+.ao-inline-cta .ao-btn--ghost:hover{background:#eef3fb}
+@media(max-width:380px){.ao-inline-cta{grid-template-columns:1fr}}
 .ao-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 16px;
   border-radius:13px;background:var(--blue);color:#fff;font-size:15.5px;font-weight:800;
   text-decoration:none;letter-spacing:-.01em;box-shadow:0 10px 22px rgba(37,99,235,.28)}
@@ -303,6 +308,10 @@ a:hover{text-decoration:underline}
       <div class="ao-item"><em>④ 안내</em><b>README.txt 5분</b><span>읽는 순서, HTML 실행법, 토큰 발급, 이용 범위를 1장에 정리했습니다.</span></div>
     </div>
     <p class="ao-p" style="margin-top:10px">난이도는 <b>[바로·0원]</b> / <b>[설정 필요]</b> 30분 안팎 / <b>[개발자·유료]</b>로 미리 표시해 두었습니다. 어려운 단계는 건너뛰어도 나머지는 그대로 돌아갑니다.</p>
+    <div class="ao-inline-cta">
+      <a class="ao-btn" href="https://www.latpeed.com/products/XE8V0?utm_source=bykosh&amp;utm_medium=aioffice" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline">구성 그대로 받기 <small>12,900원</small></a>
+      <a class="ao-btn ao-btn--ghost" href="/preview/ai-office-10p.pdf" target="_blank" rel="noopener">무료 미리보기 10쪽</a>
+    </div>
   </section>
 
   <section class="ao-sec" aria-labelledby="toc-title">

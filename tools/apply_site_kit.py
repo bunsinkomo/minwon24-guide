@@ -81,7 +81,7 @@ SPONSORED = {"sheet"}
 GO = {"sheet": {"ko": "시트 보기 →", "en": "See the sheet →", "ja": "シートを見る →"}}
 UTM_SOURCE = "bykosh"
 
-# 민원24 지역 34곳 (충남 15 · 경기 19) — 접힌 목록으로 모든 지역 링크를 유지한다
+# 민원24 지역 35곳 (충남 15 · 경기 20) — 접힌 목록으로 모든 지역 링크를 유지한다
 REGIONS = [
     ("충남", [("asan", "아산시"), ("cheonan", "천안시"), ("seosan", "서산시"), ("dangjin", "당진시"),
               ("gongju", "공주시"), ("boryeong", "보령시"), ("nonsan", "논산시"), ("hongseong", "홍성군"),
@@ -91,7 +91,7 @@ REGIONS = [
               ("suwon", "수원시"), ("yongin", "용인시"), ("siheung", "시흥시"), ("gimpo", "김포시"),
               ("bucheon", "부천시"), ("anyang", "안양시"), ("seongnam", "성남시"), ("paju", "파주시"),
               ("uijeongbu", "의정부시"), ("gwangmyeong", "광명시"), ("gunpo", "군포시"), ("uiwang", "의왕시"),
-              ("hanam", "하남시"), ("gwacheon", "과천시"), ("guri", "구리시")]),
+              ("hanam", "하남시"), ("gwacheon", "과천시"), ("guri", "구리시"), ("namyangju", "남양주시")]),
 ]
 REGION_SLUGS = [slug for _, items in REGIONS for slug, _ in items]
 
@@ -165,9 +165,9 @@ def rel(keys, lang="ko", dark=False, heading=None, medium="rel", on_dark=False):
 
 
 def cities(current_slug=None):
-    out = ['<!-- BK-CITIES:START — 민원24 지역 34곳 전체 목록(접힘). tools/apply_site_kit.py 로 재적용 -->',
+    out = ['<!-- BK-CITIES:START — 민원24 지역 35곳 전체 목록(접힘). tools/apply_site_kit.py 로 재적용 -->',
            '<details class="bk-cities">',
-           '  <summary>무인민원발급기 안내 지역 34곳 전체 보기</summary>']
+           '  <summary>무인민원발급기 안내 지역 35곳 전체 보기</summary>']
     for group, items in REGIONS:
         out.append(f'  <div class="bk-city-group"><b>{group}</b><ul>')
         for slug, name in items:
@@ -275,7 +275,7 @@ def commit(path, html):
 
 
 def apply_region_pages():
-    """민원24 시군 34곳 + 허브: 34개 지역 네비 → 공통 슬림 네비, 하단에 지역 전체 목록·연관 카드."""
+    """민원24 시군 35곳 + 허브: 35개 지역 네비 → 공통 슬림 네비, 하단에 지역 전체 목록·연관 카드."""
     # 검색 유입이 가장 많은 페이지군 — 도구 → 자체 상품(ai-office) → 유료 시트(래피드) 순으로 깐다.
     cards = ["calc", "roi", "ai-office", "sheet"]
     for slug in REGION_SLUGS:

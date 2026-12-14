@@ -16,16 +16,16 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SITE = "https://bykosh.com"
-LASTMOD = "2026-12-13"
+LASTMOD = "2026-12-15"
 
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
     "yesan", "gyeryong", "buyeo", "taean", "geumsan", "seocheon", "cheongyang",
-    # 경기 19
+    # 경기 20
     "pyeongtaek", "anseong", "osan", "hwaseong", "suwon", "yongin", "siheung", "gimpo",
     "bucheon", "anyang", "seongnam", "paju", "uijeongbu", "gwangmyeong", "gunpo",
-    "uiwang", "hanam", "gwacheon", "guri",
+    "uiwang", "hanam", "gwacheon", "guri", "namyangju",
 ]
 
 # (경로, priority, changefreq) — 정보·도구·가이드 먼저, 게임·실험은 뒤
