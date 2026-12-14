@@ -3,3 +3,91 @@ window.dataLayer = window.dataLayer || [];
 function gtag() { window.dataLayer.push(arguments); }
 gtag('js', new Date());
 gtag('config', 'G-7GNNSLXB5Q');
+
+/* ── 외부 결제 링크 cta_click 계측 (2026-12-14) ──
+   래피드(latpeed.com)·검프로드(gumroad.com)·쿠팡 파트너스(link.coupang.com)로 나가는 클릭을
+   문서 단위 위임 리스너 1개로 잡습니다. 페이지마다 코드를 심지 않으므로 버튼 id·클래스가 바뀌어도
+   누락되지 않고, 리스너가 하나뿐이라 같은 클릭이 두 번 발송되지 않습니다.
+   보내는 값은 링크 주소에서만 뽑습니다 — 입력값·개인정보는 보내지 않습니다.
+   파라미터: page(location.pathname) · product(상품 키) · utm_medium(href 쿼리, 없으면 none) · link_domain(호스트) */
+(function () {
+  var BRANDS = {
+    'latpeed.com': 'latpeed',
+    'gumroad.com': 'gumroad',
+    'link.coupang.com': 'coupang'
+  };
+  // 상품 키: 판매 페이지 상품 ID·주소 조각 → GA4 보고서에서 바로 읽히는 짧은 이름
+  var PRODUCTS = {
+    'mdcw2': 'sheet_6900',                  // 급여 정산 시트 6,900원
+    'xe8v0': 'ai_office_12900',             // AI 오피스 구축 키트 12,900원
+    'ruhmh': 'nz_wh_notion',                // 2027 뉴질랜드 워홀 노션 템플릿
+    'korea-working-holiday-2027': 'wh_guide_1490'  // 워홀 가이드 $14.90
+  };
+
+  function lastSegment(path) {
+    var parts = String(path || '').split('/');
+    for (var i = parts.length - 1; i >= 0; i--) {
+      if (parts[i]) return parts[i];
+    }
+    return '';
+  }
+
+  // 하위 도메인(lgpks.gumroad.com 등)까지 같은 상품군으로 묶습니다.
+  function trackedDomain(host) {
+    for (var d in BRANDS) {
+      if (host === d || host.slice(-(d.length + 1)) === '.' + d) return d;
+    }
+    return '';
+  }
+
+  function productKey(url, brand) {
+    if (brand === 'coupang') return 'coupang_deal';
+    var id = '';
+    if (brand === 'latpeed') {
+      var m = /\/products\/([A-Za-z0-9_-]+)/i.exec(url.pathname);
+      id = m ? m[1] : '';
+    } else {
+      id = lastSegment(url.pathname);
+    }
+    var key = id.toLowerCase();
+    return PRODUCTS[key] || (key ? brand + '_' + key : brand);
+  }
+
+  function anchorFrom(node) {
+    while (node && node.nodeType === 1) {
+      if (node.tagName === 'A' && node.getAttribute('href')) return node;
+      node = node.parentNode;
+    }
+    return null;
+  }
+
+  function onClick(e) {
+    if (e.button > 1) return; // 오른쪽 버튼(메뉴)은 이탈 클릭이 아님
+    var a = anchorFrom(e.target);
+    if (!a) return;
+    if (a.hasAttribute('download')) return;
+    var url;
+    try { url = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+    var host = url.hostname.toLowerCase();
+    var domain = trackedDomain(host);
+    if (!domain) return;
+    var brand = BRANDS[domain];
+    var utm = 'none';
+    try { utm = url.searchParams.get('utm_medium') || 'none'; } catch (err) {}
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'cta_click', {
+          page: location.pathname,
+          product: productKey(url, brand),
+          utm_medium: utm,
+          link_domain: domain,
+          transport_type: 'beacon'
+        });
+      }
+    } catch (err) {}
+  }
+
+  // 캡처 단계: 페이지 스크립트가 stopPropagation을 걸어도 클릭을 놓치지 않습니다.
+  document.addEventListener('click', onClick, true);
+})();
