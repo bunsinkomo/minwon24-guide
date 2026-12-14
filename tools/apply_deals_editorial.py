@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """`/deals/` 에디토리얼 2섹션 + FAQ 2문항 + FAQPage JSON-LD 를 넣고, 4개 언어 문안을 I18N 팩에 보강한다.
 
+6,900원 시트 버튼(`.pt-btn`)의 가드도 함께 복원한다 — `rel="noopener noreferrer sponsored"`,
+`utm_source=bykosh&utm_medium=deals`, `target="_blank"`, 44px 터치 타깃, `data-cta-pos="inline"`
+(ga.js `cta_click` 의 위치 값).
+
 `deals/index.html`은 매일 12:00 쿠팡 핫딜 갱신이 다시 만들 수 있다.
 그때 이 스크립트를 한 번 실행하면(또는 갱신 스크립트의 마지막 단계에 넣으면)
 에디토리얼 본문·FAQ 본문뿐 아니라 구조화 데이터의 `FAQPage`(JSON-LD `@graph`)까지 복원된다.
@@ -48,6 +52,9 @@ PAY_BTN_TAG = '<a class="pt-btn"'
 PAY_BTN_URL = "https://www.latpeed.com/products/mdcw2"
 PAY_BTN_REL = ("noopener", "noreferrer", "sponsored")
 PAY_UTM = {"utm_source": "bykosh", "utm_medium": "deals"}
+# ga.js 의 cta_click 이 읽는 위치 값(2026-12-14 `6529b4a`). 12:00 갱신본이 버튼을 다시 쓰면
+# 속성이 사라져도 ga.js 폴백이 'inline' 으로 잡아 주지만, 페이지에 굳혀 두는 편이 낫다.
+PAY_CTA_POS = "inline"
 TOUCH_MARK = "/* DEALS-TOUCH-44"
 TOUCH_CSS = (TOUCH_MARK + " — /deals/ 6,900원 시트 버튼 터치 타깃(최소 44px). "
              "tools/apply_deals_editorial.py 로 복원 */\n"
@@ -241,6 +248,8 @@ def pay_btn_missing(html):
         missing.append("6,900원 시트 버튼 utm_source=bykosh&utm_medium=deals")
     if not pt_btn_touch_ok(html):
         missing.append("6,900원 시트 버튼 44px 터치 타깃")
+    if tag_attr(tag, "data-cta-pos") != PAY_CTA_POS:
+        missing.append("6,900원 시트 버튼 data-cta-pos=inline")
     return missing
 
 
@@ -283,6 +292,12 @@ def restore_pay_btn(html):
 
     if tag_attr(new, "target") is None:
         new = new[:-1] + ' target="_blank">'
+
+    cta_pos = tag_attr(new, "data-cta-pos")
+    if cta_pos is None:
+        new = new[:-1] + f' data-cta-pos="{PAY_CTA_POS}">'
+    elif cta_pos != PAY_CTA_POS:
+        new = new.replace(f'data-cta-pos="{cta_pos}"', f'data-cta-pos="{PAY_CTA_POS}"', 1)
 
     html = html[:s] + new + html[e:]
 
