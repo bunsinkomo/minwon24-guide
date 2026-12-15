@@ -51,28 +51,56 @@
     },
     {
       "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "2027年の韓国の最低賃金はいくらですか？",
-          "acceptedAnswer": {"@type": "Answer", "text": "2027年1月1日から時給10,700ウォン（雇用労働部告示第2026-60号）。H-1は週25時間が上限なので、週休手当5時間分を足した月30時間分で、月額約1,394,745ウォン（約15万3,000円）が実質的な上限です。209時間ベースの2,236,300ウォンは週40時間の契約（カナダ国籍など）の数字です。"}
-        },
-        {
-          "@type": "Question",
-          "name": "韓国ワーホリ（H-1）で働ける時間は？",
-          "acceptedAnswer": {"@type": "Answer", "text": "原則として週25時間までです。カナダ国籍のみ週40時間まで認められています（2024年のユースモビリティ協定）。上限は実労働時間で、有給の週休手当は含みません。"}
-        },
-        {
-          "@type": "Question",
-          "name": "週休手当（チュヒュスダン）はもらえますか？",
-          "acceptedAnswer": {"@type": "Answer", "text": "週15時間以上の契約で、従業員5人以上の職場なら支給対象です。週40時間で8時間分、週25時間なら5時間分（月約23万ウォン）が時給に上乗せされます。"}
-        },
-        {
-          "@type": "Question",
-          "name": "韓国での最初の1か月に必要な資金は？",
-          "acceptedAnswer": {"@type": "Answer", "text": "ソウルなら保証金・初月家賃・仲介料・SIM・交通カード・食費4週間で1,200〜1,300万ウォン（約130〜143万円）が目安です。保証金なしのコシウォンやシェアハウスなら150〜200万ウォン（約17〜22万円）まで下がり、天安・牙山なら500万ウォン未満で収まることもあります。済州のゲストハウス求人は住居込みのこともあります。"}
-        }
-      ]
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2027年の韓国の最低賃金はいくらですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2027年1月1日から時倚10,700ウォン（雇用労働部告示第2026-60号）。H-1は週25時間が上限なので、週休手当5時間分を足した月30時間分で、月額約1,394,745ウォン（約15万3,000円）が実質的な上限です。209時間ベースの2,236,300ウォンは週40時間の契約（カナダ国籍など）の数字です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "韓国ワーホリ（H-1）で働ける時間は？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "原則として週25時間までです。カナダ国籍のみ週40時間まで認められています（2024年のユースモビリティ協定）。上限は実労働時間で、有給の週休手当は含みません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "週休手当（チュヒュスダン）はもらえますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "週15時間以上の契約なら、従業員5人未満の職場でも支給対象です（4週平均で週15時間未満の契約だけが対象外）。週40時間で8時間分、週25時間なら5時間分（月約23万ウォン）が時給に上乗せされます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "韓国での最初の1か月に必要な資金は？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ソウルなら保証金・初月家賃・仲介料・SIM・交通カード・食費4週間で1,200〜1,300万ウォン（約130〜143万円）が目安です。保証金なしのコシウォンやシェアハウスなら150〜200万ウォン（約17〜22万円）まで下がり、天安・牙山なら500万ウォン未満で収まることもあります。済州のゲストハウス求人は住居込みのこともあります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "日本から申請するとき、残高証明はいくら必要ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "30万円以上です。40万円以上を証明できれば往復航空券の写しは不要になります。必要書類は管轄の公館ごとに違うため、住んでいる地域の大使館・総領事館で最新版を確認してください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ワーキングホリデーは2回参加できますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "日韓間では2025年10月1日から生涯2回まで参加できます。ただし2回目も年齢条件（原則18〜25歳、特例30歳）を満たす必要があり、2回目の申請では理由書の追加提出が必要です。"
+            }
+          }
+        ]
     }
   ]
 }
@@ -291,6 +319,14 @@
   .foot-links a:hover{text-decoration:underline}
   .foot p{margin:0 0 8px;line-height:1.7}
   .foot .src{font-size:11.5px;color:#5f6a78}
+
+  /* 2026-12-15: FAQ（可視）— 構造化データだけだった質問を画面にも出す */
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 16px;margin-bottom:9px}
+  .faq summary{font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;min-height:28px;display:flex;align-items:center;gap:8px;line-height:1.5}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"Q";font-size:11px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:2px 6px;flex:none}
+  .faq details[open] summary{margin-bottom:8px}
+  .faq p{margin:0;font-size:14px;color:var(--ink2)}
 
   @media (max-width:719px){
     .head{flex-wrap:wrap;row-gap:10px}
@@ -651,6 +687,22 @@
         <p class="runline" id="b-run">入居後の生活費は月およそ<b>₩1,045,000</b>（約¥115,000）。家賃・光熱費・食費で、交通費は別です。ソウルで毎日乗るならモドゥカードの上限₩62,000を足してください。</p>
       </div>
     </div>
+
+    <div class="table-wrap" style="margin-top:18px">
+      <table>
+        <caption>拠点別・最初の現金の下限（2026年の賃貸中央値。保証金＋初月の家賃だけを足した金額）</caption>
+        <thead>
+          <tr><th>拠点</th><th>保証金</th><th>初月の家賃</th><th>合計</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>ソウル</b></td><td class="num" data-label="保証金">₩10,000,000</td><td class="num" data-label="初月の家賃">₩500,000</td><td class="num" data-label="合計">₩10,500,000</td></tr>
+          <tr><td><b>釜山</b></td><td class="num" data-label="保証金">₩5,000,000</td><td class="num" data-label="初月の家賃">₩380,000</td><td class="num" data-label="合計">₩5,380,000</td></tr>
+          <tr><td><b>天安・牙山</b></td><td class="num" data-label="保証金">₩3,000,000</td><td class="num" data-label="初月の家賃">₩380,000</td><td class="num" data-label="合計">₩3,380,000</td></tr>
+          <tr><td><b>済州</b></td><td class="num" data-label="保証金">₩2,000,000</td><td class="num" data-label="初月の家賃">₩450,000</td><td class="num" data-label="合計">₩2,450,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:12px 0 0;font-size:13.5px;color:var(--muted)">ここに食費・SIM・交通・寝具などが加わります。保証金は退去時に戻りますが、最初の給料が入るまでの約1か月は、この金額を現金で持っている必要があります。ソウルで始める場合と天安・牙山で始める場合では、必要な初期現金に約₩712万の差があります。まず安い拠点で生活基盤を作り、ARCと銀行口座が整ってから移動するのも現実的な順番です。</p>
   </section>
 
   <!-- RULES -->
@@ -692,7 +744,7 @@
         <ul>
           <li>週<b>15時間以上</b>の契約なら、有給の週休を受け取る権利があります</li>
           <li>週40時間で8時間分 — <b>週25時間なら5時間分</b>（月約₩232,000）、週15時間なら3時間分</li>
-          <li>対象は従業員<b>5人以上</b>の職場だけ</li>
+          <li>従業員<b>5人未満</b>の職場でも対象です（4週平均で週15時間未満の契約だけが対象外）</li>
           <li>連絡なしで決められた日に休むと、その週の手当はなくなります</li>
         </ul>
         <p style="margin:10px 0 0"><a href="pay/" style="color:var(--brand);font-weight:700;text-decoration:none">週休手当と手取りを計算する →</a></p>
@@ -775,6 +827,39 @@
     <div class="kit-meta"><span>57ページPDF</span><span>給与トラッカー（CSV）</span><span>予算シート（CSV）</span><span>US$14.90（約 ₩20,000）・1回払い・すぐダウンロード</span></div>
     <a class="kit-btn" href="https://lgpks.gumroad.com/l/korea-working-holiday-2027?utm_source=bykosh&amp;utm_medium=kwhhub" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="bottom">$14.90でガイドを受け取る</a>
     <p class="kit-fine">決済と配信はGumroadで行います。ガイド本体は英語です。</p>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="head-row">
+      <h2>よくある質問</h2>
+      <p>申請の前と、着いてから</p>
+    </div>
+    <details>
+      <summary>2027年の韓国の最低賃金はいくらですか？</summary>
+      <p>2027年1月1日から時倚10,700ウォン（雇用労働部告示第2026-60号）。H-1は週25時間が上限なので、週休手当5時間分を足した月30時間分で、月額約1,394,745ウォン（約15万3,000円）が実質的な上限です。209時間ベースの2,236,300ウォンは週40時間の契約（カナダ国籍など）の数字です。</p>
+    </details>
+    <details>
+      <summary>韓国ワーホリ（H-1）で働ける時間は？</summary>
+      <p>原則として週25時間までです。カナダ国籍のみ週40時間まで認められています（2024年のユースモビリティ協定）。上限は実労働時間で、有給の週休手当は含みません。</p>
+    </details>
+    <details>
+      <summary>週休手当（チュヒュスダン）はもらえますか？</summary>
+      <p>週15時間以上の契約なら、従業員5人未満の職場でも支給対象です（4週平均で週15時間未満の契約だけが対象外）。週40時間で8時間分、週25時間なら5時間分（月約23万ウォン）が時給に上乗せされます。</p>
+    </details>
+    <details>
+      <summary>韓国での最初の1か月に必要な資金は？</summary>
+      <p>ソウルなら保証金・初月家賃・仲介料・SIM・交通カード・食費4週間で1,200〜1,300万ウォン（約130〜143万円）が目安です。保証金なしのコシウォンやシェアハウスなら150〜200万ウォン（約17〜22万円）まで下がり、天安・牙山なら500万ウォン未満で収まることもあります。済州のゲストハウス求人は住居込みのこともあります。</p>
+    </details>
+    <details>
+      <summary>日本から申請するとき、残高証明はいくら必要ですか？</summary>
+      <p>30万円以上です。40万円以上を証明できれば往復航空券の写しは不要になります。必要書類は管轄の公館ごとに違うため、住んでいる地域の大使館・総領事館で最新版を確認してください。</p>
+    </details>
+    <details>
+      <summary>ワーキングホリデーは2回参加できますか？</summary>
+      <p>日韓間では2025年10月1日から生涯2回まで参加できます。ただし2回目も年齢条件（原則18〜25歳、特例30歳）を満たす必要があり、2回目の申請では理由書の追加提出が必要です。</p>
+    </details>
+    <p style="margin:14px 0 0;font-size:12px;color:var(--muted)">残高証明・2回参加は2026年12月14日に在名古屋韓国総領事館と駐日韓国大使館のH-1案内で確認しました。</p>
   </section>
 
 <!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->

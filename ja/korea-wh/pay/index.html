@@ -52,16 +52,56 @@
     },
     {
       "@type": "FAQPage",
-      "mainEntity": [
-        {"@type": "Question", "name": "韓国の週休手当（チュヒュスダン）とは？",
-         "acceptedAnswer": {"@type": "Answer", "text": "週15時間以上の契約で、従業員5人以上の職場なら、有給の週休に対して賃金を払う義務があります。週40時間で8時間分、週25時間なら5時間分。時給とは別に上乗せされます。"}},
-        {"@type": "Question", "name": "H-1で働けるのは週何時間まで？",
-         "acceptedAnswer": {"@type": "Answer", "text": "多くの国籍は週25時間まで。カナダ国籍のみ2024年のユースモビリティ協定で40時間まで認められています。上限は実労働時間で、有給の週休は含みません。"}},
-        {"@type": "Question", "name": "2027年の最低賃金は月いくら？",
-         "acceptedAnswer": {"@type": "Answer", "text": "時給10,700ウォン。H-1の週25時間に週休手当5時間を足すと、月額（税引前）約1,394,745ウォンです。209時間ベースの2,236,300ウォンは週40時間の契約の数字です。"}},
-        {"@type": "Question", "name": "韓国ワーホリ（H-1）でも4大保険を払いますか？",
-         "acceptedAnswer": {"@type": "Answer", "text": "4つすべてではありません。H-1は雇用保険が適用外。国民年金は相手国との協定次第で、日本国籍は日韓社会保障協定により加入し5%が引かれます（韓国での脱退一時金は対象外）。健康保険と介護保険は月60時間以上働くと加入します。業務委託や日雇いは3.3%源泉徴収が一般的です。"}}
-      ]
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "韓国の週休手当（チュヒュスダン）とは？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "週15時間以上の契約なら、従業員5人未満の職場でも、有給の週休に対して賃金を払う義務があります（4週平均で週15時間未満の契約だけが対象外）。週40時間で8時間分、週25時間なら5時間分。時給とは別に上乗せされます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "H-1で働けるのは週何時間まで？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "多くの国籍は週25時間まで。カナダ国籍のみ2024年のユースモビリティ協定で40時間まで認められています。上限は実労働時間で、有給の週休は含みません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "2027年の最低賃金は月いくら？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "時給10,700ウォン。H-1の週25時間に週休手当5時間を足すと、月額（税引前）約1,394,745ウォンです。209時間ベースの2,236,300ウォンは週40時間の契約の数字です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "韓国ワーホリ（H-1）でも4大保険を払いますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "4つすべてではありません。H-1は雇用保険が適用外。国民年金は相手国との協定次第で、日本国籍は日韓社会保障協定により加入し5%が引かれます（韓国での脱退一時金は対象外）。健康保険と介護保険は月60時間以上働くと加入します。業務委託や日雇いは3.3%源泉徴収が一般的です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "週15時間ちょうどでも週休手当は付きますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "付きます。条件は「週15時間以上」の契約で、その週の所定労働日に欠勤がないことです。従業員5人未満の職場でも対象です。週15時間なら週休手当は3時間分で、2027年の最低賃金では月額換算で約13万9千ウォンが上乗せされます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "給与明細の控除が約9.1%より多いのはなぜですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "雇用保険（0.9%）が引かれている可能性があります。H-1は雇用保険の適用外なので、明細に雇用保険料があれば職場に確認してください。逆に国民年金が引かれていない場合は、加入手続きが済んでいるかを確認してください。"
+            }
+          }
+        ]
     }
   ]
 }
@@ -201,6 +241,22 @@
   .foot a{color:var(--ink2);font-weight:600;text-decoration:none;display:inline-block;padding:6px 0}
   .foot a:hover{text-decoration:underline}
   .foot p{margin:0 0 7px;line-height:1.75}
+  /* 2026-12-15: 計算例の5列表が375・320pxで切れないよう、狭い画面ではカード型に開く */
+  .ex-table{width:100%;border-collapse:collapse;font-size:13px}
+  .ex-table th,.ex-table td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  .ex-table th{font-size:11px;letter-spacing:.04em;color:var(--muted);font-weight:800}
+  .ex-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .ex-table tr:last-child td{border-bottom:0}
+  @media (max-width:600px){
+    .tbl-cards table,.tbl-cards tbody,.tbl-cards tr,.tbl-cards td{display:block;width:100%}
+    .tbl-cards thead{display:none}
+    .tbl-cards caption{display:block;width:100%;text-align:left;padding:0 2px 8px;font-size:12px;white-space:normal}
+    .tbl-cards tbody tr{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin:0 0 8px}
+    .tbl-cards td,.tbl-cards td.num{border:0;padding:4px 0;text-align:left;white-space:normal;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+    .tbl-cards td:first-child{display:block;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);padding:0 0 7px;margin-bottom:5px;font-size:14px}
+    .tbl-cards td::before{content:attr(data-label);color:var(--muted);font-weight:700;font-size:11.5px;flex:none}
+    .tbl-cards td:first-child::before{content:none}
+  }
   @media (max-width:400px){
     .rowline{font-size:13px}
     .brandname{display:none}
@@ -271,11 +327,12 @@
     </div>
 
     <div class="field">
-      <label class="label">職場の従業員数</label>
+      <label class="label">職場の従業員数 <span class="hint">深夜割増の判定に使います</span></label>
       <div class="seg" id="size-seg" role="group" aria-label="従業員数">
         <button type="button" data-size="ge5" aria-pressed="true">5人以上</button>
         <button type="button" data-size="lt5" aria-pressed="false">5人未満</button>
       </div>
+      <p class="hint" style="font-size:12px;color:var(--muted);margin:8px 0 0">週休手当は、従業員5人未満の職場でも週15時間以上の契約なら対象です。この設定は深夜割増50%の判定にだけ使います。</p>
     </div>
 
     <div class="field">
@@ -335,7 +392,7 @@
     <div class="explain" style="border:0;padding:0">
       <details open>
         <summary>週休手当（주휴수당）</summary>
-        <p>韓国の労働基準法は、<b>週15時間以上</b>の契約で<b>従業員5人以上</b>の職場に、有給の週休を保障しています。手当は比例配分で、週40時間なら8時間分、<b>週25時間のH-1上限なら5時間分</b>、週20時間なら4時間分。実際に働いた時間に上乗せして支払われます。法定の月額₩2,236,300が<b>209時間</b>（週40時間＋週休8時間）で換算されているのはこのためで、174時間ではありません。週25時間の上限で同じ計算をすると、支払対象30時間で<b>₩1,394,745</b>になります。</p>
+        <p>韓国の労働基準法は、<b>週15時間以上</b>の契約なら、従業員<b>5人未満</b>の職場でも有給の週休を保障しています（4週平均で週15時間未満の契約だけが対象外）。手当は比例配分で、週40時間なら8時間分、<b>週25時間のH-1上限なら5時間分</b>、週20時間なら4時間分。実際に働いた時間に上乗せして支払われます。法定の月額₩2,236,300が<b>209時間</b>（週40時間＋週休8時間）で換算されているのはこのためで、174時間ではありません。週25時間の上限で同じ計算をすると、支払対象30時間で<b>₩1,394,745</b>になります。</p>
         <p style="margin-bottom:14px">連絡なしで決められた日に休むと、多くの職場は「皆勤」の条件を満たさないと判断し、その週の手当を支給しません。この計算機はその損失も表示します。</p>
       </details>
       <details>
@@ -375,6 +432,25 @@
     </div>
   </div>
 
+  <div class="card" style="margin-top:14px">
+    <h2 class="card-t"><span class="dot" aria-hidden="true"></span>計算例：週15・20・25時間</h2>
+    <p style="margin:0 0 14px">2027年の最低賃金₩10,700、深夜・残業なし、H-1（日本）の控除（健康保険3.595%＋介護保険約0.5%＋国民年金5%＝約9.1%）で計算した月の金額です。1か月は4.345週で換算しています。週休手当は、従業員5人未満の職場でも4週平均で週15時間以上の契約なら対象です。</p>
+    <div class="tbl-cards">
+      <table class="ex-table">
+        <caption>最低賃金・H-1（日本）控除での月の手取り（概算・2027年）</caption>
+        <thead>
+          <tr><th scope="col">週の契約時間</th><th scope="col">週休手当</th><th scope="col">月の総支給</th><th scope="col">控除（約9.1%）</th><th scope="col">月の手取り</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>15時間</td><td data-label="週休手当">3時間分</td><td class="num" data-label="月の総支給">₩836,847</td><td class="num" data-label="控除（約9.1%）">−₩76,109</td><td class="num" data-label="月の手取り">₩760,738</td></tr>
+          <tr><td>20時間</td><td data-label="週休手当">4時間分</td><td class="num" data-label="月の総支給">₩1,115,796</td><td class="num" data-label="控除（約9.1%）">−₩101,478</td><td class="num" data-label="月の手取り">₩1,014,318</td></tr>
+          <tr><td>25時間（H-1上限）</td><td data-label="週休手当">5時間分</td><td class="num" data-label="月の総支給">₩1,394,745</td><td class="num" data-label="控除（約9.1%）">−₩126,848</td><td class="num" data-label="月の手取り">₩1,267,897</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:12px 0 0;font-size:13px;color:var(--muted)">週15時間は週休手当が発生する下限です。週14時間の契約では手当が付かず、月の総支給は₩650,881、週15時間なら₩836,847です。手当3時間分で、月およそ₩13万9千の差になります（月60時間未満は保険の適用が勤務先の届け出次第のため、この計算機では控除なしで表示されます）。シフトを組むときは、まず週15時間を超えているかを確認してください。</p>
+  </div>
+
   <section class="kit" aria-labelledby="kit-title">
     <p class="eyebrow">完全版ガイド</p>
     <h2 id="kit-title">2027年 韓国ワーホリ・サバイバルガイド</h2>
@@ -388,6 +464,36 @@
     <a class="btn btn-dark" href="../">街・季節・初月予算を見る →</a>
     <a class="btn" href="https://bykosh.com/minwon24/">行政サービス</a>
   </div>
+
+  <section class="card" id="faq" aria-labelledby="faq-title" style="margin-top:14px">
+    <h2 class="card-t" id="faq-title"><span class="dot" aria-hidden="true"></span>よくある質問</h2>
+    <div class="explain" style="border:0;padding:0">
+      <details>
+        <summary>韓国の週休手当（チュヒュスダン）とは？</summary>
+        <p>週15時間以上の契約なら、従業員5人未満の職場でも、有給の週休に対して賃金を払う義務があります（4週平均で週15時間未満の契約だけが対象外）。週40時間で8時間分、週25時間なら5時間分。時給とは別に上乗せされます。</p>
+      </details>
+      <details>
+        <summary>H-1で働けるのは週何時間まで？</summary>
+        <p>多くの国籍は週25時間まで。カナダ国籍のみ2024年のユースモビリティ協定で40時間まで認められています。上限は実労働時間で、有給の週休は含みません。</p>
+      </details>
+      <details>
+        <summary>2027年の最低賃金は月いくら？</summary>
+        <p>時給10,700ウォン。H-1の週25時間に週休手当5時間を足すと、月額（税引前）約1,394,745ウォンです。209時間ベースの2,236,300ウォンは週40時間の契約の数字です。</p>
+      </details>
+      <details>
+        <summary>韓国ワーホリ（H-1）でも4大保険を払いますか？</summary>
+        <p>4つすべてではありません。H-1は雇用保険が適用外。国民年金は相手国との協定次第で、日本国籍は日韓社会保障協定により加入し5%が引かれます（韓国での脱退一時金は対象外）。健康保険と介護保険は月60時間以上働くと加入します。業務委託や日雇いは3.3%源泉徴収が一般的です。</p>
+      </details>
+      <details>
+        <summary>週15時間ちょうどでも週休手当は付きますか？</summary>
+        <p>付きます。条件は「週15時間以上」の契約で、その週の所定労働日に欠勤がないことです。従業員5人未満の職場でも対象です。週15時間なら週休手当は3時間分で、2027年の最低賃金では月額換算で約13万9千ウォンが上乗せされます。</p>
+      </details>
+      <details>
+        <summary>給与明細の控除が約9.1%より多いのはなぜですか？</summary>
+        <p>雇用保険（0.9%）が引かれている可能性があります。H-1は雇用保険の適用外なので、明細に雇用保険料があれば職場に確認してください。逆に国民年金が引かれていない場合は、加入手続きが済んでいるかを確認してください。</p>
+      </details>
+    </div>
+  </section>
 
 <!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
 <aside class="bk-rel" aria-label="続けて見る">
@@ -470,9 +576,9 @@
     var absent = !!o.absence;
     var nightHours = Math.min(night, week);
 
-    var holidayEligible = over5 && week >= HOLIDAY_MIN_HOURS && !absent;
+    var holidayEligible = week >= HOLIDAY_MIN_HOURS && !absent;
     var holidayHours = holidayEligible ? Math.min(week, HOLIDAY_CAP) / 40 * 8 : 0;
-    var holidayHoursIfPresent = (over5 && week >= HOLIDAY_MIN_HOURS) ? Math.min(week, HOLIDAY_CAP) / 40 * 8 : 0;
+    var holidayHoursIfPresent = (week >= HOLIDAY_MIN_HOURS) ? Math.min(week, HOLIDAY_CAP) / 40 * 8 : 0;
 
     var baseWeek = Math.round(week * hourly);
     var nightWeek = over5 ? Math.round(nightHours * hourly * 0.5) : 0;
@@ -552,9 +658,6 @@
     if (r.holidayEligible) {
       st.className = 'status yes';
       st.textContent = '週休手当あり · 週' + (Math.round(r.holidayHours * 10) / 10) + '時間分';
-    } else if (!r.over5) {
-      st.className = 'status no';
-      st.textContent = '週休手当なし · 従業員5人未満';
     } else if (r.week < HOLIDAY_MIN_HOURS) {
       st.className = 'status no';
       st.textContent = '週休手当なし · 週15時間未満';
@@ -571,7 +674,10 @@
       notes.push({ t: 'warn', m: '無断の欠勤で、その週の週休手当がなくなります。このシフトだと月約' + won(r.holidayLossMonth) + 'の損失です。' });
     }
     if (state.size === 'lt5') {
-      notes.push({ t: 'warn', m: '従業員5人未満の職場には、週休手当も深夜割増50%も義務がありません。基本給と最低賃金は適用されます。' });
+      notes.push({ t: 'info', m: '従業員5人未満の職場でも、週15時間以上の契約なら週休手当は支給対象です（4週平均で週15時間未満の契約だけが対象外）。5人未満で義務がないのは深夜割増50%です。' });
+      if (r.nightHours > 0) {
+        notes.push({ t: 'info', m: 'この試算は深夜割増50%を含めていません。深夜割増は5人以上の職場にだけ義務があります。' });
+      }
     }
     if (state.tax === 'ins' && r.insStatus === 'none' && r.week > 0) {
       notes.push({ t: 'info', m: '週' + r.week + '時間は月60時間未満なので、職場加入の保険は通常手続きされません。3.3%での精算が見込みになります。' });
