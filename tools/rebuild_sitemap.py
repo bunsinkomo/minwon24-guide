@@ -17,6 +17,12 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SITE = "https://bykosh.com"
 LASTMOD = "2026-12-15"
+# 이번 실행에서 실제로 고친 URL만 lastmod를 올린다. 전체를 매번 올리면 lastmod 신호가
+# 무의미해지므로(Google은 신뢰할 수 없는 lastmod를 무시한다) 페이지별로 따로 적는다.
+LASTMOD_BY_PATH = {
+    "/en/korea-wh/": "2026-12-16",
+    "/en/korea-wh/pay/": "2026-12-16",
+}
 
 CITIES = [
     # 충남 15
@@ -69,9 +75,10 @@ def build():
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, prio, freq in PAGES:
         assert path not in GAME_NOINDEX_PAGES, path
+        lastmod = LASTMOD_BY_PATH.get(path, LASTMOD)
         out += ["  <url>",
                 f"    <loc>{SITE}{path}</loc>",
-                f"    <lastmod>{LASTMOD}</lastmod>",
+                f"    <lastmod>{lastmod}</lastmod>",
                 f"    <changefreq>{freq}</changefreq>",
                 f"    <priority>{prio}</priority>",
                 "  </url>"]

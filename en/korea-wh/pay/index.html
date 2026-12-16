@@ -54,7 +54,7 @@
       "@type": "FAQPage",
       "mainEntity": [
         {"@type": "Question", "name": "What is weekly holiday pay in Korea?",
-         "acceptedAnswer": {"@type": "Answer", "text": "If you are scheduled for 15 hours or more a week at a workplace with five or more employees, your employer must pay you for a paid weekly holiday — 8 hours of pay for a 40-hour week, which is 5 hours at the 25-hour H-1 cap. It is added on top of your hourly pay."}},
+         "acceptedAnswer": {"@type": "Answer", "text": "Weekly holiday allowance (juhyu-sudang) applies regardless of workplace size, as long as your scheduled hours average at least 15 per week over a 4-week period and you attend all scheduled workdays that week. It is 8 hours of pay for a 40-hour week, which is 5 hours at the 25-hour H-1 cap, added on top of your hourly pay. The 50% premium for overtime, night (10 p.m.-6 a.m.), and holiday work applies only at workplaces with five or more regular employees."}},
         {"@type": "Question", "name": "How many hours can I work on H-1?",
          "acceptedAnswer": {"@type": "Answer", "text": "25 hours a week for most nationalities. Canadian nationals may work up to 40 hours under the 2024 Youth Mobility Arrangement. The cap counts hours worked, not the paid weekly holiday."}},
         {"@type": "Question", "name": "How much is 2027 minimum wage per month?",
@@ -276,6 +276,7 @@
         <button type="button" data-size="ge5" aria-pressed="true">5 or more employees</button>
         <button type="button" data-size="lt5" aria-pressed="false">Fewer than 5</button>
       </div>
+      <p class="hint" style="font-size:12px;color:var(--muted);margin:8px 0 0">Holiday pay applies even with fewer than five employees if you are scheduled 15 hours or more a week. This setting only decides the 50% night premium.</p>
     </div>
 
     <div class="field">
@@ -335,7 +336,7 @@
     <div class="explain" style="border:0;padding:0">
       <details open>
         <summary>Weekly holiday pay (주휴수당)</summary>
-        <p>Korean labour law requires a paid weekly holiday for anyone scheduled <b>15 hours or more per week</b> at a workplace with <b>five or more employees</b>. The allowance is proportional: 8 hours of pay for a 40-hour week, which is <b>5 hours at the 25-hour H-1 cap</b> and 4 hours at 20. It is paid on top of the hours you work, which is why the statutory monthly figure of ₩2,236,300 is converted on <b>209 hours</b> (a 40-hour week plus 8 holiday hours) and not 174. At the 25-hour cap the same maths gives <b>₩1,394,745</b> on 30 paid hours.</p>
+        <p>Weekly holiday allowance (juhyu-sudang) applies <b>regardless of workplace size</b>, as long as your scheduled hours average at least <b>15 per week</b> over a 4-week period and you attend all scheduled workdays that week. The allowance is proportional: 8 hours of pay for a 40-hour week, which is <b>5 hours at the 25-hour H-1 cap</b> and 4 hours at 20. It is paid on top of the hours you work, which is why the statutory monthly figure of ₩2,236,300 is converted on <b>209 hours</b> (a 40-hour week plus 8 holiday hours) and not 174. At the 25-hour cap the same maths gives <b>₩1,394,745</b> on 30 paid hours.</p>
         <p style="margin-bottom:14px">If you miss a scheduled day without notice, most employers treat the week as failing the "full attendance" condition and the allowance is lost. This calculator shows that loss.</p>
       </details>
       <details>
@@ -354,7 +355,7 @@
         <ul>
           <li>A month is 4.345 weeks (365 ÷ 7 ÷ 12).</li>
           <li>Hours are capped at <b>25 a week</b> for most H-1 nationalities and 40 for Canadians. The calculator will still take more, and warns you.</li>
-          <li>Night premium is 50% extra for hours between 22:00 and 06:00, and only at workplaces with 5+ employees.</li>
+          <li>The 50% premium for overtime, night (10 p.m.-6 a.m.), and holiday work applies only at workplaces with five or more regular employees.</li>
           <li>Holiday hours follow scheduled hours up to 40 a week (8 holiday hours); above the H-1 cap that ceiling is never reached.</li>
           <li>No overtime, bonuses, meal allowances or housing deductions are included.</li>
           <li>Employers must also pay the 2027 minimum wage for all hours actually worked — training, handover and waiting time included.</li>
@@ -467,9 +468,10 @@
     var absent = !!o.absence;
     var nightHours = Math.min(night, week);
 
-    var holidayEligible = over5 && week >= HOLIDAY_MIN_HOURS && !absent;
+    /* 주휴수당은 사업장 규모와 무관하다(근로기준법 제55조). 5인 미만은 50% 가산에만 적용된다. */
+    var holidayEligible = week >= HOLIDAY_MIN_HOURS && !absent;
     var holidayHours = holidayEligible ? Math.min(week, HOLIDAY_CAP) / 40 * 8 : 0;
-    var holidayHoursIfPresent = (over5 && week >= HOLIDAY_MIN_HOURS) ? Math.min(week, HOLIDAY_CAP) / 40 * 8 : 0;
+    var holidayHoursIfPresent = (week >= HOLIDAY_MIN_HOURS) ? Math.min(week, HOLIDAY_CAP) / 40 * 8 : 0;
 
     var baseWeek = Math.round(week * hourly);
     var nightWeek = over5 ? Math.round(nightHours * hourly * 0.5) : 0;
@@ -549,9 +551,6 @@
     if (r.holidayEligible) {
       st.className = 'status yes';
       st.textContent = 'Holiday pay applies · ' + (Math.round(r.holidayHours * 10) / 10) + ' h/week';
-    } else if (!r.over5) {
-      st.className = 'status no';
-      st.textContent = 'No holiday pay · fewer than 5 employees';
     } else if (r.week < HOLIDAY_MIN_HOURS) {
       st.className = 'status no';
       st.textContent = 'No holiday pay · under 15 h/week';
@@ -568,7 +567,7 @@
       notes.push({ t: 'warn', m: 'A missed scheduled day cancels this week\'s holiday pay. That is about ' + won(r.holidayLossMonth) + ' a month at this schedule.' });
     }
     if (state.size === 'lt5') {
-      notes.push({ t: 'warn', m: 'Workplaces with fewer than five employees do not owe weekly holiday pay or the 50% night premium. Base pay and minimum wage still apply.' });
+      notes.push({ t: 'warn', m: 'Workplaces with fewer than five employees still owe weekly holiday pay when you are scheduled 15 hours or more a week. Only the 50% night premium is not required below five employees. Base pay and minimum wage still apply.' });
     }
     if (state.tax === 'ins' && r.insStatus === 'none' && r.week > 0) {
       notes.push({ t: 'info', m: 'At ' + r.week + ' h/week you are under 60 hours a month, so workplace insurance is normally not registered. Expect 3.3% instead.' });
