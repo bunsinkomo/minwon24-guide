@@ -1,3 +1,282 @@
+<!-- DEALS-PURPOSE:START — 목적별 추천 카드(겨울 자취 필수템·생활 목적별). 12:00 갱신본이 덮어써도 tools/apply_deals_editorial.py 가 히어로 뒤에 다시 심고, 기존 20종 카드의 가격·링크와 맞춘다. -->
+<style id="deals-pick-css">
+  /* 목적별 추천 — "어떤 상황에 왜 쓰는지" 카드. 모바일 2열 컴팩트 그리드 */
+  .pk{max-width:1140px;margin:0 auto;padding:16px 22px 6px}
+  .pk-head{margin:0 0 2px}
+  .pk-eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.01em;color:var(--brand);background:var(--brand-bg);border-radius:999px;padding:3px 9px}
+  .pk-head h2{margin:7px 0 4px;font-size:21px;line-height:1.3;letter-spacing:-.04em;font-weight:850;color:var(--ink)}
+  .pk-lead{margin:0;font-size:12.6px;line-height:1.65;color:var(--ink2)}
+  .pk-group{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:18px 0 9px;font-size:15.6px;font-weight:850;letter-spacing:-.03em;color:var(--ink)}
+  .pk-group small{font-size:11.4px;font-weight:650;color:var(--muted);letter-spacing:-.01em}
+  .pk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .pk-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:13px 13px 12px}
+  .pk-kicker{display:inline-flex;align-items:center;align-self:flex-start;gap:5px;max-width:100%;font-size:10px;font-weight:800;letter-spacing:-.01em;color:var(--brand);background:var(--brand-bg);border-radius:999px;padding:2px 7px;margin-bottom:7px}
+  .pk-card--l .pk-kicker{color:var(--amber-ink);background:var(--amber-bg)}
+  .pk-new{font-style:normal;font-size:9px;font-weight:800;line-height:1.6;color:#fff;background:var(--accent);border-radius:999px;padding:0 5px}
+  .pk-when{margin:0;font-size:13.8px;line-height:1.35;font-weight:850;letter-spacing:-.03em;color:var(--ink);word-break:keep-all}
+  .pk-why{margin:5px 0 0;font-size:11.7px;line-height:1.6;color:var(--ink2)}
+  .pk-prod{display:flex;flex-direction:column;gap:4px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
+  .pk-name{font-size:10.6px;line-height:1.4;font-weight:600;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .pk-pricerow{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 5px}
+  .pk-price{font-size:16px;font-weight:850;letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+  .pk-was{font-size:10px;color:var(--muted);text-decoration:line-through}
+  .pk-pct{font-size:10px;font-weight:800;color:var(--accent);background:var(--accent-bg);border-radius:5px;padding:1px 5px}
+  .pk-cta{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;margin-top:10px;border-radius:10px;background:var(--brand);color:#fff;text-decoration:none;font-size:12.4px;font-weight:800;letter-spacing:-.02em}
+  .pk-cta:hover{background:#1a44bd}
+  .pk-arrow{font-weight:800}
+  .pk-note{margin:12px 0 0;font-size:10.8px;line-height:1.6;color:var(--muted)}
+  @media (max-width:960px){ .pk-grid{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @media (max-width:760px){
+    .pk{padding:12px 12px 0}
+    .pk-head h2{font-size:17px}
+    .pk-lead{font-size:11.4px;line-height:1.58}
+    .pk-group{font-size:13.8px;margin:14px 0 7px}
+    .pk-group small{font-size:10.4px}
+    .pk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .pk-card{padding:10px 10px 9px;border-radius:13px}
+    .pk-kicker{font-size:9.2px;padding:1px 6px;margin-bottom:6px}
+    .pk-when{font-size:12.2px}
+    .pk-why{font-size:10.6px;line-height:1.52}
+    .pk-prod{margin-top:7px;padding-top:6px;gap:3px}
+    .pk-name{font-size:9.6px}
+    .pk-price{font-size:15px}
+    .pk-was{font-size:9px}
+    .pk-pct{font-size:9px}
+    .pk-cta{min-height:40px;margin-top:8px;border-radius:8px;font-size:11.2px}
+  }
+  @media (max-width:360px){
+    .pk{padding:10px 10px 0}
+    .pk-when{font-size:11.6px}
+    .pk-why{font-size:10.1px}
+    .pk-grid{gap:8px}
+  }
+</style>
+<section class="pk" id="pick" aria-labelledby="pk-title">
+  <div class="pk-head">
+    <span class="pk-eyebrow" data-i18n="pk.eyebrow">목적별 추천</span>
+    <h2 id="pk-title" data-i18n="pk.title">상황에 맞는 것 하나만 고르세요</h2>
+    <p class="pk-lead" data-i18n="pk.lead">가격표 20종을 처음부터 훑지 않아도 되게, 언제 쓰는 물건인지부터 묶었습니다. 새로 확인한 겨울 3종을 더한 겨울 자취 필수템 9종과 생활 목적별 추천 10종입니다. 전체 20종 단가표는 아래에 그대로 있습니다.</p>
+  </div>
+
+  <h3 class="pk-group" id="pk-winter"><span aria-hidden="true">❄️</span><span data-i18n="pk.gw">겨울 자취 필수템</span> <small data-i18n="pk.gwSub">12월 방에서 버티는 9가지</small></h3>
+  <div class="pk-grid">
+    <article class="pk-card pk-card--w" data-from="p13">
+      <span class="pk-kicker" data-i18n="pk.w1.k">난방 · 전기요</span>
+      <h4 class="pk-when" data-i18n="pk.w1.when">자기 전에만 켜고 잔다면</h4>
+      <p class="pk-why" data-i18n="pk.w1.why">보일러를 밤새 틀기 전에 이불 속만 데우는 70W 전기요. 하루 8시간이면 한 달 16.8kWh, 2,500원꼴입니다.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p13.name">일월 초절전 워셔블 전기매트 70W IW-KM31S-H2, 싱글(70 x 170 cm)</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="39900">39,900원</strong><s class="pk-was" data-was-amount="71600">71,600원</s><span class="pk-pct">44%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jebhHOcnfg" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--w pk-card--new" data-new="1">
+      <span class="pk-kicker"><span data-i18n="pk.w2.k">난방 · 미니 온풍기</span> <em class="pk-new" data-i18n="pk.new">신규</em></span>
+      <h4 class="pk-when" data-i18n="pk.w2.when">샤워 직후·출근 전, 10분만 데울 때</h4>
+      <p class="pk-why" data-i18n="pk.w2.why">방 전체가 아니라 내 주변만 짧고 세게 데우는 1,500W 미니 온풍기. 하루 1~2시간만 쓰고, 밤새는 켜지 마세요.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="pk.n1.name">듀플렉스 전기 미니 온풍기 DP-AK15FH 아이보리</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="29800">29,800원</strong><s class="pk-was" data-was-amount="126000">126,000원</s><span class="pk-pct">76%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jwbXSPwygm" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--w" data-from="p14">
+      <span class="pk-kicker" data-i18n="pk.w3.k">난방 · 히터</span>
+      <h4 class="pk-when" data-i18n="pk.w3.when">밤새 켜 둘 거라면</h4>
+      <p class="pk-why" data-i18n="pk.w3.why">400W라 하루 4시간 한 달 약 7,300원. 오래 트는 자리일수록 출력이 낮은 쪽이 총지출이 덜 듭니다.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p14.name">루베크 플러그인 히터 RU-400PH 미니온풍기, 화이트</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="19900">19,900원</strong><s class="pk-was" data-was-amount="27000">27,000원</s><span class="pk-pct">26%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jebki3sFR6" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--w pk-card--new" data-new="1">
+      <span class="pk-kicker"><span data-i18n="pk.w4.k">침구 · 이불</span> <em class="pk-new" data-i18n="pk.new">신규</em></span>
+      <h4 class="pk-when" data-i18n="pk.w4.when">한파에 이불 하나로 부족할 때</h4>
+      <p class="pk-why" data-i18n="pk.w4.why">2만 원 아래 양면 극세사 차렵이불. 한파엔 전기요나 담요를 겹쳐 덮고, 극세사라 먼지가 붙는 점은 감안하세요.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="pk.n2.name">코멧 홈 양면 극세사 솔리드 차렵이불 (슈퍼싱글 150×200cm)</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="19990">19,990원</strong><s class="pk-was" data-was-amount="47800">47,800원</s><span class="pk-pct">58%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jwb4VsyZjg" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--w pk-card--new" data-new="1">
+      <span class="pk-kicker"><span data-i18n="pk.w5.k">수납 · 압축팩</span> <em class="pk-new" data-i18n="pk.new">신규</em></span>
+      <h4 class="pk-when" data-i18n="pk.w5.when">원룸 옷장에 패딩 둘 자리가 없을 때</h4>
+      <p class="pk-why" data-i18n="pk.w5.why">S·M·L 각 6개, 무선 자동펌프 포함 세트. 청소기 없이 버튼으로 압축하세요. 로켓배지가 아니라 배송비는 결제창에서 확인하세요.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="pk.n3.name">의류용 압축팩 무선자동펌프 18개입 세트</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="43000">43,000원</strong><s class="pk-was" data-was-amount="51880">51,880원</s><span class="pk-pct">17%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jwb8KKkGgD" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--w" data-from="p15">
+      <span class="pk-kicker" data-i18n="pk.w6.k">단열 · 문풍지</span>
+      <h4 class="pk-when" data-i18n="pk.w6.when">창문 틈으로 찬바람이 들어올 때</h4>
+      <p class="pk-why" data-i18n="pk.w6.why">3M 5개면 창문 한두 개 틈을 막고 남습니다. 창문 길이만 재서 붙이면 보일러를 덜 돌려도 됩니다.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p15.name">코멧 국내생산 사계절 우레탄 문풍지 3M, 5개</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="6010">6,010원</strong><s class="pk-was" data-was-amount="6600">6,600원</s><span class="pk-pct">9%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jfEAi1T1Ou" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--w" data-from="p16">
+      <span class="pk-kicker" data-i18n="pk.w7.k">단열 · 뽁뽁이</span>
+      <h4 class="pk-when" data-i18n="pk.w7.when">문풍지를 붙였는데도 창문이 찰 때</h4>
+      <p class="pk-why" data-i18n="pk.w7.why">3중 에어캡을 창 전체에. 유리로 들어오는 찬 공기를 한 겹 줄여 주는 쪽이라 문풍지와 같이 붙이면 더 낫습니다.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p16.name">탐사 국내생산 3중 단열뽁뽁이 에어캡 무지, 1개</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="9680">9,680원</strong><s class="pk-was" data-was-amount="10900">10,900원</s><span class="pk-pct">11%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jebo6LtBiS" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--w" data-from="p17">
+      <span class="pk-kicker" data-i18n="pk.w8.k">방한 · 핫팩</span>
+      <h4 class="pk-when" data-i18n="pk.w8.when">등굣길·통학길 손이 시릴 때</h4>
+      <p class="pk-why" data-i18n="pk.w8.why">150g 큰 사이즈 30개. 한 겨울 가방에 하나씩 넣고 다녀도 매일 써도 남습니다.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p17.name">코멧 포켓형 손난로 핫팩 150g, 30개</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="10790">10,790원</strong><s class="pk-was" data-was-amount="14990">14,990원</s><span class="pk-pct">28%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jebrqgQfq8" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--w" data-from="p19">
+      <span class="pk-kicker" data-i18n="pk.w9.k">방한 · 손난로</span>
+      <h4 class="pk-when" data-i18n="pk.w9.when">손도 데우고 폰도 충전해야 할 때</h4>
+      <p class="pk-why" data-i18n="pk.w9.why">5,200mAh·130g 양면발열 손난로. 낮에는 손난로, 밤에는 보조배터리로 씁니다. 케이블은 따로 챙기세요.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p19.name">스피디 양면발열 손난로 겸용 보조배터리 5200mAh, SPE-B2DHWP01, 블랙</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="8990">8,990원</strong><s class="pk-was" data-was-amount="29660">29,660원</s><span class="pk-pct">70%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jebZ3Bsr6W" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+  </div>
+
+  <h3 class="pk-group" id="pk-life"><span aria-hidden="true">🧺</span><span data-i18n="pk.gl">생활 목적별 추천</span> <small data-i18n="pk.glSub">어차피 살 거, 상황별로 하나</small></h3>
+  <div class="pk-grid">
+    <article class="pk-card pk-card--l" data-from="p0">
+      <span class="pk-kicker" data-i18n="pk.l1.k">이사 첫날</span>
+      <h4 class="pk-when" data-i18n="pk.l1.when">이사 첫날, 마트 왕복 줄이려면</h4>
+      <p class="pk-why" data-i18n="pk.l1.why">첫 주에 편의점에서 두 배 값으로 사기 전에 30롤을 먼저. 혼자 써도 두세 달 갑니다.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p0.name">코멧 베이직 3겹 롤화장지 27m, 30개입, 1개</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="9900">9,900원</strong><s class="pk-was" data-was-amount="17800">17,800원</s><span class="pk-pct">44%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jd7UCZGXRI" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--l" data-from="p1">
+      <span class="pk-kicker" data-i18n="pk.l2.k">빨래</span>
+      <h4 class="pk-when" data-i18n="pk.l2.when">빨래는 자주, 세제는 한 통으로</h4>
+      <p class="pk-why" data-i18n="pk.l2.why">2.5L 한 통이면 한 학기 빨래도 넉넉합니다. 큰 리필이 100mL당 더 싼 경우에만 바꾸세요.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p1.name">탐사 파워워시 액체세제, 2.5L, 1개</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="3990">3,990원</strong><s class="pk-was" data-was-amount="7990">7,990원</s><span class="pk-pct">50%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jd7W3D7tvg" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--l" data-from="p3">
+      <span class="pk-kicker" data-i18n="pk.l3.k">한 끼</span>
+      <h4 class="pk-when" data-i18n="pk.l3.when">밥솥 없이 한 끼 해결하려면</h4>
+      <p class="pk-why" data-i18n="pk.l3.why">전자레인지 2분이면 밥 한 공기. 배달 한 번 값이면 열두 끼입니다.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p3.name">햇반 백미밥, 210g, 12개</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="13700">13,700원</strong><s class="pk-was" data-was-amount="17980">17,980원</s><span class="pk-pct">23%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jd7YMagOjI" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--l" data-from="p4">
+      <span class="pk-kicker" data-i18n="pk.l4.k">물</span>
+      <h4 class="pk-when" data-i18n="pk.l4.when">물 떨어질 때마다 편의점 가기 싫으면</h4>
+      <p class="pk-why" data-i18n="pk.l4.why">2L 24병. 500mL 두 병보다 1L당 값이 싸고, 무거운 물을 들고 오지 않아도 됩니다.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p4.name">탐사 샘물, 2L, 24개</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="11090">11,090원</strong><s class="pk-was" data-was-amount="19960">19,960원</s><span class="pk-pct">44%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jd70hhIXD2" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--l" data-from="p18">
+      <span class="pk-kicker" data-i18n="pk.l5.k">충전</span>
+      <h4 class="pk-when" data-i18n="pk.l5.when">충전기 하나로 폰·노트북까지</h4>
+      <p class="pk-why" data-i18n="pk.l5.why">65W 3포트(C to C 2 + A 1)에 케이블 포함. 노트북까지 충전하려면 65W 이상이 기준선입니다.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p18.name">홈플래닛 GaN PD PPS 65W 3포트 초고속 멀티충전기 + C to C 케이블 세트, 화이트, 1세트</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="13630">13,630원</strong><s class="pk-was" data-was-amount="45000">45,000원</s><span class="pk-pct">70%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jebYuhjC1s" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--l" data-from="p12">
+      <span class="pk-kicker" data-i18n="pk.l6.k">콘센트</span>
+      <h4 class="pk-when" data-i18n="pk.l6.when">콘센트 자리가 모자랄 때</h4>
+      <p class="pk-why" data-i18n="pk.l6.why">안전 접지 6구에 3m 코드. 침대·책상까지 닿고, 낡은 멀티탭을 바꾸는 김에 하나 두기 좋습니다.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p12.name">모노케어 안전 접지 멀티탭 6구 DH-2062NT, 3m, 블랙, 1개</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="7500">7,500원</strong></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jd72ahWFBk" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--l" data-from="p11">
+      <span class="pk-kicker" data-i18n="pk.l7.k">야식</span>
+      <h4 class="pk-when" data-i18n="pk.l7.when">기말 밤, 가벼운 야식이 당길 때</h4>
+      <p class="pk-why" data-i18n="pk.l7.why">우동맛 컵누들 12개. 물만 부으면 되는 야식이라 늦은 밤에 부담이 적습니다.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p11.name">오뚜기컵누들 우동맛 38.1g, 12개</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="12780">12,780원</strong><s class="pk-was" data-was-amount="18560">18,560원</s><span class="pk-pct">31%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jebWdzW5CK" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--l" data-from="p10">
+      <span class="pk-kicker" data-i18n="pk.l8.k">탄산</span>
+      <h4 class="pk-when" data-i18n="pk.l8.when">밤샘 공부·게임 옆에 둘 탄산</h4>
+      <p class="pk-why" data-i18n="pk.l8.why">제로제로 190mL 30캔. 작은 캔이라 책상 위에 두고 마시기 좋습니다.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p10.name">코카콜라 제로제로, 190ml, 30개</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="15930">15,930원</strong><s class="pk-was" data-was-amount="21600">21,600원</s><span class="pk-pct">26%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jfEBCKyZga" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--l" data-from="p9">
+      <span class="pk-kicker" data-i18n="pk.l9.k">간식</span>
+      <h4 class="pk-when" data-i18n="pk.l9.when">공부·게임 옆에 뜯어 먹을 간식</h4>
+      <p class="pk-why" data-i18n="pk.l9.why">630g 두 봉, 1.26kg 대용량 쿠키. 커피·우유와 곁들이기 좋습니다. 다른 간식 4종은 아래 전체 목록에 있습니다.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p9.name">청우식품 델로스 오리지날 쿠키, 630g, 2개</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="9820">9,820원</strong><s class="pk-was" data-was-amount="23940">23,940원</s><span class="pk-pct">58%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jsVZly3K9c" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+
+    <article class="pk-card pk-card--l" data-from="p2">
+      <span class="pk-kicker" data-i18n="pk.l10.k">청소 · 결로</span>
+      <h4 class="pk-when" data-i18n="pk.l10.when">겨울 결로로 창틀에 곰팡이가 앉았을 때</h4>
+      <p class="pk-why" data-i18n="pk.l10.why">욕실 타일·실리콘·창틀 곰팡이에 뿌려 두는 락스 계열 500mL. 고무장갑을 끼고 창문을 열어 두세요.</p>
+      <div class="pk-prod">
+        <span class="pk-name" data-i18n="p2.name">홈스타 맥스프레쉬 뿌리는 곰팡이 싹 세정제, 500ml, 1개</span>
+        <span class="pk-pricerow"><strong class="pk-price" data-amount="3230">3,230원</strong><s class="pk-was" data-was-amount="3400">3,400원</s><span class="pk-pct">5%</span></span>
+      </div>
+      <a class="pk-cta" href="https://link.coupang.com/a/jebSIDDZiC" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="pick"><span data-i18n="pk.cta">쿠팡에서 확인</span><span class="pk-arrow" aria-hidden="true">→</span></a>
+    </article>
+  </div>
+
+  <p class="pk-note" data-i18n="pk.note">가격은 이 페이지의 가격 확인일 기준이고, 새로 확인한 겨울 3종(미니 온풍기·차렵이불·압축팩)은 2026-12-16 쿠팡 파트너스에서 확인했습니다. 쿠팡 파트너스 링크로 구매해도 가격은 같고, 이 페이지가 일정액의 수수료를 받습니다.</p>
+</section>
+<!-- DEALS-PURPOSE:END -->
+
 <!-- DEALS-EDITORIAL:START — 매일 12:00 쿠팡 핫딜 갱신 뒤에도 tools/apply_deals_editorial.py 로 복원한다 -->
 <style id="deals-skin">
   /* 1안 컴팩트 스킨 — 매일 12:00 갱신본이 페이지 스타일을 덮어써도 이 블록과 함께 복원된다.

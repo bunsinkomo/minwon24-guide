@@ -5,6 +5,11 @@
 `utm_source=bykosh&utm_medium=deals`, `target="_blank"`, 44px 터치 타깃, `data-cta-pos="inline"`
 (ga.js `cta_click` 의 위치 값).
 
+히어로 바로 뒤에는 「목적별 추천 카드」(겨울 자취 필수템·생활 목적별, `DEALS-PURPOSE` 블록)를
+따로 심는다. 이 블록은 기존 20종 카드(data-from="pN")의 이름·가격·정가·할인율·링크를
+갱신본 카드에서 다시 읽어 맞추므로, 12:00 갱신으로 가격이 바뀌어도 추천 카드만 옛 값으로 남지 않는다.
+새로 넣은 겨울 3종(data-new)은 고정이다.
+
 `deals/index.html`은 매일 12:00 쿠팡 핫딜 갱신이 다시 만들 수 있다.
 그때 이 스크립트를 한 번 실행하면(또는 갱신 스크립트의 마지막 단계에 넣으면)
 에디토리얼 본문·FAQ 본문뿐 아니라 구조화 데이터의 `FAQPage`(JSON-LD `@graph`)까지 복원된다.
@@ -33,6 +38,9 @@ I18N = os.path.join(ROOT, "tools", "deals-editorial-i18n.json")
 
 START = "<!-- DEALS-EDITORIAL:START"
 FAQ_START = "<!-- DEALS-EDITORIAL-FAQ:START"
+# 목적별 추천 카드(겨울 자취 필수템·생활 목적별) — 히어로 바로 뒤에 들어가는 별도 블록
+PURPOSE_START = "<!-- DEALS-PURPOSE:START"
+PURPOSE_END = "<!-- DEALS-PURPOSE:END -->"
 FOOT_AD = "<!-- DEALS-FOOT-AD -->"
 FOOT_AD_ANCHOR = '    <p class="aff-foot" data-i18n="foot.aff">'
 FOOT_AD_KO = ('이 페이지는 Google AdSense 광고가 게재될 수 있으며, 광고 쿠키로 맞춤 광고가 표시될 수 있습니다. '
@@ -73,6 +81,103 @@ def split_parts():
     c = src.index(FAQ_START)
     d = src.index("<!-- DEALS-EDITORIAL-FAQ:END") + len("<!-- DEALS-EDITORIAL-FAQ:END -->")
     return src[a:b].strip(), src[c:d].strip()
+
+
+def purpose_part():
+    """tools/deals-editorial.html 의 목적별 추천 카드 블록(마커 포함)."""
+    src = read(EDITORIAL)
+    a = src.index(PURPOSE_START)
+    b = src.index(PURPOSE_END, a) + len(PURPOSE_END)
+    return src[a:b].strip()
+
+
+def fmt_krw(amount):
+    return f"{int(amount):,}원"
+
+
+def grid_card_info(html):
+    """기존 20종 카드에서 pN 키별 이름·가격·정가·할인율·링크를 뽑는다."""
+    info = {}
+    for m in re.finditer(r'<article class="card"[^>]*>.*?</article>', html, re.S):
+        c = m.group(0)
+        km = re.search(r'data-i18n="(p\d+)\.name"', c)
+        if not km:
+            continue
+        key = km.group(1)
+        nm = re.search(r'<h2[^>]*>(.*?)</h2>', c, re.S)
+        am = re.search(r'<strong[^>]*data-amount="(\d+)"[^>]*>([^<]*)</strong>', c)
+        wm = re.search(r'data-was-amount="(\d+)"', c)
+        pm = re.search(r'<span class="pct"[^>]*>([^<]+)</span>', c)
+        hm = re.search(r'<a class="cta" href="([^"]+)"', c)
+        if not (nm and am and hm):
+            continue
+        info[key] = {
+            "name": nm.group(1).strip(),
+            "amount": am.group(1),
+            "price": am.group(2).strip(),
+            "was": wm.group(1) if wm else None,
+            "pct": pm.group(1).strip() if pm else None,
+            "href": hm.group(1),
+        }
+    return info
+
+
+def sync_purpose(tpl, html):
+    """목적별 추천 카드 중 기존 20종(data-from="pN")의 이름·가격·정가·할인율·링크를
+    12:00 갱신본의 카드 값과 맞춘다. 새로 넣은 겨울 3종(data-new)은 그대로 둔다."""
+    cards = grid_card_info(html)
+
+    def repl(m):
+        open_tag, key, body, close = m.group(1), m.group(2), m.group(3), m.group(4)
+        info = cards.get(key)
+        if not info:
+            return m.group(0)
+        body = re.sub(
+            r'(<span class="pk-name" data-i18n=")[^"]+("[^>]*>).*?(</span>)',
+            lambda mm: mm.group(1) + key + ".name" + mm.group(2) + info["name"] + mm.group(3),
+            body, count=1, flags=re.S)
+        body = re.sub(
+            r'<strong class="pk-price" data-amount="\d+">[^<]*</strong>',
+            f'<strong class="pk-price" data-amount="{info["amount"]}">{info["price"]}</strong>',
+            body, count=1)
+        if info["was"]:
+            was_html = f'<s class="pk-was" data-was-amount="{info["was"]}">{fmt_krw(info["was"])}</s>'
+            if '<s class="pk-was"' in body:
+                body = re.sub(r'<s class="pk-was"[^>]*>[^<]*</s>', was_html, body, count=1)
+            else:
+                body = re.sub(r'(<strong class="pk-price"[^>]*>[^<]*</strong>)',
+                              lambda mm: mm.group(1) + was_html, body, count=1)
+        else:
+            body = re.sub(r'<s class="pk-was"[^>]*>[^<]*</s>', '', body, count=1)
+        if info["pct"]:
+            pct_html = f'<span class="pk-pct">{info["pct"]}</span>'
+            if 'class="pk-pct"' in body:
+                body = re.sub(r'<span class="pk-pct">[^<]*</span>', pct_html, body, count=1)
+        else:
+            body = re.sub(r'<span class="pk-pct">[^<]*</span>', '', body, count=1)
+        body = re.sub(r'(<a class="pk-cta" href=")[^"]+(")',
+                      lambda mm: mm.group(1) + info["href"] + mm.group(2), body, count=1)
+        return open_tag + body + close
+
+    return re.sub(
+        r'(<article class="pk-card[^"]*"[^>]*\bdata-from="(p\d+)"[^>]*>)(.*?)(</article>)',
+        repl, tpl, flags=re.S)
+
+
+def purpose_insert_index(html):
+    """목적별 추천 카드를 넣을 자리 — 히어로 바로 뒤(급여 시트 배너 앞)."""
+    i = html.find('<section class="paytool"')
+    if i >= 0:
+        return i
+    i = html.find('<section class="hero"')
+    if i >= 0:
+        j = html.find('</section>', i)
+        if j >= 0:
+            return j + len('</section>')
+    j = html.find('<main>')
+    if j >= 0:
+        return j + len('<main>')
+    return -1
 
 
 def schema_parts():
@@ -321,12 +426,20 @@ def main():
     html = read(PAGE)
     block, faq = split_parts()
     date = page_price_date(html)
+    purpose_want = sync_purpose(purpose_part(), html)
 
     missing = []
     if START not in html:
         missing.append("에디토리얼 2섹션")
     if FAQ_START not in html:
         missing.append("FAQ 2문항")
+    if PURPOSE_START not in html:
+        missing.append("목적별 추천 카드")
+    else:
+        pa = html.index(PURPOSE_START)
+        pb = html.index(PURPOSE_END, pa) + len(PURPOSE_END)
+        if html[pa:pb].strip() != purpose_want.strip():
+            missing.append("목적별 추천 카드 동기화(가격·링크)")
     page_node = None
     for _, _, jsblock in ld_json_spans(html):
         try:
@@ -349,6 +462,21 @@ def main():
 
     before = html
     print("deals editorial already present" if not missing else "deals editorial restore needed: " + " · ".join(missing))
+
+    # 0) 목적별 추천 카드 — 히어로 뒤(paytool 배너 앞)에 심고, 갱신본이 바꾼 가격·링크를 기존 20종 카드와 맞춘다.
+    if PURPOSE_START in html:
+        a = html.index(PURPOSE_START)
+        b = html.index(PURPOSE_END, a) + len(PURPOSE_END)
+        if html[a:b].strip() != purpose_want.strip():
+            html = html[:a] + purpose_want + html[b:]
+            print("purpose block synced from tools/deals-editorial.html")
+    else:
+        at = purpose_insert_index(html)
+        if at < 0:
+            print("ERROR: purpose block anchor not found", file=sys.stderr)
+            return 2
+        html = html[:at] + purpose_want + "\n\n  " + html[at:]
+        print("purpose block inserted")
 
     # 1) 「이렇게 골랐습니다」 위에 두 섹션
     anchor = '\n  <section class="how" aria-labelledby="how-title">'
@@ -443,7 +571,8 @@ def main():
             print("ERROR: I18N pack missing:", lang, file=sys.stderr)
             return 2
         for k, v in tr[lang].items():
-            if k not in obj[lang]:
+            # 목적별 추천(pk.*)은 이 스크립트가 관리하는 새 키라 팩 값이 바뀌면 페이지에도 덮어쓴다.
+            if k not in obj[lang] or (k.startswith("pk.") and obj[lang].get(k) != v):
                 obj[lang][k] = v
     html = html[:obj_at] + json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + html[obj_end:]
 
