@@ -4,6 +4,54 @@ function gtag() { window.dataLayer.push(arguments); }
 gtag('js', new Date());
 gtag('config', 'G-7GNNSLXB5Q');
 
+/* ── Threads 유입 계측 (2026-12-16) ──
+   신규 Threads 계정(@money.zip)의 링크에는 utm_source=threads_kolab 가 붙습니다.
+   세션당 1회만 보내 '어느 세션이 Threads에서 시작됐는지'를 셉니다(새로고침·페이지 이동으로
+   부풀지 않게 sessionStorage로 한 번만 잡고, 저장이 막힌 브라우저에서는 그냥 보냅니다).
+   파라미터: utm_campaign · utm_content · page_path */
+(function () {
+  var THREADS_SRC = 'threads_kolab';
+  var q;
+  try { q = new URLSearchParams(location.search); } catch (err) { return; }
+  if (q.get('utm_source') !== THREADS_SRC) return;
+  try {
+    if (sessionStorage.getItem('bk_threads_landing')) return;
+    sessionStorage.setItem('bk_threads_landing', '1');
+  } catch (err) {}
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'threads_landing', {
+        utm_campaign: q.get('utm_campaign') || 'none',
+        utm_content: q.get('utm_content') || 'none',
+        page_path: location.pathname,
+        transport_type: 'beacon'
+      });
+    }
+  } catch (err) {}
+})();
+
+/* ── 결과 공유 카드 계측 (2026-12-16) ──
+   /juhyu-calculator/ · /refund-calculator/ 의 「결과 카드 저장」 버튼 클릭.
+   calc_type 은 버튼의 data-share-card 값(juhyu_simple · juhyu_shift · refund_rent · refund_tax)입니다.
+   카드를 만드는 코드는 /assets/share-card.js 이고, 계측은 이 파일 한 곳에서만 합니다. */
+(function () {
+  function onClick(e) {
+    var node = e.target;
+    if (!node || !node.closest) return;
+    var btn = node.closest('[data-share-card]');
+    if (!btn) return;
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'share_card', {
+          page_path: location.pathname,
+          calc_type: (btn.getAttribute('data-share-card') || 'none').trim()
+        });
+      }
+    } catch (err) {}
+  }
+  document.addEventListener('click', onClick, true);
+})();
+
 /* ── 외부 결제 링크 cta_click 계측 (2026-12-14) ──
    래피드(latpeed.com)·검프로드(gumroad.com)·쿠팡 파트너스(link.coupang.com)로 나가는 클릭을
    문서 단위 위임 리스너 1개로 잡습니다. 페이지마다 코드를 심지 않으므로 버튼 id·클래스가 바뀌어도
