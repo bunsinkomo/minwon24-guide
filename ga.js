@@ -4,28 +4,44 @@ function gtag() { window.dataLayer.push(arguments); }
 gtag('js', new Date());
 gtag('config', 'G-7GNNSLXB5Q');
 
-/* ── Threads 유입 계측 (2026-12-16) ──
-   신규 Threads 계정(@money.zip)의 링크에는 utm_source=threads_kolab 가 붙습니다.
-   세션당 1회만 보내 '어느 세션이 Threads에서 시작됐는지'를 셉니다(새로고침·페이지 이동으로
+/* ── 숏폼·Threads 유입 계측 (2026-12-16 신설 · 2026-12-17 채널 확장) ──
+   SNS 링크에는 아래 고정값 중 하나를 utm_source 로 붙입니다.
+     threads_kolab — 코랩 @money.zip(내 돈 계산·판정)  ·  기존 계측(12/16~)
+     threads_kobi  — 코비 새 계정
+     ig_bonga / yt_bonga / tt_bonga — 본가.zip 인스타·유튜브·틱톡 (utm_campaign=bonga_zip)
+   세션당 1회만 보내 '어느 세션이 어느 채널에서 시작됐는지'를 셉니다(새로고침·페이지 이동으로
    부풀지 않게 sessionStorage로 한 번만 잡고, 저장이 막힌 브라우저에서는 그냥 보냅니다).
-   파라미터: utm_campaign · utm_content · page_path */
+   이벤트: social_landing · 파라미터: utm_source · utm_campaign · utm_content · page_path
+   기존 보고서·탐색 세그먼트(threads_landing)와 이어 보려고 threads_* 값일 때는 같은 내용을
+   threads_landing 으로 한 번 더 남깁니다. 두 이벤트 모두 세션당 1회라 숫자는 서로 같습니다. */
 (function () {
-  var THREADS_SRC = 'threads_kolab';
+  var LANDING_SOURCES = ['threads_kolab', 'threads_kobi', 'ig_bonga', 'yt_bonga', 'tt_bonga'];
   var q;
   try { q = new URLSearchParams(location.search); } catch (err) { return; }
-  if (q.get('utm_source') !== THREADS_SRC) return;
+  var src = q.get('utm_source') || '';
+  if (!src) return;
+  var known = false;
+  for (var i = 0; i < LANDING_SOURCES.length; i++) {
+    if (LANDING_SOURCES[i] === src) { known = true; break; }
+  }
+  if (!known) return;
   try {
     if (sessionStorage.getItem('bk_threads_landing')) return;
     sessionStorage.setItem('bk_threads_landing', '1');
   } catch (err) {}
+  var payload = {
+    utm_source: src,
+    utm_campaign: q.get('utm_campaign') || 'none',
+    utm_content: q.get('utm_content') || 'none',
+    page_path: location.pathname,
+    transport_type: 'beacon'
+  };
   try {
     if (typeof window.gtag === 'function') {
-      window.gtag('event', 'threads_landing', {
-        utm_campaign: q.get('utm_campaign') || 'none',
-        utm_content: q.get('utm_content') || 'none',
-        page_path: location.pathname,
-        transport_type: 'beacon'
-      });
+      window.gtag('event', 'social_landing', payload);
+      if (src.indexOf('threads_') === 0) {
+        window.gtag('event', 'threads_landing', payload);
+      }
     }
   } catch (err) {}
 })();
@@ -52,8 +68,8 @@ gtag('config', 'G-7GNNSLXB5Q');
   document.addEventListener('click', onClick, true);
 })();
 
-/* ── 외부 결제 링크 cta_click 계측 (2026-12-14) ──
-   래피드(latpeed.com)·검프로드(gumroad.com)·쿠팡 파트너스(link.coupang.com)로 나가는 클릭을
+/* ── 외부 결제 링크 cta_click 계측 (2026-12-14 · 크몽 2026-12-17 추가) ──
+   래피드(latpeed.com)·검프로드(gumroad.com)·쿠팡 파트너스(link.coupang.com)·크몽(kmong.com)으로 나가는 클릭을
    문서 단위 위임 리스너 1개로 잡습니다. 페이지마다 코드를 심지 않으므로 버튼 id·클래스가 바뀌어도
    누락되지 않고, 리스너가 하나뿐이라 같은 클릭이 두 번 발송되지 않습니다.
    보내는 값은 링크 주소에서만 뽑습니다 — 입력값·개인정보는 보내지 않습니다.
@@ -66,14 +82,18 @@ gtag('config', 'G-7GNNSLXB5Q');
   var BRANDS = {
     'latpeed.com': 'latpeed',
     'gumroad.com': 'gumroad',
-    'link.coupang.com': 'coupang'
+    'link.coupang.com': 'coupang',
+    'kmong.com': 'kmong'
   };
   // 상품 키: 판매 페이지 상품 ID·주소 조각 → GA4 보고서에서 바로 읽히는 짧은 이름
   var PRODUCTS = {
     'mdcw2': 'sheet_6900',                  // 급여 정산 시트 6,900원
-    'xe8v0': 'ai_office_12900',             // AI 오피스 구축 키트 12,900원
+    'xe8v0': 'ai_office_12900',             // AI 오피스 구축 키트 12,900원 (래피드)
     'ruhmh': 'nz_wh_notion',                // 2027 뉴질랜드 워홀 노션 템플릿
-    'korea-working-holiday-2027': 'wh_guide_1490'  // 워홀 가이드 $14.90
+    'korea-working-holiday-2027': 'wh_guide_1490',  // 워홀 가이드 $14.90
+    '906009': 'kmong_ai_office_22000',      // 크몽 3호 AI 오피스 구축 키트 22,000원
+    '940281': 'kmong_welfare_24000',        // 크몽 사회복지 팩 24,000원
+    '940324': 'kmong_njob_12000'            // 크몽 N잡 계산시트 12,000원
   };
 
   function lastSegment(path) {
@@ -94,6 +114,12 @@ gtag('config', 'G-7GNNSLXB5Q');
 
   function productKey(url, brand) {
     if (brand === 'coupang') return 'coupang_deal';
+    // 크몽: /gig/<id> 형태. 매핑에 없는 기글이나 프로필 페이지는 kmong_other 로 묶습니다.
+    if (brand === 'kmong') {
+      var g = /\/gig\/([0-9]+)/i.exec(url.pathname);
+      var gid = g ? g[1] : '';
+      return PRODUCTS[gid] || 'kmong_other';
+    }
     var id = '';
     if (brand === 'latpeed') {
       var m = /\/products\/([A-Za-z0-9_-]+)/i.exec(url.pathname);
