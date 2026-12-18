@@ -23,8 +23,8 @@ LASTMOD_BY_PATH = {
     "/en/korea-wh/": "2026-12-16",
     "/en/korea-wh/pay/": "2026-12-16",
     "/ai-office/": "2026-12-17",
-    "/refund-calculator/": "2026-12-17",
-    "/juhyu-calculator/": "2026-12-17",
+    "/refund-calculator/": "2026-12-18",
+    "/juhyu-calculator/": "2026-12-18",
     "/case-01/": "2026-12-18",
 }
 
