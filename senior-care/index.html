@@ -32,12 +32,22 @@
         <span class="brand-name">어르신 병원 일정</span>
         <span class="brand-tag">시제품</span>
       </div>
-      <button type="button" id="reconnectBtn" class="link-btn" hidden>초대 코드 화면</button>
+      <div class="top-actions">
+        <button type="button" id="reconnectBtn" class="link-btn" hidden>초대 코드 화면</button>
+        <button type="button" id="demoToggleBtn" class="demo-toggle" aria-expanded="false" aria-controls="modeSwitch reconnectBtn" hidden>⋯ 데모 도구</button>
+      </div>
     </div>
     <nav class="mode-switch" id="modeSwitch" aria-label="화면 전환" hidden>
       <button type="button" id="modeSeniorBtn" class="mode-btn" data-role="senior" aria-pressed="false">어르신 화면</button>
       <button type="button" id="modeChildBtn" class="mode-btn" data-role="child" aria-pressed="false">자녀 화면</button>
     </nav>
+    <div id="reconnectConfirm" class="reconnect-confirm" role="alertdialog" aria-labelledby="reconnectConfirmText" hidden>
+      <p id="reconnectConfirmText">초대 코드 화면으로 나갈까요?</p>
+      <div class="reconnect-confirm-actions">
+        <button type="button" id="reconnectYesBtn" class="confirm-yes">나가기</button>
+        <button type="button" id="reconnectCancelBtn" class="confirm-no">취소</button>
+      </div>
+    </div>
   </header>
 
   <main id="main">
@@ -63,7 +73,8 @@
 
       <form id="connectForm" class="connect-form" novalidate>
         <label class="field-label" for="codeInput">초대 코드 입력</label>
-        <input id="codeInput" class="code-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="K7M2P9QX" aria-describedby="attemptsLeft connectMsg">
+        <input id="codeInput" class="code-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="K7M2P9QX" aria-describedby="codeHint attemptsLeft connectMsg">
+        <p class="code-hint" id="codeHint">영문·숫자 8자리 (대소문자 구분 없음)</p>
         <p class="attempts" id="attemptsLeft">남은 입력 기회 5번</p>
         <p class="form-msg" id="connectMsg" role="alert" hidden></p>
         <div class="connect-actions">
@@ -80,7 +91,8 @@
       <p id="seniorDate" class="senior-date"></p>
       <div id="seniorList" class="senior-list"></div>
       <div id="seniorEmpty" class="senior-empty" hidden>
-        <p class="empty-big">오늘·내일은<br>병원 가는 날이 아니에요</p>
+        <p class="empty-big">오늘은 병원 일정이 없어요. 편히 쉬세요</p>
+        <p id="seniorNext" class="empty-next" hidden></p>
         <p class="empty-sub">자녀가 일정을 등록하면 이 화면에 크게 나타나요.</p>
       </div>
     </section>
@@ -103,7 +115,7 @@
 
         <div class="field">
           <label for="fHospital">병원명 <span class="req">필수</span></label>
-          <input id="fHospital" name="hospital" type="text" maxlength="30" placeholder="예: 천안 순천향대학교병원" autocomplete="off" required>
+          <input id="fHospital" name="hospital" type="text" maxlength="30" placeholder="예: OO대학교병원 / △△내과의원" autocomplete="off" required>
         </div>
 
         <div class="field">
@@ -127,8 +139,19 @@
         </div>
 
         <div class="field">
-          <label for="fPrep">준비물 <span class="opt">한 줄</span></label>
-          <input id="fPrep" name="prep" type="text" maxlength="40" placeholder="예: 신분증 · 아침 금식" autocomplete="off">
+          <label for="fPrep">준비물 <span class="opt">한 줄 · 30자까지</span></label>
+          <input id="fPrep" name="prep" type="text" maxlength="30" placeholder="예: 신분증 · 아침 금식" autocomplete="off" aria-describedby="prepHint prepCount prepLimitMsg">
+          <div class="prep-meta">
+            <span id="prepHint" class="prep-hint">아래 빠른 선택을 누르면 바로 들어가요.</span>
+            <span id="prepCount" class="prep-count" aria-live="polite">0/30</span>
+          </div>
+          <div class="prep-quick" id="prepQuick" role="group" aria-label="준비물 빠른 선택">
+            <button type="button" class="prep-quick-btn" data-prep-chip="신분증" aria-pressed="false">신분증</button>
+            <button type="button" class="prep-quick-btn" data-prep-chip="건강보험증" aria-pressed="false">건강보험증</button>
+            <button type="button" class="prep-quick-btn" data-prep-chip="아침 금식" aria-pressed="false">아침 금식</button>
+            <button type="button" class="prep-quick-btn" data-prep-chip="안경" aria-pressed="false">안경</button>
+          </div>
+          <p id="prepLimitMsg" class="prep-limit-msg" role="status" hidden></p>
         </div>
 
         <p class="form-msg" id="scheduleMsg" role="alert" hidden></p>
