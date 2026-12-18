@@ -236,8 +236,8 @@ def main():
         ok(page.locator("#prepCount").inner_text() == "0/30", "준비물 글자 수 카운터 0/30")
         chips = page.locator("#prepQuick [data-prep-chip]")
         ok(chips.count() == 4, "빠른 선택 칩 4개")
-        ok([chips.nth(i).inner_text() for i in range(4)] == ["신분증", "건강보험증", "아침 금식", "안경"],
-           "칩 라벨: 신분증·건강보험증·아침 금식·안경")
+        ok([chips.nth(i).inner_text() for i in range(4)] == ["신분증", "진료의뢰서", "아침 금식", "안경"],
+           "칩 라벨: 신분증·진료의뢰서·아침 금식·안경")
 
         # 보안 차단 ① 민감 의료 키워드
         fill_schedule_form(page, hospital="OO대학교병원", dept="내과", prep="혈압약 복용")
@@ -298,13 +298,13 @@ def main():
         ok(page.input_value("#fPrep") == "신분증", "칩 「신분증」 1탭 추가")
         ok(chip("신분증").get_attribute("aria-pressed") == "true", "추가된 칩 aria-pressed=true")
         ok(page.locator("#prepCount").inner_text() == "3/30", "칩 추가 후 카운터 3/30")
-        chip("건강보험증").click()
-        ok(page.input_value("#fPrep") == "신분증 · 건강보험증", "칩 이어 붙임( · 구분)")
+        chip("진료의뢰서").click()
+        ok(page.input_value("#fPrep") == "신분증 · 진료의뢰서", "칩 이어 붙임( · 구분)")
         chip("신분증").click()
-        ok(page.input_value("#fPrep") == "신분증 · 건강보험증", "이미 있는 칩 다시 눌러도 중복 없음")
+        ok(page.input_value("#fPrep") == "신분증 · 진료의뢰서", "이미 있는 칩 다시 눌러도 중복 없음")
         chip("아침 금식").click()
         chip("안경").click()
-        ok(page.input_value("#fPrep") == "신분증 · 건강보험증 · 아침 금식 · 안경", "칩 4개 조합")
+        ok(page.input_value("#fPrep") == "신분증 · 진료의뢰서 · 아침 금식 · 안경", "칩 4개 조합")
         ok(page.locator("#prepCount").inner_text() == "24/30", "칩 4개 카운터 24/30")
         # 30자 한도 초과 칩
         page.eval_on_selector(
