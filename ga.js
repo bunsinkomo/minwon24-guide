@@ -92,6 +92,7 @@ gtag('config', 'G-7GNNSLXB5Q');
     'mdcw2': 'sheet_6900',                  // 급여 정산 시트 6,900원
     'xe8v0': 'ai_office_12900',             // AI 오피스 구축 키트 12,900원 (래피드)
     'ruhmh': 'nz_wh_notion',                // 2027 뉴질랜드 워홀 노션 템플릿
+    'xfkoc': 'welfare_proposal_29900',      // 사회복지 프로포절·예산·집행·결과보고 통합관리 팩 Deluxe 29,900원 (래피드, 2026-12-18)
     'korea-working-holiday-2027': 'wh_guide_1490',  // 워홀 가이드 $14.90
     '906009': 'kmong_ai_office_22000',      // 크몽 3호 AI 오피스 구축 키트 22,000원
     '940281': 'kmong_welfare_24000',        // 크몽 사회복지 팩 24,000원
