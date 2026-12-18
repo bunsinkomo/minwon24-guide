@@ -271,22 +271,22 @@
 
     <h2 id="s5">제5조 (처리 위탁 및 국외 이전)</h2>
     <p>
-      앱의 서버는 미국에 본사를 둔 <b>Cloudflare, Inc.</b>가 운영하는 <b>Cloudflare Workers</b>(실행 환경)와 <b>D1</b>(데이터베이스)에서 운영됩니다.
-      일정 정보와 해시값은 이 인프라에서 저장·처리되며, Cloudflare는 데이터베이스를 생성한 위치와 가까운 리전(아시아·태평양 등)에 두고 전 세계 Cloudflare 데이터센터를 거쳐 전송할 수 있습니다.
+      앱의 서버는 미국에 본사를 둔 <b>Cloudflare, Inc.</b>가 운영하는 <b>Cloudflare Workers</b>(실행 환경)와 <b>D1</b>(데이터베이스)에 실배포되어 운영 중이며, D1 데이터베이스의 확인 리전은 <b>아시아·태평양(APAC, ICN)</b>입니다.
+      일정 정보와 해시값은 이 인프라에서 저장·처리되며, Cloudflare는 전 세계 데이터센터를 거쳐 전송할 수 있습니다.
       이에 따라 정보가 국외에서 처리·보관될 수 있어 다음과 같이 알립니다.
     </p>
     <table class="legal-table stack">
       <colgroup><col style="width:24%"><col style="width:76%"></colgroup>
       <tr><th>고지 항목</th><th>내용</th></tr>
       <tr><td data-label="고지 항목">이전되는 항목</td><td data-label="내용">초대 코드·토큰·접속 IP의 해시값, 일정 정보(병원 이름·진료과·방문 일시·준비물·확인 여부), 날짜별 익명 건수</td></tr>
-      <tr><td data-label="고지 항목">국가</td><td data-label="내용">미국(Cloudflare, Inc.) 및 Cloudflare가 운영하는 해외 데이터센터(아시아·태평양 리전 등)</td></tr>
+      <tr><td data-label="고지 항목">국가</td><td data-label="내용">미국(Cloudflare, Inc.) 및 Cloudflare가 운영하는 해외 데이터센터(실배포 D1 리전: 아시아·태평양(APAC, ICN))</td></tr>
       <tr><td data-label="고지 항목">시기·방법</td><td data-label="내용">앱이 서버에 연결할 때마다 HTTPS 암호화 통신으로 전송</td></tr>
       <tr><td data-label="고지 항목">이전받는 자</td><td data-label="내용">Cloudflare, Inc. (앱 서버 인프라 운영)</td></tr>
       <tr><td data-label="고지 항목">이용 목적</td><td data-label="내용">일정 저장·조회, 연결·인증, 오입력 잠금, 익명 통계 집계</td></tr>
       <tr><td data-label="고지 항목">보유·이용 기간</td><td data-label="내용">제4조의 보관 기간과 같음. Cloudflare의 접속 기록 등은 Cloudflare의 약관과 개인정보처리방침에 따름</td></tr>
       <tr><td data-label="고지 항목">거부 방법과 불이익</td><td data-label="내용">앱을 설치하지 않거나, 연결을 해지하거나 앱을 삭제하면 됩니다. 다만 앱 서버가 해외 인프라에서 운영되므로 국외 이전을 원하지 않으면 앱의 일정 공유 기능을 이용할 수 없습니다.</td></tr>
     </table>
-    <p style="margin-top:12px">이 문서는 <b>출시 전 공개본</b>입니다. 서버를 실제로 배포할 때 확정되는 데이터베이스 리전을 반영해 최종본으로 갱신합니다.</p>
+    <p style="margin-top:12px">위 위탁·국외 이전 내용은 서버 실배포(<b>Cloudflare Workers + D1</b>) 완료 시점에 확인한 내용을 반영한 최종본입니다. D1 확인 리전: <b>아시아·태평양(APAC, ICN)</b>.</p>
 
     <h2 id="s6">제6조 (안전성 확보조치)</h2>
     <ol>
