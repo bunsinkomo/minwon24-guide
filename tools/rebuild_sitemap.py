@@ -26,6 +26,7 @@ LASTMOD_BY_PATH = {
     "/refund-calculator/": "2026-12-18",
     "/juhyu-calculator/": "2026-12-18",
     "/case-01/": "2026-12-18",
+    "/senior-care-privacy/": "2026-12-18",
 }
 
 CITIES = [
@@ -58,6 +59,7 @@ PAGES = (
        ("/notevy/", "0.5", "monthly"),
        ("/notevy/privacy/", "0.3", "yearly"),
        ("/notevy/terms/", "0.3", "yearly"),
+       ("/senior-care-privacy/", "0.3", "yearly"),
        ("/en/korea-wh/", "0.7", "monthly"),
        ("/en/korea-wh/pay/", "0.6", "monthly"),
        ("/ja/korea-wh/", "0.7", "monthly"),

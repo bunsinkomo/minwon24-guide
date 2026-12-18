@@ -344,7 +344,8 @@ def remove_marked(html):
 def apply_docs():
     """소개·문의·방침·노트비 문서: 페이지 폭(780px) 밖에 공통 슬림 바를 둔다."""
     for path in ("about/index.html", "contact/index.html", "privacy.html",
-                 "notevy/index.html", "notevy/privacy/index.html", "notevy/terms/index.html"):
+                 "notevy/index.html", "notevy/privacy/index.html", "notevy/terms/index.html",
+                 "senior-care-privacy/index.html"):
         html = ensure_css(read(path), path)
         html = remove_marked(html)
         if re.search(r'<div class="top">', html):
@@ -530,13 +531,14 @@ CHECK_TARGETS = [
     "lab/survive-12s/index.html", "korea-life/index.html",
 ] + [f"{s}/index.html" for s in REGION_SLUGS]
 CHECK_NO_REL = {"index.html", "404.html", "privacy.html", "about/index.html", "contact/index.html",
-                "notevy/privacy/index.html", "notevy/terms/index.html"}
+                "notevy/privacy/index.html", "notevy/terms/index.html", "senior-care-privacy/index.html"}
 
 
 def check():
     bad = []
     for path in CHECK_TARGETS + ["privacy.html", "about/index.html", "contact/index.html",
                                  "notevy/privacy/index.html", "notevy/terms/index.html",
+                                 "senior-care-privacy/index.html",
                                  "en/korea-wh/pay/index.html", "ja/korea-wh/pay/index.html"]:
         html = read(path)
         if "assets/site-kit.css" not in html:
@@ -547,7 +549,7 @@ def check():
             bad.append(f"{path}: 연관 카드 없음")
         bad += check_sponsored(path, html)
     bad += check_deals_rel()
-    print("검사", len(CHECK_TARGETS) + 7, "페이지")
+    print("검사", len(CHECK_TARGETS) + 8, "페이지")
     if bad:
         print("\n".join(" - " + b for b in bad))
         print("결과: 문제", len(bad), "건")
