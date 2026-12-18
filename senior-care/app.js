@@ -1,8 +1,10 @@
-/* 어르신 병원 일정 — v1.1 프로토타입 (noindex · /senior-care/)
- * 서버·로그인 없는 브라우저 시연용입니다.
- * - 연결(초대 코드): localStorage 공유 (같은 브라우저의 다른 탭과 실시간 동기화)
- * - 화면 모드(어르신/자녀): sessionStorage — 탭마다 따로 두어 두 탭 동시 시연 가능
- * - 계측: 외부 전송 없이 localStorage 버퍼에만 최소 이벤트 4종 기록(개인정보 없음)
+/* 어르신 병원 일정 — v1.2 (noindex · /senior-care/)
+ * - 실사용 모드(bykosh.com 또는 ?api=1): Workers API(https://hospitalday-api.bykosh.workers.dev)와 연동
+ *   · 이 기기의 토큰·진행 중 초대는 localStorage `seniorCareApi.v1`에 보관하고
+ *     POST /api/invites → POST /api/invites/claim(3~5초 폴링) · GET /api/schedules(3~5초 폴링 + 화면 복귀 즉시 동기화)
+ * - 데모 모드(isDemo / 시연용 「코드 채우기」·역할 빠른 전환, 또는 로컬 개발 호스트):
+ *   API 호출 없이 기존 localStorage(`seniorCareProto.v1`) 기반 로컬 시뮬레이션으로 동작
+ *   (연결: 같은 브라우저 탭 간 공유 · 화면 모드: sessionStorage로 탭마다 따로 · 계측: 로컬 버퍼 4종)
  */
 (() => {
   'use strict';
@@ -10,6 +12,13 @@
   const STORE_KEY = 'seniorCareProto.v1';
   const ROLE_KEY = 'seniorCareProto.role.v1';
   const DEMO_KEY = 'seniorCareProto.demo.v1';
+  const API_KEY = 'seniorCareApi.v1';   // 실사용 모드: 이 기기의 토큰·진행 중 초대(claimSecret 포함)
+  const API_BASE = 'https://hospitalday-api.bykosh.workers.dev';
+  const API_POLL_MS = 4000;             // 초대 claim · 일정 동기화 폴링 간격 (3~5초)
+  const QUERY = new URLSearchParams(location.search);
+  const FORCE_API = QUERY.get('api') === '1';     // 로컬 테스트에서도 실연동 모드 강제
+  const FORCE_DEMO = QUERY.get('demo') === '1';   // 데모 모드 강제
+  const IS_PROD_HOST = location.protocol === 'https:' && /(^|\.)bykosh\.com$/i.test(location.hostname);
   const CODE_LEN = 8;
   const TTL_MS = 10 * 60 * 1000;   // 초대 코드 10분 만료
   const MAX_ATTEMPTS = 5;          // 5회 오입력 잠금
@@ -51,6 +60,7 @@
   const connectChildBtn = $('connectChildBtn');
 
   const seniorDateEl = $('seniorDate');
+  const seniorMsgEl = $('seniorMsg');
   const seniorListEl = $('seniorList');
   const seniorEmptyEl = $('seniorEmpty');
   const seniorNextEl = $('seniorNext');
@@ -183,9 +193,653 @@
   let reconnectConfirmOpen = false;
   let undoState = { id: null, until: 0 };
 
+  /* ── 실사용(API) 상태 ─────────────────────── */
+
+  const api = { token: null, role: null, pairId: null, invite: null };
+  let liveSchedules = [];          // API 일정을 화면 모델({id,hospital,dept,date,time,prep,ackedAt})로 변환해 보관
+  let liveAttemptsLeft = MAX_ATTEMPTS;
+  let liveLockedUntil = 0;
+  let liveInviteError = '';
+  let liveInviteBusy = false;
+  let liveConnectBusy = false;
+  let liveScheduleBusy = false;
+  let liveWasLocked = false;
+  let liveWasExpired = false;
+  let claimTimer = null;
+  let claimInFlight = false;
+  let claimBackoffUntil = 0;
+  let syncTimer = null;
+  let syncInFlight = false;
+  let liveSyncErrorShown = false;
+  const ackInFlight = {};
+  const delInFlight = {};
+
+  function isLiveMode() {
+    if (FORCE_DEMO || demoUsed) return false;
+    return FORCE_API || IS_PROD_HOST;
+  }
+
+  function loadApiState() {
+    try {
+      const raw = localStorage.getItem(API_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function reloadApiFromStorage() {
+    const parsed = loadApiState();
+    api.token = parsed && typeof parsed.token === 'string' ? parsed.token : null;
+    api.role = parsed && (parsed.role === 'senior' || parsed.role === 'child') ? parsed.role : null;
+    api.pairId = parsed && typeof parsed.pairId === 'string' ? parsed.pairId : null;
+    api.invite = parsed && parsed.invite && typeof parsed.invite === 'object' ? parsed.invite : null;
+  }
+
+  function saveApiState() {
+    try {
+      localStorage.setItem(API_KEY, JSON.stringify(api));
+    } catch (e) { /* 저장 불가여도 화면은 동작 */ }
+  }
+
+  reloadApiFromStorage();
+
   function markDemo() {
+    const wasLive = isLiveMode();
     demoUsed = true;
     try { sessionStorage.setItem(DEMO_KEY, '1'); } catch (e) { /* noop */ }
+    if (wasLive) {
+      // 데모로 전환: 실사용 폴링을 멈추고 로컬 데모 초대 코드가 준비돼 있게 한다
+      stopClaimPolling();
+      stopSchedulePolling();
+      ensureDemoInvite();
+    }
+  }
+
+  /* ── Workers API 실연동 도우미 ───────────────── */
+
+  const API_ERROR_FALLBACK = {
+    rate_limited: '잠시 요청이 너무 많았어요. 잠시 후 다시 시도해 주세요.',
+    locked: '5번 잘못 입력해서 잠시 입력이 잠겼어요. 잠시 후 새 코드로 다시 시도해 주세요.',
+    expired: '초대 코드가 만료됐거나 맞지 않아요.',
+    role_mismatch: '초대를 만든 사람과 다른 역할로 연결해 주세요.',
+    blocked: '진단·처방·복약 같은 의료정보나 주민등록번호·전화번호는 입력할 수 없어요. 병원명·시간·준비물만 적어 주세요.',
+    unauthorized: '연결이 끊겼어요. 다시 연결해 주세요.',
+    claim_expired: '연결 시간이 지났어요. 새 초대 코드를 만들어 주세요.',
+    claim_not_found: '이미 연결을 마쳤거나 찾을 수 없는 연결 정보예요. 새 초대 코드를 만들어 주세요.',
+    invalid_request: '입력한 내용을 다시 확인해 주세요.',
+    forbidden: '이 기기에서는 할 수 없는 요청이에요.',
+    not_found: '요청한 정보를 찾을 수 없어요.',
+    method_not_allowed: '허용되지 않는 요청이에요.',
+    undo_window_expired: '5초가 지나서 되돌릴 수 없어요.',
+    server_error: '일시적인 오류가 났어요. 잠시 후 다시 시도해 주세요.',
+    network_error: '서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.',
+  };
+
+  function waitText(sec) {
+    const s = Math.max(1, Math.ceil(Number(sec) || 0));
+    return s >= 60 ? Math.ceil(s / 60) + '분' : s + '초';
+  }
+
+  class ApiError extends Error {
+    constructor(status, code, serverMessage, retryAfterSec, attemptsLeft) {
+      super(serverMessage || '');
+      this.status = status;
+      this.code = code || 'server_error';
+      this.serverMessage = serverMessage || '';
+      this.retryAfterSec = retryAfterSec;
+      this.attemptsLeft = attemptsLeft;
+    }
+  }
+
+  // 에러 코드 → 사용자 친화적 한국어 안내. Retry-After(초)와 X-Attempts-Left(남은 시도)를 문장에 반영한다.
+  function apiErrorMessage(err) {
+    const code = err && err.code ? err.code : 'server_error';
+    const retry = err ? err.retryAfterSec : null;
+    const left = err ? err.attemptsLeft : null;
+    if (code === 'rate_limited') {
+      return retry ? '잠시 요청이 너무 많았어요. ' + waitText(retry) + ' 후 다시 시도해 주세요.' : API_ERROR_FALLBACK.rate_limited;
+    }
+    if (code === 'locked') {
+      return retry ? '5번 잘못 입력했어요. ' + waitText(retry) + ' 동안 입력이 잠깁니다.' : API_ERROR_FALLBACK.locked;
+    }
+    if (code === 'expired') {
+      if (left != null && left > 0) return '초대 코드가 만료됐거나 맞지 않아요. ' + left + '번 더 입력할 수 있어요.';
+      return API_ERROR_FALLBACK.expired;
+    }
+    if (code === 'role_mismatch') {
+      if (left != null && left > 0) return '초대를 만든 사람과 다른 역할로 연결해 주세요. ' + left + '번 더 시도할 수 있어요.';
+      return API_ERROR_FALLBACK.role_mismatch;
+    }
+    if (code === 'blocked' || code === 'invalid_request') {
+      return (err && err.serverMessage) || API_ERROR_FALLBACK[code];
+    }
+    return API_ERROR_FALLBACK[code] || (err && err.serverMessage) || API_ERROR_FALLBACK.server_error;
+  }
+
+  async function apiFetch(path, options) {
+    const opt = options || {};
+    const headers = { Accept: 'application/json' };
+    if (opt.body !== undefined) headers['Content-Type'] = 'application/json';
+    const token = Object.prototype.hasOwnProperty.call(opt, 'token') ? opt.token : api.token;
+    if (token) headers.Authorization = 'Bearer ' + token;
+    let res;
+    try {
+      res = await fetch(API_BASE + path, {
+        method: opt.method || 'GET',
+        headers: headers,
+        body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined,
+        cache: 'no-store',
+      });
+    } catch (e) {
+      throw new ApiError(0, 'network_error', '', null, null);
+    }
+    const retryHeader = res.headers.get('Retry-After');
+    const attemptsHeader = res.headers.get('X-Attempts-Left');
+    const retryAfterSec = retryHeader != null && retryHeader !== '' && isFinite(Number(retryHeader)) ? Number(retryHeader) : null;
+    let attemptsLeft = attemptsHeader != null && attemptsHeader !== '' && isFinite(Number(attemptsHeader)) ? Number(attemptsHeader) : null;
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    if (!res.ok || (data && data.ok === false)) {
+      const code = data && data.error ? String(data.error) : (res.status === 429 ? 'rate_limited' : 'server_error');
+      const message = data && typeof data.message === 'string' ? data.message : '';
+      // 서버가 X-Attempts-Left 헤더를 노출하지 않아도(예: CORS Expose-Headers 미설정) 메시지의 "N번 더"로 남은 횟수를 읽는다.
+      if (attemptsLeft == null && message) {
+        const m = /(\d+)\s*번\s*더/.exec(message);
+        if (m) attemptsLeft = Number(m[1]);
+      }
+      throw new ApiError(res.status, code, message, retryAfterSec, attemptsLeft);
+    }
+    return data || { ok: true };
+  }
+
+  // API 일정({visitAt ISO, department, acked, ackedAt}) → 화면 모델({date:'YYYY-MM-DD', time:'HH:MM', dept, ackedAt})
+  function apiToUiSchedule(s) {
+    const d = new Date(s && s.visitAt ? s.visitAt : '');
+    const valid = !isNaN(d.getTime());
+    return {
+      id: s.id,
+      hospital: s.hospital || '',
+      dept: s.department || '',
+      date: valid ? toYMD(d) : '',
+      time: valid ? pad2(d.getHours()) + ':' + pad2(d.getMinutes()) : '',
+      prep: s.prep || '',
+      createdAt: s.createdAt || '',
+      ackedAt: s.acked ? (s.ackedAt || s.createdAt || new Date().toISOString()) : null,
+    };
+  }
+
+  // 화면의 날짜(YYYY-MM-DD) + 시간(HH:MM)을 한국 시간(KST) 기준 ISO visitAt으로 변환
+  function toVisitAtIso(dateYmd, hhmm) {
+    if (!dateYmd || !hhmm) return null;
+    const d = new Date(String(dateYmd) + 'T' + String(hhmm) + ':00+09:00');
+    return isNaN(d.getTime()) ? null : d.toISOString();
+  }
+
+  function getSchedules() {
+    return isLiveMode() ? liveSchedules : shared.schedules;
+  }
+
+  function clearSeniorMsg() {
+    if (seniorMsgEl) clearMsg(seniorMsgEl);
+  }
+
+  function ensureDemoInvite() {
+    if (!shared.invite || Date.now() >= shared.invite.expiresAt) {
+      shared.invite = freshInvite();
+      wasLocked = false;
+      wasExpired = false;
+      saveShared();
+      track('senior_invite_create', { result: 'created', is_demo: demoUsed });
+    }
+  }
+
+  /* ── 초대 생성 · claim 폴링 ───────────────── */
+
+  function stopClaimPolling() {
+    if (claimTimer) {
+      clearInterval(claimTimer);
+      claimTimer = null;
+    }
+  }
+
+  function startClaimPolling() {
+    stopClaimPolling();
+    if (!isLiveMode() || !api.invite || !api.invite.claimSecret) return;
+    claimTimer = setInterval(pollClaim, API_POLL_MS);
+  }
+
+  async function createLiveInvite(createdBy) {
+    if (!isLiveMode() || liveInviteBusy) return;
+    liveInviteBusy = true;
+    liveInviteError = '';
+    renderConnect();
+    const creator = createdBy === 'senior' ? 'senior' : 'child';
+    try {
+      const res = await apiFetch('/api/invites', {
+        method: 'POST',
+        body: { createdBy: creator, isDemo: false },
+        token: null,
+      });
+      if (!isLiveMode()) return;
+      const expMs = Date.parse(res.expiresAt);
+      api.invite = {
+        code: String(res.code || ''),
+        expiresAt: isFinite(expMs) ? expMs : Date.now() + (Number(res.expiresInSec) || 600) * 1000,
+        claimSecret: String(res.claimSecret || ''),
+        createdBy: creator,
+      };
+      saveApiState();
+      liveAttemptsLeft = MAX_ATTEMPTS;
+      liveLockedUntil = 0;
+      liveWasLocked = false;
+      liveWasExpired = false;
+      claimBackoffUntil = 0;
+      clearMsg(connectMsg);
+      track('senior_invite_create', { result: 'created', is_demo: false });
+      startClaimPolling();
+    } catch (e) {
+      liveInviteError = apiErrorMessage(e);
+      setMsg(connectMsg, liveInviteError, 'err');
+      track('senior_invite_create', { result: e.code === 'rate_limited' ? 'rate_limited' : 'error', is_demo: false });
+    } finally {
+      liveInviteBusy = false;
+      if (isLiveMode() && role === null) renderConnect();
+    }
+  }
+
+  async function pollClaim() {
+    if (!isLiveMode() || claimInFlight) return;
+    const inv = api.invite;
+    if (!inv || !inv.claimSecret) { stopClaimPolling(); return; }
+    if (Date.now() >= inv.expiresAt) return;      // 만료: tickLive가 만료 표시
+    if (Date.now() < claimBackoffUntil) return;   // rate_limited 백오프
+    claimInFlight = true;
+    try {
+      const res = await apiFetch('/api/invites/claim', {
+        method: 'POST',
+        body: { claimSecret: inv.claimSecret },
+        token: null,
+      });
+      if (!isLiveMode()) return;
+      if (res && res.status === 'paired' && res.token) {
+        applyPairedSession(res);
+      }
+      // status === 'pending' 이면 다음 폴링까지 대기
+    } catch (e) {
+      if (!isLiveMode()) return;
+      if (e.code === 'claim_expired' || e.code === 'claim_not_found' || e.code === 'invalid_request') {
+        stopClaimPolling();
+        if (api.invite && api.invite.claimSecret === inv.claimSecret) {
+          api.invite = null;
+          saveApiState();
+        }
+        liveInviteError = apiErrorMessage(e);
+        setMsg(connectMsg, liveInviteError, 'err');
+        renderConnect();
+      } else if (e.code === 'rate_limited') {
+        claimBackoffUntil = Date.now() + Math.max(1, e.retryAfterSec || 30) * 1000;
+      }
+      // 네트워크·일시 오류는 다음 폴링에서 재시도
+    } finally {
+      claimInFlight = false;
+    }
+  }
+
+  function applyPairedSession(data) {
+    stopClaimPolling();
+    api.token = data.token;
+    api.role = data.role === 'senior' || data.role === 'child' ? data.role : null;
+    api.pairId = data.pairId || null;
+    api.invite = null;
+    saveApiState();
+    role = api.role;
+    demoRevealed = false;
+    reconnectConfirmOpen = false;
+    saveRole();
+    liveSchedules = [];
+    liveSyncErrorShown = false;
+    clearMsg(connectMsg);
+    track('senior_invite_connect', { result: 'ok', is_demo: false });
+    startSchedulePolling();
+    render();
+    window.scrollTo(0, 0);
+    syncSchedules();
+  }
+
+  /* ── 일정 동기화(3~5초 폴링 + 화면 복귀 즉시) ── */
+
+  function stopSchedulePolling() {
+    if (syncTimer) {
+      clearInterval(syncTimer);
+      syncTimer = null;
+    }
+  }
+
+  function startSchedulePolling() {
+    stopSchedulePolling();
+    if (!isLiveMode() || !api.token) return;
+    syncTimer = setInterval(syncSchedules, API_POLL_MS);
+  }
+
+  async function syncSchedules() {
+    if (!isLiveMode() || !api.token || syncInFlight) return;
+    syncInFlight = true;
+    try {
+      const res = await apiFetch('/api/schedules', { method: 'GET' });
+      if (!isLiveMode() || !api.token) return;
+      liveSchedules = (res.schedules || []).map(apiToUiSchedule);
+      liveSyncErrorShown = false;
+      if (role === 'senior' && !screenSenior.hidden) renderSenior();
+      else if (role === 'child' && !screenChild.hidden) renderChild();
+    } catch (e) {
+      if (!isLiveMode()) return;
+      if (e.code === 'unauthorized') { handleUnauthorized(); return; }
+      if (!liveSyncErrorShown && role === 'child' && !screenChild.hidden) {
+        liveSyncErrorShown = true;
+        setMsg(scheduleMsg, '연결이 원활하지 않아요. 잠시 후 다시 시도합니다.', 'err');
+      }
+    } finally {
+      syncInFlight = false;
+    }
+  }
+
+  function clearLiveSession() {
+    stopClaimPolling();
+    stopSchedulePolling();
+    api.token = null;
+    api.role = null;
+    api.pairId = null;
+    api.invite = null;
+    saveApiState();
+    liveSchedules = [];
+    liveAttemptsLeft = MAX_ATTEMPTS;
+    liveLockedUntil = 0;
+    liveInviteError = '';
+    liveSyncErrorShown = false;
+    liveWasLocked = false;
+    liveWasExpired = false;
+    undoState = { id: null, until: 0 };
+  }
+
+  async function handleUnauthorized() {
+    clearLiveSession();
+    role = null;
+    demoRevealed = false;
+    reconnectConfirmOpen = false;
+    saveRole();
+    clearSeniorMsg();
+    render();
+    window.scrollTo(0, 0);
+    await createLiveInvite('child');
+    setMsg(connectMsg, '연결이 끊겼어요. 새 초대 코드로 다시 연결해 주세요.', 'err');
+  }
+
+  function initLive() {
+    if (api.token && (api.role === 'senior' || api.role === 'child')) {
+      role = api.role;
+      saveRole();
+      liveSchedules = [];
+      render();
+      startSchedulePolling();
+      syncSchedules();
+      return;
+    }
+    if (api.token) {
+      api.token = null;
+      api.pairId = null;
+      saveApiState();
+    }
+    role = null;
+    saveRole();
+    if (api.invite && (!api.invite.claimSecret || !(api.invite.expiresAt > Date.now()))) {
+      api.invite = null;
+      saveApiState();
+    }
+    render();
+    if (api.invite && api.invite.claimSecret) {
+      startClaimPolling();
+    } else {
+      createLiveInvite('child');
+    }
+  }
+
+  /* ── 실사용 모드: 초대 코드 입력(연결) ────── */
+
+  async function connectLive(choice) {
+    if (liveConnectBusy) return;
+    if (liveLockedUntil > Date.now()) {
+      track('senior_invite_connect', { result: 'locked', is_demo: false });
+      return;
+    }
+    const entered = normalizeCode(codeInput.value);
+    if (entered.length !== CODE_LEN) {
+      track('senior_invite_connect', { result: 'invalid_length', is_demo: false });
+      setMsg(connectMsg, '8자리 코드를 모두 입력해 주세요.', 'err');
+      codeInput.focus();
+      return;
+    }
+    liveConnectBusy = true;
+    try {
+      const res = await apiFetch('/api/invites/connect', {
+        method: 'POST',
+        body: { code: entered, role: choice, isDemo: false },
+        token: null,
+      });
+      if (!isLiveMode()) return;
+      stopClaimPolling();
+      api.token = res.token;
+      api.role = res.role === 'senior' || res.role === 'child' ? res.role : choice;
+      api.pairId = res.pairId || null;
+      api.invite = null;
+      saveApiState();
+      role = api.role;
+      demoRevealed = false;
+      reconnectConfirmOpen = false;
+      saveRole();
+      liveAttemptsLeft = MAX_ATTEMPTS;
+      liveLockedUntil = 0;
+      liveWasLocked = false;
+      liveSchedules = [];
+      liveSyncErrorShown = false;
+      clearMsg(connectMsg);
+      codeInput.value = '';
+      track('senior_invite_connect', { result: 'ok', is_demo: false });
+      startSchedulePolling();
+      render();
+      window.scrollTo(0, 0);
+      syncSchedules();
+    } catch (e) {
+      if (!isLiveMode()) return;
+      if (e.attemptsLeft != null) liveAttemptsLeft = e.attemptsLeft;
+      if (e.code === 'locked') {
+        liveLockedUntil = Date.now() + Math.max(1, e.retryAfterSec || 900) * 1000;
+        liveWasLocked = false;
+        if (e.attemptsLeft != null) liveAttemptsLeft = e.attemptsLeft;
+        else liveAttemptsLeft = 0;
+        track('senior_invite_connect', { result: 'locked', is_demo: false });
+        renderConnect();
+        setMsg(connectMsg, apiErrorMessage(e), 'lock');
+        return;
+      }
+      const result = e.code === 'expired' ? 'expired'
+        : e.code === 'role_mismatch' ? 'mismatch'
+        : e.code === 'invalid_request' ? 'invalid_length' : 'error';
+      track('senior_invite_connect', { result: result, is_demo: false });
+      renderConnect();
+      setMsg(connectMsg, apiErrorMessage(e), 'err');
+      if (e.code === 'expired' || e.code === 'role_mismatch' || e.code === 'invalid_request') {
+        codeInput.value = '';
+        codeInput.focus();
+      }
+    } finally {
+      liveConnectBusy = false;
+    }
+  }
+
+  /* ── 실사용 모드: 일정 등록 · 삭제 · 확인/되돌리기 ── */
+
+  function applyScheduleFromServer(serverSchedule) {
+    if (!serverSchedule || !serverSchedule.id) return;
+    const mapped = apiToUiSchedule(serverSchedule);
+    let replaced = false;
+    liveSchedules = liveSchedules.map((s) => {
+      if (s.id === mapped.id) { replaced = true; return mapped; }
+      return s;
+    });
+    if (!replaced) liveSchedules.push(mapped);
+    liveSchedules.sort(compareSchedules);
+  }
+
+  async function submitScheduleLive(hospital, dept, prep, date, time, bucket) {
+    if (liveScheduleBusy) return;
+    const visitAt = toVisitAtIso(date, time);
+    if (!visitAt) {
+      invalidField(fTime, '방문 일시를 날짜와 시간으로 정확히 골라 주세요.');
+      trackScheduleAdd('invalid', bucket);
+      return;
+    }
+    liveScheduleBusy = true;
+    try {
+      const res = await apiFetch('/api/schedules', {
+        method: 'POST',
+        body: { hospital: hospital, department: dept, visitAt: visitAt, prep: prep, isDemo: false },
+      });
+      if (!isLiveMode()) return;
+      if (res.schedule) applyScheduleFromServer(res.schedule);
+      trackScheduleAdd('ok', bucket);
+      fHospital.value = '';
+      fDept.value = '';
+      fPrep.value = '';
+      clearPrepLimit();
+      syncPrepUI();
+      renderChild();
+      setMsg(scheduleMsg, '일정을 등록했어요. 어르신 화면에 바로 보여요.', 'ok');
+      const card = childListEl.querySelector('[data-id="' + (res.schedule && res.schedule.id) + '"]');
+      if (card && card.scrollIntoView) card.scrollIntoView({ block: 'nearest' });
+    } catch (e) {
+      if (!isLiveMode()) return;
+      if (e.code === 'unauthorized') { handleUnauthorized(); return; }
+      trackScheduleAdd(e.code === 'blocked' ? 'blocked_sensitive' : 'invalid', bucket);
+      setMsg(scheduleMsg, apiErrorMessage(e), 'err');
+      if (e.code === 'blocked') {
+        [fHospital, fDept, fPrep].forEach((x) => x.setAttribute('aria-invalid', 'true'));
+      }
+    } finally {
+      liveScheduleBusy = false;
+    }
+  }
+
+  async function deleteLiveSchedule(id) {
+    if (delInFlight[id]) return;
+    delInFlight[id] = true;
+    try {
+      await apiFetch('/api/schedules/' + encodeURIComponent(id), { method: 'DELETE' });
+      if (!isLiveMode()) return;
+      liveSchedules = liveSchedules.filter((s) => s.id !== id);
+      renderChild();
+      setMsg(scheduleMsg, '일정을 삭제했어요.', 'ok');
+    } catch (e) {
+      if (!isLiveMode()) return;
+      if (e.code === 'unauthorized') { handleUnauthorized(); return; }
+      if (e.code === 'not_found') {
+        liveSchedules = liveSchedules.filter((s) => s.id !== id);
+        renderChild();
+        setMsg(scheduleMsg, '이미 삭제된 일정이에요.', 'ok');
+        return;
+      }
+      setMsg(scheduleMsg, apiErrorMessage(e), 'err');
+    } finally {
+      delete delInFlight[id];
+    }
+  }
+
+  async function ackLiveSchedule(id, item) {
+    if (ackInFlight[id]) return;
+    ackInFlight[id] = true;
+    try {
+      const res = await apiFetch('/api/schedules/' + encodeURIComponent(id) + '/ack', {
+        method: 'POST',
+        body: { acked: true, isDemo: false },
+      });
+      if (!isLiveMode()) return;
+      applyScheduleFromServer(res.schedule);
+      undoState = { id: id, until: Date.now() + UNDO_MS };
+      clearSeniorMsg();
+      track('senior_ack', { result: 'acked', day_bucket: bucketOf(item.date), is_demo: false });
+      renderSenior();
+    } catch (e) {
+      if (!isLiveMode()) return;
+      if (e.code === 'unauthorized') { handleUnauthorized(); return; }
+      if (e.code === 'not_found') syncSchedules();
+      setMsg(seniorMsgEl, apiErrorMessage(e), 'err');
+    } finally {
+      delete ackInFlight[id];
+    }
+  }
+
+  async function undoLiveAck(id, item) {
+    if (ackInFlight[id]) return;
+    ackInFlight[id] = true;
+    try {
+      const res = await apiFetch('/api/schedules/' + encodeURIComponent(id) + '/ack', {
+        method: 'POST',
+        body: { acked: false, isDemo: false },
+      });
+      if (!isLiveMode()) return;
+      applyScheduleFromServer(res.schedule);
+      undoState = { id: null, until: 0 };
+      clearSeniorMsg();
+      track('senior_ack', { result: 'undone', day_bucket: bucketOf(item.date), is_demo: false });
+      renderSenior();
+    } catch (e) {
+      if (!isLiveMode()) return;
+      undoState = { id: null, until: 0 };
+      if (e.code === 'unauthorized') { handleUnauthorized(); return; }
+      if (e.code === 'undo_window_expired') {
+        setMsg(seniorMsgEl, apiErrorMessage(e), 'err');
+        syncSchedules();
+        renderSenior();
+        return;
+      }
+      setMsg(seniorMsgEl, apiErrorMessage(e), 'err');
+      renderSenior();
+    } finally {
+      delete ackInFlight[id];
+    }
+  }
+
+  function tickLive() {
+    if (role !== null) return;
+    const inv = api.invite;
+    const now = Date.now();
+    const remain = inv ? Math.max(0, inv.expiresAt - now) : 0;
+    const locked = liveLockedUntil > now;
+    const expired = !!inv && remain <= 0;
+    updateTimerVisual(remain);
+    if (locked) {
+      const left = Math.max(1, Math.ceil((liveLockedUntil - now) / 1000));
+      if (!liveWasLocked) {
+        liveWasLocked = true;
+        renderConnect();
+      }
+      setMsg(connectMsg, '5번 잘못 입력했어요. ' + waitText(left) + ' 동안 입력이 잠깁니다.', 'lock');
+      return;
+    }
+    if (liveWasLocked) {
+      liveWasLocked = false;
+      liveAttemptsLeft = MAX_ATTEMPTS;
+      renderConnect();
+      setMsg(connectMsg, '잠금이 풀렸어요. 새 코드로 다시 시도해 주세요.', 'ok');
+      return;
+    }
+    if (expired !== liveWasExpired) {
+      liveWasExpired = expired;
+      if (expired) stopClaimPolling();
+      renderConnect();
+    }
   }
 
   /* ── 날짜·시간·코드 도우미 ───────────────── */
@@ -373,7 +1027,38 @@
     timerBarEl.classList.toggle('is-low', low || remain <= 0);
   }
 
+  function renderConnectLive() {
+    const inv = api.invite;
+    const now = Date.now();
+    const locked = liveLockedUntil > now;
+    const expired = !inv || now >= inv.expiresAt;
+    const preparing = !inv && liveInviteBusy;
+
+    inviteCodeEl.textContent = inv ? groupedCode(inv.code) : '---- ----';
+    inviteCodeEl.classList.toggle('is-expired', expired || locked);
+    updateTimerVisual(inv ? Math.max(0, inv.expiresAt - now) : 0);
+
+    codeInput.disabled = locked;
+    connectSeniorBtn.disabled = locked;
+    connectChildBtn.disabled = locked;
+    newCodeBtn.disabled = locked || liveInviteBusy;
+    fillCodeBtn.disabled = locked;
+
+    if (locked) {
+      attemptsEl.textContent = '입력 잠금 중';
+      attemptsEl.classList.add('is-low');
+      codeStatusEl.textContent = '5회 잘못 입력해 잠겼어요. 잠시 후 새 코드로 다시 시도해 주세요.';
+    } else {
+      const left = liveAttemptsLeft;
+      attemptsEl.textContent = '남은 입력 기회 ' + left + '번';
+      attemptsEl.classList.toggle('is-low', left <= 2);
+      if (!inv) codeStatusEl.textContent = liveInviteError || (preparing ? '초대 코드를 준비하고 있어요…' : '코드가 없어요. 새 코드를 받아 주세요.');
+      else codeStatusEl.textContent = expired ? '코드가 만료됐어요. 새 코드를 받아 주세요.' : '10분 안에 입력해야 해요.';
+    }
+  }
+
   function renderConnect() {
+    if (isLiveMode()) { renderConnectLive(); return; }
     const inv = shared.invite;
     const now = Date.now();
     const locked = !!(inv && inv.lockedUntil > now);
@@ -407,6 +1092,7 @@
       undoState = { id: null, until: 0 };
       if (role === 'senior') renderSenior();
     }
+    if (isLiveMode()) { tickLive(); return; }
 
     const inv = shared.invite;
     if (!inv) return;
@@ -443,6 +1129,7 @@
   }
 
   function connect(choice) {
+    if (isLiveMode()) { connectLive(choice); return; }
     const inv = shared.invite;
     const now = Date.now();
     if (!inv) {
@@ -498,6 +1185,11 @@
   }
 
   function issueNewCode() {
+    if (isLiveMode()) {
+      if (liveLockedUntil > Date.now()) return;
+      createLiveInvite(api.invite && api.invite.createdBy ? api.invite.createdBy : 'child');
+      return;
+    }
     if (shared.invite && shared.invite.lockedUntil > Date.now()) return;
     shared.invite = freshInvite();
     wasLocked = false;
@@ -527,6 +1219,16 @@
   });
 
   fillCodeBtn.addEventListener('click', () => {
+    if (isLiveMode()) {
+      // 시연용 「코드 채우기」 → API 호출 없는 로컬 데모 모드로 전환
+      markDemo();
+      ensureDemoInvite();
+      codeInput.value = shared.invite.code;
+      clearMsg(connectMsg);
+      renderConnect();
+      codeInput.focus();
+      return;
+    }
     const inv = shared.invite;
     if (!inv || Date.now() >= inv.expiresAt || inv.lockedUntil > Date.now()) return;
     markDemo();   // 시연용 「코드 채우기」 → 이어지는 이벤트를 is_demo: true로 구분
@@ -592,7 +1294,7 @@
     const now = new Date();
     seniorDateEl.textContent = '오늘 · ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일 ' + WEEKDAYS[now.getDay()] + '요일';
 
-    const items = shared.schedules
+    const items = getSchedules()
       .filter((s) => {
         const k = dateKind(s.date);
         return k === 'today' || k === 'tomorrow';
@@ -606,7 +1308,7 @@
 
     // 일정이 없는 날: 다음 예정 일정 1줄 (있을 경우)
     if (items.length === 0) {
-      const upcoming = shared.schedules
+      const upcoming = getSchedules()
         .filter((s) => s.date > tomorrowYMD())
         .sort(compareSchedules);
       if (upcoming.length) {
@@ -623,8 +1325,9 @@
   }
 
   function ackSchedule(id) {
-    const item = shared.schedules.find((s) => s.id === id);
+    const item = getSchedules().find((s) => s.id === id);
     if (!item || item.ackedAt) return;
+    if (isLiveMode()) { ackLiveSchedule(id, item); return; }
     item.ackedAt = new Date().toISOString();
     undoState = { id: id, until: Date.now() + UNDO_MS };
     saveShared();
@@ -633,9 +1336,10 @@
   }
 
   function undoAck(id) {
-    const item = shared.schedules.find((s) => s.id === id);
+    const item = getSchedules().find((s) => s.id === id);
     if (!item || !item.ackedAt) return;
     if (!(undoState.id === id && Date.now() < undoState.until)) return;
+    if (isLiveMode()) { undoLiveAck(id, item); return; }
     item.ackedAt = null;
     undoState = { id: null, until: 0 };
     saveShared();
@@ -692,7 +1396,7 @@
   }
 
   function renderChild() {
-    const items = shared.schedules.slice().sort(compareSchedules);
+    const items = getSchedules().slice().sort(compareSchedules);
     childListEl.textContent = '';
     items.forEach((s) => childListEl.appendChild(childCard(s)));
     scheduleCountEl.textContent = String(items.length);
@@ -827,6 +1531,11 @@
       }
     }
 
+    if (isLiveMode()) {
+      submitScheduleLive(hospital, dept, prep, date, time, bucket);
+      return;
+    }
+
     const item = {
       id: 'sc' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       hospital: hospital,
@@ -856,6 +1565,7 @@
     const btn = e.target.closest('[data-del]');
     if (!btn) return;
     const id = btn.dataset.del;
+    if (isLiveMode()) { deleteLiveSchedule(id); return; }
     shared.schedules = shared.schedules.filter((s) => s.id !== id);
     saveShared();
     renderChild();
@@ -880,7 +1590,9 @@
     // 작은 「데모 도구」 버튼 뒤에 접어 두어 실수로 빠져나가지 않게 한다.
     demoToggleBtn.hidden = !isSenior;
     demoToggleBtn.setAttribute('aria-expanded', String(isSenior && demoRevealed));
-    modeSwitch.hidden = screen === 'connect' || (isSenior && !demoRevealed);
+    demoToggleBtn.textContent = isLiveMode() ? '⋯ 연결 설정' : '⋯ 데모 도구';
+    // 실사용 모드는 기기마다 하나의 역할 토큰만 있으므로 역할 빠른 전환은 데모 모드에서만 노출한다
+    modeSwitch.hidden = screen === 'connect' || (isSenior && !demoRevealed) || isLiveMode();
     reconnectBtn.hidden = screen === 'connect' || (isSenior && !demoRevealed);
     reconnectConfirm.hidden = !(isSenior && reconnectConfirmOpen);
 
@@ -903,7 +1615,38 @@
     window.scrollTo(0, 0);
   }
 
-  function exitToConnect() {
+  async function exitToConnect() {
+    if (isLiveMode() && api.token) {
+      const prevRole = api.role || role;
+      const token = api.token;
+      let notice = '연결을 해제했어요.';
+      if (prevRole === 'child') {
+        // 자녀 토큰: 서버에서 페어·토큰·일정을 즉시 파기한 뒤 로컬 세션을 정리한다
+        try {
+          await apiFetch('/api/pair/unpair', { method: 'POST', body: {}, token: token });
+        } catch (e) {
+          if (e.code !== 'unauthorized' && e.code !== 'not_found') {
+            setMsg(scheduleMsg, '연결 해제에 실패했어요. ' + (e.code === 'network_error' ? '인터넷 연결을 확인해 주세요.' : apiErrorMessage(e)), 'err');
+            return;
+          }
+        }
+      }
+      // 어르신 토큰은 이 기기의 로컬 연결만 해제한다
+      if (isLiveMode()) {
+        clearLiveSession();
+        role = null;
+        demoRevealed = false;
+        reconnectConfirmOpen = false;
+        saveRole();
+        clearMsg(scheduleMsg);
+        clearSeniorMsg();
+        render();
+        window.scrollTo(0, 0);
+        await createLiveInvite(prevRole === 'senior' ? 'senior' : 'child');
+        setMsg(connectMsg, notice, 'ok');
+        return;
+      }
+    }
     role = null;
     demoRevealed = false;
     reconnectConfirmOpen = false;
@@ -940,8 +1683,28 @@
 
   reconnectYesBtn.addEventListener('click', exitToConnect);
 
-  // 다른 탭에서 일정 등록·확인/초대 코드가 바뀌면 이 탭 화면에도 바로 반영
+  // 다른 탭에서 일정 등록·확인/초대 코드가 바뀌면 이 탭 화면에도 바로 반영 (데모 모드)
   window.addEventListener('storage', (e) => {
+    if (isLiveMode()) {
+      if (e.key === API_KEY || e.key === null) {
+        reloadApiFromStorage();
+        if (api.token && api.role) {
+          role = api.role;
+          saveRole();
+          stopClaimPolling();
+          startSchedulePolling();
+          syncSchedules();
+          render();
+        } else if (!api.token) {
+          role = null;
+          saveRole();
+          stopSchedulePolling();
+          render();
+          if (api.invite && api.invite.claimSecret) startClaimPolling();
+        }
+      }
+      return;
+    }
     if (e.key !== STORE_KEY && e.key !== null) return;
     shared = loadShared();
     if (shared.invite) {
@@ -952,19 +1715,31 @@
     else renderConnect();
   });
 
+  // 화면으로 돌아오면(탭 복귀·앱 전환) 실사용 모드는 즉시 동기화한다
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (!isLiveMode()) return;
+    if (api.token) syncSchedules();
+    else if (api.invite) pollClaim();
+  });
+
   /* ── 시작 ────────────────────────────────── */
 
   if (!shared.invite || Date.now() >= shared.invite.expiresAt) {
     shared.invite = freshInvite();
     saveShared();
-    track('senior_invite_create', { result: 'created', is_demo: demoUsed });
+    if (!isLiveMode()) track('senior_invite_create', { result: 'created', is_demo: demoUsed });
   }
   wasLocked = shared.invite.lockedUntil > Date.now();
   wasExpired = false;
 
   setDateKind('today');
   syncPrepUI();
-  render();
-  tick();
+  if (isLiveMode()) {
+    initLive();
+  } else {
+    render();
+    tick();
+  }
   setInterval(tick, 250);
 })();

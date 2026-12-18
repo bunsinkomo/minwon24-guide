@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://hospitalday-api.bykosh.workers.dev; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>어르신 병원 일정 — 부모님 병원 가는 날 확인 (시제품)</title>
 <meta name="description" content="어르신과 자녀가 초대 코드로 연결되어 병원 진료 일정을 큰 글씨 카드로 확인하는 시니어 돌봄 프로토타입. 어르신이 '확인했어요'를 누르면 자녀 화면에 확인 완료가 표시됩니다.">
@@ -82,13 +82,14 @@
           <button type="button" class="btn-connect btn-child" id="connectChildBtn">자녀로 시작</button>
         </div>
       </form>
-      <p class="footnote">시제품(프로토타입)이라 서버 없이 이 브라우저 안에서만 저장·동작해요.<br>진단명·복약·처방 정보는 받지 않아요.</p>
+      <p class="footnote">시연용 「코드 채우기」는 서버 없이 이 브라우저 안에서만 동작해요.<br>실제 이용 시 일정은 연결된 어르신·자녀 기기끼리만 공유되고, 진단명·복약·처방 정보는 받지 않아요.</p>
     </section>
 
     <!-- 2. 어르신 화면 -->
     <section id="screen-senior" class="screen screen-senior" aria-labelledby="seniorHead" hidden>
       <h1 id="seniorHead" class="sr-only">어르신 화면 — 오늘과 내일 병원 일정</h1>
       <p id="seniorDate" class="senior-date"></p>
+      <p id="seniorMsg" class="form-msg" role="alert" hidden></p>
       <div id="seniorList" class="senior-list"></div>
       <div id="seniorEmpty" class="senior-empty" hidden>
         <p class="empty-big">오늘은 병원 일정이 없어요. 편히 쉬세요</p>
