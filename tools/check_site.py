@@ -30,10 +30,12 @@ GA_ID = "G-7GNNSLXB5Q"
 NOINDEX_DIRS = ("demo/", "pickle-room/")
 # 사이트맵에서 빼고 `noindex, follow`로 두는 웹게임 (2026-12-13, AdSense 「가치가 별로 없는 콘텐츠」 대응)
 # 메뉴·허브 카드로는 그대로 열리지만 검색 색인 대상은 아니다. 되돌릴 때는 tools/rebuild_sitemap.py의
-# GAME_NOINDEX_PAGES와 같이 고친다.
+# GAME_NOINDEX_PAGES와 같이 고친다. (2026-12-18 case-01 프로토타입 추가)
 NOINDEX_PAGES = {
     "night/index.html", "island/index.html", "island/en/index.html", "korea-life/index.html",
     "2126/index.html", "cvs/index.html", "terrasim/index.html", "lab/survive-12s/index.html",
+    # 2026-12-18: 1인용 레트로 사건파일 웹게임 1편 프로토타입 (팀 검수 전까지 noindex)
+    "case-01/index.html",
 }
 # 사이트맵에 넣지 않는 파일 (리디렉션·검증 파일)
 SKIP_PAGES = {"404.html", "juhyu/index.html", "study/index.html", "google6abca4ca311725f2.html"}
