@@ -70,7 +70,8 @@ PAGES = (
 # AdSense 「가치가 별로 없는 콘텐츠」 방어 — 화면은 메뉴·허브 카드로 그대로 열리지만
 # 검색 색인·사이트맵에서는 뺀다. 다시 색인하려면 여기와 GAME_NOINDEX_PAGES를 함께 고친다.
 GAME_NOINDEX_PAGES = ("/night/", "/island/", "/island/en/", "/korea-life/",
-                      "/2126/", "/cvs/", "/terrasim/", "/lab/survive-12s/")
+                      "/2126/", "/cvs/", "/terrasim/", "/lab/survive-12s/",
+                      "/case-01/")  # 2026-12-18 레트로 사건파일 프로토타입(noindex)
 
 
 def build():
