@@ -27,7 +27,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SITE = "https://bykosh.com"
 GA_ID = "G-7GNNSLXB5Q"
 # 사이트맵에 넣지 않는 디렉터리 (noindex·내부용)
-NOINDEX_DIRS = ("demo/", "pickle-room/")
+# senior-care/: 어르신-자녀 병원 일정 공유 앱 1차 프로토타입 (2026-12-18, feat/senior-care-proto 전용)
+NOINDEX_DIRS = ("demo/", "pickle-room/", "senior-care/")
 # 사이트맵에서 빼고 `noindex, follow`로 두는 웹게임 (2026-12-13, AdSense 「가치가 별로 없는 콘텐츠」 대응)
 # 메뉴·허브 카드로는 그대로 열리지만 검색 색인 대상은 아니다. 되돌릴 때는 tools/rebuild_sitemap.py의
 # GAME_NOINDEX_PAGES와 같이 고친다. (2026-12-18 case-01 검색 공개로 제외)

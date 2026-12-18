@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>어르신 병원 일정 — 부모님 병원 가는 날 확인 (시제품)</title>
+<meta name="description" content="어르신과 자녀가 초대 코드로 연결되어 병원 진료 일정을 큰 글씨 카드로 확인하는 시니어 돌봄 프로토타입. 어르신이 '확인했어요'를 누르면 자녀 화면에 확인 완료가 표시됩니다.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B4F9C">
+<meta name="color-scheme" content="light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="병원 일정">
+<link rel="canonical" href="https://bykosh.com/senior-care/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh.com">
+<meta property="og:title" content="어르신 병원 일정 — 시니어 돌봄 프로토타입">
+<meta property="og:description" content="부모님 병원 가는 날, 큰 글씨 카드로 확인하고 '확인했어요' 한 번으로 자녀에게 안심을 전합니다.">
+<meta property="og:url" content="https://bykosh.com/senior-care/">
+<meta property="og:locale" content="ko_KR">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span class="brand-name">어르신 병원 일정</span>
+        <span class="brand-tag">시제품</span>
+      </div>
+      <button type="button" id="reconnectBtn" class="link-btn" hidden>초대 코드 화면</button>
+    </div>
+    <nav class="mode-switch" id="modeSwitch" aria-label="화면 전환" hidden>
+      <button type="button" id="modeSeniorBtn" class="mode-btn" data-role="senior" aria-pressed="false">어르신 화면</button>
+      <button type="button" id="modeChildBtn" class="mode-btn" data-role="child" aria-pressed="false">자녀 화면</button>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- 1. 연결 / 모드 화면 -->
+    <section id="screen-connect" class="screen screen-connect" aria-labelledby="connectTitle">
+      <h1 id="connectTitle" class="h-connect">어르신과 자녀를<br>초대 코드로 연결해요</h1>
+      <p class="lead">로그인·회원가입 없이 8자리 코드 한 번이면 끝나요.</p>
+
+      <div class="code-card">
+        <div class="code-card-head">
+          <span class="code-label">초대 코드</span>
+          <span class="timer" id="timer">10:00</span>
+        </div>
+        <p class="invite-code" id="inviteCode" aria-label="초대 코드">---- ----</p>
+        <div class="timer-bar" aria-hidden="true"><span id="timerBar"></span></div>
+        <p class="code-status" id="codeStatus">10분 안에 입력해야 해요.</p>
+        <div class="code-card-actions">
+          <button type="button" class="btn-secondary" id="fillCodeBtn">시연용: 코드 채우기</button>
+          <button type="button" class="btn-ghost" id="newCodeBtn">새 코드 받기</button>
+        </div>
+      </div>
+
+      <form id="connectForm" class="connect-form" novalidate>
+        <label class="field-label" for="codeInput">초대 코드 입력</label>
+        <input id="codeInput" class="code-input" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="K7M2P9QX" aria-describedby="attemptsLeft connectMsg">
+        <p class="attempts" id="attemptsLeft">남은 입력 기회 5번</p>
+        <p class="form-msg" id="connectMsg" role="alert" hidden></p>
+        <div class="connect-actions">
+          <button type="button" class="btn-connect btn-senior" id="connectSeniorBtn">어르신으로 시작</button>
+          <button type="button" class="btn-connect btn-child" id="connectChildBtn">자녀로 시작</button>
+        </div>
+      </form>
+      <p class="footnote">시제품(프로토타입)이라 서버 없이 이 브라우저 안에서만 저장·동작해요.<br>진단명·복약·처방 정보는 받지 않아요.</p>
+    </section>
+
+    <!-- 2. 어르신 화면 -->
+    <section id="screen-senior" class="screen screen-senior" aria-labelledby="seniorHead" hidden>
+      <h1 id="seniorHead" class="sr-only">어르신 화면 — 오늘과 내일 병원 일정</h1>
+      <p id="seniorDate" class="senior-date"></p>
+      <div id="seniorList" class="senior-list"></div>
+      <div id="seniorEmpty" class="senior-empty" hidden>
+        <p class="empty-big">오늘·내일은<br>병원 가는 날이 아니에요</p>
+        <p class="empty-sub">자녀가 일정을 등록하면 이 화면에 크게 나타나요.</p>
+      </div>
+    </section>
+
+    <!-- 3. 자녀 화면 -->
+    <section id="screen-child" class="screen screen-child" aria-labelledby="childHead" hidden>
+      <h1 id="childHead" class="h-child">자녀 화면</h1>
+      <p class="lead">부모님께 보여 드릴 병원 일정을 등록하세요.</p>
+
+      <div class="privacy-note" role="note">
+        <span class="privacy-icon" aria-hidden="true">!</span>
+        <div class="privacy-text">
+          <strong>진단명·복약·처방 정보는 입력하지 마세요</strong>
+          <p>병원명·시간·준비물만 입력해요.</p>
+        </div>
+      </div>
+
+      <form id="scheduleForm" class="card form-card" novalidate>
+        <h2 class="form-title">병원 일정 등록</h2>
+
+        <div class="field">
+          <label for="fHospital">병원명 <span class="req">필수</span></label>
+          <input id="fHospital" name="hospital" type="text" maxlength="30" placeholder="예: 천안 순천향대학교병원" autocomplete="off" required>
+        </div>
+
+        <div class="field">
+          <label for="fDept">진료과 <span class="opt">선택</span></label>
+          <input id="fDept" name="dept" type="text" maxlength="20" placeholder="예: 내과" autocomplete="off">
+        </div>
+
+        <fieldset class="field field-date">
+          <legend>날짜</legend>
+          <div class="seg" id="dateSeg">
+            <button type="button" class="seg-btn is-on" data-datekind="today" aria-pressed="true">오늘</button>
+            <button type="button" class="seg-btn" data-datekind="tomorrow" aria-pressed="false">내일</button>
+            <button type="button" class="seg-btn" data-datekind="custom" aria-pressed="false">예정</button>
+          </div>
+          <input id="fDate" class="date-input" type="date" aria-label="예정 날짜 선택" hidden>
+        </fieldset>
+
+        <div class="field">
+          <label for="fTime">시간 <span class="req">필수</span></label>
+          <input id="fTime" name="time" type="time" value="09:30" required>
+        </div>
+
+        <div class="field">
+          <label for="fPrep">준비물 <span class="opt">한 줄</span></label>
+          <input id="fPrep" name="prep" type="text" maxlength="40" placeholder="예: 신분증 · 아침 금식" autocomplete="off">
+        </div>
+
+        <p class="form-msg" id="scheduleMsg" role="alert" hidden></p>
+        <button type="submit" class="btn-primary" id="addScheduleBtn">일정 등록하기</button>
+      </form>
+
+      <section class="list-wrap" aria-labelledby="listTitle">
+        <h2 id="listTitle" class="h-list">등록한 일정 <span class="count" id="scheduleCount">0</span></h2>
+        <div id="childList" class="child-list"></div>
+        <p id="childEmpty" class="child-empty">아직 등록한 일정이 없어요. 위에서 첫 일정을 등록해 보세요.</p>
+      </section>
+    </section>
+
+  </main>
+</div>
+<script src="./app.js"></script>
+</body>
+</html>
