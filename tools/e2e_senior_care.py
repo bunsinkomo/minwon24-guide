@@ -13,6 +13,7 @@ import socketserver
 import sys
 import threading
 import time
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -423,6 +424,62 @@ def main():
         ok(c_today.locator(".child-advice").count() == 0, "확인된 일정에는 미확인 안내 없음")
         ok(c_tmrw.locator(".child-advice").inner_text().strip() == "아직 확인 전이에요. 저녁에 한 번 전화해 보세요",
            "미확인 일정에는 전화 안내 카피 유지")
+
+        # 0.5.5-rc5: 지도 길찾기 링크 — 데모 모드에서도 병원명으로 카카오맵·네이버지도 열기
+        k_link = c_today.locator(".child-map-link.is-kakao")
+        n_link = c_today.locator(".child-map-link.is-naver")
+        q_today = quote("OO대학교병원", safe="-_.!~*'()")
+        q_tmrw = quote("행복한내과의원", safe="-_.!~*'()")
+        ok(k_link.count() == 1 and n_link.count() == 1, "자녀 카드 카카오맵·네이버지도 링크 표시(데모)")
+        ok(k_link.get_attribute("href") == "https://map.kakao.com/link/search/" + q_today,
+           f"카카오맵 https 링크 + 병원명 인코딩: {k_link.get_attribute('href')}")
+        ok(n_link.get_attribute("href") == "https://map.naver.com/p/search/" + q_today,
+           f"네이버지도 https 링크 + 병원명 인코딩: {n_link.get_attribute('href')}")
+        ok(k_link.get_attribute("target") == "_blank" and n_link.get_attribute("target") == "_blank", "지도 링크 새 창 열기")
+        ok((k_link.get_attribute("rel") or "") == "noopener noreferrer"
+           and (n_link.get_attribute("rel") or "") == "noopener noreferrer", "지도 링크 rel=noopener noreferrer")
+        ok("새 창" in (k_link.get_attribute("aria-label") or "") and "OO대학교병원" in (k_link.get_attribute("aria-label") or ""),
+           "지도 링크 접근성 이름에 병원명·새 창 안내")
+        kbox = k_link.bounding_box()
+        nbox = n_link.bounding_box()
+        ok(kbox and kbox["height"] >= 44 and nbox and nbox["height"] >= 44,
+           f"지도 링크 터치 타깃 44px 이상({kbox['height'] if kbox else None}/{nbox['height'] if nbox else None}px)")
+        ok(c_tmrw.locator(".child-map-link.is-kakao").get_attribute("href")
+           == "https://map.kakao.com/link/search/" + q_tmrw, "일정마다 그 병원명으로 링크 생성")
+        ok(c_today.evaluate("el => el.querySelector('.child-map').getAttribute('role') === 'group'"),
+           "지도 링크 묶음 role=group")
+
+        # 0.5.5-rc5: 데모 일정에 departedAt 이 있으면 「가는 중 · HH:MM」 우선 표시 + 확인 시각 보조 줄
+        now_dep = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        page.evaluate("""(iso) => {
+          const s = JSON.parse(localStorage.getItem('seniorCareProto.v1'));
+          s.schedules.forEach(x => { if (x.hospital === 'OO대학교병원') x.departedAt = iso; });
+          const raw = JSON.stringify(s);
+          localStorage.setItem('seniorCareProto.v1', raw);
+          window.dispatchEvent(new StorageEvent('storage', { key: 'seniorCareProto.v1', newValue: raw }));
+        }""", now_dep)
+        wait_until(lambda: c_today.locator(".child-status.is-departed").count() == 1, desc="데모 「가는 중」 배지")
+        ok(c_today.locator(".status-text").inner_text().strip() == "가는 중", "departedAt 있으면 「가는 중」 배지 우선")
+        dep_time = c_today.locator(".status-time").inner_text().strip()
+        ok(re.fullmatch(r"· 오늘 (오전|오후) \d{1,2}:\d{2}", dep_time) is not None, f"「가는 중」 시각 표기: {dep_time!r}")
+        ok(c_today.locator(".child-status.is-acked").count() == 0, "「가는 중」이 「확인 완료」보다 우선(데모)")
+        sub = c_today.locator(".child-status-sub").inner_text().strip()
+        ok(re.fullmatch(r"확인 완료 · 오늘 (오전|오후) \d{1,2}:\d{2} 확인", sub) is not None,
+           f"확인 시각 보조 줄 유지: {sub!r}")
+        ok(c_today.locator(".child-advice.is-departed").count() == 1
+           and "가시는 중" in c_today.locator(".child-advice").inner_text(), "「가는 중」 안내 문구(데모)")
+        ok(c_tmrw.locator(".child-status.is-acked").count() == 0 and c_tmrw.locator(".child-status.is-departed").count() == 0,
+           "departedAt 없는 다른 일정은 그대로 미확인 상태")
+        # 원래 상태(확인 완료만)로 되돌려 다음 단계에 영향 없게 한다
+        page.evaluate("""() => {
+          const s = JSON.parse(localStorage.getItem('seniorCareProto.v1'));
+          s.schedules.forEach(x => { delete x.departedAt; });
+          const raw = JSON.stringify(s);
+          localStorage.setItem('seniorCareProto.v1', raw);
+          window.dispatchEvent(new StorageEvent('storage', { key: 'seniorCareProto.v1', newValue: raw }));
+        }""")
+        wait_until(lambda: c_today.locator(".child-status.is-acked").count() == 1, desc="데모 확인 완료 배지 복귀")
+        ok(c_today.locator(".child-status-sub").count() == 0, "가는 중 해제 시 보조 줄 제거")
 
         # 자녀 화면에서 어르신 화면으로 → 초대 코드 이탈 확인 단계
         page.click("#modeSeniorBtn")

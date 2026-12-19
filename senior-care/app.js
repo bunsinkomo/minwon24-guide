@@ -5,6 +5,7 @@
  * - 데모 모드(isDemo / 시연용 「코드 채우기」·역할 빠른 전환, 또는 로컬 개발 호스트):
  *   API 호출 없이 기존 localStorage(`seniorCareProto.v1`) 기반 로컬 시뮬레이션으로 동작
  *   (연결: 같은 브라우저 탭 간 공유 · 화면 모드: sessionStorage로 탭마다 따로 · 계측: 로컬 버퍼 4종)
+ * - 0.5.5-rc5: 자녀 카드 상태 배지 「가는 중 · HH:MM」(departedAt 우선) · 카카오맵/네이버지도 길찾기 링크
  */
 (() => {
   'use strict';
@@ -196,7 +197,7 @@
   /* ── 실사용(API) 상태 ─────────────────────── */
 
   const api = { token: null, role: null, pairId: null, invite: null };
-  let liveSchedules = [];          // API 일정을 화면 모델({id,hospital,dept,date,time,prep,ackedAt})로 변환해 보관
+  let liveSchedules = [];          // API 일정을 화면 모델({id,hospital,dept,date,time,prep,ackedAt,departedAt})로 변환해 보관
   let liveAttemptsLeft = MAX_ATTEMPTS;
   let liveLockedUntil = 0;
   let liveInviteError = '';
@@ -274,6 +275,7 @@
     not_found: '요청한 정보를 찾을 수 없어요.',
     method_not_allowed: '허용되지 않는 요청이에요.',
     undo_window_expired: '5초가 지나서 되돌릴 수 없어요.',
+    not_today: '출발 표시는 병원 가는 당일에만 할 수 있어요.',
     server_error: '일시적인 오류가 났어요. 잠시 후 다시 시도해 주세요.',
     network_error: '서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.',
   };
@@ -355,7 +357,7 @@
     return data || { ok: true };
   }
 
-  // API 일정({visitAt ISO, department, acked, ackedAt}) → 화면 모델({date:'YYYY-MM-DD', time:'HH:MM', dept, ackedAt})
+  // API 일정({visitAt ISO, department, acked, ackedAt, departedAt}) → 화면 모델({date:'YYYY-MM-DD', time:'HH:MM', dept, ackedAt, departedAt})
   function apiToUiSchedule(s) {
     const d = new Date(s && s.visitAt ? s.visitAt : '');
     const valid = !isNaN(d.getTime());
@@ -368,6 +370,7 @@
       prep: s.prep || '',
       createdAt: s.createdAt || '',
       ackedAt: s.acked ? (s.ackedAt || s.createdAt || new Date().toISOString()) : null,
+      departedAt: s.departedAt || null,
     };
   }
 
@@ -1356,6 +1359,32 @@
 
   /* ── 자녀 화면 ───────────────────────────── */
 
+  // 병원명으로 카카오맵·네이버지도 검색/길찾기 열기 (API 키 불필요, https 링크 — 모바일은 각 지도 앱으로 이어짐)
+  function mapSearchUrl(kind, hospital) {
+    const q = encodeURIComponent(hospital);
+    return kind === 'kakao'
+      ? 'https://map.kakao.com/link/search/' + q
+      : 'https://map.naver.com/p/search/' + q;
+  }
+
+  function childMapLinks(hospital) {
+    const wrap = el('div', 'child-map');
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', '지도에서 길찾기');
+    [
+      ['kakao', '카카오맵', '카카오맵으로 ' + hospital + ' 길찾기'],
+      ['naver', '네이버지도', '네이버지도로 ' + hospital + ' 길찾기'],
+    ].forEach((item) => {
+      const a = el('a', 'child-map-link is-' + item[0], item[1]);
+      a.href = mapSearchUrl(item[0], hospital);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.setAttribute('aria-label', item[2] + ' (새 창)');
+      wrap.appendChild(a);
+    });
+    return wrap;
+  }
+
   function childCard(s) {
     const k = dateKind(s.date);
     const card = el('article', 'child-card');
@@ -1372,6 +1401,7 @@
     card.appendChild(top);
 
     card.appendChild(el('h3', 'child-hospital', s.hospital));
+    if (s.hospital) card.appendChild(childMapLinks(s.hospital));
     if (s.dept) card.appendChild(el('p', 'child-dept', s.dept));
     if (s.prep) {
       const prep = el('p', 'child-prep');
@@ -1380,16 +1410,25 @@
       card.appendChild(prep);
     }
 
-    const status = el('p', 'child-status ' + (s.ackedAt ? 'is-acked' : 'is-wait'));
+    // 상태 배지: 출발 표시(가는 중)를 확인 완료보다 우선 표시
+    const status = el('p', 'child-status ' + (s.departedAt ? 'is-departed' : s.ackedAt ? 'is-acked' : 'is-wait'));
     status.appendChild(el('span', 'status-dot'));
-    if (s.ackedAt) {
+    if (s.departedAt) {
+      status.appendChild(el('span', 'status-text', '가는 중'));
+      status.appendChild(el('span', 'status-time', '· ' + dayPrefix(s.departedAt) + formatClock(s.departedAt)));
+    } else if (s.ackedAt) {
       status.appendChild(el('span', 'status-text', '확인 완료'));
       status.appendChild(el('span', 'status-time', dayPrefix(s.ackedAt) + formatClock(s.ackedAt) + ' 확인'));
     } else {
       status.appendChild(el('span', 'status-text', '아직 확인 전'));
     }
     card.appendChild(status);
-    if (!s.ackedAt) {
+    if (s.departedAt && s.ackedAt) {
+      card.appendChild(el('p', 'child-status-sub', '확인 완료 · ' + dayPrefix(s.ackedAt) + formatClock(s.ackedAt) + ' 확인'));
+    }
+    if (s.departedAt) {
+      card.appendChild(el('p', 'child-advice is-departed', '지금 가시는 중이에요. 도착하셨는지 한 번 연락해 보세요'));
+    } else if (!s.ackedAt) {
       card.appendChild(el('p', 'child-advice', '아직 확인 전이에요. 저녁에 한 번 전화해 보세요'));
     }
     return card;
@@ -1545,6 +1584,7 @@
       prep: prep,
       createdAt: new Date().toISOString(),
       ackedAt: null,
+      departedAt: null,
     };
     shared.schedules.push(item);
     saveShared();

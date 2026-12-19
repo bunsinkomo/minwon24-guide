@@ -305,6 +305,66 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+def check_senior_care_departed(browser, port, widths):
+    """0.5.5-rc5: 「가는 중」 배지 + 카카오맵·네이버지도 링크가 있는 자녀 카드가 375·320px에서 넘치지 않는지 확인한다."""
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+
+    fails = []
+    app_js = open(os.path.join(ROOT, "senior-care", "app.js"), encoding="utf-8").read()
+    css = open(os.path.join(ROOT, "senior-care", "style.css"), encoding="utf-8").read()
+    for needle, label in (
+        ("departedAt", "app.js departedAt 매핑 누락"),
+        ("https://map.kakao.com/link/search/", "app.js 카카오맵 링크 누락"),
+        ("https://map.naver.com/p/search/", "app.js 네이버지도 링크 누락"),
+    ):
+        if needle not in app_js:
+            fails.append(f"senior-care/app.js: {label}")
+    if ".child-status.is-departed" not in css:
+        fails.append("senior-care/style.css: .child-status.is-departed 스타일 누락")
+    if fails:
+        return fails
+
+    today = _dt.datetime.now(ZoneInfo("Asia/Seoul")).strftime("%Y-%m-%d")
+    now_iso = _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+    for width in widths:
+        ctx = browser.new_context(viewport={"width": width, "height": 800})
+        page = ctx.new_page()
+        try:
+            url = f"http://127.0.0.1:{port}/senior-care/?demo=1"
+            page.goto(url, wait_until="load", timeout=25000)
+            page.evaluate("""({today, now}) => {
+              localStorage.setItem('seniorCareProto.v1', JSON.stringify({
+                invite: null,
+                schedules: [{
+                  id: 'sc-check', hospital: 'OO대학교병원', dept: '내과', date: today, time: '14:00',
+                  prep: '신분증 · 아침 금식', createdAt: now, ackedAt: now, departedAt: now,
+                }],
+              }));
+              sessionStorage.setItem('seniorCareProto.role.v1', 'child');
+            }""", {"today": today, "now": now_iso})
+            page.goto(url, wait_until="load", timeout=25000)
+            page.wait_for_timeout(300)
+            state = page.evaluate("""() => ({
+              departed: document.querySelectorAll('#childList .child-status.is-departed').length,
+              maps: document.querySelectorAll('#childList .child-map-link').length,
+              text: (document.querySelector('#childList .child-status')?.textContent || '').trim(),
+            })""")
+            if state["departed"] != 1:
+                fails.append(f"{width}px /senior-care/(가는 중 카드): 「가는 중」 배지 미표시 {state}")
+            if state["maps"] != 2:
+                fails.append(f"{width}px /senior-care/(가는 중 카드): 지도 링크 2종 미표시 {state}")
+            data = page.evaluate(OVERFLOW_JS)
+            if data["offenders"]:
+                fails.append(f"{width}px /senior-care/(가는 중 카드): 가로 오버플로 {data['offenders']}")
+            if data["scrollWidth"] > data["vw"] + 1:
+                fails.append(f"{width}px /senior-care/(가는 중 카드): scrollWidth {data['scrollWidth']} > {data['vw']}")
+        except Exception as e:  # noqa: BLE001
+            fails.append(f"{width}px /senior-care/(가는 중 카드): 검사 실패 {str(e)[:80]}")
+        ctx.close()
+    return fails
+
+
 def check_mobile(paths, widths=(375, 320)):
     # 워크스페이스에 받아 둔 chromium 공유 라이브러리가 있으면 먼저 찾게 한다.
     for up in (os.path.dirname(ROOT), os.path.dirname(os.path.dirname(ROOT))):
@@ -347,6 +407,8 @@ def check_mobile(paths, widths=(375, 320)):
                 if failed:
                     failures.append(f"{width}px {path}: 요청 실패 {failed[:2]}")
             ctx.close()
+        if any(p.rstrip("/") == "/senior-care" for p in paths):
+            failures.extend(check_senior_care_departed(browser, port, widths))
         browser.close()
     httpd.shutdown()
     problems["head"].extend(failures)

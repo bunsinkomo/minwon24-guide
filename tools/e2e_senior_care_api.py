@@ -24,7 +24,7 @@ import socketserver
 import sys
 import threading
 import time
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 from zoneinfo import ZoneInfo
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -324,12 +324,13 @@ class MockApi:
                 "prep": body.get("prep") or None,
                 "acked": False,
                 "ackedAt": None,
+                "departedAt": None,
                 "createdAt": utc_now_iso(),
             }
             pair["schedules"].append(sched)
             return self._json(route, 201, {"ok": True, "schedule": sched})
 
-        m = re.match(r"^/api/schedules/([^/]+)(/ack)?$", path)
+        m = re.match(r"^/api/schedules/([^/]+)(/ack|/depart)?$", path)
         if m and method == "DELETE" and not m.group(2):
             token = self._token(request)
             if token not in self.tokens:
@@ -344,7 +345,7 @@ class MockApi:
                 return self._error(route, 404, "not_found", "일정을 찾을 수 없어요.")
             return self._json(route, 200, {"ok": True, "deletedId": m.group(1)})
 
-        if m and m.group(2) and method == "POST":
+        if m and m.group(2) == "/ack" and method == "POST":
             token = self._token(request)
             if token not in self.tokens:
                 return self._error(route, 401, "unauthorized", "다시 연결해 주세요.")
@@ -372,7 +373,34 @@ class MockApi:
                     sched["ackedAt"] = None
             return self._json(route, 200, {"ok": True, "schedule": dict(sched)})
 
-        # POST /api/pair/unpair
+        # /api/schedules/:id/depart — 0.5.5-rc5 계약(어르신 전용 · KST 당일 · 멱등 · 5초 Undo)
+        if m and m.group(2) == "/depart" and method in ("POST", "DELETE"):
+            token = self._token(request)
+            if token not in self.tokens:
+                return self._error(route, 401, "unauthorized", "다시 연결해 주세요.")
+            info = self.tokens[token]
+            if info["role"] != "senior":
+                return self._error(route, 403, "forbidden", "출발 표시는 어르신 토큰으로만 할 수 있어요.")
+            pair = self.pairs[info["pairId"]]
+            sched = next((s for s in pair["schedules"] if s["id"] == m.group(1)), None)
+            if not sched:
+                return self._error(route, 404, "not_found", "일정을 찾을 수 없어요.")
+            if method == "DELETE":
+                if not sched.get("departedAt"):
+                    return self._json(route, 200, {"ok": True, "schedule": dict(sched)})
+                dt = datetime.datetime.fromisoformat(sched["departedAt"].replace("Z", "+00:00"))
+                if (datetime.datetime.now(datetime.timezone.utc) - dt).total_seconds() > 5:
+                    return self._error(route, 409, "undo_window_expired", "5초가 지나서 되돌릴 수 없어요.")
+                sched["departedAt"] = None
+                return self._json(route, 200, {"ok": True, "schedule": dict(sched)})
+            if sched.get("departedAt"):
+                return self._json(route, 200, {"ok": True, "schedule": dict(sched)})
+            visit = datetime.datetime.fromisoformat(sched["visitAt"].replace("Z", "+00:00")).astimezone(KST)
+            now_kst = datetime.datetime.now(KST)
+            if visit.date() != now_kst.date():
+                return self._error(route, 409, "not_today", "출발 표시는 병원 가는 당일에만 할 수 있어요.")
+            sched["departedAt"] = utc_now_iso()
+            return self._json(route, 200, {"ok": True, "schedule": dict(sched)})
         if path == "/api/pair/unpair" and method == "POST":
             token = self._token(request)
             if token not in self.tokens:
@@ -608,6 +636,52 @@ def main():
         ok(re.fullmatch(r"오늘 (오전|오후) \d{1,2}:\d{2} 확인", ccard.locator(".status-time").inner_text().strip()) is not None,
            "자녀 카드 확인 시각 표기")
         ok(ccard.locator(".child-advice").count() == 0, "확인 완료 시 미확인 안내 제거")
+
+        # 0.5.5-rc5: 카카오맵·네이버지도 길찾기 링크 (API 키 불필요, 새 창 noopener noreferrer)
+        kakao_a = ccard.locator(".child-map-link.is-kakao")
+        naver_a = ccard.locator(".child-map-link.is-naver")
+        ok(kakao_a.count() == 1 and naver_a.count() == 1, "자녀 카드에 카카오맵·네이버지도 링크 2종")
+        q_hosp = quote("OO대학교병원", safe="-_.!~*'()")
+        ok(kakao_a.get_attribute("href") == "https://map.kakao.com/link/search/" + q_hosp,
+           f"카카오맵 링크(병원명 URL 인코딩): {kakao_a.get_attribute('href')}")
+        ok(naver_a.get_attribute("href") == "https://map.naver.com/p/search/" + q_hosp,
+           f"네이버지도 링크(병원명 URL 인코딩): {naver_a.get_attribute('href')}")
+        ok(kakao_a.get_attribute("target") == "_blank" and naver_a.get_attribute("target") == "_blank",
+           "지도 링크 새 창(target=_blank)")
+        ok("noopener" in (kakao_a.get_attribute("rel") or "") and "noreferrer" in (kakao_a.get_attribute("rel") or ""),
+           "지도 링크 rel=\"noopener noreferrer\"")
+        ok(kakao_a.inner_text().strip() == "카카오맵" and naver_a.inner_text().strip() == "네이버지도",
+           "지도 링크 문구 카카오맵·네이버지도")
+        kbox = kakao_a.bounding_box()
+        ok(kbox and kbox["height"] >= 44, f"지도 링크 터치 타깃 44px 이상({kbox['height'] if kbox else None}px)")
+
+        # 0.5.5-rc5: 서버 GET 응답의 departedAt → 「가는 중 · HH:MM」 우선 표시 + 확인 시각 보조 줄 (3~5초 폴링 자동 반영)
+        srv_sched = next(s for s in mock.pairs["pair-1"]["schedules"] if s["id"] == sched_id)
+        ok(srv_sched.get("departedAt") is None, "등록 직후 서버 일정 departedAt null")
+        srv_sched["departedAt"] = utc_now_iso()
+        wait_until(lambda: page_a.locator("#childList .child-card").filter(has_text="OO대학교병원")
+                   .locator(".child-status.is-departed").count() == 1, timeout=6500,
+                   desc="폴링으로 자녀 카드 「가는 중」 배지 반영")
+        ccard = page_a.locator("#childList .child-card").filter(has_text="OO대학교병원")
+        ok(ccard.locator(".status-text").inner_text().strip() == "가는 중", "departedAt 있으면 상태 배지 「가는 중」 우선")
+        dep_time = ccard.locator(".status-time").inner_text().strip()
+        ok(re.fullmatch(r"· 오늘 (오전|오후) \d{1,2}:\d{2}", dep_time) is not None,
+           f"「가는 중」 옆 시각 표기 '· 오늘 오후 h:mm': {dep_time!r}")
+        ok(ccard.locator(".child-status.is-acked").count() == 0, "「가는 중」이 「확인 완료」보다 우선")
+        sub = ccard.locator(".child-status-sub").inner_text().strip()
+        ok(re.fullmatch(r"확인 완료 · 오늘 (오전|오후) \d{1,2}:\d{2} 확인", sub) is not None,
+           f"확인 시각은 보조 줄 「확인 완료 · … 확인」: {sub!r}")
+        ok(ccard.locator(".child-advice.is-departed").count() == 1
+           and "가시는 중" in ccard.locator(".child-advice").inner_text(), "「가는 중」 안내 문구")
+        ok(page_a.evaluate("() => [...document.querySelectorAll('#childList .child-map-link')].every(a => a.offsetWidth > 0 && a.offsetHeight >= 44)"),
+           "지도 링크 표시·터치 타깃 유지")
+        # departedAt 이 사라지면 기존 「확인 완료」 배지로 돌아간다
+        srv_sched["departedAt"] = None
+        wait_until(lambda: page_a.locator("#childList .child-card").filter(has_text="OO대학교병원")
+                   .locator(".child-status.is-acked").count() == 1, timeout=6500,
+                   desc="departedAt 제거 → 확인 완료 배지 복귀")
+        ok(page_a.locator("#childList .child-card").filter(has_text="OO대학교병원")
+           .locator(".child-status-sub").count() == 0, "가는 중이 아니면 보조 줄 없음")
 
         # 자녀(A) 일정 삭제 → DELETE /api/schedules/:id
         ccard.locator(".del-btn").click()

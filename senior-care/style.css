@@ -318,6 +318,15 @@ main{max-width:480px;margin:0 auto;padding:18px 14px calc(40px + env(safe-area-i
 }
 .child-hospital{margin:10px 0 0;font-size:21px;font-weight:900;line-height:1.3;letter-spacing:-.01em;}
 .child-dept{margin:2px 0 0;font-size:15px;font-weight:700;color:var(--muted);}
+.child-map{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0;}
+.child-map-link{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;
+  border:1px solid var(--line-strong);border-radius:12px;background:#fff;
+  color:var(--blue-dark);font-size:14px;font-weight:800;text-decoration:none;
+}
+.child-map-link.is-kakao{border-color:#F1D06B;background:#FFF7D6;color:#5A4300;}
+.child-map-link.is-naver{border-color:#8CCB9A;background:#EAF9EC;color:#0B5D2A;}
+.child-map-link:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
 .child-prep{margin:8px 0 0;font-size:15px;font-weight:700;color:var(--ink-2);line-height:1.45;}
 .prep-chip{
   display:inline-block;margin-right:6px;padding:1px 8px;border-radius:8px;
@@ -329,7 +338,9 @@ main{max-width:480px;margin:0 auto;padding:18px 14px calc(40px + env(safe-area-i
   font-size:16px;font-weight:900;
 }
 .child-status.is-acked{background:var(--green-soft);color:var(--green);}
+.child-status.is-departed{background:var(--blue-soft);color:var(--blue-dark);}
 .child-status.is-wait{background:#F0EEE8;color:#4E5867;}
+.child-status-sub{margin:6px 0 0 4px;font-size:13px;font-weight:700;color:var(--muted);}
 .status-dot{
   flex:none;width:12px;height:12px;border-radius:50%;background:currentColor;
 }
@@ -340,6 +351,7 @@ main{max-width:480px;margin:0 auto;padding:18px 14px calc(40px + env(safe-area-i
   background:var(--blue-soft);color:var(--blue-dark);
   font-size:14px;font-weight:700;line-height:1.45;
 }
+.child-advice.is-departed{background:var(--green-soft);color:var(--green);}
 .child-empty{margin:4px 0 0;padding:22px 14px;text-align:center;color:var(--muted);font-size:15px;font-weight:600;background:var(--surface);border:2px dashed var(--line);border-radius:16px;}
 
 @media (max-width:359px){
