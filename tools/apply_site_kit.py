@@ -39,7 +39,7 @@ CARDS = {
     "roi": ("생활도구", "라이프 ROI 계산기", "실질 시급·자취 정산·시간과 돈 비교", "/life-roi/"),
     "refund": ("세금 환급", "월세·3.3% 환급 계산기", "월세 세액공제 17%와 5월 종소세 환급", "/refund-calculator/"),
     "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
-    "minwon": ("민원24", "무인민원발급기 위치 안내", "충남·경기 34개 시군 설치장소와 운영시간", "/minwon24/"),
+    "minwon": ("민원24", "무인민원발급기 위치 안내", "충남·경기 36개 시군 설치장소와 운영시간", "/minwon24/"),
     "ai-office": ("AI 오피스", "AI 오피스 구축 키트", "10쪽 무료 미리보기 · AI 비서 3명 팀 만드는 75쪽", "/ai-office/"),
     "sheet": ("유료 템플릿", "2027 급여·주휴수당 정산 시트", "6,900원 · 결근·교대·야간까지 한 파일로 한 달 정산", "https://www.latpeed.com/products/mdcw2"),
     "guides": ("가이드", "bykosh 가이드 모음", "주휴수당 조건·밤길 공략·무인도 생존", "/guides/"),
@@ -56,7 +56,7 @@ CARDS_EN = {
     "roi": ("Tools", "Life ROI calculator", "Real hourly wage, flat costs and time vs money", "/life-roi/"),
     "refund": ("Refunds", "Rent tax credit & 3.3% refund", "Rent credit 17% and May income tax refund", "/refund-calculator/"),
     "deals": ("Living", "20 winter picks for a first flat", "First-month budget and power-bill examples", "/deals/"),
-    "minwon": ("Minwon24", "24h self-service kiosk map", "Kiosk locations and hours across 34 cities", "/minwon24/"),
+    "minwon": ("Minwon24", "24h self-service kiosk map", "Kiosk locations and hours across 36 cities", "/minwon24/"),
     "ai-office": ("AI office", "AI office build kit", "Free 10-page preview · 75-page guide to a 3-assistant team", "/ai-office/"),
     "sheet": ("Template", "2027 shift pay & holiday sheet", "6,900 KRW · shifts, absences and night pay in one file", "https://www.latpeed.com/products/mdcw2"),
     "guides": ("Guides", "bykosh guide collection", "Weekly holiday pay, night walk and island survival", "/guides/"),
@@ -70,7 +70,7 @@ CARDS_JA = {
     "roi": ("ツール", "ライフROI計算機", "実質時給・一人暮らし精算・時間とお金の比較", "/life-roi/"),
     "refund": ("税金還付", "家賃・3.3%還付計算機", "家賃税額控除17%と5月の所得税還付", "/refund-calculator/"),
     "deals": ("暮らし", "一人暮らし冬の必需品20選", "初月予算表と電気代の例まで", "/deals/"),
-    "minwon": ("ミョンウォン24", "無人証明発給機の案内", "忠南・京畿34市郡の設置場所と運営時間", "/minwon24/"),
+    "minwon": ("ミョンウォン24", "無人証明発給機の案内", "忠南・京畿36市郡の設置場所と運営時間", "/minwon24/"),
     "ai-office": ("AIオフィス", "AIオフィス構築キット", "10ページ無料プレビュー・AI秘書3人チームの75ページ", "/ai-office/"),
     "sheet": ("有料テンプレート", "2027年 給与・週休手当シート", "6,900ウォン・欠勤・交代・夜勤まで1ファイルで月次精算", "https://www.latpeed.com/products/mdcw2"),
     "guides": ("ガイド", "bykosh ガイド集", "週休手当の条件・夜道攻略・無人島サバイバル", "/guides/"),
@@ -81,7 +81,7 @@ SPONSORED = {"sheet"}
 GO = {"sheet": {"ko": "시트 보기 →", "en": "See the sheet →", "ja": "シートを見る →"}}
 UTM_SOURCE = "bykosh"
 
-# 민원24 지역 35곳 (충남 15 · 경기 20) — 접힌 목록으로 모든 지역 링크를 유지한다
+# 민원24 지역 36곳 (충남 15 · 경기 21) — 접힌 목록으로 모든 지역 링크를 유지한다
 REGIONS = [
     ("충남", [("asan", "아산시"), ("cheonan", "천안시"), ("seosan", "서산시"), ("dangjin", "당진시"),
               ("gongju", "공주시"), ("boryeong", "보령시"), ("nonsan", "논산시"), ("hongseong", "홍성군"),
@@ -91,7 +91,8 @@ REGIONS = [
               ("suwon", "수원시"), ("yongin", "용인시"), ("siheung", "시흥시"), ("gimpo", "김포시"),
               ("bucheon", "부천시"), ("anyang", "안양시"), ("seongnam", "성남시"), ("paju", "파주시"),
               ("uijeongbu", "의정부시"), ("gwangmyeong", "광명시"), ("gunpo", "군포시"), ("uiwang", "의왕시"),
-              ("hanam", "하남시"), ("gwacheon", "과천시"), ("guri", "구리시"), ("namyangju", "남양주시")]),
+              ("hanam", "하남시"), ("gwacheon", "과천시"), ("guri", "구리시"), ("namyangju", "남양주시"),
+              ("yangju", "양주시")]),
 ]
 REGION_SLUGS = [slug for _, items in REGIONS for slug, _ in items]
 
@@ -165,9 +166,9 @@ def rel(keys, lang="ko", dark=False, heading=None, medium="rel", on_dark=False):
 
 
 def cities(current_slug=None):
-    out = ['<!-- BK-CITIES:START — 민원24 지역 35곳 전체 목록(접힘). tools/apply_site_kit.py 로 재적용 -->',
+    out = ['<!-- BK-CITIES:START — 민원24 지역 36곳 전체 목록(접힘). tools/apply_site_kit.py 로 재적용 -->',
            '<details class="bk-cities">',
-           '  <summary>무인민원발급기 안내 지역 35곳 전체 보기</summary>']
+           '  <summary>무인민원발급기 안내 지역 36곳 전체 보기</summary>']
     for group, items in REGIONS:
         out.append(f'  <div class="bk-city-group"><b>{group}</b><ul>')
         for slug, name in items:
@@ -275,7 +276,7 @@ def commit(path, html):
 
 
 def apply_region_pages():
-    """민원24 시군 35곳 + 허브: 35개 지역 네비 → 공통 슬림 네비, 하단에 지역 전체 목록·연관 카드."""
+    """민원24 시군 36곳 + 허브: 36개 지역 네비 → 공통 슬림 네비, 하단에 지역 전체 목록·연관 카드."""
     # 검색 유입이 가장 많은 페이지군 — 도구 → 자체 상품(ai-office) → 유료 시트(래피드) 순으로 깐다.
     cards = ["calc", "roi", "ai-office", "sheet"]
     for slug in REGION_SLUGS:

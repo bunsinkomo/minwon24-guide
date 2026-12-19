@@ -337,7 +337,7 @@ html { scroll-padding-top: calc(var(--bk-bar-h) + 6px); }
 .bk-rel--darkpage .bk-rel-h { color: #eaf0ff; }
 .bk-rel--darkpage .bk-rel-h::after { background: rgba(255, 255, 255, .18); }
 
-/* 지역 페이지: 34개 시군 전체 목록(접힘) */
+/* 지역 페이지: 36개 시군 전체 목록(접힘) */
 .bk-cities {
   background: var(--bk-surface);
   border: 1px solid var(--bk-line);

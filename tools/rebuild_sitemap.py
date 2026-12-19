@@ -27,17 +27,30 @@ LASTMOD_BY_PATH = {
     "/juhyu-calculator/": "2026-12-18",
     "/case-01/": "2026-12-18",
     "/senior-care-privacy/": "2026-12-18",
+    # 2026-12-19: 양주시 17단계 신설 + 36개 지역 동기화(허브·소개·문의·방침·야간 가이드·가이드)
+    "/yangju/": "2026-12-19",
+    "/minwon24/": "2026-12-19",
+    "/about/": "2026-12-19",
+    "/contact/": "2026-12-19",
+    "/privacy.html": "2026-12-19",
+    "/guides/": "2026-12-19",
+    "/guides/minwon24-night-guide.html": "2026-12-19",
 }
 
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
     "yesan", "gyeryong", "buyeo", "taean", "geumsan", "seocheon", "cheongyang",
-    # 경기 20
+    # 경기 21
     "pyeongtaek", "anseong", "osan", "hwaseong", "suwon", "yongin", "siheung", "gimpo",
     "bucheon", "anyang", "seongnam", "paju", "uijeongbu", "gwangmyeong", "gunpo",
-    "uiwang", "hanam", "gwacheon", "guri", "namyangju",
+    "uiwang", "hanam", "gwacheon", "guri", "namyangju", "yangju",
 ]
+
+# 2026-12-19: 36개 지역 전환으로 모든 시군 페이지의 og:image:alt·지역 목록을 갱신해
+# 시군 페이지 36곳 모두 그날 날짜로 올린다(기존 12/15 날짜가 남지 않게).
+for _c in CITIES:
+    LASTMOD_BY_PATH.setdefault(f"/{_c}/", "2026-12-19")
 
 # (경로, priority, changefreq) — 정보·도구·가이드 먼저, 게임·실험은 뒤
 PAGES = (
