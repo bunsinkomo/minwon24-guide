@@ -94,9 +94,15 @@ body{
 .chip{border:0;background:var(--brand-soft);color:var(--brand-d);font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;transition:.15s}
 .chip:hover{background:#E0E3FF}
 .chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.btn-calc{width:100%;margin-top:4px;border:0;border-radius:16px;background:var(--brand);color:#fff;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;padding:16px;cursor:pointer;transition:.15s;box-shadow:0 6px 16px rgba(67,56,202,.26);min-height:52px}
+.btnrow{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.btn-calc{width:100%;margin-top:0;border:0;border-radius:16px;background:var(--brand);color:#fff;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;padding:16px;cursor:pointer;transition:.15s;box-shadow:0 6px 16px rgba(67,56,202,.26);min-height:52px}
+.btnrow .btn-calc{flex:1;min-width:0;width:auto}
 .btn-calc:hover{background:var(--brand-d)}
 .btn-calc:active{transform:translateY(1px)}
+.btn-reset{flex:none;border:1.5px solid #D5DAE3;border-radius:16px;background:#fff;color:var(--ink2);font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;padding:0 16px;min-height:52px;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn-reset:hover{border-color:var(--brand);color:var(--brand-d)}
+.btn-reset:active{transform:translateY(1px)}
+.btn-calc:focus-visible,.btn-reset:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
 .modepanel[hidden]{display:none}
 
@@ -249,6 +255,9 @@ footer a{color:var(--brand-d)}
   .card{padding:18px 15px}
   .rowline.total{margin:0 -15px;padding:13px 15px}
   .receipt{padding:20px 16px 16px}
+  .tblwrap table{font-size:12.5px}
+  .tblwrap th,.tblwrap td{padding:9px 10px}
+  .tblwrap th.num,.tblwrap td.num{white-space:normal}
 }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
@@ -284,7 +293,7 @@ footer a{color:var(--brand-d)}
     <p class="eyebrow">2026년 기준 · 퇴직금 &amp; 미사용 연차수당 · 퇴직소득세 추정</p>
     <h1>퇴직금,<br>평균임금과 근속일수로 얼마일까</h1>
     <p>입사일·퇴사일과 최근 3개월 급여만 넣으면 <b>1일 평균임금</b>, <b>예상 퇴직금</b>, <b>퇴직소득세</b>를 바로 계산합니다. 1년 미만·주 15시간 미만은 퇴직금이 발생하지 않는지 먼저 걸러내고, 통상임금이 평균임금보다 크면 법대로 큰 금액을 적용합니다. 탭을 바꾸면 <b>미사용 연차수당</b>도 같은 화면에서 계산합니다.</p>
-    <p class="hero-note"><b>기준 안내.</b> 근로자퇴직급여 보장법·근로기준법 제2조·시행령 제2조, 소득세법 제48조·제55조 기준입니다. 최근 3개월 총일수는 퇴사일에 맞춰 자동 계산(89~92일)되고, 퇴직소득세는 근속연수공제·환산급여·환산급여공제를 적용한 추정치입니다. 육아휴직·수습 3개월 등 평균임금 제외 기간과 비과세·부양가족은 반영하지 않았습니다.</p>
+    <p class="hero-note"><b>기준 안내.</b> 근로자퇴직급여 보장법·근로기준법 제2조·시행령 제2조, 소득세법 제48조·제55조 기준입니다. 최근 3개월 총일수는 퇴사일에 맞춰 자동 계산(89~92일)되고, 퇴직소득세는 근속연수공제·환산급여·환산급여공제를 적용한 추정치이며 부양가족 공제는 없습니다. <b>매월 정액으로 받는 비과세 식대(20만 원 등)도 세전 급여에 포함해 넣으세요.</b> 육아휴직·수습 3개월 등 평균임금 제외 기간은 반영하지 않았습니다.</p>
     <div class="chips">
       <span>1일 평균임금 = 최근 3개월 임금 ÷ 총일수</span>
       <span>상여금·연차수당 × 3/12</span>
@@ -322,7 +331,7 @@ footer a{color:var(--brand-d)}
 
         <div class="field">
           <label class="label" for="weekHours">1주 소정근로시간 <span class="opt">4주 평균</span></label>
-          <div class="inputbox"><input id="weekHours" type="text" inputmode="decimal" value="40" autocomplete="off" aria-describedby="weekHint"><span class="unit">시간</span></div>
+          <div class="inputbox"><input id="weekHours" type="text" inputmode="decimal" value="40" maxlength="6" autocomplete="off" aria-describedby="weekHint"><span class="unit">시간</span></div>
           <div class="chips-fill">
             <button type="button" class="chip" data-week="15">15시간</button>
             <button type="button" class="chip" data-week="20">20시간</button>
@@ -334,31 +343,31 @@ footer a{color:var(--brand-d)}
 
         <div class="field">
           <label class="label" for="pay3m">최근 3개월 세전 급여 합계</label>
-          <div class="inputbox"><input id="pay3m" type="text" inputmode="numeric" value="9,000,000" autocomplete="off" aria-describedby="payHint"><span class="unit">원</span></div>
+          <div class="inputbox"><input id="pay3m" type="text" inputmode="numeric" value="9,000,000" maxlength="15" autocomplete="off" aria-describedby="payHint"><span class="unit">원</span></div>
           <div class="chips-fill">
             <button type="button" class="chip" data-pay="6000000">월 200만×3</button>
             <button type="button" class="chip" data-pay="7500000">월 250만×3</button>
             <button type="button" class="chip" data-pay="9000000">월 300만×3</button>
             <button type="button" class="chip" data-pay="10500000">월 350만×3</button>
           </div>
-          <p class="hint" id="payHint">퇴사일 이전 3개월 동안 지급된 임금 총액(기본급·수당·연장수당 등, 세전)입니다. 상여금·연차수당은 아래에 따로 넣습니다.</p>
+          <p class="hint" id="payHint">퇴사일 이전 3개월 동안 지급된 임금 총액(기본급·수당·연장수당 등, 세전)입니다. <b>매월 정액·정기적으로 받는 비과세 식대(월 20만 원 등)는 비과세라서 빼지 말고 그대로 포함하세요.</b> 과세 여부와 관계없이 임금총액에 포함됩니다. 상여금·연차수당은 아래에 따로 넣습니다.</p>
         </div>
 
         <div class="row">
           <div class="field">
             <label class="label" for="bonusYear">연간 상여금 총액</label>
-            <div class="inputbox"><input id="bonusYear" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+            <div class="inputbox"><input id="bonusYear" type="text" inputmode="numeric" value="0" maxlength="15" autocomplete="off"><span class="unit">원</span></div>
           </div>
           <div class="field">
             <label class="label" for="annualAllowYear">연간 연차수당 총액</label>
-            <div class="inputbox"><input id="annualAllowYear" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+            <div class="inputbox"><input id="annualAllowYear" type="text" inputmode="numeric" value="0" maxlength="15" autocomplete="off"><span class="unit">원</span></div>
           </div>
         </div>
-        <p class="hint" style="margin-top:-8px;margin-bottom:16px">최근 1년 동안 받은 상여금·퇴직 전에 이미 발생한 연차수당은 <b>3/12</b>만 평균임금에 넣습니다(근로기준법 시행령 제2조). 퇴직으로 비로소 생긴 연차수당은 넣지 않습니다.</p>
+        <p class="hint" style="margin-top:-8px;margin-bottom:16px">최근 1년 동안 받은 상여금·퇴직 전에 이미 발생한 연차수당은 <b>3/12</b>만 평균임금에 넣습니다(고용노동부 예규 제96호·행정해석). 퇴직으로 비로소 생긴 연차수당은 넣지 않습니다.</p>
 
         <div class="field">
           <label class="label" for="days3m">최근 3개월 총일수 <span class="opt">퇴사일로 자동 계산</span></label>
-          <div class="inputbox"><input id="days3m" type="text" inputmode="numeric" value="91" autocomplete="off" aria-describedby="daysHint"><span class="unit">일</span></div>
+          <div class="inputbox"><input id="days3m" type="text" inputmode="numeric" value="91" maxlength="2" autocomplete="off" aria-describedby="daysHint"><span class="unit">일</span></div>
           <div class="chips-fill">
             <button type="button" class="chip" data-days="89">89일</button>
             <button type="button" class="chip" data-days="90">90일</button>
@@ -370,7 +379,7 @@ footer a{color:var(--brand-d)}
 
         <div class="field">
           <label class="label" for="ordinaryDay">1일 통상임금 <span class="opt">선택 · 평균임금과 비교</span></label>
-          <div class="inputbox"><input id="ordinaryDay" type="text" inputmode="numeric" value="114,833" autocomplete="off" aria-describedby="ordHint"><span class="unit">원</span></div>
+          <div class="inputbox"><input id="ordinaryDay" type="text" inputmode="numeric" value="114,833" maxlength="15" autocomplete="off" aria-describedby="ordHint"><span class="unit">원</span></div>
           <div class="chips-fill">
             <button type="button" class="chip" data-ord="82560">최저임금 8시간 82,560원</button>
             <button type="button" class="chip" data-ord="114833">월 300만(209시간) 114,833원</button>
@@ -379,7 +388,10 @@ footer a{color:var(--brand-d)}
           <p class="hint" id="ordHint">시급 × 1일 소정근로시간, 또는 월 통상임금 ÷ 209시간 × 8시간. 이 값이 1일 평균임금보다 크면 법에 따라 통상임금을 평균임금으로 씁니다(근로기준법 제2조 제2항).</p>
         </div>
 
-        <button class="btn-calc" type="button" id="calcSevBtn">퇴직금 계산하기</button>
+        <div class="btnrow">
+          <button class="btn-calc" type="button" id="calcSevBtn">퇴직금 계산하기</button>
+          <button class="btn-reset" type="button" id="resetSevBtn">초기화</button>
+        </div>
         <p class="calc-note">퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365) · 화면 안에서만 계산하고 아무것도 저장하지 않습니다</p>
       </div>
 
@@ -392,7 +404,7 @@ footer a{color:var(--brand-d)}
           <div><span class="k">1일 평균임금</span><span class="v" id="gridSevAvg">114,833원</span></div>
           <div><span class="k">예상 퇴직소득세</span><span class="v" id="gridSevTax">185,299원</span></div>
           <div><span class="k">세전 퇴직금</span><span class="v" id="gridSevGross">13,685,577원</span></div>
-          <div><span class="k">세후 예상 수령액</span><span class="v good" id="gridSevNet">13,500,278원</span></div>
+          <div><span class="k">세후 예상 수령액(퇴직소득세 차감)</span><span class="v good" id="gridSevNet">13,500,278원</span></div>
         </div>
         <div class="warnbox" id="sevWarn"></div>
       </div>
@@ -424,9 +436,9 @@ footer a{color:var(--brand-d)}
           <div class="rowline"><span class="k">퇴직소득 과세표준</span><span class="v num" id="tBase">8,422,692원</span></div>
           <div class="rowline"><span class="k">퇴직소득 산출세액</span><span class="v num" id="tTax">168,454원</span></div>
           <div class="rowline"><span class="k">지방소득세(10%)</span><span class="v num" id="tLocal">16,845원</span></div>
-          <div class="rowline total"><span class="k">세후 예상 수령액</span><span class="v num" id="tNet">13,500,278원</span></div>
+          <div class="rowline total"><span class="k">세후 예상 수령액(퇴직소득세만 차감)</span><span class="v num" id="tNet">13,500,278원</span></div>
         </div>
-        <p class="note-sm" id="taxNote">2020년 이후 퇴직분은 퇴직금에서 근속연수공제를 뺀 금액을 근속연수로 나눠 12를 곱한 환산급여에서 환산급여공제를 빼고, 기본세율(6~45%)을 매긴 환산산출세액을 12로 나눈 뒤 근속연수를 곱합니다. 근속연수는 1년 미만 끝수를 1년으로 올립니다(소득세법 제48조·제55조).</p>
+        <p class="note-sm" id="taxNote">2020년 이후 퇴직분은 퇴직금에서 근속연수공제를 뺀 금액을 근속연수로 나눠 12를 곱한 환산급여에서 환산급여공제를 빼고, 기본세율(6~45%)을 매긴 환산산출세액을 12로 나눈 뒤 근속연수를 곱합니다. 근속연수는 1년 미만 끝수를 1년으로 올립니다(소득세법 제48조·제55조). 퇴직소득세에는 부양가족 공제(기본공제 등)가 없고, ‘세후 예상 수령액’은 퇴직소득세와 지방소득세만 뺀 금액으로 그 밖의 공제·정산액은 반영하지 않습니다.</p>
       </div>
     </div>
 
@@ -489,13 +501,16 @@ footer a{color:var(--brand-d)}
           </div>
         </div>
 
-        <button class="btn-calc" type="button" id="calcAnnBtn">연차수당 계산하기</button>
-        <p class="calc-note">미사용 연차수당 = 1일 통상임금 × 미사용 일수 · 화면 안에서만 계산하고 아무것도 저장하지 않습니다</p>
+        <div class="btnrow">
+          <button class="btn-calc" type="button" id="calcAnnBtn">연차수당 계산하기</button>
+          <button class="btn-reset" type="button" id="resetAnnBtn">초기화</button>
+        </div>
+        <p class="calc-note">미사용 연차수당(세전) = 1일 통상임금 × 미사용 일수 · 화면 안에서만 계산하고 아무것도 저장하지 않습니다</p>
       </div>
 
       <div class="receipt" id="annOut">
         <div class="rbadges"><span class="rb" id="annBadgeTenure">근속 3년 11개월</span><span class="rb" id="annBadgeRule">1년 이상 · 16일 발생</span></div>
-        <p class="rt">예상 미사용 연차수당</p>
+        <p class="rt">예상 세전 미사용 연차수당</p>
         <p class="big"><span id="annBig">1,837,328</span><span class="won-unit">원</span></p>
         <p class="rsub" id="annSub">1일 통상임금 114,833원 × 미사용 16일</p>
         <div class="rgrid">
@@ -515,9 +530,9 @@ footer a{color:var(--brand-d)}
           <div class="rowline"><span class="k">이미 사용한 연차</span><span class="v num" id="adUsed">0일</span></div>
           <div class="rowline"><span class="k">미사용 연차</span><span class="v num" id="adUnused">16일</span></div>
           <div class="rowline"><span class="k">1일 통상임금</span><span class="v num" id="adDayWage">114,833원</span></div>
-          <div class="rowline total"><span class="k">예상 미사용 연차수당</span><span class="v num" id="adTotal">1,837,328원</span></div>
+          <div class="rowline total"><span class="k">예상 미사용 연차수당 (세전)</span><span class="v num" id="adTotal">1,837,328원</span></div>
         </div>
-        <p class="formula"><b>미사용 연차수당 = 1일 통상임금 × 미사용 연차 일수</b><br>1년 미만은 1개월 개근 시 1일(최대 11일), 1년 이상은 15일이며 3년 이상부터 최초 1년을 초과하는 2년마다 1일이 가산됩니다(최대 25일).</p>
+        <p class="formula"><b>미사용 연차수당 = 1일 통상임금 × 미사용 연차 일수</b><br>1년 미만은 1개월 개근 시 1일(최대 11일), 1년 이상은 15일이며 3년 이상부터 최초 1년을 초과하는 2년마다 1일이 가산됩니다(최대 25일). 연차수당은 세전 기준이며 소득세·4대보험 등 공제는 반영하지 않습니다.</p>
       </div>
     </div>
 
@@ -557,7 +572,7 @@ footer a{color:var(--brand-d)}
             <thead><tr><th>단계</th><th>계산</th></tr></thead>
             <tbody>
               <tr><td data-label="단계">① 최근 3개월 임금</td><td data-label="계산">퇴직일 이전 3개월에 지급된 기본급·수당·연장수당 등 임금 총액(세전)</td></tr>
-              <tr><td data-label="단계">② 상여금·연차수당</td><td data-label="계산">연간 상여금 × 3/12, 퇴직 전에 이미 발생한 연차수당 × 3/12를 더함 (근로기준법 시행령 제2조)</td></tr>
+              <tr><td data-label="단계">② 상여금·연차수당</td><td data-label="계산">연간 상여금 × 3/12, 퇴직 전에 이미 발생한 연차수당 × 3/12를 더함 (고용노동부 예규 제96호·행정해석)</td></tr>
               <tr><td data-label="단계">③ 1일 평균임금</td><td data-label="계산">(① + ②) ÷ 최근 3개월의 <b>달력 총일수</b>(89~92일, 90일 고정 아님)</td></tr>
               <tr class="hi"><td data-label="단계">④ 통상임금 비교</td><td data-label="계산">1일 평균임금이 1일 통상임금보다 적으면 <b>1일 통상임금을 평균임금으로</b> 씀 (근로기준법 제2조 제2항)</td></tr>
               <tr><td data-label="단계">⑤ 퇴직금</td><td data-label="계산">1일 평균임금 × 30일 × (계속근로일수 ÷ 365)</td></tr>
@@ -622,7 +637,7 @@ footer a{color:var(--brand-d)}
           </table>
         </div>
         <div class="formula"><b>퇴직소득 산출세액 = (과세표준 × 세율 − 누진공제) ÷ 12 × 근속연수</b><br>지방소득세 = 산출세액 × 10% · 회사가 지급할 때 원천징수합니다.</div>
-        <p class="note" style="margin:12px 0 0"><b>지급 기한</b> — 퇴직금은 지급 사유가 발생한 날부터 <b>14일 이내</b>에 지급해야 합니다. 특별한 사정이 있으면 당사자 합의로 연장할 수 있고, 어기면 3년 이하의 징역 또는 3천만 원 이하의 벌금에 처해집니다(근로자퇴직급여 보장법 제9조·제44조).</p>
+        <p class="note" style="margin:12px 0 0"><b>지급 기한</b> — 퇴직금은 지급 사유가 발생한 날부터 <b>14일 이내</b>에 지급해야 합니다. 특별한 사정이 있으면 당사자 합의로 연장할 수 있고, 어기면 <b>5년 이하의 징역 또는 5천만 원 이하의 벌금</b>에 처해집니다(근로자퇴직급여 보장법 제9조·제43조 제1호, 법률 제21475호 2026년 9월 18일 시행).</p>
       </div>
     </details>
   </section>
@@ -651,7 +666,7 @@ footer a{color:var(--brand-d)}
         </div>
         <ul class="list">
           <li data-n="1"><b>1년 미만</b> — 계속근로기간이 1년 미만이거나 1년간 출근율이 80% 미만인 달은 1개월 개근 시 1일, 최대 11일입니다(제60조 제2항). 1년 기간제 계약이 만료되면서 퇴사하면 15일이 아니라 이 최대 11일만 발생합니다.</li>
-          <li data-n="2"><b>1년 이상·가산</b> — 1년간 80% 이상 출근하면 15일이고, 3년 이상 계속근로하면 최초 1년을 초과하는 계속근로 연수 2년마다 1일을 더해 최대 25일입니다(제60조 제1항·제4항). 21년차에 25일에 도달합니다.</li>
+          <li data-n="2"><b>1년 이상·가산</b> — 1년간 80% 이상 출근하면 15일이고, 3년 이상 계속근로하면 최초 1년을 초과하는 계속근로 연수 2년마다 1일을 더해 최대 25일입니다(제60조 제1항·제4항). 계속근로 21년에 25일에 도달합니다.</li>
           <li data-n="3"><b>1일 통상임금</b> — 시급제는 시급 × 1일 소정근로시간, 월급제는 월 통상임금 ÷ 월 통상임금 산정 기준시간 수(주 40시간이면 209시간) × 1일 소정근로시간(8시간)입니다. 기본급·고정수당이 기준이며 연장·야간·휴일근로수당은 빠집니다.</li>
           <li data-n="4"><b>5인 이상 사업장</b> — 법정 연차유급휴가는 상시 5명 이상 사업장에 적용됩니다(근로기준법 제11조, 시행령 별표 1). 5인 미만 사업장은 근로계약·취업규칙에서 정한 바에 따릅니다.</li>
           <li data-n="5"><b>소멸과 수당</b> — 연차는 1년간 쓰지 않으면 소멸하고, 사용자의 귀책사유로 쓰지 못했거나 퇴직 시 남은 연차는 수당으로 정산합니다(제60조 제7항).</li>
@@ -670,7 +685,11 @@ footer a{color:var(--brand-d)}
     </details>
     <details>
       <summary>최근 3개월 급여에 상여금과 연차수당은 얼마나 넣나요?</summary>
-      <div class="a">연간 상여금과 퇴직 전에 이미 발생한 연차수당은 최근 1년 지급액의 3/12만 평균임금 산정 임금총액에 넣습니다(근로기준법 시행령 제2조, 고용노동부 예규). 퇴직으로 비로소 지급 사유가 생긴 연차수당은 평균임금에 넣지 않습니다. 상여금은 지급 의무가 있는 경우에 한해 포함합니다.</div>
+      <div class="a">연간 상여금과 퇴직 전에 이미 발생한 연차수당은 최근 1년 지급액의 3/12만 평균임금 산정 임금총액에 넣습니다(고용노동부 예규 제96호·행정해석). 퇴직으로 비로소 지급 사유가 생긴 연차수당은 평균임금에 넣지 않습니다. 상여금은 지급 의무가 있는 경우에 한해 포함합니다.</div>
+    </details>
+    <details>
+      <summary>비과세 식대도 퇴직금에 넣나요? 부양가족 공제는 있나요?</summary>
+      <div class="a">매월 정액으로 정기·일률 지급되는 비과세 식대(예: 월 20만 원)는 세금이 붙지 않을 뿐 근로의 대가인 임금이므로 <b>평균임금 산정 임금총액에 그대로 포함</b>합니다(과세 여부와 관계없이 임금성으로 판단). 그래서 최근 3개월 급여 합계에 비과세 식대도 빼지 말고 넣어야 합니다. 반면 퇴직소득세는 근속연수공제와 환산급여공제만 적용하고 <b>부양가족 공제(기본공제 등)는 없습니다</b>(소득세법 제48조·제55조). 퇴직소득세 계산에는 부양가족 수를 반영하지 않습니다.</div>
     </details>
     <details>
       <summary>평균임금이 통상임금보다 적으면 어떻게 되나요?</summary>
@@ -682,11 +701,11 @@ footer a{color:var(--brand-d)}
     </details>
     <details>
       <summary>퇴직금은 언제까지 받아야 하나요?</summary>
-      <div class="a">사용자는 근로자가 퇴직한 경우 지급 사유가 발생한 날부터 14일 이내에 퇴직금을 지급해야 합니다(근로자퇴직급여 보장법 제9조 제1항). 특별한 사정이 있으면 당사자 합의로 지급 기일을 연장할 수 있습니다. 이를 어기면 3년 이하의 징역 또는 3천만 원 이하의 벌금에 처해집니다(제44조). 퇴직일은 마지막으로 근무한 날의 다음 날입니다.</div>
+      <div class="a">사용자는 근로자가 퇴직한 경우 지급 사유가 발생한 날부터 14일 이내에 퇴직금을 지급해야 합니다(근로자퇴직급여 보장법 제9조 제1항). 특별한 사정이 있으면 당사자 합의로 지급 기일을 연장할 수 있습니다. 이를 어기면 5년 이하의 징역 또는 5천만 원 이하의 벌금에 처해집니다(제43조 제1호, 법률 제21475호 2026년 9월 18일 시행). 종전 3년 이하·3천만 원 이하에서 상향된 것이고, 제44조는 퇴직연금사업자 위반에 적용됩니다. 퇴직일은 마지막으로 근무한 날의 다음 날입니다.</div>
     </details>
     <details>
       <summary>퇴직소득세는 어떻게 계산되나요?</summary>
-      <div class="a">퇴직금에서 근속연수공제를 뺀 금액을 근속연수로 나눠 12를 곱한 환산급여에서 다시 환산급여공제를 빼고, 과세표준에 기본세율(6~45%)을 매긴 환산산출세액을 12로 나눈 뒤 근속연수를 곱합니다(소득세법 제48조·제55조). 근속연수는 1년 미만 끝수를 1년으로 올리고, 퇴직소득세의 10%가 지방소득세로 따로 붙습니다. 2020년 이후 퇴직분에 적용되는 방식입니다.</div>
+      <div class="a">퇴직금에서 근속연수공제를 뺀 금액을 근속연수로 나눠 12를 곱한 환산급여에서 다시 환산급여공제를 빼고, 과세표준에 기본세율(6~45%)을 매긴 환산산출세액을 12로 나눈 뒤 근속연수를 곱합니다(소득세법 제48조·제55조). 근속연수는 1년 미만 끝수를 1년으로 올리고, 퇴직소득세의 10%가 지방소득세로 따로 붙습니다. 2020년 이후 퇴직분에 적용되는 방식입니다. 퇴직소득세에는 부양가족 공제가 적용되지 않습니다.</div>
     </details>
     <details>
       <summary>1년 미만으로 퇴사하면 연차수당은 얼마나 받나요?</summary>
@@ -694,7 +713,7 @@ footer a{color:var(--brand-d)}
     </details>
     <details>
       <summary>1년 이상 근무하면 연차는 며칠이고 25일 한도는 언제부터인가요?</summary>
-      <div class="a">1년간 80% 이상 출근하면 15일이 발생하고, 3년 이상 계속 근로하면 최초 1년을 초과하는 계속 근로 연수 2년마다 1일이 가산되어 최대 25일입니다(근로기준법 제60조 제1항·제4항). 3년차 16일, 5년차 17일 순으로 늘어 21년차에 25일에 도달합니다. 이 법정 연차는 상시 5명 이상 사업장에 적용됩니다(근로기준법 제11조).</div>
+      <div class="a">1년간 80% 이상 출근하면 15일이 발생하고, 3년 이상 계속 근로하면 최초 1년을 초과하는 계속 근로 연수 2년마다 1일이 가산되어 최대 25일입니다(근로기준법 제60조 제1항·제4항). 계속근로 3년에 16일, 5년에 17일 순으로 늘어 21년에 25일에 도달합니다. 이 법정 연차는 상시 5명 이상 사업장에 적용됩니다(근로기준법 제11조).</div>
     </details>
   </section>
 
@@ -709,6 +728,9 @@ footer a{color:var(--brand-d)}
           <li><a href="https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1000112984" target="_blank" rel="noopener">근로기준법 제60조 — 연차 유급휴가</a> (1년 15일, 1년 미만 월 1일, 3년 이상 가산·25일 한도)</li>
           <li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1000090339" target="_blank" rel="noopener">근로자퇴직급여 보장법 제4조 — 퇴직급여제도의 설정</a> (계속근로 1년 미만·4주 평균 1주 15시간 미만 제외)</li>
           <li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1016105457" target="_blank" rel="noopener">근로자퇴직급여 보장법 제9조 — 퇴직금의 지급 등</a> (지급 사유 발생일부터 14일 이내)</li>
+          <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=004300000&amp;lsNm=%EA%B7%BC%EB%A1%9C%EC%9E%90%ED%87%B4%EC%A7%81%EA%B8%89%EC%97%AC+%EB%B3%B4%EC%9E%A5%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">근로자퇴직급여 보장법 제43조 — 벌칙</a> (법률 제21475호 2026-09-18 시행 — 퇴직금 미지급 5년 이하 징역·5천만 원 이하 벌금, 제1호)</li>
+          <li><a href="https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=1444814361104" target="_blank" rel="noopener">고용노동부 예규 제96호 — 평균임금 산정상의 상여금 취급요령</a> (연간 상여금 3/12 산입)</li>
+          <li><a href="https://moel.go.kr/faq/faqView.do?seqRepeat=93" target="_blank" rel="noopener">고용노동부 FAQ — 식대·교통비의 평균임금 포함 여부</a> (정기·일률 지급 식대는 임금총액에 포함)</li>
           <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20260101&amp;joNo=004800&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">소득세법 제48조 — 퇴직소득공제</a> (근속연수공제·환산급여·환산급여공제)</li>
           <li><a href="https://nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7880" target="_blank" rel="noopener">국세청 — 퇴직소득세 계산방법</a> (2020년 이후 퇴직분 계산 구조와 공제·세율표)</li>
           <li><a href="https://moel.go.kr/retirementpayCal.do" target="_blank" rel="noopener">고용노동부 — 퇴직금 계산기</a> (퇴직금 = 평균임금 × 30일 × 재직일수/365)</li>
@@ -803,7 +825,12 @@ footer a{color:var(--brand-d)}
         {
           "@type": "Question",
           "name": "최근 3개월 급여에 상여금과 연차수당은 얼마나 넣나요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "연간 상여금과 퇴직 전에 이미 발생한 연차수당은 최근 1년 지급액의 3/12만 평균임금 산정 임금총액에 넣습니다(근로기준법 시행령 제2조, 고용노동부 예규). 퇴직으로 비로소 지급 사유가 생긴 연차수당은 평균임금에 넣지 않습니다. 상여금은 지급 의무가 있는 경우에 한해 포함합니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "연간 상여금과 퇴직 전에 이미 발생한 연차수당은 최근 1년 지급액의 3/12만 평균임금 산정 임금총액에 넣습니다(고용노동부 예규 제96호·행정해석). 퇴직으로 비로소 지급 사유가 생긴 연차수당은 평균임금에 넣지 않습니다. 상여금은 지급 의무가 있는 경우에 한해 포함합니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "비과세 식대도 퇴직금에 넣나요? 부양가족 공제는 있나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "매월 정액으로 정기·일률 지급되는 비과세 식대(예: 월 20만 원)는 세금이 붙지 않을 뿐 근로의 대가인 임금이므로 평균임금 산정 임금총액에 그대로 포함합니다(과세 여부와 관계없이 임금성으로 판단). 그래서 최근 3개월 급여 합계에 비과세 식대도 빼지 말고 넣어야 합니다. 반면 퇴직소득세는 근속연수공제와 환산급여공제만 적용하고 부양가족 공제(기본공제 등)는 없습니다(소득세법 제48조·제55조). 퇴직소득세 계산에는 부양가족 수를 반영하지 않습니다."}
         },
         {
           "@type": "Question",
@@ -818,12 +845,12 @@ footer a{color:var(--brand-d)}
         {
           "@type": "Question",
           "name": "퇴직금은 언제까지 받아야 하나요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "사용자는 근로자가 퇴직한 경우 지급 사유가 발생한 날부터 14일 이내에 퇴직금을 지급해야 합니다(근로자퇴직급여 보장법 제9조 제1항). 특별한 사정이 있으면 당사자 합의로 지급 기일을 연장할 수 있습니다. 이를 어기면 3년 이하의 징역 또는 3천만 원 이하의 벌금에 처해집니다(제44조). 퇴직일은 마지막으로 근무한 날의 다음 날입니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "사용자는 근로자가 퇴직한 경우 지급 사유가 발생한 날부터 14일 이내에 퇴직금을 지급해야 합니다(근로자퇴직급여 보장법 제9조 제1항). 특별한 사정이 있으면 당사자 합의로 지급 기일을 연장할 수 있습니다. 이를 어기면 5년 이하의 징역 또는 5천만 원 이하의 벌금에 처해집니다(제43조 제1호, 법률 제21475호 2026년 9월 18일 시행). 종전 3년 이하·3천만 원 이하에서 상향된 것이고, 제44조는 퇴직연금사업자 위반에 적용됩니다. 퇴직일은 마지막으로 근무한 날의 다음 날입니다."}
         },
         {
           "@type": "Question",
           "name": "퇴직소득세는 어떻게 계산되나요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "퇴직금에서 근속연수공제를 뺀 금액을 근속연수로 나눠 12를 곱한 환산급여에서 다시 환산급여공제를 빼고, 과세표준에 기본세율(6~45%)을 매긴 환산산출세액을 12로 나눈 뒤 근속연수를 곱합니다(소득세법 제48조·제55조). 근속연수는 1년 미만 끝수를 1년으로 올리고, 퇴직소득세의 10%가 지방소득세로 따로 붙습니다. 2020년 이후 퇴직분에 적용되는 방식입니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "퇴직금에서 근속연수공제를 뺀 금액을 근속연수로 나눠 12를 곱한 환산급여에서 다시 환산급여공제를 빼고, 과세표준에 기본세율(6~45%)을 매긴 환산산출세액을 12로 나눈 뒤 근속연수를 곱합니다(소득세법 제48조·제55조). 근속연수는 1년 미만 끝수를 1년으로 올리고, 퇴직소득세의 10%가 지방소득세로 따로 붙습니다. 2020년 이후 퇴직분에 적용되는 방식입니다. 퇴직소득세에는 부양가족 공제가 적용되지 않습니다."}
         },
         {
           "@type": "Question",
@@ -833,7 +860,7 @@ footer a{color:var(--brand-d)}
         {
           "@type": "Question",
           "name": "1년 이상 근무하면 연차는 며칠이고 25일 한도는 언제부터인가요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "1년간 80% 이상 출근하면 15일이 발생하고, 3년 이상 계속 근로하면 최초 1년을 초과하는 계속 근로 연수 2년마다 1일이 가산되어 최대 25일입니다(근로기준법 제60조 제1항·제4항). 3년차 16일, 5년차 17일 순으로 늘어 21년차에 25일에 도달합니다. 이 법정 연차는 상시 5명 이상 사업장에 적용됩니다(근로기준법 제11조)."}
+          "acceptedAnswer": {"@type": "Answer", "text": "1년간 80% 이상 출근하면 15일이 발생하고, 3년 이상 계속 근로하면 최초 1년을 초과하는 계속 근로 연수 2년마다 1일이 가산되어 최대 25일입니다(근로기준법 제60조 제1항·제4항). 계속근로 3년에 16일, 5년에 17일 순으로 늘어 21년에 25일에 도달합니다. 이 법정 연차는 상시 5명 이상 사업장에 적용됩니다(근로기준법 제11조)."}
         }
       ]
     },
@@ -887,6 +914,26 @@ footer a{color:var(--brand-d)}
     var m = (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + (b.getUTCMonth() - a.getUTCMonth());
     if (b.getUTCDate() < a.getUTCDate()) m--;
     return m;
+  }
+  function fullYearsBetween(a, b) {
+    if (!a || !b || b.getTime() < a.getTime()) return 0;
+    var y = b.getUTCFullYear() - a.getUTCFullYear();
+    while (y > 0 && addMonthsClamp(a, y * 12).getTime() > b.getTime()) y--;
+    while (addMonthsClamp(a, (y + 1) * 12).getTime() <= b.getTime()) y++;
+    return y;
+  }
+  function tenureParts(a, b) {
+    var y = fullYearsBetween(a, b);
+    var anchor = addMonthsClamp(a, y * 12);
+    var mo = monthsBetween(anchor, b);
+    if (mo < 0) mo = 0;
+    if (mo > 11) mo = 11;
+    return { years: y, months: mo };
+  }
+  function yearsMonthsTextYM(y, mo) {
+    if (y <= 0) return mo <= 0 ? '0개월' : mo + '개월';
+    if (mo === 0) return y + '년';
+    return y + '년 ' + mo + '개월';
   }
   function yearsMonthsText(months) {
     if (months <= 0) return '0개월';
@@ -942,29 +989,38 @@ footer a{color:var(--brand-d)}
     var r = parseDate(resignDate.value);
     if (!r) return null;
     var d = diffDays(addMonthsClamp(r, -3), r);
-    return (d >= 28 && d <= 93) ? d : null;
+    return (d >= 89 && d <= 92) ? d : null;
   }
   function syncDays3m() {
     var d = autoDays3m();
     if (d !== null) days3m.value = String(d);
   }
 
+  var MAX_WON = 999999999999;
+  var MAX_WEEK = 168;
+
   function calcSev() {
     var hire = parseDate(hireDate.value), resign = parseDate(resignDate.value);
     var datesOk = !!(hire && resign && resign.getTime() > hire.getTime());
     var tenureDays = datesOk ? diffDays(hire, resign) : 0;
-    var monthCount = datesOk ? monthsBetween(hire, resign) : 0;
-    var week = readNum(weekHours, 0);
-    var pay = readNum(pay3m, 0);
-    var bonus = readNum(bonusYear, 0);
-    var annual = readNum(annualAllowYear, 0);
+    var ym = datesOk ? tenureParts(hire, resign) : { years: 0, months: 0 };
+    var weekRaw = readNum(weekHours, 0);
+    var weekCapped = weekRaw > MAX_WEEK;
+    var week = weekCapped ? MAX_WEEK : weekRaw;
+    var payRaw = readNum(pay3m, 0), bonusRaw = readNum(bonusYear, 0), annualRaw = readNum(annualAllowYear, 0);
+    var payCapped = payRaw > MAX_WON, bonusCapped = bonusRaw > MAX_WON, annualCapped = annualRaw > MAX_WON;
+    var pay = Math.min(payRaw, MAX_WON), bonus = Math.min(bonusRaw, MAX_WON), annual = Math.min(annualRaw, MAX_WON);
     var autoD3 = autoDays3m();
-    var d3 = Math.round(readNum(days3m, 0));
-    if (!(d3 >= 28 && d3 <= 93)) d3 = autoD3 || 91;
+    var d3Entered = String(days3m.value).trim() !== '';
+    var d3Raw = Math.round(readNum(days3m, 0));
+    var d3RangeBad = !(d3Raw >= 89 && d3Raw <= 92);
+    var d3 = d3RangeBad ? (autoD3 || 91) : d3Raw;
     var wageTotal = pay + bonus * 3 / 12 + annual * 3 / 12;
     var hasPay = wageTotal > 0;
     var avg = hasPay ? wageTotal / d3 : 0;
-    var ord = readNum(ordinaryDay, 0);
+    var ordRaw = readNum(ordinaryDay, 0);
+    var ordCapped = ordRaw > MAX_WON;
+    var ord = Math.min(ordRaw, MAX_WON);
     var useOrd = ord > 0 && avg > 0 && ord > avg;
     var base = useOrd ? ord : avg;
 
@@ -1006,7 +1062,7 @@ footer a{color:var(--brand-d)}
     }
 
     /* 결과 카드 */
-    $('badgeTenure').textContent = datesOk ? ('근속 ' + tenureDays.toLocaleString('ko-KR') + '일 · ' + yearsMonthsText(monthCount)) : '근속 기간 확인';
+    $('badgeTenure').textContent = datesOk ? ('근속 ' + tenureDays.toLocaleString('ko-KR') + '일 · ' + yearsMonthsTextYM(ym.years, ym.months)) : '근속 기간 확인';
     $('badgeWeek').textContent = '주 ' + (Math.round(week * 100) / 100) + '시간';
     $('badgeBase').textContent = !datesOk ? '기간 확인'
       : tenureDays < 365 ? '1년 미만 · 퇴직금 없음'
@@ -1041,7 +1097,7 @@ footer a{color:var(--brand-d)}
     $('dDays3m').textContent = d3 + '일';
     $('dAvgDay').textContent = hasPay ? won(avg) + '원' : '—';
     $('dOrdDay').textContent = ord > 0 ? won(ord) + '원' : '—';
-    if (!hasPay) $('dBasis').textContent = '—';
+    if (!eligible) $('dBasis').textContent = '—';
     else if (useOrd) $('dBasis').textContent = '통상임금 (평균임금 ' + won(avg) + '원보다 큼)';
     else $('dBasis').textContent = ord > 0 ? '평균임금 (통상임금보다 큼)' : '평균임금 (통상임금 미입력)';
     $('dTenure').textContent = datesOk ? tenureDays.toLocaleString('ko-KR') + '일' : '—';
@@ -1068,10 +1124,19 @@ footer a{color:var(--brand-d)}
     if (datesOk && week < 15) {
       warn.push('<b>주 15시간 미만</b> — 4주간을 평균해 1주 소정근로시간이 15시간 미만이면 퇴직금이 발생하지 않습니다(근로자퇴직급여 보장법 제4조). 한 주만 짧았다면 4주 평균을 넣어 다시 확인하세요.');
     }
-    if (datesOk && eligible && autoD3 && d3 !== autoD3) {
+    if (weekCapped) {
+      warn.push('<b>입력 상한</b> — 1주 소정근로시간은 168시간(7일 × 24시간)을 넘을 수 없어 168시간으로 계산했습니다.');
+    }
+    if (payCapped || bonusCapped || annualCapped || ordCapped) {
+      warn.push('<b>입력 상한</b> — 급여·상여금·연차수당·통상임금은 항목당 999,999,999,999원(약 1조 원)까지 입력할 수 있어 상한으로 계산했습니다.');
+    }
+    if (d3Entered && d3RangeBad) {
+      warn.push('<b>총일수 범위</b> — 입력한 ' + d3Raw + '일은 최근 3개월 총일수(89~92일) 범위 밖입니다. 대신 ' + (autoD3 ? '퇴사일 기준 자동 계산값 ' : '기본값 ') + d3 + '일을 적용했습니다.');
+    }
+    if (datesOk && eligible && autoD3 && !d3RangeBad && d3 !== autoD3) {
       warn.push('<b>총일수 확인</b> — 적용한 최근 3개월 총일수는 ' + d3 + '일입니다. 퇴사일 기준 자동 계산값은 ' + autoD3 + '일입니다. 실제 퇴직일 이전 3개월의 달력 일수와 같은지 확인하세요.');
     }
-    if (useOrd) {
+    if (eligible && useOrd) {
       warn.push('<b>통상임금 적용</b> — 1일 평균임금 ' + won(avg) + '원이 1일 통상임금 ' + won(ord) + '원보다 적어, 법에 따라 통상임금을 평균임금으로 계산했습니다(근로기준법 제2조 제2항).');
     } else if (eligible && ord > 0) {
       warn.push('1일 평균임금(' + won(avg) + '원)이 1일 통상임금(' + won(ord) + '원)보다 크거나 같아 평균임금을 적용했습니다.');
@@ -1122,6 +1187,17 @@ footer a{color:var(--brand-d)}
     calcSev();
     $('sevOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  $('resetSevBtn').addEventListener('click', function () {
+    hireDate.value = '2023-01-01';
+    resignDate.value = '2026-12-21';
+    weekHours.value = '40';
+    pay3m.value = '9,000,000';
+    bonusYear.value = '0';
+    annualAllowYear.value = '0';
+    ordinaryDay.value = '114,833';
+    syncDays3m();
+    calcSev();
+  });
 
   /* ══════════ 2) 미사용 연차수당 ══════════ */
   var annHire = $('annHire'), annBase = $('annBase'), annUsed = $('annUsed');
@@ -1133,10 +1209,11 @@ footer a{color:var(--brand-d)}
   function syncAnnMonths() {
     var hire = parseDate(annHire.value), base = parseDate(annBase.value);
     if (hire && base && base.getTime() > hire.getTime()) {
-      var mc = monthsBetween(hire, base);
-      if (mc < 12 && mc >= 0) {
+      var fy = fullYearsBetween(hire, base);
+      if (fy < 1) {
+        var mc = monthsBetween(hire, base);
         annMonthsWrap.hidden = false;
-        annMonths.value = String(Math.min(11, mc));
+        annMonths.value = String(Math.max(0, Math.min(11, mc)));
         return;
       }
     }
@@ -1147,9 +1224,9 @@ footer a{color:var(--brand-d)}
     var hire = parseDate(annHire.value), base = parseDate(annBase.value);
     var datesOk = !!(hire && base && base.getTime() > hire.getTime());
     var tenureDays = datesOk ? diffDays(hire, base) : 0;
-    var mc = datesOk ? monthsBetween(hire, base) : 0;
-    var years = Math.floor(mc / 12);
-    var underYear = datesOk && mc < 12;
+    var ym = datesOk ? tenureParts(hire, base) : { years: 0, months: 0 };
+    var years = ym.years;
+    var underYear = datesOk && years < 1;
     var ent = 0, rule = '—';
     if (datesOk) {
       if (underYear) {
@@ -1159,18 +1236,23 @@ footer a{color:var(--brand-d)}
       } else {
         var add = Math.floor(Math.max(0, years - 1) / 2);
         ent = Math.min(25, 15 + add);
-        rule = '1년 이상 ' + years + '년차 · ' + ent + '일';
+        rule = '1년 이상 · ' + years + '년 근속 · ' + ent + '일';
       }
     }
-    var used = Math.max(0, Math.round(readNum(annUsed, 0)));
+    var usedRaw = Math.max(0, Math.round(readNum(annUsed, 0)));
+    var usedCapped = usedRaw > 999;
+    var used = usedCapped ? 999 : usedRaw;
     var unused = Math.max(0, ent - used);
-    var monthPay = readNum(annMonth, 0);
-    var dayW = annModeState === 'month' ? Math.round(monthPay / 209 * 8) : Math.round(readNum(annDay, 0));
+    var monthPayRaw = readNum(annMonth, 0), dayRaw = readNum(annDay, 0);
+    var wageCapped = monthPayRaw > MAX_WON || dayRaw > MAX_WON;
+    var monthPay = Math.min(monthPayRaw, MAX_WON);
+    var dayInput = Math.min(dayRaw, MAX_WON);
+    var dayW = annModeState === 'month' ? Math.round(monthPay / 209 * 8) : Math.round(dayInput);
     var hasWage = dayW > 0;
     var ok = datesOk && hasWage;
     var allowance = ok ? dayW * unused : 0;
 
-    $('annBadgeTenure').textContent = datesOk ? ('근속 ' + yearsMonthsText(mc) + ' · ' + tenureDays.toLocaleString('ko-KR') + '일') : '근속 기간 확인';
+    $('annBadgeTenure').textContent = datesOk ? ('근속 ' + yearsMonthsTextYM(ym.years, ym.months) + ' · ' + tenureDays.toLocaleString('ko-KR') + '일') : '근속 기간 확인';
     $('annBadgeRule').textContent = !datesOk ? '날짜 확인' : !hasWage ? '통상임금 입력 대기' : rule;
     $('annBig').textContent = ok ? won(allowance) : '0';
     $('annSub').innerHTML = !datesOk ? '입사일과 기준일을 확인하세요.'
@@ -1209,6 +1291,12 @@ footer a{color:var(--brand-d)}
     if (datesOk && hasWage) {
       warn.push('<b>5인 이상 사업장</b> — 법정 연차유급휴가는 상시 5명 이상 사업장에 적용됩니다(근로기준법 제11조). 5인 미만 사업장은 근로계약·취업규칙에서 정한 바에 따릅니다.');
     }
+    if (usedCapped) {
+      warn.push('<b>입력 상한</b> — 사용한 연차 일수는 999일까지만 입력할 수 있어 999일로 계산했습니다.');
+    }
+    if (wageCapped) {
+      warn.push('<b>입력 상한</b> — 통상임금은 999,999,999,999원(약 1조 원)까지 입력할 수 있어 상한으로 계산했습니다.');
+    }
     $('annWarn').innerHTML = warn.join('<br>');
   }
 
@@ -1238,6 +1326,22 @@ footer a{color:var(--brand-d)}
     track('calc_complete', { form: 'severance_calculator', calc_mode: 'annual' });
     calcAnn();
     $('annOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('resetAnnBtn').addEventListener('click', function () {
+    annHire.value = '2023-01-01';
+    annBase.value = '2026-12-21';
+    annUsed.value = '0';
+    annMonths.value = '0';
+    annModeState = 'month';
+    annMonth.value = '3,000,000';
+    annDay.value = '82,560';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-amode]'), function (o) {
+      o.setAttribute('aria-pressed', o.getAttribute('data-amode') === 'month' ? 'true' : 'false');
+    });
+    annPanelMonth.hidden = false;
+    annPanelDay.hidden = true;
+    syncAnnMonths();
+    calcAnn();
   });
 
   /* ══════════ 탭 전환 ══════════ */
