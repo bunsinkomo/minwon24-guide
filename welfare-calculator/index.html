@@ -380,12 +380,12 @@ footer a{color:var(--brand-d)}
       <h2 class="card-t"><span class="dot"></span><span class="step">1</span>사업 규모와 지원처</h2>
 
       <div class="field">
-        <span class="label" id="srcLabel">지원처 구분 <span class="opt">규칙이 달라집니다</span></span>
+        <span class="label" id="srcLabel">지원처 구분 <span class="opt">공통 단가·한도 + 지원처별 추가 점검</span></span>
         <div class="seg" role="group" aria-labelledby="srcLabel" id="srcSeg">
           <button type="button" data-source="cheong" aria-pressed="true">공동모금회 배분사업</button>
           <button type="button" data-source="local" aria-pressed="false">지자체 보조금</button>
         </div>
-        <p class="hint" id="srcHint">공동모금회 기준: 목은 인건비·사업비·관리운영비, 결과보고는 사업종료 후 30일. 지자체 보조금을 고르면 이자 반납·전용통장 등 추가 점검 4항목이 켜집니다.</p>
+        <p class="hint" id="srcHint">공동모금회 기준: 5개 비목 기준 단가와 비품·장비 50% 한도는 지자체 보조금과 공통으로 적용됩니다. 목은 인건비·사업비·관리운영비 3개, 결과보고는 사업종료 후 30일. 지자체 보조금을 고르면 결과 배지·예산 항목 안내(보조비목–보조세목)가 전환되고 이자 반납·전용통장 등 추가 점검 4항목이 켜집니다.</p>
       </div>
 
       <div class="row">
@@ -407,7 +407,7 @@ footer a{color:var(--brand-d)}
     <!-- 2. 5개 비목 -->
     <div class="card">
       <h2 class="card-t"><span class="dot"></span><span class="step">2</span>5단 비목 배분 <span class="opt" style="font-size:11.5px;font-weight:700;color:var(--gray2);background:#F2F4F6;border-radius:6px;padding:1px 6px">인건비·사업비·운영비·자본보조·기타</span></h2>
-      <p class="hint" style="margin:0 0 12px">총 사업비를 다섯 비목에 나눠 넣으면 비율과 일반 범위(인건비 30~45% · 사업비 45~60% · 운영비 10~15%)를 바로 비교합니다. 모금회 배분사업의 목은 <b>인건비·사업비·관리운영비</b> 3개이고, 자본보조(비품·장비)와 기타는 지자체 보조비목·한도 점검을 함께 보려고 나눈 실무용 구분입니다 — 제출 서식 비목명에 맞춰 옮겨 적으세요.</p>
+      <p class="hint" style="margin:0 0 12px">총 사업비를 다섯 비목에 나눠 넣으면 비율과 일반 범위(인건비 30~45% · 사업비 45~60% · 운영비 10~15%)를 바로 비교합니다. <span id="partHintSrc">지금 지원처는 <b>공동모금회</b> — 목은 <b>인건비·사업비·관리운영비</b> 3개이고, 자본보조(비품·장비)와 기타는 지자체 보조비목·한도 점검을 함께 보려고 나눈 실무용 구분입니다.</span> 제출 서식 비목명에 맞춰 옮겨 적으세요.</p>
 
       <div class="field">
         <label class="label" for="labor">인건비 <span class="opt">강사비·자원봉사활동비·단순인건비 등</span></label>
@@ -476,7 +476,7 @@ footer a{color:var(--brand-d)}
             </div>
           </div>
         </div>
-        <p class="hint" id="lectureHint">1시간 기본 상한 + 초과 매시간 단가로 계산합니다. 1급 250,000원 · 초과 150,000원. 30분 미만은 시간 산출에서 제외하고 30분 이상은 1시간으로 올립니다.</p>
+        <p class="hint" id="lectureHint">1급 강사: 1시간 250,000원 · 초과 매시간 150,000원. 30분 이상은 1시간으로 올리고 30분 미만은 시간 산출에서 제외합니다. 등급을 바꾸면 시간당 강사비가 그 등급 상한으로 자동 입력됩니다(직접 수정 가능).</p>
       </div>
 
       <!-- 식사비 -->
@@ -527,27 +527,38 @@ footer a{color:var(--brand-d)}
         <div class="row3">
           <div class="field">
             <label class="label" for="adviceRate">1회 금액</label>
-            <div class="inputbox"><input id="adviceRate" type="text" inputmode="numeric" value="100,000" autocomplete="off"><span class="unit">원</span></div>
+            <div class="inputbox"><input id="adviceRate" type="text" inputmode="numeric" value="100,000" autocomplete="off" aria-describedby="adviceHint"><span class="unit">원</span></div>
           </div>
           <div class="field">
             <label class="label" for="adviceHours">1회 시간</label>
-            <div class="inputbox"><input id="adviceHours" type="text" inputmode="decimal" value="1" autocomplete="off"><span class="unit">시간</span></div>
+            <div class="inputbox"><input id="adviceHours" type="text" inputmode="decimal" value="1" autocomplete="off" aria-describedby="adviceHint"><span class="unit">시간</span></div>
           </div>
           <div class="field">
-            <label class="label" for="adviceTimes">횟수</label>
-            <div class="inputbox"><input id="adviceTimes" type="text" inputmode="numeric" value="4" autocomplete="off"><span class="unit">회</span></div>
+            <label class="label" for="adviceTimes">1일 횟수</label>
+            <div class="inputbox"><input id="adviceTimes" type="text" inputmode="numeric" value="3" autocomplete="off" aria-describedby="adviceHint"><span class="unit">회</span></div>
           </div>
         </div>
-        <div class="field">
-          <label class="label" for="adviceTarget">지급대상</label>
-          <div class="selbox">
-            <select id="adviceTarget">
-              <option value="external" selected>외부 자문위원</option>
-              <option value="internal">내부직원</option>
-            </select>
+        <div class="row">
+          <div class="field">
+            <label class="label" for="adviceMode">자문 방식</label>
+            <div class="selbox">
+              <select id="adviceMode" aria-describedby="adviceHint">
+                <option value="meeting" selected>대면 자문</option>
+                <option value="written">서면 자문</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="adviceTarget">지급대상</label>
+            <div class="selbox">
+              <select id="adviceTarget" aria-describedby="adviceHint">
+                <option value="external" selected>외부 자문위원</option>
+                <option value="internal">내부직원</option>
+              </select>
+            </div>
           </div>
         </div>
-        <p class="hint">상한: 1시간 이하 <b>100,000원</b> · 1시간 초과 <b>130,000원</b>(1회) · 1일 상한 <b>300,000원</b>. 내부직원 지급 불가, 슈퍼비전 기록 첨부.</p>
+        <p class="hint" id="adviceHint">상한: 서면 자문 1회 <b>100,000원</b> · 대면 자문 1시간 이하 <b>100,000원</b> / 1시간 초과 <b>130,000원</b>(1회) · 1일 총액(1회 금액 × 1일 횟수) <b>300,000원</b>. 내부직원 지급 불가, 슈퍼비전 기록 첨부.</p>
       </div>
 
       <!-- 인쇄비 -->
@@ -633,7 +644,7 @@ footer a{color:var(--brand-d)}
     <!-- 단가 체크 결과 -->
     <div class="card" id="unitCard">
       <h2 class="card-t"><span class="dot"></span>단가 체크 결과</h2>
-      <div id="unitOut"><div class="urow"><div class="un"><b>강사비</b><span>1급 · 250,000원 × 1시간 × 8회 · 1회 상한 250,000원 · 상한 안 — 총 2,000,000원(상한 2,000,000원)</span></div><span class="uv num">2,000,000원</span><span class="badge ok">정상</span></div><div class="urow"><div class="un"><b>식사비</b><span>15,000원 × 20명 × 6회 · 상한 안 — 1인 1식 15,000원 이하</span></div><span class="uv num">1,800,000원</span><span class="badge ok">정상</span></div><div class="urow"><div class="un"><b>다과비</b><span>7,500원 × 20명 × 10회 · 상한 안 — 1인 7,500원 이하</span></div><span class="uv num">1,500,000원</span><span class="badge ok">정상</span></div><div class="urow"><div class="un"><b>자문비</b><span>100,000원 × 4회 · 1회 1시간 · 상한 안 — 1회 100,000원 이하 · 1일 상한 300,000원</span></div><span class="uv num">400,000원</span><span class="badge ok">정상</span></div><div class="urow"><div class="un"><b>인쇄비</b><span>8,000원 × 20부 × 1회 · 기준표 상한 없음 · 견적·산출근거 첨부 확인</span></div><span class="uv num">160,000원</span><span class="badge ok">정상</span></div></div>
+      <div id="unitOut"><div class="urow"><div class="un"><b>강사비</b><span>1급 · 250,000원 × 1시간 × 8회 · 1회 상한 250,000원 · 상한 안 — 총 2,000,000원(상한 2,000,000원)</span></div><span class="uv num">2,000,000원</span><span class="badge ok">정상</span></div><div class="urow"><div class="un"><b>식사비</b><span>15,000원 × 20명 × 6회 · 상한 안 — 1인 1식 15,000원 이하</span></div><span class="uv num">1,800,000원</span><span class="badge ok">정상</span></div><div class="urow"><div class="un"><b>다과비</b><span>7,500원 × 20명 × 10회 · 상한 안 — 1인 7,500원 이하</span></div><span class="uv num">1,500,000원</span><span class="badge ok">정상</span></div><div class="urow"><div class="un"><b>자문비</b><span>대면 · 100,000원 × 1일 3회 · 1회 1시간 · 상한 안 — 1회 100,000원 이하 · 1일 총액 300,000원(상한 300,000원)</span></div><span class="uv num">300,000원</span><span class="badge ok">정상</span></div><div class="urow"><div class="un"><b>인쇄비</b><span>8,000원 × 20부 × 1회 · 기준표 상한 없음 · 견적·산출근거 첨부 확인</span></div><span class="uv num">160,000원</span><span class="badge ok">정상</span></div></div>
     </div>
 
     <!-- 지자체 추가 점검 -->
@@ -697,7 +708,7 @@ footer a{color:var(--brand-d)}
     <details class="acc" open>
       <summary><h2>2026년 강사비·자문비·식사·다과 단가 상한</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
-        <p class="sub" style="margin-top:0">사회복지공동모금회 배분사업 수행안내자료의 ‘강사비 및 기타 경비 예산편성 기준표’(2026년)를 검증용으로 다시 정리한 <b>참고값</b>입니다. 지회·연도별 기준표가 다르면 해당 자료가 우선합니다.</p>
+        <p class="sub" style="margin-top:0">사회복지공동모금회 배분사업 수행안내자료의 ‘강사비 및 기타 경비 예산편성 기준표’(2026년)를 검증용으로 다시 정리한 <b>참고값</b>입니다. 지회·연도별 기준표가 다르면 해당 자료가 우선합니다. 맨 아래 <b>비품·장비 50% 한도</b>는 이 기준표가 아닌 별도 배분신청 기준에서 가져온 항목임을 표에 함께 적었습니다.</p>
         <div class="tblwrap tbl-cards">
           <table>
             <caption>2026년 예산편성 기준 참고값 — 단가는 최대 사용 한도</caption>
@@ -720,13 +731,14 @@ footer a{color:var(--brand-d)}
               <tr><td data-label="항목">숙박행사비</td><td data-label="기준">1인 180,000원</td><td data-label="비고">1박 2일 기준(한도 내 숙박·식비·다과 통합)</td></tr>
               <tr><td data-label="항목">국내여비</td><td data-label="기준">일비 25,000원 · 식비 25,000원 (1일)</td><td data-label="비고">시외 출장 기준</td></tr>
               <tr><td data-label="항목">숙박비</td><td data-label="기준">서울 100,000원 · 기타 80,000원 (1박)</td><td data-label="비고">1인 1실</td></tr>
-              <tr class="hi"><td data-label="항목">비품·장비 한도</td><td data-label="기준">신청금액의 50%</td><td data-label="비고">초과 시 기능보강사업으로 신청</td></tr>
+              <tr class="hi"><td data-label="항목">비품·장비 한도</td><td data-label="기준">신청금액의 50%</td><td data-label="비고">초과 시 기능보강사업으로 신청 (모금회 배분신청 안내 기준 — 아래 출처 참고)</td></tr>
               <tr><td data-label="항목">내부결재 한도</td><td data-label="기준">배분금 5백만 원 이하 100만 원 · 초과 시 20%</td><td data-label="비고">누적 1천만 원 초과 시 모금회 승인</td></tr>
               <tr><td data-label="항목">결과보고 제출기한</td><td data-label="기준">사업종료 후 30일</td><td data-label="비고">지자체 보조금은 완료 후 2개월(조례·교부결정서 확인)</td></tr>
               <tr><td data-label="항목">예산변경 신청기한</td><td data-label="기준">사업종료 30일 전</td><td data-label="비고">6개월 이하 사업은 14일 전</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="note"><b>비품·장비 50% 한도 출처.</b> 이 한도는 위 수행안내자료의 ‘강사비 및 기타 경비 예산편성 기준표’(p.32~36)에는 없는 항목으로, 모금회 배분신청(프로포절) 예산 편성 안내의 “비품·장비 구입비가 신청금액의 50%를 초과하면 프로그램사업이 아니라 기능보강사업으로 신청”이라는 기준을 정리한 것입니다. 연도·지회 공고나 지자체 보조금 지침에서 한도를 달리 정하면 그 기준이 우선합니다.</p>
         <p class="note" style="margin-bottom:0"><b>강사비 초과시간.</b> 같은 날 같은 대상에게 같은 내용(과목)을 강의해 2회 이상으로 나누어도 두 번째 시간부터는 초과시간으로 계산합니다. 강의시간 30분 미만은 산출에서 제외하고 30분 이상은 1시간으로 계산합니다. <b>인건비 가이드라인.</b> 2026년 사회복지시설 종사자 인건비 가이드라인(보건복지부, 2026.1.6.)은 시설 종사자 보수 권고 기준으로, 본 계산기의 단가표와는 별개입니다.</p>
       </div>
     </details>
@@ -737,12 +749,13 @@ footer a{color:var(--brand-d)}
     <details class="acc">
       <summary><h2>지원처별로 다른 점 — 공동모금회 vs 지자체 보조금</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
-        <p class="sub" style="margin-top:0">공동모금회와 지자체 보조금은 규칙이 다릅니다. 특히 이자 반납·전용통장·제출기한·예산 구조가 다르니 지원처를 먼저 정하고 서식을 고르세요.</p>
+        <p class="sub" style="margin-top:0">5개 비목 기준 단가(강사비·식사비·다과비·자문비)와 비품·장비 50% 한도는 공동모금회·지자체 보조금에 공통으로 적용됩니다. 지원처에 따라 달라지는 것은 계좌·카드, 이자, 집행 시기, 제출기한, 예산 구조, 증빙이고, 지원처를 바꾸면 결과 배지·예산 항목 안내·추가 점검 4항목이 함께 전환됩니다.</p>
         <div class="tblwrap tbl-cards">
           <table>
             <caption>지원처별 차이 — 2026년 기준 참고값</caption>
             <thead><tr><th>구분</th><th>공동모금회</th><th>지자체 보조금</th></tr></thead>
             <tbody>
+              <tr><td data-label="구분">단가·비품 한도</td><td data-label="공동모금회">공통 — 강사비·식사·다과·자문비 기준 단가, 비품·장비 신청금액의 50%</td><td data-label="지자체 보조금">공통 — 같음(지자체 공고·조례에 별도 기준이 있으면 그 기준 우선)</td></tr>
               <tr><td data-label="구분">계좌·카드</td><td data-label="공동모금회">기관 계좌 사용, 전용통장 의무는 없음</td><td data-label="지자체 보조금">전용통장 + 전용카드(체크) 원칙</td></tr>
               <tr class="hi"><td data-label="구분">이자</td><td data-label="공동모금회">정산 시 함께 반환</td><td data-label="지자체 보조금">이자 전액 반납</td></tr>
               <tr><td data-label="구분">집행 시기</td><td data-label="공동모금회">사업기간 내 집행</td><td data-label="지자체 보조금">교부결정 이전 집행분은 보전 불가</td></tr>
@@ -752,7 +765,7 @@ footer a{color:var(--brand-d)}
             </tbody>
           </table>
         </div>
-        <p class="note" style="margin-bottom:0"><b>지방보조금 관리기준</b>은 행정안전부예규 제353호(2025.12.30. 일부개정, 2026.1.1. 시행)이고, 제378호(2026.8.18. 시행)에서 지방보조사업비 보조세목(별표 1의4)이 정비됐습니다. 세부 기한·기준은 해당 지자체 조례·교부결정서가 우선합니다.</p>
+        <p class="note" style="margin-bottom:0"><b>지방보조금 관리기준</b>(행정안전부예규)은 제353호(2025.12.30. 일부개정, 2026.1.1. 시행)를 거쳐 제378호(2026.8.18. 발령·시행)로 개정됐습니다. 다만 제378호 부칙에 따라 <b>별표 1의4(지방보조사업비 보조비목 및 보조세목) 개정은 2027-01-01 시행 예정</b>이므로 그 전까지는 종전 보조세목을 적용합니다. 세부 기한·기준은 해당 지자체 조례·교부결정서가 우선합니다.</p>
       </div>
     </details>
   </section>
@@ -779,7 +792,7 @@ footer a{color:var(--brand-d)}
     </details>
     <details>
       <summary>지자체 보조금이면 무엇이 다른가요?</summary>
-      <div class="a">지원처를 ‘지자체 보조금’으로 고르면 추가 점검 4항목이 켜집니다 — <b>① 이자 전액 반납 ② 전용통장·전용카드(체크) 증빙 ③ 교부결정 이전 집행분 보전 불가 ④ 완료 후 2개월 내 실적·정산보고</b>(기한은 조례·교부결정서 확인). 근거는 지방보조금 관리기준(행정안전부예규)입니다.</div>
+      <div class="a">5개 비목 공통 기준 단가(강사비·식사·다과·자문비)와 비품·장비 50% 한도는 그대로 적용되고, 결과 배지·예산 항목 안내(보조비목–보조세목)가 지자체 기준으로 바뀝니다. 여기에 추가 점검 4항목이 켜집니다 — <b>① 이자 전액 반납 ② 전용통장·전용카드(체크) 증빙 ③ 교부결정 이전 집행분 보전 불가 ④ 완료 후 2개월 내 실적·정산보고</b>(기한은 조례·교부결정서 확인). 근거는 지방보조금 관리기준(행정안전부예규)입니다.</div>
     </details>
     <details>
       <summary>입력한 값이 저장되거나 전송되나요?</summary>
@@ -794,11 +807,11 @@ footer a{color:var(--brand-d)}
       <div class="acc-body">
         <p class="sub" style="margin-top:0">단가·한도는 공공기관 안내와 2026년 배분사업 수행안내자료에서 확인했습니다. 확인일은 <b>2026-12-21</b>입니다. 기준표는 지회·연도별로 달라질 수 있는 참고값입니다.</p>
         <ul class="src">
-          <li><a href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000270884" target="_blank" rel="noopener">행정안전부 — 지방보조금 관리기준</a> (행정안전부예규 제353호, 2025.12.30. 일부개정 · 2026.1.1. 시행)</li>
-          <li><a href="https://mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000016&amp;nttId=128826" target="_blank" rel="noopener">행정안전부 — 지방보조금 관리기준 일부 개정 알림</a> (제378호, 2026.8.18. 시행 · 지방보조사업비 보조세목 정비)</li>
-          <li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=168403893" target="_blank" rel="noopener">행정안전부 — 지방보조사업비 보조비목 및 보조세목(별표 1의4)</a> (인건비·운영비·사업비·자본보조 구분)</li>
+          <li><a href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000284062" target="_blank" rel="noopener">행정안전부 — 지방보조금 관리기준</a> (행정안전부예규 제378호, 2026.8.18. 일부개정·시행 / 종전 제353호 2026.1.1. 시행)</li>
+          <li><a href="https://mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000016&amp;nttId=128826" target="_blank" rel="noopener">행정안전부 — 지방보조금 관리기준 일부 개정 알림</a> (제378호, 2026.8.18. 발령 · 별표 1의4 지방보조사업비 보조세목 정비는 2027-01-01 시행 예정)</li>
+          <li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=168403893" target="_blank" rel="noopener">행정안전부 — 지방보조사업비 보조비목 및 보조세목(별표 1의4)</a> (인건비·운영비·사업비·자본보조 구분 · 개정 별표는 2027-01-01 시행 예정)</li>
           <li><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0021&amp;list_no=1488526&amp;mid=a10413000000" target="_blank" rel="noopener">보건복지부 — 2026년 사회복지시설 종사자 인건비 가이드라인</a> (2026.1.6. · 기본급 3.5% 인상)</li>
-          <li><a href="https://nyjwf.or.kr/File/e4281ebc747d1a45c3f6afe5a97701a2" target="_blank" rel="noopener">사회복지공동모금회 2026년 배분사업 수행안내자료</a> (경기북부 사업본부 배포본 · 강사비 및 기타 경비 예산편성 기준표 p.31~34 · 남양주시복지재단 공개 파일)</li>
+          <li><a href="https://nyjwf.or.kr/File/e4281ebc747d1a45c3f6afe5a97701a2" target="_blank" rel="noopener">사회복지공동모금회 2026년 배분사업 수행안내자료</a> (경기북부 사업본부 배포본 · 강사비 및 기타 경비 예산편성 기준표 p.32~36 · 남양주시복지재단 공개 파일. 비품·장비 50% 한도는 이 기준표에 없어 모금회 배분신청 안내 기준을 별도 표기)</li>
           <li><a href="https://eef.kr/gov/onrainbaebunsincheong/" target="_blank" rel="noopener">사랑의열매 온라인배분신청 — 2026년 사업수행 안내자료·제출 서류 안내</a></li>
         </ul>
         <p class="note" style="margin:10px 0 0">계산 결과는 참고용 추정치입니다. 법률·회계·세무 자문을 대신하지 않으며, 최종 판단은 해당 배분 공고의 지침·기관 양식과 사업·회계 담당 기준을 따르세요. 상한액·한도는 지회와 연도에 따라 달라질 수 있습니다.</p>
@@ -903,7 +916,7 @@ footer a{color:var(--brand-d)}
         {
           "@type": "Question",
           "name": "지자체 보조금이면 무엇이 다른가요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "지원처를 지자체 보조금으로 고르면 이자 전액 반납, 전용통장·전용카드(체크) 증빙, 교부결정 이전 집행분 보전 불가, 완료 후 2개월 내 실적·정산보고 4항목이 추가됩니다. 근거는 지방보조금 관리기준(행정안전부예규)입니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "5개 비목 공통 기준 단가와 비품·장비 50% 한도는 그대로 적용되고, 결과 배지·예산 항목 안내가 지자체 기준으로 바뀝니다. 지원처를 지자체 보조금으로 고르면 이자 전액 반납, 전용통장·전용카드(체크) 증빙, 교부결정 이전 집행분 보전 불가, 완료 후 2개월 내 실적·정산보고 4항목이 추가됩니다. 근거는 지방보조금 관리기준(행정안전부예규)입니다."}
         },
         {
           "@type": "Question",
@@ -943,7 +956,7 @@ footer a{color:var(--brand-d)}
     if (isNaN(v) || v < 0) return 0;
     return v;
   }
-  function readInt(el) { return Math.round(readNum(el)); }
+  function readInt(el) { return Math.floor(readNum(el)); }
 
   var GRADE = {
     special: { label: '특별', base: 350000, extra: 150000 },
@@ -967,10 +980,14 @@ footer a{color:var(--brand-d)}
     lectureGrade: 'g1', lectureRate: '250,000', lectureHours: '1', lectureSessions: '8', lectureTarget: 'external',
     mealRate: '15,000', mealPersons: '20', mealTimes: '6', mealExternal: true,
     snackRate: '7,500', snackPersons: '20', snackTimes: '10', snackExternal: true,
-    adviceRate: '100,000', adviceHours: '1', adviceTimes: '4', adviceTarget: 'external',
+    adviceRate: '100,000', adviceHours: '1', adviceTimes: '3', adviceMode: 'meeting', adviceTarget: 'external',
     printRate: '8,000', printQty: '20', printTimes: '1'
   };
   var source = 'cheong';
+  var SRC_HINT = {
+    cheong: '공동모금회 기준: 5개 비목 기준 단가와 비품·장비 50% 한도는 지자체 보조금과 공통으로 적용됩니다. 목은 인건비·사업비·관리운영비 3개, 결과보고는 사업종료 후 30일. 지자체 보조금을 고르면 결과 배지·예산 항목 안내(보조비목–보조세목)가 전환되고 이자 반납·전용통장 등 추가 점검 4항목이 켜집니다.',
+    local: '지자체 보조금 기준: 5개 비목 기준 단가와 비품·장비 50% 한도는 공동모금회와 공통으로 적용됩니다. 결과 배지·예산 항목 안내(보조비목–보조세목)가 지자체 기준으로 전환되고, 아래와 같이 이자 전액 반납 · 전용통장·전용카드(체크) · 교부결정 이전 집행분 보전 불가 · 완료 후 2개월 내 정산(조례·교부결정서 확인) 4가지 추가 점검이 켜집니다.'
+  };
 
   function badgeClass(level) {
     if (level === 'fail') return 'fail';
@@ -991,7 +1008,7 @@ footer a{color:var(--brand-d)}
     var lSess = readInt($('lectureSessions'));
     var lInternal = $('lectureTarget').value === 'internal';
     var lecture = { key: 'lecture', name: '강사비', status: 'skip', text: '시간·금액·회기 수를 모두 넣으면 판정합니다.', total: 0, detail: '' };
-    $('lectureHint').textContent = grade.label + ' 강사: 1시간 ' + fmt(grade.base) + '원 · 초과 매시간 ' + fmt(grade.extra) + '원. 30분 이상은 1시간으로 올리고 30분 미만은 시간 산출에서 제외합니다.';
+    $('lectureHint').textContent = grade.label + ' 강사: 1시간 ' + fmt(grade.base) + '원 · 초과 매시간 ' + fmt(grade.extra) + '원. 30분 이상은 1시간으로 올리고 30분 미만은 시간 산출에서 제외합니다. 등급을 바꾸면 시간당 강사비가 그 등급 상한으로 자동 입력됩니다(직접 수정 가능).';
     if (lRate > 0 || lSess > 0 || lHoursRaw > 0) {
       if (lRate <= 0 || lSess <= 0 || lHoursRaw <= 0) {
         lecture.status = 'skip';
@@ -1076,16 +1093,18 @@ footer a{color:var(--brand-d)}
     }
 
     /* ── 자문비 ── */
-    var aRate = readInt($('adviceRate')), aHours = readNum($('adviceHours')), aTimes = readInt($('adviceTimes')), aInternal = $('adviceTarget').value === 'internal';
+    var aRate = readInt($('adviceRate')), aHours = readNum($('adviceHours')), aTimes = readInt($('adviceTimes'));
+    var aInternal = $('adviceTarget').value === 'internal';
+    var aWritten = $('adviceMode') && $('adviceMode').value === 'written';
     var advice = { key: 'advice', name: '자문비', status: 'skip', text: '금액·시간·횟수를 모두 넣으면 판정합니다.', total: 0, detail: '' };
     if (aRate > 0 || aTimes > 0) {
       if (aRate <= 0 || aHours <= 0 || aTimes <= 0) {
         advice.status = 'skip';
         advice.text = '금액·시간·횟수를 모두 넣으면 판정합니다.';
       } else {
-        var aCap = aHours <= 1 ? CAP.advice : CAP.adviceOver;
+        var aCap = aWritten ? CAP.advice : (aHours <= 1 ? CAP.advice : CAP.adviceOver);
         advice.total = aRate * aTimes;
-        advice.detail = fmt(aRate) + '원 × ' + aTimes + '회 · 1회 ' + aHours + '시간';
+        advice.detail = (aWritten ? '서면' : '대면') + ' · ' + fmt(aRate) + '원 × 1일 ' + aTimes + '회 · 1회 ' + aHours + '시간';
         var aFail = false;
         if (aInternal) {
           aFail = true;
@@ -1093,14 +1112,14 @@ footer a{color:var(--brand-d)}
         }
         if (aRate > aCap) {
           aFail = true;
-          issues.push({ level: 'fail', text: '자문비 상한 초과 — 1회 ' + (aHours <= 1 ? '1시간 이하 ' : '1시간 초과 ') + fmt(aCap) + '원인데 입력은 ' + fmt(aRate) + '원입니다(검증 5번).' });
+          issues.push({ level: 'fail', text: '자문비 상한 초과 — 1회 ' + (aWritten ? '서면 자문 ' : (aHours <= 1 ? '1시간 이하 ' : '1시간 초과 ')) + fmt(aCap) + '원인데 입력은 ' + fmt(aRate) + '원입니다(검증 5번).' });
         }
-        if (aRate > CAP.adviceDay) {
+        if (advice.total > CAP.adviceDay) {
           aFail = true;
-          issues.push({ level: 'fail', text: '자문비 1일 상한 초과 — 1일 상한 ' + fmt(CAP.adviceDay) + '원을 넘었습니다.' });
+          issues.push({ level: 'fail', text: '자문비 1일 상한 초과 — 1일 총액 ' + fmt(advice.total) + '원(1회 ' + fmt(aRate) + '원 × ' + aTimes + '회)이 1일 상한 ' + fmt(CAP.adviceDay) + '원을 넘습니다(검증 5번).' });
         }
         advice.status = aFail ? 'fail' : 'ok';
-        if (!aFail) advice.text = '상한 안 — 1회 ' + fmt(aCap) + '원 이하 · 1일 상한 ' + fmt(CAP.adviceDay) + '원';
+        if (!aFail) advice.text = '상한 안 — 1회 ' + fmt(aCap) + '원 이하 · 1일 총액 ' + fmt(advice.total) + '원(상한 ' + fmt(CAP.adviceDay) + '원)';
       }
     }
     items.push(advice);
@@ -1189,25 +1208,31 @@ footer a{color:var(--brand-d)}
     $('gSelfRate').textContent = pct(self, total) + '%';
     $('gGrantRate').textContent = pct(grant, total) + '%';
     var gd = $('gDiff');
-    gd.textContent = diff === 0 ? '0원' : ((diff > 0 ? '+' : '−') + fmt(Math.abs(diff)) + '원');
-    gd.className = 'v ' + (diff === 0 ? 'good' : 'bad');
+    if (total <= 0) {
+      gd.textContent = '—';
+      gd.className = 'v';
+    } else {
+      gd.textContent = diff === 0 ? '0원' : ((diff > 0 ? '+' : '−') + fmt(Math.abs(diff)) + '원');
+      gd.className = 'v ' + (diff === 0 ? 'good' : 'bad');
+    }
     var gu = $('gUnit');
     if (entered === 0) { gu.textContent = '미입력'; gu.className = 'v'; }
     else if (failUnits > 0) { gu.textContent = failUnits + '건 위반'; gu.className = 'v bad'; }
     else { gu.textContent = okUnits + '/' + entered + ' 정상'; gu.className = 'v good'; }
 
     var wb = $('warnOut');
+    var issueHtml = issues.map(function (it) {
+      return '<div class="wi ' + it.level + '"><b>' + (it.level === 'fail' ? '위반' : '확인') + '</b>' + it.text + '</div>';
+    }).join('');
     if (total <= 0) {
       wb.className = 'warnbox';
-      wb.innerHTML = '<div class="wi warn"><b>확인</b> 보조금과 자부담을 입력하세요. 기본 샘플 값은 아래 ‘가이드 샘플 값 넣기’로 불러올 수 있습니다.</div>';
+      wb.innerHTML = '<div class="wi warn"><b>확인</b> 보조금과 자부담을 입력하세요. 기본 샘플 값은 아래 ‘가이드 샘플 값 넣기’로 불러올 수 있습니다.</div>' + issueHtml;
     } else if (issues.length === 0) {
       wb.className = 'warnbox ok';
       wb.innerHTML = '<div class="wi ok"><b>통과</b> 입력만으로 확인되는 비목·단가 항목에서 위반이 없습니다. 예산변경·집행·결과보고는 14규칙 워크북에서 이어서 확인하세요.</div>';
     } else {
       wb.className = 'warnbox';
-      wb.innerHTML = issues.map(function (it) {
-        return '<div class="wi ' + it.level + '"><b>' + (it.level === 'fail' ? '위반' : '확인') + '</b>' + it.text + '</div>';
-      }).join('');
+      wb.innerHTML = issueHtml;
     }
 
     /* ── allocation rows ── */
@@ -1260,23 +1285,33 @@ footer a{color:var(--brand-d)}
     }).join('');
 
     $('localBox').hidden = source !== 'local';
+    $('partHintSrc').innerHTML = source === 'local'
+      ? '지금 지원처는 <b>지자체 보조금</b> — 제출 서식은 보조비목(편성목)–보조세목(통계목) 구조입니다. 5개 비목 기준 단가와 비품·장비 50% 한도 판정은 공동모금회와 공통으로 적용됩니다.'
+      : '지금 지원처는 <b>공동모금회</b> — 목은 <b>인건비·사업비·관리운영비</b> 3개이고, 자본보조(비품·장비)와 기타는 지자체 보조비목·한도 점검을 함께 보려고 나눈 실무용 구분입니다.';
   }
 
   function bindNum(el, allowDot) {
     if (!el) return;
     el.addEventListener('input', function () {
-      var raw = el.value.replace(/,/g, '');
+      var raw = el.value.replace(/,/g, '').replace(/[^0-9.]/g, '');
+      var parts = raw.split('.');
+      var head = parts[0] === '' ? '' : Number(parts[0]).toLocaleString('ko-KR');
+      var hasDot = parts.length > 1;
+      var frac = hasDot ? parts.slice(1).join('').replace(/\./g, '') : '';
       if (allowDot) {
-        raw = raw.replace(/[^0-9.]/g, '');
-        var ps = raw.split('.');
-        raw = ps.shift();
-        if (ps.length) raw = raw + '.' + ps.join('').slice(0, 2);
-        if (raw === '') el.value = '';
-        else { var p2 = raw.split('.'); var head = p2[0] ? Number(p2[0]).toLocaleString('ko-KR') : '0'; el.value = head + (p2.length > 1 ? '.' + p2[1] : ''); }
+        el.value = (head === '' ? (hasDot ? '0' : '') : head) + (hasDot ? '.' + frac.slice(0, 2) : '');
+      } else if (hasDot && frac === '') {
+        /* 정수 칸: 소수점을 막 입력한 순간에는 점만 유지하고, 소수 자리가 들어오면 절사 */
+        el.value = (head === '' ? '0' : head) + '.';
       } else {
-        raw = raw.replace(/[^0-9]/g, '');
-        el.value = raw === '' ? '' : Number(raw).toLocaleString('ko-KR');
+        el.value = head;
       }
+      calc();
+    });
+    el.addEventListener('blur', function () {
+      if (el.value.indexOf('.') === -1) return;
+      var intPart = el.value.replace(/,/g, '').split('.')[0].replace(/[^0-9]/g, '');
+      el.value = intPart === '' ? '' : Number(intPart).toLocaleString('ko-KR');
       calc();
     });
   }
@@ -1289,7 +1324,12 @@ footer a{color:var(--brand-d)}
     bindNum($('lectureHours'), true);
     bindNum($('adviceHours'), true);
 
-    ['lectureGrade', 'lectureTarget', 'adviceTarget'].forEach(function (id) {
+    $('lectureGrade').addEventListener('change', function () {
+      var g = GRADE[this.value] || GRADE.g1;
+      $('lectureRate').value = g.base.toLocaleString('ko-KR');
+      calc();
+    });
+    ['lectureTarget', 'adviceMode', 'adviceTarget'].forEach(function (id) {
       $(id).addEventListener('change', calc);
     });
     ['mealExternal', 'snackExternal'].forEach(function (id) {
@@ -1302,9 +1342,7 @@ footer a{color:var(--brand-d)}
         var b = e.currentTarget;
         source = b.getAttribute('data-source');
         for (var j = 0; j < srcBtns.length; j++) srcBtns[j].setAttribute('aria-pressed', srcBtns[j] === b ? 'true' : 'false');
-        $('srcHint').textContent = source === 'local'
-          ? '지자체 보조금 기준: 이자 전액 반납 · 전용통장·전용카드(체크) · 교부결정 이전 집행분 보전 불가 · 완료 후 2개월 내 정산(조례·교부결정서 확인). 아래에 4가지 추가 점검이 표시됩니다.'
-          : '공동모금회 기준: 목은 인건비·사업비·관리운영비, 결과보고는 사업종료 후 30일. 지자체 보조금을 고르면 이자 반납·전용통장 등 추가 점검 4항목이 켜집니다.';
+        $('srcHint').textContent = SRC_HINT[source] || SRC_HINT.cheong;
         calc();
       });
     }
@@ -1321,11 +1359,12 @@ footer a{color:var(--brand-d)}
       $('snackRate').value = DEFAULTS.snackRate; $('snackPersons').value = DEFAULTS.snackPersons; $('snackTimes').value = DEFAULTS.snackTimes;
       $('snackExternal').checked = DEFAULTS.snackExternal;
       $('adviceRate').value = DEFAULTS.adviceRate; $('adviceHours').value = DEFAULTS.adviceHours; $('adviceTimes').value = DEFAULTS.adviceTimes;
+      $('adviceMode').value = DEFAULTS.adviceMode;
       $('adviceTarget').value = DEFAULTS.adviceTarget;
       $('printRate').value = DEFAULTS.printRate; $('printQty').value = DEFAULTS.printQty; $('printTimes').value = DEFAULTS.printTimes;
       source = 'cheong';
       for (var k = 0; k < srcBtns.length; k++) srcBtns[k].setAttribute('aria-pressed', srcBtns[k].getAttribute('data-source') === 'cheong' ? 'true' : 'false');
-      $('srcHint').textContent = '공동모금회 기준: 목은 인건비·사업비·관리운영비, 결과보고는 사업종료 후 30일. 지자체 보조금을 고르면 이자 반납·전용통장 등 추가 점검 4항목이 켜집니다.';
+      $('srcHint').textContent = SRC_HINT.cheong;
       calc();
     });
 
