@@ -23,8 +23,8 @@ LASTMOD_BY_PATH = {
     "/en/korea-wh/": "2026-12-16",
     "/en/korea-wh/pay/": "2026-12-16",
     "/ai-office/": "2026-12-17",
-    "/refund-calculator/": "2026-12-20",
-    "/juhyu-calculator/": "2026-12-20",
+    "/refund-calculator/": "2026-12-21",
+    "/juhyu-calculator/": "2026-12-21",
     "/case-01/": "2026-12-18",
     "/senior-care-privacy/": "2026-12-18",
     # 2026-12-19: 양주시 17단계 신설 + 36개 지역 동기화(허브·소개·문의·방침·야간 가이드·가이드)
@@ -35,12 +35,9 @@ LASTMOD_BY_PATH = {
     "/privacy.html": "2026-12-19",
     "/guides/": "2026-12-19",
     "/guides/minwon24-night-guide.html": "2026-12-19",
-    # 2026-12-20: 사회복지 프로포절 팩 전용 랜딩 /welfare/ 신설 + 4대보험 vs 3.3% 실수령액 계산기 /net-pay-calculator/ 신설
-    "/welfare/": "2026-12-20",
-    "/net-pay-calculator/": "2026-12-20",
-    "/": "2026-12-20",
-    # 2026-12-21: /welfare-calculator/ 신설 + /welfare/ 연결 + /net-pay-calculator/ 교차 QA 8건 반영 + 허브 카드·푸터
+    # 2026-12-21: /welfare-calculator/ 신설 + /severance-calculator/ 신설 + /welfare/·/net-pay-calculator/·/juhyu-calculator/·/refund-calculator/ 연결 + 허브 카드·푸터
     "/welfare-calculator/": "2026-12-21",
+    "/severance-calculator/": "2026-12-21",
     "/welfare/": "2026-12-21",
     "/net-pay-calculator/": "2026-12-21",
     "/": "2026-12-21",
@@ -71,6 +68,7 @@ PAGES = (
        ("/refund-calculator/", "0.8", "weekly"),
        ("/net-pay-calculator/", "0.8", "weekly"),
        ("/welfare-calculator/", "0.8", "weekly"),
+       ("/severance-calculator/", "0.8", "weekly"),
        ("/guides/", "0.8", "weekly"),
        ("/guides/juhyu-guide.html", "0.8", "monthly"),
        ("/guides/minwon24-night-guide.html", "0.8", "monthly"),

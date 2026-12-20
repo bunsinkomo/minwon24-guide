@@ -575,7 +575,7 @@ footer a{color:var(--brand-d)}
 
     <!-- 결과 -->
     <div class="receipt" id="resultOut" aria-live="polite">
-      <div class="rbadges"><span class="rb" id="badgeSrc">공동모금회 배분사업</span><span class="rb">2026년 기준 참고값</span><span class="rb" id="badgeJudge">위반 0건</span></div>
+      <div class="rbadges"><span class="rb" id="badgeSrc">공동모금회 배분사업</span><span class="rb">2026년 기준 참고값</span><span class="rb" id="badgeJudge">위반 0건 · 확인 0건</span></div>
       <p class="rt" id="verdictLabel">1분 검증 결과 — 제출 전 확인</p>
       <p class="big"><span id="verdictBig">위반 0건</span></p>
       <p class="rsub" id="verdictSub">총 사업비 14,300,000원 = 보조금 11,960,000원 + 자부담 2,340,000원 · 확인 0건</p>
@@ -585,7 +585,7 @@ footer a{color:var(--brand-d)}
         <div><span class="k">비목 합계 − 총 사업비</span><span class="v good" id="gDiff">0원</span></div>
         <div><span class="k">단가 체크</span><span class="v good" id="gUnit">5/5 정상</span></div>
       </div>
-      <div class="warnbox" id="warnOut"></div>
+      <div class="warnbox ok" id="warnOut"><div class="wi ok"><b>통과</b> 입력만으로 확인되는 비목·단가 항목에서 위반이 없습니다. 예산변경·집행·결과보고는 14규칙 워크북에서 이어서 확인하세요.</div></div>
     </div>
 
     <!-- RES-CTA:START — 계산 결과 바로 아래 유료 동선. cta_pos=result / welfare 상세 -->
@@ -603,28 +603,28 @@ footer a{color:var(--brand-d)}
     <div class="card" id="allocCard">
       <h2 class="card-t"><span class="dot"></span>비목별 비율과 판정</h2>
       <div class="arow" data-key="labor">
-        <div class="ahead"><span class="aname">인건비</span><span class="badge skip astat">—</span><span class="aval num">0원</span><span class="apct num">0.0%</span></div>
-        <div class="abar"><i></i></div>
+        <div class="ahead"><span class="aname">인건비</span><span class="badge astat ok">범위 안 30~45%</span><span class="aval num">4,400,000원</span><span class="apct num">30.8%</span></div>
+        <div class="abar"><i style="width:30.7692%"></i></div>
         <p class="anote">일반 범위 30~45% · 강사비·자원봉사활동비·단순인건비 등</p>
       </div>
       <div class="arow" data-key="project">
-        <div class="ahead"><span class="aname">사업비</span><span class="badge skip astat">—</span><span class="aval num">0원</span><span class="apct num">0.0%</span></div>
-        <div class="abar"><i></i></div>
+        <div class="ahead"><span class="aname">사업비</span><span class="badge astat ok">범위 안 45~60%</span><span class="aval num">7,800,000원</span><span class="apct num">54.5%</span></div>
+        <div class="abar"><i style="width:54.5455%"></i></div>
         <p class="anote">일반 범위 45~60% · 재료비·식사·다과·홍보·사업활동비 등</p>
       </div>
       <div class="arow" data-key="operate">
-        <div class="ahead"><span class="aname">운영비</span><span class="badge skip astat">—</span><span class="aval num">0원</span><span class="apct num">0.0%</span></div>
-        <div class="abar"><i></i></div>
+        <div class="ahead"><span class="aname">운영비</span><span class="badge astat ok">범위 안 10~15%</span><span class="aval num">1,800,000원</span><span class="apct num">12.6%</span></div>
+        <div class="abar"><i style="width:12.5874%"></i></div>
         <p class="anote">일반 범위 10~15% · 관리운영비(사업운영비·회의비·통신비·공공요금)</p>
       </div>
       <div class="arow" data-key="capital">
-        <div class="ahead"><span class="aname">자본보조</span><span class="badge skip astat">—</span><span class="aval num">0원</span><span class="apct num">0.0%</span></div>
-        <div class="abar"><i></i></div>
+        <div class="ahead"><span class="aname">자본보조</span><span class="badge astat ok">50% 이하</span><span class="aval num">300,000원</span><span class="apct num">2.1%</span></div>
+        <div class="abar"><i style="width:2.0979%"></i></div>
         <p class="anote">비품·장비 — 신청금액의 <b>50% 이하</b> (초과 시 기능보강사업으로 신청)</p>
       </div>
       <div class="arow" data-key="other">
-        <div class="ahead"><span class="aname">기타</span><span class="badge skip astat">—</span><span class="aval num">0원</span><span class="apct num">0.0%</span></div>
-        <div class="abar"><i></i></div>
+        <div class="ahead"><span class="aname">기타</span><span class="badge astat ok">없음</span><span class="aval num">0원</span><span class="apct num">0.0%</span></div>
+        <div class="abar"><i style="width:0%"></i></div>
         <p class="anote">지침에 없는 비목 — 세목·산출근거 확인</p>
       </div>
       <p class="note" style="margin:12px 0 0"><b>분모가 다릅니다.</b> 여기의 자부담률은 <b>자부담 ÷ 총 사업비(보조금+자부담)</b>입니다. 워크북 03_예산편성의 ‘신청비율’은 신청 총액 대비, ‘자부담비율’은 자부담 총액 대비로 각각 합계 100%가 됩니다 — 두 기준을 섞으면 심사에서 바로 지적됩니다. 비율 범위(30~45 / 45~60 / 10~15%)는 실무가이드의 일반적 범위이며 법정 기준이 아니라, 벗어나면 사유를 한 줄 적어 두는 용도입니다.</p>
@@ -633,7 +633,7 @@ footer a{color:var(--brand-d)}
     <!-- 단가 체크 결과 -->
     <div class="card" id="unitCard">
       <h2 class="card-t"><span class="dot"></span>단가 체크 결과</h2>
-      <div id="unitOut"></div>
+      <div id="unitOut"><div class="urow"><div class="un"><b>강사비</b><span>1급 · 250,000원 × 1시간 × 8회 · 1회 상한 250,000원 · 상한 안 — 총 2,000,000원(상한 2,000,000원)</span></div><span class="uv num">2,000,000원</span><span class="badge ok">정상</span></div><div class="urow"><div class="un"><b>식사비</b><span>15,000원 × 20명 × 6회 · 상한 안 — 1인 1식 15,000원 이하</span></div><span class="uv num">1,800,000원</span><span class="badge ok">정상</span></div><div class="urow"><div class="un"><b>다과비</b><span>7,500원 × 20명 × 10회 · 상한 안 — 1인 7,500원 이하</span></div><span class="uv num">1,500,000원</span><span class="badge ok">정상</span></div><div class="urow"><div class="un"><b>자문비</b><span>100,000원 × 4회 · 1회 1시간 · 상한 안 — 1회 100,000원 이하 · 1일 상한 300,000원</span></div><span class="uv num">400,000원</span><span class="badge ok">정상</span></div><div class="urow"><div class="un"><b>인쇄비</b><span>8,000원 × 20부 × 1회 · 기준표 상한 없음 · 견적·산출근거 첨부 확인</span></div><span class="uv num">160,000원</span><span class="badge ok">정상</span></div></div>
     </div>
 
     <!-- 지자체 추가 점검 -->

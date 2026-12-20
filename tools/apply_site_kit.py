@@ -37,6 +37,7 @@ BRAND_ARIA = {"ko": "bykosh.com 홈", "en": "bykosh.com home", "ja": "bykosh.com
 CARDS = {
     "calc": ("급여", "알바 급여·주휴수당 계산기", "요일별 교대·결근·3.3%와 4대보험 실수령액까지", "/juhyu-calculator/"),
     "netpay": ("급여 비교", "4대보험 vs 3.3% 실수령액", "같은 월급, 4대보험과 3.3% 한 달 차이와 유리한 조건", "/net-pay-calculator/"),
+    "severance": ("퇴직 정산", "퇴직금·미사용 연차수당 계산기", "평균임금·퇴직소득세와 미사용 연차수당 한 화면", "/severance-calculator/"),
     "roi": ("생활도구", "라이프 ROI 계산기", "실질 시급·자취 정산·시간과 돈 비교", "/life-roi/"),
     "refund": ("세금 환급", "월세·3.3% 환급 계산기", "월세 세액공제 17%와 5월 종소세 환급", "/refund-calculator/"),
     "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
@@ -325,6 +326,16 @@ def apply_welfare_calculator():
     commit(path, html)
 
 
+def apply_severance_calculator():
+    """퇴직금·미사용 연차수당 계산기(/severance-calculator/): 공통 슬림 네비 + 연관 카드.
+    2026-12-21 신설 — 연관 카드 4장은 /net-pay-calculator/, /juhyu-calculator/, /refund-calculator/, 래피드 mdcw2."""
+    path = "severance-calculator/index.html"
+    html = ensure_css(read(path), path)
+    html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
+    html = place_rel(html, rel(["netpay", "calc", "refund", "sheet"], medium="severance_calc"))
+    commit(path, html)
+
+
 def apply_hub():
     """허브: 로고·메뉴만 있던 머리를 공통 슬림 바로 바꾸고, 내용 폭 밖으로 뺀다."""
     path = "index.html"
@@ -553,7 +564,7 @@ def apply_games():
 
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
-    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
     "guides/minwon24-night-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
@@ -632,6 +643,7 @@ def main():
     apply_ai_office()
     apply_welfare()
     apply_welfare_calculator()
+    apply_severance_calculator()
     apply_guides()
     apply_docs()
     apply_tools()
