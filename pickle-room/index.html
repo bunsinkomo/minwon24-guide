@@ -1372,6 +1372,23 @@
   }
   @media (prefers-color-scheme: dark){ .ao-chip[aria-pressed="true"]{color:#0e1220} }
   @media (max-width:600px){ .ao-chip{min-height:44px} }
+  .ao-custom{
+    display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;padding:8px 10px;
+    border:1px dashed color-mix(in srgb,var(--accent) 32%,var(--line));border-radius:12px;
+    background:var(--panel-2);min-width:0;
+  }
+  .ao-custom.is-custom{border-style:solid;border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+  .ao-custom-lead{font-size:11px;font-weight:800;color:var(--muted);flex:0 0 auto}
+  .ao-custom-field{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--text-2);min-width:0}
+  .ao-num{
+    width:64px;min-height:40px;padding:0 8px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel);color:var(--text);font-family:inherit;font-size:13px;font-weight:800;
+    text-align:right;outline:none;box-sizing:border-box;
+  }
+  .ao-num:focus{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
+  @media (max-width:600px){ .ao-num{min-height:44px;width:68px} }
+  .ao-time-hint{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5;min-height:16px}
+  .ao-time-hint b{color:var(--text-2);font-weight:800}
   .ao-text{
     width:100%;min-height:118px;resize:vertical;display:block;
     padding:10px 12px;border-radius:12px;border:1px solid var(--line);
@@ -1860,7 +1877,7 @@
       <h2 id="aoTitle">🤖 자율 가동 오더</h2>
       <button type="button" class="wait-close" id="aoClose" aria-label="닫기">✕</button>
     </div>
-    <p class="wait-lead" id="aoLead">피클들에게 <b>알아서 할 일을 찾아 진행해</b>라고 한 번에 오더해요. 대상을 고르고 <b>보내기 전에 문구를 꼭 확인</b>해 주세요.</p>
+    <p class="wait-lead" id="aoLead">피클들에게 <b>알아서 할 일을 찾아 진행해</b>라고 한 번에 오더해요. 대상·분야·가동 시간을 고르고 <b>보내기 전에 문구를 꼭 확인</b>해 주세요.</p>
     <div class="ao-section">
       <div class="ao-label">1. 대상 <span class="ao-sub" id="aoWhoNote">전체에게</span></div>
       <div class="ao-chips" id="aoWho" role="group" aria-label="오더 대상 선택"></div>
@@ -1870,7 +1887,17 @@
       <div class="ao-chips" id="aoFocus" role="group" aria-label="우선 집중 분야 선택"></div>
     </div>
     <div class="ao-section">
-      <label class="ao-label" for="aoText">3. 오더 문구 <span class="ao-sub">미리보기 · 직접 수정 가능</span></label>
+      <div class="ao-label">3. 가동 시간 <span class="ao-sub" id="aoTimeNote">제한 없음</span></div>
+      <div class="ao-chips" id="aoTime" role="group" aria-label="가동 시간 선택"></div>
+      <div class="ao-custom" id="aoTimeCustom">
+        <span class="ao-custom-lead">직접 입력</span>
+        <label class="ao-custom-field"><input type="number" class="ao-num" id="aoDays" inputmode="numeric" min="0" max="99" step="1" value="0" aria-label="가동 일수"><span>일</span></label>
+        <label class="ao-custom-field"><input type="number" class="ao-num" id="aoHours" inputmode="numeric" min="0" max="99" step="1" value="0" aria-label="가동 시간"><span>시간</span></label>
+      </div>
+      <div class="ao-time-hint" id="aoTimeHint" aria-live="polite"></div>
+    </div>
+    <div class="ao-section">
+      <label class="ao-label" for="aoText">4. 오더 문구 <span class="ao-sub">미리보기 · 직접 수정 가능</span></label>
       <textarea class="ao-text" id="aoText" rows="4" maxlength="1000" spellcheck="false" autocomplete="off"></textarea>
     </div>
     <div class="ao-guard"><b>승인 선</b><span>결제·본인인증·개인정보·대외 최종 제출 등 승인이 필요한 건은 멈추고 bykosh 님께 확인 요청하라는 문구가 오더에 포함돼 있어요.</span></div>
@@ -1899,7 +1926,7 @@
   var UPLOAD_DIR = 'uploads';
   var STATUS_FILE = 'status.json';
   var POLL_MS = 10000;
-  var BUILD = '2026-12-21 00:37 KST';
+  var BUILD = '2026-12-21 01:30 KST';
   var MAX_FILES = 5;
   var MAX_FILE_MB = 50;
   var KEY = {
@@ -5080,7 +5107,15 @@
   ];
   // Ai rules.txt 승인 선 — 결제·본인인증·개인정보·대외 최종 제출은 승인 요청
   var AO_GUARD = '단, 결제·본인인증·개인정보·대외 최종 제출 등 승인이 필요한 건은 멈추고 내게 확인 요청해.';
-  var AO = { who: ['전체'], focus: '전체', busy: false };
+  // 가동 시간 프리셋 (2026-12-21 추가: "1시간, 5시간, 1일, 3일" + 직접 입력)
+  var AO_TIME = [
+    { hours: 0, label: '제한 없음' },
+    { hours: 1, label: '1시간' },
+    { hours: 5, label: '5시간' },
+    { hours: 24, label: '1일' },
+    { hours: 72, label: '3일' }
+  ];
+  var AO = { who: ['전체'], focus: '전체', timeMode: 'preset', timeHours: 0, customDays: 0, customHours: 0, busy: false };
 
   function aoFocusOf(key) {
     for (var i = 0; i < AO_FOCUS.length; i++) if (AO_FOCUS[i].key === key) return AO_FOCUS[i];
@@ -5097,8 +5132,64 @@
   function aoWhoLabel() {
     return aoWhoText().replace(/@/g, '').split(' ').join('·') + '에게';
   }
-  function aoTextBuilt() {
-    return '[bykosh] ' + aoWhoText() + ' 지금부터 ' + aoFocusOf(AO.focus).body + '. ' + AO_GUARD;
+  function aoReadNum(el) {
+    if (!el) return 0;
+    var n = parseInt(String(el.value == null ? '' : el.value).replace(/[^0-9]/g, ''), 10);
+    if (!isFinite(n) || n < 0) n = 0;
+    return n;
+  }
+  function aoTimeHoursOf() {
+    if (AO.timeMode === 'custom') return (AO.customDays || 0) * 24 + (AO.customHours || 0);
+    return AO.timeHours || 0;
+  }
+  function aoTimeLabelOf(hours) {
+    if (AO.timeMode === 'custom') {
+      var d = AO.customDays || 0, h = AO.customHours || 0;
+      if (d > 0 && h > 0) return d + '일 ' + h + '시간';
+      if (d > 0) return d + '일';
+      return h + '시간';
+    }
+    for (var i = 0; i < AO_TIME.length; i++) if (AO_TIME[i].hours === hours) return AO_TIME[i].label;
+    return hours + '시간';
+  }
+  function aoPad2(n) {
+    n = Number(n) || 0;
+    return (n < 10 ? '0' : '') + n;
+  }
+  function aoKstParts(date) {
+    var out = {};
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: KST, year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      }).formatToParts(date);
+      for (var i = 0; i < parts.length; i++) if (parts[i].type !== 'literal') out[parts[i].type] = parts[i].value;
+    } catch (e) {
+      var k = new Date(date.getTime() + 9 * 3600000);
+      out = {
+        year: String(k.getUTCFullYear()), month: aoPad2(k.getUTCMonth() + 1), day: aoPad2(k.getUTCDate()),
+        hour: aoPad2(k.getUTCHours()), minute: aoPad2(k.getUTCMinutes())
+      };
+    }
+    if (out.hour === '24') out.hour = '00';
+    return out;
+  }
+  // 현재 시각 + 가동 시간 → KST 종료 시각. 0이거나 비어 있으면 null(제한 없음)
+  function aoTimeSpec() {
+    var hours = aoTimeHoursOf();
+    if (!(hours > 0)) return null;
+    var now = new Date();
+    var end = new Date(now.getTime() + hours * 3600000);
+    var a = aoKstParts(now), b = aoKstParts(end);
+    var sameDay = a.year === b.year && a.month === b.month && a.day === b.day;
+    var hm = aoPad2(b.hour) + ':' + aoPad2(b.minute);
+    var endText = sameDay ? hm : (Number(b.month) + '/' + Number(b.day) + ' ' + hm);
+    return { hours: hours, label: aoTimeLabelOf(hours), endText: endText };
+  }
+  function aoTextBuilt(spec) {
+    if (spec === undefined) spec = aoTimeSpec();
+    var when = spec ? ('지금부터 ' + spec.label + ' 동안(' + spec.endText + ' KST까지)') : '지금부터';
+    return '[bykosh] ' + aoWhoText() + ' ' + when + ' ' + aoFocusOf(AO.focus).body + '. ' + AO_GUARD;
   }
   function aoOpenError(msg) {
     var el = $('aoErr');
@@ -5106,11 +5197,33 @@
     el.textContent = msg || '';
     el.classList.toggle('show', !!msg);
   }
+  function aoSyncTimeHint(spec) {
+    var note = $('aoTimeNote'), hint = $('aoTimeHint'), box = $('aoTimeCustom');
+    if (note) note.textContent = spec ? (spec.label + ' 동안') : '제한 없음';
+    if (hint) {
+      if (spec) hint.innerHTML = '<b>' + spec.label + '</b> · 종료 <b>' + spec.endText + ' KST</b>';
+      else hint.textContent = '기간 제한 없이 자유롭게 가동해요';
+    }
+    if (box) box.classList.toggle('is-custom', AO.timeMode === 'custom');
+  }
+  function aoSyncTimeInputs() {
+    var d = $('aoDays'), h = $('aoHours');
+    var days, hours;
+    if (AO.timeMode === 'custom') {
+      days = AO.customDays || 0; hours = AO.customHours || 0;
+    } else {
+      days = Math.floor((AO.timeHours || 0) / 24); hours = (AO.timeHours || 0) % 24;
+    }
+    if (d) d.value = String(days);
+    if (h) h.value = String(hours);
+  }
   function aoSyncText() {
+    var spec = aoTimeSpec();
     var ta = $('aoText');
-    if (ta) ta.value = aoTextBuilt();
+    if (ta) ta.value = aoTextBuilt(spec);
     var note = $('aoWhoNote');
     if (note) note.textContent = aoWhoLabel();
+    aoSyncTimeHint(spec);
   }
   function aoRenderChips() {
     var whoEl = $('aoWho');
@@ -5145,6 +5258,28 @@
         focusEl.appendChild(b);
       });
     }
+    var timeEl = $('aoTime');
+    if (timeEl) {
+      timeEl.innerHTML = '';
+      AO_TIME.forEach(function (o) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ao-chip';
+        b.setAttribute('data-ao-time', String(o.hours));
+        b.setAttribute('aria-pressed', (AO.timeMode === 'preset' && AO.timeHours === o.hours) ? 'true' : 'false');
+        b.textContent = o.label;
+        b.addEventListener('click', function () { aoSetTimePreset(o.hours); });
+        timeEl.appendChild(b);
+      });
+      var cb = document.createElement('button');
+      cb.type = 'button';
+      cb.className = 'ao-chip';
+      cb.setAttribute('data-ao-time', 'custom');
+      cb.setAttribute('aria-pressed', AO.timeMode === 'custom' ? 'true' : 'false');
+      cb.textContent = '✏️ 직접 입력';
+      cb.addEventListener('click', function () { aoSetTimeCustom(); });
+      timeEl.appendChild(cb);
+    }
     var note = $('aoWhoNote');
     if (note) note.textContent = aoWhoLabel();
   }
@@ -5163,6 +5298,42 @@
   }
   function aoSetFocus(key) {
     AO.focus = aoFocusOf(key).key;
+    aoRenderChips();
+    aoSyncText();
+    aoOpenError('');
+  }
+  function aoSetTimePreset(hours) {
+    AO.timeMode = 'preset';
+    AO.timeHours = hours;
+    AO.customDays = 0;
+    AO.customHours = 0;
+    aoSyncTimeInputs();
+    aoRenderChips();
+    aoSyncText();
+    aoOpenError('');
+  }
+  function aoSetTimeCustom() {
+    AO.customDays = Math.min(99, aoReadNum($('aoDays')));
+    AO.customHours = Math.min(99, aoReadNum($('aoHours')));
+    AO.timeMode = 'custom';
+    aoRenderChips();
+    aoSyncText();
+    aoOpenError('');
+    var d = $('aoDays');
+    if (d) { try { d.focus(); d.select(); } catch (e) {} }
+  }
+  function aoOnCustomInput() {
+    var d = Math.min(99, aoReadNum($('aoDays')));
+    var h = Math.min(99, aoReadNum($('aoHours')));
+    AO.customDays = d;
+    AO.customHours = h;
+    if (d > 0 || h > 0) {
+      AO.timeMode = 'custom';
+    } else {
+      // 0일 0시간이거나 비어 있으면 제한 없음으로 처리
+      AO.timeMode = 'preset';
+      AO.timeHours = 0;
+    }
     aoRenderChips();
     aoSyncText();
     aoOpenError('');
@@ -5186,9 +5357,14 @@
   function openAutoOrder() {
     var ov = $('autoOrderOverlay');
     if (!ov) return;
-    // 오발송 방지: 열 때마다 기본값(@전체 · 전체(알아서))으로 시작한다
+    // 오발송 방지: 열 때마다 기본값(@전체 · 전체(알아서) · 제한 없음)으로 시작하고 현재 시각 기준으로 다시 계산한다
     AO.who = ['전체'];
     AO.focus = '전체';
+    AO.timeMode = 'preset';
+    AO.timeHours = 0;
+    AO.customDays = 0;
+    AO.customHours = 0;
+    aoSyncTimeInputs();
     aoRenderChips();
     aoSyncText();
     aoOpenError('');
@@ -5266,6 +5442,10 @@
     ov.addEventListener('click', function (e) { if (e.target === ov) closeAutoOrder(); });
     var ta = $('aoText');
     if (ta) ta.addEventListener('input', function () { aoOpenError(''); });
+    ['aoDays', 'aoHours'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.addEventListener('input', aoOnCustomInput);
+    });
     aoPaintDashHint();
   }
 
