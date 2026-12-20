@@ -351,6 +351,18 @@
     color:color-mix(in srgb,#7a4200 88%,var(--text));
     box-shadow:inset 0 0 0 1px color-mix(in srgb,#e8720f 38%,transparent);
   }
+  /* 결정 필요 배지는 버튼 — 누르면 대기 항목 패널이 열린다.
+     ::after 투명 히트 영역이 카드 안쪽 전체를 덮어(overflow:hidden으로 클립) 터치 타깃 44px 이상을 확보한다 */
+  .status-card .s-badge.dec.s-badge-btn{
+    position:relative;border:none;font-family:inherit;line-height:1.35;cursor:pointer;
+    transition:filter .15s ease,transform .1s ease;
+  }
+  .status-card .s-badge.dec.s-badge-btn:hover{filter:brightness(1.05)}
+  .status-card .s-badge.dec.s-badge-btn:active{transform:scale(.97)}
+  .status-card .s-badge.dec.s-badge-btn:focus-visible{outline:2px solid #e8720f;outline-offset:2px}
+  .status-card .s-badge.dec.s-badge-btn::after{
+    content:"";position:absolute;top:-14px;right:-10px;bottom:-48px;left:-999px;
+  }
   .status-card[data-wait="1"]:not([data-kind="credit"]){border-color:color-mix(in srgb,#ff9f43 58%,var(--line))}
   .status-card[data-wait="1"]:not([data-kind="credit"]):not([data-kind="err"])::before{background:linear-gradient(180deg,#ff9f43,#e8720f)}
   @media (prefers-color-scheme: dark){
@@ -371,6 +383,17 @@
   @media (prefers-color-scheme: dark){.db-p-credit{background:linear-gradient(135deg,#ff8a6b,#ffb066);color:#2a0a06}}
   .db-p-credit.wait{background:linear-gradient(135deg,#e8720f,#b85400)}
   @media (prefers-color-scheme: dark){.db-p-credit.wait{background:linear-gradient(135deg,#ffc27a,#ff9f43);color:#2a0a06}}
+  /* 대시보드의 결정 필요 배지도 버튼 — 카드 안쪽 전체가 히트 영역(카드 overflow:hidden으로 클립) */
+  button.db-p-credit.wait{
+    position:relative;border:none;font-family:inherit;line-height:1.35;cursor:pointer;
+    transition:filter .15s ease,transform .1s ease;
+  }
+  button.db-p-credit.wait:hover{filter:brightness(1.05)}
+  button.db-p-credit.wait:active{transform:scale(.97)}
+  button.db-p-credit.wait:focus-visible{outline:2px solid #e8720f;outline-offset:2px}
+  button.db-p-credit.wait::after{
+    content:"";position:absolute;top:-12px;right:-10px;bottom:-56px;left:-999px;
+  }
 
   /* ---------- ⚡ 1탭 업무 지시판 ---------- */
   .qboard{
@@ -641,6 +664,7 @@
   .db-p{
     background:var(--panel-2);border:1px solid var(--line-soft);
     border-radius:12px;padding:10px;min-width:0;
+    position:relative;overflow:hidden;
   }
   .db-p-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:3px}
   .db-p-name{font-size:12.5px;font-weight:800;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1266,6 +1290,81 @@
   .kv dd{margin:0;color:var(--text);word-break:break-all;font-weight:600}
   .divider{height:1px;background:var(--line);margin:16px 0}
 
+  /* ---------- 결정 필요 상세 패널 ---------- */
+  .wait-modal{max-width:520px;padding:18px 16px 16px}
+  .wait-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;min-width:0}
+  .wait-head h2{flex:1 1 auto;min-width:0;margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.35}
+  .wait-count{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:24px;height:24px;padding:0 7px;border-radius:999px;
+    background:linear-gradient(135deg,#e8720f,#b85400);color:#fff;
+    font-size:12px;font-weight:900;vertical-align:1px;font-variant-numeric:tabular-nums;
+  }
+  @media (prefers-color-scheme: dark){.wait-count{background:linear-gradient(135deg,#ff8a6b,#ffb066);color:#2a0a06}}
+  .wait-close{
+    flex:0 0 auto;width:44px;height:44px;margin:-8px -8px -8px 0;
+    border:none;border-radius:12px;background:transparent;color:var(--muted);
+    font-size:17px;line-height:1;font-family:inherit;cursor:pointer;
+    display:grid;place-items:center;
+  }
+  .wait-close:hover{background:var(--panel-2);color:var(--text)}
+  .wait-close:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px}
+  .wait-lead{margin:0 0 12px;color:var(--muted);font-size:12.5px;line-height:1.55}
+  .wait-lead[hidden]{display:none}
+  .wait-lead b{color:var(--text-2);font-weight:800}
+  .wait-list{display:flex;flex-direction:column;gap:10px;min-width:0}
+  .wait-group{
+    border:1px solid color-mix(in srgb,#ff9f43 48%,var(--line));
+    border-radius:16px;background:var(--panel-2);
+    padding:10px;min-width:0;
+  }
+  .wait-g-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;min-width:0}
+  .wait-g-who{padding:3px 9px 3px 6px;font-size:12px;font-weight:800}
+  .wait-g-who .face{font-size:12px}
+  .wait-g-n{
+    font-size:10.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+    padding:2px 7px;border-radius:999px;
+    background:color-mix(in srgb,#ff9f43 24%,transparent);
+    color:color-mix(in srgb,#7a4200 88%,var(--text));
+  }
+  @media (prefers-color-scheme: dark){.wait-g-n{background:color-mix(in srgb,#ff9f43 30%,transparent);color:#ffd9a8}}
+  .wait-g-when{margin-left:auto;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wait-items{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .wait-item{
+    display:flex;flex-direction:column;gap:4px;width:100%;min-height:44px;min-width:0;
+    padding:9px 10px;border-radius:12px;border:1px solid var(--line-soft);
+    background:var(--panel);color:var(--text);font-family:inherit;text-align:left;cursor:pointer;
+    transition:border-color .15s ease,background .15s ease,transform .1s ease;
+  }
+  .wait-item:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+  .wait-item:active{transform:scale(.99)}
+  .wait-item:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:1px}
+  .wait-item-top{display:flex;align-items:center;gap:6px;min-width:0}
+  .wait-item-tag{
+    flex:0 0 auto;padding:1px 6px;border-radius:999px;
+    font-size:9.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;
+    background:color-mix(in srgb,#ff9f43 22%,transparent);
+    color:color-mix(in srgb,#7a4200 88%,var(--text));
+  }
+  @media (prefers-color-scheme: dark){.wait-item-tag{background:color-mix(in srgb,#ff9f43 26%,transparent);color:#ffd9a8}}
+  .wait-item-when{margin-left:auto;flex:0 0 auto;font-size:10px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .wait-item-tx{font-size:12.5px;line-height:1.5;color:var(--text);white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+  .wait-item.generic .wait-item-tx{color:var(--text-2)}
+  .wait-item-opts{font-size:11px;line-height:1.45;color:var(--text-2);overflow-wrap:anywhere}
+  .wait-item-cta{font-size:10.5px;font-weight:800;color:color-mix(in srgb,var(--accent) 85%,var(--text));white-space:nowrap}
+  .wait-ref{
+    margin-top:7px;padding:8px 9px;border-radius:11px;
+    border:1px dashed color-mix(in srgb,#ff9f43 42%,var(--line));
+    background:color-mix(in srgb,var(--panel) 70%,transparent);min-width:0;
+  }
+  .wait-ref-top{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+  .wait-ref-tx{font-size:11.5px;line-height:1.5;color:var(--text-2);overflow-wrap:anywhere}
+  .wait-ref-link{display:inline-block;margin-top:4px;font-size:10.5px;font-weight:800;color:var(--accent);text-decoration:none}
+  .wait-ref-link:hover{text-decoration:underline}
+  .wait-empty{display:flex;flex-direction:column;align-items:center;gap:4px;padding:24px 12px 16px;text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
+  .wait-empty-ico{font-size:26px;line-height:1}
+  .wait-empty b{color:var(--text);font-size:14px;font-weight:800}
+
   /* toast */
   #toast{
     position:fixed;left:50%;bottom:calc(168px + env(safe-area-inset-bottom));
@@ -1603,6 +1702,18 @@
   </div>
 </div>
 
+<!-- 결정 필요 상세 패널: '결정 필요 N' 배지를 누르면 열린다 -->
+<div class="overlay" id="waitOverlay" hidden>
+  <div class="modal wait-modal" role="dialog" aria-modal="true" aria-labelledby="waitTitle" aria-describedby="waitLead">
+    <div class="wait-head">
+      <h2 id="waitTitle">🙋 결정 필요</h2>
+      <button type="button" class="wait-close" id="waitClose" aria-label="닫기">✕</button>
+    </div>
+    <p class="wait-lead" id="waitLead">피클이 bykosh 님의 결정을 기다리는 항목이에요. 항목을 누르면 채팅방 입력창에 <b>@피클 [결정] </b>이 채워져 바로 답장할 수 있어요.</p>
+    <div class="wait-list" id="waitList"></div>
+  </div>
+</div>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1619,7 +1730,7 @@
   var UPLOAD_DIR = 'uploads';
   var STATUS_FILE = 'status.json';
   var POLL_MS = 10000;
-  var BUILD = '2026-12-20 19:35 KST';
+  var BUILD = '2026-12-20 19:59 KST';
   var MAX_FILES = 5;
   var MAX_FILE_MB = 50;
   var KEY = {
@@ -1661,6 +1772,9 @@
     audio: null,
     refs: {}
   };
+  // 결정 필요 상세 패널 상태 — 어느 배지로 열었는지(포커스 복귀용)
+  var waitPanelOpenKey = '';
+  var waitTriggerEl = null;
 
   /* ================= 방별 상태 (💬 채팅방 / 📈 주식토론) ================= */
   // 캐시(comments·loadedOnce·lastMaxId)와 방별 미읽음(unread)·상태를 섞지 않는다.
@@ -2118,6 +2232,61 @@
     var n = Number(m[0]);
     return isFinite(n) && n > 0 ? n : 0;
   }
+  // 결정 대기 항목의 문구·시각·선택지 — waiting_user가 배열이거나 question/detail 같은 필드여도 읽는다
+  function waitItemText(it) {
+    if (it == null) return '';
+    if (typeof it === 'string' || typeof it === 'number') return String(it).trim();
+    if (typeof it !== 'object') return '';
+    return strOf(it.text) || strOf(it.question) || strOf(it.detail) || strOf(it.task) || strOf(it.title) || strOf(it.label) || strOf(it.message) || strOf(it.summary) || strOf(it.q) || strOf(it.prompt) || strOf(it.ask);
+  }
+  function waitItemAt(it, fallback) {
+    if (it && typeof it === 'object') {
+      return strOf(it.at) || strOf(it.updated_at) || strOf(it.updatedAt) || strOf(it.time) || strOf(it.since) || fallback || '';
+    }
+    return fallback || '';
+  }
+  function waitItemOptions(it) {
+    if (!it || typeof it !== 'object') return [];
+    var o = it.options || it.choices || it.alternatives;
+    if (!Array.isArray(o)) return [];
+    var out = [];
+    o.forEach(function (x) {
+      var t = (typeof x === 'string' || typeof x === 'number') ? String(x).trim() : (x && (strOf(x.label) || strOf(x.text)));
+      if (t) out.push(t);
+    });
+    return out;
+  }
+  // status.json에 결정 항목이 적혀 있으면 항목별로 뽑는다(없으면 빈 배열 → 화면은 task·최근 댓글로 보충)
+  function parseWaitItems(val) {
+    var out = [], seen = {};
+    var at = strOf(val.updated_at) || strOf(val.updatedAt) || strOf(val.at) || strOf(val.time);
+    var hasWaitField = (val.waiting_user !== undefined || val.waitingUser !== undefined || val.waiting !== undefined);
+    function add(it, fallbackAt) {
+      var t = waitItemText(it);
+      if (!t || t.length > 600) return;
+      var k = t.replace(/\s+/g, ' ').slice(0, 140);
+      if (seen[k]) return;
+      seen[k] = 1;
+      out.push({ text: t, at: waitItemAt(it, fallbackAt), options: waitItemOptions(it) });
+    }
+    ['waiting_user', 'waitingUser', 'wait_items', 'waitItems', 'waiting_items', 'waitingItems',
+     'pending_decisions', 'pendingDecisions', 'decisions', 'waiting_list', 'waitingList',
+     'questions', 'needs', 'approvals'].forEach(function (k) {
+      var x = val[k];
+      if (Array.isArray(x)) x.forEach(function (it) { add(it, at); });
+    });
+    var keys = ['question', 'waiting_question', 'waitingQuestion', 'pending_question', 'decision_question',
+      'decision_detail', 'decisionDetail', 'decision', 'waiting_for', 'waitingFor', 'waiting_reason',
+      'waitingReason', 'wait_reason', 'wait_note', 'waitNote', 'need', 'ask', 'approval'];
+    // detail/details는 waiting_user와 함께 있을 때만 결정 상세로 본다(일반 진행 메모와 구분)
+    if (hasWaitField) keys = keys.concat(['detail', 'details']);
+    keys.forEach(function (k) {
+      var x = val[k];
+      if (Array.isArray(x)) x.forEach(function (it) { add(it, at); });
+      else if (typeof x === 'string' || typeof x === 'number') add(String(x), at);
+    });
+    return out;
+  }
   // status.json이 { "코쿨": {...} } / [ {...} ] / { "agents": [...] } 어느 형태여도 받아준다
   function collectStatus(raw) {
     var map = {};
@@ -2126,15 +2295,25 @@
       if (!k || val == null) return;
       var o;
       if (typeof val === 'string' || typeof val === 'number') {
-        o = { status: strOf(val), task: '', credit: '', updated_at: '', wait: 0 };
+        o = { status: strOf(val), task: '', credit: '', updated_at: '', wait: 0, waitItems: [] };
       } else if (typeof val === 'object') {
+        var waitRaw = val.waiting_user !== undefined ? val.waiting_user
+          : (val.waitingUser !== undefined ? val.waitingUser : val.waiting);
+        var waitItems = parseWaitItems(val);
+        var waitArrLen = 0;
+        ['waiting_user', 'waitingUser', 'wait_items', 'waitItems', 'waiting_items', 'waitingItems',
+         'pending_decisions', 'pendingDecisions', 'decisions', 'waiting_list', 'waitingList', 'questions'].forEach(function (qk) {
+          if (Array.isArray(val[qk]) && val[qk].length > waitArrLen) waitArrLen = val[qk].length;
+        });
+        var waitNum = Array.isArray(waitRaw) ? waitRaw.length : numOf(waitRaw);
+        if (!waitNum && waitArrLen) waitNum = waitArrLen;
         o = {
           status: strOf(val.status) || strOf(val.state) || strOf(val.stage) || strOf(val.current),
           task: strOf(val.task) || strOf(val.work) || strOf(val.doing) || strOf(val.message) || strOf(val.detail) || strOf(val.summary),
           credit: strOf(val.credit) || strOf(val.credit_status) || strOf(val.credits),
           updated_at: strOf(val.updated_at) || strOf(val.updatedAt) || strOf(val.at) || strOf(val.time) || strOf(val.since) || strOf(val.updated),
-          wait: numOf(val.waiting_user !== undefined ? val.waiting_user
-            : (val.waitingUser !== undefined ? val.waitingUser : val.waiting))
+          wait: waitNum,
+          waitItems: waitItems
         };
       } else {
         return;
@@ -2191,7 +2370,8 @@
   }
 
   // 공개 페이지 요약용 정리: 링크·이미지·마크다운을 걷어내고, 비공개 앱 이름·개인 식별어는 가린다
-  function cleanActivity(text) {
+  // limit을 주면 그 글자 수에서 줄인다(기본 38자 — 현황 바용, 패널용은 더 길게)
+  function cleanActivity(text, limit) {
     var s = String(text == null ? '' : text);
     s = s.replace(/!\[[^\]]*\]\([^)]*\)/g, ' ');
     s = s.replace(/\[([^\]]{0,60})\]\([^)]*\)/g, '$1');
@@ -2212,7 +2392,8 @@
     s = s.replace(/학습\s*앱/g, '내부 앱');
     s = maskName(s);
     s = s.replace(/\s+/g, ' ').trim();
-    if (s.length > 38) s = s.slice(0, 38).replace(/[\s,·:;.!?~→-]+$/, '') + '…';
+    var max = (typeof limit === 'number' && limit > 0) ? Math.floor(limit) : 38;
+    if (s.length > max) s = s.slice(0, max).replace(/[\s,·:;.!?~→-]+$/, '') + '…';
     return s;
   }
 
@@ -2227,7 +2408,7 @@
       var who = p && p.who ? p.who.name : '';
       if (!who) return;
       var prev = map[who];
-      if (!prev || t > prev.t) map[who] = { t: t, iso: c.created_at, text: p.text };
+      if (!prev || t > prev.t) map[who] = { t: t, iso: c.created_at, id: c.id, text: p.text };
     });
     return map;
   }
@@ -2235,7 +2416,7 @@
 
   // 피클 한 명의 유효 상태(실제 표시 기준): status.json + Issue #1 최근 활동 중 최신
   function signalOf(map, act, key) {
-    var st = (map && map[key]) || { status: '', task: '', credit: '', updated_at: '', wait: 0 };
+    var st = (map && map[key]) || { status: '', task: '', credit: '', updated_at: '', wait: 0, waitItems: [] };
     var creditOut = isCreditOut(st);
     var status = st.status || '대기 중';
     var stTime = Date.parse(st.updated_at || '');
@@ -2252,7 +2433,8 @@
     var stale = !isNaN(whenT) && whenT > 0 && (Date.now() - whenT) > STALE_MS;
     return {
       st: st, kind: kind, status: status, creditOut: creditOut, body: body,
-      whenIso: whenIso, whenT: whenT, useLive: useLive, wait: wait, stale: stale
+      whenIso: whenIso, whenT: whenT, useLive: useLive, wait: wait, stale: stale,
+      waitItems: st.waitItems || []
     };
   }
 
@@ -2282,8 +2464,13 @@
     var html = rows.map(function (r) {
       var when = r.whenIso ? fmtAgo(r.whenIso) : '';
       // 배지는 한 칸만: 크레딧 소진 > 결정 필요 N > 현재 상태
-      var badge = r.creditOut ? '크레딧 소진' : (r.wait > 0 ? '결정 필요 ' + r.wait : shortStatus(r.status));
-      var badgeCls = (!r.creditOut && r.wait > 0) ? ' dec' : '';
+      var waitN = r.wait > 0 ? Math.round(r.wait) : 0;
+      var badge = r.creditOut ? '크레딧 소진' : (waitN > 0 ? '결정 필요 ' + waitN : shortStatus(r.status));
+      var badgeCls = (!r.creditOut && waitN > 0) ? ' dec' : '';
+      // 결정 필요 배지는 버튼 — 누르면 대기 항목 패널이 열린다
+      var badgeHtml = (!r.creditOut && waitN > 0)
+        ? '<button type="button" class="s-badge dec s-badge-btn" data-wait-open="' + esc(r.a.key) + '" aria-haspopup="dialog" aria-expanded="' + (waitPanelOpenKey === r.a.key ? 'true' : 'false') + '" title="눌러서 결정을 기다리는 항목 보기" aria-label="' + esc(r.a.key + ' · 결정 필요 ' + waitN + '건 — 자세히 보기') + '">' + esc(badge) + '</button>'
+        : '<span class="s-badge' + badgeCls + '">' + esc(badge) + '</span>';
       var taskHtml = r.body
         ? '<span class="tx">' + esc(r.body) + '</span>'
         : '<span class="tx s-muted">' + (S.statusMissing ? '상태 파일 없음' : '작업 없음') + '</span>';
@@ -2293,16 +2480,16 @@
       var tip = r.a.key + ' · ' + r.status
         + (r.creditOut ? ' · 크레딧 소진' : '')
         + (r.st.credit && !r.creditOut ? ' · 크레딧 ' + r.st.credit : '')
-        + (r.wait > 0 ? ' · 결정 필요 ' + r.wait + '건' : '')
+        + (waitN > 0 ? ' · 결정 필요 ' + waitN + '건' : '')
         + (r.body ? ' · ' + r.body : '')
         + (when ? ' · ' + when + (r.useLive ? ' (Issue #1 최근 활동)' : '') : '')
         + (r.stale ? ' · 2시간 넘게 갱신 없음' : '');
       return '<div class="status-card" data-kind="' + r.kind + '" data-agent="' + esc(r.a.key) + '"'
         + (r.stale ? ' data-stale="1"' : '')
-        + (r.wait > 0 ? ' data-wait="1"' : '')
+        + (waitN > 0 ? ' data-wait="1"' : '')
         + ' title="' + esc(tip) + '">'
         + '<div class="s-top"><span class="s-face" aria-hidden="true">' + r.a.icon + '</span><b>' + esc(r.a.key) + '</b>'
-        + '<span class="s-badge' + badgeCls + '">' + esc(badge) + '</span></div>'
+        + badgeHtml + '</div>'
         + '<div class="s-task">' + taskHtml + whenHtml + '</div>'
         + '</div>';
     }).join('');
@@ -2312,7 +2499,235 @@
     }
     // 대시보드 탭이 열려 있으면 피클 카드도 같이 맞춘다
     if (document.body.classList.contains('view-dash')) renderPickles();
+    // 결정 패널이 열려 있으면 대기 목록도 최신 상태로 다시 그린다
+    refreshWaitPanelIfOpen();
   }
+
+  /* ================= 결정 필요 상세 패널 ================= */
+  // '결정 필요 N' 배지(현황 바·대시보드)를 누르면 열려, 지금 운영자가 결정해 줘야 할 항목을 보여 준다.
+  // 항목을 누르면 채팅방(Issue #1)으로 가 입력창에 '@피클 [결정] '을 프리필한다.
+  var WAIT_EMPTY_MSG = '세부 결정 항목이 status.json에 적혀 있지 않아요. 채팅방에서 이 피클에게 직접 물어보거나 최근 댓글 원문을 확인해 주세요.';
+  function fmtWhenFull(iso) {
+    var raw = String(iso == null ? '' : iso).trim();
+    var t = Date.parse(raw);
+    if (isNaN(t)) return raw.slice(0, 16);
+    try {
+      return new Intl.DateTimeFormat('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: KST }).format(new Date(t));
+    } catch (e) { return raw.slice(0, 16); }
+  }
+  function waitClassOf(key) {
+    var k = KNOWN[key];
+    return (k && k.cls) ? k.cls : 'ai';
+  }
+  // 해당 피클의 최근 Issue #1 댓글 — status.json 항목이 짧거나 비었을 때 "무슨 결정인지" 보조로 보여 준다
+  function waitSuppComment(key) {
+    var live = (S.activity && S.activity[key]) || null;
+    if (!live || !live.text) return null;
+    var issueNo = S.issue || DEFAULTS.issue;
+    return {
+      id: live.id || '',
+      iso: live.iso || '',
+      t: live.t || 0,
+      text: cleanActivity(live.text, 104),
+      url: 'https://github.com/' + CHAT_REPO + '/issues/' + encodeURIComponent(issueNo) + (live.id ? '#issuecomment-' + live.id : '')
+    };
+  }
+  function buildWaitItemsFor(sig, key, supp) {
+    var st = sig.st || {};
+    var items = [];
+    var explicit = (sig.waitItems || []).slice();
+    explicit.forEach(function (it) {
+      items.push({
+        tag: (it.options && it.options.length) ? '질문' : '결정 요청',
+        text: it.text,
+        at: it.at || st.updated_at || '',
+        options: it.options || []
+      });
+    });
+    var taskText = String(st.task || '').trim();
+    if (!explicit.length && taskText) {
+      items.push({ tag: '상태 메모', text: taskText, at: st.updated_at || '', options: [] });
+    }
+    // 최근 댓글은 (1) 결정 항목이 없고 상태 메모가 비었거나 짧거나 (2) waiting_user N보다 표시할 항목이 적을 때 항목으로 승격
+    var suppUsed = false;
+    var shortMain = !explicit.length && (!items.length || (taskText && taskText.replace(/\s+/g, '').length < 16));
+    if (supp && supp.text && (shortMain || sig.wait > items.length)) {
+      items.push({ tag: '최근 댓글', text: supp.text, at: supp.iso, options: [] });
+      suppUsed = true;
+    }
+    while (items.length < sig.wait) {
+      if (supp && supp.text && !suppUsed) {
+        items.push({ tag: '최근 댓글', text: supp.text, at: supp.iso, options: [] });
+        suppUsed = true;
+        continue;
+      }
+      items.push({ tag: '상세', text: WAIT_EMPTY_MSG, at: st.updated_at || '', options: [], generic: true });
+    }
+    return { items: items, suppUsed: suppUsed };
+  }
+  function collectWaitGroups() {
+    var map = collectStatus(S.statusData);
+    var act = S.activity || {};
+    var groups = [];
+    var total = 0;
+    STATUS_ORDER.forEach(function (a) {
+      var sig = signalOf(map, act, a.key);
+      var n = sig.wait > 0 ? Math.round(sig.wait) : 0;
+      if (!n) return;
+      total += n;
+      var st = sig.st || {};
+      var supp = waitSuppComment(a.key);
+      var built = buildWaitItemsFor(sig, a.key, supp);
+      groups.push({
+        key: a.key, icon: a.icon, cls: waitClassOf(a.key), wait: n,
+        whenIso: st.updated_at || sig.whenIso || '',
+        items: built.items,
+        supp: built.suppUsed ? null : supp
+      });
+    });
+    return { groups: groups, total: total };
+  }
+  function renderWaitPanel() {
+    var list = $('waitList'), title = $('waitTitle'), lead = $('waitLead');
+    if (!list) return;
+    var res = collectWaitGroups();
+    if (title) title.innerHTML = '🙋 결정 필요 <span class="wait-count">' + res.total + '</span>건';
+    if (!res.total) {
+      if (lead) lead.hidden = true;
+      list.innerHTML = '<div class="wait-empty"><div class="wait-empty-ico" aria-hidden="true">✅</div>'
+        + '<b>지금은 결정을 기다리는 항목이 없어요</b>'
+        + '<span>피클이 결정을 요청하면 ‘결정 필요 N’ 배지가 생겨요.</span></div>';
+      return;
+    }
+    if (lead) lead.hidden = false;
+    list.innerHTML = res.groups.map(function (g) {
+      var whenFull = g.whenIso ? fmtWhenFull(g.whenIso) : '';
+      var whenAgo = g.whenIso ? fmtAgo(g.whenIso) : '';
+      var itemsHtml = g.items.map(function (it, idx) {
+        var atFull = it.at ? fmtWhenFull(it.at) : whenFull;
+        var atAgo = it.at ? fmtAgo(it.at) : whenAgo;
+        var opts = (it.options && it.options.length)
+          ? '<span class="wait-item-opts">선택지: ' + esc(it.options.map(function (o) { return maskName(o); }).join(' / ')) + '</span>'
+          : '';
+        return '<button type="button" class="wait-item' + (it.generic ? ' generic' : '') + '" data-wait-pick="' + esc(g.key) + '" data-wait-idx="' + idx + '"'
+          + ' aria-label="' + esc(g.key + '에게 결정 답장하기 — ' + clipText(it.text, 48)) + '">'
+          + '<span class="wait-item-top">'
+          + '<span class="wait-item-tag">' + esc(it.tag) + '</span>'
+          + (atAgo ? '<span class="wait-item-when" title="' + esc(atFull) + '">' + esc(atAgo) + '</span>' : '')
+          + '</span>'
+          + '<span class="wait-item-tx">' + esc(maskName(it.text)) + '</span>'
+          + opts
+          + '<span class="wait-item-cta">@' + esc(g.key) + ' [결정] 로 답장 →</span>'
+          + '</button>';
+      }).join('');
+      var refHtml = '';
+      if (g.supp && g.supp.text) {
+        refHtml = '<div class="wait-ref">'
+          + '<div class="wait-ref-top"><span class="wait-item-tag">최근 Issue #1 댓글 · 참고</span>'
+          + (g.supp.iso ? '<span class="wait-item-when" title="' + esc(fmtWhenFull(g.supp.iso)) + '">' + esc(fmtAgo(g.supp.iso)) + '</span>' : '')
+          + '</div>'
+          + '<div class="wait-ref-tx">' + esc(g.supp.text) + '</div>'
+          + (g.supp.url ? '<a class="wait-ref-link" href="' + esc(g.supp.url) + '" target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>' : '')
+          + '</div>';
+      }
+      return '<section class="wait-group" data-agent="' + esc(g.key) + '" aria-label="' + esc(g.key + ' 결정 필요 ' + g.wait + '건') + '">'
+        + '<div class="wait-g-head">'
+        + '<span class="chip ' + esc(g.cls) + ' wait-g-who"><span class="face" aria-hidden="true">' + g.icon + '</span>' + esc(g.key) + '</span>'
+        + '<span class="wait-g-n">결정 필요 ' + g.wait + '건</span>'
+        + (whenFull ? '<span class="wait-g-when" title="' + esc(whenFull + (whenAgo ? ' · ' + whenAgo : '')) + '">상태 갱신 ' + esc(whenAgo) + '</span>' : '')
+        + '</div>'
+        + '<div class="wait-items">' + itemsHtml + '</div>'
+        + refHtml
+        + '</section>';
+    }).join('');
+  }
+  function syncWaitTriggerAria() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-wait-open]'), function (b) {
+      var k = b.getAttribute('data-wait-open');
+      b.setAttribute('aria-expanded', (waitPanelOpenKey && k === waitPanelOpenKey) ? 'true' : 'false');
+    });
+  }
+  function refreshWaitPanelIfOpen() {
+    var ov = $('waitOverlay');
+    if (!ov) return;
+    if (!ov.hidden) renderWaitPanel();
+    syncWaitTriggerAria();
+  }
+  function openWaitPanel(trigger, key) {
+    var ov = $('waitOverlay');
+    if (!ov) return;
+    waitTriggerEl = trigger || null;
+    waitPanelOpenKey = String(key || '');
+    renderWaitPanel();
+    ov.hidden = false;
+    syncWaitTriggerAria();
+    // 현황 바 카드에서 열면 그 피클 묶음을 바로 보이게
+    if (waitPanelOpenKey) {
+      var g = ov.querySelector('.wait-group[data-agent="' + waitPanelOpenKey.replace(/"/g, '') + '"]');
+      if (g && g.scrollIntoView) { try { g.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+    }
+    var closeBtn = $('waitClose');
+    if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) { try { closeBtn.focus(); } catch (e2) {} } }
+  }
+  function closeWaitPanel(restoreFocus) {
+    var ov = $('waitOverlay');
+    if (!ov || ov.hidden) return;
+    ov.hidden = true;
+    waitPanelOpenKey = '';
+    syncWaitTriggerAria();
+    if (restoreFocus !== false && waitTriggerEl && document.contains(waitTriggerEl) && waitTriggerEl.focus) {
+      try { waitTriggerEl.focus({ preventScroll: true }); } catch (e) {}
+    }
+    waitTriggerEl = null;
+  }
+  // 항목을 누르면 채팅방(Issue #1)으로 이동해 입력창에 '@피클 [결정] '을 채우고 포커스를 준다
+  function prefillDecisionReply(key) {
+    key = String(key || '').trim();
+    if (!key) return;
+    closeWaitPanel(false);
+    if (S.view !== 'chat' || S.active !== 'chat') setView('chat', { silent: false });
+    var prefix = '@' + key + ' [결정] ';
+    var cur = String(input.value || '').replace(/^\s+/, '');
+    if (cur.indexOf(prefix) !== 0) input.value = prefix + cur;
+    input.focus();
+    try { input.setSelectionRange(prefix.length, prefix.length); } catch (e) {}
+    autoGrow();
+    setSendUI();
+    try { input.scrollTop = input.scrollHeight; } catch (e) {}
+    if (input.scrollIntoView) { try { input.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+    toast('입력창에 ' + prefix + '를 채웠어요 — 결정 내용을 이어서 적어 주세요', 'ok');
+  }
+  function initWaitPanel() {
+    var ov = $('waitOverlay');
+    if (!ov) return;
+    function findTrigger(e) {
+      var t = e.target;
+      return (t && t.closest) ? t.closest('[data-wait-open]') : null;
+    }
+    ['statusBar', 'dbPickles'].forEach(function (id) {
+      var host = $(id);
+      if (!host) return;
+      host.addEventListener('click', function (e) {
+        var b = findTrigger(e);
+        if (!b) return;
+        e.preventDefault();
+        e.stopPropagation();
+        openWaitPanel(b, b.getAttribute('data-wait-open'));
+      });
+    });
+    var list = $('waitList');
+    if (list) list.addEventListener('click', function (e) {
+      var t = e.target;
+      var item = (t && t.closest) ? t.closest('[data-wait-pick]') : null;
+      if (!item) return;
+      e.preventDefault();
+      prefillDecisionReply(item.getAttribute('data-wait-pick'));
+    });
+    var closeBtn = $('waitClose');
+    if (closeBtn) closeBtn.addEventListener('click', function () { closeWaitPanel(true); });
+    ov.addEventListener('click', function (e) { if (e.target === ov) closeWaitPanel(true); });
+  }
+
 
   /* ================= 렌더 ================= */
   function nearBottom() {
@@ -3627,6 +4042,7 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
+      if (!$('waitOverlay').hidden) { closeWaitPanel(true); return; }
       if (!$('lightbox').hidden) { closeLightbox(); return; }
       if (!$('settingsOverlay').hidden) closeModal($('settingsOverlay'));
       else if (!$('tokenOverlay').hidden && S.token) closeModal($('tokenOverlay'));
@@ -4038,9 +4454,10 @@
       var pKey = normKey(String(p.name || '').split(/[\s(\[@]/)[0]);
       var s = signalOf(map, act, pKey);
       if (s.creditOut || s.wait > 0 || s.kind === 'err') urgent++;
-      // 실상태 배지: 크레딧 소진 / 결정 필요 N / 상태
+      // 실상태 배지: 크레딧 소진 / 결정 필요 N(버튼 — 대기 항목 패널) / 상태
+      var waitN = s.wait > 0 ? Math.round(s.wait) : 0;
       var badge = s.creditOut ? '<span class="db-p-credit">크레딧 소진</span>'
-        : (s.wait > 0 ? '<span class="db-p-credit wait">결정 필요 ' + s.wait + '</span>'
+        : (waitN > 0 ? '<button type="button" class="db-p-credit wait" data-wait-open="' + esc(pKey) + '" aria-haspopup="dialog" aria-expanded="' + (waitPanelOpenKey === pKey ? 'true' : 'false') + '" title="눌러서 결정을 기다리는 항목 보기" aria-label="' + esc(pKey + ' · 결정 필요 ' + waitN + '건 — 자세히 보기') + '">결정 필요 ' + waitN + '</button>'
           : '<span class="db-p-state' + (s.kind === 'err' ? ' err' : s.kind === 'busy' ? ' busy' : '') + '">' + esc(shortStatus(s.status)) + '</span>');
       var when = s.whenIso ? fmtAgo(s.whenIso) : '';
       var tw = towerOf(p.name);
@@ -4644,6 +5061,7 @@
   initAccordions();
   initStockGuide();
   initDash();
+  initWaitPanel();
   loadPrefs();
   renderRepoLine();
   initQuickBoard();
