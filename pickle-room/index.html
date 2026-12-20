@@ -204,8 +204,8 @@
     .room-sub .sep,.room-sub .repo-part{display:none}
     .icon-btn{height:32px;min-width:32px;padding:0 8px;border-radius:10px}
     .icon-btn .ico{font-size:14px}
-    .viewtabs{padding:3px;border-radius:11px}
-    .viewtab{padding:5px 8px;font-size:12.5px}
+    .viewtabs{padding:3px;border-radius:11px;gap:3px}
+    .viewtab{padding:5px 4px;font-size:12.5px;min-height:44px;gap:3px}
     .hdr-more{
       grid-column:1 / -1;display:flex;align-items:center;gap:5px;
       width:100%;min-height:34px;padding:4px 10px;
@@ -258,6 +258,8 @@
     .participants{gap:4px 5px}
     .participants .chip{padding:3px 8px 3px 5px;font-size:11px}
     .participants .chip .role, .participants .chip .role-sm{display:none}
+    .viewtab{font-size:11.5px;padding:5px 2px;gap:2px}
+    .viewtab .vt-n{min-width:15px;height:15px;font-size:9px;padding:0 3px}
   }
 
   /* ---------- 진행현황(status.json) ---------- */
@@ -478,17 +480,18 @@
   .qb-rec .qb-rec-tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .qb-rec .qb-rec-cp{flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--muted)}
 
-  /* ---------- 화면 전환 탭 (채팅방 / 대시보드) ---------- */
+  /* ---------- 화면 전환 탭 (채팅방 / 대시보드 / 주식토론) ---------- */
   .viewtabs{
     grid-column:1 / -1;
-    display:grid;grid-template-columns:1fr 1fr;gap:4px;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
     padding:4px;border-radius:13px;
     background:var(--panel-2);border:1px solid var(--line-soft);
   }
   .viewtab{
     border:none;background:transparent;color:var(--muted);
-    padding:7px 10px;border-radius:10px;
-    font-size:13px;font-weight:700;letter-spacing:-.01em;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    min-width:0;min-height:44px;padding:7px 8px;border-radius:10px;
+    font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
     cursor:pointer;font-family:inherit;
     transition:background .15s ease,color .15s ease,box-shadow .15s ease;
   }
@@ -498,7 +501,73 @@
     background:var(--panel);color:var(--text);
     box-shadow:var(--shadow-sm), inset 0 0 0 1px color-mix(in srgb,var(--accent) 20%,var(--line));
   }
+  .viewtab .vt-n{
+    flex:0 0 auto;min-width:17px;height:17px;padding:0 4px;border-radius:999px;
+    display:inline-grid;place-items:center;
+    background:var(--accent);color:#fff;font-size:10px;font-weight:800;
+    font-variant-numeric:tabular-nums;line-height:1;
+  }
+  .viewtab .vt-n[hidden]{display:none}
   @media (prefers-color-scheme: dark){.viewtab.active{background:var(--panel-2)}}
+
+  /* ---------- 📈 주식토론 가이드 (Issue #2) ---------- */
+  .stock-guide{
+    flex:0 0 auto;display:none;min-width:0;
+    padding:5px 10px 6px;
+    background:color-mix(in srgb,#16a34a 5%,var(--panel));
+    border-bottom:1px solid var(--line);
+  }
+  body.view-stock .stock-guide{display:block}
+  .sg-head{
+    display:flex;flex-direction:column;gap:4px;width:100%;min-height:44px;
+    margin:0;padding:4px 2px;border:0;background:none;
+    font-family:inherit;color:var(--text);text-align:left;cursor:pointer;min-width:0;
+  }
+  .sg-head:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px;border-radius:8px}
+  .sg-top{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
+  .sg-title{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sg-more{flex:0 0 auto;font-size:10.5px;font-weight:800;color:color-mix(in srgb,#16a34a 72%,var(--text));white-space:nowrap}
+  .sg-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%;min-width:0}
+  .sg-step{
+    min-width:0;padding:3px 5px;border-radius:7px;
+    background:var(--panel-2);border:1px solid var(--line-soft);
+    font-size:10px;font-weight:700;line-height:1.3;color:var(--text-2);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .sg-step b{color:color-mix(in srgb,#16a34a 78%,var(--text));font-weight:800;margin-right:2px}
+  .sg-body{margin-top:6px;min-width:0}
+  .sg-body[hidden]{display:none}
+  .sg-tools{display:flex;align-items:center;gap:5px;min-width:0}
+  .sg-topic{
+    flex:1 1 auto;min-width:0;height:38px;padding:0 10px;border-radius:10px;
+    border:1px solid var(--line);background:var(--panel);
+    color:var(--text);font-family:inherit;font-size:12px;font-weight:600;
+  }
+  .sg-topic:focus{outline:2px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px}
+  .sg-btn{
+    flex:0 0 auto;min-height:38px;padding:0 10px;border-radius:10px;
+    border:1px solid color-mix(in srgb,#16a34a 32%,var(--line));background:var(--panel);
+    color:var(--text);font-family:inherit;font-size:11.5px;font-weight:800;
+    cursor:pointer;white-space:nowrap;
+  }
+  .sg-btn:hover{background:color-mix(in srgb,#16a34a 8%,var(--panel))}
+  .sg-btn.primary{background:color-mix(in srgb,#16a34a 82%,#0a3d22);border-color:transparent;color:#fff}
+  .sg-quick{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+  .sg-chip{
+    flex:0 0 auto;border:1px solid var(--line-soft);background:var(--panel-2);
+    color:var(--text-2);border-radius:999px;padding:4px 9px;
+    font-size:10.5px;font-weight:700;font-family:inherit;cursor:pointer;white-space:nowrap;
+  }
+  .sg-chip:hover{border-color:color-mix(in srgb,#16a34a 35%,var(--line));color:var(--text)}
+  .sg-note{margin:5px 1px 0;font-size:10px;line-height:1.45;color:var(--muted)}
+  @media (max-width:760px){
+    .stock-guide{padding:4px 8px 5px}
+    .sg-btn,.sg-topic{min-height:44px}
+  }
+  @media (max-width:359px){
+    .sg-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sg-step{white-space:normal}
+  }
 
   /* ---------- 대시보드 ---------- */
   .dash{
@@ -725,9 +794,9 @@
   @keyframes qaPulse{0%,100%{opacity:1}50%{opacity:.55}}
 
   /* ---------- messages ---------- */
-  .thread-wrap{position:relative;min-height:0}
+  .thread-wrap{position:relative;min-height:0;display:flex;flex-direction:column}
   .thread{
-    position:absolute;inset:0;
+    position:relative;flex:1 1 0;min-height:0;
     overflow-y:auto;overflow-x:hidden;
     padding:16px 14px 10px;
     background:
@@ -1242,8 +1311,9 @@
       </button>
     </div>
     <div class="viewtabs" role="tablist" aria-label="화면 전환">
-      <button type="button" class="viewtab active" id="tabChat" role="tab" aria-selected="true" aria-controls="thread" data-view="chat">💬 채팅방</button>
+      <button type="button" class="viewtab active" id="tabChat" role="tab" aria-selected="true" aria-controls="thread" data-view="chat">💬 채팅방<span class="vt-n" id="tabChatN" hidden></span></button>
       <button type="button" class="viewtab" id="tabDash" role="tab" aria-selected="false" aria-controls="dashView" data-view="dash">📊 대시보드</button>
+      <button type="button" class="viewtab" id="tabStock" role="tab" aria-selected="false" aria-controls="thread" data-view="stock">📈 주식토론<span class="vt-n" id="tabStockN" hidden></span></button>
     </div>
     <button type="button" class="hdr-more" id="hdrToggle" aria-expanded="false" aria-controls="hdrDetail">
       <span class="hm-ico" aria-hidden="true">👥</span><span>팀 상태</span>
@@ -1299,6 +1369,36 @@
   </header>
 
   <div class="thread-wrap">
+    <div class="stock-guide" id="stockGuide" aria-label="투자 전문가 토론 가이드">
+      <button type="button" class="sg-head" id="sgToggle" aria-expanded="false" aria-controls="sgBody">
+        <span class="sg-top">
+          <span class="sg-title">📈 투자 전문가 토론</span>
+          <span class="sg-more" id="sgMore">템플릿·주제 넣기 ▾</span>
+        </span>
+        <span class="sg-steps" aria-hidden="true">
+          <span class="sg-step"><b>①</b> 종목·지수</span>
+          <span class="sg-step"><b>②</b> 근거·수치</span>
+          <span class="sg-step"><b>③</b> 리스크</span>
+          <span class="sg-step"><b>④</b> 관점</span>
+        </span>
+      </button>
+      <div class="sg-body" id="sgBody" hidden>
+        <div class="sg-tools">
+          <label class="sr-only" for="sgTopic">종목·지수·주제</label>
+          <input class="sg-topic" id="sgTopic" type="text" maxlength="60" placeholder="종목·지수·주제 (예: 삼성전자, KOSPI)" enterkeyhint="done" autocomplete="off" autocapitalize="off">
+          <button type="button" class="sg-btn primary" id="sgInsert">양식에 넣기</button>
+        </div>
+        <div class="sg-quick" id="sgQuick" role="group" aria-label="빠른 주제">
+          <button type="button" class="sg-chip" data-topic="">📋 빈 템플릿</button>
+          <button type="button" class="sg-chip" data-topic="오늘 국내 증시(KOSPI·KOSDAQ) 마감">📊 국내 증시</button>
+          <button type="button" class="sg-chip" data-topic="미국 증시(S&amp;P 500·나스닥)">🌎 미국 증시</button>
+          <button type="button" class="sg-chip" data-topic="반도체 업황">💾 반도체</button>
+          <button type="button" class="sg-chip" data-topic="환율·금리">💱 환율·금리</button>
+          <button type="button" class="sg-chip" data-topic="AI·빅테크">🤖 AI·빅테크</button>
+        </div>
+        <p class="sg-note">보낸 댓글은 📈 AI 주식 토론방(Issue #2)에 등록됩니다. 정보 정리·토론용이며 실제 투자 판단과 책임은 본인에게 있습니다.</p>
+      </div>
+    </div>
     <main class="thread" id="thread" aria-live="polite" aria-label="대화 내용">
       <div class="state">
         <div class="big">💬</div>
@@ -1338,7 +1438,7 @@
       <button type="button" class="send-btn" id="sendBtn" title="전송" aria-label="전송" disabled>➤</button>
     </div>
     <div class="composer-hint">
-      <span class="as">👑 <b>bykosh</b> 이름으로 보냅니다</span>
+      <span class="as" id="composerHint">👑 <b>bykosh</b> 이름으로 보냅니다</span>
       <span class="kbd-hint">Enter 전송 · Shift+Enter 줄바꿈 · 이미지 붙여넣기/드래그 첨부</span>
     </div>
     <input type="file" id="fileInput" multiple hidden>
@@ -1476,6 +1576,7 @@
       <dt>첨부</dt><dd id="setAttach">—</dd>
       <dt>화면 버전</dt><dd id="setBuild">—</dd>
     </dl>
+    <p class="tiny" style="text-align:left;margin:8px 2px 0">화면이 낡아 보이면 캐시(<code>max-age=600</code>) 때문이에요. <b>Ctrl+F5</b> 또는 탭을 다시 열어 주세요.</p>
     <div class="divider"></div>
     <div class="field">
       <label for="setTokenInput">토큰 변경 <span style="font-weight:600;color:var(--muted)">(비워두면 그대로)</span></label>
@@ -1511,12 +1612,14 @@
   /* ================= 설정 ================= */
   var API = 'https://api.github.com';
   var DEFAULTS = { repo: 'bunsinkomo/pickle-chat', issue: '1' };
+  // 📈 AI 주식 토론방 — bunsinkomo/pickle-chat Issue #2, 상단 「📈 주식토론」 탭과 연결
+  var STOCK_ISSUE = '2';
   // 첨부 업로드와 status.json은 대화 저장소(CHAT_REPO) 루트 기준으로 동작한다.
   var CHAT_REPO = DEFAULTS.repo;
   var UPLOAD_DIR = 'uploads';
   var STATUS_FILE = 'status.json';
   var POLL_MS = 10000;
-  var BUILD = '2026-12-10 22:05 KST';
+  var BUILD = '2026-12-20 19:35 KST';
   var MAX_FILES = 5;
   var MAX_FILE_MB = 50;
   var KEY = {
@@ -1534,16 +1637,14 @@
     issue: DEFAULTS.issue,
     login: '',
     chatBranch: '',
-    comments: [],
-    lastMaxId: 0,
-    loadedOnce: false,
+    view: 'chat',   // chat | dash | stock
+    active: 'chat', // 활성 방 — chat(Issue #S.issue) | stock(Issue #STOCK_ISSUE)
+    rooms: {},
     polling: null,
     busy: false,
     sending: false,
     uploading: false,
     tempSeq: 0,
-    roomState: 'loading', // loading | ready | no-issue | no-repo | error | no-token
-    unread: 0,
     statusData: null,
     statusSha: '',
     statusMissing: false,
@@ -1560,6 +1661,28 @@
     audio: null,
     refs: {}
   };
+
+  /* ================= 방별 상태 (💬 채팅방 / 📈 주식토론) ================= */
+  // 캐시(comments·loadedOnce·lastMaxId)와 방별 미읽음(unread)·상태를 섞지 않는다.
+  // S.comments 같은 기존 속성은 활성 방(S.rooms[S.active])으로 이어진다.
+  function makeRoom() {
+    return { comments: [], lastMaxId: 0, loadedOnce: false, unread: 0, roomState: 'loading', lastError: '' };
+  }
+  function resetRooms() {
+    S.rooms = { chat: makeRoom(), stock: makeRoom() };
+  }
+  resetRooms();
+  function room() { return S.rooms[S.active]; }
+  function roomIssue(key) { return key === 'stock' ? STOCK_ISSUE : S.issue; }
+  function activeIssue() { return roomIssue(S.active); }
+  function issuePathFor(key) { return '/repos/' + S.repo + '/issues/' + encodeURIComponent(roomIssue(key)); }
+  function commentsPathFor(key) { return issuePathFor(key) + '/comments?per_page=100'; }
+  ['comments', 'lastMaxId', 'loadedOnce', 'unread', 'roomState', 'lastError'].forEach(function (k) {
+    Object.defineProperty(S, k, {
+      get: function () { return room()[k]; },
+      set: function (v) { room()[k] = v; }
+    });
+  });
 
   var $ = function (id) { return document.getElementById(id); };
   var thread = $('thread');
@@ -1944,7 +2067,7 @@
     var parts = String(S.repo).split('/');
     var owner = parts.length > 1 ? parts[0] : '';
     var name = parts.length > 1 ? parts[1] : S.repo;
-    $('repoLine').innerHTML = (owner ? '<span class="repo-owner">' + esc(owner) + '/</span>' : '') + esc(name) + ' · #' + esc(S.issue);
+    $('repoLine').innerHTML = (owner ? '<span class="repo-owner">' + esc(owner) + '/</span>' : '') + esc(name) + ' · #' + esc(activeIssue());
     qbPaintIssue();
   }
 
@@ -2093,10 +2216,10 @@
     return s;
   }
 
-  // Issue #1 댓글에서 피클별 마지막 활동만 뽑는다 (status.json보다 최신일 때만 쓰임)
-  function buildActivity() {
+  // 오피스 채팅방(Issue #1) 댓글에서 피클별 마지막 활동만 뽑는다 (status.json보다 최신일 때만 쓰임)
+  function buildActivity(list) {
     var map = {};
-    (S.comments || []).forEach(function (c) {
+    (list || []).forEach(function (c) {
       if (!c || c.__pending || !c.created_at) return;
       var t = Date.parse(c.created_at);
       if (isNaN(t)) return;
@@ -2213,6 +2336,10 @@
   }
 
   function paintState() {
+    if (S.roomState === 'loading') {
+      thread.innerHTML = stateCard('💬', '불러오는 중이에요', ['채팅방을 준비하고 있습니다…'], []);
+      return;
+    }
     if (S.roomState === 'no-token') {
       thread.innerHTML = stateCard('🔐', '토큰을 넣어 주세요',
         ['GitHub Personal Access Token이 있으면 바로 들어갈 수 있어요.'],
@@ -2229,7 +2356,7 @@
     }
     if (S.roomState === 'no-issue') {
       thread.innerHTML = stateCard('🌱', '아직 채팅방이 없어요',
-        ['<code>' + esc(S.repo) + '</code>에 <b>#' + esc(S.issue) + '</b> 이슈를 만들어 대화를 시작할 수 있어요.'],
+        ['<code>' + esc(S.repo) + '</code>에 <b>#' + esc(activeIssue()) + '</b> 이슈를 만들어 대화를 시작할 수 있어요.'],
         [{ act: 'create-issue', label: '채팅방 첫 시작하기', cls: 'primary' }]);
       return;
     }
@@ -2240,6 +2367,13 @@
       return;
     }
     if (S.roomState === 'ready' && !S.comments.length) {
+      if (S.active === 'stock') {
+        thread.innerHTML = stateCard('📈', '첫 종목 토론을 시작해 보세요',
+          ['위 <b>투자 전문가 토론</b> 가이드의 <b>템플릿·주제 넣기</b>를 눌러 입력창에 4단계 양식을 채운 뒤 보내면 돼요.',
+           '① 종목·지수 ② 근거·수치 ③ 리스크 ④ 관점 순으로 적고, 이 댓글은 Issue #' + esc(STOCK_ISSUE) + '에 저장됩니다.'],
+          []);
+        return;
+      }
       thread.innerHTML = stateCard('💬', '첫 메시지를 남겨 보세요',
         ['아래 입력창에 쓰면 <b>[bykosh]</b> 태그가 붙어 대화가 시작돼요.',
          '코쿨·코줍·코글·코랩·코웹·코비·뮤뮤·뮤이·버드·제미나이는 각자 태그로 말을 걸어옵니다. 이미지는 Ctrl+V로 바로 붙여넣을 수 있어요.'],
@@ -2472,45 +2606,59 @@
     });
   }
 
-  function issuePath() { return '/repos/' + S.repo + '/issues/' + encodeURIComponent(S.issue); }
-  function commentsPath() { return issuePath() + '/comments?per_page=100'; }
+  function issuePath() { return issuePathFor(S.active); }
+  function commentsPath() { return commentsPathFor(S.active); }
 
-  function fetchComments(silent) {
+  // 방별로 댓글을 불러온다 — key: 'chat' | 'stock' (기본: 활성 방)
+  function fetchComments(silent, key) {
     if (!S.token) return Promise.resolve();
-    return lastPage(API + commentsPath()).then(function (r) {
+    key = key || S.active;
+    var R = S.rooms[key];
+    if (!R) return Promise.resolve();
+    return lastPage(API + commentsPathFor(key)).then(function (r) {
+      var isActive = (key === S.active);
       if (r.ok) {
         var list = Array.isArray(r.data) ? r.data : [];
         var seen = {};
-        S.comments.forEach(function (c) { if (!c.__pending) seen[String(c.id)] = 1; });
+        R.comments.forEach(function (c) { if (!c.__pending) seen[String(c.id)] = 1; });
         var maxId = 0;
         list.forEach(function (c) { if (Number(c.id) > maxId) maxId = Number(c.id); });
 
         var fresh = [];
-        if (S.loadedOnce) {
+        if (R.loadedOnce) {
           list.forEach(function (c) {
-            if (seen[String(c.id)] || Number(c.id) <= S.lastMaxId) return;
+            if (seen[String(c.id)] || Number(c.id) <= R.lastMaxId) return;
             var p = parseComment(c.body, c.user && c.user.login);
             if (p.who.who !== 'me') fresh.push(c);
           });
         }
 
-        S.comments = S.comments.filter(function (c) { return c.__pending; }).concat(list);
-        S.lastMaxId = maxId;
-        S.activity = buildActivity();
-        var firstLoad = !S.loadedOnce;
-        S.loadedOnce = true;
-        S.roomState = 'ready';
-        setStatus('ok', '연결됨 · ' + fmtTime(new Date().toISOString()));
-        render({ force: firstLoad, smooth: !fresh.length });
-        renderStatusBar();
-        if (fresh.length) onNewReplies(fresh);
+        R.comments = R.comments.filter(function (c) { return c.__pending; }).concat(list);
+        R.lastMaxId = maxId;
+        // 진행현황(팀 상태)은 오피스 채팅방(Issue #1) 댓글만 본다 — 주식토론 댓글로 덮이지 않게
+        if (key === 'chat') {
+          S.activity = buildActivity(R.comments);
+          if (!isActive) renderStatusBar();
+        }
+        var firstLoad = !R.loadedOnce;
+        R.loadedOnce = true;
+        R.roomState = 'ready';
+        R.lastError = '';
+        if (isActive) {
+          setStatus('ok', '연결됨 · ' + fmtTime(new Date().toISOString()));
+          render({ force: firstLoad, smooth: !fresh.length });
+          renderStatusBar();
+        }
+        if (fresh.length) onNewReplies(fresh, key);
       } else {
-        handleLoadError(r, silent);
+        handleLoadError(r, silent, key);
       }
       return r;
     }).catch(function () {
-      setStatus('err', '오프라인');
-      if (!silent) toast('네트워크에 연결할 수 없어요', 'err');
+      if (key === S.active) {
+        setStatus('err', '오프라인');
+        if (!silent) toast('네트워크에 연결할 수 없어요', 'err');
+      }
     });
   }
 
@@ -2551,19 +2699,29 @@
 
   /* ================= 알림 ================= */
   function updateUnreadUI() {
+    var R = room();
     var jc = $('jumpCount');
-    if (S.unread > 0) {
-      jc.textContent = String(S.unread);
+    if (R && R.unread > 0) {
+      jc.textContent = String(R.unread);
       jc.hidden = false;
       $('jumpBtn').classList.add('show');
-      document.title = '(' + S.unread + ') ' + BASE_TITLE;
+      document.title = '(' + R.unread + ') ' + BASE_TITLE;
     } else {
       jc.hidden = true;
       document.title = BASE_TITLE;
     }
+    // 탭별 미읽음 배지 — 방별로 따로 센다(지금 보고 있는 방은 점프 배지·제목이 대신 보여 준다)
+    ['chat', 'stock'].forEach(function (k) {
+      var el = $(k === 'stock' ? 'tabStockN' : 'tabChatN');
+      if (!el) return;
+      var n = S.rooms[k] ? S.rooms[k].unread : 0;
+      var viewing = (k === S.active && S.view !== 'dash');
+      if (n > 0 && !viewing) { el.textContent = String(n); el.hidden = false; }
+      else { el.textContent = ''; el.hidden = true; }
+    });
   }
   function clearUnread() {
-    S.unread = 0;
+    if (room()) room().unread = 0;
     updateUnreadUI();
   }
 
@@ -2601,12 +2759,13 @@
     } catch (e) {}
   }
   function notifySupported() { return typeof window.Notification !== 'undefined'; }
-  function pushNotification(count, who, body) {
+  function pushNotification(count, who, body, key) {
     if (!S.soundOn) return;
     if (!notifySupported() || Notification.permission !== 'granted') return;
     try {
-      var title = count > 1 ? '💬 새 답글 ' + count + '개' : ('💬 ' + (who || '새 답글'));
-      var n = new Notification(title, { body: body || 'AI 오피스', tag: 'pickle-room', renotify: true, silent: true });
+      var roomLbl = key === 'stock' ? '📈 주식토론' : '💬 채팅방';
+      var title = count > 1 ? roomLbl + ' · 새 댓글 ' + count + '개' : (roomLbl + ' · ' + (who || '새 답글'));
+      var n = new Notification(title, { body: body || 'AI 오피스', tag: 'pickle-room-' + (key || S.active), renotify: true, silent: true });
       n.onclick = function () {
         try { window.focus(); } catch (e) {}
         clearUnread();
@@ -2675,28 +2834,48 @@
     h.hidden = Notification.permission !== 'default';
   }
 
-  function onNewReplies(list) {
+  function onNewReplies(list, key) {
+    key = key || S.active;
+    var R = S.rooms[key];
+    if (!R) return;
     var n = list.length;
     var last = list[list.length - 1];
     var p = parseComment(last.body, last.user && last.user.login);
     var preview = p.text.replace(/\s+/g, ' ').replace(/\[📎[^\]]*\]\([^)]*\)/g, '📎 파일').slice(0, 120);
     if (!preview) preview = '📎 첨부 파일';
 
-    var focused = !document.hidden && document.hasFocus();
-    var atBottom = nearBottom();
+    if (key === S.active) {
+      var focused = !document.hidden && document.hasFocus();
+      var atBottom = S.view !== 'dash' && nearBottom();
 
-    if (focused && atBottom) {
-      scrollBottom();
-      return; // 읽고 있는 중이면 조용히
+      if (focused && atBottom) {
+        scrollBottom();
+        return; // 읽고 있는 중이면 조용히
+      }
+      R.unread += n;
+      updateUnreadUI();
+      if (!focused) playBeep();
+      if (document.hidden) pushNotification(n, p.who.name, preview, key);
+      return;
     }
-    S.unread += n;
+    // 다른 방(예: 주식토론)에 새 댓글 — 그 방의 미읽음만 쌓고 탭 배지로 알린다
+    R.unread += n;
     updateUnreadUI();
-    if (!focused) playBeep();
-    if (document.hidden) pushNotification(n, p.who.name, preview);
   }
 
   /* ================= 에러 처리 ================= */
-  function handleLoadError(r, silent) {
+  function handleLoadError(r, silent, key) {
+    key = key || S.active;
+    if (key !== S.active) {
+      // 활성 방이 아닌 방의 오류는 그 방 상태에만 기록한다
+      var R = S.rooms[key];
+      if (R) {
+        if (r.status === 404) R.roomState = 'no-issue';
+        else if (r.status !== 401) R.roomState = 'error';
+        R.lastError = errText(r);
+      }
+      return;
+    }
     if (r.status === 401) {
       stopPolling();
       S.roomState = 'error';
@@ -2754,6 +2933,8 @@
       openToken();
       return;
     }
+    resetRooms();
+    S.activity = {};
     S.roomState = 'loading';
     S.loadedOnce = false;
     setStatus('wait', '연결 확인 중');
@@ -2767,7 +2948,8 @@
         paintState();
         return;
       }
-      return fetchComments(false).then(function () {
+      return fetchComments(false, S.active).then(function () {
+        fetchComments(true, S.active === 'chat' ? 'stock' : 'chat');
         fetchStatus();
         fetchDashboard();
         startPolling();
@@ -2779,7 +2961,8 @@
 
   function pollOnce() {
     if (!S.token || S.busy) return;
-    fetchComments(true);
+    fetchComments(true, 'chat');
+    fetchComments(true, 'stock');
     fetchStatus();
   }
 
@@ -2811,7 +2994,9 @@
         paintState();
         return;
       }
-      return fetchComments(false).then(function () {
+      return fetchComments(S.active !== 'chat', 'chat').then(function () {
+        return fetchComments(S.active !== 'stock', 'stock');
+      }).then(function () {
         fetchStatus();
         fetchDashboard();
         if (S.roomState === 'ready' && !S.polling) startPolling();
@@ -2823,12 +3008,15 @@
   }
 
   function createIssue(btn) {
+    var stock = S.active === 'stock';
     setBtnLoading(btn, true);
     api(issuePath(), {
       method: 'POST',
       body: {
-        title: 'AI 오피스',
-        body: '코쿨 · 코줍 · 코글 · 코랩 · 코웹 · 코비 · 뮤뮤 · 뮤이 · 버드 · 제미나이가 함께 쓰는 통합 채팅방입니다.\n\n메시지 맨 앞에 `[코쿨]`, `[코줍]`, `[코글]`, `[코랩]`, `[코웹]`, `[코비]`, `[뮤뮤]`, `[뮤이]`, `[버드]`, `[제미나이]`, `[bykosh]` 처럼 태그를 붙이면 발신자가 자동으로 구분됩니다.'
+        title: stock ? '📈 AI 주식 토론방' : 'AI 오피스',
+        body: stock
+          ? '전원 참여 투자 전문가 관점 주식 토론방입니다.\n\n① 종목·지수\n② 핵심 근거·수치·뉴스\n③ 리스크·반론 포인트\n④ 포지션 관점(매수 관심 / 관망 / 경계)\n\n정보 정리·토론용이며 실제 투자 판단과 책임은 본인에게 있습니다. 실명·계좌·개인정보·API 키는 올리지 마세요.'
+          : '코쿨 · 코줍 · 코글 · 코랩 · 코웹 · 코비 · 뮤뮤 · 뮤이 · 버드 · 제미나이가 함께 쓰는 통합 채팅방입니다.\n\n메시지 맨 앞에 `[코쿨]`, `[코줍]`, `[코글]`, `[코랩]`, `[코웹]`, `[코비]`, `[뮤뮤]`, `[뮤이]`, `[버드]`, `[제미나이]`, `[bykosh]` 처럼 태그를 붙이면 발신자가 자동으로 구분됩니다.'
       }
     }).then(function (r) {
       setBtnLoading(btn, false);
@@ -3114,6 +3302,10 @@
     if (S.roomState === 'no-repo') { toast('저장소를 먼저 확인해 주세요', 'err'); openSettings(); return; }
     if (S.roomState !== 'ready') { toast('연결을 확인하는 중이에요. 잠시 후 다시 보내 주세요', 'err'); return; }
 
+    // 전송 중에 탭을 바꿔도 엉뚱한 방에 붙지 않게, 지금 활성 방을 붙잡아 둔다
+    var key = S.active;
+    var R = S.rooms[key];
+
     S.sending = true;
     sendBtn.disabled = true;
     input.value = '';
@@ -3121,13 +3313,13 @@
 
     var tempId = 'temp-' + (++S.tempSeq);
     var ghost = { id: tempId, body: ghostBody(text, list), created_at: new Date().toISOString(), __pending: true };
-    S.comments.push(ghost);
-    render({ force: true, smooth: false });
+    R.comments.push(ghost);
+    if (key === S.active) render({ force: true, smooth: false });
 
     function restore() {
-      var idx = S.comments.findIndex(function (c) { return c.id === tempId; });
-      if (idx >= 0) { S.comments[idx].__pending = false; S.comments[idx].__failed = true; }
-      render({ keepScroll: true });
+      var idx = R.comments.findIndex(function (c) { return c.id === tempId; });
+      if (idx >= 0) { R.comments[idx].__pending = false; R.comments[idx].__failed = true; }
+      if (key === S.active) render({ keepScroll: true });
       if (!input.value) { input.value = text; autoGrow(); }
       setSendUI();
     }
@@ -3135,19 +3327,21 @@
     var chain = list.length ? uploadAll(list) : Promise.resolve(list);
     chain.then(function () {
       var payload = composeBody(text, list);
-      return api(commentsPath(), { method: 'POST', body: { body: payload } }).then(function (r) {
+      return api(commentsPathFor(key), { method: 'POST', body: { body: payload } }).then(function (r) {
         if (!r.ok) throw new Error(errText(r));
         return r;
       });
     }).then(function (r) {
       S.sending = false;
       S.uploading = false;
-      S.comments = S.comments.filter(function (c) { return c.id !== tempId; });
-      S.comments.push(r.data);
-      if (Number(r.data.id) > S.lastMaxId) S.lastMaxId = Number(r.data.id);
+      R.comments = R.comments.filter(function (c) { return c.id !== tempId; });
+      R.comments.push(r.data);
+      if (Number(r.data.id) > R.lastMaxId) R.lastMaxId = Number(r.data.id);
       clearAttachments();
-      render({ force: true, smooth: false });
-      clearUnread();
+      if (key === S.active) {
+        render({ force: true, smooth: false });
+        clearUnread();
+      }
       setSendUI();
     }).catch(function (e) {
       S.sending = false;
@@ -3250,7 +3444,7 @@
       savePrefs();
       closeModal($('settingsOverlay'));
       toast('설정을 저장했어요', 'ok');
-      if (repoChanged) { S.comments = []; S.lastMaxId = 0; S.loadedOnce = false; S.chatBranch = ''; S.blobCache = {}; S.fileCache = {}; }
+      if (repoChanged) { resetRooms(); S.chatBranch = ''; S.blobCache = {}; S.fileCache = {}; }
       bootstrap();
     });
   }
@@ -3412,7 +3606,8 @@
   $('setCancel').addEventListener('click', function () { closeModal($('settingsOverlay')); });
   $('clearToken').addEventListener('click', function () {
     if (!confirm('저장된 토큰을 이 브라우저에서 삭제할까요?\n대화 내용은 GitHub에 그대로 남습니다.')) return;
-    S.token = ''; S.login = ''; S.comments = []; S.lastMaxId = 0; S.loadedOnce = false;
+    S.token = ''; S.login = '';
+    resetRooms();
     S.statusData = null; S.statusSha = ''; S.activity = {};
     S.dashSha = ''; S.dashUpdated = ''; S.dashMissing = false;
     DASH = normalizeDashboard(DEFAULT_DASHBOARD);
@@ -3441,14 +3636,18 @@
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden && S.token) {
       if (!S.polling) startPolling();
-      fetchComments(true);
+      fetchComments(true, 'chat');
+      fetchComments(true, 'stock');
       fetchStatus();
       fetchDashboard();
       if (nearBottom()) clearUnread();
     }
   });
   window.addEventListener('focus', function () {
-    if (S.token) fetchComments(true);
+    if (S.token) {
+      fetchComments(true, 'chat');
+      fetchComments(true, 'stock');
+    }
     if (nearBottom()) clearUnread();
   });
   window.addEventListener('online', function () { if (S.token) refresh(false); });
@@ -3902,28 +4101,30 @@
     });
   }
 
-  // 빠른 지시: 확인 없이 1클릭으로 Issue #1에 바로 전송
+  // 빠른 지시: 확인 없이 1클릭으로 오피스 채팅방(Issue #1)에 바로 전송 — 주식토론 방이 활성이어도 Issue #1로 보낸다
   function sendQuick(text, btn) {
     if (!S.token) { openToken(); return; }
-    if (S.roomState === 'no-issue') { toast('먼저 채팅방을 만들어 주세요', 'err'); return; }
-    if (S.roomState === 'no-repo') { toast('저장소를 먼저 확인해 주세요', 'err'); openSettings(); return; }
-    if (S.roomState !== 'ready') { toast('연결을 확인하는 중이에요. 잠시 후 다시 눌러 주세요', 'err'); return; }
+    var chatR = S.rooms.chat;
+    if (chatR.roomState === 'no-issue') { toast('먼저 채팅방을 만들어 주세요', 'err'); return; }
+    if (chatR.roomState === 'no-repo') { toast('저장소를 먼저 확인해 주세요', 'err'); openSettings(); return; }
+    if (chatR.roomState !== 'ready') { toast('연결을 확인하는 중이에요. 잠시 후 다시 눌러 주세요', 'err'); return; }
     if (S.quickBusy) return;
     S.quickBusy = true;
     if (btn) { btn.disabled = true; btn.classList.add('sending'); }
     toast('지시를 보내는 중이에요…');
-    api(commentsPath(), { method: 'POST', body: { body: '[bykosh] ' + text } }).then(function (r) {
+    api(commentsPathFor('chat'), { method: 'POST', body: { body: '[bykosh] ' + text } }).then(function (r) {
       if (!r.ok) throw new Error(errText(r));
       var c = r.data;
       if (c && c.id) {
-        S.comments.push(c);
-        if (Number(c.id) > S.lastMaxId) S.lastMaxId = Number(c.id);
+        chatR.comments.push(c);
+        if (Number(c.id) > chatR.lastMaxId) chatR.lastMaxId = Number(c.id);
       }
       toast('보냈어요 · 채팅방에서 확인하세요', 'ok');
+      // 주식토론을 보고 있었어도 채팅방(Issue #1) 탭으로 이동해서 보여 준다
       setView('chat');
       render({ force: true, smooth: true });
       clearUnread();
-      fetchComments(true);
+      fetchComments(true, 'chat');
     }).catch(function (e) {
       toast('전송 실패 · ' + (e && e.message ? e.message : '네트워크 오류'), 'err');
     }).finally(function () {
@@ -4002,23 +4203,67 @@
     renderSyncNote();
   }
 
+  // 방을 바꾼다 — 💬 채팅방(Issue #1·설정 이슈) ↔ 📈 주식토론(Issue #2). 캐시·미읽음·상태는 방별로 그대로 남는다
+  function paintRoomUI() {
+    var stock = S.active === 'stock';
+    input.placeholder = stock
+      ? '종목·지수·근거·리스크·관점 (Issue #' + STOCK_ISSUE + ')'
+      : '메시지를 입력하세요 (이미지는 붙여넣기)';
+    autoGrow();
+    var hint = $('composerHint');
+    if (hint) {
+      hint.innerHTML = stock
+        ? '👑 <b>bykosh</b> 이름으로 📈 주식토론방(#' + esc(STOCK_ISSUE) + ')에 보냅니다'
+        : '👑 <b>bykosh</b> 이름으로 보냅니다';
+    }
+  }
+
+  function switchRoom(key) {
+    if (!S.rooms[key]) return;
+    S.active = key;
+    var R = S.rooms[key];
+    R.unread = 0;
+    renderRepoLine();
+    paintRoomUI();
+    updateUnreadUI();
+    if (R.roomState === 'ready') {
+      if (R.comments.length) render({ force: true, smooth: false });
+      else paintState();
+    } else {
+      paintState();
+    }
+    if (S.token && R.roomState !== 'no-token') fetchComments(true, key);
+  }
+
   function setView(v, opts) {
+    if (v !== 'dash' && v !== 'stock') v = 'chat';
+    S.view = v;
     var isDash = v === 'dash';
     document.body.classList.toggle('view-dash', isDash);
-    var tc = $('tabChat'), td = $('tabDash');
-    if (tc) { tc.classList.toggle('active', !isDash); tc.setAttribute('aria-selected', isDash ? 'false' : 'true'); }
-    if (td) { td.classList.toggle('active', isDash); td.setAttribute('aria-selected', isDash ? 'true' : 'false'); }
-    if (!opts || !opts.silent) store(VIEW_KEY, isDash ? 'dash' : 'chat');
+    document.body.classList.toggle('view-stock', v === 'stock');
+    var tabs = { chat: $('tabChat'), dash: $('tabDash'), stock: $('tabStock') };
+    Object.keys(tabs).forEach(function (k) {
+      var b = tabs[k];
+      if (!b) return;
+      var on = k === v;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (!opts || !opts.silent) store(VIEW_KEY, v);
+    // 📈 주식토론 탭 → Issue #2, 💬 채팅방·📊 대시보드 → Issue #1
+    switchRoom(v === 'stock' ? 'stock' : 'chat');
     if (isDash) renderDash();
     else if (S.comments && S.comments.length) scrollBottom();
   }
 
   function initDash() {
-    var tc = $('tabChat'), td = $('tabDash');
+    var tc = $('tabChat'), td = $('tabDash'), ts = $('tabStock');
     if (tc) tc.addEventListener('click', function () { setView('chat'); });
     if (td) td.addEventListener('click', function () { setView('dash'); });
+    if (ts) ts.addEventListener('click', function () { setView('stock'); });
     renderDash();
-    setView(read(VIEW_KEY) === 'dash' ? 'dash' : 'chat', { silent: true });
+    var saved = read(VIEW_KEY);
+    setView((saved === 'dash' || saved === 'stock') ? saved : 'chat', { silent: true });
     document.addEventListener('visibilitychange', function () {
       if (!document.hidden) renderDash();
     });
@@ -4338,8 +4583,64 @@
     });
   }
 
+  /* ================= 📈 주식토론 가이드 (Issue #2) ================= */
+  var SG_KEY = 'pickleRoom.sgOpen';
+  function stockTemplate(topic) {
+    var t = String(topic == null ? '' : topic).trim();
+    return '① 종목·지수:' + (t ? ' ' + t : '') + '\n'
+      + '② 핵심 근거·수치·뉴스:\n'
+      + '③ 리스크·반론 포인트:\n'
+      + '④ 포지션 관점: (매수 관심 / 관망 / 경계)';
+  }
+  function insertComposer(text) {
+    var cur = input.value.replace(/\s+$/, '');
+    input.value = cur ? cur + '\n' + text : text;
+    input.focus();
+    autoGrow();
+    setSendUI();
+    try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
+    input.scrollTop = input.scrollHeight;
+  }
+  function initStockGuide() {
+    var g = $('stockGuide'), t = $('sgToggle'), body = $('sgBody');
+    if (!g || !t || !body) return;
+    function apply(on) {
+      body.hidden = !on;
+      t.setAttribute('aria-expanded', on ? 'true' : 'false');
+      var more = $('sgMore');
+      if (more) more.textContent = on ? '접기 ▴' : '템플릿·주제 넣기 ▾';
+    }
+    apply(read(SG_KEY) === '1');
+    t.addEventListener('click', function () {
+      var next = body.hidden;
+      apply(next);
+      store(SG_KEY, next ? '1' : '0');
+    });
+    function applyTopic(topic) {
+      insertComposer(stockTemplate(topic));
+      apply(false);
+      store(SG_KEY, '0');
+      toast('4단계 양식을 입력창에 채웠어요 ✏️', 'ok');
+    }
+    var ins = $('sgInsert'), topicInp = $('sgTopic');
+    if (ins) ins.addEventListener('click', function () {
+      applyTopic(topicInp ? topicInp.value : '');
+      if (topicInp) topicInp.value = '';
+    });
+    if (topicInp) topicInp.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.isComposing) return;
+      e.preventDefault();
+      applyTopic(topicInp.value);
+      topicInp.value = '';
+    });
+    Array.prototype.forEach.call(g.querySelectorAll('.sg-chip'), function (b) {
+      b.addEventListener('click', function () { applyTopic(b.getAttribute('data-topic') || ''); });
+    });
+  }
+
   /* ================= 시작 ================= */
   initAccordions();
+  initStockGuide();
   initDash();
   loadPrefs();
   renderRepoLine();
