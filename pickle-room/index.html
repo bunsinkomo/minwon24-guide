@@ -193,10 +193,10 @@
     background:linear-gradient(135deg,#ffd8a8,#ffb45c);color:#5a2d00;
   }
   @media (prefers-color-scheme: dark){.chip .tower{background:linear-gradient(135deg,#6b4415,#8a5a1c);color:#ffd9a8}}
-  /* ---------- 상단 컴팩트(접힘) — 모바일에서 채팅 영역을 가리지 않게 ---------- */
+  /* ---------- 상단 컴팩트(접힘) — 960px 미만(모바일·태블릿 세로)에서 채팅 영역을 가리지 않게 ---------- */
   .hdr-detail{grid-column:1 / -1;display:flex;flex-direction:column;gap:6px;min-width:0}
   .hdr-more{display:none}
-  @media (max-width:760px){
+  @media (max-width:959px){
     header{padding:6px 10px 7px;gap:6px 8px}
     .room-icon{width:32px;height:32px;flex:0 0 32px;border-radius:11px;font-size:16px}
     .room-title{font-size:15px}
@@ -583,7 +583,7 @@
   }
   .sg-chip:hover{border-color:color-mix(in srgb,#16a34a 35%,var(--line));color:var(--text)}
   .sg-note{margin:5px 1px 0;font-size:10px;line-height:1.45;color:var(--muted)}
-  @media (max-width:760px){
+  @media (max-width:959px){
     .stock-guide{padding:4px 8px 5px}
     .sg-btn,.sg-topic{min-height:44px}
   }
@@ -1381,6 +1381,55 @@
   #toast.err{background:color-mix(in srgb,#b4232a 94%,transparent)}
   #toast.ok{background:color-mix(in srgb,#137a52 94%,transparent)}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* ---------- PC 와이드 2단 레이아웃 (>= 960px) ----------
+     왼쪽 사이드바: 멤버 칩 · 상태 카드(2열) · 1탭 업무 지시판 (자체 스크롤)
+     오른쪽 메인: 헤더·3탭 아래로 채팅 로그+입력창(또는 대시보드)이 세로 끝까지 꽉 차게 */
+  @media (min-width:960px){
+    .app{
+      grid-template-columns:clamp(320px,24vw,336px) minmax(0,1fr) auto;
+      grid-template-rows:auto auto minmax(0,1fr) auto;
+      max-width:min(1360px, 96vw);
+      border-left:1px solid var(--line);
+      border-right:1px solid var(--line);
+    }
+    header{display:contents}
+    .room{grid-column:2;grid-row:1;padding:12px 12px 8px 20px;min-width:0}
+    .header-actions{grid-column:3;grid-row:1;align-self:center;justify-self:end;padding:12px 20px 8px 0}
+    .viewtabs{grid-column:2 / -1;grid-row:2;margin:0 20px 10px}
+    .hdr-more{display:none}
+    .hdr-detail{
+      grid-column:1;grid-row:1 / -1;
+      display:flex;flex-direction:column;gap:8px;
+      padding:14px 14px 18px;
+      min-height:0;min-width:0;align-self:stretch;
+      overflow-y:auto;overscroll-behavior:contain;
+      background:var(--panel-2);
+      border-right:1px solid var(--line);
+      scrollbar-width:thin;
+    }
+    .hdr-detail .participants{align-items:flex-start;gap:5px 6px}
+    .hdr-detail .chip{max-width:100%;min-width:0}
+    .hdr-detail .chip .role{min-width:0;overflow:hidden;text-overflow:ellipsis}
+    .hdr-detail .status-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .hdr-detail .status-card{padding:7px 9px 8px}
+    .hdr-detail .qboard{width:100%}
+    .hdr-detail .qb-inputrow{flex-wrap:wrap}
+    .hdr-detail .qb-input{flex:1 1 150px}
+    /* 대시보드 탭에서도 PC 사이드바는 그대로 보인다 */
+    body.view-dash .participants{display:flex}
+    body.view-dash .status-bar{display:grid}
+    .thread-wrap{grid-column:2 / -1;grid-row:3;border-top:1px solid var(--line);min-height:0}
+    .thread{padding:20px 26px 14px}
+    .body{max-width:min(80%,760px)}
+    .composer{grid-column:2 / -1;grid-row:4;padding:8px 20px calc(10px + env(safe-area-inset-bottom))}
+    .mentions{flex-wrap:wrap;overflow-x:visible}
+    .dash{grid-column:2 / -1;grid-row:3 / span 2}
+    .dash-grid{grid-template-columns:minmax(0,1fr);max-width:1040px}
+  }
+  @media (min-width:1200px){
+    .dash-grid{grid-template-columns:1fr 1fr}
+  }
 </style>
 </head>
 <body>
@@ -1730,7 +1779,7 @@
   var UPLOAD_DIR = 'uploads';
   var STATUS_FILE = 'status.json';
   var POLL_MS = 10000;
-  var BUILD = '2026-12-20 19:59 KST';
+  var BUILD = '2026-12-20 22:03 KST';
   var MAX_FILES = 5;
   var MAX_FILE_MB = 50;
   var KEY = {
@@ -4889,7 +4938,7 @@
   /* ================= 상단 컴팩트 헤더 (모바일 기본 접힘) ================= */
   var HDR_KEY = 'pickleRoom.hdrOpen';
   function hdrMobile() {
-    try { return window.matchMedia('(max-width:760px)').matches; } catch (e) { return false; }
+    try { return window.matchMedia('(max-width:959px)').matches; } catch (e) { return false; }
   }
   function hdrApply(open) {
     var hdr = document.querySelector('header');
@@ -4913,7 +4962,7 @@
       });
     }
     try {
-      var mq = window.matchMedia('(max-width:760px)');
+      var mq = window.matchMedia('(max-width:959px)');
       var onChange = function () { hdrApply(read(HDR_KEY) === '1'); };
       if (mq.addEventListener) mq.addEventListener('change', onChange);
       else if (mq.addListener) mq.addListener(onChange);
