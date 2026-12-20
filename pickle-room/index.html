@@ -1749,6 +1749,8 @@
   KNOWN['mumu'] = KNOWN['museai'] = KNOWN['muse.ai'] = KNOWN['뮤즈'] = KNOWN['뮤뮤'];
   // 뮤이 — 메타 뮤즈 · 오피스 합류 ([뮤이] 말머리·@뮤이·mui 별칭)
   KNOWN['mui'] = KNOWN['뮤이'];
+  // 뮤이 GitHub 계정 lgpks12325-a11y — 말머리 없이 올린 댓글도 뮤이로 분류
+  KNOWN['lgpks12325-a11y'] = KNOWN['뮤이'];
   // 네이버 AI 에이전트 '버드' — letkosh-debug 계정으로 [버드] 말머리로 올려도 코웹이 아닌 버드로 분류
   KNOWN['bird'] = KNOWN['버드'];
   // 구글 제미나이 — 워크플로우(github-actions[bot])가 '[제미나이] …' 로 올린 답변도 제미나이로 분류
@@ -1779,12 +1781,13 @@
     return { who: 'ext', name: tag, icon: '🤖', cls: 'ext', rawTag: tag };
   }
 
-  // 말머리가 없을 때는 GitHub 작성자 계정으로 보정 (bunsinkomo = bykosh / letkosh-debug = 코웹)
+  // 말머리가 없을 때는 GitHub 작성자 계정으로 보정 (bunsinkomo = bykosh / letkosh-debug = 코웹 / lgpks12325-a11y = 뮤이)
   function whoForLogin(login) {
     var l = String(login || '').toLowerCase();
     if (!l) return null;
     if (l === 'bunsinkomo') return KNOWN['bykosh'];
     if (l === 'letkosh-debug') return KNOWN['코웹'];
+    if (l === 'lgpks12325-a11y') return KNOWN['뮤이'];
     return { who: 'ext', name: l, icon: '🤖', cls: 'ext' };
   }
 
