@@ -35,6 +35,8 @@ LASTMOD_BY_PATH = {
     "/privacy.html": "2026-12-19",
     "/guides/": "2026-12-19",
     "/guides/minwon24-night-guide.html": "2026-12-19",
+    # 2026-12-20: 사회복지 프로포절 팩 전용 랜딩 /welfare/ 신설
+    "/welfare/": "2026-12-20",
 }
 
 CITIES = [
@@ -69,6 +71,7 @@ PAGES = (
        ("/deals/", "0.7", "daily"),
        ("/survey/", "0.6", "monthly"),
        ("/ai-office/", "0.6", "monthly"),
+       ("/welfare/", "0.6", "monthly"),
        ("/notevy/", "0.5", "monthly"),
        ("/notevy/privacy/", "0.3", "yearly"),
        ("/notevy/terms/", "0.3", "yearly"),

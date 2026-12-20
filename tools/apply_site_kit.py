@@ -41,6 +41,7 @@ CARDS = {
     "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
     "minwon": ("민원24", "무인민원발급기 위치 안내", "충남·경기 36개 시군 설치장소와 운영시간", "/minwon24/"),
     "ai-office": ("AI 오피스", "AI 오피스 구축 키트", "10쪽 무료 미리보기 · AI 비서 3명 팀 만드는 75쪽", "/ai-office/"),
+    "welfare": ("복지", "사회복지 프로포절·예산 통합관리 팩", "14규칙 자동 검증 · Deluxe 6종 29,900원", "/welfare/"),
     "sheet": ("유료 템플릿", "2027 급여·주휴수당 정산 시트", "6,900원 · 결근·교대·야간까지 한 파일로 한 달 정산", "https://www.latpeed.com/products/mdcw2"),
     "guides": ("가이드", "bykosh 가이드 모음", "주휴수당 조건·밤길 공략·무인도 생존", "/guides/"),
     "juhyu-guide": ("가이드", "2026 주휴수당 조건 정리", "주 15시간·개근 조건과 계산 예시", "/guides/juhyu-guide.html"),
@@ -303,6 +304,16 @@ def apply_ai_office():
     commit(path, html)
 
 
+def apply_welfare():
+    """사회복지 프로포절 팩 랜딩(/welfare/): 공통 슬림 네비 + 연관 카드."""
+    path = "welfare/index.html"
+    html = ensure_css(read(path), path)
+    html = remove_marked(html)
+    html = put_before(html, '<div class="page">', bar("ko"))
+    html = place_rel(html, rel(["ai-office", "calc", "deals"]))
+    commit(path, html)
+
+
 def apply_hub():
     """허브: 로고·메뉴만 있던 머리를 공통 슬림 바로 바꾸고, 내용 폭 밖으로 뺀다."""
     path = "index.html"
@@ -318,7 +329,7 @@ def apply_hub():
 
 def apply_guides():
     pages = {
-        "guides/index.html": ["calc", "ai-office", "sheet"],
+        "guides/index.html": ["calc", "ai-office", "welfare", "sheet"],
         "guides/juhyu-guide.html": ["calc", "roi", "sheet"],
         "guides/night-strategy.html": ["night", "cvs", "terrasim"],
         "guides/island-survival-guide.html": ["island", "night", "survive"],
@@ -524,7 +535,7 @@ def apply_games():
 
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
-    "juhyu-calculator/index.html", "refund-calculator/index.html", "ai-office/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "juhyu-calculator/index.html", "refund-calculator/index.html", "ai-office/index.html", "welfare/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
     "guides/minwon24-night-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
@@ -601,6 +612,7 @@ def main():
     apply_region_pages()
     apply_hub()
     apply_ai_office()
+    apply_welfare()
     apply_guides()
     apply_docs()
     apply_tools()
