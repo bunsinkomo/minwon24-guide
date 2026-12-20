@@ -70,12 +70,16 @@ gtag('config', 'G-7GNNSLXB5Q');
   document.addEventListener('click', onClick, true);
 })();
 
-/* ── 외부 결제 링크 cta_click 계측 (2026-12-14 · 크몽 2026-12-17 추가) ──
+/* ── 외부 결제 링크 cta_click 계측 (2026-12-14 · 크몽 2026-12-17 추가 · GA4 표준 파라미터 2026-12-20 추가) ──
    래피드(latpeed.com)·검프로드(gumroad.com)·쿠팡 파트너스(link.coupang.com)·크몽(kmong.com)으로 나가는 클릭을
    문서 단위 위임 리스너 1개로 잡습니다. 페이지마다 코드를 심지 않으므로 버튼 id·클래스가 바뀌어도
    누락되지 않고, 리스너가 하나뿐이라 같은 클릭이 두 번 발송되지 않습니다.
    보내는 값은 링크 주소에서만 뽑습니다 — 입력값·개인정보는 보내지 않습니다.
    파라미터: page(location.pathname) · product(상품 키) · utm_medium(href 쿼리, 없으면 none) · link_domain(호스트) · cta_pos(링크 위치)
+   GA4 표준 파라미터(2026-12-20, 맞춤 측정기준 등록 없이 기본 보고서·실시간에서 읽도록):
+     item_id — 링크 주소의 상품 코드 그대로(xFKOC · XE8V0 · mdcw2 · 906009 등, 쿠팡은 coupang_deal)
+     item_name — PRODUCT_NAMES 의 사람이 읽는 상품명(예: 사회복지 프로포절 팩 v2.6 · AI 오피스 구축 키트)
+     link_url — 클릭한 목적지의 origin+pathname(쿼리·해시 제외 — UTM·토큰·개인정보를 싣지 않음)
 
    cta_pos(2026-12-14 추가): 같은 상품이라도 화면 어디를 눌러 나갔는지 비교하려고 넣었습니다.
    값은 hero / result / bottom / inline 넷 — 링크에 data-cta-pos(또는 data-cta)가 있으면 그 값을,
@@ -98,6 +102,18 @@ gtag('config', 'G-7GNNSLXB5Q');
     '940281': 'kmong_welfare_24000',        // 크몽 사회복지 팩 24,000원
     '940324': 'kmong_njob_12000'            // 크몽 N잡 계산시트 12,000원
   };
+  // GA4 item_name: PRODUCTS 의 상품 키 → 사람이 읽는 이름 (2026-12-20)
+  var PRODUCT_NAMES = {
+    'sheet_6900': '알바 급여·주휴수당 자동 계산 시트',
+    'ai_office_12900': 'AI 오피스 구축 키트',
+    'nz_wh_notion': '2027 뉴질랜드 워홀 노션 템플릿',
+    'welfare_proposal_29900': '사회복지 프로포절 팩 v2.6',
+    'wh_guide_1490': '2027 Korea Working Holiday Survival Guide',
+    'kmong_ai_office_22000': 'AI 오피스 구축 키트 (크몽)',
+    'kmong_welfare_24000': '사회복지 프로포절 팩 v2.6 (크몽)',
+    'kmong_njob_12000': 'N잡 계산시트 (크몽)',
+    'coupang_deal': '쿠팡 파트너스 핫딜'
+  };
 
   function lastSegment(path) {
     var parts = String(path || '').split('/');
@@ -113,6 +129,20 @@ gtag('config', 'G-7GNNSLXB5Q');
       if (host === d || host.slice(-(d.length + 1)) === '.' + d) return d;
     }
     return '';
+  }
+
+  // 링크 주소의 상품 코드(대소문자 유지) — GA4 item_id 로 그대로 보냅니다.
+  function productCode(url, brand) {
+    if (brand === 'coupang') return 'coupang_deal';
+    if (brand === 'kmong') {
+      var g = /\/gig\/([0-9]+)/i.exec(url.pathname);
+      return g ? g[1] : 'kmong_other';
+    }
+    if (brand === 'latpeed') {
+      var m = /\/products\/([A-Za-z0-9_-]+)/i.exec(url.pathname);
+      return m ? m[1] : 'latpeed';
+    }
+    return lastSegment(url.pathname) || brand;
   }
 
   function productKey(url, brand) {
@@ -170,14 +200,22 @@ gtag('config', 'G-7GNNSLXB5Q');
     var brand = BRANDS[domain];
     var utm = 'none';
     try { utm = url.searchParams.get('utm_medium') || 'none'; } catch (err) {}
+    var key = productKey(url, brand);
+    var itemId = productCode(url, brand);
+    var itemName = PRODUCT_NAMES[key] || PRODUCT_NAMES[String(itemId).toLowerCase()] || key;
+    // 쿼리·해시를 뺀 목적지 주소만 남깁니다(UTM·토큰·개인정보 제외).
+    var linkUrl = url.origin + url.pathname;
     try {
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'cta_click', {
           page: location.pathname,
-          product: productKey(url, brand),
+          product: key,
           utm_medium: utm,
           link_domain: domain,
           cta_pos: ctaPosition(a),
+          item_id: itemId,
+          item_name: itemName,
+          link_url: linkUrl,
           transport_type: 'beacon'
         });
       }
