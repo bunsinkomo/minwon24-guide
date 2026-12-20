@@ -110,8 +110,8 @@ gtag('config', 'G-7GNNSLXB5Q');
     'welfare_proposal_29900': '사회복지 프로포절 팩 v2.6',
     'wh_guide_1490': '2027 Korea Working Holiday Survival Guide',
     'kmong_ai_office_22000': 'AI 오피스 구축 키트 (크몽)',
-    'kmong_welfare_24000': '사회복지 프로포절 팩 v2.6 (크몽)',
-    'kmong_njob_12000': 'N잡 계산시트 (크몽)',
+    'kmong_welfare_24000': '사회복지 만족도·사전사후 분석+결과보고서 팩 (크몽)',
+    'kmong_njob_12000': 'N잡·부업·초보 셀러 순수익·수수료·세금 통합 계산 시트 (크몽)',
     'coupang_deal': '쿠팡 파트너스 핫딜'
   };
 
