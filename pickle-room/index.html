@@ -2926,7 +2926,8 @@
 
   function bootstrap() {
     if (!S.token) {
-      S.roomState = 'no-token';
+      S.rooms.chat.roomState = 'no-token';
+      S.rooms.stock.roomState = 'no-token';
       setStatus('', '토큰 필요');
       renderRepoLine();
       paintState();
@@ -3615,7 +3616,8 @@
     savePrefs();
     stopPolling();
     closeModal($('settingsOverlay'));
-    S.roomState = 'no-token';
+    S.rooms.chat.roomState = 'no-token';
+    S.rooms.stock.roomState = 'no-token';
     setStatus('', '토큰 필요');
     paintState();
     renderStatusBar();
