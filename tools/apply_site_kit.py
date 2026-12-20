@@ -315,6 +315,16 @@ def apply_welfare():
     commit(path, html)
 
 
+def apply_welfare_calculator():
+    """사회복지 보조금 5단 비목·단가 검증 계산기(/welfare-calculator/): 공통 슬림 네비 + 연관 카드.
+    2026-12-21 신설 — 코랩 완제품. 유료 카드는 래피드 mdcw2(시트)만 두고, 프로포절 팩은 /welfare/ 상세로 잇는다."""
+    path = "welfare-calculator/index.html"
+    html = ensure_css(read(path), path)
+    html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
+    html = place_rel(html, rel(["welfare", "netpay", "calc", "sheet"], medium="welfare_calc"))
+    commit(path, html)
+
+
 def apply_hub():
     """허브: 로고·메뉴만 있던 머리를 공통 슬림 바로 바꾸고, 내용 폭 밖으로 뺀다."""
     path = "index.html"
@@ -543,7 +553,7 @@ def apply_games():
 
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
-    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "ai-office/index.html", "welfare/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
     "guides/minwon24-night-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
@@ -621,6 +631,7 @@ def main():
     apply_hub()
     apply_ai_office()
     apply_welfare()
+    apply_welfare_calculator()
     apply_guides()
     apply_docs()
     apply_tools()

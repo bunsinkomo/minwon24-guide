@@ -39,6 +39,11 @@ LASTMOD_BY_PATH = {
     "/welfare/": "2026-12-20",
     "/net-pay-calculator/": "2026-12-20",
     "/": "2026-12-20",
+    # 2026-12-21: /welfare-calculator/ 신설 + /welfare/ 연결 + /net-pay-calculator/ 교차 QA 8건 반영 + 허브 카드·푸터
+    "/welfare-calculator/": "2026-12-21",
+    "/welfare/": "2026-12-21",
+    "/net-pay-calculator/": "2026-12-21",
+    "/": "2026-12-21",
 }
 
 CITIES = [
@@ -65,6 +70,7 @@ PAGES = (
        ("/life-roi/", "0.8", "weekly"),
        ("/refund-calculator/", "0.8", "weekly"),
        ("/net-pay-calculator/", "0.8", "weekly"),
+       ("/welfare-calculator/", "0.8", "weekly"),
        ("/guides/", "0.8", "weekly"),
        ("/guides/juhyu-guide.html", "0.8", "monthly"),
        ("/guides/minwon24-night-guide.html", "0.8", "monthly"),

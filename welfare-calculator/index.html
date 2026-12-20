@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사회복지 보조금 5단 비목·단가 1분 검증 계산기 | 2026 프로포절 예산</title>
+<meta name="description" content="공동모금회 배분사업·지자체 보조금 예산서를 제출 전 1분 만에 점검합니다. 보조금+자부담, 인건비·사업비·운영비·자본보조·기타 5개 비목 비율, 강사비 등급별 시간당 상한, 식사비 15,000원·다과비 7,500원, 자문비·인쇄비 단가와 비품·장비 50% 한도, 내부직원 지급 금지까지 실시간으로 계산하고 경고합니다. 2026년 기준 참고값.">
+<meta name="keywords" content="사회복지 보조금 계산기, 프로포절 예산, 공동모금회 배분사업, 예산편성 기준표, 5단 비목, 강사비 상한, 1급 강사 250000, 식사비 15000, 다과비 7500, 자부담률 계산, 비품 장비 50%, 지자체 보조금 정산, 14규칙 예산 검증">
+<meta name="author" content="bykosh">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bykosh.com/welfare-calculator/">
+<meta name="theme-color" content="#4338CA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="사회복지 보조금 5단 비목·단가 1분 검증 계산기 | 2026 프로포절 예산">
+<meta property="og:description" content="예산표에서 반려되는 비목·단가를 제출 전 1분 만에 걸러냅니다. 강사비 등급별 상한·식사·다과·자부담률·비품 50% 한도까지 실시간 점검.">
+<meta property="og:url" content="https://bykosh.com/welfare-calculator/">
+<meta property="og:image" content="https://bykosh.com/assets/og-bykosh.png">
+<meta property="og:image:alt" content="사회복지 보조금 5단 비목·단가 1분 검증 계산기 — bykosh.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사회복지 보조금 5단 비목·단가 1분 검증 계산기 | 2026 프로포절 예산">
+<meta name="twitter:description" content="5개 비목 비율·자부담률·단가 상한·보완 필요 항목을 브라우저에서 바로 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234338CA'/%3E%3Ctext x='50' y='72' font-size='54' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#4338CA; --brand-d:#3730A3; --brand-deep:#312E81; --brand-soft:#EEF0FF;
+  --bg:#F2F4F6; --card:#FFFFFF;
+  --ink:#191F28; --ink2:#333D4B; --gray:#5C6673; --gray2:#59636F; --line:#E5E8EB;
+  --green:#007A4B; --green-soft:#E5F8F0;
+  --red:#C62F3C; --amber:#B45309; --amber-soft:#FFF6E5;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(23,23,23,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:16px; line-height:1.6; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
+.skip:focus{left:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gray);padding:6px 2px 0;flex-wrap:wrap}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);text-decoration:none;font-weight:700}
+.crumb a:hover{color:var(--brand-d)}
+
+/* hero */
+.hero{padding:18px 2px 6px}
+.hero .eyebrow{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.01em;margin:0 0 8px}
+.hero h1{margin:0 0 12px;font-size:clamp(25px,7.4vw,32px);line-height:1.3;letter-spacing:-.045em;font-weight:800}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.68}
+.hero p b{color:var(--ink);font-weight:800}
+.hero .hero-note{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--amber-soft);
+  font-size:12.4px;line-height:1.6;color:#6B3F06;letter-spacing:-.01em}
+.hero .hero-note b{color:#5A3304}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border-radius:999px;padding:7px 11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+
+/* calculator */
+.calcwrap{margin-top:18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:12px}
+.card-t{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:15.5px;font-weight:800;letter-spacing:-.03em;flex-wrap:wrap}
+.card-t .dot{width:5px;height:15px;border-radius:3px;background:var(--brand);flex:none}
+.card-t .step{font-size:11.5px;font-weight:800;color:var(--brand-d);background:var(--brand-soft);border-radius:999px;padding:2px 8px;letter-spacing:0}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:6px;flex-wrap:wrap}
+.label .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+.hint{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.55}
+.inputbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 12px;transition:border-color .15s,background .15s}
+.inputbox:focus-within{border-color:var(--brand);background:#fff}
+.inputbox input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:17px;font-weight:700;color:var(--ink);padding:13px 0;text-align:right;letter-spacing:-.02em}
+.inputbox input::-webkit-outer-spin-button,.inputbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inputbox input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.inputbox .unit{font-size:13.5px;font-weight:700;color:var(--gray);margin-left:6px;flex:none}
+.selbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 6px 0 4px;transition:border-color .15s,background .15s}
+.selbox:focus-within{border-color:var(--brand);background:#fff}
+.selbox select{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);padding:14px 22px 14px 9px;letter-spacing:-.02em;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235C6673' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center;background-size:11px 7px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row>div{min-width:0}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.row3>div{min-width:0}
+.seg{display:flex;background:#F2F4F6;border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;min-height:44px;padding:8px 4px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap;letter-spacing:-.02em}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.chips-fill{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{border:0;background:var(--brand-soft);color:var(--brand-d);font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;transition:.15s}
+.chip:hover{background:#E0E3FF}
+.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.checks{display:grid;gap:8px}
+.check{display:flex;align-items:flex-start;gap:10px;background:#F7F8FA;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--ink2);min-height:44px;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1.5px solid #C6CCD4;border-radius:7px;background:#fff;position:relative;cursor:pointer;margin-top:1px}
+.check input:checked{background:var(--brand);border-color:var(--brand)}
+.check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(43deg)}
+.check input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.check b{color:var(--ink);font-weight:800}
+.btn-calc{width:100%;margin-top:4px;border:0;border-radius:16px;background:var(--brand);color:#fff;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;padding:16px;cursor:pointer;transition:.15s;box-shadow:0 6px 16px rgba(67,56,202,.26);min-height:52px}
+.btn-calc:hover{background:var(--brand-d)}
+.btn-calc:active{transform:translateY(1px)}
+.calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
+.modepanel[hidden]{display:none}
+
+/* unit check blocks */
+.uchk{background:#F7F8FA;border-radius:16px;padding:14px;margin-bottom:10px}
+.uchk:last-child{margin-bottom:0}
+.uchk-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.uchk-h b{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.uchk .field{margin-bottom:10px}
+.uchk .hint{margin-top:8px}
+.uchk .row3 input{font-size:15.5px}
+.uchk .row .inputbox input{font-size:15.5px}
+.uchk .inputbox .unit{font-size:12.5px;margin-left:4px}
+.uchk .selbox select{font-size:13.5px}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 9px;white-space:nowrap;letter-spacing:-.01em}
+.badge.ok{background:var(--green-soft);color:var(--green)}
+.badge.warn{background:var(--amber-soft);color:var(--amber)}
+.badge.fail{background:#FDE8EA;color:var(--red)}
+.badge.skip{background:#E9ECEF;color:var(--gray2)}
+
+/* result cta */
+.res-cta{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 12px;padding:11px 14px;background:var(--brand-soft);border:1.5px solid #C7C9F5;border-radius:14px;color:var(--brand-d);font-size:13.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;line-height:1.35}
+.res-cta-t{flex:1;min-width:0}
+.res-cta-p{flex:none;color:var(--brand);white-space:nowrap}
+.res-cta:hover{border-color:var(--brand)}
+.res-cta:active{transform:translateY(1px)}
+.res-cta--alt{margin-top:-4px;background:#fff;border-color:#CDD6E6;color:#33415c}
+.res-cta--alt .res-cta-p{color:#1d4ed8}
+.res-cta--alt:hover{border-color:#9fb4d6}
+
+/* receipt */
+.receipt{background:linear-gradient(160deg,#4F46E5 0%,#4338CA 58%,#3730A3 100%);color:#fff;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(49,46,129,.24);scroll-margin-top:70px}
+.receipt .rbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.receipt .rb{font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.14);color:#fff}
+.receipt .rt{font-size:13px;font-weight:700;color:#D9D6FF;letter-spacing:-.01em;margin:0}
+.receipt .big{font-size:clamp(30px,9vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.12;margin:4px 0 4px;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.receipt .big .won-unit{font-size:19px;font-weight:700;color:#E4E1FF}
+.receipt .rsub{font-size:12.5px;color:#DCD9FF;font-weight:600;line-height:1.55;margin:0}
+.receipt .rsub b{color:#fff;font-weight:800}
+.receipt .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.22)}
+.receipt .rgrid div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.receipt .rgrid .k{font-size:11px;color:#D3CFFF;font-weight:700}
+.receipt .rgrid .v{font-size:14.5px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.receipt .rgrid .v.good{color:#C7F0D8}
+.receipt .rgrid .v.bad{color:#FFD9DC}
+.receipt.zero{background:linear-gradient(160deg,#475569 0%,#334155 60%,#1E293B 100%);box-shadow:0 10px 30px rgba(30,41,59,.2)}
+.warnbox{margin:12px 0 0;background:var(--amber-soft);border:1px solid #F3D9A6;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.65;color:#7A4B06}
+.warnbox b{color:#6B3F00;font-weight:800}
+.warnbox .wi{padding:3px 0}
+.warnbox .wi b{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:5px;color:#fff;background:var(--amber);vertical-align:1px}
+.warnbox .wi.fail b{background:var(--red)}
+.warnbox.ok{background:var(--green-soft);border-color:#BFE8D5;color:#14532D}
+.warnbox.ok b{color:#0B5A34}
+.warnbox.ok .wi b{background:var(--green)}
+#warnOut:empty{display:none}
+
+/* allocation rows */
+.arow{padding:12px 0;border-bottom:1px solid var(--line)}
+.arow:last-of-type{border-bottom:0;padding-bottom:4px}
+.ahead{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.aname{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.aval{font-size:14.5px;font-weight:800;margin-left:auto}
+.apct{font-size:13px;font-weight:800;color:var(--brand-d);width:50px;text-align:right}
+.abar{height:8px;border-radius:99px;background:#EEF1F4;margin:7px 0 6px;overflow:hidden}
+.abar i{display:block;height:100%;border-radius:99px;background:var(--brand);width:0;transition:width .2s}
+.arow[data-key="project"] .abar i{background:#0F766E}
+.arow[data-key="operate"] .abar i{background:#B45309}
+.arow[data-key="capital"] .abar i{background:#2563EB}
+.arow[data-key="other"] .abar i{background:#64748B}
+.anote{margin:0;font-size:12px;color:var(--gray);line-height:1.55;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.arow .astat{margin-left:0}
+
+/* unit summary rows */
+.urow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.urow:last-child{border-bottom:0;padding-bottom:2px}
+.urow .un{flex:1;min-width:150px}
+.urow .un b{display:block;font-size:13.5px;font-weight:800}
+.urow .un span{display:block;font-size:12px;color:var(--gray);line-height:1.5}
+.urow .uv{font-size:14px;font-weight:800;white-space:nowrap}
+
+/* local subsidy box */
+.localbox{margin-top:12px;background:#F5F4FF;border:1px solid #C7C9F5;border-radius:16px;padding:14px 16px;font-size:12.8px;line-height:1.65;color:var(--ink2)}
+.localbox[hidden]{display:none}
+.localbox h4{margin:0 0 6px;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.localbox ul{margin:0;padding-left:17px}
+.localbox li{margin-bottom:3px}
+.localbox b{color:var(--ink)}
+
+/* verdict / generic */
+.verdict{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:var(--brand-soft);margin-bottom:12px;flex-wrap:wrap}
+.verdict .vt{font-size:13px;font-weight:700;color:var(--ink2)}
+.verdict .vv{font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--brand-d)}
+
+/* buy / bottom cta */
+.buycard{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:12px}
+.buycard h3{margin:0 0 6px;font-size:15px;font-weight:800;letter-spacing:-.03em;line-height:1.45}
+.buycard p{margin:0 0 12px;font-size:13px;line-height:1.65;color:var(--ink2)}
+.btn-buy{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border-radius:14px;background:var(--brand);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.02em;text-decoration:none;padding:12px 14px;box-shadow:0 6px 16px rgba(67,56,202,.22)}
+.btn-buy:active{transform:translateY(1px)}
+.buyalt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-top:8px;padding:10px 13px;border:1.5px solid #CDD6E6;border-radius:13px;background:#fff;color:#33415c;font-size:12.8px;font-weight:800;text-decoration:none;line-height:1.35}
+.buyalt .p{flex:none;color:#1d4ed8;white-space:nowrap}
+.altlinks{display:grid;gap:8px;margin-top:10px}
+.altlinks a{display:flex;align-items:center;min-height:44px;padding:10px 13px;background:#F7F8FA;border-radius:12px;color:var(--ink2);font-size:12.8px;font-weight:700;text-decoration:none;line-height:1.45}
+.altlinks a b{color:var(--brand-d);font-weight:800}
+.altlinks a:hover{background:var(--brand-soft)}
+
+/* rows */
+.rows{border-top:1px solid var(--line)}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rowline:last-child{border-bottom:0}
+.rowline .k{font-size:13.5px;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.rowline .v{font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.formula{font-size:12px;color:var(--gray);background:#F7F8FA;border-radius:10px;padding:10px 12px;margin-top:12px;line-height:1.65}
+.formula b{color:var(--ink2);font-weight:700}
+.note-sm{font-size:12px;color:var(--gray);margin:10px 0 0;line-height:1.6}
+
+/* sections */
+.sec{margin:30px 0 0}
+.sec h2{font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.sec .sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.sec h3{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:18px 0 8px}
+.info{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.list li{position:relative;padding:12px 14px 12px 40px;background:#F7F8FA;border-radius:14px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.list li::before{content:attr(data-n);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.list li b{color:var(--ink);font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.grid2 .cell{background:#F7F8FA;border-radius:14px;padding:13px 14px}
+.grid2 .cell h4{margin:0 0 4px;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.grid2 .cell p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.tblwrap{margin:0 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+caption{caption-side:top;padding:12px 14px 2px;text-align:left;font-size:12px;color:var(--gray);font-weight:700}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#F7F8FA;font-size:11.5px;font-weight:800;color:var(--gray2);white-space:nowrap}
+tbody tr:last-child{background:transparent}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr.hi td{background:#F5F4FF;font-weight:800}
+tbody a{color:var(--brand-d);text-decoration:none;font-weight:700}
+.note{font-size:12.5px;color:var(--gray);background:#F7F8FA;border-radius:12px;padding:12px 14px;margin:0 0 10px;line-height:1.65}
+.note b{color:var(--ink2)}
+.note a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.faq h2{font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.faq .sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.faq details{background:#fff;border-radius:14px;box-shadow:var(--shadow);margin:0 0 8px;padding:0 16px}
+.faq summary{display:flex;align-items:center;min-height:52px;padding:12px 0;font-size:14.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;list-style:none;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";flex:none;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.faq details[open] summary{border-bottom:1px solid var(--line)}
+.faq .a{padding:12px 0 14px 28px;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.faq .a b{color:var(--ink);font-weight:800}
+.faq .a a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.src{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;font-size:12.5px}
+.src li{padding-left:14px;position:relative;line-height:1.6;color:var(--ink2)}
+.src li::before{content:"·";position:absolute;left:2px;color:var(--brand)}
+.src a{color:var(--brand-d);font-weight:700;text-decoration:none;word-break:break-all}
+
+/* 4열 이상 표는 좁은 화면에서 카드형으로 편다 */
+@media (max-width:600px){
+  .tbl-cards table,.tbl-cards tbody,.tbl-cards tr,.tbl-cards td{display:block;width:100%}
+  .tbl-cards thead{display:none}
+  .tbl-cards caption{display:block;width:100%;padding:12px 14px 4px}
+  .tbl-cards tbody tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+  .tbl-cards tbody tr:last-child{margin-bottom:0}
+  .tbl-cards td,.tbl-cards td.num{border:0;padding:4px 0;text-align:left;white-space:normal;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+  .tbl-cards td:first-child{display:block;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);padding:0 0 7px;margin-bottom:5px;font-size:14px}
+  .tbl-cards td::before{content:attr(data-label);color:var(--gray);font-weight:700;font-size:11.5px;flex:none}
+  .tbl-cards td:first-child::before{content:none}
+  .tbl-cards tbody tr.hi td{background:transparent}
+  .tbl-cards tbody tr.hi{border-color:#C7C9F5;background:#FAF9FF}
+}
+
+/* footer */
+footer{margin-top:34px;padding:20px 2px 0;border-top:1px solid var(--line);font-size:12px;color:var(--gray);line-height:1.75}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+footer .fl a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none;font-weight:700;font-size:12.5px}
+footer .fl a:hover{color:var(--brand-d)}
+footer p{margin:0 0 8px}
+footer a{color:var(--brand-d)}
+@media (max-width:520px){
+  .row3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:400px){
+  .grid2{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .row3{grid-template-columns:1fr}
+  .uchk .row,.uchk .row3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:330px){
+  .uchk .row,.uchk .row3{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* 하단 가이드는 접어 두고 계산기를 먼저 */
+.sec .acc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.sec .acc>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:14px 18px;cursor:pointer;list-style:none}
+.sec .acc>summary::-webkit-details-marker{display:none}
+.sec .acc>summary:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.sec .acc>summary h2{margin:0;font-size:clamp(15.5px,4.2vw,17px);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.sec .acc>summary .chev{margin-left:auto;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-d);font-size:14px;font-weight:800;line-height:1}
+.sec .acc>summary .chev::before{content:"+"}
+.sec .acc[open]>summary .chev::before{content:"\2212"}
+.sec .acc[open]>summary{border-bottom:1px solid var(--line)}
+.sec .acc .acc-body{padding:14px 18px 18px}
+.sec .acc .info{background:transparent;box-shadow:none;padding:0}
+.sec .acc .tblwrap{box-shadow:none;border:1px solid var(--line)}
+.sec .acc .acc-body>:last-child{margin-bottom:0}
+@media (max-width:600px){
+  .hero{padding:10px 2px 4px}
+  .hero .eyebrow{margin-bottom:5px;font-size:11.5px}
+  .hero h1{font-size:clamp(21px,6vw,25px);line-height:1.28;margin:0 0 8px}
+  .hero p{font-size:12.8px;line-height:1.58}
+  .hero .chips{margin-top:9px;gap:5px}
+  .hero .chips span{font-size:11px;padding:5px 9px}
+  .calcwrap{margin-top:12px}
+  .sec{margin-top:20px}
+  .sec .acc>summary{min-height:50px;padding:12px 15px}
+  .sec .acc .acc-body{padding:12px 15px 15px}
+  .card{padding:18px 15px}
+  .receipt{padding:20px 16px 16px}
+  .uchk{padding:12px}
+}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script defer src="/ga.js"></script>
+<link rel="stylesheet" href="../assets/site-kit.css">
+</head>
+<body>
+<a class="skip" href="#calculators">계산기로 바로 가기</a>
+
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools" aria-current="page">생활도구</a>
+      <a href="/deals/">자취핫딜</a>
+      <a href="/guides/">가이드</a>
+      <a href="/#games">게임</a>
+      <a href="/about/">소개</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
+
+<main class="wrap" id="main">
+  <nav class="crumb" aria-label="위치">
+    <a href="/">bykosh</a><span aria-hidden="true">›</span><a href="/#tools">생활도구</a><span aria-hidden="true">›</span><span>사회복지 보조금 5단 비목·단가 검증</span>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">2026년 기준 · 공동모금회 배분사업 · 지자체 보조금 · 프로포절 예산 1분 점검</p>
+    <h1>예산표에서 반려되는<br>비목·단가, 제출 전 1분이면 걸러냅니다</h1>
+    <p>프로포절 예산표를 만들 때마다 <b>“이거 심사에서 걸리지 않을까”</b> 불안한 분을 위해, 보조금+자부담과 5개 비목(인건비·사업비·운영비·자본보조·기타) 배분, 강사비·식사비·다과비·자문비 같은 <b>단가 상한</b>을 입력하는 즉시 판정합니다. 비목별 비율·자부담률·상한 초과·보완 필요 항목을 한 화면에서 보여 드립니다.</p>
+    <p class="hero-note"><b>기준 안내.</b> 단가·한도는 2026년 <b>사회복지공동모금회 배분사업 수행안내자료</b>의 ‘강사비 및 기타 경비 예산편성 기준표’를 참고값으로 넣었습니다. 같은 해에도 <b>지회·지자체·연도별 기준표는 다를 수 있으니</b> 제출 전에 기관이 받은 기준표와 한 번 대조하세요. 실제 판정·양식은 해당 배분 공고 지침이 우선합니다.</p>
+    <div class="chips">
+      <span>5개 비목 비율 검사</span>
+      <span>강사비 1급 250,000원/시간</span>
+      <span>식사비 15,000원 · 다과비 7,500원</span>
+      <span>비품·장비 신청금액 50%</span>
+      <span>화면 안에서만 계산</span>
+    </div>
+  </section>
+
+  <section class="calcwrap" id="calculators" aria-label="사회복지 보조금 5단 비목·단가 검증 계산기">
+
+    <!-- 1. 사업 규모 -->
+    <div class="card">
+      <h2 class="card-t"><span class="dot"></span><span class="step">1</span>사업 규모와 지원처</h2>
+
+      <div class="field">
+        <span class="label" id="srcLabel">지원처 구분 <span class="opt">규칙이 달라집니다</span></span>
+        <div class="seg" role="group" aria-labelledby="srcLabel" id="srcSeg">
+          <button type="button" data-source="cheong" aria-pressed="true">공동모금회 배분사업</button>
+          <button type="button" data-source="local" aria-pressed="false">지자체 보조금</button>
+        </div>
+        <p class="hint" id="srcHint">공동모금회 기준: 목은 인건비·사업비·관리운영비, 결과보고는 사업종료 후 30일. 지자체 보조금을 고르면 이자 반납·전용통장 등 추가 점검 4항목이 켜집니다.</p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label class="label" for="grant">보조금 <span class="opt">신청금액</span></label>
+          <div class="inputbox"><input id="grant" type="text" inputmode="numeric" value="11,960,000" autocomplete="off" aria-describedby="totalHint"><span class="unit">원</span></div>
+        </div>
+        <div class="field">
+          <label class="label" for="self">자부담</label>
+          <div class="inputbox"><input id="self" type="text" inputmode="numeric" value="2,340,000" autocomplete="off" aria-describedby="totalHint"><span class="unit">원</span></div>
+        </div>
+      </div>
+      <p class="hint" id="totalHint">총 사업비는 <b>보조금 + 자부담</b>으로 자동 계산합니다. 자부담 재원이 법인전입금인지 후원금인지도 예산서에 적어 두세요.</p>
+      <div class="chips-fill">
+        <button type="button" class="chip" id="sampleBtn">가이드 샘플 값 넣기 (총 1,430만)</button>
+      </div>
+    </div>
+
+    <!-- 2. 5개 비목 -->
+    <div class="card">
+      <h2 class="card-t"><span class="dot"></span><span class="step">2</span>5단 비목 배분 <span class="opt" style="font-size:11.5px;font-weight:700;color:var(--gray2);background:#F2F4F6;border-radius:6px;padding:1px 6px">인건비·사업비·운영비·자본보조·기타</span></h2>
+      <p class="hint" style="margin:0 0 12px">총 사업비를 다섯 비목에 나눠 넣으면 비율과 일반 범위(인건비 30~45% · 사업비 45~60% · 운영비 10~15%)를 바로 비교합니다. 모금회 배분사업의 목은 <b>인건비·사업비·관리운영비</b> 3개이고, 자본보조(비품·장비)와 기타는 지자체 보조비목·한도 점검을 함께 보려고 나눈 실무용 구분입니다 — 제출 서식 비목명에 맞춰 옮겨 적으세요.</p>
+
+      <div class="field">
+        <label class="label" for="labor">인건비 <span class="opt">강사비·자원봉사활동비·단순인건비 등</span></label>
+        <div class="inputbox"><input id="labor" type="text" inputmode="numeric" value="4,400,000" autocomplete="off"><span class="unit">원</span></div>
+      </div>
+      <div class="field">
+        <label class="label" for="project">사업비 <span class="opt">재료비·식사·다과·홍보·사업활동비 등</span></label>
+        <div class="inputbox"><input id="project" type="text" inputmode="numeric" value="7,800,000" autocomplete="off"><span class="unit">원</span></div>
+      </div>
+      <div class="field">
+        <label class="label" for="operate">운영비 <span class="opt">관리운영비 — 사업운영비·회의비·통신비 등</span></label>
+        <div class="inputbox"><input id="operate" type="text" inputmode="numeric" value="1,800,000" autocomplete="off"><span class="unit">원</span></div>
+      </div>
+      <div class="field">
+        <label class="label" for="capital">자본보조 <span class="opt">비품·장비 — 신청금액의 50% 이하</span></label>
+        <div class="inputbox"><input id="capital" type="text" inputmode="numeric" value="300,000" autocomplete="off"><span class="unit">원</span></div>
+      </div>
+      <div class="field">
+        <label class="label" for="other">기타 <span class="opt">지침에 없는 비목은 근거 확인</span></label>
+        <div class="inputbox"><input id="other" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+      </div>
+    </div>
+
+    <!-- 3. 주요 단가 체크 -->
+    <div class="card">
+      <h2 class="card-t"><span class="dot"></span><span class="step">3</span>주요 단가 체크</h2>
+      <p class="hint" style="margin:0 0 12px">강사비·식사비·다과비·자문비·인쇄비의 <b>단가 × 수량·시간·횟수</b>로 총액을 계산하고 상한을 넘었는지 2026년 기준표와 즉시 비교합니다. 이 다섯 항목은 위 비목 금액과 자동으로 합산되지 않는 <b>단가 점검용</b>입니다.</p>
+
+      <!-- 강사비 -->
+      <div class="uchk" id="chkLecture">
+        <div class="uchk-h"><b>강사비</b><span class="badge skip ustat" data-stat="lecture">입력 대기</span></div>
+        <div class="row">
+          <div class="field">
+            <label class="label" for="lectureGrade">강사 등급</label>
+            <div class="selbox">
+              <select id="lectureGrade" aria-describedby="lectureHint">
+                <option value="special">특별 강사 — 1시간 350,000원</option>
+                <option value="g1" selected>1급 강사 — 1시간 250,000원</option>
+                <option value="g2">2급 강사 — 1시간 230,000원</option>
+                <option value="g3">3급 강사 — 1시간 170,000원</option>
+                <option value="assistant">보조 강사 — 1시간 50,000원</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label" for="lectureRate">시간당 강사비</label>
+            <div class="inputbox"><input id="lectureRate" type="text" inputmode="numeric" value="250,000" autocomplete="off" aria-describedby="lectureHint"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <div class="row3">
+          <div class="field">
+            <label class="label" for="lectureHours">1회 시간</label>
+            <div class="inputbox"><input id="lectureHours" type="text" inputmode="decimal" value="1" autocomplete="off" aria-describedby="lectureHint"><span class="unit">시간</span></div>
+          </div>
+          <div class="field">
+            <label class="label" for="lectureSessions">회기 수</label>
+            <div class="inputbox"><input id="lectureSessions" type="text" inputmode="numeric" value="8" autocomplete="off" aria-describedby="lectureHint"><span class="unit">회</span></div>
+          </div>
+          <div class="field">
+            <label class="label" for="lectureTarget">지급대상</label>
+            <div class="selbox">
+              <select id="lectureTarget" aria-describedby="lectureHint">
+                <option value="external" selected>외부 강사</option>
+                <option value="internal">내부직원</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <p class="hint" id="lectureHint">1시간 기본 상한 + 초과 매시간 단가로 계산합니다. 1급 250,000원 · 초과 150,000원. 30분 미만은 시간 산출에서 제외하고 30분 이상은 1시간으로 올립니다.</p>
+      </div>
+
+      <!-- 식사비 -->
+      <div class="uchk" id="chkMeal">
+        <div class="uchk-h"><b>식사비</b><span class="badge skip ustat" data-stat="meal">입력 대기</span></div>
+        <div class="row3">
+          <div class="field">
+            <label class="label" for="mealRate">1인 1식 단가</label>
+            <div class="inputbox"><input id="mealRate" type="text" inputmode="numeric" value="15,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label class="label" for="mealPersons">인원</label>
+            <div class="inputbox"><input id="mealPersons" type="text" inputmode="numeric" value="20" autocomplete="off"><span class="unit">명</span></div>
+          </div>
+          <div class="field">
+            <label class="label" for="mealTimes">횟수</label>
+            <div class="inputbox"><input id="mealTimes" type="text" inputmode="numeric" value="6" autocomplete="off"><span class="unit">회</span></div>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="mealExternal" checked><span><b>외부 참석자 있음</b> — 참석자가 모두 내부직원이거나 온라인으로 진행하면 식사비는 지출할 수 없습니다.</span></label>
+        <p class="hint">상한: 1인 1식 <b>15,000원</b>. 외부활동·행사에 한해 다과비와 합쳐 1인 1일 <b>22,500원</b>까지 통합 사용할 수 있습니다.</p>
+      </div>
+
+      <!-- 다과비 -->
+      <div class="uchk" id="chkSnack">
+        <div class="uchk-h"><b>다과비</b><span class="badge skip ustat" data-stat="snack">입력 대기</span></div>
+        <div class="row3">
+          <div class="field">
+            <label class="label" for="snackRate">1인 단가</label>
+            <div class="inputbox"><input id="snackRate" type="text" inputmode="numeric" value="7,500" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label class="label" for="snackPersons">인원</label>
+            <div class="inputbox"><input id="snackPersons" type="text" inputmode="numeric" value="20" autocomplete="off"><span class="unit">명</span></div>
+          </div>
+          <div class="field">
+            <label class="label" for="snackTimes">횟수</label>
+            <div class="inputbox"><input id="snackTimes" type="text" inputmode="numeric" value="10" autocomplete="off"><span class="unit">회</span></div>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="snackExternal" checked><span><b>외부 참석자 있음</b> — 전원 내부직원·온라인 진행이면 다과비도 지출할 수 없습니다(기프티콘·쿠폰 지급 불가).</span></label>
+        <p class="hint">상한: 1인 <b>7,500원</b>. 식사·다과 산출표를 지출결의서에 첨부하세요.</p>
+      </div>
+
+      <!-- 자문비 -->
+      <div class="uchk" id="chkAdvice">
+        <div class="uchk-h"><b>자문비</b><span class="badge skip ustat" data-stat="advice">입력 대기</span></div>
+        <div class="row3">
+          <div class="field">
+            <label class="label" for="adviceRate">1회 금액</label>
+            <div class="inputbox"><input id="adviceRate" type="text" inputmode="numeric" value="100,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label class="label" for="adviceHours">1회 시간</label>
+            <div class="inputbox"><input id="adviceHours" type="text" inputmode="decimal" value="1" autocomplete="off"><span class="unit">시간</span></div>
+          </div>
+          <div class="field">
+            <label class="label" for="adviceTimes">횟수</label>
+            <div class="inputbox"><input id="adviceTimes" type="text" inputmode="numeric" value="4" autocomplete="off"><span class="unit">회</span></div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="adviceTarget">지급대상</label>
+          <div class="selbox">
+            <select id="adviceTarget">
+              <option value="external" selected>외부 자문위원</option>
+              <option value="internal">내부직원</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">상한: 1시간 이하 <b>100,000원</b> · 1시간 초과 <b>130,000원</b>(1회) · 1일 상한 <b>300,000원</b>. 내부직원 지급 불가, 슈퍼비전 기록 첨부.</p>
+      </div>
+
+      <!-- 인쇄비 -->
+      <div class="uchk" id="chkPrint">
+        <div class="uchk-h"><b>인쇄비</b><span class="badge skip ustat" data-stat="print">입력 대기</span></div>
+        <div class="row3">
+          <div class="field">
+            <label class="label" for="printRate">1부 단가</label>
+            <div class="inputbox"><input id="printRate" type="text" inputmode="numeric" value="8,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div class="field">
+            <label class="label" for="printQty">부수</label>
+            <div class="inputbox"><input id="printQty" type="text" inputmode="numeric" value="20" autocomplete="off"><span class="unit">부</span></div>
+          </div>
+          <div class="field">
+            <label class="label" for="printTimes">횟수</label>
+            <div class="inputbox"><input id="printTimes" type="text" inputmode="numeric" value="1" autocomplete="off"><span class="unit">회</span></div>
+          </div>
+        </div>
+        <p class="hint">결과보고서·교재 인쇄. 기준표에 <b>상한이 없는 세목</b>이라 초과 판정은 없고, 견적·산출근거 첨부를 확인합니다.</p>
+      </div>
+
+      <p class="calc-note">2026년 기준 참고값 · 입력하는 즉시 계산하며 화면 안에서만 처리하고 아무것도 저장하지 않습니다</p>
+    </div>
+
+    <!-- 결과 -->
+    <div class="receipt" id="resultOut" aria-live="polite">
+      <div class="rbadges"><span class="rb" id="badgeSrc">공동모금회 배분사업</span><span class="rb">2026년 기준 참고값</span><span class="rb" id="badgeJudge">위반 0건</span></div>
+      <p class="rt" id="verdictLabel">1분 검증 결과 — 제출 전 확인</p>
+      <p class="big"><span id="verdictBig">위반 0건</span></p>
+      <p class="rsub" id="verdictSub">총 사업비 14,300,000원 = 보조금 11,960,000원 + 자부담 2,340,000원 · 확인 0건</p>
+      <div class="rgrid">
+        <div><span class="k">자부담률 (총사업비 대비)</span><span class="v" id="gSelfRate">16.4%</span></div>
+        <div><span class="k">보조금 비율</span><span class="v" id="gGrantRate">83.6%</span></div>
+        <div><span class="k">비목 합계 − 총 사업비</span><span class="v good" id="gDiff">0원</span></div>
+        <div><span class="k">단가 체크</span><span class="v good" id="gUnit">5/5 정상</span></div>
+      </div>
+      <div class="warnbox" id="warnOut"></div>
+    </div>
+
+    <!-- RES-CTA:START — 계산 결과 바로 아래 유료 동선. cta_pos=result / welfare 상세 -->
+    <a class="res-cta" href="https://www.latpeed.com/products/xFKOC?utm_source=bykosh&amp;utm_medium=welfare_calc&amp;utm_content=xFKOC" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
+      <span class="res-cta-t">이 계산 결과를 12시트·14규칙 자동 검증 엑셀(v2.6)과 프로포절/결과보고서 템플릿으로 한 번에 작성하려면?</span>
+      <span class="res-cta-p">29,900원 →</span>
+    </a>
+    <a class="res-cta res-cta--alt" href="/welfare/" data-cta-pos="welfare_detail">
+      <span class="res-cta-t">프로포절·예산·결과보고 통합관리 팩 v2.6 — 구성과 검증 화면 먼저 보기</span>
+      <span class="res-cta-p">상세 보기 →</span>
+    </a>
+    <!-- RES-CTA:END -->
+
+    <!-- 비목별 비율 -->
+    <div class="card" id="allocCard">
+      <h2 class="card-t"><span class="dot"></span>비목별 비율과 판정</h2>
+      <div class="arow" data-key="labor">
+        <div class="ahead"><span class="aname">인건비</span><span class="badge skip astat">—</span><span class="aval num">0원</span><span class="apct num">0.0%</span></div>
+        <div class="abar"><i></i></div>
+        <p class="anote">일반 범위 30~45% · 강사비·자원봉사활동비·단순인건비 등</p>
+      </div>
+      <div class="arow" data-key="project">
+        <div class="ahead"><span class="aname">사업비</span><span class="badge skip astat">—</span><span class="aval num">0원</span><span class="apct num">0.0%</span></div>
+        <div class="abar"><i></i></div>
+        <p class="anote">일반 범위 45~60% · 재료비·식사·다과·홍보·사업활동비 등</p>
+      </div>
+      <div class="arow" data-key="operate">
+        <div class="ahead"><span class="aname">운영비</span><span class="badge skip astat">—</span><span class="aval num">0원</span><span class="apct num">0.0%</span></div>
+        <div class="abar"><i></i></div>
+        <p class="anote">일반 범위 10~15% · 관리운영비(사업운영비·회의비·통신비·공공요금)</p>
+      </div>
+      <div class="arow" data-key="capital">
+        <div class="ahead"><span class="aname">자본보조</span><span class="badge skip astat">—</span><span class="aval num">0원</span><span class="apct num">0.0%</span></div>
+        <div class="abar"><i></i></div>
+        <p class="anote">비품·장비 — 신청금액의 <b>50% 이하</b> (초과 시 기능보강사업으로 신청)</p>
+      </div>
+      <div class="arow" data-key="other">
+        <div class="ahead"><span class="aname">기타</span><span class="badge skip astat">—</span><span class="aval num">0원</span><span class="apct num">0.0%</span></div>
+        <div class="abar"><i></i></div>
+        <p class="anote">지침에 없는 비목 — 세목·산출근거 확인</p>
+      </div>
+      <p class="note" style="margin:12px 0 0"><b>분모가 다릅니다.</b> 여기의 자부담률은 <b>자부담 ÷ 총 사업비(보조금+자부담)</b>입니다. 워크북 03_예산편성의 ‘신청비율’은 신청 총액 대비, ‘자부담비율’은 자부담 총액 대비로 각각 합계 100%가 됩니다 — 두 기준을 섞으면 심사에서 바로 지적됩니다. 비율 범위(30~45 / 45~60 / 10~15%)는 실무가이드의 일반적 범위이며 법정 기준이 아니라, 벗어나면 사유를 한 줄 적어 두는 용도입니다.</p>
+    </div>
+
+    <!-- 단가 체크 결과 -->
+    <div class="card" id="unitCard">
+      <h2 class="card-t"><span class="dot"></span>단가 체크 결과</h2>
+      <div id="unitOut"></div>
+    </div>
+
+    <!-- 지자체 추가 점검 -->
+    <div class="localbox" id="localBox" hidden>
+      <h4>지자체 보조금이면 함께 켜지는 4가지 점검</h4>
+      <ul>
+        <li><b>지1 이자 전액 반납</b> — 통장에서 발생한 이자는 모두 반납 대상입니다(지방보조금 관리기준 제18조).</li>
+        <li><b>지2 전용통장 · 전용카드(체크) 증빙</b> — 다른 사업비와 섞인 지출은 정산에서 제외될 수 있습니다(제10조·제11조·제13조).</li>
+        <li><b>지3 교부결정 이전 집행분 보전 불가</b> — 교부결정 통지일 이후 집행만 인정됩니다(제12조, 사전 사용승인 예외).</li>
+        <li><b>지4 완료 후 2개월 내 실적·정산보고</b> — 공동모금회(종료 후 30일)와 기한이 다릅니다. 정확한 기한은 지자체 조례·교부결정서로 확인하세요.</li>
+      </ul>
+    </div>
+
+    <!-- BOTTOM CTA -->
+    <div class="buycard" style="margin-top:12px">
+      <h3>이 계산 결과를 12시트·14규칙 자동 검증 엑셀(v2.6)과 프로포절/결과보고서 템플릿으로 한 번에 작성하려면?</h3>
+      <p>이 계산기는 브라우저에서 비목·단가 상한만 먼저 점검합니다. <b>통합관리 워크북 3종(.xlsx, 12시트) + 사업계획서·결과보고서 뼈대(.hwpx) + 11쪽 실무가이드(PDF)</b>를 한 ZIP으로 받아 검증 14규칙과 집행·정산·결과보고까지 이어서 작성하세요. 샘플완성본에 일부러 넣은 오류 2건으로 검증기가 작동하는지 5분 만에 확인할 수 있습니다. 결제 즉시 다운로드 · 래피드 · 위 계산 결과는 그대로 유지됩니다.</p>
+      <a class="btn-buy" href="https://www.latpeed.com/products/xFKOC?utm_source=bykosh&amp;utm_medium=welfare_calc&amp;utm_content=xFKOC" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="bottom">29,900원 · 프로포절 통합관리 팩 Deluxe(v2.6) 받기</a>
+      <div class="altlinks">
+        <a href="/welfare/"><span><b>프로포절·예산·결과보고 통합관리 팩 v2.6 상세</b> — 구성 6종·14규칙·FAQ →</span></a>
+        <a href="/net-pay-calculator/"><span><b>4대보험 vs 3.3% 실수령액 계산기</b> — 급여명세서 확인 →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14규칙 -->
+  <section class="sec">
+    <details class="acc" open>
+      <summary><h2>검증 14규칙 중 이 계산기가 잡는 것</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">입력만으로 확인되는 <b>9개(1~8, 13번)</b>를 브라우저에서 먼저 걸러냅니다. 나머지 5개(9~12, 14번)는 집행·변경·결과 데이터가 있어야 해서 12시트 워크북의 04_예산검증 시트가 판정합니다.</p>
+        <div class="tblwrap tbl-cards">
+          <table>
+            <caption>14개 규칙 — 이 계산기에서의 점검 범위</caption>
+            <thead><tr><th>#</th><th>검증 항목</th><th>이 계산기</th><th>확인하는 것</th></tr></thead>
+            <tbody>
+              <tr><td data-label="#">1</td><td data-label="검증 항목">세목 합계 = 목 소계 = 총계</td><td data-label="이 계산기"><span class="badge warn">부분</span></td><td data-label="확인하는 것">5개 비목 합계가 총 사업비와 1원 단위로 맞는지. 세목 34줄 단위 합계·소계는 워크북 03·04시트에서.</td></tr>
+              <tr><td data-label="#">2</td><td data-label="검증 항목">조달계획 합(신청 + 자부담 = 계)</td><td data-label="이 계산기"><span class="badge ok">자동</span></td><td data-label="확인하는 것">보조금 + 자부담을 총 사업비로 계산. 세목별 신청·자부담 배분은 워크북에서.</td></tr>
+              <tr><td data-label="#">3</td><td data-label="검증 항목">비율 합 100.0% (신청·자부담 산식 분리)</td><td data-label="이 계산기"><span class="badge warn">안내</span></td><td data-label="확인하는 것">자부담률은 총사업비 대비, 워크북의 신청·자부담 비율은 각 총액 대비임을 구분해 표시.</td></tr>
+              <tr><td data-label="#">4</td><td data-label="검증 항목">산출근거 역산(단가 × 수량 × 횟수)</td><td data-label="이 계산기"><span class="badge ok">자동</span></td><td data-label="확인하는 것">단가 체크에서 단가×시간·인원·횟수로 총액을 계산.</td></tr>
+              <tr class="hi"><td data-label="#">5</td><td data-label="검증 항목">예산편성기준표 상한 초과</td><td data-label="이 계산기"><span class="badge ok">자동</span></td><td data-label="확인하는 것">강사비 등급·시간, 식사비, 다과비, 자문비 상한 즉시 비교.</td></tr>
+              <tr><td data-label="#">6</td><td data-label="검증 항목">내부직원 강사비·자문비·회의참석비 지급</td><td data-label="이 계산기"><span class="badge ok">자동</span></td><td data-label="확인하는 것">지급대상을 ‘내부직원’으로 고르면 위반. 회의참석비는 워크북에서.</td></tr>
+              <tr class="hi"><td data-label="#">7</td><td data-label="검증 항목">비품·장비가 신청금액의 50% 초과</td><td data-label="이 계산기"><span class="badge ok">자동</span></td><td data-label="확인하는 것">자본보조 ÷ 보조금(신청금액)이 50%를 넘는지.</td></tr>
+              <tr><td data-label="#">8</td><td data-label="검증 항목">식사·다과 참석자 전원 내부직원</td><td data-label="이 계산기"><span class="badge ok">자동</span></td><td data-label="확인하는 것">‘외부 참석자 있음’ 체크를 끄면 위반.</td></tr>
+              <tr><td data-label="#">9</td><td data-label="검증 항목">예산변경 누적액·비율·기한</td><td data-label="이 계산기"><span class="badge skip">워크북</span></td><td data-label="확인하는 것">07_예산변경 시트 — 목 간 전용·신규 세목·인건비 변경은 금액과 무관하게 사전 동의.</td></tr>
+              <tr><td data-label="#">10</td><td data-label="검증 항목">집행률·잔액·반납예상액(이자 포함)</td><td data-label="이 계산기"><span class="badge skip">워크북</span></td><td data-label="확인하는 것">05·06·09시트 — 잔액과 이자는 모두 반납 대상.</td></tr>
+              <tr><td data-label="#">11</td><td data-label="검증 항목">성과목표 달성도 90% 미만</td><td data-label="이 계산기"><span class="badge skip">워크북</span></td><td data-label="확인하는 것">08_결과보고 시트 — 미달 항목은 사유와 보완계획을 적습니다.</td></tr>
+              <tr><td data-label="#">12</td><td data-label="검증 항목">결과보고 제출기한 D-day</td><td data-label="이 계산기"><span class="badge skip">워크북</span></td><td data-label="확인하는 것">01_사업개요 시트 — 사업종료 후 30일(지자체는 완료 후 2개월).</td></tr>
+              <tr><td data-label="#">13</td><td data-label="검증 항목">반올림 잔차(5원 이하)</td><td data-label="이 계산기"><span class="badge ok">자동</span></td><td data-label="확인하는 것">비목 합계와 총 사업비 차이 5원 이하를 반올림 잔차로 구분.</td></tr>
+              <tr><td data-label="#">14</td><td data-label="검증 항목">인건비 잔액 처리(모금회 기준)</td><td data-label="이 계산기"><span class="badge skip">워크북</span></td><td data-label="확인하는 것">07·04시트 — 예외사유가 없으면 불가·반납, 있으면 모금회 승인 후 사업비로만 전용.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-bottom:0">판정은 정상(초록) · 확인(주황, 제출 전에 한 번 더 보라는 뜻) · 위반(빨강, 고쳐야 함) 세 가지입니다. 이 계산기의 ‘위반’은 입력만으로 확정되는 항목에만 붙입니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 2026 기준표 -->
+  <section class="sec">
+    <details class="acc" open>
+      <summary><h2>2026년 강사비·자문비·식사·다과 단가 상한</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">사회복지공동모금회 배분사업 수행안내자료의 ‘강사비 및 기타 경비 예산편성 기준표’(2026년)를 검증용으로 다시 정리한 <b>참고값</b>입니다. 지회·연도별 기준표가 다르면 해당 자료가 우선합니다.</p>
+        <div class="tblwrap tbl-cards">
+          <table>
+            <caption>2026년 예산편성 기준 참고값 — 단가는 최대 사용 한도</caption>
+            <thead><tr><th>항목</th><th>기준</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr class="hi"><td data-label="항목">특별 강사</td><td data-label="기준">1시간 350,000원 · 초과 매시간 150,000원</td><td data-label="비고">유급 내부직원 지급 불가</td></tr>
+              <tr class="hi"><td data-label="항목">1급 강사</td><td data-label="기준">1시간 250,000원 · 초과 매시간 150,000원</td><td data-label="비고">대학 조교수 이상, 전문자격증 소지자 등</td></tr>
+              <tr><td data-label="항목">2급 강사</td><td data-label="기준">1시간 230,000원 · 초과 매시간 120,000원</td><td data-label="비고">대학 전임강사·4/5급 공무원 등</td></tr>
+              <tr class="hi"><td data-label="항목">3급 강사</td><td data-label="기준">1시간 170,000원 · 초과 매시간 100,000원</td><td data-label="비고">6급 이하 공무원, 외래시간 강사 등</td></tr>
+              <tr><td data-label="항목">보조 강사</td><td data-label="기준">1시간 50,000원 · 초과 매시간 30,000원</td><td data-label="비고">실기 실습 보조요원</td></tr>
+              <tr><td data-label="항목">자문비</td><td data-label="기준">1시간 이하 100,000원 · 1시간 초과 130,000원 · 1일 상한 300,000원</td><td data-label="비고">내부직원 지급 불가 · 슈퍼비전 기록 첨부 · 서면자문 100,000원</td></tr>
+              <tr><td data-label="항목">회의참석비</td><td data-label="기준">2시간 이하 100,000원 · 2시간 초과 130,000원(1일 1회)</td><td data-label="비고">내부직원 지급 불가</td></tr>
+              <tr><td data-label="항목">원고료</td><td data-label="기준">A4 1매 12,000원</td><td data-label="비고">1시간 6매 이내</td></tr>
+              <tr><td data-label="항목">자원봉사활동비</td><td data-label="기준">1회 30,000원 이하</td><td data-label="비고">실비 개념 · 증빙 필수</td></tr>
+              <tr><td data-label="항목">단순인건비</td><td data-label="기준">1일 92,560원</td><td data-label="비고">중식비 포함 기준액 · 내부직원 불가</td></tr>
+              <tr><td data-label="항목">수어통역비</td><td data-label="기준">1시간 150,000원</td><td data-label="비고">1인 기준</td></tr>
+              <tr class="hi"><td data-label="항목">식사비</td><td data-label="기준">1인 1식 15,000원</td><td data-label="비고">전원 내부직원·온라인 진행 시 지출 불가</td></tr>
+              <tr class="hi"><td data-label="항목">다과비</td><td data-label="기준">1인 7,500원</td><td data-label="비고">전원 내부직원·온라인 진행 시 지출 불가</td></tr>
+              <tr><td data-label="항목">식사+다과 통합</td><td data-label="기준">1인 1일 22,500원</td><td data-label="비고">나들이·체험활동 등 외부활동·행사에 한함</td></tr>
+              <tr><td data-label="항목">숙박행사비</td><td data-label="기준">1인 180,000원</td><td data-label="비고">1박 2일 기준(한도 내 숙박·식비·다과 통합)</td></tr>
+              <tr><td data-label="항목">국내여비</td><td data-label="기준">일비 25,000원 · 식비 25,000원 (1일)</td><td data-label="비고">시외 출장 기준</td></tr>
+              <tr><td data-label="항목">숙박비</td><td data-label="기준">서울 100,000원 · 기타 80,000원 (1박)</td><td data-label="비고">1인 1실</td></tr>
+              <tr class="hi"><td data-label="항목">비품·장비 한도</td><td data-label="기준">신청금액의 50%</td><td data-label="비고">초과 시 기능보강사업으로 신청</td></tr>
+              <tr><td data-label="항목">내부결재 한도</td><td data-label="기준">배분금 5백만 원 이하 100만 원 · 초과 시 20%</td><td data-label="비고">누적 1천만 원 초과 시 모금회 승인</td></tr>
+              <tr><td data-label="항목">결과보고 제출기한</td><td data-label="기준">사업종료 후 30일</td><td data-label="비고">지자체 보조금은 완료 후 2개월(조례·교부결정서 확인)</td></tr>
+              <tr><td data-label="항목">예산변경 신청기한</td><td data-label="기준">사업종료 30일 전</td><td data-label="비고">6개월 이하 사업은 14일 전</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-bottom:0"><b>강사비 초과시간.</b> 같은 날 같은 대상에게 같은 내용(과목)을 강의해 2회 이상으로 나누어도 두 번째 시간부터는 초과시간으로 계산합니다. 강의시간 30분 미만은 산출에서 제외하고 30분 이상은 1시간으로 계산합니다. <b>인건비 가이드라인.</b> 2026년 사회복지시설 종사자 인건비 가이드라인(보건복지부, 2026.1.6.)은 시설 종사자 보수 권고 기준으로, 본 계산기의 단가표와는 별개입니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 지원처별 차이 -->
+  <section class="sec">
+    <details class="acc">
+      <summary><h2>지원처별로 다른 점 — 공동모금회 vs 지자체 보조금</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">공동모금회와 지자체 보조금은 규칙이 다릅니다. 특히 이자 반납·전용통장·제출기한·예산 구조가 다르니 지원처를 먼저 정하고 서식을 고르세요.</p>
+        <div class="tblwrap tbl-cards">
+          <table>
+            <caption>지원처별 차이 — 2026년 기준 참고값</caption>
+            <thead><tr><th>구분</th><th>공동모금회</th><th>지자체 보조금</th></tr></thead>
+            <tbody>
+              <tr><td data-label="구분">계좌·카드</td><td data-label="공동모금회">기관 계좌 사용, 전용통장 의무는 없음</td><td data-label="지자체 보조금">전용통장 + 전용카드(체크) 원칙</td></tr>
+              <tr class="hi"><td data-label="구분">이자</td><td data-label="공동모금회">정산 시 함께 반환</td><td data-label="지자체 보조금">이자 전액 반납</td></tr>
+              <tr><td data-label="구분">집행 시기</td><td data-label="공동모금회">사업기간 내 집행</td><td data-label="지자체 보조금">교부결정 이전 집행분은 보전 불가</td></tr>
+              <tr><td data-label="구분">제출기한</td><td data-label="공동모금회">사업종료 후 30일</td><td data-label="지자체 보조금">완료 후 2개월 내 실적·정산보고(조례·교부결정서 확인)</td></tr>
+              <tr><td data-label="구분">예산 구조</td><td data-label="공동모금회">관–항–목–세목–세세목 (목: 인건비·사업비·관리운영비)</td><td data-label="지자체 보조금">보조비목(편성목)–보조세목(통계목)</td></tr>
+              <tr><td data-label="구분">증빙</td><td data-label="공동모금회">세금계산서·카드전표·현금영수증</td><td data-label="지자체 보조금">전자세금계산서 원칙, 일괄인출 금지</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-bottom:0"><b>지방보조금 관리기준</b>은 행정안전부예규 제353호(2025.12.30. 일부개정, 2026.1.1. 시행)이고, 제378호(2026.8.18. 시행)에서 지방보조사업비 보조세목(별표 1의4)이 정비됐습니다. 세부 기한·기준은 해당 지자체 조례·교부결정서가 우선합니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq">
+    <h2>자주 묻는 질문</h2>
+    <p class="sub">계산하면서 가장 많이 나오는 질문만 모았습니다.</p>
+    <details>
+      <summary>이 계산기만으로 프로포절 예산 검증이 끝나나요?</summary>
+      <div class="a">아니요. 이 계산기는 <b>5개 비목의 비율·자부담률·단가 상한·비품 50%·식사·다과 내부직원 여부·반올림 잔차</b>처럼 입력만으로 걸리는 항목을 먼저 봅니다. 예산변경 누적액·기한(9번), 집행률·반납액(10번), 성과목표 달성도(11번), 제출기한 D-day(12번), 인건비 잔액 3단 판정(14번)은 집행·결과 데이터가 있어야 해서 <a href="/welfare/">12시트 워크북의 04_예산검증 시트</a>가 14규칙 전체를 판정합니다.</div>
+    </details>
+    <details>
+      <summary>우리 지회 단가가 다른데요?</summary>
+      <div class="a">단가·한도는 2026년 사회복지공동모금회 배분사업 수행안내자료를 참고값으로 넣었습니다. 같은 해에도 지회·지자체별 기준표가 다를 수 있으니 실제 제출 전에는 기관이 받은 기준표와 대조하세요. 워크북은 <b>10_기준표 시트의 상한액만 바꾸면</b> 04의 상한 검증과 03의 상한판정이 즉시 따라옵니다.</div>
+    </details>
+    <details>
+      <summary>자부담률은 어떻게 계산하나요?</summary>
+      <div class="a">이 계산기의 자부담률은 <b>자부담 ÷ 총 사업비(보조금+자부담)</b>입니다. 워크북 03_예산편성의 ‘신청비율’은 신청 총액 대비, ‘자부담비율’은 자부담 총액 대비로 분모가 다르고 각각 합계가 100%가 됩니다. 자부담비율을 총사업비로 나누면 합계가 100%가 되지 않아 예산표 전체를 다시 쓰게 됩니다.</div>
+    </details>
+    <details>
+      <summary>강사비 상한은 시간당인가요, 회기당인가요?</summary>
+      <div class="a">둘 다 아닙니다. <b>1시간 기본 상한</b>(1급 250,000원)에, 1회 강의가 1시간을 넘으면 <b>초과 시간마다 초과 상한</b>(1급 150,000원)을 더해 1회 상한을 계산합니다. 예를 들어 1급 강사 2시간이면 250,000 + 150,000 = <b>400,000원</b>이 1회 상한입니다. 30분 미만은 시간 산출에서 제외하고 30분 이상은 1시간으로 계산합니다. 회기 수를 곱한 총액은 회기 수만큼 한도가 늘어납니다.</div>
+    </details>
+    <details>
+      <summary>지자체 보조금이면 무엇이 다른가요?</summary>
+      <div class="a">지원처를 ‘지자체 보조금’으로 고르면 추가 점검 4항목이 켜집니다 — <b>① 이자 전액 반납 ② 전용통장·전용카드(체크) 증빙 ③ 교부결정 이전 집행분 보전 불가 ④ 완료 후 2개월 내 실적·정산보고</b>(기한은 조례·교부결정서 확인). 근거는 지방보조금 관리기준(행정안전부예규)입니다.</div>
+    </details>
+    <details>
+      <summary>입력한 값이 저장되거나 전송되나요?</summary>
+      <div class="a">아니요. 모든 계산은 브라우저 화면 안에서만 하고 서버로 보내거나 저장하지 않습니다. 페이지를 닫으면 입력값은 사라집니다. 유료 상품 링크를 눌러 나갈 때는 어느 위치에서 클릭했는지 익명 이벤트만 집계합니다.</div>
+    </details>
+  </section>
+
+  <!-- sources -->
+  <section class="sec">
+    <details class="acc">
+      <summary><h2>이 페이지가 숫자를 확인한 방법</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">단가·한도는 공공기관 안내와 2026년 배분사업 수행안내자료에서 확인했습니다. 확인일은 <b>2026-12-21</b>입니다. 기준표는 지회·연도별로 달라질 수 있는 참고값입니다.</p>
+        <ul class="src">
+          <li><a href="https://www.law.go.kr/LSW/admRulLsInfoP.do?admRulSeq=2100000270884" target="_blank" rel="noopener">행정안전부 — 지방보조금 관리기준</a> (행정안전부예규 제353호, 2025.12.30. 일부개정 · 2026.1.1. 시행)</li>
+          <li><a href="https://mois.go.kr/frt/bbs/type001/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000016&amp;nttId=128826" target="_blank" rel="noopener">행정안전부 — 지방보조금 관리기준 일부 개정 알림</a> (제378호, 2026.8.18. 시행 · 지방보조사업비 보조세목 정비)</li>
+          <li><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=168403893" target="_blank" rel="noopener">행정안전부 — 지방보조사업비 보조비목 및 보조세목(별표 1의4)</a> (인건비·운영비·사업비·자본보조 구분)</li>
+          <li><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0021&amp;list_no=1488526&amp;mid=a10413000000" target="_blank" rel="noopener">보건복지부 — 2026년 사회복지시설 종사자 인건비 가이드라인</a> (2026.1.6. · 기본급 3.5% 인상)</li>
+          <li><a href="https://nyjwf.or.kr/File/e4281ebc747d1a45c3f6afe5a97701a2" target="_blank" rel="noopener">사회복지공동모금회 2026년 배분사업 수행안내자료</a> (경기북부 사업본부 배포본 · 강사비 및 기타 경비 예산편성 기준표 p.31~34 · 남양주시복지재단 공개 파일)</li>
+          <li><a href="https://eef.kr/gov/onrainbaebunsincheong/" target="_blank" rel="noopener">사랑의열매 온라인배분신청 — 2026년 사업수행 안내자료·제출 서류 안내</a></li>
+        </ul>
+        <p class="note" style="margin:10px 0 0">계산 결과는 참고용 추정치입니다. 법률·회계·세무 자문을 대신하지 않으며, 최종 판단은 해당 배분 공고의 지침·기관 양식과 사업·회계 담당 기준을 따르세요. 상한액·한도는 지회와 연도에 따라 달라질 수 있습니다.</p>
+      </div>
+    </details>
+  </section>
+
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid bk-rel-grid--four">
+    <a class="bk-rel-card" href="/welfare/">
+      <span class="bk-rel-tag">복지</span>
+      <b>사회복지 프로포절·예산 통합관리 팩</b>
+      <span class="bk-rel-sub">14규칙 자동 검증 · Deluxe 6종 29,900원</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/net-pay-calculator/">
+      <span class="bk-rel-tag">급여 비교</span>
+      <b>4대보험 vs 3.3% 실수령액</b>
+      <span class="bk-rel-sub">같은 월급, 4대보험과 3.3% 한 달 차이와 유리한 조건</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/juhyu-calculator/">
+      <span class="bk-rel-tag">급여</span>
+      <b>알바 급여·주휴수당 계산기</b>
+      <span class="bk-rel-sub">요일별 교대·결근·3.3%와 4대보험 실수령액까지</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card bk-rel-card--buy" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=welfare_calc" target="_blank" rel="noopener noreferrer sponsored">
+      <span class="bk-rel-tag">유료 템플릿</span>
+      <b>2027 급여·주휴수당 정산 시트</b>
+      <span class="bk-rel-sub">6,900원 · 결근·교대·야간까지 한 파일로 한 달 정산</span>
+      <span class="bk-rel-go">시트 보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+  <footer>
+    <div class="fl">
+      <a href="/">bykosh 허브</a>
+      <a href="/welfare/">사회복지 프로포절 팩</a>
+      <a href="/net-pay-calculator/">4대보험 실수령액 계산기</a>
+      <a href="/juhyu-calculator/">주휴수당 계산기</a>
+      <a href="/refund-calculator/">월세·3.3% 환급 계산기</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p>사회복지 보조금 5단 비목·단가 1분 검증 계산기 · 2026년 기준 참고값 · 최종 업데이트 2026-12-21</p>
+    <p>광고·제휴 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 유료 상품 안내. ‘사회복지 프로포절·예산·집행 정산·결과보고 통합관리 팩 v2.6’(Deluxe 29,900원)은 bykosh가 만든 유료 디지털 상품이고, 구매 링크에는 제휴 표시(<code>rel="sponsored"</code>)가 붙어 있습니다. 결제·다운로드·환불 조건은 판매 페이지를 따릅니다.</p>
+    <p>계산 결과는 참고용 추정치입니다. 실제 심사·정산 기준은 해당 배분 공고 지침과 지회·지자체 기준표에 따릅니다.</p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "사회복지 보조금 5단 비목·단가 1분 검증 계산기",
+      "url": "https://bykosh.com/welfare-calculator/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "description": "공동모금회 배분사업·지자체 보조금 예산서를 제출 전 점검하는 무료 계산기. 보조금+자부담, 인건비·사업비·운영비·자본보조·기타 5개 비목 비율, 강사비 등급별 시간당 상한, 식사비 15,000원·다과비 7,500원, 자문비·인쇄비 단가와 비품·장비 50% 한도, 내부직원 지급 여부를 실시간으로 판정합니다.",
+      "featureList": [
+        "보조금+자부담 총 사업비와 자부담률 계산",
+        "5개 비목(인건비·사업비·운영비·자본보조·기타) 비율과 일반 범위 비교",
+        "강사비 특별·1급·2급·3급·보조 시간당 상한과 초과시간 상한 판정",
+        "식사비 15,000원·다과비 7,500원·자문비 100,000/130,000원·1일 300,000원 상한 판정",
+        "비품·장비 신청금액 50% 한도와 내부직원 지급 금지 점검",
+        "지자체 보조금 추가 점검 4항목 안내"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "이 계산기만으로 프로포절 예산 검증이 끝나나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 계산기는 5개 비목의 비율·자부담률·단가 상한·비품 50%·식사·다과 내부직원 여부·반올림 잔차처럼 입력만으로 걸리는 항목을 먼저 봅니다. 예산변경, 집행률·반납액, 성과목표 달성도, 제출기한 D-day, 인건비 잔액 3단 판정은 집행·결과 데이터가 있어야 해서 12시트 워크북의 04_예산검증 시트가 14규칙 전체를 판정합니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "우리 지회 단가가 다른데요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "단가·한도는 2026년 사회복지공동모금회 배분사업 수행안내자료를 참고값으로 넣었습니다. 같은 해에도 지회·지자체별 기준표가 다를 수 있으니 실제 제출 전에는 기관이 받은 기준표와 대조하세요. 워크북은 10_기준표 시트의 상한액만 바꾸면 검증이 즉시 따라옵니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "자부담률은 어떻게 계산하나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "이 계산기의 자부담률은 자부담 ÷ 총 사업비(보조금+자부담)입니다. 워크북 03_예산편성의 신청비율은 신청 총액 대비, 자부담비율은 자부담 총액 대비로 분모가 다르고 각각 합계가 100%가 됩니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "강사비 상한은 시간당인가요, 회기당인가요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "1시간 기본 상한(1급 250,000원)에 1회 강의가 1시간을 넘으면 초과 시간마다 초과 상한(1급 150,000원)을 더해 1회 상한을 계산합니다. 예를 들어 1급 강사 2시간이면 400,000원이 1회 상한입니다. 30분 미만은 시간 산출에서 제외하고 30분 이상은 1시간으로 계산합니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "지자체 보조금이면 무엇이 다른가요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "지원처를 지자체 보조금으로 고르면 이자 전액 반납, 전용통장·전용카드(체크) 증빙, 교부결정 이전 집행분 보전 불가, 완료 후 2개월 내 실적·정산보고 4항목이 추가됩니다. 근거는 지방보조금 관리기준(행정안전부예규)입니다."}
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 값이 저장되거나 전송되나요?",
+          "acceptedAnswer": {"@type": "Answer", "text": "아니요. 모든 계산은 브라우저 화면 안에서만 하고 서버로 보내거나 저장하지 않습니다. 페이지를 닫으면 입력값은 사라집니다."}
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "bykosh", "item": "https://bykosh.com/"},
+        {"@type": "ListItem", "position": 2, "name": "생활도구", "item": "https://bykosh.com/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "사회복지 보조금 5단 비목·단가 검증 계산기", "item": "https://bykosh.com/welfare-calculator/"}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) {
+    if (!isFinite(n)) n = 0;
+    return Math.round(n).toLocaleString('ko-KR');
+  }
+  function pct(part, total) {
+    if (!total || total <= 0) return '0.0';
+    return (part / total * 100).toFixed(1);
+  }
+  function readNum(el) {
+    if (!el) return 0;
+    var v = parseFloat(String(el.value).replace(/,/g, ''));
+    if (isNaN(v) || v < 0) return 0;
+    return v;
+  }
+  function readInt(el) { return Math.round(readNum(el)); }
+
+  var GRADE = {
+    special: { label: '특별', base: 350000, extra: 150000 },
+    g1: { label: '1급', base: 250000, extra: 150000 },
+    g2: { label: '2급', base: 230000, extra: 120000 },
+    g3: { label: '3급', base: 170000, extra: 100000 },
+    assistant: { label: '보조', base: 50000, extra: 30000 }
+  };
+  var CAP = { meal: 15000, snack: 7500, combined: 22500, advice: 100000, adviceOver: 130000, adviceDay: 300000 };
+  var RANGES = { labor: [30, 45], project: [45, 60], operate: [10, 15] };
+  var PARTS = [
+    { key: 'labor', id: 'labor', name: '인건비' },
+    { key: 'project', id: 'project', name: '사업비' },
+    { key: 'operate', id: 'operate', name: '운영비' },
+    { key: 'capital', id: 'capital', name: '자본보조' },
+    { key: 'other', id: 'other', name: '기타' }
+  ];
+  var DEFAULTS = {
+    grant: '11,960,000', self: '2,340,000',
+    labor: '4,400,000', project: '7,800,000', operate: '1,800,000', capital: '300,000', other: '0',
+    lectureGrade: 'g1', lectureRate: '250,000', lectureHours: '1', lectureSessions: '8', lectureTarget: 'external',
+    mealRate: '15,000', mealPersons: '20', mealTimes: '6', mealExternal: true,
+    snackRate: '7,500', snackPersons: '20', snackTimes: '10', snackExternal: true,
+    adviceRate: '100,000', adviceHours: '1', adviceTimes: '4', adviceTarget: 'external',
+    printRate: '8,000', printQty: '20', printTimes: '1'
+  };
+  var source = 'cheong';
+
+  function badgeClass(level) {
+    if (level === 'fail') return 'fail';
+    if (level === 'warn') return 'warn';
+    if (level === 'ok') return 'ok';
+    return 'skip';
+  }
+
+  function unitCheck() {
+    var issues = [];
+    var items = [];
+
+    /* ── 강사비 ── */
+    var grade = GRADE[$('lectureGrade').value] || GRADE.g1;
+    var lRate = readInt($('lectureRate'));
+    var lHoursRaw = readNum($('lectureHours'));
+    var lHours = Math.round(lHoursRaw);
+    var lSess = readInt($('lectureSessions'));
+    var lInternal = $('lectureTarget').value === 'internal';
+    var lecture = { key: 'lecture', name: '강사비', status: 'skip', text: '시간·금액·회기 수를 모두 넣으면 판정합니다.', total: 0, detail: '' };
+    $('lectureHint').textContent = grade.label + ' 강사: 1시간 ' + fmt(grade.base) + '원 · 초과 매시간 ' + fmt(grade.extra) + '원. 30분 이상은 1시간으로 올리고 30분 미만은 시간 산출에서 제외합니다.';
+    if (lRate > 0 || lSess > 0 || lHoursRaw > 0) {
+      if (lRate <= 0 || lSess <= 0 || lHoursRaw <= 0) {
+        lecture.status = 'skip';
+        lecture.text = '시간·시간당 금액·회기 수를 모두 넣으면 판정합니다.';
+      } else if (lHours <= 0) {
+        lecture.status = 'warn';
+        lecture.text = '30분 미만은 강의시간 산출에서 제외됩니다.';
+        issues.push({ level: 'warn', text: '강사비 — 강의시간 30분 미만은 시간 산출에 포함하지 않습니다.' });
+      } else {
+        var perSession = lRate * lHours;
+        var perCap = grade.base + Math.max(0, lHours - 1) * grade.extra;
+        var lTotal = perSession * lSess;
+        var lCapTotal = perCap * lSess;
+        lecture.total = lTotal;
+        lecture.detail = grade.label + ' · ' + fmt(lRate) + '원 × ' + lHours + '시간 × ' + lSess + '회 · 1회 상한 ' + fmt(perCap) + '원';
+        var lFail = false;
+        if (lInternal) {
+          lFail = true;
+          issues.push({ level: 'fail', text: '강사비 — 지급대상이 내부직원입니다. 유급 내부직원에게는 강사비를 지급할 수 없습니다(검증 6번).' });
+        }
+        if (perSession > perCap) {
+          lFail = true;
+          issues.push({ level: 'fail', text: '강사비 상한 초과 — ' + grade.label + ' 강사 ' + lHours + '시간 1회 상한 ' + fmt(perCap) + '원' + (lHours > 1 ? '(기본 ' + fmt(grade.base) + ' + 초과 ' + fmt(grade.extra) + '×' + (lHours - 1) + ')' : '(1시간 기본 상한)') + '인데 입력은 ' + fmt(perSession) + '원입니다(검증 5번).' });
+        }
+        lecture.status = lFail ? 'fail' : 'ok';
+        if (!lFail) lecture.text = '상한 안 — 총 ' + fmt(lTotal) + '원(상한 ' + fmt(lCapTotal) + '원)';
+      }
+    }
+    items.push(lecture);
+
+    /* ── 식사비 ── */
+    var mRate = readInt($('mealRate')), mP = readInt($('mealPersons')), mT = readInt($('mealTimes')), mExt = $('mealExternal').checked;
+    var meal = { key: 'meal', name: '식사비', status: 'skip', text: '단가·인원·횟수를 모두 넣으면 판정합니다.', total: 0, detail: '' };
+    if (mRate > 0 || mP > 0 || mT > 0) {
+      if (mRate <= 0 || mP <= 0 || mT <= 0) {
+        meal.status = 'skip';
+        meal.text = '단가·인원·횟수를 모두 넣으면 판정합니다.';
+      } else {
+        meal.total = mRate * mP * mT;
+        meal.detail = fmt(mRate) + '원 × ' + mP + '명 × ' + mT + '회';
+        var mFail = false;
+        if (!mExt) {
+          mFail = true;
+          issues.push({ level: 'fail', text: '식사비 — 참석자가 모두 내부직원입니다. 외부 참석자가 있어야 식사비를 지출할 수 있습니다(검증 8번).' });
+        }
+        if (mRate > CAP.meal) {
+          mFail = true;
+          issues.push({ level: 'fail', text: '식사비 상한 초과 — 1인 1식 ' + fmt(CAP.meal) + '원 이하인데 입력은 ' + fmt(mRate) + '원입니다(검증 5번).' });
+        }
+        meal.status = mFail ? 'fail' : 'ok';
+        if (!mFail) meal.text = '상한 안 — 1인 1식 ' + fmt(CAP.meal) + '원 이하';
+      }
+    }
+    items.push(meal);
+
+    /* ── 다과비 ── */
+    var sRate = readInt($('snackRate')), sP = readInt($('snackPersons')), sT = readInt($('snackTimes')), sExt = $('snackExternal').checked;
+    var snack = { key: 'snack', name: '다과비', status: 'skip', text: '단가·인원·횟수를 모두 넣으면 판정합니다.', total: 0, detail: '' };
+    if (sRate > 0 || sP > 0 || sT > 0) {
+      if (sRate <= 0 || sP <= 0 || sT <= 0) {
+        snack.status = 'skip';
+        snack.text = '단가·인원·횟수를 모두 넣으면 판정합니다.';
+      } else {
+        snack.total = sRate * sP * sT;
+        snack.detail = fmt(sRate) + '원 × ' + sP + '명 × ' + sT + '회';
+        var sFail = false;
+        if (!sExt) {
+          sFail = true;
+          issues.push({ level: 'fail', text: '다과비 — 참석자가 모두 내부직원입니다. 외부 참석자가 있어야 다과비를 지출할 수 있습니다(검증 8번).' });
+        }
+        if (sRate > CAP.snack) {
+          sFail = true;
+          issues.push({ level: 'fail', text: '다과비 상한 초과 — 1인 ' + fmt(CAP.snack) + '원 이하인데 입력은 ' + fmt(sRate) + '원입니다(검증 5번).' });
+        }
+        snack.status = sFail ? 'fail' : 'ok';
+        if (!sFail) snack.text = '상한 안 — 1인 ' + fmt(CAP.snack) + '원 이하';
+      }
+    }
+    items.push(snack);
+    if (mRate > 0 && sRate > 0 && (mRate + sRate) > CAP.combined) {
+      issues.push({ level: 'warn', text: '식사비+다과비 1인 1일 합계 ' + fmt(mRate + sRate) + '원 — 외부활동·행사 통합 한도 ' + fmt(CAP.combined) + '원을 넘습니다. 통합 사용은 나들이·체험활동 등 외부활동·행사에 한합니다.' });
+    }
+
+    /* ── 자문비 ── */
+    var aRate = readInt($('adviceRate')), aHours = readNum($('adviceHours')), aTimes = readInt($('adviceTimes')), aInternal = $('adviceTarget').value === 'internal';
+    var advice = { key: 'advice', name: '자문비', status: 'skip', text: '금액·시간·횟수를 모두 넣으면 판정합니다.', total: 0, detail: '' };
+    if (aRate > 0 || aTimes > 0) {
+      if (aRate <= 0 || aHours <= 0 || aTimes <= 0) {
+        advice.status = 'skip';
+        advice.text = '금액·시간·횟수를 모두 넣으면 판정합니다.';
+      } else {
+        var aCap = aHours <= 1 ? CAP.advice : CAP.adviceOver;
+        advice.total = aRate * aTimes;
+        advice.detail = fmt(aRate) + '원 × ' + aTimes + '회 · 1회 ' + aHours + '시간';
+        var aFail = false;
+        if (aInternal) {
+          aFail = true;
+          issues.push({ level: 'fail', text: '자문비 — 지급대상이 내부직원입니다. 내부직원에게는 자문비를 지급할 수 없습니다(검증 6번).' });
+        }
+        if (aRate > aCap) {
+          aFail = true;
+          issues.push({ level: 'fail', text: '자문비 상한 초과 — 1회 ' + (aHours <= 1 ? '1시간 이하 ' : '1시간 초과 ') + fmt(aCap) + '원인데 입력은 ' + fmt(aRate) + '원입니다(검증 5번).' });
+        }
+        if (aRate > CAP.adviceDay) {
+          aFail = true;
+          issues.push({ level: 'fail', text: '자문비 1일 상한 초과 — 1일 상한 ' + fmt(CAP.adviceDay) + '원을 넘었습니다.' });
+        }
+        advice.status = aFail ? 'fail' : 'ok';
+        if (!aFail) advice.text = '상한 안 — 1회 ' + fmt(aCap) + '원 이하 · 1일 상한 ' + fmt(CAP.adviceDay) + '원';
+      }
+    }
+    items.push(advice);
+
+    /* ── 인쇄비 ── */
+    var pRate = readInt($('printRate')), pQty = readInt($('printQty')), pT = readInt($('printTimes'));
+    var print = { key: 'print', name: '인쇄비', status: 'skip', text: '단가·부수·횟수를 모두 넣으면 계산합니다.', total: 0, detail: '' };
+    if (pRate > 0 || pQty > 0 || pT > 0) {
+      if (pRate <= 0 || pQty <= 0 || pT <= 0) {
+        print.status = 'skip';
+        print.text = '단가·부수·횟수를 모두 넣으면 계산합니다.';
+      } else {
+        print.total = pRate * pQty * pT;
+        print.detail = fmt(pRate) + '원 × ' + pQty + '부 × ' + pT + '회 · 기준표 상한 없음';
+        print.status = 'ok';
+        print.text = '견적·산출근거 첨부 확인';
+      }
+    }
+    items.push(print);
+
+    return { issues: issues, items: items };
+  }
+
+  function calc() {
+    var grant = readInt($('grant'));
+    var self = readInt($('self'));
+    var total = grant + self;
+    var amounts = {};
+    var sumParts = 0;
+    PARTS.forEach(function (p) { amounts[p.key] = readInt($(p.id)); sumParts += amounts[p.key]; });
+    var diff = sumParts - total;
+
+    var issues = [];
+    function add(level, text) { issues.push({ level: level, text: text }); }
+
+    if (total > 0) {
+      if (self <= 0) add('warn', '자부담이 0원입니다. 공고에서 요구하는 자부담 의무 비율을 확인하세요.');
+      if (grant <= 0) add('warn', '보조금이 0원입니다. 신청금액(보조금)을 넣으면 비율과 한도를 정확히 판정합니다.');
+      if (sumParts === 0) {
+        add('warn', '5개 비목이 모두 0원입니다. 비목 금액을 입력하면 비율과 한도를 판정합니다.');
+      } else if (Math.abs(diff) > 5) {
+        add('fail', '비목 합계가 총 사업비와 ' + fmt(Math.abs(diff)) + '원 ' + (diff > 0 ? '많습니다' : '적습니다') + ' — 비목 합계 ' + fmt(sumParts) + '원 / 총 사업비 ' + fmt(total) + '원. 세목 합계·목 소계·총계가 1원 단위로 일치해야 합니다(검증 1번).');
+      } else if (Math.abs(diff) > 0) {
+        add('warn', '비목 합계와 총 사업비가 ' + fmt(Math.abs(diff)) + '원 차이납니다(반올림 잔차, 검증 13번). 인쇄 전에 0원인지 확인하세요.');
+      }
+      ['labor', 'project', 'operate'].forEach(function (key) {
+        var p = PARTS.filter(function (x) { return x.key === key; })[0];
+        if (amounts[key] <= 0) return;
+        var r = amounts[key] / total * 100;
+        var rg = RANGES[key];
+        if (r < rg[0] || r > rg[1]) {
+          add('warn', p.name + ' 비율 ' + r.toFixed(1) + '% — 일반 범위 ' + rg[0] + '~' + rg[1] + '%를 벗어났습니다. 벗어난 이유를 사업계획에 한 줄 적어 두세요.');
+        }
+      });
+      if (grant > 0 && amounts.capital > grant * 0.5) {
+        add('fail', '비품·장비(자본보조) ' + fmt(amounts.capital) + '원이 신청금액의 50%(' + fmt(grant * 0.5) + '원)를 넘습니다. 프로그램사업이 아니라 기능보강사업으로 신청해야 합니다(검증 7번).');
+      }
+      if (amounts.other > 0) {
+        add('warn', '기타 비목 ' + fmt(amounts.other) + '원 — 지침에 없는 비목은 세목·산출근거를 확인하세요.');
+      }
+    }
+
+    var u = unitCheck();
+    u.issues.forEach(function (it) { issues.push(it); });
+
+    var failCount = 0, warnCount = 0;
+    issues.forEach(function (it) { if (it.level === 'fail') failCount++; else warnCount++; });
+
+    var entered = 0, okUnits = 0, failUnits = 0;
+    u.items.forEach(function (it) { if (it.status !== 'skip') entered++; if (it.status === 'ok') okUnits++; if (it.status === 'fail') failUnits++; });
+
+    /* ── receipt ── */
+    var out = $('resultOut');
+    if (total <= 0) out.classList.add('zero'); else out.classList.remove('zero');
+    $('badgeSrc').textContent = source === 'local' ? '지자체 보조금' : '공동모금회 배분사업';
+    $('badgeJudge').textContent = total <= 0 ? '입력 대기' : ('위반 ' + failCount + '건 · 확인 ' + warnCount + '건');
+    if (total <= 0) {
+      $('verdictLabel').textContent = '총 사업비를 입력하면 검증이 시작됩니다';
+      $('verdictBig').textContent = '0원';
+      $('verdictSub').textContent = '보조금과 자부담을 입력하면 5개 비목 비율과 단가 상한을 바로 점검합니다.';
+    } else {
+      $('verdictLabel').textContent = '1분 검증 결과 — 제출 전 확인';
+      $('verdictBig').textContent = '위반 ' + failCount + '건';
+      $('verdictSub').innerHTML = '총 사업비 <b>' + fmt(total) + '원</b> = 보조금 ' + fmt(grant) + '원 + 자부담 ' + fmt(self) + '원 · 확인 ' + warnCount + '건';
+    }
+    $('gSelfRate').textContent = pct(self, total) + '%';
+    $('gGrantRate').textContent = pct(grant, total) + '%';
+    var gd = $('gDiff');
+    gd.textContent = diff === 0 ? '0원' : ((diff > 0 ? '+' : '−') + fmt(Math.abs(diff)) + '원');
+    gd.className = 'v ' + (diff === 0 ? 'good' : 'bad');
+    var gu = $('gUnit');
+    if (entered === 0) { gu.textContent = '미입력'; gu.className = 'v'; }
+    else if (failUnits > 0) { gu.textContent = failUnits + '건 위반'; gu.className = 'v bad'; }
+    else { gu.textContent = okUnits + '/' + entered + ' 정상'; gu.className = 'v good'; }
+
+    var wb = $('warnOut');
+    if (total <= 0) {
+      wb.className = 'warnbox';
+      wb.innerHTML = '<div class="wi warn"><b>확인</b> 보조금과 자부담을 입력하세요. 기본 샘플 값은 아래 ‘가이드 샘플 값 넣기’로 불러올 수 있습니다.</div>';
+    } else if (issues.length === 0) {
+      wb.className = 'warnbox ok';
+      wb.innerHTML = '<div class="wi ok"><b>통과</b> 입력만으로 확인되는 비목·단가 항목에서 위반이 없습니다. 예산변경·집행·결과보고는 14규칙 워크북에서 이어서 확인하세요.</div>';
+    } else {
+      wb.className = 'warnbox';
+      wb.innerHTML = issues.map(function (it) {
+        return '<div class="wi ' + it.level + '"><b>' + (it.level === 'fail' ? '위반' : '확인') + '</b>' + it.text + '</div>';
+      }).join('');
+    }
+
+    /* ── allocation rows ── */
+    var rows = document.querySelectorAll('#allocCard .arow');
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var key = row.getAttribute('data-key');
+      var amt = amounts[key];
+      var ratio = total > 0 ? amt / total * 100 : 0;
+      row.querySelector('.aval').textContent = fmt(amt) + '원';
+      row.querySelector('.apct').textContent = ratio.toFixed(1) + '%';
+      var bar = row.querySelector('.abar i');
+      bar.style.width = Math.min(100, Math.max(0, ratio)) + '%';
+      var stat = row.querySelector('.astat');
+      var level = 'ok', label = '—';
+      if (total <= 0) { level = 'skip'; label = '대기'; }
+      else if (key === 'capital') {
+        if (grant > 0 && amt > grant * 0.5) { level = 'fail'; label = '50% 초과 — 기능보강사업'; }
+        else { level = 'ok'; label = '50% 이하'; }
+      } else if (key === 'other') {
+        if (amt > 0) { level = 'warn'; label = '근거 확인'; }
+        else { level = 'ok'; label = '없음'; }
+      } else {
+        var rg = RANGES[key];
+        if (amt <= 0) { level = 'ok'; label = '미편성 (' + rg[0] + '~' + rg[1] + '%)'; }
+        else if (ratio < rg[0] || ratio > rg[1]) { level = 'warn'; label = '범위 밖 ' + rg[0] + '~' + rg[1] + '%'; }
+        else { level = 'ok'; label = '범위 안 ' + rg[0] + '~' + rg[1] + '%'; }
+      }
+      stat.className = 'badge astat ' + badgeClass(level);
+      stat.textContent = label;
+    }
+
+    /* ── per-item status badges in the input card ── */
+    u.items.forEach(function (it) {
+      var el = document.querySelector('.ustat[data-stat="' + it.key + '"]');
+      if (!el) return;
+      el.className = 'badge ustat ' + badgeClass(it.status);
+      if (it.status === 'ok') el.textContent = '정상';
+      else if (it.status === 'fail') el.textContent = '위반';
+      else if (it.status === 'warn') el.textContent = '확인';
+      else el.textContent = '입력 대기';
+    });
+
+    /* ── unit summary rows ── */
+    $('unitOut').innerHTML = u.items.map(function (it) {
+      var label = it.status === 'ok' ? '정상' : it.status === 'fail' ? '위반' : it.status === 'warn' ? '확인' : '입력 대기';
+      var amount = it.status === 'skip' ? '' : '<span class="uv num">' + fmt(it.total) + '원</span>';
+      var detail = it.status === 'skip' ? it.text : (it.detail + (it.status === 'ok' || it.status === 'warn' ? ' · ' + it.text : ''));
+      return '<div class="urow"><div class="un"><b>' + it.name + '</b><span>' + detail + '</span></div>' + amount + '<span class="badge ' + badgeClass(it.status) + '">' + label + '</span></div>';
+    }).join('');
+
+    $('localBox').hidden = source !== 'local';
+  }
+
+  function bindNum(el, allowDot) {
+    if (!el) return;
+    el.addEventListener('input', function () {
+      var raw = el.value.replace(/,/g, '');
+      if (allowDot) {
+        raw = raw.replace(/[^0-9.]/g, '');
+        var ps = raw.split('.');
+        raw = ps.shift();
+        if (ps.length) raw = raw + '.' + ps.join('').slice(0, 2);
+        if (raw === '') el.value = '';
+        else { var p2 = raw.split('.'); var head = p2[0] ? Number(p2[0]).toLocaleString('ko-KR') : '0'; el.value = head + (p2.length > 1 ? '.' + p2[1] : ''); }
+      } else {
+        raw = raw.replace(/[^0-9]/g, '');
+        el.value = raw === '' ? '' : Number(raw).toLocaleString('ko-KR');
+      }
+      calc();
+    });
+  }
+
+  function init() {
+    ['grant', 'self', 'labor', 'project', 'operate', 'capital', 'other',
+      'lectureRate', 'lectureSessions', 'mealRate', 'mealPersons', 'mealTimes',
+      'snackRate', 'snackPersons', 'snackTimes', 'adviceRate', 'adviceTimes',
+      'printRate', 'printQty', 'printTimes'].forEach(function (id) { bindNum($(id), false); });
+    bindNum($('lectureHours'), true);
+    bindNum($('adviceHours'), true);
+
+    ['lectureGrade', 'lectureTarget', 'adviceTarget'].forEach(function (id) {
+      $(id).addEventListener('change', calc);
+    });
+    ['mealExternal', 'snackExternal'].forEach(function (id) {
+      $(id).addEventListener('change', calc);
+    });
+
+    var srcBtns = $('srcSeg').querySelectorAll('button');
+    for (var i = 0; i < srcBtns.length; i++) {
+      srcBtns[i].addEventListener('click', function (e) {
+        var b = e.currentTarget;
+        source = b.getAttribute('data-source');
+        for (var j = 0; j < srcBtns.length; j++) srcBtns[j].setAttribute('aria-pressed', srcBtns[j] === b ? 'true' : 'false');
+        $('srcHint').textContent = source === 'local'
+          ? '지자체 보조금 기준: 이자 전액 반납 · 전용통장·전용카드(체크) · 교부결정 이전 집행분 보전 불가 · 완료 후 2개월 내 정산(조례·교부결정서 확인). 아래에 4가지 추가 점검이 표시됩니다.'
+          : '공동모금회 기준: 목은 인건비·사업비·관리운영비, 결과보고는 사업종료 후 30일. 지자체 보조금을 고르면 이자 반납·전용통장 등 추가 점검 4항목이 켜집니다.';
+        calc();
+      });
+    }
+
+    $('sampleBtn').addEventListener('click', function () {
+      $('grant').value = DEFAULTS.grant; $('self').value = DEFAULTS.self;
+      $('labor').value = DEFAULTS.labor; $('project').value = DEFAULTS.project;
+      $('operate').value = DEFAULTS.operate; $('capital').value = DEFAULTS.capital; $('other').value = DEFAULTS.other;
+      $('lectureGrade').value = DEFAULTS.lectureGrade; $('lectureRate').value = DEFAULTS.lectureRate;
+      $('lectureHours').value = DEFAULTS.lectureHours; $('lectureSessions').value = DEFAULTS.lectureSessions;
+      $('lectureTarget').value = DEFAULTS.lectureTarget;
+      $('mealRate').value = DEFAULTS.mealRate; $('mealPersons').value = DEFAULTS.mealPersons; $('mealTimes').value = DEFAULTS.mealTimes;
+      $('mealExternal').checked = DEFAULTS.mealExternal;
+      $('snackRate').value = DEFAULTS.snackRate; $('snackPersons').value = DEFAULTS.snackPersons; $('snackTimes').value = DEFAULTS.snackTimes;
+      $('snackExternal').checked = DEFAULTS.snackExternal;
+      $('adviceRate').value = DEFAULTS.adviceRate; $('adviceHours').value = DEFAULTS.adviceHours; $('adviceTimes').value = DEFAULTS.adviceTimes;
+      $('adviceTarget').value = DEFAULTS.adviceTarget;
+      $('printRate').value = DEFAULTS.printRate; $('printQty').value = DEFAULTS.printQty; $('printTimes').value = DEFAULTS.printTimes;
+      source = 'cheong';
+      for (var k = 0; k < srcBtns.length; k++) srcBtns[k].setAttribute('aria-pressed', srcBtns[k].getAttribute('data-source') === 'cheong' ? 'true' : 'false');
+      $('srcHint').textContent = '공동모금회 기준: 목은 인건비·사업비·관리운영비, 결과보고는 사업종료 후 30일. 지자체 보조금을 고르면 이자 반납·전용통장 등 추가 점검 4항목이 켜집니다.';
+      calc();
+    });
+
+    calc();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

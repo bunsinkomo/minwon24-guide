@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>4대보험 vs 3.3% 실수령액 계산기 | 2026년 월급·시급 비교</title>
-<meta name="description" content="같은 월급이라도 4대보험 가입과 3.3% 프리랜서 원천징수는 실수령액이 다릅니다. 2026년 요율(국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%)과 간이세액을 반영한 월 실수령액 차이, 5월 종소세 환급 가능성, 4대보험이 유리한 경우를 계산합니다. 시급×주당 근무시간·주휴수당 포함, 2027년 기준표까지.">
+<meta name="description" content="같은 월급이라도 4대보험 가입과 3.3% 프리랜서 원천징수는 실수령액이 다릅니다. 2026년 요율(국민연금 4.75%·건강보험 3.595%·장기요양 13.14%·고용보험 0.9%)과 2026년 간이세액표(1인 기준)를 반영한 월 실수령액 차이, 5월 종소세 환급 가능성, 4대보험이 유리한 경우를 계산합니다. 시급×주당 근무시간·주휴수당 포함, 2027년 기준표까지.">
 <meta name="keywords" content="4대보험 vs 3.3% 실수령액, 실수령액 계산기, 4대보험 실수령액, 3.3% 프리랜서 실수령, 2026 4대보험 요율, 국민연금 4.75%, 건강보험 3.595%, 장기요양 13.14%, 고용보험 0.9%, 알바 실수령액, 주휴수당 포함, 2026 최저임금 10,320, 2027 최저임금 10,700, 간이세액, 5월 종합소득세 환급">
 <meta name="author" content="bykosh">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -319,7 +319,7 @@ footer a{color:var(--brand-d)}
     <p class="eyebrow">2026년 4대보험 요율 · 3.3% 프리랜서 원천징수 · 2027년 기준표 포함</p>
     <h1>같은 월급 250만 원,<br>4대보험과 3.3% 실수령은 얼마나 다를까</h1>
     <p>알바·단기 계약을 시작할 때 가장 많이 갈리는 선택이 <b>4대보험 가입(근로자)</b>과 <b>3.3% 원천징수(프리랜서)</b>입니다. 월 세전 급여 또는 시급×주당 근무시간을 넣으면 두 경우의 실수령액과 한 달 차이, 4대보험이 유리한 조건을 함께 보여 드립니다.</p>
-    <p class="hero-note"><b>요율 안내.</b> 2026년 기준 고시 요율(국민연금 4.75% · 건강보험 3.595% · 장기요양 건강보험료의 13.14% · 고용보험 0.9% = 근로자 부담 9.7174%)로 계산합니다. 실제 공제액은 식대 등 <b>비과세 여부</b>, 부양가족 수, 국민연금 기준소득월액 상·하한(2026.7~2027.6: 41만~659만 원), 회사 정산 시점에 따라 달라질 수 있습니다.</p>
+    <p class="hero-note"><b>요율 안내.</b> 2026년 기준 고시 요율(국민연금 4.75% · 건강보험 3.595% · 장기요양 건강보험료의 13.14% · 고용보험 0.9% = 근로자 부담 9.7174%)로 계산합니다. 실제 공제액은 식대 등 <b>비과세 여부</b>, 부양가족 수, 회사 정산 시점에 따라 달라질 수 있습니다. 국민연금은 기준소득월액 상·하한(2026.7~2027.6: 41만~659만 원)을 실제 계산에 적용하고, 근로소득세는 2026년 간이세액표(본인 1인·100%)로 추정합니다.</p>
     <div class="chips">
       <span>4대보험 근로자 9.7174%</span>
       <span>3.3% = 소득세 3% + 지방세 0.3%</span>
@@ -403,24 +403,24 @@ footer a{color:var(--brand-d)}
     <div class="receipt" id="payOut">
       <div class="rbadges"><span class="rb" id="badgeMode">월 세전 급여</span><span class="rb" id="badgeYear">2026년 요율</span><span class="rb" id="badgeIns">4대보험 가입 기준</span></div>
       <p class="rt" id="netInsLabel">월 예상 실수령액 · 4대보험 가입</p>
-      <p class="big"><span id="netIns">2,212,870</span><span class="won-unit">원</span></p>
-      <p class="rsub" id="netInsSub">세전 2,500,000원 − 4대보험 242,935원 − 세금 44,195원</p>
+      <p class="big"><span id="netIns">2,217,905</span><span class="won-unit">원</span></p>
+      <p class="rsub" id="netInsSub">세전 2,500,000원 − 4대보험 242,935원 − 세금 39,160원</p>
       <div class="rgrid">
         <div><span class="k">3.3% 실수령액</span><span class="v" id="net33">2,417,500원</span></div>
-        <div><span class="k">한 달 차이</span><span class="v good" id="diffMonth">+204,630원</span></div>
+        <div><span class="k">한 달 차이</span><span class="v good" id="diffMonth">+199,595원</span></div>
         <div><span class="k">4대보험 공제 계</span><span class="v" id="insTotalOut">242,935원</span></div>
-        <div><span class="k">연간 차이 (×12)</span><span class="v good" id="diffYear">+2,455,560원</span></div>
+        <div><span class="k">연간 차이 (×12)</span><span class="v good" id="diffYear">+2,395,140원</span></div>
       </div>
       <div class="warnbox" id="payWarn"></div>
     </div>
 
-    <!-- RES-CTA:START — 계산 결과 바로 아래 1줄 유료 동선. cta_pos=result / kmong -->
+    <!-- RES-CTA:START — 계산 결과 바로 아래 1줄 유료 동선. cta_pos=result -->
     <a class="res-cta" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=netpay_result" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
       <span class="res-cta-t">한 달 급여·주휴 정산은 시트로</span>
       <span class="res-cta-p">6,900원 →</span>
     </a>
-    <a class="res-cta res-cta--alt" href="https://kmong.com/gig/906009?utm_source=bykosh&amp;utm_medium=netpay_result" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="kmong">
-      <span class="res-cta-t">크몽에서도 받기 · 노션 작업판 템플릿 포함 6개 파일</span>
+    <a class="res-cta res-cta--alt" href="https://kmong.com/gig/906009?utm_source=bykosh&amp;utm_medium=netpay_result" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
+      <span class="res-cta-t">크몽 별도 상품 · AI 오피스 구축 키트 (노션 작업판 포함 6개 파일)</span>
       <span class="res-cta-p">22,000원 →</span>
     </a>
     <!-- RES-CTA:END -->
@@ -435,9 +435,9 @@ footer a{color:var(--brand-d)}
         <div class="crow"><span class="k">건강보험</span><span class="v num minus" id="cInsHi">−89,875원</span></div>
         <div class="crow"><span class="k">장기요양</span><span class="v num minus" id="cInsLtc">−11,810원</span></div>
         <div class="crow"><span class="k">고용보험</span><span class="v num minus" id="cInsEi">−22,500원</span></div>
-        <div class="crow"><span class="k">근로소득세+지방세</span><span class="v num minus" id="cInsTax">−44,195원</span></div>
-        <div class="crow total"><span class="k">월 실수령액</span><span class="v num" id="cInsNet">2,212,870원</span></div>
-        <p class="cnote" id="cInsNote">간이세액은 본인 1인·부양가족 없음·표준세액공제 기준 추정입니다.</p>
+        <div class="crow"><span class="k">근로소득세+지방세</span><span class="v num minus" id="cInsTax">−39,160원</span></div>
+        <div class="crow total"><span class="k">월 실수령액</span><span class="v num" id="cInsNet">2,217,905원</span></div>
+        <p class="cnote" id="cInsNote">근로소득세는 2026년 간이세액표(본인 1인·부양가족 없음·100%) 기준 추정입니다.</p>
       </div>
       <div class="ccard t33">
         <h3>3.3% 프리랜서</h3>
@@ -455,7 +455,7 @@ footer a{color:var(--brand-d)}
       <h2 class="card-t"><span class="dot"></span>어느 쪽이 유리할까</h2>
       <div class="verdict">
         <span class="vt" id="verdictT">당장 받는 실수령액은 3.3%가 더 많습니다</span>
-        <span class="vv" id="verdictV">월 +204,630원</span>
+        <span class="vv" id="verdictV">월 +199,595원</span>
       </div>
       <div class="goodbox">
         <h4>4대보험이 유리한 경우 — 주 15시간·월 60시간 이상 계속 일하는 근로자</h4>
@@ -483,7 +483,7 @@ footer a{color:var(--brand-d)}
       <h3>여러 교대·결근까지 한 달치 정산한다면</h3>
       <p>이 계산기는 한 달 조건을 한 번에 비교합니다. 주별 주휴 판정·야간 가산·급여명세서 검산까지 한 파일로 하려면 정산 시트를 씁니다. 결제 즉시 다운로드 · 래피드 · 위 무료 계산 결과는 그대로 유지됩니다.</p>
       <a class="btn-buy" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=netpay" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="bottom">6,900원 · 급여 정산 시트 받기</a>
-      <a class="buyalt" href="https://kmong.com/gig/906009?utm_source=bykosh&amp;utm_medium=netpay" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="kmong"><span>크몽에서도 받기 · 노션 작업판 템플릿 포함 6개 파일</span><span class="p">22,000원 →</span></a>
+      <a class="buyalt" href="https://kmong.com/gig/906009?utm_source=bykosh&amp;utm_medium=netpay" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="bottom"><span>크몽 별도 상품 · AI 오피스 구축 키트(노션 작업판 포함 6개 파일)</span><span class="p">22,000원 →</span></a>
       <div class="altlinks">
         <a href="/juhyu-calculator/"><span><b>알바 급여·주휴수당 계산기</b> — 요일별 교대·결근·3.3%와 4대보험 실수령액 →</span></a>
         <a href="/refund-calculator/"><span><b>월세 세액공제·3.3% 환급 계산기</b> — 5월 종소세 환급액과 경비율 →</span></a>
@@ -507,12 +507,12 @@ footer a{color:var(--brand-d)}
               <tr><td data-label="항목">장기요양</td><td class="num" data-label="2025년">건보료의 12.95%</td><td class="num" data-label="2026년 (현재)">건보료의 13.14%</td><td class="num" data-label="2027년">건보료의 13.90%</td></tr>
               <tr><td data-label="항목">건강보험 합산(요율)</td><td class="num" data-label="2025년">3.545% + 0.459%</td><td class="num" data-label="2026년 (현재)">3.595% + 0.4724%</td><td class="num" data-label="2027년">3.595% + 0.4997%</td></tr>
               <tr><td data-label="항목">고용보험(실업급여)</td><td class="num" data-label="2025년">0.9%</td><td class="num" data-label="2026년 (현재)">0.9%</td><td class="num" data-label="2027년">0.9% (인상안 1.0% 확정 전)</td></tr>
-              <tr><td data-label="항목">근로자 부담 합계</td><td class="num" data-label="2025년">9.10%</td><td class="num" data-label="2026년 (현재)">9.7174%</td><td class="num" data-label="2027년">9.9947% (고용보험 1.0% 시 10.0947%)</td></tr>
+              <tr><td data-label="항목">근로자 부담 합계</td><td class="num" data-label="2025년">9.40%</td><td class="num" data-label="2026년 (현재)">9.7174%</td><td class="num" data-label="2027년">9.9947% (고용보험 1.0% 시 10.0947%)</td></tr>
             </tbody>
           </table>
         </div>
         <p class="note"><b>2026년</b>은 국민연금 4.75%(총 9.5%) · 건강보험 7.19%의 절반 3.595% · 장기요양 0.9448%의 절반 0.4724%(건강보험료의 13.14%) · 고용보험 실업급여 0.9%입니다. <b>2027년</b> 국민연금 5.0%(총 10%)와 장기요양 0.9994%(근로자 0.4997%)는 확정됐고, 고용보험 1.0% 인상안은 공포 전이라 현행 0.9%로 계산합니다.</p>
-        <p class="note" style="margin-bottom:0"><b>간이세액은 여기에 더해집니다.</b> 4대보험만으로 끝나지 않고 근로소득세·지방소득세가 급여에서 추가로 원천징수됩니다. 이 계산기는 본인 1인·부양가족 없음·표준세액공제 13만 원 기준으로 추정하고, 연말정산에서 실제 세액과 정산합니다.</p>
+        <p class="note" style="margin-bottom:0"><b>간이세액은 여기에 더해집니다.</b> 4대보험만으로 끝나지 않고 근로소득세·지방소득세가 급여에서 추가로 원천징수됩니다. 이 계산기는 2026년 근로소득 간이세액표(본인 1인·부양가족 없음·100%)를 기준으로 추정하고, 부양가족·비과세는 반영하지 않았습니다. 연말정산에서 실제 세액과 정산합니다.</p>
       </div>
     </details>
   </section>
@@ -568,17 +568,17 @@ footer a{color:var(--brand-d)}
     <details class="acc">
       <summary><h2>간이세액은 어떻게 계산했나</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
-        <p class="sub" style="margin-top:0">4대보험 공제는 요율표 그대로이고, 소득세는 연간 급여를 연말정산 구조로 풀어 12개월로 나눈 추정치입니다.</p>
+        <p class="sub" style="margin-top:0">4대보험은 요율표 그대로이고, 근로소득세는 국세청 <b>2026년 근로소득 간이세액표</b>(소득세법 시행령 별표 2, 2026.2.27 개정·2026.3.1 시행)의 ‘공제대상가족 1명·100%’ 칸을 월 급여 구간으로 찾아 씁니다. 그 금액의 10%를 지방소득세로 함께 떼고, 지방소득세는 10원 미만을 절사합니다.</p>
         <div class="info">
           <ul class="list">
-            <li data-n="1"><b>근로소득공제</b> — 연 총급여의 구간별 공제(500만 원 이하 70%, 1,500만 원 이하 350만+40%, 4,500만 원 이하 750만+15%, 1억 원 이하 1,200만+5%, 초과 1,475만+2%, 한도 2,000만 원)</li>
-            <li data-n="2"><b>소득공제</b> — 근로소득금액에서 본인 국민연금 기여금(연간)과 기본공제 150만 원(본인 1명)을 뺀 금액이 과세표준입니다.</li>
-            <li data-n="3"><b>산출세액</b> — 과세표준 × 6~45% 누진세율(과세표준 1,400만 원 이하 6%부터).</li>
-            <li data-n="4"><b>세액공제</b> — 근로소득세액공제(산출세액 130만 원 이하 55%, 초과분 30%, 총급여별 한도 74만·66만·50만·20만 원)와 표준세액공제 13만 원을 뺍니다.</li>
-            <li data-n="5"><b>지방소득세</b> — 결정세액의 10%. 소득세와 합쳐 12개월로 나눈 값이 위 표의 ‘근로소득세+지방세’입니다.</li>
+            <li data-n="1"><b>표 조회</b> — 월급여액(비과세 제외) 770천원~10,000천원을 5천·10천·20천원 구간으로 나눈 표에서 구간 시작 금액의 세액을 읽고, 구간 안은 직선으로 보간합니다. 1,060천원 미만은 0원입니다.</li>
+            <li data-n="2"><b>표에 반영된 공제</b> — 근로소득공제, 기본공제(1명), 연금보험료공제, 특별소득공제·특별세액공제 중 일부(1명: 310만 원 + 연 총급여의 4%, 3,000만 원 초과 구간은 조정), 근로소득세액공제와 누진세율(6~45%)이 이미 들어가 있습니다.</li>
+            <li data-n="3"><b>부양가족·자녀</b> — 공제대상가족이 2명 이상이거나 8~20세 자녀가 있으면 표의 세액이 줄어듭니다. 이 계산기는 <b>본인 1명 기준만</b> 보여 줍니다.</li>
+            <li data-n="4"><b>10,000천원 초과</b> — 표 끝의 산식(10,000천원 세액 1,507,400원 + 초과분×98%×35% + 25,000원부터 단계별)으로 계산합니다.</li>
+            <li data-n="5"><b>2027년</b> — 2027년 간이세액표는 아직 개정 전이라 2026년 표를 그대로 씁니다. 4대보험 요율만 2027년 값으로 바꿔 계산합니다.</li>
           </ul>
           <div class="formula" style="margin-top:12px"><b>실수령액(4대보험) = 세전 월급 − (국민연금 + 건강보험 + 장기요양 + 고용보험) − (근로소득세 + 지방소득세)</b><br>실제 회사는 국세청 간이세액표에 따라 매달 원천징수하고, 다음 해 2월 연말정산에서 부양가족·비과세·의료비·월세 공제 등을 반영해 차액을 정산합니다.</div>
-          <p class="note" style="margin:12px 0 0"><b>차이가 나는 이유</b> — 식대 등 비과세 급여(월 20만 원 등), 부양가족 수, 국민연금 기준소득월액 상·하한(2026.7~2027.6: 41만~659만 원), 건강보험 보수월액 정산(매년 4월), 60세 이상 국민연금 납부 예외 등은 이 계산기에 반영되지 않았습니다. 급여명세서와 다르면 회사 급여 담당자에게 항목별 내역을 요청하세요.</p>
+          <p class="note" style="margin:12px 0 0"><b>차이가 나는 이유</b> — 식대 등 비과세 급여(월 20만 원 등), 부양가족 수·8~20세 자녀 수, 원천징수 비율을 80%·120%로 고른 경우, 건강보험 보수월액 정산(매년 4월), 60세 이상 국민연금 납부 예외 등은 이 계산기에 반영되지 않았습니다. 급여명세서와 다르면 회사 급여 담당자에게 항목별 내역을 요청하세요.</p>
         </div>
       </div>
     </details>
@@ -597,7 +597,7 @@ footer a{color:var(--brand-d)}
             <div class="cell"><h4>산재보험</h4><p>근로시간과 관계없이 사업주가 전액 부담합니다. 일하다 다치면 산재보험 처리를 받을 수 있습니다.</p></div>
             <div class="cell"><h4>주휴수당</h4><p>주 15시간 미만이면 발생하지 않습니다. 4주 평균 소정근로시간으로 판정합니다.</p></div>
           </div>
-          <p class="note" style="margin:12px 0 0"><b>이 계산기에서</b> — 시급 모드에서 주당 근무시간이 13.81시간 미만이면 4대보험 공제를 0원으로 두고 ‘4대보험 가입 제외’로 표시합니다. 주 13.81~15시간이면 국민연금·건강보험은 붙지만 주휴수당은 없습니다.</p>
+          <p class="note" style="margin:12px 0 0"><b>이 계산기에서</b> — 시급 모드에서 주당 근무시간이 13.81시간 미만이면 4대보험 공제를 0원으로 두고 ‘4대보험 가입 제외’로 표시합니다. 주 13.81~15시간이면 국민연금·건강보험·장기요양은 붙지만 고용보험은 원칙 제외(같은 사업 3개월 이상 계속근로 시 적용)이고 주휴수당은 없습니다. 월 급여 모드는 근무시간을 알 수 없어 최저임금 기준 월 60시간분(2026년 619,200원) 미만이면 4대보험 미적용으로 판정합니다.</p>
         </div>
       </div>
     </details>
@@ -609,7 +609,7 @@ footer a{color:var(--brand-d)}
     <p class="sub">어느 쪽이 유리한지, 5월 환급, 초단시간 기준, 2026년 요율까지.</p>
     <details>
       <summary>4대보험과 3.3% 중 실수령액이 더 많은 쪽은 어디인가요?</summary>
-      <div class="a">보통은 <b>3.3% 원천징수</b>가 당장 받는 월 실수령액이 더 많습니다. 4대보험은 근로자 부담 9.7174%(2026년)에 근로소득세까지 붙는 반면, 3.3%는 소득세 3%와 지방소득세 0.3%만 떼기 때문입니다. 월 250만 원 기준이면 4대보험 실수령액은 약 221만 3,000원, 3.3%는 241만 7,500원으로 한 달 차이가 20만 원 안팎입니다. 다만 4대보험에는 주휴수당·실업급여·퇴직금·국민연금 적립·건강보험이 함께 붙습니다.</div>
+      <div class="a">보통은 <b>3.3% 원천징수</b>가 당장 받는 월 실수령액이 더 많습니다. 4대보험은 근로자 부담 9.7174%(2026년)에 근로소득세까지 붙는 반면, 3.3%는 소득세 3%와 지방소득세 0.3%만 떼기 때문입니다. 월 250만 원 기준이면 4대보험 실수령액은 약 221만 8,000원, 3.3%는 241만 7,500원으로 한 달 차이가 20만 원 안팎입니다. 다만 4대보험에는 주휴수당·실업급여·퇴직금·국민연금 적립·건강보험이 함께 붙습니다.</div>
     </details>
     <details>
       <summary>3.3%로 받으면 5월에 세금을 돌려받을 수 있나요?</summary>
@@ -617,11 +617,11 @@ footer a{color:var(--brand-d)}
     </details>
     <details>
       <summary>주 15시간 미만이면 4대보험이 아예 붙지 않나요?</summary>
-      <div class="a"><b>월 60시간(주 13.81시간) 미만</b>이면 국민연금·건강보험 사업장가입 대상이 아니고, 고용보험도 주 15시간 미만이면 원칙적으로 적용 제외입니다. 다만 같은 사업에서 3개월 이상 계속 일하면 고용보험이 적용되고, 산재보험은 근로시간과 관계없이 사업주가 가입합니다. 주 13.81시간 이상 15시간 미만이면 국민연금·건강보험은 붙지만 주휴수당은 나오지 않습니다.</div>
+      <div class="a"><b>월 60시간(주 13.81시간) 미만</b>이면 국민연금·건강보험 사업장가입 대상이 아니고, 고용보험도 주 15시간 미만이면 원칙적으로 적용 제외입니다. 다만 같은 사업에서 3개월 이상 계속 일하면 고용보험이 적용되고, 산재보험은 근로시간과 관계없이 사업주가 가입합니다. 주 13.81시간 이상 15시간 미만이면 국민연금·건강보험은 붙지만 주휴수당은 나오지 않습니다. 이 계산기도 주 13.81~15시간은 고용보험 0원으로 계산합니다.</div>
     </details>
     <details>
       <summary>4대보험 가입 시 소득세는 얼마나 떼나요?</summary>
-      <div class="a">회사는 국세청 간이세액표에 따라 매달 근로소득세를 원천징수하고, 그 10%를 지방소득세로 함께 뗍니다. 부양가족 수와 비과세 금액에 따라 달라지며, 급여가 낮으면 0원인 경우도 많습니다. 이 계산기는 본인 1인·부양가족 없음·표준세액공제 13만 원 기준으로 근로소득공제와 근로소득세액공제를 반영해 추정했습니다. 실제 정산은 다음 해 2월 연말정산에서 이뤄집니다.</div>
+      <div class="a">회사는 국세청 간이세액표에 따라 매달 근로소득세를 원천징수하고, 그 10%를 지방소득세로 함께 뗍니다. 부양가족 수와 비과세 금액에 따라 달라지며, 급여가 낮으면 0원인 경우도 많습니다. 이 계산기는 국세청 <b>2026년 근로소득 간이세액표</b>(소득세법 시행령 별표 2)의 본인 1인·100% 칸을 그대로 찾아 써서, 월 300만 원이면 근로소득세 약 74,350원 + 지방소득세 약 7,430원으로 계산합니다. 부양가족·자녀가 있으면 실제 원천징수세는 이보다 적습니다. 실제 정산은 다음 해 2월 연말정산에서 이뤄집니다.</div>
     </details>
     <details>
       <summary>2026년 4대보험 요율은 얼마인가요?</summary>
@@ -638,8 +638,9 @@ footer a{color:var(--brand-d)}
     <details class="acc">
       <summary><h2>이 페이지가 숫자를 확인한 방법</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
-        <p class="sub" style="margin-top:0">요율·최저임금·세액공제는 공공기관 안내와 법령 원문에서 확인했습니다. 확인일은 2026-12-20입니다.</p>
+        <p class="sub" style="margin-top:0">요율·최저임금·세액공제·간이세액표는 공공기관 안내와 법령 원문에서 확인했습니다. 확인일은 2026-12-21입니다.</p>
         <ul class="src">
+          <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7862" target="_blank" rel="noopener">국세청 — 근로소득 원천징수방법(근로소득 간이세액표)</a> (소득세법 시행령 별표 2, 2026.2.27 개정·2026.3.1 시행)</li>
           <li><a href="https://www.4insure.or.kr/pbiz/ntcn/inscSmlCalcView.do" target="_blank" rel="noopener">4대사회보험 정보연계센터 — 4대보험료 모의계산</a> (2026년 기준: 국민연금 4.75%, 건강보험 7.19%의 50%, 장기요양 13.14%, 고용보험 0.9%)</li>
           <li><a href="https://www.minimumwage.go.kr/" target="_blank" rel="noopener">최저임금위원회</a> (2026년 시간급 10,320원 · 2027년 10,700원)</li>
           <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7871" target="_blank" rel="noopener">국세청 — 근로소득금액(근로소득공제)</a> (구간별 공제율, 한도 2,000만 원)</li>
@@ -695,7 +696,7 @@ footer a{color:var(--brand-d)}
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>4대보험 vs 3.3% 실수령액 비교 계산기 · 2026년 요율 기준 · 최종 업데이트 2026-12-20</p>
+    <p>4대보험 vs 3.3% 실수령액 비교 계산기 · 2026년 요율 기준 · 최종 업데이트 2026-12-21</p>
     <p>이 페이지에는 Google AdSense 등 맞춤형 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
     <p>계산 결과는 참고용 추정치입니다. 실제 급여·세금은 근로계약, 비과세, 부양가족, 신고 결과에 따릅니다.</p>
   </footer>
@@ -730,7 +731,7 @@ footer a{color:var(--brand-d)}
       {
         "@type": "Question",
         "name": "4대보험과 3.3% 중 실수령액이 더 많은 쪽은 어디인가요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "보통은 3.3% 원천징수가 당장 받는 월 실수령액이 더 많습니다. 4대보험은 근로자 부담 9.7174%(2026년)에 근로소득세까지 붙는 반면, 3.3%는 소득세 3%와 지방소득세 0.3%만 떼기 때문입니다. 월 250만 원 기준이면 4대보험 실수령액은 약 221만 3,000원, 3.3%는 241만 7,500원으로 한 달 차이가 20만 원 안팎입니다. 다만 4대보험에는 주휴수당·실업급여·퇴직금·국민연금 적립·건강보험이 함께 붙습니다." }
+        "acceptedAnswer": { "@type": "Answer", "text": "보통은 3.3% 원천징수가 당장 받는 월 실수령액이 더 많습니다. 4대보험은 근로자 부담 9.7174%(2026년)에 근로소득세까지 붙는 반면, 3.3%는 소득세 3%와 지방소득세 0.3%만 떼기 때문입니다. 월 250만 원 기준이면 4대보험 실수령액은 약 221만 8,000원, 3.3%는 241만 7,500원으로 한 달 차이가 20만 원 안팎입니다. 다만 4대보험에는 주휴수당·실업급여·퇴직금·국민연금 적립·건강보험이 함께 붙습니다." }
       },
       {
         "@type": "Question",
@@ -740,12 +741,12 @@ footer a{color:var(--brand-d)}
       {
         "@type": "Question",
         "name": "주 15시간 미만이면 4대보험이 아예 붙지 않나요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "월 60시간(주 13.81시간) 미만이면 국민연금·건강보험 사업장가입 대상이 아니고, 고용보험도 주 15시간 미만이면 원칙적으로 적용 제외입니다. 다만 같은 사업에서 3개월 이상 계속 일하면 고용보험이 적용되고, 산재보험은 근로시간과 관계없이 사업주가 가입합니다. 주 13.81시간 이상 15시간 미만이면 국민연금·건강보험은 붙지만 주휴수당은 나오지 않습니다." }
+        "acceptedAnswer": { "@type": "Answer", "text": "월 60시간(주 13.81시간) 미만이면 국민연금·건강보험 사업장가입 대상이 아니고, 고용보험도 주 15시간 미만이면 원칙적으로 적용 제외입니다. 다만 같은 사업에서 3개월 이상 계속 일하면 고용보험이 적용되고, 산재보험은 근로시간과 관계없이 사업주가 가입합니다. 주 13.81시간 이상 15시간 미만이면 국민연금·건강보험은 붙지만 주휴수당은 나오지 않습니다. 이 계산기도 주 13.81~15시간은 고용보험 0원으로 계산합니다." }
       },
       {
         "@type": "Question",
         "name": "4대보험 가입 시 소득세는 얼마나 떼나요?",
-        "acceptedAnswer": { "@type": "Answer", "text": "회사는 국세청 간이세액표에 따라 매달 근로소득세를 원천징수하고, 그 10%를 지방소득세로 함께 뗍니다. 부양가족 수와 비과세 금액에 따라 달라지며, 급여가 낮으면 0원인 경우도 많습니다. 이 계산기는 본인 1인·부양가족 없음·표준세액공제 13만 원 기준으로 근로소득공제와 근로소득세액공제를 반영해 추정했습니다. 실제 정산은 다음 해 2월 연말정산에서 이뤄집니다." }
+        "acceptedAnswer": { "@type": "Answer", "text": "회사는 국세청 간이세액표에 따라 매달 근로소득세를 원천징수하고, 그 10%를 지방소득세로 함께 뗍니다. 부양가족 수와 비과세 금액에 따라 달라지며, 급여가 낮으면 0원인 경우도 많습니다. 이 계산기는 국세청 2026년 근로소득 간이세액표(소득세법 시행령 별표 2)의 본인 1인·100% 칸을 그대로 찾아 써서, 월 300만 원이면 근로소득세 약 74,350원 + 지방소득세 약 7,430원으로 계산합니다. 부양가족·자녀가 있으면 실제 원천징수세는 이보다 적습니다. 실제 정산은 다음 해 2월 연말정산에서 이뤄집니다." }
       },
       {
         "@type": "Question",
@@ -785,14 +786,16 @@ footer a{color:var(--brand-d)}
   /* ── 기준표: repos/minwon24-guide/juhyu-calculator/calc-core.js 와 같은 값 ── */
   var WEEKS = 4.345;
   var RATES = {
-    '2026': { year: 2026, minWage: 10320, np: 0.0475, hi: 0.03595, ltc: 0.1314, ei: 0.009 },
-    '2027': { year: 2027, minWage: 10700, np: 0.0500, hi: 0.03595, ltc: 0.1390, ei: 0.009 }
+    '2026': { year: 2026, minWage: 10320, np: 0.0475, hi: 0.03595, ltc: 0.1314, ei: 0.009, npMin: 410000, npMax: 6590000 },
+    '2027': { year: 2027, minWage: 10700, np: 0.0500, hi: 0.03595, ltc: 0.1390, ei: 0.009, npMin: 410000, npMax: 6590000 }
   };
   var YEAR_HINT = {
     '2026': '2026년: 국민연금 4.75% · 건강보험 3.595% · 장기요양 13.14% · 고용보험 0.9% = 9.7174%',
     '2027': '2027년: 국민연금 5.0% · 건강보험 3.595% · 장기요양 13.90% · 고용보험 0.9%(인상안 확정 전) = 9.9947%'
   };
-  var INS_WEEK_MIN_HOURS = 60 / WEEKS; /* 13.81시간 */
+  var INS_WEEK_MIN_HOURS = 60 / WEEKS; /* 13.81시간 — 국민연금·건강보험 가입 기준(월 60시간) */
+  var EI_WEEK_MIN_HOURS = 15; /* 고용보험(실업급여): 주 15시간 미만 원칙 제외(같은 사업 3개월 이상 계속근로는 적용) */
+  var NP_RANGE_NOTE = '2026.7~2027.6 기준소득월액 상·하한 41만~659만 원';
 
   var state = { mode: 'month', year: '2026' };
 
@@ -871,56 +874,61 @@ footer a{color:var(--brand-d)}
   });
   holidayOn.addEventListener('change', function () { calcStart(); calcNet(); });
 
-  /* ── 근로소득세(연말정산 구조를 월로 환산한 간이 추정) ── */
-  function laborDeduction(g) {
-    var d;
-    if (g <= 5000000) d = g * 0.70;
-    else if (g <= 15000000) d = 3500000 + (g - 5000000) * 0.40;
-    else if (g <= 45000000) d = 7500000 + (g - 15000000) * 0.15;
-    else if (g <= 100000000) d = 12000000 + (g - 45000000) * 0.05;
-    else d = 14750000 + (g - 100000000) * 0.02;
-    return Math.min(d, 20000000);
+  /* ── 2026년 근로소득 간이세액표 (소득세법 시행령 별표 2, 2026.2.27 개정 · 2026.3.1 시행) ──
+     ‘공제대상가족 1명·100%’ 칸의 월 소득세(원). "월급여(천원):세액(원)" 구간 시작값만 적고
+     구간 안은 직선 보간합니다. 1,060천원 미만은 0원, 10,000천원 초과는 별표 2 끝자락 산식입니다.
+     지방소득세(소득세의 10%, 10원 미만 절사)는 따로 더합니다.
+     2027년 간이세액표는 아직 개정 전이라 2027년 모드는 이 2026년 표를 그대로 씁니다. */
+  var SIMPLE_TAX_TABLE = "1060:1040,1065:1110,1070:1180,1075:1250,1080:1320,1085:1390,1090:1460,1095:1530,1100:1600,1105:1670,1110:1740,1115:1810,1120:1880,1125:1950,1130:2020,1135:2090,1140:2160,1145:2230,1150:2300,1155:2370,1160:2440,1165:2500,1170:2570,1175:2640,1180:2710,1185:2780,1190:2850,1195:2920,1200:2990,1205:3060,1210:3130,1215:3200,1220:3270,1225:3340,1230:3410,1235:3480,1240:3550,1245:3620,1250:3700,1255:3810,1260:3910,1265:4010,1270:4120,1275:4220,1280:4320,1285:4430,1290:4530,1295:4630,1300:4740,1305:4840,1310:4940,1315:5050,1320:5150,1325:5250,1330:5360,1335:5460,1340:5560,1345:5670,1350:5770,1355:5870,1360:5980,1365:6080,1370:6180,1375:6290,1380:6390,1385:6490,1390:6600,1395:6700,1400:6800,1405:6910,1410:7010,1415:7110,1420:7210,1425:7320,1430:7420,1435:7520,1440:7630,1445:7730,1450:7830,1455:7940,1460:8040,1465:8140,1470:8250,1475:8350,1480:8450,1485:8560,1490:8660,1495:8760,1500:8920,1510:9120,1520:9330,1530:9540,1540:9740,1550:9950,1560:10160,1570:10360,1580:10570,1590:10780,1600:10980,1610:11190,1620:11400,1630:11600,1640:11810,1650:12020,1660:12220,1670:12430,1680:12640,1690:12840,1700:13050,1710:13260,1720:13460,1730:13670,1740:13880,1750:14080,1760:14290,1770:14500,1780:14700,1790:14910,1800:15110,1810:15320,1820:15530,1830:15730,1840:15940,1850:16150,1860:16350,1870:16560,1880:16770,1890:16970,1900:17180,1910:17390,1920:17590,1930:17800,1940:18010,1950:18210,1960:18420,1970:18630,1980:18880,1990:19200,2000:19520,2010:19850,2020:20170,2030:20490,2040:20810,2050:21130,2060:21450,2070:21770,2080:22090,2090:22420,2100:22740,2110:23060,2120:23380,2130:23700,2140:24020,2150:24340,2160:24660,2170:24990,2180:25310,2190:25630,2200:25950,2210:26270,2220:26590,2230:26910,2240:27240,2250:27560,2260:27880,2270:28200,2280:28520,2290:28840,2300:29160,2310:29480,2320:29810,2330:30130,2340:30450,2350:30770,2360:31090,2370:31410,2380:31730,2390:32050,2400:32380,2410:32700,2420:33020,2430:33340,2440:33660,2450:33980,2460:34300,2470:34630,2480:34950,2490:35270,2500:35600,2510:35940,2520:36280,2530:36630,2540:36970,2550:37310,2560:37650,2570:38000,2580:38340,2590:38830,2600:39690,2610:40540,2620:41400,2630:42260,2640:43110,2650:43970,2660:44820,2670:45680,2680:46540,2690:47390,2700:48250,2710:49100,2720:49960,2730:50810,2740:51670,2750:52530,2760:53380,2770:54240,2780:55090,2790:55950,2800:56800,2810:57660,2820:58520,2830:59370,2840:60230,2850:61080,2860:61940,2870:62790,2880:63650,2890:64510,2900:65360,2910:66220,2920:67070,2930:67930,2940:68780,2950:69640,2960:70500,2970:71350,2980:72210,2990:73060,3000:74350,3020:76060,3040:77770,3060:79480,3080:81190,3100:82900,3120:84620,3140:86330,3160:88040,3180:89750,3200:91460,3220:93170,3240:95430,3260:97880,3280:100320,3300:102770,3320:105210,3340:107660,3360:110100,3380:112550,3400:114990,3420:117440,3440:119880,3460:122330,3480:124770,3500:127220,3520:129660,3540:132110,3560:134550,3580:137000,3600:139440,3620:141890,3640:144330,3660:146780,3680:149220,3700:151670,3720:154110,3740:156560,3760:163920,3780:166590,3800:169260,3820:171930,3840:174600,3860:177270,3880:179940,3900:182610,3920:185280,3940:187950,3960:190620,3980:193290,4000:195960,4020:198630,4040:201300,4060:203970,4080:206640,4100:209310,4120:211980,4140:214650,4160:217320,4180:219990,4200:222660,4220:225330,4240:228000,4260:230670,4280:233340,4300:236010,4320:238680,4340:241350,4360:244020,4380:246690,4400:249360,4420:252030,4440:254700,4460:257370,4480:260040,4500:262840,4520:265650,4540:268450,4560:271260,4580:276560,4600:279370,4620:282170,4640:284980,4660:287780,4680:290590,4700:293390,4720:296200,4740:299000,4760:301810,4780:304610,4800:307420,4820:310220,4840:313030,4860:315830,4880:318640,4900:321440,4920:324250,4940:327050,4960:329860,4980:332660,5000:335470,5020:338270,5040:341080,5060:343880,5080:346690,5100:349490,5120:352300,5140:355100,5160:357910,5180:360710,5200:363520,5220:366320,5240:369130,5260:371930,5280:374740,5300:377540,5320:380350,5340:383150,5360:385960,5380:388760,5400:391570,5420:394370,5440:397180,5460:399980,5480:402790,5500:405590,5520:408400,5540:411200,5560:414010,5580:416810,5600:419620,5620:422420,5640:425230,5660:428030,5680:430840,5700:433640,5720:436450,5740:439250,5760:442060,5780:444860,5800:447670,5820:450470,5840:470380,5860:475720,5880:478690,5900:483220,5920:487760,5940:492300,5960:496830,5980:501370,6000:505900,6020:510440,6040:514980,6060:519510,6080:524050,6100:528580,6120:533120,6140:537660,6160:542190,6180:546730,6200:551260,6220:555800,6240:560340,6260:564870,6280:569410,6300:573940,6320:578480,6340:583020,6360:587550,6380:592090,6400:596620,6420:601160,6440:605700,6460:610230,6480:614770,6500:619300,6520:623840,6540:628380,6560:632910,6580:637450,6600:641980,6620:646520,6640:651060,6660:655590,6680:660130,6700:664660,6720:669200,6740:673740,6760:678270,6780:682810,6800:687340,6820:691880,6840:696420,6860:700950,6880:705490,6900:710020,6920:714560,6940:719100,6960:723630,6980:728170,7000:732700,7020:737240,7040:741780,7060:746310,7080:750850,7100:755380,7120:759920,7140:764460,7160:768990,7180:773530,7200:778060,7220:782600,7240:787140,7260:791670,7280:796210,7300:800740,7320:805280,7340:809820,7360:814350,7380:818890,7400:823420,7420:827960,7440:832500,7460:837030,7480:841570,7500:846100,7520:850640,7540:855180,7560:859710,7580:864250,7600:868780,7620:873320,7640:877860,7660:882390,7680:886930,7700:891460,7720:896000,7740:900540,7760:905070,7780:909610,7800:914140,7820:918680,7840:923220,7860:927750,7880:932290,7900:936820,7920:941360,7940:945900,7960:950430,7980:954970,8000:959500,8020:964040,8040:968580,8060:973110,8080:977650,8100:982180,8120:986720,8140:991260,8160:995790,8180:1000330,8200:1004860,8220:1009400,8240:1013940,8260:1018470,8280:1023010,8300:1027540,8320:1032080,8340:1036740,8360:1041420,8380:1046100,8400:1050780,8420:1055460,8440:1060140,8460:1064820,8480:1069500,8500:1074180,8520:1078860,8540:1083540,8560:1088220,8580:1092900,8600:1097580,8620:1102260,8640:1106940,8660:1111620,8680:1116300,8700:1120980,8720:1125660,8740:1130340,8760:1135020,8780:1139700,8800:1144380,8820:1149060,8840:1153740,8860:1158420,8880:1163100,8900:1167780,8920:1172460,8940:1177140,8960:1181820,8980:1186500,9000:1191180,9020:1195860,9040:1200540,9060:1205220,9080:1209900,9100:1214580,9120:1219260,9140:1223940,9160:1228620,9180:1233300,9200:1237980,9220:1244640,9240:1251470,9260:1258290,9280:1265120,9300:1271940,9320:1278770,9340:1285590,9360:1292420,9380:1299240,9400:1306070,9420:1312890,9440:1319720,9460:1326540,9480:1333370,9500:1340190,9520:1347020,9540:1353840,9560:1360670,9580:1367490,9600:1374320,9620:1381140,9640:1387970,9660:1394790,9680:1401620,9700:1408440,9720:1415270,9740:1422090,9760:1428920,9780:1435740,9800:1442570,9820:1449390,9840:1456220,9860:1463040,9880:1469870,9900:1476690,9920:1483520,9940:1490340,9960:1497170,9980:1503990,10000:1507400";
+  var SIMPLE_TAX = (function () {
+    var xs = [], ys = [];
+    SIMPLE_TAX_TABLE.split(',').forEach(function (p) {
+      var a = p.split(':');
+      xs.push(Number(a[0]) * 1000);
+      ys.push(Number(a[1]));
+    });
+    return { xs: xs, ys: ys };
+  })();
+  function simpleIncomeTax(monthly) {
+    if (!(monthly > 0)) return 0;
+    var xs = SIMPLE_TAX.xs, ys = SIMPLE_TAX.ys, last = xs.length - 1;
+    if (monthly < xs[0]) return 0;
+    if (monthly > 10000000) {
+      var base = 1507400, x = monthly - 10000000;
+      if (monthly <= 14000000) return Math.round(base + x * 0.98 * 0.35 + 25000);
+      if (monthly <= 28000000) return Math.round(base + 1397000 + (monthly - 14000000) * 0.98 * 0.38);
+      if (monthly <= 30000000) return Math.round(base + 6610600 + (monthly - 28000000) * 0.98 * 0.40);
+      if (monthly <= 45000000) return Math.round(base + 7394600 + (monthly - 30000000) * 0.40);
+      if (monthly <= 87000000) return Math.round(base + 13394600 + (monthly - 45000000) * 0.42);
+      return Math.round(base + 31034600 + (monthly - 87000000) * 0.45);
+    }
+    if (monthly >= xs[last]) return ys[last];
+    var lo = 0, hi = last;
+    while (hi - lo > 1) {
+      var mid = (lo + hi) >> 1;
+      if (xs[mid] <= monthly) lo = mid; else hi = mid;
+    }
+    var t = (monthly - xs[lo]) / (xs[hi] - xs[lo]);
+    return Math.round((ys[lo] + (ys[hi] - ys[lo]) * t) / 10) * 10;
   }
-  function brackets(t) {
-    if (t <= 0) return { tax: 0, rate: 0 };
-    if (t <= 14000000) return { tax: t * 0.06, rate: 6 };
-    if (t <= 50000000) return { tax: t * 0.15 - 1260000, rate: 15 };
-    if (t <= 88000000) return { tax: t * 0.24 - 5760000, rate: 24 };
-    if (t <= 150000000) return { tax: t * 0.35 - 15440000, rate: 35 };
-    if (t <= 300000000) return { tax: t * 0.38 - 19940000, rate: 38 };
-    if (t <= 500000000) return { tax: t * 0.40 - 25940000, rate: 40 };
-    if (t <= 1000000000) return { tax: t * 0.42 - 35940000, rate: 42 };
-    return { tax: t * 0.45 - 65940000, rate: 45 };
-  }
-  function wageTaxCredit(san, grossAnnual) {
-    var raw = san <= 1300000 ? san * 0.55 : 715000 + (san - 1300000) * 0.30;
-    var cap;
-    if (grossAnnual <= 33000000) cap = 740000;
-    else if (grossAnnual <= 70000000) cap = Math.max(660000, 740000 - (grossAnnual - 33000000) * 0.008);
-    else if (grossAnnual <= 120000000) cap = Math.max(500000, 660000 - (grossAnnual - 70000000) * 0.5);
-    else cap = Math.max(200000, 500000 - (grossAnnual - 120000000) * 0.5);
-    return Math.min(raw, cap);
-  }
-  function incomeTaxMonthly(grossMonth, npMonth) {
-    var annual = grossMonth * 12;
-    if (annual <= 0) return { monthly: 0, decidedAnnual: 0 };
-    var earned = annual - laborDeduction(annual);
-    var pensionDed = npMonth * 12;
-    var basicDed = 1500000;
-    var taxable = Math.max(0, earned - pensionDed - basicDed);
-    var b = brackets(taxable);
-    var credit = wageTaxCredit(b.tax, annual);
-    var decided = Math.max(0, b.tax - credit - 130000); /* 표준세액공제 13만 원 */
-    var total = decided * 1.1; /* 지방소득세 10% */
-    return { monthly: Math.round(total / 12), decidedAnnual: decided };
+  function incomeTaxMonthly(grossMonth) {
+    var income = simpleIncomeTax(grossMonth);
+    var local = Math.floor(income * 0.1 / 10) * 10; /* 지방소득세 10%, 10원 미만 절사 */
+    return { monthly: income + local, income: income, local: local };
   }
 
   function calcNet() {
     var rate = RATES[state.year];
-    var gross = 0, week = 0, holidayHours = 0, weeklyPay = 0, insApplied = true, holidaySkipped = false;
+    var gross = 0, week = 0, holidayHours = 0, weeklyPay = 0, holidaySkipped = false;
+    var insApplied = true, eiApplied = true, monthShort = false;
+    var minMonthWage = Math.round(rate.minWage * 60); /* 최저임금 기준 월 60시간분 */
 
     if (state.mode === 'month') {
       gross = Math.round(readNum(monthPay, 0));
+      /* 월 급여만으로는 근무시간을 알 수 없어, 최저임금 기준 월 60시간분 미만은 4대보험 미적용으로 본다 */
+      insApplied = gross >= minMonthWage;
+      eiApplied = insApplied;
+      monthShort = gross > 0 && !insApplied;
     } else {
       var hourly = readNum(hourWage, 0);
       week = Math.max(0, readNum(hourWeek, 0));
@@ -934,72 +942,108 @@ footer a{color:var(--brand-d)}
       weeklyPay = baseWeek + holidayWeek;
       gross = Math.round(weeklyPay * WEEKS);
       insApplied = week >= INS_WEEK_MIN_HOURS;
+      eiApplied = week >= EI_WEEK_MIN_HOURS;
     }
+    var grossOk = gross > 0;
+    if (!grossOk) { insApplied = false; eiApplied = false; }
 
     /* 4대보험 (근로자 부담) */
-    var np = 0, hi = 0, ltc = 0, ei = 0, insTotal = 0;
-    if (insApplied && gross > 0) {
-      np = Math.round(gross * rate.np);
+    var np = 0, hi = 0, ltc = 0, ei = 0, insTotal = 0, npClamp = '';
+    if (insApplied && grossOk) {
+      var npBase = Math.min(Math.max(gross, rate.npMin), rate.npMax); /* 국민연금 기준소득월액 상·하한 */
+      if (gross > rate.npMax) npClamp = 'max';
+      else if (gross < rate.npMin) npClamp = 'min';
+      np = Math.round(npBase * rate.np);
       hi = Math.round(gross * rate.hi);
       ltc = Math.round(gross * rate.hi * rate.ltc);
-      ei = Math.round(gross * rate.ei);
+      ei = eiApplied ? Math.round(gross * rate.ei) : 0;
       insTotal = np + hi + ltc + ei;
     }
-    var tax = insApplied ? incomeTaxMonthly(gross, np) : { monthly: 0, decidedAnnual: 0 };
+    var tax = insApplied ? incomeTaxMonthly(gross) : { monthly: 0, income: 0, local: 0 };
     var netIns = Math.max(0, gross - insTotal - tax.monthly);
     var d33 = Math.round(gross * 0.033);
     var net33 = gross - d33;
+    var compare = insApplied && grossOk;
     var diff = net33 - netIns;
     var annualDiff = diff * 12;
+    var NONE = '—';
+    function minus(v) { return v > 0 ? '−' + won(v) + '원' : '0원'; }
 
     /* 결과 영수증 */
     $('badgeMode').textContent = state.mode === 'month' ? '월 세전 급여' : '시급 × 주 ' + (Math.round(week * 100) / 100) + '시간';
     $('badgeYear').textContent = rate.year + '년 요율';
-    $('badgeIns').textContent = insApplied ? '4대보험 가입 기준' : '4대보험 미적용(참고)';
-    $('netInsLabel').textContent = insApplied ? '월 예상 실수령액 · 4대보험 가입' : '월 예상 수령액 · 4대보험 가입 제외';
-    $('netIns').textContent = won(netIns);
-    $('netInsSub').innerHTML = insApplied
-      ? '세전 ' + won(gross) + '원 − 4대보험 ' + won(insTotal) + '원 − 세금 ' + won(tax.monthly) + '원'
-      : '세전 ' + won(gross) + '원 − 4대보험 0원(월 60시간 미만)';
+    $('badgeIns').textContent = !grossOk ? '금액 입력 대기'
+      : !insApplied ? '4대보험 미적용(참고)'
+      : eiApplied ? '4대보험 가입 기준' : '4대보험 가입 · 고용보험 제외';
+    $('netInsLabel').textContent = !grossOk ? '월 예상 실수령액'
+      : !insApplied ? '월 예상 수령액 · 4대보험 가입 제외'
+      : eiApplied ? '월 예상 실수령액 · 4대보험 가입' : '월 예상 실수령액 · 4대보험 가입(고용보험 제외)';
+    $('netIns').textContent = won(grossOk ? netIns : 0);
+    if (!grossOk) $('netInsSub').innerHTML = '세전 급여를 입력하면 4대보험·세금을 계산합니다.';
+    else if (insApplied) $('netInsSub').innerHTML = '세전 ' + won(gross) + '원 − 4대보험 ' + won(insTotal) + '원 − 세금 ' + won(tax.monthly) + '원';
+    else $('netInsSub').innerHTML = '세전 ' + won(gross) + '원 − 4대보험 0원(가입 대상 아님)';
     $('net33').textContent = won(net33) + '원';
     $('insTotalOut').textContent = won(insTotal) + '원';
-    var diffTxt = (diff >= 0 ? '+' : '−') + won(Math.abs(diff)) + '원';
-    $('diffMonth').textContent = diffTxt;
-    $('diffMonth').className = 'v ' + (diff >= 0 ? 'good' : 'bad');
-    $('diffYear').textContent = (annualDiff >= 0 ? '+' : '−') + won(Math.abs(annualDiff)) + '원';
-    $('diffYear').className = 'v ' + (annualDiff >= 0 ? 'good' : 'bad');
-    $('payOut').className = 'receipt' + (gross > 0 ? '' : ' zero');
+    $('diffMonth').textContent = compare ? ((diff >= 0 ? '+' : '−') + won(Math.abs(diff)) + '원') : NONE;
+    $('diffMonth').className = 'v' + (compare ? ' ' + (diff >= 0 ? 'good' : 'bad') : '');
+    $('diffYear').textContent = compare ? ((annualDiff >= 0 ? '+' : '−') + won(Math.abs(annualDiff)) + '원') : NONE;
+    $('diffYear').className = 'v' + (compare ? ' ' + (annualDiff >= 0 ? 'good' : 'bad') : '');
+    $('payOut').className = 'receipt' + (grossOk ? '' : ' zero');
 
     /* 비교 카드 */
     $('cInsGross').textContent = won(gross) + '원';
-    $('cInsNp').textContent = '−' + won(np) + '원';
-    $('cInsHi').textContent = '−' + won(hi) + '원';
-    $('cInsLtc').textContent = '−' + won(ltc) + '원';
-    $('cInsEi').textContent = '−' + won(ei) + '원';
-    $('cInsTax').textContent = '−' + won(tax.monthly) + '원';
+    $('cInsNp').textContent = minus(np);
+    $('cInsHi').textContent = minus(hi);
+    $('cInsLtc').textContent = minus(ltc);
+    $('cInsEi').textContent = minus(ei);
+    $('cInsTax').textContent = minus(tax.monthly);
     $('cInsNet').textContent = won(netIns) + '원';
-    $('cInsNote').textContent = insApplied
-      ? '간이세액은 본인 1인·부양가족 없음·표준세액공제 기준 추정입니다.'
-      : '월 60시간(주 13.81시간) 미만이라 4대보험 가입 제외로 계산했습니다.';
+    var insNote;
+    if (!grossOk) insNote = '금액을 입력하면 4대보험과 세금을 계산합니다.';
+    else if (!insApplied) {
+      insNote = state.mode === 'month'
+        ? '월 급여가 최저임금 기준 월 60시간분(' + won(minMonthWage) + '원) 미만이라 4대보험 가입 제외로 계산했습니다.'
+        : '월 60시간(주 13.81시간) 미만이라 4대보험 가입 제외로 계산했습니다.';
+    } else {
+      insNote = '근로소득세는 ' + rate.year + '년 간이세액표(본인 1인·부양가족 없음·100%) 기준 추정입니다.';
+      if (!eiApplied) insNote += ' 고용보험은 주 15시간 미만이라 원칙 제외(3개월 이상 계속근로 시 적용)로 계산했습니다.';
+      if (rate.year === 2027) insNote += ' 2027년 간이세액표는 2026년 표 기준 추정입니다.';
+    }
+    $('cInsNote').textContent = insNote;
     $('c33Gross').textContent = won(gross) + '원';
-    $('c33Tax').textContent = '−' + won(Math.round(gross * 0.03)) + '원';
-    $('c33Local').textContent = '−' + won(Math.round(gross * 0.003)) + '원';
-    $('c33Refund').textContent = gross > 0 ? '5월 정산 대상' : '—';
+    $('c33Tax').textContent = minus(Math.round(gross * 0.03));
+    $('c33Local').textContent = minus(Math.round(gross * 0.003));
+    $('c33Refund').textContent = gross > 0 ? '5월 정산 대상' : NONE;
     $('c33Net').textContent = won(net33) + '원';
 
     /* 판정 */
-    $('verdictT').textContent = diff >= 0
-      ? '당장 받는 실수령액은 3.3%가 더 많습니다'
-      : '이 급여 구간에서는 4대보험 쪽이 더 많습니다';
-    $('verdictV').textContent = '월 ' + (diff >= 0 ? '+' : '−') + won(Math.abs(diff)) + '원';
+    if (!grossOk) {
+      $('verdictT').textContent = '금액을 입력하면 4대보험·3.3% 차이를 비교합니다';
+      $('verdictV').textContent = NONE;
+    } else if (!insApplied) {
+      $('verdictT').textContent = '4대보험 가입 대상이 아니어서 두 방식을 비교하지 않습니다';
+      $('verdictV').textContent = '4대보험 공제 0원';
+    } else if (diff === 0) {
+      $('verdictT').textContent = '두 방식의 월 실수령액이 같습니다';
+      $('verdictV').textContent = '차이 0원';
+    } else {
+      $('verdictT').textContent = diff > 0 ? '당장 받는 실수령액은 3.3%가 더 많습니다' : '이 급여 구간에서는 4대보험 쪽이 더 많습니다';
+      $('verdictV').textContent = '월 ' + (diff > 0 ? '+' : '−') + won(Math.abs(diff)) + '원';
+    }
 
     /* 경고/안내 */
     var warn = [];
-    if (gross <= 0) {
+    if (!grossOk) {
       warn.push('<b>금액을 입력하세요.</b> 월 세전 급여 또는 시급·주당 근무시간을 넣으면 바로 계산됩니다.');
+    }
+    if (monthShort) {
+      warn.push('<b>4대보험 가입 제외(추정)</b> — 월 급여 ' + won(gross) + '원은 최저임금(' + won(rate.minWage) + '원) 기준 월 60시간분 ' + won(minMonthWage) + '원 미만입니다. 시급이 최저임금보다 높고 주 13.81시간(월 60시간) 이상 일한다면 시급 모드로 확인하세요.');
     }
     if (state.mode === 'hourly' && week > 0 && week < INS_WEEK_MIN_HOURS) {
       warn.push('<b>4대보험 가입 제외</b> — 주 ' + (Math.round(week * 100) / 100) + '시간은 월 60시간(주 13.81시간) 미만이라 국민연금·건강보험·고용보험 가입 대상이 아닙니다. 이 경우 실제 선택은 3.3% 원천징수이거나 아무 공제가 없는 경우입니다.');
+    }
+    if (state.mode === 'hourly' && week >= INS_WEEK_MIN_HOURS && week < EI_WEEK_MIN_HOURS) {
+      warn.push('<b>고용보험 제외</b> — 주 ' + (Math.round(week * 100) / 100) + '시간은 주 15시간 미만이라 고용보험(0.9%)은 원칙적으로 적용 제외입니다. 국민연금·건강보험·장기요양은 월 60시간 이상이라 가입 대상으로 계산했습니다. 같은 사업에서 3개월 이상 계속 근로하면 고용보험이 적용됩니다(2023.6.27 신설).');
     }
     if (holidaySkipped) {
       warn.push('<b>주휴수당 없음</b> — 주 ' + (Math.round(week * 100) / 100) + '시간은 15시간 미만이라 주휴수당이 발생하지 않습니다.');
@@ -1010,11 +1054,17 @@ footer a{color:var(--brand-d)}
     if (state.mode === 'hourly' && week > 0 && week >= 15 && holidayOn.checked === false) {
       warn.push('주휴수당을 제외했습니다. 주 15시간 이상 개근했다면 주휴수당을 포함하는 편이 실제 급여에 가깝습니다.');
     }
-    if (state.year === '2027') {
-      warn.push('2027년 요율은 국민연금 5.0%·장기요양 13.90% 확정값에 고용보험 0.9%(인상안 1.0% 확정 전)를 적용했습니다.');
+    if (npClamp === 'max') {
+      warn.push('<b>국민연금 상한 적용</b> — 기준소득월액 상한 ' + won(rate.npMax) + '원을 넘어 국민연금은 상한 기준 ' + won(np) + '원(' + (rate.np * 100).toFixed(2) + '%)만 뗍니다.');
     }
-    if (insApplied && gross > 0 && tax.monthly === 0) {
-      warn.push('<b>소득세 0원 구간</b> — 이 급여 수준은 근로소득공제·세액공제로 근로소득세가 0원으로 추정됩니다. 실제로도 급여가 낮으면 간이세액이 0원인 경우가 많습니다.');
+    if (npClamp === 'min') {
+      warn.push('<b>국민연금 하한 적용</b> — 기준소득월액 하한 ' + won(rate.npMin) + '원 기준으로 ' + won(np) + '원을 계산했습니다.');
+    }
+    if (state.year === '2027') {
+      warn.push('2027년 요율은 국민연금 5.0%·장기요양 13.90% 확정값에 고용보험 0.9%(인상안 1.0% 확정 전)를 적용했습니다. 2027년 간이세액표는 아직 개정 전이라 2026년 표로 추정합니다.');
+    }
+    if (insApplied && grossOk && tax.monthly === 0) {
+      warn.push('<b>소득세 0원 구간</b> — 이 급여 수준은 2026년 간이세액표(1인 기준)상 근로소득세가 0원입니다. 실제로도 급여가 낮으면 간이세액이 0원인 경우가 많습니다.');
     }
     $('payWarn').innerHTML = warn.join('<br>');
   }
