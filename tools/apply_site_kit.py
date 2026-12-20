@@ -36,6 +36,7 @@ BRAND_ARIA = {"ko": "bykosh.com 홈", "en": "bykosh.com home", "ja": "bykosh.com
 # 연관 카드 문구: 키 → (태그, 제목, 한 줄 설명, 링크)
 CARDS = {
     "calc": ("급여", "알바 급여·주휴수당 계산기", "요일별 교대·결근·3.3%와 4대보험 실수령액까지", "/juhyu-calculator/"),
+    "netpay": ("급여 비교", "4대보험 vs 3.3% 실수령액", "같은 월급, 4대보험과 3.3% 한 달 차이와 유리한 조건", "/net-pay-calculator/"),
     "roi": ("생활도구", "라이프 ROI 계산기", "실질 시급·자취 정산·시간과 돈 비교", "/life-roi/"),
     "refund": ("세금 환급", "월세·3.3% 환급 계산기", "월세 세액공제 17%와 5월 종소세 환급", "/refund-calculator/"),
     "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
@@ -385,6 +386,13 @@ def apply_docs():
 
 
 def apply_tools():
+    # 4대보험 vs 3.3% 실수령액 비교 계산기 — 시트 CTA 는 결과 직후·하단에 있고, 하단 카드로 다른 계산기를 잇는다
+    path = "net-pay-calculator/index.html"
+    html = ensure_css(read(path), path)
+    html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
+    html = place_rel(html, rel(["calc", "refund", "roi", "sheet"], medium="netpay"))
+    commit(path, html)
+
     # 라이프 ROI: 본문(계산기 아래)에 실상품 CTA가 이미 있고, 하단 순환 카드는 페이지 끝에 다시 깐다
     path = "life-roi/index.html"
     html = ensure_css(read(path), path)
@@ -535,7 +543,7 @@ def apply_games():
 
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
-    "juhyu-calculator/index.html", "refund-calculator/index.html", "ai-office/index.html", "welfare/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "ai-office/index.html", "welfare/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
     "guides/minwon24-night-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
