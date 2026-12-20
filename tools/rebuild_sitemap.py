@@ -36,6 +36,12 @@ LASTMOD_BY_PATH = {
     "/guides/": "2026-12-19",
     "/guides/minwon24-night-guide.html": "2026-12-19",
     # 2026-12-21: /welfare-calculator/ 신설 + /severance-calculator/ 신설 + /welfare/·/net-pay-calculator/·/juhyu-calculator/·/refund-calculator/ 연결 + 허브 카드·푸터
+    # 2026-12-21 (자율 가동 2차): 미색인 시군 5곳 본문 보강(#route·#p24·FAQ)
+    "/uiwang/": "2026-12-21",
+    "/gwacheon/": "2026-12-21",
+    "/guri/": "2026-12-21",
+    "/nonsan/": "2026-12-21",
+    "/yesan/": "2026-12-21",
     "/welfare-calculator/": "2026-12-21",
     "/severance-calculator/": "2026-12-21",
     "/welfare/": "2026-12-21",
