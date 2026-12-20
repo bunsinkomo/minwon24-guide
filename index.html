@@ -572,7 +572,12 @@
     text-decoration: none;
   }
   .prod-prev:hover { border-color: #b9d4e4; background: #f4f9fc; }
-  .prod-go { flex: 0 0 auto; color: var(--brand); font-size: 12px; font-weight: 700; text-decoration: none; }
+  /* 상품 카드 안 보조 링크 묶음(미리보기·크몽 병렬 CTA, 2026-12-20): 좁은 화면에서 줄바꿈, 터치 타깃 44px */
+  .prod-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .prod-links .prod-prev { min-height: 44px; margin-top: 0; }
+  .prod-prev--kmong { border-color: #e6d3a8; background: #fffaf0; color: #7c4a03; }
+  .prod-prev--kmong:hover { border-color: #d8be86; background: #fff3d9; }
+  .prod-go { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; color: var(--brand); font-size: 12px; font-weight: 700; text-decoration: none; }
   .shop-note { margin: 8px 2px 0; color: var(--muted); font-size: 11.5px; }
 
   /* 접히는 소개·FAQ */
@@ -976,7 +981,7 @@
     <section class="section" id="shop" aria-labelledby="shop-title">
       <div class="head-row">
         <h2 id="shop-title">디지털 템플릿 4종</h2>
-        <p>bykosh가 만든 4종 · 콕콕콕에서 판매 중</p>
+        <p>bykosh가 만든 4종 · 콕콕콕에서 판매 중, 일부는 크몽에서도</p>
       </div>
       <div class="shop">
         <a class="prod" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored">
@@ -992,18 +997,24 @@
           <span class="prod-main">
             <a class="prod-hit" href="/ai-office/"><strong>AI 오피스 구축 키트</strong></a>
             <small>전자책 75쪽 + 프롬프트 10종 + 웹 채팅방 HTML · bykosh</small>
-            <a class="prod-prev" href="/preview/ai-office-10p.pdf" target="_blank" rel="noopener">10쪽 미리보기 PDF</a>
+            <span class="prod-links">
+              <a class="prod-prev" href="/preview/ai-office-10p.pdf" target="_blank" rel="noopener">10쪽 미리보기 PDF</a>
+              <a class="prod-prev prod-prev--kmong" href="https://kmong.com/gig/906009?utm_source=bykosh&amp;utm_medium=hub" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline">크몽 22,000원 ↗</a>
+            </span>
           </span>
           <a class="prod-go" href="https://www.latpeed.com/products/XE8V0?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored">구매 ↗</a>
         </div>
-        <a class="prod" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored">
+        <div class="prod">
           <span class="prod-badge">노션</span>
           <span class="prod-main">
-            <strong>2027 뉴질랜드 워홀 노션 템플릿</strong>
+            <a class="prod-hit" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored"><strong>2027 뉴질랜드 워홀 노션 템플릿</strong></a>
             <small>출국 준비부터 IRD 환급까지 노션 데이터베이스 7종 · bykosh</small>
+            <span class="prod-links">
+              <a class="prod-prev prod-prev--kmong" href="https://kmong.com/gig/905795?utm_source=bykosh&amp;utm_medium=hub" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline">노션 세팅 맞춤 대행 · 15,000원~ (크몽) ↗</a>
+            </span>
           </span>
-          <span class="prod-go">보기 ↗</span>
-        </a>
+          <a class="prod-go" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored">보기 ↗</a>
+        </div>
         <a class="prod" href="https://www.latpeed.com/products/xFKOC?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline">
           <span class="prod-badge">복지</span>
           <span class="prod-main">
