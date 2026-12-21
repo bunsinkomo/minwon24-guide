@@ -42,6 +42,7 @@ CARDS = {
     "severance": ("퇴직 정산", "퇴직금·미사용 연차수당 계산기", "평균임금·퇴직소득세와 미사용 연차수당 한 화면", "/severance-calculator/"),
     "unemployment": ("퇴직·실업", "실업급여(구직급여) 계산기", "상한·하한과 소정급여일수 120~270일, 총 예상 수급액", "/unemployment-calculator/"),
     "yeartax": ("연말정산", "연말정산 환급금 계산기", "2026년 귀속 예상 환급액·추가 납부와 공제 한도 진단", "/year-end-tax-calculator/"),
+    "health": ("퇴직·건강보험", "2027 건강보험료 비교 계산기", "피부양자 탈락 판정·지역가입자·임의계속가입 36개월 손익", "/health-insurance-calculator/"),
     "roi": ("생활도구", "라이프 ROI 계산기", "실질 시급·자취 정산·시간과 돈 비교", "/life-roi/"),
     "refund": ("세금 환급", "월세·3.3% 환급 계산기", "월세 세액공제 17%와 5월 종소세 환급", "/refund-calculator/"),
     "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
@@ -362,7 +363,7 @@ def apply_welfare_calculator():
     path = "welfare-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["welfare", "netpay", "calc", "yeartax"], medium="welfare_calc"))
+    html = place_rel(html, rel(["welfare", "netpay", "health", "calc", "yeartax"], medium="welfare_calc"))
     commit(path, html)
 
 
@@ -370,11 +371,12 @@ def apply_severance_calculator():
     """퇴직금·미사용 연차수당 계산기(/severance-calculator/): 공통 슬림 네비 + 연관 카드.
     2026-12-21 신설 — 연관 카드 4장은 /net-pay-calculator/, /juhyu-calculator/, /refund-calculator/, 래피드 mdcw2.
     2026-12-21 클린 모드(P0-2): 마지막 유료 시트 카드를 무료 가이드로 교체(--paid 로 복원).
+    2026-12-22: 퇴직 후 건강보험료 계산기(/health-insurance-calculator/) 카드를 2번째로 연결.
     """
     path = "severance-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["netpay", "calc", "refund", "guides" if CLEAN else "sheet"], medium="severance_calc"))
+    html = place_rel(html, rel(["netpay", "health", "calc", "refund", "guides" if CLEAN else "sheet"], medium="severance_calc"))
     commit(path, html)
 
 
@@ -383,11 +385,12 @@ def apply_unemployment_calculator():
     2026-12-21 신설 — 연관 카드 4장은 /severance-calculator/, /net-pay-calculator/, /juhyu-calculator/, 래피드 mdcw2.
     2026-12-21: 코비 P2 제안 — 연말정산 계산기(/year-end-tax-calculator/) 무료 동선 1장 추가(5장).
     2026-12-21 클린 모드(P0-2): 유료 시트 카드를 무료 가이드로 교체(--paid 로 복원).
+    2026-12-22: 퇴직 후 건강보험료 계산기(/health-insurance-calculator/) 카드를 2번째로 연결(6장).
     """
     path = "unemployment-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["severance", "netpay", "calc", "yeartax", "guides" if CLEAN else "sheet"], medium="unemployment_calc"))
+    html = place_rel(html, rel(["severance", "health", "netpay", "calc", "yeartax", "guides" if CLEAN else "sheet"], medium="unemployment_calc"))
     commit(path, html)
 
 
@@ -401,6 +404,19 @@ def apply_year_end_tax_calculator():
     html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
     if REL_START not in html:
         html = place_rel(html, rel(["yeartax", "refund", "netpay", "severance"], medium="year_end_tax"))
+    commit(path, html)
+
+
+def apply_health_insurance_calculator():
+    """건강보험료 피부양자·지역가입자·임의계속가입 비교 계산기(/health-insurance-calculator/): 공통 슬림 네비 + 연관 카드.
+    2026-12-22 신설 — 코랩 완제품. 이 페이지의 BK-REL 은 내부 계산기 4장(net-pay·severance·unemployment·yeartax)이라
+    페이지 자체 카드를 그대로 두고(BK-REL 이 없을 때만 기본 카드로 채운다), 공통 슬림 네비만 최신 메뉴로 맞춘다.
+    """
+    path = "health-insurance-calculator/index.html"
+    html = ensure_css(read(path), path)
+    html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
+    if REL_START not in html:
+        html = place_rel(html, rel(["netpay", "severance", "unemployment", "yeartax", "health"], medium="health_calc"))
     commit(path, html)
 
 
@@ -481,7 +497,7 @@ def apply_tools():
     path = "net-pay-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["calc", "refund", "roi", "juhyu-guide" if CLEAN else "sheet"], medium="netpay"))
+    html = place_rel(html, rel(["calc", "refund", "health", "roi", "juhyu-guide" if CLEAN else "sheet"], medium="netpay"))
     commit(path, html)
 
     # 라이프 ROI: 본문(계산기 아래)에 실상품 CTA가 이미 있고, 하단 순환 카드는 페이지 끝에 다시 깐다
@@ -637,7 +653,7 @@ def apply_games():
 
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
-    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "health-insurance-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
     "guides/minwon24-night-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
@@ -762,6 +778,7 @@ def main():
     apply_severance_calculator()
     apply_unemployment_calculator()
     apply_year_end_tax_calculator()
+    apply_health_insurance_calculator()
     apply_guides()
     apply_docs()
     apply_tools()

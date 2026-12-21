@@ -56,13 +56,15 @@ LASTMOD_BY_PATH = {
     "/seosan/": "2026-12-21",
     "/boryeong/": "2026-12-21",
     "/seocheon/": "2026-12-21",
-    "/welfare-calculator/": "2026-12-21",
-    "/severance-calculator/": "2026-12-21",
-    "/unemployment-calculator/": "2026-12-21",
-    "/year-end-tax-calculator/": "2026-12-21",
+    # 2026-12-22: /health-insurance-calculator/ 신설 + 허브 카드·연관 카드·본문 상호 링크 동기화
+    "/welfare-calculator/": "2026-12-22",
+    "/severance-calculator/": "2026-12-22",
+    "/unemployment-calculator/": "2026-12-22",
+    "/year-end-tax-calculator/": "2026-12-22",
+    "/net-pay-calculator/": "2026-12-22",
+    "/health-insurance-calculator/": "2026-12-22",
     "/welfare/": "2026-12-21",
-    "/net-pay-calculator/": "2026-12-21",
-    "/": "2026-12-21",
+    "/": "2026-12-22",
 }
 
 CITIES = [
@@ -95,6 +97,7 @@ PAGES = (
        ("/severance-calculator/", "0.8", "weekly"),
        ("/unemployment-calculator/", "0.8", "weekly"),
        ("/year-end-tax-calculator/", "0.8", "weekly"),
+       ("/health-insurance-calculator/", "0.8", "weekly"),
        ("/guides/", "0.8", "weekly"),
        ("/guides/juhyu-guide.html", "0.8", "monthly"),
        ("/guides/minwon24-night-guide.html", "0.8", "monthly"),
