@@ -5,8 +5,12 @@
 페이지별 CSS는 그대로 두고 assets/site-kit.css 한 장만 링크해 .bk-* 규격으로 맞춘다.
 
   python3 tools/apply_site_kit.py            # 적용 (클린 모드 기본)
-  python3 tools/apply_site_kit.py --paid     # 승인 후 유료 시트 카드 포함해 적용
+  python3 tools/apply_site_kit.py --paid     # 승인 후 유료 시트 카드·자취핫딜 메뉴·푸터 링크 복원해 적용
   python3 tools/apply_site_kit.py --check    # 적용 상태만 확인 (배포 전 게이트)
+
+2026-12-22 AdSense 클린 모드 P1-2: 심사 중에는 전역 네비(「자취핫딜」/Deals/お買い得)와
+전역 푸터의 /deals/ 링크를 숨긴다. /deals/ 페이지 자체와 기존 유입 URL 은 그대로 둔다.
+`--paid` 로 돌리면 네비·푸터의 /deals/ 링크가 복원된다.
 """
 import io
 import os
@@ -27,11 +31,17 @@ CHIP_END = "<!-- BK-CHIPS:END -->"
 # 바꾸고 소개(/about/)를 메뉴에 올렸다. 게임은 가이드 뒤로 내렸다.
 # 2026-12-12: 공통 메뉴에서 민원24 제거(홈·메뉴에서만 숨김). 페이지·사이트맵은 유지.
 # 2026-12-21: AdSense 클린 모드(P0-5) — 홈·허브로 가는 동선을 살리려고 민원24 메뉴를 복원한다.
+# 2026-12-22: AdSense 클린 모드(P1-2) — /deals/ 링크는 클린 모드에서 전역 네비·푸터에서 숨기고 --paid 로만 복원한다.
 NAV = {
     "ko": [("생활도구", "/#tools"), ("민원24", "/minwon24/"), ("자취핫딜", "/deals/"), ("가이드", "/guides/"), ("게임", "/#games"), ("소개", "/about/")],
     "en": [("Tools", "/#tools"), ("Deals", "/deals/"), ("Guides", "/guides/"), ("Games", "/#games"), ("About", "/about/")],
     "ja": [("ツール", "/#tools"), ("お買い得", "/deals/"), ("ガイド", "/guides/"), ("ゲーム", "/#games"), ("サイト紹介", "/about/")],
 }
+
+
+def nav_items(lang):
+    """클린 모드에서는 전역 네비의 /deals/ 항목을 뺀다(--paid 면 그대로)."""
+    return [item for item in NAV[lang] if not (CLEAN and item[1] == "/deals/")]
 NAV_ARIA = {"ko": "주요 메뉴", "en": "Main menu", "ja": "メインメニュー"}
 BRAND_ARIA = {"ko": "bykosh.com 홈", "en": "bykosh.com home", "ja": "bykosh.com ホーム"}
 
@@ -139,7 +149,7 @@ REGION_SLUGS = [slug for _, items in REGIONS for slug, _ in items]
 
 def bar(lang="ko", current=None, game=False, extra="", stack=False):
     links = []
-    for label, href in NAV[lang]:
+    for label, href in nav_items(lang):
         cur = ' aria-current="page"' if current and current == label else ""
         links.append(f'      <a href="{href}"{cur}>{label}</a>')
     cls = "bk-bar"
@@ -167,7 +177,7 @@ def bar(lang="ko", current=None, game=False, extra="", stack=False):
 
 
 def chips(lang="ko", dark=True):
-    links = "\n".join(f'    <li><a class="bk-chip" href="{href}">{label}</a></li>' for label, href in NAV[lang])
+    links = "\n".join(f'    <li><a class="bk-chip" href="{href}">{label}</a></li>' for label, href in nav_items(lang))
     cls = "bk-chips bk-chips--dark" if dark else "bk-chips"
     return "\n".join([CHIP_START, f'<nav aria-label="{NAV_ARIA[lang]}">', f'  <ul class="{cls}">', links, '  </ul>', '</nav>', CHIP_END])
 
@@ -311,8 +321,37 @@ def place_rel(html, block, anchor=None):
 changed = []
 
 
+# 2026-12-22 P1-2: 전역 푸터의 /deals/ 링크를 클린 모드에서 표식(주석)으로 바꿔 숨기고,
+# --paid 로 돌리면 원래 자리와 문구 그대로 복원한다.
+FOOT_DEALS_INLINE_RE = re.compile(r'[ \t]*·[ \t]*<a\b[^>]*href="/deals/"[^>]*>(.*?)</a>', re.S)
+FOOT_DEALS_LINE_RE = re.compile(r'^([ \t]*)<a\b[^>]*href="/deals/"[^>]*>(.*?)</a>[ \t]*$', re.M)
+FOOT_DEALS_ANY_RE = re.compile(r'<a\b[^>]*href="/deals/"[^>]*>(.*?)</a>', re.S)
+FOOT_OFF_INLINE_RE = re.compile(r'<!-- BK-FOOT-DEALS-OFF:inline:(.*?) -->', re.S)
+FOOT_OFF_LINE_RE = re.compile(r'^([ \t]*)<!-- BK-FOOT-DEALS-OFF:line:(.*?) -->[ \t]*$', re.M)
+
+
+def apply_footer_deals(html):
+    """전역 푸터의 /deals/ 링크를 클린 모드에서 숨기고 --paid 에서 복원한다."""
+    def one(m):
+        block = m.group(0)
+        if CLEAN:
+            block = FOOT_DEALS_INLINE_RE.sub(
+                lambda mm: f'<!-- BK-FOOT-DEALS-OFF:inline:{mm.group(1)} -->', block)
+            block = FOOT_DEALS_LINE_RE.sub(
+                lambda mm: f'{mm.group(1)}<!-- BK-FOOT-DEALS-OFF:line:{mm.group(2)} -->', block)
+            block = FOOT_DEALS_ANY_RE.sub(
+                lambda mm: f'<!-- BK-FOOT-DEALS-OFF:inline:{mm.group(1)} -->', block)
+        else:
+            block = FOOT_OFF_INLINE_RE.sub(
+                lambda mm: f' · <a href="/deals/">{mm.group(1)}</a>', block)
+            block = FOOT_OFF_LINE_RE.sub(
+                lambda mm: f'{mm.group(1)}<a href="/deals/">{mm.group(2)}</a>', block)
+        return block
+    return re.sub(r'<footer\b[^>]*>.*?</footer>', one, html, flags=re.S)
+
+
 def commit(path, html):
-    write(path, html)
+    write(path, apply_footer_deals(html))
     changed.append(path)
 
 
@@ -664,6 +703,50 @@ CHECK_NO_REL = {"index.html", "404.html", "privacy.html", "about/index.html", "c
                 "notevy/privacy/index.html", "notevy/terms/index.html", "senior-care-privacy/index.html"}
 
 
+def site_html_files():
+    """저장소의 모든 공개 HTML(도구·숨김 폴더 제외)을 상대 경로로 돌려준다."""
+    out = []
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = sorted(d for d in dirnames if not d.startswith(".") and d not in ("tools", "node_modules"))
+        for fn in sorted(filenames):
+            if fn.endswith(".html"):
+                out.append(os.path.relpath(os.path.join(dirpath, fn), ROOT).replace(os.sep, "/"))
+    return out
+
+
+def check_deals_nav_footer():
+    """P1-2: 클린 모드에서는 모든 페이지의 전역 네비·푸터에 /deals/ 링크가 없어야 한다.
+
+    홈 index.html 이나 개별 페이지에 수동으로 들어간 <header>·<nav>·<footer> 안의
+    링크까지 검사한다. --paid 일 때는 반대로 전역 네비의 /deals/ 복원과 푸터 표식 해제를 확인한다.
+    """
+    bad = []
+    for path in site_html_files():
+        html = read(path)
+        stripped = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+        kinds = set()
+        for m in re.finditer(r"<(header|footer|nav)\b[^>]*>.*?</\1>", stripped, re.S):
+            if re.search(r'href=["\']/deals/["\']', m.group(0)):
+                kinds.add(m.group(1))
+        if CLEAN:
+            for kind in sorted(kinds):
+                bad.append(f"{path}: <{kind}> 안에 /deals/ 링크 남음")
+        else:
+            if "BK-FOOT-DEALS-OFF" in html:
+                bad.append(f"{path}: --paid 인데 복원 표식(BK-FOOT-DEALS-OFF)이 남음")
+            if BAR_START in html and BAR_END in html:
+                a = html.index(BAR_START)
+                b = html.index(BAR_END, a) + len(BAR_END)
+                if not re.search(r'href=["\']/deals/["\']', html[a:b]):
+                    bad.append(f"{path}: --paid 인데 전역 네비에 /deals/ 링크 없음")
+            elif CHIP_START in html and CHIP_END in html:
+                a = html.index(CHIP_START)
+                b = html.index(CHIP_END, a) + len(CHIP_END)
+                if not re.search(r'href=["\']/deals/["\']', html[a:b]):
+                    bad.append(f"{path}: --paid 인데 전역 메뉴 칩에 /deals/ 링크 없음")
+    return bad
+
+
 def check():
     bad = []
     for path in CHECK_TARGETS + ["privacy.html", "about/index.html", "contact/index.html",
@@ -682,6 +765,7 @@ def check():
             bad += check_clean(path, html)
     bad += check_deals_rel()
     bad += check_utm_keep()
+    bad += check_deals_nav_footer()
     print("검사", len(CHECK_TARGETS) + 8, "페이지")
     if bad:
         print("\n".join(" - " + b for b in bad))

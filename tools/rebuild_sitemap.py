@@ -23,17 +23,17 @@ LASTMOD = "2026-12-15"
 # 무의미해지므로(Google은 신뢰할 수 없는 lastmod를 무시한다) 페이지별로 따로 적는다.
 LASTMOD_BY_PATH = {
     "/en/korea-wh/": "2026-12-16",
-    "/en/korea-wh/pay/": "2026-12-16",
-    "/ai-office/": "2026-12-17",
+    "/en/korea-wh/pay/": "2026-12-22",
+    "/ai-office/": "2026-12-22",
     "/refund-calculator/": "2026-12-21",
     "/juhyu-calculator/": "2026-12-21",
-    "/case-01/": "2026-12-18",
+    "/case-01/": "2026-12-22",
     # 2026-12-19: 양주시 17단계 신설 + 36개 지역 동기화(허브·소개·문의·방침·야간 가이드·가이드)
     "/yangju/": "2026-12-19",
     "/minwon24/": "2026-12-21",
-    "/about/": "2026-12-21",
+    "/about/": "2026-12-22",
     "/contact/": "2026-12-21",
-    "/privacy.html": "2026-12-21",
+    "/privacy.html": "2026-12-22",
     "/guides/": "2026-12-21",
     "/guides/minwon24-night-guide.html": "2026-12-21",
     "/guides/juhyu-guide.html": "2026-12-21",
@@ -63,7 +63,9 @@ LASTMOD_BY_PATH = {
     "/year-end-tax-calculator/": "2026-12-22",
     "/net-pay-calculator/": "2026-12-22",
     "/health-insurance-calculator/": "2026-12-22",
-    "/welfare/": "2026-12-21",
+    # 2026-12-22 AdSense P1-1·P1-3·P2-1·P2-2·P2-3 패치: 접힘 기준표 open·워홀 급여 안내 접힘 해소·사건파일 세계관 보강
+    "/ja/korea-wh/pay/": "2026-12-22",
+    "/welfare/": "2026-12-22",
     "/": "2026-12-22",
 }
 
