@@ -39,6 +39,7 @@ CARDS = {
     "netpay": ("급여 비교", "4대보험 vs 3.3% 실수령액", "같은 월급, 4대보험과 3.3% 한 달 차이와 유리한 조건", "/net-pay-calculator/"),
     "severance": ("퇴직 정산", "퇴직금·미사용 연차수당 계산기", "평균임금·퇴직소득세와 미사용 연차수당 한 화면", "/severance-calculator/"),
     "unemployment": ("퇴직·실업", "실업급여(구직급여) 계산기", "상한·하한과 소정급여일수 120~270일, 총 예상 수급액", "/unemployment-calculator/"),
+    "yeartax": ("연말정산", "연말정산 환급금 계산기", "2026년 귀속 예상 환급액·추가 납부와 공제 한도 진단", "/year-end-tax-calculator/"),
     "roi": ("생활도구", "라이프 ROI 계산기", "실질 시급·자취 정산·시간과 돈 비교", "/life-roi/"),
     "refund": ("세금 환급", "월세·3.3% 환급 계산기", "월세 세액공제 17%와 5월 종소세 환급", "/refund-calculator/"),
     "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
@@ -377,6 +378,19 @@ def apply_unemployment_calculator():
     commit(path, html)
 
 
+def apply_year_end_tax_calculator():
+    """연말정산 환급금 계산기(/year-end-tax-calculator/): 공통 슬림 네비 + 연관 카드.
+    2026-12-21 신설 — 코랩 완제품. 이 페이지의 BK-REL 은 연말정산 엑셀 키트(크몽 심사 대기 중,
+    KIT_CONFIG.url 을 채우면 외부 결제 링크로 바뀌는 data-kit-cta 카드) + 환급·실수령액·퇴직금 계산기
+    4장이라 페이지 자체 카드를 그대로 둔다(BK-REL 이 없을 때만 기본 카드로 채운다)."""
+    path = "year-end-tax-calculator/index.html"
+    html = ensure_css(read(path), path)
+    html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
+    if REL_START not in html:
+        html = place_rel(html, rel(["yeartax", "refund", "netpay", "severance"], medium="year_end_tax"))
+    commit(path, html)
+
+
 def apply_hub():
     """허브: 로고·메뉴만 있던 머리를 공통 슬림 바로 바꾸고, 내용 폭 밖으로 뺀다."""
     path = "index.html"
@@ -470,10 +484,11 @@ def apply_tools():
     commit(path, html)
 
     # 월세·3.3% 환급 계산기 — 이 페이지의 카드는 다른 도구·상품으로 잇는다
+    # 2026-12-21: 같은 연말정산 축인 /year-end-tax-calculator/ 를 첫 카드로 잇는다.
     path = "refund-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["calc", "roi", "ai-office", "sheet"], medium="refund"))
+    html = place_rel(html, rel(["yeartax", "calc", "ai-office", "sheet"], medium="refund"))
     commit(path, html)
 
     # 자취 핫딜 — 12:00 갱신 뒤에도 살아남도록 에디토리얼 마커 바깥에 둔다
@@ -605,7 +620,7 @@ def apply_games():
 
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
-    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
     "guides/minwon24-night-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
@@ -650,17 +665,25 @@ def rel_block(html):
 
 
 def check_sponsored(path, html):
-    """유료 카드(sheet)는 외부 결제 링크다 — 새 탭·sponsored rel·utm_source=bykosh&utm_medium 이 빠지면 실패."""
+    """유료 카드(sheet)는 외부 결제 링크다 — 새 탭·sponsored rel·utm_source=bykosh&utm_medium 이 빠지면 실패.
+
+    2026-12-21: /year-end-tax-calculator/ 처럼 판매 승인 전(href="#kit", data-kit-cta)인 내부 이동 유료 카드는
+    외부 결제 링크가 아니므로 그대로 둔다(KIT_CONFIG.url 을 채우면 외부 결제 링크로 바뀐다).
+    """
     bad = []
     for m in re.finditer(r'<a class="bk-rel-card bk-rel-card--buy"[^>]*>', rel_block(html)):
         tag = m.group(0)
         attrs = dict(re.findall(r'([a-z-]+)="([^"]*)"', tag))
+        href = attrs.get("href", "")
+        if not href.startswith(("https://", "http://")):
+            if "data-kit-cta" not in tag:
+                bad.append(f"{path}: 유료 카드가 외부 링크도 아니고 data-kit-cta 표시도 없음")
+            continue
         if attrs.get("target") != "_blank":
             bad.append(f"{path}: 유료 카드 target=_blank 없음")
         if not {"noopener", "noreferrer", "sponsored"} <= set(attrs.get("rel", "").split()):
             bad.append(f"{path}: 유료 카드 rel=noopener noreferrer sponsored 없음")
-        href = attrs.get("href", "")
-        if not href.startswith("https://www.latpeed.com/products/mdcw2?"):
+        if not href.startswith(("https://www.latpeed.com/products/mdcw2?", "https://kmong.com/gig/")):
             bad.append(f"{path}: 유료 카드 래피드 mdcw2 링크 아님")
         if "utm_source=bykosh" not in href or "utm_medium=" not in href:
             bad.append(f"{path}: 유료 카드 utm_source=bykosh&utm_medium 없음")
@@ -707,6 +730,7 @@ def main():
     apply_welfare_calculator()
     apply_severance_calculator()
     apply_unemployment_calculator()
+    apply_year_end_tax_calculator()
     apply_guides()
     apply_docs()
     apply_tools()
