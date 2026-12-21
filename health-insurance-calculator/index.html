@@ -369,7 +369,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
   .rowline .k2,.rowline .v{justify-content:flex-start;text-align:left;max-width:100%}
   .rowline .rv{text-align:left}
   /* 320px: 금융소득 합산 방식처럼 라벨이 긴 세그먼트 버튼은 두 줄로 접어 가로 넘침을 막는다 */
-  .seg button{white-space:normal;line-height:1.3;padding:8px 5px;letter-spacing:-.03em}
+  .seg button{white-space:normal;word-break:keep-all;line-height:1.35}
 }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
@@ -555,7 +555,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <div class="field">
         <label class="label" for="mortgage">주택금융부채 <span class="opt">1세대 1주택·무주택자 · 최대 5,000만원 공제</span></label>
         <div class="inputbox"><input id="mortgage" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
-        <p class="hint">지역가입자 재산보험료 계산에서만 <b>최대 5,000만원</b>까지 공제합니다(시행령 §42조의2).</p>
+        <p class="hint">지역가입자 재산보험료 계산에서만 <b>최대 5,000만원</b>까지 공제합니다(시행령 §42조의2). 이 계산기는 <b>주택금융부채 공제를 구입·임차 구분 없이 5,000만 원 한도로 단순 계산</b>하므로, 실제 공단 기준(구입대출 5,000만 원 한도, <b>임차대출은 전월세평가금 1.8억 원 내 한도 없음</b>)과 다를 수 있습니다.</p>
       </div>
     </div>
 
@@ -638,7 +638,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
             </div>
           </div>
         </div>
-        <p class="hint">비동거 부모·자녀는 <b>생계비·주거 제공 등 부양요건</b>을 충족해야 하고, 형제·자매는 미혼이면서 30세 미만·65세 이상·장애인·국가유공자 중 하나에 해당하고 부양요건을 충족해야 합니다. 장애인·국가유공자는 사업소득 500만원 예외와 부양요건 재산 상한(9억원, 형제·자매 3억원) 예외가 적용됩니다.</p>
+        <p class="hint">동거하지 않는 부모·조부모 등 직계존속은 <b>생계비·주거 제공 등 부양요건</b>을 충족해야 하고, <b>비동거 자녀</b>는 <b>미혼</b>이어야 합니다(이혼·사별은 자녀 없음·소득 없음 요건까지 충족, <b>기혼 비동거는 탈락</b>). <b>손·외손 이하 직계비속</b>은 동거 시 ‘부모 없음·소득 없음’, 비동거 시 미혼이면서 ‘부모 없음·소득 없음’을 충족해야 합니다. 형제·자매는 미혼이면서 30세 미만·65세 이상·장애인·국가유공자 중 하나에 해당하고 부양요건을 충족해야 합니다. 장애인·국가유공자는 사업소득 500만원 예외와 부양요건 재산 상한(9억원, 형제·자매 3억원) 예외가 적용됩니다.</p>
       </div>
 
       <div id="spouseBlock" hidden>
@@ -669,6 +669,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
             </div>
           </div>
         </div>
+        <p class="hint">배우자 소득요건도 본인과 같은 기준입니다 — 합산소득 2,000만원 이하, 사업소득은 원칙 불인정이되 <b>사업자등록이 없거나 배우자가 장애인·국가유공자이면 500만원 이하</b>까지 ‘사업소득 없음’으로 인정합니다. <b>사업자등록만 있고 사업소득 0원이면 충족</b>이며, 배우자 연 소득을 비우면 ‘확인 필요’로 표시합니다.</p>
       </div>
     </div>
 
@@ -943,6 +944,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
               <tr><td data-label="항목">가구 세대원 합산 (소득·재산 합산)</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">지역가입자 보험료는 <b>1인 기준</b>으로 산출합니다. 세대원이 있으면 소득·재산가산이 붙어 실제 보험료가 더 높을 수 있습니다.</td></tr>
               <tr><td data-label="항목">경감·지원 (노인·장애인·한부모·국가유공자 경감, 지자체 지원)</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">피부양자 부양요건의 장애인·유공자 예외에만 반영합니다.</td></tr>
               <tr><td data-label="항목">피부양자 재산요건의 공동재산·주택금융부채, 재건축 사업소득, 사실혼 배우자, 외국인 거주요건</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">세부 단서·공단의 개별 생계 확인은 반영하지 않습니다.</td></tr>
+              <tr><td data-label="항목">주택금융부채 구입대출·임차대출 구분</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">주택금융부채 공제는 구입·임차 구분 없이 5,000만 원 한도로 단순 계산합니다(실제 공단은 구입대출 5,000만 원 한도, 임차대출은 전월세평가금 1.8억 원 내 한도 없음).</td></tr>
             </tbody>
           </table>
         </div>
@@ -968,7 +970,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
               <tr class="hi"><td data-label="구분">금융소득(이자·배당)</td><td data-label="기준"><b>연 1,000만원 초과 시 전액 합산</b>, 1,000만원 이하이면 합산 제외</td><td data-label="핵심 포인트">1,000만원을 넘으면 그 전액이 합산소득에 들어갑니다(시행령 §41① 단서·시행규칙 §44① 단서).</td></tr>
               <tr><td data-label="구분">사업소득</td><td data-label="기준">원칙적으로 <b>사업소득이 있으면 탈락</b>. 예외: 사업자등록이 없거나(주택임대 제외) 장애인·국가유공자 등이면 <b>연 500만원 이하</b>일 때 사업소득 없음으로 인정</td><td data-label="핵심 포인트">프리랜서 사업소득 400만원(사업자등록 없음)은 통과, 같은 금액이라도 사업자등록이 있으면 탈락입니다.</td></tr>
               <tr><td data-label="구분">주택임대소득</td><td data-label="기준">사업자등록 유무와 관계없이 <b>사업소득 요건에서 탈락</b></td><td data-label="핵심 포인트">월세·전세금 이자 등 임대소득이 1원이라도 있으면 사업소득 예외(500만원)를 받을 수 없습니다.</td></tr>
-              <tr><td data-label="구분">기혼자 부부 모두</td><td data-label="기준">기혼자가 배우자가 아닌 사람(부모 등)의 피부양자로 등재되려면 <b>배우자도</b> 소득·사업 요건 충족</td><td data-label="핵심 포인트">배우자의 소득도 2,000만원 이하이고 사업소득 요건을 충족해야 합니다.</td></tr>
+              <tr><td data-label="구분">기혼자 부부 모두</td><td data-label="기준">기혼자가 배우자가 아닌 사람(부모 등)의 피부양자로 등재되려면 <b>배우자도</b> 소득·사업 요건 충족</td><td data-label="핵심 포인트">배우자의 합산소득도 2,000만원 이하이고 사업소득 요건(사업자등록 없음·장애인·국가유공자는 500만원 이하 예외, 사업자등록만 있고 사업소득 0원이면 충족)을 충족해야 합니다. 배우자 소득을 입력하지 않으면 ‘확인 필요’로 표시합니다.</td></tr>
             </tbody>
           </table>
         </div>
@@ -995,7 +997,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
             <tbody>
               <tr><td data-label="관계">배우자</td><td data-label="조건">충족 (부양요건 자동)</td><td data-label="재산 상한">9억원</td></tr>
               <tr><td data-label="관계">부모·조부모 등 직계존속, 배우자의 직계존속</td><td data-label="조건">동거하거나 생계비·주거 제공 등 부양요건 충족</td><td data-label="재산 상한">9억원</td></tr>
-              <tr><td data-label="관계">자녀·손자녀 등 직계비속</td><td data-label="조건">동거하거나 부양요건 충족 (손·외손 이하는 미혼 + 부양요건)</td><td data-label="재산 상한">9억원</td></tr>
+              <tr class="hi"><td data-label="관계">자녀 (직계비속)</td><td data-label="조건">동거 시 충족 / 비동거 시 <b>미혼</b>(이혼·사별은 자녀 없음·소득 없음 요건까지 충족) — <b>기혼 비동거는 탈락</b></td><td data-label="재산 상한">9억원</td></tr>
+              <tr><td data-label="관계">손·외손 이하 직계비속</td><td data-label="조건">동거 시 <b>부모 없음·소득 없음</b> / 비동거 시 <b>미혼</b>(이혼·사별 포함) + 부모 없음·소득 없음</td><td data-label="재산 상한">9억원</td></tr>
               <tr><td data-label="관계">자녀의 배우자 (며느리·사위)</td><td data-label="조건"><b>동거 필수</b></td><td data-label="재산 상한">9억원</td></tr>
               <tr><td data-label="관계">배우자의 직계비속</td><td data-label="조건"><b>동거 + 미혼</b></td><td data-label="재산 상한">9억원</td></tr>
               <tr class="hi"><td data-label="관계">형제·자매</td><td data-label="조건"><b>미혼 + (30세 미만 또는 65세 이상 또는 장애인·국가유공자)</b> + 부양요건 충족</td><td data-label="재산 상한">3억원</td></tr>
@@ -1020,7 +1023,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           <li data-n="3"><b>소득 정률제 전환</b> — 소득월액 × 건강보험료율(7.19%)로 부과합니다(2024년 5월분부터). 소득월액이 연 336만원(월 28만원) 이하이면 최저보험료 20,160원입니다.</li>
           <li data-n="4"><b>전월세 평가 30%</b> — {보증금 + 월세 × 40} × 30%를 재산에 합산합니다(시행규칙 별표 8).</li>
           <li data-n="5"><b>재산등급 60등급</b> — 시행령 별표 4의 점수표를 적용하고, 부과점수당 금액을 곱합니다(2026년 211.5원).</li>
-          <li data-n="6"><b>주택금융부채 공제</b> — 1세대 1주택자·1세대 무주택자는 주택담보대출 등 주택금융부채를 최대 5,000만원까지 공제합니다(시행령 §42조의2).</li>
+          <li data-n="6"><b>주택금융부채 공제</b> — 1세대 1주택자·1세대 무주택자는 주택담보대출 등 주택금융부채를 최대 5,000만원까지 공제합니다(시행령 §42조의2). 이 계산기는 구입·임차 구분 없이 5,000만 원 한도로 단순 계산합니다(실제 공단은 구입대출 5,000만 원 한도, 임차대출은 전월세평가금 1.8억 원 내 한도 없음).</li>
         </ul>
 
         <h3>2026년 확정 vs 2027년 기준 — 이 계산기에 쓴 숫자</h3>
@@ -1039,7 +1042,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
               <tr><td data-label="항목">소득월액 최저 기준</td><td data-label="2026년 (확정)">월 28만원 (연 336만원)</td><td data-label="2027년">월 28만원</td><td data-label="상태">이하이면 소득보험료 최저 20,160원</td></tr>
               <tr><td data-label="항목">재산 기본공제</td><td data-label="2026년 (확정)">1억원</td><td data-label="2027년">1억원</td><td data-label="상태">시행령 별표 4 (2024-02-13 개정)</td></tr>
               <tr><td data-label="항목">전월세 평가</td><td data-label="2026년 (확정)">{보증금 + 월세×40} × 30%</td><td data-label="2027년">동일</td><td data-label="상태">시행규칙 별표 8</td></tr>
-              <tr><td data-label="항목">주택금융부채 공제 한도</td><td data-label="2026년 (확정)">5,000만원</td><td data-label="2027년">5,000만원</td><td data-label="상태">시행령 §42조의2</td></tr>
+              <tr><td data-label="항목">주택금융부채 공제 한도</td><td data-label="2026년 (확정)">5,000만원</td><td data-label="2027년">5,000만원</td><td data-label="상태">시행령 §42조의2 · 구입·임차 구분 없이 5,000만 원 한도로 단순 계산(임차대출 전월세평가금 1.8억 원 내 한도 없음)</td></tr>
               <tr><td data-label="항목">임의계속가입 경감률</td><td data-label="2026년 (확정)">보수월액보험료의 50%</td><td data-label="2027년">50%</td><td data-label="상태">보험료 경감고시 제2025-221호 §9</td></tr>
               <tr><td data-label="항목">임의계속가입 유지 기간</td><td data-label="2026년 (확정)">최대 36개월</td><td data-label="2027년">최대 36개월</td><td data-label="상태">법 §110② · 시행령 §77</td></tr>
             </tbody>
@@ -1200,7 +1203,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     </details>
     <details>
       <summary>재산 5.4억원·9억원 기준은 어떤 재산을 말하나요?</summary>
-      <div class="a">공시가격이나 시세가 아니라 재산세 과세표준입니다. 일반 피부양자는 5억 4천만원 이하이면 충족하고, 5.4억 초과~9억원 이하 구간은 연 소득 1,000만원 이하일 때만 충족합니다. 형제·자매는 1억 8천만원 이하입니다. 전월세 보증금·월세(30% 평가)와 주택금융부채 공제(최대 5,000만원), 재산 기본공제 1억원은 지역가입자 보험료 계산에 적용되는 것이고, 피부양자 재산요건에는 쓰지 않습니다.</div>
+      <div class="a">공시가격이나 시세가 아니라 재산세 과세표준입니다. 일반 피부양자는 5억 4천만원 이하이면 충족하고, 5.4억 초과~9억원 이하 구간은 연 소득 1,000만원 이하일 때만 충족합니다. 형제·자매는 1억 8천만원 이하입니다. 전월세 보증금·월세(30% 평가)와 주택금융부채 공제(최대 5,000만원), 재산 기본공제 1억원은 지역가입자 보험료 계산에 적용되는 것이고, 피부양자 재산요건에는 쓰지 않습니다. 다만 이 계산기는 주택금융부채 공제를 구입·임차 구분 없이 5,000만 원 한도로 단순 계산합니다(실제 공단은 구입대출 5,000만 원 한도, 임차대출은 전월세평가금 1.8억 원 내 한도 없음).</div>
     </details>
     <details>
       <summary>임의계속가입 신청 기한은 언제까지인가요?</summary>
@@ -1237,7 +1240,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           <li><a href="https://www.nhis.or.kr/renewal_popup/poster/20260204_poster_longdesc_1.html" target="_blank" rel="noopener">국민건강보험공단 — 2026년 달라지는 건강보험·장기요양보험 제도 리플릿 (2026-02-04) — 부과점수당 211.5원·하한 20,160원·상한 4,591,740원</a></li>
           <li><a href="https://www.4insure.or.kr/pbiz/ntcn/inscSmlCalcView.do" target="_blank" rel="noopener">4대사회보험 정보연계센터 — 4대사회보험료 모의계산 (2026년 기준) — 보수월액×7.19%×50%, 장기요양 13.14%</a></li>
           <li><a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000270472" target="_blank" rel="noopener">법제처 국가법령정보센터 — 월별 건강보험료액의 상한과 하한에 관한 고시 (보건복지부고시 제2025-222호, 시행 2026-01-01)</a></li>
-          <li><a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=137746401" target="_blank" rel="noopener">법제처 국가법령정보센터 — 국민건강보험법 시행령 [별표 4] 보험료부과점수의 산정방법 (2024-02-13 개정) — 재산등급별 점수 60등급</a></li>
+          <li><a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=137746401" target="_blank" rel="noopener">법제처 국가법령정보센터 — 국민건강보험법 시행령 [별표 4] 보험료부과점수의 산정방법 (2024-02-13 개정, 2024-05-07 제목 개정) — 재산등급별 점수 60등급</a></li>
           <li><a href="https://www.nhis.or.kr/nhis/policy/wbhada07910p01.do" target="_blank" rel="noopener">국민건강보험공단 — 지역가입자 부과체계 — 재산등급별 점수(시행령 별표 4)</a></li>
           <li><a href="https://www.nhis.or.kr/nhis/policy/wbhada08000m01.do" target="_blank" rel="noopener">국민건강보험공단 — 지역가입자 보험료 산정방법 — 소득 정률제·전월세 30%·기본공제 1억원</a></li>
           <li><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1479676&amp;mid=a10503000000" target="_blank" rel="noopener">보건복지부 — 재산·자동차에 대한 건강보험료 부담 확 줄인다 (2024-01-05) — 재산 기본공제 1억원·자동차 부과 폐지</a></li>
@@ -1353,7 +1356,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           "name": "재산 5.4억원·9억원 기준은 어떤 재산을 말하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "공시가격이나 시세가 아니라 재산세 과세표준입니다. 일반 피부양자는 5억 4천만원 이하이면 충족하고, 5.4억 초과~9억원 이하 구간은 연 소득 1,000만원 이하일 때만 충족합니다. 형제·자매는 1억 8천만원 이하입니다. 전월세 보증금·월세(30% 평가)와 주택금융부채 공제(최대 5,000만원), 재산 기본공제 1억원은 지역가입자 보험료 계산에 적용되는 것이고, 피부양자 재산요건에는 쓰지 않습니다."
+            "text": "공시가격이나 시세가 아니라 재산세 과세표준입니다. 일반 피부양자는 5억 4천만원 이하이면 충족하고, 5.4억 초과~9억원 이하 구간은 연 소득 1,000만원 이하일 때만 충족합니다. 형제·자매는 1억 8천만원 이하입니다. 전월세 보증금·월세(30% 평가)와 주택금융부채 공제(최대 5,000만원), 재산 기본공제 1억원은 지역가입자 보험료 계산에 적용되는 것이고, 피부양자 재산요건에는 쓰지 않습니다. 다만 이 계산기는 주택금융부채 공제를 구입·임차 구분 없이 5,000만 원 한도로 단순 계산합니다(실제 공단은 구입대출 5,000만 원 한도, 임차대출은 전월세평가금 1.8억 원 내 한도 없음)."
           }
         },
         {
@@ -1576,14 +1579,21 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var jeonwol = rd((dep + mrent * rent_mult) * jw_rate);
     var prop_eval = Math.max(0, ptax + jeonwol - prop_ded - Math.min(mort, mort_cap));
 
+    /* 배우자 소득요건 (D-02 패치) — 본인 사업소득 판정(03!C28)을 그대로 미러링.
+       - 배우자 소득 미입력·공란(숫자 아님) → '확인 필요' (탈락 아님)
+       - 합산소득 2,000만원 초과 → 탈락 / 사업소득 500만원 초과 → 탈락
+       - 사업소득 > 0 AND 사업자등록 '예' AND 장애인·국가유공자 '아니오' → 탈락
+       - 장애인·국가유공자 '예'는 사업자등록 여부와 무관하게 500만원 이하를 '사업소득 없음'으로 인정(충족)
+       - 사업자등록 '예' + 사업소득 0원 → 충족 */
+    var sp_num_ok = !(sp_inc === null || sp_inc === undefined || sp_inc === '' ||
+                      (typeof sp_inc === 'string' && String(sp_inc).trim() === '') || !isFinite(Number(sp_inc)));
     var sp_judge;
-    if (sp_inc === null || sp_inc === undefined || sp_inc === '') sp_judge = '';
+    if (!sp_num_ok) sp_judge = '확인 필요';
     else {
       var s = num(sp_inc);
       if (s > pi) sp_judge = '탈락';
-      else if (sp_biz > 0 && sp_biz > pb) sp_judge = '탈락';
-      else if (sp_biz > 0 && (sp_reg === '예' || sp_dis === '예')) sp_judge = '탈락';
-      else if (sp_reg === '예') sp_judge = '탈락';
+      else if (sp_biz > pb) sp_judge = '탈락';
+      else if (sp_biz > 0 && sp_reg === '예' && sp_dis !== '예') sp_judge = '탈락';
       else sp_judge = '충족';
     }
     var income_sum = biz + rental + fin + pen + wage + etc;
@@ -1605,7 +1615,9 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var c33;
     if (mar !== '기혼') c33 = '해당 없음';
     else if (rel === '배우자') c33 = '충족';
-    else c33 = (sp_judge === '충족') ? '충족' : '탈락';
+    else if (sp_judge === '충족') c33 = '충족';
+    else if (sp_judge === '확인 필요') c33 = '확인 필요';
+    else c33 = '탈락';
 
     var is_sib = (rel === '형제·자매') ? '예' : '아니오';
     var c41;
@@ -1616,7 +1628,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       else c41 = '탈락';
     }
 
-    var known_generic = (rel === '부모인 직계존속' || rel === '자녀인 직계비속' || rel === '조부모 이상 직계존속' ||
+    var known_generic = (rel === '부모인 직계존속' || rel === '조부모 이상 직계존속' ||
                          rel === '배우자의 부모인 직계존속' || rel === '배우자의 조부모 이상 직계존속');
     var c51;
     if (rel === '배우자') c51 = '충족';
@@ -1624,7 +1636,22 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     else if (rel === '배우자의 직계비속') c51 = (live === '예' && mar !== '기혼') ? '충족' : '탈락';
     else if (rel === '형제·자매') c51 = (mar !== '기혼' && (age < alo || age >= ahi || disc_yn === '예' || vet === '예') && sub === '예') ? '충족' : '탈락';
     else if (rel === '기타(공단 확인)') c51 = '확인 필요';
-    else if (rel === '손·외손 이하 직계비속') c51 = (mar !== '기혼' && sub === '예') ? '충족' : '탈락';
+    else if (rel === '자녀인 직계비속') {
+      /* D-01 패치 — 자녀인 직계비속(시행규칙 별표 1 제3호):
+         동거 → 충족 / 비동거 → 미혼이면 충족, 이혼·사별은 보조요건(자녀 없음·소득 없음) 충족 시 인정,
+         기혼이면 비동거 시 무조건 탈락. */
+      if (live === '예') c51 = '충족';
+      else if (mar === '미혼') c51 = '충족';
+      else if (mar === '이혼·사별' && sub === '예') c51 = '충족';
+      else c51 = '탈락';
+    }
+    else if (rel === '손·외손 이하 직계비속') {
+      /* D-01 패치 — 손·외손 이하 직계비속(별표 1 제5호):
+         동거 → 부모 없음·소득 없음(sub='예')이면 충족(혼인 무관) /
+         비동거 → 미혼 등(≠기혼) + 부모 없음·소득 없음이면 충족. */
+      if (live === '예') c51 = (sub === '예') ? '충족' : '탈락';
+      else c51 = (mar !== '기혼' && sub === '예') ? '충족' : '탈락';
+    }
     else if (known_generic) c51 = (live === '예' || sub === '예') ? '충족' : '탈락';
     else c51 = '확인 필요';
 
@@ -1918,7 +1945,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       deposit: readNum('deposit'),
       monthly_rent: readNum('monthlyRent'),
       mortgage: readNum('mortgage'),
-      sp_income: readNum('spIncome'),
+      sp_income: (function () { var el = $('spIncome'); var raw = el ? String(el.value).trim() : ''; return raw === '' ? '' : readNum('spIncome'); })(),
       sp_biz_reg: S.spBizReg,
       sp_biz: readNum('spBiz'),
       sp_dis: S.spDisabled,
@@ -2015,7 +2042,15 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     if (inp.rel === '직계비속의 배우자') return '자녀의 배우자(며느리·사위)는 동거해야 합니다.';
     if (inp.rel === '배우자의 직계비속') return '배우자의 자녀는 동거하고 미혼이어야 합니다.';
     if (inp.rel === '형제·자매') return '형제·자매는 미혼이면서 30세 미만·65세 이상·장애인·국가유공자 중 하나에 해당하고 부양요건을 충족해야 합니다.';
-    if (inp.rel === '손·외손 이하 직계비속') return '손·외손 이하 직계비속은 미혼이면서 부양요건을 충족해야 합니다.';
+    if (inp.rel === '자녀인 직계비속') {
+      if (inp.live !== '예' && inp.marital === '기혼') return '비동거 자녀가 기혼이면 부양요건을 충족할 수 없습니다. 비동거 자녀는 미혼이어야 하며, 이혼·사별한 경우에는 자녀 없음·소득 없음 요건까지 충족해야 합니다.';
+      if (inp.live !== '예' && inp.marital === '이혼·사별') return '이혼·사별한 비동거 자녀는 자녀 없음·소득 없음 요건을 충족해야 합니다.';
+      return '비동거 자녀는 미혼(이혼·사별은 자녀 없음·소득 없음 요건 충족)이어야 합니다.';
+    }
+    if (inp.rel === '손·외손 이하 직계비속') {
+      if (inp.live === '예') return '동거하는 손·외손 이하 직계비속은 부모가 없거나 소득이 없어야 합니다(부양요건 충족).';
+      return '비동거 손·외손 이하 직계비속은 미혼이면서 부모가 없거나 소득이 없어야 합니다(부양요건 충족).';
+    }
     if (inp.rel === '기타(공단 확인)') return '‘기타’ 관계는 공단이 개별 확인합니다.';
     return '동거하지 않으면서 생계비·주거 제공 등 부양요건도 충족하지 못했습니다.';
   }
@@ -2037,7 +2072,15 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       items.push({ tone: 'fail', html: s });
     }
     if (p.c33 === '탈락') {
-      items.push({ tone: 'fail', html: '<b>③ 배우자 소득요건</b> — 기혼자는 배우자도 합산소득 2,000만원 이하·사업소득 요건(500만원 예외)을 충족해야 합니다. 배우자 소득 ' + korMoney(inp.sp_income) + (inp.sp_biz > 0 ? ' · 배우자 사업소득 ' + korMoney(inp.sp_biz) : '') + '.' });
+      var spWhy;
+      if (inp.sp_income > R.pibu_income_limit) spWhy = '배우자 합산소득 ' + korMoney(inp.sp_income) + ' > 기준 2,000만원';
+      else if (inp.sp_biz > R.pibu_biz_limit) spWhy = '배우자 사업소득 ' + korMoney(inp.sp_biz) + ' > 예외 한도 500만원';
+      else if (inp.sp_biz > 0 && inp.sp_biz_reg === '예') spWhy = '배우자 사업자등록이 있고 사업소득 ' + korMoney(inp.sp_biz) + ' — 장애인·국가유공자 예외가 없어 사업소득 없음으로 보지 않습니다';
+      else spWhy = '배우자 소득 ' + korMoney(inp.sp_income) + (inp.sp_biz > 0 ? ' · 배우자 사업소득 ' + korMoney(inp.sp_biz) : '');
+      items.push({ tone: 'fail', html: '<b>③ 배우자 소득요건</b> — 기혼자는 배우자도 합산소득 2,000만원 이하·사업소득 요건(500만원 예외)을 충족해야 합니다. ' + spWhy + '.' });
+    }
+    if (p.c33 === '확인 필요') {
+      items.push({ tone: 'note', html: '<b>③ 배우자 소득요건</b> — 배우자 연 소득이 입력되지 않아 확인이 필요합니다. 배우자 소득을 입력하면 판정합니다.' });
     }
     if (p.c41 === '탈락') {
       var s2;
@@ -2238,8 +2281,10 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       sval = '배우자 본인';
       snote = '배우자 본인의 피부양자 등재는 배우자 소득요건을 따로 보지 않습니다(충족 처리).';
     } else {
-      sval = korMoney(inp.sp_income) + (inp.sp_biz > 0 ? ' · 사업 ' + korMoney(inp.sp_biz) : '');
-      snote = '기혼자가 배우자가 아닌 가족의 피부양자로 등재되려면 배우자도 합산소득 2,000만원 이하·사업소득 요건을 충족해야 합니다.';
+      var spBlank = (inp.sp_income === '' || inp.sp_income === null || inp.sp_income === undefined);
+      sval = spBlank ? '미입력' : (korMoney(inp.sp_income) + (inp.sp_biz > 0 ? ' · 사업 ' + korMoney(inp.sp_biz) : ''));
+      if (p.c33 === '확인 필요') snote = '배우자 연 소득이 입력되지 않아 확인이 필요합니다. 배우자 소득을 입력하면 판정합니다.';
+      else snote = '기혼자가 배우자가 아닌 가족의 피부양자로 등재되려면 배우자의 합산소득 2,000만원 이하와 사업소득 요건(사업자등록 없음·장애인·국가유공자는 500만원 이하 예외, 사업자등록만 있고 사업소득 0원이면 충족)을 함께 충족해야 합니다.';
     }
     setText('pibuSpouseVal', sval);
     setBadge('pibuSpouseBadge', p.c33, stateKind(p.c33));
@@ -2275,7 +2320,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     setText('locIncomePremNote', l.c24 <= R.min_income_monthly ? '소득월액 28만원 이하 → 최저보험료 20,160원' : '소득월액 × 7.19%');
     setText('locIncomePrem', won(l.c27));
     setText('locPropEval', won(l.c36));
-    setHTML('locPropNote', '재산세 과세표준 ' + won(inp.prop_tax) + ' + 전월세 평가 ' + won(m.derived.jeonwol) + ' − 기본공제 1억원 − 주택금융부채 공제 ' + won(l.c35) + ' = <b>' + won(l.c36) + '</b>' + (l.c36 <= 0 ? ' (0원 → 재산보험료 0원)' : ''));
+    setHTML('locPropNote', '재산세 과세표준 ' + won(inp.prop_tax) + ' + 전월세 평가 ' + won(m.derived.jeonwol) + ' − 기본공제 1억원 − 주택금융부채 공제 ' + won(l.c35) + ' = <b>' + won(l.c36) + '</b>' + (l.c36 <= 0 ? ' (0원 → 재산보험료 0원)' : '') +
+      (inp.mortgage > 0 ? ' · 주택금융부채는 구입·임차 구분 없이 5,000만 원 한도로 단순 공제합니다(공단은 임차대출은 전월세평가금 1.8억 원 내 한도 없음).' : ''));
     setText('locGrade', l.c37 > 0 ? (l.c37 + '등급 · ' + fmt(l.c38) + '점') : '0등급 (재산 없음)');
     setText('locPropPrem', won(l.c39));
     setText('locHealth', won(l.c46));
