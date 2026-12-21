@@ -279,6 +279,83 @@ footer a{color:var(--brand-d)}
 .share-note{margin:0;flex:1 1 150px;min-width:0;font-size:11.5px;line-height:1.4;color:var(--gray2)}
 .share-msg{flex:1 1 100%;margin:0;font-size:12px;font-weight:700;color:#00754A;line-height:1.4}
 .share-msg.err{color:#B3261E}
+
+/* 2026-12-21: 모바일 375px 첫 화면 안으로 계산 버튼·결과를 끌어올리는 상단 압축 + 하단 맥락 CTA */
+.field-row{display:grid;grid-template-columns:1.35fr 1fr;gap:9px;margin-bottom:16px}
+.field-row>.field{margin-bottom:0;min-width:0}
+.hero details.hero-note{cursor:default}
+.hero details.hero-note summary{display:flex;align-items:center;gap:6px;min-height:36px;cursor:pointer;list-style:none;font-weight:800;color:#5A3304}
+.hero details.hero-note summary::-webkit-details-marker{display:none}
+.hero details.hero-note summary::after{content:"▾";margin-left:auto;flex:none;font-size:11px;color:#8a5a12}
+.hero details.hero-note[open] summary::after{content:"▴"}
+.hero details.hero-note p{margin:2px 0 0;font-size:12.4px;line-height:1.6;color:#6B3F06}
+.hero details.hero-note b{color:#5A3304}
+.req-more{font-weight:600}
+.req-short{display:none}
+.req-nuance{display:none}
+.req-hint{margin:6px 0 0;font-size:12px;color:var(--gray);line-height:1.55}
+.req-hint a{color:var(--brand-d);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.check-all{margin-left:auto;border:1px solid #C7C9F5;background:var(--brand-soft);color:var(--brand-d);font:inherit;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 10px;min-height:32px;cursor:pointer;line-height:1.2}
+.check-all[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+#rent-cond{scroll-margin-top:70px}
+.res-cta-cap{margin:-6px 2px 12px;font-size:11.2px;color:var(--gray2);line-height:1.5}
+.next-box h2{margin:0 0 6px;font-size:clamp(17px,4.8vw,19px);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.next-box>p{margin:0 0 12px;font-size:13.2px;line-height:1.68;color:var(--ink2)}
+.next-grid{display:grid;gap:8px}
+.next-card{display:block;padding:13px 14px;border-radius:14px;background:#F7F8FA;border:1.5px solid var(--line);text-decoration:none;color:inherit;transition:border-color .15s}
+.next-card:hover{border-color:#c7c9f5}
+.next-tag{display:inline-block;margin-bottom:5px;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-d);font-size:11px;font-weight:800;line-height:1.5}
+.next-card b{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em;line-height:1.4}
+.next-desc{display:block;margin-top:3px;font-size:12.2px;line-height:1.55;color:var(--gray)}
+.next-go{display:inline-block;margin-top:5px;font-size:12px;font-weight:800;color:var(--brand-d)}
+@media (min-width:560px){.next-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){
+  .crumb{display:none}
+  .hero{padding:4px 2px 2px}
+  .hero .eyebrow{display:none}
+  .hero h1{font-size:clamp(20px,5.6vw,23px);line-height:1.24;margin:0 0 4px}
+  .hero p{font-size:12.4px;line-height:1.5}
+  .hero .chips{display:none}
+  .hero details.hero-note{margin:4px 0 0;padding:0 10px;border-radius:10px;font-size:11.5px;line-height:1.45}
+  .hero details.hero-note summary{min-height:34px;font-size:11.5px;line-height:1.4}
+  .hero details.hero-note p{font-size:11.5px;margin:0 0 8px}
+  .calcwrap{margin-top:4px}
+  .tabs{margin-bottom:6px;padding:3px;border-radius:14px;gap:3px}
+  .tab{min-height:44px;font-size:12.5px;padding:4px}
+  .tab .tnum{display:none}
+  .card{padding:10px 12px 12px;border-radius:16px;margin-bottom:10px}
+  .card-t{display:none}
+  .field{margin-bottom:7px}
+  .label{margin-bottom:4px;font-size:12.6px;gap:5px}
+  .label .opt{padding:0 5px;font-size:10.8px}
+  .inputbox{border-radius:12px;padding:0 10px}
+  .inputbox input{padding:8px 0;font-size:16.5px}
+  .inputbox .unit{font-size:12.5px;margin-left:5px}
+  .hint{margin-top:4px;font-size:11.4px;line-height:1.42}
+  .band-hint{display:none}
+  .chips-fill{gap:5px;margin-top:5px}
+  .chip{padding:4px 10px;font-size:11.6px}
+  .seg button{font-size:11.8px;padding:6px 3px}
+  .selectbox select{padding:10px 34px 10px 11px;min-height:44px;font-size:13.5px}
+  .checks{display:flex;flex-wrap:wrap;gap:5px}
+  .check{flex:1 1 auto;justify-content:center;align-items:center;text-align:center;padding:6px 8px;font-size:11.2px;line-height:1.25;gap:5px;border-radius:12px;white-space:nowrap}
+  .check input{width:18px;height:18px;margin-top:0;border-radius:5px}
+  .check input:checked::after{left:4px;top:1px;width:5px;height:9px;border-width:0 2px 2px 0}
+  .req-more{display:none}
+  .req-full{display:none}
+  .req-short{display:inline;font-weight:800}
+  .req-nuance{display:inline}
+  .req-hint{margin-top:5px;font-size:11.2px;line-height:1.45}
+  .check-all{min-height:28px;padding:3px 9px;font-size:10.8px}
+  .field-row{grid-template-columns:1.3fr 1fr;gap:7px;margin-bottom:6px}
+  .btn-calc{padding:12px;min-height:48px;font-size:15.5px;border-radius:14px}
+  .calc-note{margin-top:4px;font-size:10.6px;line-height:1.4}
+  .res-cta{padding:10px 12px;font-size:12.6px;margin-bottom:8px}
+  .res-cta-cap{margin:-4px 2px 10px;font-size:10.6px}
+  .receipt{padding:18px 14px 14px;border-radius:18px}
+  .receipt .rgrid{margin-top:10px;padding-top:10px;gap:7px}
+  .share-row{margin:8px 0 10px}
+}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
@@ -312,8 +389,11 @@ footer a{color:var(--brand-d)}
   <section class="hero">
     <p class="eyebrow">2026년 연말정산 · 5월 종합소득세 · 3.3% 경비율은 2025년 귀속 고시 기준</p>
     <h1>월세 90만 원이면,<br>세금에서 170만 원이 빠집니다</h1>
-    <p>월세 세액공제는 <b>낸 세금에서 바로 빼는</b> 공제입니다. 월세 1,000만 원이면 최대 170만 원이 사라지고, 3.3%로 떼인 알바비는 5월 종합소득세 신고에서 경비율을 적용하면 대개 일부가 돌아옵니다. 두 계산기를 한 페이지에 붙였습니다.</p>
-    <p class="hero-note"><b>귀속연도 안내.</b> 월세 세액공제율 17%·15%와 연 1,000만 원 한도는 2026년 귀속에도 같습니다. 3.3% 쪽은 <b>2025년 귀속 고시 기준 경비율·공제 추정</b>입니다(2026년 귀속 확정 고시 전). 확정 고시가 나오면 이 페이지에서 갱신합니다.</p>
+    <p>월세 1,000만 원이면 <b>세액공제 최대 170만 원</b>, 3.3% 알바비는 5월 종합소득세에서 환급됩니다.</p>
+    <details class="hero-note">
+      <summary>귀속연도 안내 — 2026년 공제율·한도 동일 · 3.3%는 2025년 귀속 고시 기준</summary>
+      <p><b>귀속연도 안내.</b> 월세 세액공제율 17%·15%와 연 1,000만 원 한도는 2026년 귀속에도 같습니다. 3.3% 쪽은 <b>2025년 귀속 고시 기준 경비율·공제 추정</b>입니다(2026년 귀속 확정 고시 전). 확정 고시가 나오면 이 페이지에서 갱신합니다.</p>
+    </details>
     <div class="chips">
       <span>무주택·전입신고 필수</span>
       <span>17% · 15% 두 구간</span>
@@ -335,23 +415,23 @@ footer a{color:var(--brand-d)}
         <div class="card">
           <h2 class="card-t"><span class="dot"></span>내 조건 넣기</h2>
 
-          <div class="field">
-            <label class="label" for="rentAmt">한 달 월세 <span class="opt">관리비 제외</span></label>
-            <div class="inputbox"><input id="rentAmt" type="text" inputmode="numeric" value="900,000" autocomplete="off" aria-describedby="rentHint"><span class="unit">원</span></div>
-            <div class="chips-fill">
-              <button type="button" class="chip" data-rent="400000">40만</button>
-              <button type="button" class="chip" data-rent="600000">60만</button>
-              <button type="button" class="chip" data-rent="800000">80만</button>
-              <button type="button" class="chip" data-rent="1000000">100만</button>
+          <div class="field-row">
+            <div class="field">
+              <label class="label" for="rentAmt">한 달 월세 <span class="opt">관리비 제외</span></label>
+              <div class="inputbox"><input id="rentAmt" type="text" inputmode="numeric" value="900,000" autocomplete="off" aria-describedby="rentHint"><span class="unit">원</span></div>
             </div>
-            <p class="hint" id="rentHint">임대차계약서에 적힌 월세만 넣습니다. 관리비·공과금·보증금은 공제 대상이 아닙니다.</p>
+            <div class="field">
+              <label class="label" for="rentMonths">낸 개월 수</label>
+              <div class="inputbox"><input id="rentMonths" type="text" inputmode="numeric" value="12" autocomplete="off" aria-describedby="rentHint"><span class="unit">개월</span></div>
+            </div>
           </div>
-
-          <div class="field">
-            <label class="label" for="rentMonths">월세를 낸 개월 수</label>
-            <div class="inputbox"><input id="rentMonths" type="text" inputmode="numeric" value="12" autocomplete="off" aria-describedby="monthHint"><span class="unit">개월</span></div>
-            <p class="hint" id="monthHint">1월부터 12월까지 다 냈다면 12입니다. 12개월을 채우면 한도 1,000만 원까지 공제됩니다.</p>
+          <div class="chips-fill">
+            <button type="button" class="chip" data-rent="400000">40만</button>
+            <button type="button" class="chip" data-rent="600000">60만</button>
+            <button type="button" class="chip" data-rent="800000">80만</button>
+            <button type="button" class="chip" data-rent="1000000">100만</button>
           </div>
+          <p class="hint" id="rentHint">임대차계약서의 월세만(관리비·보증금 제외) · 연 한도 1,000만 원</p>
 
           <div class="field">
             <span class="label" id="bandLabel">총급여 구간 <span class="opt">본인 기준</span></span>
@@ -360,25 +440,26 @@ footer a{color:var(--brand-d)}
               <button type="button" data-band="mid" aria-pressed="false">5,500~8,000만</button>
               <button type="button" data-band="over" aria-pressed="false">8,000만 초과</button>
             </div>
-            <p class="hint">부부 합산이 아니라 공제받는 사람 본인의 총급여입니다. 부업이 있어 종합소득금액이 4,500만 원을 넘으면 17%가 아니라 15%가 됩니다.</p>
+            <p class="hint band-hint">부부 합산이 아니라 본인 총급여 기준<span class="req-more">이며, 부업이 있어 종합소득금액이 4,500만 원을 넘으면 17%가 아니라 15%가 됩니다</span>.</p>
           </div>
 
           <div class="field">
-            <span class="label">요건 3가지</span>
-            <div class="checks">
-              <label class="check"><input type="checkbox" id="c1" checked><span><b>12월 31일 기준 무주택 세대주</b> — 세대주가 주택 관련 공제를 받지 않았다면 세대원도 가능</span></label>
-              <label class="check"><input type="checkbox" id="c2" checked><span><b>전입신고 완료</b> — 임대차계약서 주소와 주민등록등본 주소가 같습니다</span></label>
-              <label class="check"><input type="checkbox" id="c3" checked><span><b>85㎡ 이하 또는 기준시가 4억 원 이하</b> — 주거용 오피스텔·고시원 포함</span></label>
+            <span class="label" id="reqLabel">요건 3가지 <span class="opt">모두 해당되면 체크</span><button class="check-all" type="button" id="checkAll" aria-pressed="false">전체 체크</button></span>
+            <div class="checks" role="group" aria-labelledby="reqLabel">
+              <label class="check"><input type="checkbox" id="c1"><span class="req-full"><b>12월 31일 기준 무주택 세대주</b><span class="req-more"> — 세대주가 주택 관련 공제를 받지 않았다면 세대원도 가능</span></span><span class="req-short">무주택 세대주</span></label>
+              <label class="check"><input type="checkbox" id="c2"><span class="req-full"><b>전입신고 완료</b> — 계약서 주소 = 등본 주소</span><span class="req-short">전입신고</span></label>
+              <label class="check"><input type="checkbox" id="c3"><span class="req-full"><b>85㎡ 이하 또는 기준시가 4억 원 이하</b><span class="req-more"> — 주거용 오피스텔·고시원 포함</span></span><span class="req-short">85㎡·4억↓</span></label>
             </div>
+            <p class="req-hint"><span class="req-nuance">12/31 기준 · 세대원 예외 가능 · 계약서 주소=등본 주소 · 주거용 오피스텔 포함 · </span>하나라도 해당하지 않으면 0원. <a href="#rent-cond">조건 7가지</a></p>
           </div>
 
           <button class="btn-calc" type="button" id="calcRent">세액공제 계산하기</button>
-          <p class="calc-note">2026년 귀속(공제율·한도 동일) 기준 · 화면 안에서만 계산하고 아무것도 저장하지 않습니다</p>
+          <p class="calc-note">2026년 귀속 기준 · 화면 안에서만 계산, 저장 없음</p>
         </div>
 
         <div class="receipt" id="rentOut">
           <div class="rbadges"><span class="rb">세액공제</span><span class="rb">2026년 귀속(공제율·한도 동일)</span></div>
-          <p class="rt">예상 세액공제</p>
+          <p class="rt" id="rentLabel">요건 확인 후 계산</p>
           <p class="big"><span id="rentCredit">1,700,000</span><span class="won-unit">원</span></p>
           <p class="rsub" id="rentSub">월세 90만 원 × 12개월 = 1,080만 → 한도 1,000만 원 → 17%</p>
           <div class="rgrid">
@@ -390,14 +471,15 @@ footer a{color:var(--brand-d)}
           <div class="warnbox" id="rentWarn"></div>
         </div>
 
-        <!-- RES-CTA:START — 월세 세액공제 결과 바로 아래 1줄 유료 동선 (2026-12-14). cta_pos=result -->
-        <a class="res-cta" href="https://www.latpeed.com/products/XE8V0?utm_source=bykosh&amp;utm_medium=refund_result" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
-          <span class="res-cta-t">연말정산 정리는 오피스킷으로</span>
-          <span class="res-cta-p">12,900원 →</span>
+        <!-- RES-CTA:START — 월세 세액공제 결과 바로 아래 유료 동선 (2026-12-21 맥락 보강: 오피스킷 → 급여·주휴수당 정산 시트). cta_pos=result -->
+        <a class="res-cta" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=refund_result" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
+          <span class="res-cta-t">월세 낼 알바 급여·주휴수당 정산은 시트로</span>
+          <span class="res-cta-p">6,900원 →</span>
         </a>
-        <a class="res-cta res-cta--alt" href="https://kmong.com/gig/906009?utm_source=bykosh&amp;utm_medium=refund_result" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
-          <span class="res-cta-t">크몽에서도 받기 · 노션 작업판 템플릿 포함 6개 파일</span>
-          <span class="res-cta-p">22,000원 →</span>
+        <p class="res-cta-cap">2027 최저임금 반영 급여·주휴수당 자동 계산 시트(엑셀 3장 + 가이드 PDF 13쪽) · 래피드(latpeed.com)에서 결제</p>
+        <a class="res-cta res-cta--alt" href="/life-roi/">
+          <span class="res-cta-t">자취 고정비·실질 시급 정산은 무료 계산기로</span>
+          <span class="res-cta-p">열기 →</span>
         </a>
         <!-- RES-CTA:END -->
 
@@ -440,7 +522,7 @@ footer a{color:var(--brand-d)}
               <button type="button" class="chip" data-inc="20000000">2,000만</button>
               <button type="button" class="chip" data-inc="30000000">3,000만</button>
             </div>
-            <p class="hint" id="incHint">원천징수영수증의 지급액 합계, 또는 홈택스 지급명세서의 총 지급액입니다. 3.3%가 떼인 금액이 아니라 떼기 전 금액을 넣습니다.</p>
+            <p class="hint" id="incHint">원천징수영수증·홈택스 지급명세서의 지급액 합계(3.3%를 떼기 전 금액).</p>
           </div>
 
           <div class="field">
@@ -460,7 +542,7 @@ footer a{color:var(--brand-d)}
             <div class="inputbox" id="rateBox" style="margin-top:8px;display:none">
               <input id="rateIn" type="text" inputmode="decimal" value="69.8" autocomplete="off" aria-label="단순경비율(%)"><span class="unit">%</span>
             </div>
-            <p class="hint">2025년 귀속 국세청 고시 단순경비율입니다. 수입 4,000만 원을 넘는 부분에는 더 낮은 '초과율'이 적용됩니다. 실제 업종코드는 원천징수한 회사가 신고한 값이라 홈택스 지급명세서에서 확인하세요.</p>
+            <p class="hint">2025년 귀속 국세청 고시 단순경비율 · 수입 4,000만 원을 넘는 부분은 더 낮은 '초과율' 적용<span class="req-more">. 실제 업종코드는 원천징수한 회사가 신고한 값이라 홈택스 지급명세서에서 확인하세요</span>.</p>
           </div>
 
           <button class="btn-calc" type="button" id="calcTax">환급액 계산하기</button>
@@ -481,11 +563,12 @@ footer a{color:var(--brand-d)}
           <div class="warnbox" id="taxWarn"></div>
         </div>
 
-        <!-- RES-CTA:START — 3.3% 환급 결과 바로 아래 1줄 유료 동선 (2026-12-14). cta_pos=result -->
+        <!-- RES-CTA:START — 3.3% 환급 결과 바로 아래 유료 동선 (2026-12-14 · 2026-12-21 맥락 문구 보강). cta_pos=result -->
         <a class="res-cta" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=refund_result" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
-          <span class="res-cta-t">3.3% 급여 정산은 시트로</span>
+          <span class="res-cta-t">3.3% 알바 급여·주휴수당 한 해 정산은 시트로</span>
           <span class="res-cta-p">6,900원 →</span>
         </a>
+        <p class="res-cta-cap">2027 최저임금 반영 급여·주휴수당 자동 계산 시트(엑셀 3장 + 가이드 PDF 13쪽) · 래피드(latpeed.com)에서 결제</p>
         <!-- RES-CTA:END -->
 
         <!-- SHARE:START — 3.3% 환급 결과 카드 저장·공유 (2026-12-16) -->
@@ -520,7 +603,7 @@ footer a{color:var(--brand-d)}
   </section>
 
   <section class="sec">
-    <details class="acc" open>
+    <details class="acc" id="rent-cond" open>
       <summary><h2>월세 세액공제 — 조건 7가지와 두 구간</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">요건은 소득·세대·집·주소 네 갈래입니다. 하나라도 빠지면 공제액이 0원이 되므로, 계산기보다 이 목록을 먼저 확인하세요.</p>
@@ -785,6 +868,29 @@ footer a{color:var(--brand-d)}
     </details>
   </section>
 
+  <!-- NEXT-CTA:START — 환급·고정비 정산 맥락의 하단 CTA (2026-12-21). cta_pos=bottom -->
+  <section class="sec" id="next-cta" aria-labelledby="next-title">
+    <div class="info next-box">
+      <h2 id="next-title">환급액 나왔다면, 급여·고정비도 한 번에 정리</h2>
+      <p>월세·3.3% 환급은 한 해에 한 번이지만, 급여명세서와 자취 고정비는 달마다 반복됩니다. 이어서 정리하면 환급액이 어디서 새는지 보입니다.</p>
+      <div class="next-grid">
+        <a class="next-card" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=refund_bottom" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="bottom">
+          <span class="next-tag">유료 시트 · 6,900원</span>
+          <b>알바 급여·주휴수당 자동 계산 시트</b>
+          <span class="next-desc">2027 최저임금 반영 · 엑셀 3장 + 사용가이드 PDF 13쪽 · 월별 15시간 판정과 3.3% vs 4대보험 비교</span>
+          <span class="next-go">래피드(latpeed.com)에서 받기 →</span>
+        </a>
+        <a class="next-card" href="/life-roi/">
+          <span class="next-tag">무료 도구</span>
+          <b>라이프 ROI · 자취 고정비 정산</b>
+          <span class="next-desc">출퇴근·식비를 뺀 실질 시급과 월세·관리비 고정비 비율을 계산합니다.</span>
+          <span class="next-go">계산하기 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- NEXT-CTA:END -->
+
 <!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
 <aside class="bk-rel" aria-label="이어서 보기">
   <h2 class="bk-rel-h">이어서 보기</h2>
@@ -993,7 +1099,20 @@ footer a{color:var(--brand-d)}
     });
   });
   ['c1', 'c2', 'c3'].forEach(function (id) {
-    if ($(id)) $(id).addEventListener('change', function () { calcStart(); calcRent(); });
+    if ($(id)) $(id).addEventListener('change', function () { calcStart(); syncCheckAll(); calcRent(); });
+  });
+  var checkAllBtn = $('checkAll');
+  function syncCheckAll() {
+    if (!checkAllBtn) return;
+    var on = ['c1', 'c2', 'c3'].every(function (id) { return $(id) && $(id).checked; });
+    checkAllBtn.textContent = on ? '전체 해제' : '전체 체크';
+    checkAllBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  if (checkAllBtn) checkAllBtn.addEventListener('click', function () {
+    var boxes = ['c1', 'c2', 'c3'].map($).filter(Boolean);
+    var allOn = boxes.every(function (b) { return b.checked; });
+    boxes.forEach(function (b) { b.checked = !allOn; });
+    calcStart(); syncCheckAll(); calcRent();
   });
 
   function calcRent() {
@@ -1027,6 +1146,7 @@ footer a{color:var(--brand-d)}
       sub = '월세 ' + won(rent) + '원 × ' + months + '개월 = ' + won(annual) + '원 → ' + Math.round(rate * 100) + '%';
     }
     $('rentSub').textContent = sub;
+    if ($('rentLabel')) $('rentLabel').textContent = ok ? '예상 세액공제' : '요건 확인 후 계산';
 
     var warn = [];
     if (ok && months > 0 && months < 12) {
@@ -1144,6 +1264,7 @@ footer a{color:var(--brand-d)}
     $('taxOut').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
+  syncCheckAll();
   calcRent();
   calcTax();
 })();

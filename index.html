@@ -580,7 +580,27 @@
   .prod-links .prod-prev { min-height: 44px; margin-top: 0; }
   .prod-prev--kmong { border-color: #e6d3a8; background: #fffaf0; color: #7c4a03; }
   .prod-prev--kmong:hover { border-color: #d8be86; background: #fff3d9; }
-  .prod-go { flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; color: var(--brand); font-size: 12px; font-weight: 700; text-decoration: none; }
+  /* 가격·이동처 블록 (2026-12-21): 카드 오른쪽에 판매처와 실제 가격을 한눈에 */
+  .prod-price {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 1px;
+    min-width: 62px;
+    min-height: 44px;
+    padding: 2px 0 2px 6px;
+    text-align: right;
+    text-decoration: none;
+    color: inherit;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .prod-price small { display: block; font-size: 10px; font-weight: 800; color: #55657c; letter-spacing: 0.01em; }
+  .prod-price b { display: block; font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .prod-price em { display: block; font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--brand); }
+  a.prod-price:hover b, a.prod-price:hover em { text-decoration: underline; }
   .shop-note { margin: 8px 2px 0; color: var(--muted); font-size: 11.5px; }
 
   /* 접히는 소개·FAQ */
@@ -723,6 +743,9 @@
     .ctag { font-size: 9.8px; padding: 2px 7px; }
     .prod { padding: 12px 14px; gap: 10px; }
     .prod-main strong { font-size: 13.2px; }
+    .prod-price b { font-size: 13.2px; }
+    .prod-price small { font-size: 9.4px; }
+    .prod-price em { font-size: 10px; }
     .acc > summary { padding: 12px 14px; }
     .acc-body { padding: 0 14px 14px; }
     .section { padding-top: 26px; }
@@ -1002,54 +1025,56 @@
     <section class="section" id="shop" aria-labelledby="shop-title">
       <div class="head-row">
         <h2 id="shop-title">디지털 템플릿 4종</h2>
-        <p>bykosh가 만든 4종 · 콕콕콕에서 판매 중, 일부는 크몽에서도</p>
+        <p>bykosh가 만든 4종 · 래피드(latpeed.com)에서 결제, 일부는 크몽에서도</p>
       </div>
       <div class="shop">
-        <a class="prod" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored">
+        <a class="prod" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline" aria-label="래피드에서 알바 급여·주휴수당 자동 계산 시트 6,900원에 구매">
           <span class="prod-badge">시트</span>
           <span class="prod-main">
             <strong>알바 급여·주휴수당 자동 계산 시트</strong>
-            <small>엑셀·구글시트 · 사용가이드 PDF 13쪽 · bykosh</small>
+            <small>엑셀 3장 + 사용가이드 PDF 13쪽 · 2027 최저임금 반영 · bykosh</small>
           </span>
-          <span class="prod-go">보기 ↗</span>
+          <span class="prod-price"><small>래피드에서</small><b>6,900원</b><em>구매 ↗</em></span>
         </a>
         <div class="prod">
           <span class="prod-badge">전자책</span>
           <span class="prod-main">
             <a class="prod-hit" href="/ai-office/"><strong>AI 오피스 구축 키트</strong></a>
-            <small>래피드 12,900원(4파일) / 크몽 22,000원(6파일·노션 템플릿 포함)</small>
-            <small>전자책 75쪽 + 프롬프트 10종 + 웹 채팅방 HTML · bykosh</small>
+            <small>전자책 75쪽 + 프롬프트 10종 + 채팅방 HTML + README · 래피드 4개 파일 · bykosh</small>
+            <small>크몽은 노션 작업판 템플릿 포함 6개 파일 · 22,000원</small>
             <span class="prod-links">
-              <a class="prod-prev" href="/preview/ai-office-10p.pdf" target="_blank" rel="noopener">10쪽 미리보기 PDF</a>
+              <a class="prod-prev" href="/ai-office/">상세 랜딩 →</a>
+              <a class="prod-prev" href="/preview/ai-office-10p.pdf" target="_blank" rel="noopener">미리보기 PDF</a>
               <a class="prod-prev prod-prev--kmong" href="https://kmong.com/gig/906009?utm_source=bykosh&amp;utm_medium=hub" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline">크몽 22,000원 ↗</a>
             </span>
           </span>
-          <a class="prod-go" href="https://www.latpeed.com/products/XE8V0?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored">구매 ↗</a>
+          <a class="prod-price" href="https://www.latpeed.com/products/XE8V0?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline" aria-label="래피드에서 AI 오피스 구축 키트 12,900원에 구매"><small>래피드에서</small><b>12,900원</b><em>구매 ↗</em></a>
         </div>
         <div class="prod">
           <span class="prod-badge">노션</span>
           <span class="prod-main">
-            <a class="prod-hit" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored"><strong>2027 뉴질랜드 워홀 노션 템플릿</strong></a>
-            <small>출국 준비부터 IRD 환급까지 노션 데이터베이스 7종 · bykosh</small>
+            <a class="prod-hit" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline"><strong>2027 뉴질랜드 워홀 노션 템플릿</strong></a>
+            <small>노션 DB 7개 + 영문 템플릿 10종 · 출국 준비부터 IRD 환급까지 · bykosh</small>
             <span class="prod-links">
-              <a class="prod-prev prod-prev--kmong" href="https://kmong.com/gig/905795?utm_source=bykosh&amp;utm_medium=hub" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline">노션 세팅 맞춤 대행 · 15,000원~ (크몽) ↗</a>
+              <a class="prod-prev" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline">상세 안내 →</a>
+              <a class="prod-prev prod-prev--kmong" href="https://kmong.com/gig/905795?utm_source=bykosh&amp;utm_medium=hub" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline">크몽 맞춤 대행 15,000원~ ↗</a>
             </span>
           </span>
-          <a class="prod-go" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored">보기 ↗</a>
+          <a class="prod-price" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline" aria-label="래피드에서 2027 뉴질랜드 워홀 노션 템플릿 9,900원에 구매"><small>래피드에서</small><b>9,900원</b><em>구매 ↗</em></a>
         </div>
         <div class="prod">
           <span class="prod-badge">복지</span>
           <span class="prod-main">
             <a class="prod-hit" href="/welfare/"><strong>프로포절·예산·집행 정산·결과보고 통합관리 팩</strong></a>
-            <small>Deluxe 29,900원 · 엑셀·한글·PDF 6종 · 14규칙 자동 검증 · bykosh</small>
+            <small>Deluxe 6종(워크북 3종·한글 2종·가이드 PDF 11쪽) · 14규칙 자동 검증 · bykosh</small>
             <span class="prod-links">
-              <a class="prod-prev" href="/welfare/">14규칙·구성 자세히 보기</a>
+              <a class="prod-prev" href="/welfare/">구성·미리보기 랜딩 →</a>
             </span>
           </span>
-          <a class="prod-go" href="https://www.latpeed.com/products/xFKOC?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline">구매 ↗</a>
+          <a class="prod-price" href="https://www.latpeed.com/products/xFKOC?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline" aria-label="래피드에서 사회복지 프로포절 통합관리 팩 Deluxe 29,900원에 구매"><small>래피드에서</small><b>29,900원</b><em>구매 ↗</em></a>
         </div>
       </div>
-      <p class="shop-note">가격과 구성은 판매 페이지에서 확인하세요. 무료로 쓰는 계산기는 위 목록에 있습니다.</p>
+      <p class="shop-note">표시한 가격·구성은 2026-12-21 각 판매 페이지에서 확인한 값입니다. 결제는 래피드(latpeed.com)·크몽에서 이루어지며, 무료로 쓰는 계산기는 위 목록에 있습니다.</p>
     </section>
 
     <section class="section" id="about" aria-labelledby="about-title">
