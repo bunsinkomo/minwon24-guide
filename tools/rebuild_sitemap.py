@@ -5,6 +5,8 @@ AdSense 「가치가 별로 없는 콘텐츠」 대응 — 게임·실험 페이
 priority 0.9 를 받고 사이트맵 앞쪽에 몰려 있던 구성을, 생활 정보·도구·가이드를
 앞세우고 게임은 뒤로 내린다. 2026-12-13부터는 게임 8종을 `noindex, follow`로 돌리고
 사이트맵에서 아예 빼서, 색인되는 URL은 정보·도구·가이드만 남긴다.
+2026-12-21 클린 모드(P0): 미출시 앱(Notevy 3쪽)·법적 고지(/senior-care-privacy/),
+제휴 링크가 몰린 /deals/(대안 B)도 `noindex, follow`로 돌리고 사이트맵에서 뺀다.
 
     python3 tools/rebuild_sitemap.py           # 다시 쓰기
     python3 tools/rebuild_sitemap.py --check   # 규칙과 다르면 종료 코드 1
@@ -26,15 +28,16 @@ LASTMOD_BY_PATH = {
     "/refund-calculator/": "2026-12-21",
     "/juhyu-calculator/": "2026-12-21",
     "/case-01/": "2026-12-18",
-    "/senior-care-privacy/": "2026-12-18",
     # 2026-12-19: 양주시 17단계 신설 + 36개 지역 동기화(허브·소개·문의·방침·야간 가이드·가이드)
     "/yangju/": "2026-12-19",
-    "/minwon24/": "2026-12-19",
-    "/about/": "2026-12-19",
-    "/contact/": "2026-12-19",
-    "/privacy.html": "2026-12-19",
-    "/guides/": "2026-12-19",
-    "/guides/minwon24-night-guide.html": "2026-12-19",
+    "/minwon24/": "2026-12-21",
+    "/about/": "2026-12-21",
+    "/contact/": "2026-12-21",
+    "/privacy.html": "2026-12-21",
+    "/guides/": "2026-12-21",
+    "/guides/minwon24-night-guide.html": "2026-12-21",
+    "/guides/juhyu-guide.html": "2026-12-21",
+    "/life-roi/": "2026-12-21",
     # 2026-12-21: /welfare-calculator/ 신설 + /severance-calculator/ 신설 + /welfare/·/net-pay-calculator/·/juhyu-calculator/·/refund-calculator/ 연결 + 허브 카드·푸터
     # 2026-12-21 (자율 가동 2차): 미색인 시군 5곳 본문 보강(#route·#p24·FAQ)
     "/uiwang/": "2026-12-21",
@@ -63,8 +66,10 @@ CITIES = [
 
 # 2026-12-19: 36개 지역 전환으로 모든 시군 페이지의 og:image:alt·지역 목록을 갱신해
 # 시군 페이지 36곳 모두 그날 날짜로 올린다(기존 12/15 날짜가 남지 않게).
+# 2026-12-21: AdSense 클린 모드(P0-2) — 36개 시군 연관 카드를 무료 동선으로 바꿔
+# 시군 페이지 36곳 모두 2026-12-21 로 올린다.
 for _c in CITIES:
-    LASTMOD_BY_PATH.setdefault(f"/{_c}/", "2026-12-19")
+    LASTMOD_BY_PATH.setdefault(f"/{_c}/", "2026-12-21")
 
 # (경로, priority, changefreq) — 정보·도구·가이드 먼저, 게임·실험은 뒤
 PAGES = (
@@ -85,14 +90,9 @@ PAGES = (
        ("/about/", "0.6", "monthly"),
        ("/contact/", "0.5", "yearly"),
        ("/privacy.html", "0.3", "yearly"),
-       ("/deals/", "0.7", "daily"),
        ("/survey/", "0.6", "monthly"),
        ("/ai-office/", "0.6", "monthly"),
        ("/welfare/", "0.6", "monthly"),
-       ("/notevy/", "0.5", "monthly"),
-       ("/notevy/privacy/", "0.3", "yearly"),
-       ("/notevy/terms/", "0.3", "yearly"),
-       ("/senior-care-privacy/", "0.3", "yearly"),
        ("/en/korea-wh/", "0.7", "monthly"),
        ("/en/korea-wh/pay/", "0.6", "monthly"),
        ("/ja/korea-wh/", "0.7", "monthly"),
@@ -108,13 +108,16 @@ PAGES = (
 # 검색 색인·사이트맵에서는 뺀다. 다시 색인하려면 여기와 GAME_NOINDEX_PAGES를 함께 고친다.
 GAME_NOINDEX_PAGES = ("/night/", "/island/", "/island/en/", "/korea-life/",
                       "/2126/", "/cvs/", "/terrasim/", "/lab/survive-12s/")
+# 2026-12-21 클린 모드(P0-1·P0-4)로 사이트맵에서 뺀 `noindex, follow` 페이지.
+CLEAN_NOINDEX_PAGES = ("/notevy/", "/notevy/privacy/", "/notevy/terms/",
+                       "/senior-care-privacy/", "/deals/")
 
 
 def build():
     out = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, prio, freq in PAGES:
-        assert path not in GAME_NOINDEX_PAGES, path
+        assert path not in GAME_NOINDEX_PAGES and path not in CLEAN_NOINDEX_PAGES, path
         lastmod = LASTMOD_BY_PATH.get(path, LASTMOD)
         out += ["  <url>",
                 f"    <loc>{SITE}{path}</loc>",
@@ -137,9 +140,9 @@ def main():
     old = io.open(path, encoding="utf-8").read()
     old_urls = sorted(current_urls())
     new_urls = sorted(f"{SITE}{p}" for p, _, _ in PAGES)
-    stray = [u for u in old_urls if u.replace(SITE, "") in GAME_NOINDEX_PAGES]
+    stray = [u for u in old_urls if u.replace(SITE, "") in GAME_NOINDEX_PAGES + CLEAN_NOINDEX_PAGES]
     if stray and "--check" in sys.argv:
-        print("  noindex 게임이 사이트맵에 남아 있음:", stray)
+        print("  noindex 페이지가 사이트맵에 남아 있음:", stray)
     if "--check" in sys.argv:
         ok = old == want and old_urls == new_urls
         print("sitemap:", "일치" if ok else "재생성 필요")

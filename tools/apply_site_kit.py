@@ -4,7 +4,8 @@
 디자인 2안(전 페이지 네비·컬러·연관 카드 통일)의 실제 적용 도구.
 페이지별 CSS는 그대로 두고 assets/site-kit.css 한 장만 링크해 .bk-* 규격으로 맞춘다.
 
-  python3 tools/apply_site_kit.py            # 적용
+  python3 tools/apply_site_kit.py            # 적용 (클린 모드 기본)
+  python3 tools/apply_site_kit.py --paid     # 승인 후 유료 시트 카드 포함해 적용
   python3 tools/apply_site_kit.py --check    # 적용 상태만 확인 (배포 전 게이트)
 """
 import io
@@ -25,8 +26,9 @@ CHIP_END = "<!-- BK-CHIPS:END -->"
 # 2026-12-12: AdSense '가치가 별로 없는 콘텐츠' 대응 — 메뉴 비중을 정보·가이드 중심으로
 # 바꾸고 소개(/about/)를 메뉴에 올렸다. 게임은 가이드 뒤로 내렸다.
 # 2026-12-12: 공통 메뉴에서 민원24 제거(홈·메뉴에서만 숨김). 페이지·사이트맵은 유지.
+# 2026-12-21: AdSense 클린 모드(P0-5) — 홈·허브로 가는 동선을 살리려고 민원24 메뉴를 복원한다.
 NAV = {
-    "ko": [("생활도구", "/#tools"), ("자취핫딜", "/deals/"), ("가이드", "/guides/"), ("게임", "/#games"), ("소개", "/about/")],
+    "ko": [("생활도구", "/#tools"), ("민원24", "/minwon24/"), ("자취핫딜", "/deals/"), ("가이드", "/guides/"), ("게임", "/#games"), ("소개", "/about/")],
     "en": [("Tools", "/#tools"), ("Deals", "/deals/"), ("Guides", "/guides/"), ("Games", "/#games"), ("About", "/about/")],
     "ja": [("ツール", "/#tools"), ("お買い得", "/deals/"), ("ガイド", "/guides/"), ("ゲーム", "/#games"), ("サイト紹介", "/about/")],
 }
@@ -83,6 +85,9 @@ CARDS_JA = {
 }
 # 실상품(래피드) 카드 — 외부 결제 링크. target·sponsored rel 을 붙이고 utm_medium 은 페이지별로 받는다.
 SPONSORED = {"sheet"}
+# 2026-12-21 AdSense 클린 모드(P0-2) — 심사 중에는 연관 카드의 유료 결제 카드(sheet·래피드 mdcw2)를
+# 무료 동선(가이드·ROI·주휴 가이드)으로 바꾼다. 승인 후 유료 카드를 되살리려면 `--paid` 로 돌린다.
+CLEAN = "--paid" not in sys.argv
 GO = {"sheet": {"ko": "시트 보기 →", "en": "See the sheet →", "ja": "シートを見る →"}}
 UTM_SOURCE = "bykosh"
 # 유료 카드 상품 코드 — 연관 카드 링크에도 utm_content 로 붙여 CTA(result·bottom)와 상품을 맞춘다.
@@ -312,8 +317,9 @@ def commit(path, html):
 
 def apply_region_pages():
     """민원24 시군 36곳 + 허브: 36개 지역 네비 → 공통 슬림 네비, 하단에 지역 전체 목록·연관 카드."""
-    # 검색 유입이 가장 많은 페이지군 — 도구 → 자체 상품(ai-office) → 유료 시트(래피드) 순으로 깐다.
-    cards = ["calc", "roi", "ai-office", "sheet"]
+    # 검색 유입이 가장 많은 페이지군 — 도구 → 자체 상품(ai-office) → 무료 가이드 순으로 깐다.
+    # 2026-12-21 클린 모드(P0-2): 유료 시트(mdcw2) 카드를 무료 가이드로 교체(--paid 로 복원).
+    cards = ["calc", "roi", "ai-office", "guides" if CLEAN else "sheet"]
     for slug in REGION_SLUGS:
         path = f"{slug}/index.html"
         html = ensure_css(read(path), path)
@@ -362,22 +368,26 @@ def apply_welfare_calculator():
 
 def apply_severance_calculator():
     """퇴직금·미사용 연차수당 계산기(/severance-calculator/): 공통 슬림 네비 + 연관 카드.
-    2026-12-21 신설 — 연관 카드 4장은 /net-pay-calculator/, /juhyu-calculator/, /refund-calculator/, 래피드 mdcw2."""
+    2026-12-21 신설 — 연관 카드 4장은 /net-pay-calculator/, /juhyu-calculator/, /refund-calculator/, 래피드 mdcw2.
+    2026-12-21 클린 모드(P0-2): 마지막 유료 시트 카드를 무료 가이드로 교체(--paid 로 복원).
+    """
     path = "severance-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["netpay", "calc", "refund", "sheet"], medium="severance_calc"))
+    html = place_rel(html, rel(["netpay", "calc", "refund", "guides" if CLEAN else "sheet"], medium="severance_calc"))
     commit(path, html)
 
 
 def apply_unemployment_calculator():
     """실업급여(구직급여) 계산기(/unemployment-calculator/): 공통 슬림 네비 + 연관 카드.
     2026-12-21 신설 — 연관 카드 4장은 /severance-calculator/, /net-pay-calculator/, /juhyu-calculator/, 래피드 mdcw2.
-    2026-12-21: 코비 P2 제안 — 연말정산 계산기(/year-end-tax-calculator/) 무료 동선 1장 추가(5장)."""
+    2026-12-21: 코비 P2 제안 — 연말정산 계산기(/year-end-tax-calculator/) 무료 동선 1장 추가(5장).
+    2026-12-21 클린 모드(P0-2): 유료 시트 카드를 무료 가이드로 교체(--paid 로 복원).
+    """
     path = "unemployment-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["severance", "netpay", "calc", "yeartax", "sheet"], medium="unemployment_calc"))
+    html = place_rel(html, rel(["severance", "netpay", "calc", "yeartax", "guides" if CLEAN else "sheet"], medium="unemployment_calc"))
     commit(path, html)
 
 
@@ -408,12 +418,13 @@ def apply_hub():
 
 
 def apply_guides():
+    # 2026-12-21 클린 모드(P0-2): 유료 시트 카드를 무료 동선(가이드·ROI)으로 교체(--paid 로 복원).
     pages = {
-        "guides/index.html": ["calc", "ai-office", "welfare", "sheet"],
-        "guides/juhyu-guide.html": ["calc", "roi", "sheet"],
+        "guides/index.html": ["calc", "ai-office", "welfare", "roi" if CLEAN else "sheet"],
+        "guides/juhyu-guide.html": ["calc", "roi", "guides" if CLEAN else "sheet"],
         "guides/night-strategy.html": ["night", "cvs", "terrasim"],
         "guides/island-survival-guide.html": ["island", "night", "survive"],
-        "guides/minwon24-night-guide.html": ["minwon", "calc", "ai-office", "sheet"],
+        "guides/minwon24-night-guide.html": ["minwon", "calc", "ai-office", "guides" if CLEAN else "sheet"],
     }
     for path, keys in pages.items():
         html = ensure_css(read(path), path)
@@ -466,17 +477,19 @@ def apply_docs():
 
 def apply_tools():
     # 4대보험 vs 3.3% 실수령액 비교 계산기 — 시트 CTA 는 결과 직후·하단에 있고, 하단 카드로 다른 계산기를 잇는다
+    # 2026-12-21 클린 모드(P0-2): 하단 연관 카드의 유료 시트를 무료 주휴 가이드로 교체(--paid 로 복원).
     path = "net-pay-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["calc", "refund", "roi", "sheet"], medium="netpay"))
+    html = place_rel(html, rel(["calc", "refund", "roi", "juhyu-guide" if CLEAN else "sheet"], medium="netpay"))
     commit(path, html)
 
     # 라이프 ROI: 본문(계산기 아래)에 실상품 CTA가 이미 있고, 하단 순환 카드는 페이지 끝에 다시 깐다
+    # 2026-12-21 클린 모드(P0-2): 하단 연관 카드의 유료 시트를 무료 가이드로 교체(--paid 로 복원).
     path = "life-roi/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["calc", "deals", "ai-office", "sheet"], medium="life-roi"))
+    html = place_rel(html, rel(["calc", "deals", "ai-office", "guides" if CLEAN else "sheet"], medium="life-roi"))
     commit(path, html)
 
     # 주휴수당 계산기 — 시트 CTA 는 계산 결과 직후(#sheetCta)에 있고, 하단 카드로 AI 오피스를 잇는다
@@ -488,10 +501,11 @@ def apply_tools():
 
     # 월세·3.3% 환급 계산기 — 이 페이지의 카드는 다른 도구·상품으로 잇는다
     # 2026-12-21: 같은 연말정산 축인 /year-end-tax-calculator/ 를 첫 카드로 잇는다.
+    # 2026-12-21 클린 모드(P0-2): 하단 연관 카드의 유료 시트를 무료 주휴 가이드로 교체(--paid 로 복원).
     path = "refund-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["yeartax", "calc", "ai-office", "sheet"], medium="refund"))
+    html = place_rel(html, rel(["yeartax", "calc", "ai-office", "juhyu-guide" if CLEAN else "sheet"], medium="refund"))
     commit(path, html)
 
     # 자취 핫딜 — 12:00 갱신 뒤에도 살아남도록 에디토리얼 마커 바깥에 둔다
@@ -648,6 +662,8 @@ def check():
         if path not in CHECK_NO_REL and REL_START not in html:
             bad.append(f"{path}: 연관 카드 없음")
         bad += check_sponsored(path, html)
+        if CLEAN:
+            bad += check_clean(path, html)
     bad += check_deals_rel()
     bad += check_utm_keep()
     print("검사", len(CHECK_TARGETS) + 8, "페이지")
@@ -694,6 +710,18 @@ def check_sponsored(path, html):
             bad.append(f"{path}: 유료 카드 utm_content 없음")
         if "?" not in href or "??" in href or href.count("?") > 1:
             bad.append(f"{path}: 유료 카드 쿼리 구분자 오류")
+    return bad
+
+
+def check_clean(path, html):
+    """클린 모드(기본): 연관 카드에 외부 유료 결제 카드가 남아 있으면 실패.
+
+    판매 승인 전 내부 이동 카드(/year-end-tax-calculator/ 의 data-kit-cta)는 결제 링크가 아니므로 예외.
+    """
+    bad = []
+    for m in re.finditer(r'<a class="bk-rel-card bk-rel-card--buy"[^>]*>', rel_block(html)):
+        if "data-kit-cta" not in m.group(0):
+            bad.append(f"{path}: 클린 모드인데 유료 카드(bk-rel-card--buy)가 남아 있음")
     return bad
 
 

@@ -29,12 +29,16 @@ GA_ID = "G-7GNNSLXB5Q"
 # 사이트맵에 넣지 않는 디렉터리 (noindex·내부용)
 # senior-care/: 어르신-자녀 병원 일정 공유 앱 1차 프로토타입 (2026-12-18, feat/senior-care-proto 전용)
 NOINDEX_DIRS = ("demo/", "pickle-room/", "senior-care/")
-# 사이트맵에서 빼고 `noindex, follow`로 두는 웹게임 (2026-12-13, AdSense 「가치가 별로 없는 콘텐츠」 대응)
-# 메뉴·허브 카드로는 그대로 열리지만 검색 색인 대상은 아니다. 되돌릴 때는 tools/rebuild_sitemap.py의
-# GAME_NOINDEX_PAGES와 같이 고친다. (2026-12-18 case-01 검색 공개로 제외)
+# 사이트맵에서 빼고 `noindex, follow`로 두는 페이지.
+# 2026-12-13 웹게임 8종 (AdSense 「가치가 별로 없는 콘텐츠」 대응)
+# 2026-12-21 클린 모드 P0: 미출시 앱 Notevy 3쪽·법적 고지(/senior-care-privacy/)·island 방침 2쪽,
+#                   제휴 링크가 몰린 /deals/(대안 B) — 화면엔 남기고 색인·사이트맵에서만 뺀다.
 NOINDEX_PAGES = {
     "night/index.html", "island/index.html", "island/en/index.html", "korea-life/index.html",
     "2126/index.html", "cvs/index.html", "terrasim/index.html", "lab/survive-12s/index.html",
+    "notevy/index.html", "notevy/privacy/index.html", "notevy/terms/index.html",
+    "senior-care-privacy/index.html", "island/privacy.html", "island/en/privacy.html",
+    "deals/index.html",
 }
 # 사이트맵에 넣지 않는 파일 (리디렉션·검증 파일)
 SKIP_PAGES = {"404.html", "juhyu/index.html", "study/index.html", "google6abca4ca311725f2.html"}
@@ -143,9 +147,9 @@ def check_head(locs):
             problems["noindex"].append(f"{r}: demo/pickle-room은 noindex여야 함")
         if r in NOINDEX_PAGES:
             if not is_noindex:
-                problems["noindex"].append(f"{r}: 게임 페이지는 noindex여야 함")
+                problems["noindex"].append(f"{r}: noindex 페이지는 noindex여야 함")
             if in_sitemap:
-                problems["sitemap"].append(f"{r}: noindex 게임이 사이트맵에 있음")
+                problems["sitemap"].append(f"{r}: noindex 페이지가 사이트맵에 있음")
         if (r.startswith(NOINDEX_DIRS) or r in SKIP_PAGES) and in_sitemap:
             problems["sitemap"].append(f"{r}: noindex 페이지가 사이트맵에 있음")
         if r not in SKIP_PAGES and not r.startswith(NOINDEX_DIRS) and r not in NOINDEX_PAGES:
@@ -457,9 +461,9 @@ def main():
             paths = [p.strip() for p in args.paths.split(",") if p.strip()]
         else:
             paths = [u[len(SITE):] or "/" for u in locs if not u.endswith(".html")]
-            # 사이트맵에서 뺀 noindex 페이지(웹게임)도 화면은 계속 쓰는 페이지라 모바일 검사는 유지한다.
+            # 사이트맵에서 뺀 noindex 페이지도 화면은 계속 쓰는 페이지라 모바일 검사는 유지한다.
             for p in sorted(NOINDEX_PAGES):
-                screen = "/" + p[:-len("index.html")]
+                screen = "/" + (p[:-len("index.html")] if p.endswith("index.html") else p)
                 if screen not in paths:
                     paths.append(screen)
         fails = check_mobile(paths)

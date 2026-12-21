@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
+Disallow: /tools/
+
 Sitemap: https://bykosh.com/sitemap.xml
