@@ -318,11 +318,12 @@ def apply_welfare():
 
 def apply_welfare_calculator():
     """사회복지 보조금 5단 비목·단가 검증 계산기(/welfare-calculator/): 공통 슬림 네비 + 연관 카드.
-    2026-12-21 신설 — 코랩 완제품. 유료 카드는 래피드 mdcw2(시트)만 두고, 프로포절 팩은 /welfare/ 상세로 잇는다."""
+    2026-12-21 신설 — 코랩 완제품. 2026-12-21: 독자층과 무관한 알바 급여 시트(mdcw2) 카드는 걷어내고
+    프로포절 팩(/welfare/)·실수령액 계산기·주휴수당 계산기 무료 동선 3장만 둔다."""
     path = "welfare-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["welfare", "netpay", "calc", "sheet"], medium="welfare_calc"))
+    html = place_rel(html, rel(["welfare", "netpay", "calc"], medium="welfare_calc"))
     commit(path, html)
 
 
