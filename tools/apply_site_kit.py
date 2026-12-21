@@ -176,7 +176,8 @@ def rel(keys, lang="ko", dark=False, heading=None, medium="rel", on_dark=False):
     head = heading or ("Keep exploring" if lang == "en" else "続けて見る" if lang == "ja" else "이어서 보기")
     go = "Open →" if lang == "en" else "開く →" if lang == "ja" else "열어보기 →"
     cls = " bk-rel--dark" if dark else (" bk-rel--darkpage" if on_dark else "")
-    grid = "bk-rel-grid bk-rel-grid--four" if len(keys) >= 4 else "bk-rel-grid"
+    grid = ("bk-rel-grid bk-rel-grid--five" if len(keys) >= 5 else
+            "bk-rel-grid bk-rel-grid--four" if len(keys) == 4 else "bk-rel-grid")
     out = [REL_START, f'<aside class="bk-rel{cls}" aria-label="{head}">',
            f'  <h2 class="bk-rel-h">{head}</h2>', f'  <div class="{grid}">']
     for key in keys:
@@ -350,11 +351,12 @@ def apply_welfare():
 def apply_welfare_calculator():
     """사회복지 보조금 5단 비목·단가 검증 계산기(/welfare-calculator/): 공통 슬림 네비 + 연관 카드.
     2026-12-21 신설 — 코랩 완제품. 2026-12-21: 독자층과 무관한 알바 급여 시트(mdcw2) 카드는 걷어내고
-    프로포절 팩(/welfare/)·실수령액 계산기·주휴수당 계산기 무료 동선 3장만 둔다."""
+    프로포절 팩(/welfare/)·실수령액 계산기·주휴수당 계산기 무료 동선 3장만 둔다.
+    2026-12-21: 코비 P2 제안 — 연말정산 계산기(/year-end-tax-calculator/) 무료 동선 1장 추가."""
     path = "welfare-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["welfare", "netpay", "calc"], medium="welfare_calc"))
+    html = place_rel(html, rel(["welfare", "netpay", "calc", "yeartax"], medium="welfare_calc"))
     commit(path, html)
 
 
@@ -370,11 +372,12 @@ def apply_severance_calculator():
 
 def apply_unemployment_calculator():
     """실업급여(구직급여) 계산기(/unemployment-calculator/): 공통 슬림 네비 + 연관 카드.
-    2026-12-21 신설 — 연관 카드 4장은 /severance-calculator/, /net-pay-calculator/, /juhyu-calculator/, 래피드 mdcw2."""
+    2026-12-21 신설 — 연관 카드 4장은 /severance-calculator/, /net-pay-calculator/, /juhyu-calculator/, 래피드 mdcw2.
+    2026-12-21: 코비 P2 제안 — 연말정산 계산기(/year-end-tax-calculator/) 무료 동선 1장 추가(5장)."""
     path = "unemployment-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["severance", "netpay", "calc", "sheet"], medium="unemployment_calc"))
+    html = place_rel(html, rel(["severance", "netpay", "calc", "yeartax", "sheet"], medium="unemployment_calc"))
     commit(path, html)
 
 

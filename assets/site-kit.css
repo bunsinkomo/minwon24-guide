@@ -221,6 +221,9 @@ html { scroll-padding-top: calc(var(--bk-bar-h) + 6px); }
 /* 카드 4장(도구 2 + 자체 상품 + 유료 시트): 좁은 화면은 1열, 중간 2×2, 넓으면 4열 */
 @media (min-width: 620px) { .bk-rel-grid--four { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 980px) { .bk-rel-grid--four { grid-template-columns: repeat(4, 1fr); } }
+/* 카드 5장: 좁은 화면 1열, 중간 2열, 넓으면 3열(3+2) */
+@media (min-width: 620px) { .bk-rel-grid--five { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .bk-rel-grid--five { grid-template-columns: repeat(3, 1fr); } }
 
 .bk-rel-card {
   display: flex;

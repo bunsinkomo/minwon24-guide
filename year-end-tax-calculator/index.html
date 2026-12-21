@@ -519,7 +519,7 @@ footer a{color:var(--brand-d)}
         <div class="field">
           <label class="label" for="child9">9세 이상 자녀 <span class="opt">자녀세액공제</span></label>
           <div class="inputbox"><input id="child9" type="text" inputmode="numeric" value="1" autocomplete="off"><span class="unit">명</span></div>
-          <p class="hint">1명 25만 · 2명 55만 · 3명 이상 55만 + 1명당 40만원. 2026년 귀속 기준은 2006~2016년생(9세 이상)입니다.</p>
+          <p class="hint">1명 25만 · 2명 55만 · 3명 이상 55만 + 1명당 40만원. 2026년 귀속 기준은 2006~2016년생(9세 이상)입니다. <b>2017년생은 자녀세액공제에서 제외(2030년부터 적용)되어 카드 가산만 해당</b>하므로 ‘9세 미만’ 칸에 입력하세요.</p>
         </div>
         <div class="field">
           <label class="label" for="childU9">9세 미만 자녀 <span class="opt">카드 한도 가산용</span></label>
@@ -572,11 +572,11 @@ footer a{color:var(--brand-d)}
           <button type="button" class="chip" data-rent="8400000">월 70만</button>
           <button type="button" class="chip" data-rent="0">월세 없음</button>
         </div>
-        <p class="hint">2026년 1~12월 실제 지급한 월세 합계입니다. 현금으로 낸 월세는 증빙이 없어 인정되지 않으니 계좌이체 내역을 준비하세요. 공제 대상 월세는 부부 합산 연 <b>1,000만원</b> 한도입니다.</p>
+        <p class="hint">2026년 1~12월 실제 지급한 월세 합계입니다. 현금으로 낸 월세는 증빙이 없어 인정되지 않으니 계좌이체 내역을 준비하세요. 공제 대상 월세는 부부 합산 연 <b>1,000만원</b> 한도이며, 주소를 달리하는 무주택 맞벌이 배우자는 <b>각자 공제</b>(부부 합산 1,000만원 한도)받습니다.</p>
       </div>
 
       <div class="checks">
-        <label class="check"><input type="checkbox" id="rentOk" checked><span><b>요건 충족</b> — 무주택 세대주(요건 맞는 세대원 포함) · 전입신고 주소 = 임대차계약 주소 · 국민주택규모(85㎡ 이하) 또는 기준시가 4억 원 이하</span></label>
+        <label class="check"><input type="checkbox" id="rentOk" checked><span><b>요건 충족</b> — 무주택 세대주(요건 맞는 세대원 포함) · 전입신고 주소 = 임대차계약 주소 · 국민주택규모(85㎡ 이하, 2026년부터 기본공제대상 자녀 3명 이상은 100㎡ 이하) 또는 기준시가 4억 원 이하</span></label>
       </div>
       <p class="hint" id="rentStatus" style="margin-top:8px"></p>
       <p class="hint">공제율은 총급여 5,500만원(종합소득금액 4,500만원) 이하 <b>17%</b>, 5,500만원 초과~8,000만원 이하 <b>15%</b>이고, 총급여 8,000만원(종합소득금액 7,000만원)을 넘으면 대상이 아닙니다. <b>2027년 귀속부터</b> 한도 1,400만원 확대·청년(15~34세) 17% 일괄 적용은 2026년 귀속에 미반영입니다.</p>
@@ -627,18 +627,19 @@ footer a{color:var(--brand-d)}
       </div>
 
       <div class="field">
-        <span class="label">교육비 <span class="opt">15% · 자녀 1명당 한도</span></span>
+        <span class="label">교육비 <span class="opt">15% · 자녀 1명당 한도 × 자녀 수</span></span>
         <div class="row">
           <div>
-            <label class="label" for="eduChild">취학전·초중고 자녀 <span class="opt">300만원 한도</span></label>
+            <label class="label" for="eduChild">취학전·초중고 자녀 <span class="opt">자녀 합계 · 1명당 300만원</span></label>
             <div class="inputbox"><input id="eduChild" type="text" inputmode="numeric" value="3,000,000" autocomplete="off"><span class="unit">원</span></div>
           </div>
           <div>
-            <label class="label" for="eduCollege">대학생 자녀 <span class="opt">900만원 한도</span></label>
+            <label class="label" for="eduCollege">대학생 자녀 <span class="opt">자녀 합계 · 1명당 900만원</span></label>
             <div class="inputbox"><input id="eduCollege" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
           </div>
         </div>
-        <p class="hint">2026년부터 <b>9세 미만·초등 2학년 이하의 예능학원·체육시설</b>과 대학생 자녀 소득요건 폐지가 반영됩니다. 대학원생·직계존속(부모님) 일반 교육비는 공제 대상이 아닙니다. 본인 교육비·장애인 특수교육비(한도 없음)는 엑셀 키트에서 따로 계산합니다.</p>
+        <p class="hint" id="eduCapNote"></p>
+        <p class="hint">교육비 한도는 <b>자녀 1명당</b>(취학전·초중고 300만원, 대학 900만원)이며, 입력한 <b>자녀 수(9세 이상 + 9세 미만)</b>만큼 한도를 계산합니다(자녀가 0명이면 최소 1명분). 각 칸에는 해당 자녀들의 <b>연간 교육비 합계</b>를 넣으세요. 2026년부터 <b>9세 미만·초등 2학년 이하의 예능학원·체육시설</b>과 대학생 자녀 소득요건 폐지가 반영됩니다. 대학원생·직계존속(부모님) 일반 교육비는 공제 대상이 아닙니다. 본인 교육비·장애인 특수교육비(한도 없음)는 엑셀 키트에서 따로 계산합니다.</p>
       </div>
 
       <div class="field">
@@ -664,7 +665,7 @@ footer a{color:var(--brand-d)}
     <!-- 결과 -->
     <div class="receipt" id="resultOut" aria-live="polite" style="margin-top:12px">
       <div class="rbadges">
-        <span class="rb">2026년 귀속 · 2027년 1~2월 신고</span>
+        <span class="rb">2026년 귀속 · 2027년 1~2월 정산</span>
         <span class="rb">지방소득세 포함</span>
         <span class="rb" id="badgeVerdict">환급 예상</span>
       </div>
@@ -706,10 +707,11 @@ footer a{color:var(--brand-d)}
 
         <h3 class="grp-h"><span class="st">③</span>4대보험 <span class="gn">총급여로 자동 추정 · 2026년 요율</span></h3>
         <div class="rowline sub"><span class="k">국민연금 <small>연금보험료공제 · 4.75% · 기준소득월액 41만~659만</small></span><span class="v" id="dPen">0원</span></div>
-        <div class="rowline sub"><span class="k">건강보험 <small>특별소득공제 · 3.595%</small></span><span class="v" id="dHea">0원</span></div>
-        <div class="rowline sub"><span class="k">장기요양 <small>건강보험료의 13.14%</small></span><span class="v" id="dLtc">0원</span></div>
-        <div class="rowline sub"><span class="k">고용보험 <small>0.9%</small></span><span class="v" id="dEmp">0원</span></div>
-        <div class="rowline"><span class="k">4대보험 합계 <small>국민연금은 ③, 나머지는 ④ 특별소득공제</small></span><span class="v" id="dInsTotal">0원</span></div>
+        <div class="rowline sub"><span class="k">건강보험 <small id="nHea">특별소득공제 · 3.595%</small></span><span class="v" id="dHea">0원</span></div>
+        <div class="rowline sub"><span class="k">장기요양 <small id="nLtc">건강보험료의 13.14%</small></span><span class="v" id="dLtc">0원</span></div>
+        <div class="rowline sub"><span class="k">고용보험 <small id="nEmp">0.9%</small></span><span class="v" id="dEmp">0원</span></div>
+        <div class="rowline"><span class="k">4대보험 합계 <small id="nInsTotal">국민연금은 연금보험료공제, 나머지는 ④ 특별소득공제</small></span><span class="v" id="dInsTotal">0원</span></div>
+        <div class="rowline hi"><span class="k">특별소득공제 합계 <small id="nSpec">건강보험 + 장기요양 + 고용보험</small></span><span class="v" id="dSpec">0원</span></div>
 
         <h3 class="grp-h"><span class="st">④</span>신용카드 등 소득공제<span class="gn">조특법 §126의2</span></h3>
         <div class="rowline sub"><span class="k">카드·현금·전통시장·대중교통 사용액 합계</span><span class="v" id="dCardTot">0원</span></div>
@@ -721,7 +723,7 @@ footer a{color:var(--brand-d)}
         <div class="rowline hi"><span class="k">신용카드 등 소득공제 합계</span><span class="v" id="dCardDed">0원</span></div>
 
         <h3 class="grp-h"><span class="st">⑤</span>소득공제 합계와 과세표준<span class="gn">소득세법 §55①</span></h3>
-        <div class="rowline"><span class="k">소득공제 합계 (한도 전) <small>② + 국민연금 + 4대보험 + ④</small></span><span class="v" id="dDedRaw">0원</span></div>
+        <div class="rowline"><span class="k">소득공제 합계 (한도 전) <small id="nDedRaw">② + 국민연금 + 특별소득공제 + ④</small></span><span class="v" id="dDedRaw">0원</span></div>
         <div class="rowline sub"><span class="k">종합한도 대상 공제액 <small>신용카드 등 · 주택자금(이 계산기는 카드만)</small></span><span class="v" id="dCapTarget">0원</span></div>
         <div class="rowline sub"><span class="k">소득공제 종합한도 <small>2,500만원</small></span><span class="v" id="dCapLimit">25,000,000원</span></div>
         <div class="rowline sub"><span class="k">종합한도 초과액</span><span class="v" id="dCapOver">0원</span></div>
@@ -740,10 +742,10 @@ footer a{color:var(--brand-d)}
         <div class="rowline sub"><span class="k">교육비 세액공제 <small id="nEduCredit"></small></span><span class="v" id="dEduCredit">0원</span></div>
         <div class="rowline sub"><span class="k">기부금 세액공제 <small id="nDonCredit"></small></span><span class="v" id="dDonCredit">0원</span></div>
         <div class="rowline sub"><span class="k">월세액 세액공제 <small id="nRentCredit"></small></span><span class="v" id="dRentCredit">0원</span></div>
-        <div class="rowline sub"><span class="k">표준세액공제 <small id="nStdCredit">특별·월세 세액공제와 택일 — 13만원에서 뺀 차액</small></span><span class="v" id="dStdCredit">0원</span></div>
+        <div class="rowline sub"><span class="k">표준세액공제 <small id="nStdCredit">특별소득공제+특별세액공제+월세와 택일 — 유리한 쪽 적용</small></span><span class="v" id="dStdCredit">0원</span></div>
         <div class="rowline hi"><span class="k">세액공제 합계 <small id="nCreditTotal"></small></span><span class="v" id="dCreditTotal">0원</span></div>
 
-        <h3 class="grp-h"><span class="st">⑦</span>결정세액과 기납부세액 비교<span class="gn">지방소득세 10% · 10원 미만 절사</span></h3>
+        <h3 class="grp-h"><span class="st">⑦</span>결정세액과 기납부세액 비교<span class="gn">지방소득세 10% · 10원 미만 절사(홈택스 처리 기준)</span></h3>
         <div class="rowline sub"><span class="k">결정세액 (소득세)</span><span class="v" id="dDecided">0원</span></div>
         <div class="rowline sub"><span class="k">지방소득세 <small id="nDecidedLocal"></small></span><span class="v" id="dDecidedLocal">0원</span></div>
         <div class="rowline hi"><span class="k">결정세액 합계 (소득세+지방)</span><span class="v" id="dDecidedTot">0원</span></div>
@@ -808,6 +810,7 @@ footer a{color:var(--brand-d)}
       <h3>맞벌이 몰아주기 비교 · 부양가족 시나리오 · 9시트 올인원 자동 정산이 필요하면?</h3>
       <p>이 계산기는 브라우저에서 주요 공제를 무료로 먼저 계산합니다. <b>2026년 귀속 연말정산 환급 시뮬레이터 &amp; 공제 한도·맞벌이 최적화 올인원 엑셀 키트(9시트·수식 402개)</b>는 여기에 더해 <b>맞벌이 몰아주기 비교</b>(본인 몰기·배우자 몰기·분산 3개 시나리오), <b>부양가족 8명 자동 판정</b>, 문화체육 카드·주택청약·전세대출·주택담보대출, 출산·입양·혼인 세액공제·중소기업 감면, 대시보드 차트 5종까지 샘플본(.xlsx)·빈양식(.xlsx)·사용가이드(PDF)·README로 제공합니다. 얼리버드 <b>12,000원</b>(정가 15,000원).</p>
       <a class="btn-buy" href="#kitSpec" data-kit-cta data-kit-cta-btn data-cta-pos="bottom">준비 중 · 키트 구성 먼저 보기</a>
+      <span class="knote" id="kitFeeNote"><b>크몽 결제 시 구매 수수료 4.5%(VAT 포함, 최소 900원)</b>가 결제 금액에 별도로 더해집니다 — 얼리버드 12,000원 → 실결제 <b>12,900원</b>, 정가 15,000원 → 실결제 <b>15,900원</b>.</span>
       <span class="knote" id="kitNote">현재 크몽 심사 등록 준비 중입니다. 승인 후 이 버튼이 판매 페이지로 연결되며, 판매 링크에는 <code>utm_source=bykosh&amp;utm_medium=web&amp;utm_campaign=year-end-tax-calc&amp;utm_content=year-end-tax-kit</code> 이 붙습니다. 결제 전에 아래 ‘연말정산 엑셀 키트 구성’에서 파일·시트·가격을 먼저 확인하세요.</span>
       <div class="altlinks">
         <a href="/net-pay-calculator/"><span><b>4대보험 vs 3.3% 실수령액 계산기</b> — 월 실수령액·간이세액 확인 →</span></a>
@@ -822,7 +825,7 @@ footer a{color:var(--brand-d)}
     <details class="acc" open>
       <summary><h2>이 계산기가 하는 것 · 못 하는 것</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
-        <p class="sub" style="margin-top:0">무료 계산기는 <b>입력한 값만으로 바로 확인되는 공제</b>를 빠르게 계산합니다. 나머지는 9시트 엑셀 키트에서 계산합니다 — 두 도구는 같은 세법 수치와 같은 계산 순서를 씁니다.</p>
+        <p class="sub" style="margin-top:0">무료 계산기는 <b>입력한 값만으로 바로 확인되는 공제</b>를 빠르게 계산합니다. 나머지는 9시트 엑셀 키트에서 계산합니다 — 두 도구는 같은 세법 수치와 계산 순서를 쓰며, 이 페이지는 표준세액공제 택일(A/B안)과 교육비 자녀 1명당 한도를 최신 법령 구조 그대로 계산합니다.</p>
         <div class="tblwrap tbl-cards">
           <table>
             <caption>항목별 계산 범위 — 무료 계산기 vs 엑셀 키트</caption>
@@ -833,7 +836,7 @@ footer a{color:var(--brand-d)}
               <tr><td data-label="항목">신용카드·체크·현금·전통시장·대중교통</td><td data-label="무료 계산기"><span class="badge ok">계산</span></td><td data-label="비고 · 엑셀 키트">문화체육(30%, 총급여 7,000만원 이하)은 키트 03 시트.</td></tr>
               <tr><td data-label="항목">월세 세액공제</td><td data-label="무료 계산기"><span class="badge ok">계산</span></td><td data-label="비고 · 엑셀 키트">요건은 체크박스로 판정. 주택청약(40%)·전세대출 원리금(40%)·주택담보대출 이자는 키트 04 시트.</td></tr>
               <tr><td data-label="항목">연금저축·IRP</td><td data-label="무료 계산기"><span class="badge ok">계산</span></td><td data-label="비고 · 엑셀 키트">600만/900만 한도, 15%/12%. ISA 만기 전환 추가한도는 키트 05 시트.</td></tr>
-              <tr><td data-label="항목">보장성보험·의료비·교육비·기부금</td><td data-label="무료 계산기"><span class="badge ok">계산</span></td><td data-label="비고 · 엑셀 키트">장애인전용보험(15%)·미숙아(20%)·난임(30%)·정치자금·종교단체 기부금·본인/장애인 특수교육비는 키트 05 시트.</td></tr>
+              <tr><td data-label="항목">보장성보험·의료비·교육비·기부금</td><td data-label="무료 계산기"><span class="badge ok">계산</span></td><td data-label="비고 · 엑셀 키트">교육비 한도는 입력한 자녀 수(9세 이상+9세 미만)만큼(1명당 취학전·초중고 300만원 / 대학 900만원). 장애인전용보험(15%)·미숙아(20%)·난임(30%)·정치자금·종교단체 기부금·본인/장애인 특수교육비는 키트 05 시트.</td></tr>
               <tr><td data-label="항목">중소기업 취업자 소득세 감면</td><td data-label="무료 계산기"><span class="badge skip">미반영</span></td><td data-label="비고 · 엑셀 키트">청년 90%·고령 등 70%, 과세기간별 200만원 한도 — 키트 01 시트.</td></tr>
               <tr><td data-label="항목">맞벌이 몰아주기 비교</td><td data-label="무료 계산기"><span class="badge skip">미반영</span></td><td data-label="비고 · 엑셀 키트">본인 몰기·배우자 몰기·분산(자동) 3개 시나리오 — 키트 07 시트.</td></tr>
               <tr><td data-label="항목">근로소득 외 종합소득 · 2025년 귀속</td><td data-label="무료 계산기"><span class="badge skip">미반영</span></td><td data-label="비고 · 엑셀 키트">근로소득만 있는 2026년 귀속 기준. 2025년 귀속 전환은 키트 08 시트.</td></tr>
@@ -850,7 +853,7 @@ footer a{color:var(--brand-d)}
     <details class="acc">
       <summary><h2>2026년 귀속 기준표 — 이 계산기에 쓴 숫자</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
-        <p class="sub" style="margin-top:0">2026년 귀속(2027년 1~2월 신고) 연말정산 기준입니다. 소득세법·조세특례제한법·2026년 보험료율 고시 기준이며 확인일은 <b>2026-12-21</b>입니다.</p>
+        <p class="sub" style="margin-top:0">2026년 귀속(2027년 1~2월 정산) 연말정산 기준입니다. 소득세법·조세특례제한법·2026년 보험료율 고시 기준이며 확인일은 <b>2026-12-21</b>입니다.</p>
         <h3>① 4대보험 (근로자 부담) · 2026년</h3>
         <div class="tblwrap tbl-cards">
           <table>
@@ -859,7 +862,7 @@ footer a{color:var(--brand-d)}
             <tbody>
               <tr><td data-label="항목">국민연금</td><td data-label="요율">4.75%</td><td data-label="비고">총 9.5%. 기준소득월액 상한 659만원·하한 41만원(2026.7.~2027.6.)</td></tr>
               <tr><td data-label="항목">건강보험</td><td data-label="요율">3.595%</td><td data-label="비고">총 7.19%의 50%</td></tr>
-              <tr><td data-label="항목">장기요양</td><td data-label="요율">건강보험료의 13.14%</td><td data-label="비고">소득 대비 0.9448%</td></tr>
+              <tr><td data-label="항목">장기요양</td><td data-label="요율">건강보험료의 13.14%</td><td data-label="비고">소득 대비 0.4724%(근로자 부담 = 3.595% × 13.14%)</td></tr>
               <tr class="hi"><td data-label="항목">고용보험</td><td data-label="요율">0.9%</td><td data-label="비고">실업급여 1.8%의 근로자 부담</td></tr>
             </tbody>
           </table>
@@ -876,8 +879,8 @@ footer a{color:var(--brand-d)}
               <tr><td data-label="구분">근로소득공제 4</td><td data-label="기준">4,500만~1억원</td><td data-label="공제·세율">1,200만원 + 초과분 × 5%</td></tr>
               <tr><td data-label="구분">근로소득공제 5</td><td data-label="기준">1억원 초과</td><td data-label="공제·세율">1,475만원 + 초과분 × 2% (한도 2,000만원)</td></tr>
               <tr><td data-label="구분">기본세율</td><td data-label="기준">과세표준 8구간</td><td data-label="공제·세율">6 · 15 · 24 · 35 · 38 · 40 · 42 · 45% — 누진공제 0 / 126만 / 576만 / 1,544만 / 1,994만 / 2,594만 / 3,594만 / 6,594만원</td></tr>
-              <tr class="hi"><td data-label="구분">근로소득세액공제</td><td data-label="기준">산출세액 130만원 이하 / 초과</td><td data-label="공제·세율">55% / 초과분 30% · 한도 74만(3,300만 이하) · 66만(7,000만 이하) · 50만(1.2억 이하) · 20만원(1.2억 초과)</td></tr>
-              <tr><td data-label="구분">지방소득세</td><td data-label="기준">결정 소득세 × 10%</td><td data-label="공제·세율">10원 미만 절사 (지방세법 §103의13)</td></tr>
+              <tr class="hi"><td data-label="구분">근로소득세액공제</td><td data-label="기준">산출세액 130만원 이하 / 초과</td><td data-label="공제·세율">55% / 초과분 30%. 한도: 총급여 3,300만원 이하 74만원 · 3,300만~7,000만원 74만원 − (총급여−3,300만원)×8/1000 (최저 66만원) · 7,000만~1.2억원 66만원 − (총급여−7,000만원)×1/2 (최저 50만원) · 1.2억원 초과 50만원 − (총급여−1.2억원)×1/2 (최저 20만원)</td></tr>
+              <tr><td data-label="구분">지방소득세</td><td data-label="기준">결정 소득세 × 10%</td><td data-label="공제·세율">10원 미만 절사(홈택스 처리 기준) · 지방세법 §103조의15①</td></tr>
             </tbody>
           </table>
         </div>
@@ -889,16 +892,16 @@ footer a{color:var(--brand-d)}
             <tbody>
               <tr><td data-label="항목">기본공제</td><td data-label="기준">1명당 150만원</td><td data-label="비고">본인·배우자·부양가족. 소득금액 100만원(근로만 있으면 총급여 500만원) 이하</td></tr>
               <tr><td data-label="항목">추가공제</td><td data-label="기준">경로우대 70세 이상 100만원 · 장애인 200만원</td><td data-label="비고">1명당</td></tr>
-              <tr><td data-label="항목">자녀세액공제</td><td data-label="기준">1명 25만 · 2명 55만 · 3명 이상 55만 + 1명당 40만원</td><td data-label="비고">2026년 귀속 9세 이상(2006~2016년생)</td></tr>
+              <tr><td data-label="항목">자녀세액공제</td><td data-label="기준">1명 25만 · 2명 55만 · 3명 이상 55만 + 1명당 40만원</td><td data-label="비고">2026년 귀속 9세 이상(2006~2016년생). 2017년생은 제외(2030년부터) — 카드 가산만 해당하므로 ‘9세 미만’ 칸에 입력</td></tr>
               <tr class="hi"><td data-label="항목">신용카드 등 소득공제</td><td data-label="기준">총급여 25% 초과분 · 15% / 30% / 40%</td><td data-label="비고">신용 15% · 체크·현금 30% · 전통시장·대중교통 40%. 기본한도 300만(7,000만 초과 250만)+자녀 가산(1명 50만·2명 이상 100만 / 초과 25만·50만), 추가한도 300만(200만)</td></tr>
-              <tr class="hi"><td data-label="항목">월세 세액공제</td><td data-label="기준">17%(총급여 5,500만 이하) · 15%(8,000만 이하)</td><td data-label="비고">연 1,000만원 한도(부부 합산) · 무주택 세대주 · 전입신고 · 국민주택규모(85㎡) 또는 기준시가 4억원 이하</td></tr>
+              <tr class="hi"><td data-label="항목">월세 세액공제</td><td data-label="기준">17%(총급여 5,500만 이하) · 15%(8,000만 이하)</td><td data-label="비고">연 1,000만원 한도(부부 합산) · 무주택 세대주 · 전입신고 · 국민주택규모(85㎡ 이하, 2026년부터 기본공제대상 자녀 3명 이상은 100㎡ 이하) 또는 기준시가 4억원 이하 · 주소를 달리하는 무주택 맞벌이 배우자는 각자 공제(부부 합산 1,000만원 한도)</td></tr>
               <tr><td data-label="항목">연금계좌 세액공제</td><td data-label="기준">연금저축 600만 + IRP 300만 = 900만원</td><td data-label="비고">15%(총급여 5,500만 이하) · 12%(초과) — 지방세 포함 16.5%/13.2%</td></tr>
               <tr><td data-label="항목">보장성보험료</td><td data-label="기준">100만원 한도 · 12%</td><td data-label="비고">장애인전용보험 15%(별도 100만원)는 키트에서</td></tr>
               <tr><td data-label="항목">의료비</td><td data-label="기준">총급여 3% 문턱 · 15%</td><td data-label="비고">일반 부양가족 700만원 한도 · 본인·65세 이상·6세 이하·장애인 한도 없음 · 미숙아 20% · 난임 30%</td></tr>
-              <tr><td data-label="항목">교육비</td><td data-label="기준">15% · 취학전·초중고 300만원 · 대학 900만원</td><td data-label="비고">자녀 1명당. 2026년부터 9세 미만·초2 이하 예능학원·체육시설, 대학생 자녀 소득요건 폐지</td></tr>
+              <tr><td data-label="항목">교육비</td><td data-label="기준">15% · 취학전·초중고 1명당 300만원 · 대학 1명당 900만원</td><td data-label="비고">입력한 자녀 수(9세 이상+9세 미만)만큼 한도 적용(자녀 0명이면 1명분). 2026년부터 9세 미만·초2 이하 예능학원·체육시설, 대학생 자녀 소득요건 폐지</td></tr>
               <tr><td data-label="항목">기부금</td><td data-label="기준">1,000만원 이하 15% · 초과분 30%</td><td data-label="비고">일반기부금 한도 근로소득금액 30%(종교 10%)</td></tr>
               <tr class="hi"><td data-label="항목">고향사랑기부금</td><td data-label="기준">10만원 이하 100/110 · 10~20만원 40% · 20만원 초과 15%</td><td data-label="비고">특별재난지역 20만원 초과분 30% · 연 2,000만원 한도 · 40% 구간은 2026년 신설</td></tr>
-              <tr><td data-label="항목">표준세액공제</td><td data-label="기준">13만원</td><td data-label="비고">특별·월세 세액공제와 택일 — 특별·월세 세액공제 합계가 13만원보다 작으면 차액을 표준세액공제로 적용 (소득세법 §59의4⑨)</td></tr>
+              <tr><td data-label="항목">표준세액공제</td><td data-label="기준">13만원</td><td data-label="비고">특별소득공제(건강·장기요양·고용보험료)+특별세액공제+월세와 택일 — A안(특별소득공제+특별세액공제+월세, 표준세액공제 0)과 B안(특별소득공제·특별세액공제·월세 없이 표준세액공제 13만원)을 각각 정산해 결정세액(지방세 포함)이 작은 쪽을 적용(동률이면 A안). 표준세액공제는 다른 쪽을 신청하지 않은 경우에만 적용 (소득세법 §59의4⑨)</td></tr>
               <tr><td data-label="항목">소득공제 종합한도</td><td data-label="기준">2,500만원</td><td data-label="비고">주택자금·주택청약·신용카드 등 합계 (인적공제·4대보험·연금보험료는 제외)</td></tr>
             </tbody>
           </table>
@@ -973,11 +976,11 @@ footer a{color:var(--brand-d)}
     <p class="sub">계산하면서 가장 많이 나오는 질문만 모았습니다.</p>
     <details>
       <summary>이 계산기 결과가 실제 연말정산 환급액과 같나요?</summary>
-      <div class="a">참고용 추정치입니다. 2026년 귀속 세법 수치와 2026년 4대보험 요율로 엑셀 키트의 06 대시보드와 <b>같은 수식·같은 반올림 순서</b>로 계산합니다. 다만 4대보험은 총급여로 자동 추정하고, 부양가족은 인원 수로만 반영하며, 중소기업 감면·출산·혼인 세액공제·문화체육 카드·주택청약·대출 공제 등은 빠져 있습니다. 실제 환급액은 국세청 간소화 자료와 회사 연말정산 결과를 따릅니다.</div>
+      <div class="a">참고용 추정치입니다. 2026년 귀속 세법 수치와 2026년 4대보험 요율로 엑셀 키트의 06 대시보드와 <b>같은 계산 순서·같은 반올림 규칙</b>을 적용합니다. 다만 표준세액공제는 특별소득공제(건강·장기요양·고용보험료)+특별세액공제+월세와 유리한 쪽을 고르는 법정 택일 구조(A안/B안)로 계산하고, 교육비 한도는 입력한 자녀 수만큼 적용하므로 이 두 항목은 키트(차액 방식·1명분 한도)와 수치가 다를 수 있습니다. 그 밖에 4대보험은 총급여로 자동 추정하고, 부양가족은 인원 수로만 반영하며, 중소기업 감면·출산·혼인 세액공제·문화체육 카드·주택청약·대출 공제 등은 빠져 있습니다. 실제 환급액은 국세청 간소화 자료와 회사 연말정산 결과를 따릅니다.</div>
     </details>
     <details>
       <summary>월세 세액공제가 왜 0원으로 나오나요?</summary>
-      <div class="a">세 가지 중 하나입니다. ① <b>총급여 8,000만원(종합소득금액 7,000만원) 초과</b>라 대상이 아닌 경우, ② <b>요건 체크가 꺼져 있는 경우</b>(무주택 세대주·전입신고 주소 일치·국민주택규모 85㎡ 이하 또는 기준시가 4억원 이하), ③ 월세액을 0으로 둔 경우입니다. 요건을 충족하면 총급여 5,500만원 이하 17%, 5,500만원 초과~8,000만원 이하 15%로 연 1,000만원 한도까지 공제합니다.</div>
+      <div class="a">세 가지 중 하나입니다. ① <b>총급여 8,000만원(종합소득금액 7,000만원)을 초과</b>해 대상이 아닌 경우, ② <b>요건 체크가 꺼져 있는 경우</b>(무주택 세대주·전입신고 주소 일치·국민주택규모 85㎡ 이하 또는 기준시가 4억원 이하 — 2026년부터 기본공제대상 자녀 3명 이상이면 100㎡ 이하까지 인정), ③ 월세액을 0으로 둔 경우입니다. 요건을 충족하면 총급여 5,500만원 이하 17%, 5,500만원 초과~8,000만원 이하 15%로 부부 합산 연 1,000만원 한도까지 공제하며, 주소를 달리하는 무주택 맞벌이 배우자는 각자 공제(부부 합산 1,000만원 한도)받습니다.</div>
     </details>
     <details>
       <summary>카드를 얼마나 써야 소득공제를 받나요?</summary>
@@ -1010,7 +1013,7 @@ footer a{color:var(--brand-d)}
     <details class="acc">
       <summary><h2>이 페이지가 숫자를 확인한 방법</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
-        <p class="sub" style="margin-top:0">2026년 귀속 세법 수치와 2026년 보험료율을 공개 자료에서 확인해 옮겼습니다. 확인일은 <b>2026-12-21</b>이며, 계산 순서·반올림은 같은 날 제작한 엑셀 키트(9시트)의 06 대시보드와 같습니다.</p>
+        <p class="sub" style="margin-top:0">2026년 귀속 세법 수치와 2026년 보험료율을 공개 자료에서 확인해 옮겼습니다. 확인일은 <b>2026-12-21</b>이며, 계산 순서·반올림 규칙은 같은 날 제작한 엑셀 키트(9시트)의 06 대시보드를 따랐습니다. 이 페이지는 추가로 표준세액공제 택일(A안/B안, 소득세법 §59의4⑨)과 교육비 자녀 1명당 한도(M2, 같은 법 §59의4③)를 최신 법령 구조로 계산합니다.</p>
         <ul class="src">
           <li><a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356780" target="_blank" rel="noopener">국세청 보도참고자료 「연말정산 꼼꼼하게 챙겨서 혜택으로 돌려받으세요」</a> (2026.12.16. — 2026년 귀속 달라지는 공제 혜택 5가지·연말정산 일정)</li>
           <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148978036&amp;pWise=sub&amp;pWiseSub=C2" target="_blank" rel="noopener">대한민국 정책브리핑 「올해 달라진 연말정산 혜택…초2 피아노 학원비도 공제될까?」</a> (2026.12.16.)</li>
@@ -1019,7 +1022,7 @@ footer a{color:var(--brand-d)}
           <li><a href="https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do" target="_blank" rel="noopener">국민건강보험공단 「2026년도 보험료율 인상 안내」</a> (건강보험 7.19% → 근로자 3.595%)</li>
           <li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0097M0.do?menuId=MN24001131" target="_blank" rel="noopener">국민연금공단 「4대 보험료율(2026.1월 기준)」</a> (국민연금 9.5% → 근로자 4.75%)</li>
           <li><a href="https://www.4insure.or.kr/pbiz/ntcn/inscSmlCalcView.do" target="_blank" rel="noopener">4대사회보험 정보연계센터 — 모의계산·보험료율 안내</a> (기준소득월액 2026.7.~2027.6. 659만/41만원)</li>
-          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 소득세법 §47①·§50·§51·§52·§55①·§59·§59의2·§59의3·§59의4, 조세특례제한법 §30·§58·§87·§92·§95의2·§132의2, 지방세법 §103의13</a></li>
+          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 소득세법 §47①·§50·§51·§52·§55①·§59·§59의2·§59의3·§59의4, 조세특례제한법 §30·§58·§87·§92·§95의2·§132의2, 지방세법 §103조의15①</a></li>
         </ul>
         <p class="note" style="margin:10px 0 0">계산 결과는 참고용 추정치이며 세무·법률 자문이 아닙니다. 실제 세액·공제 여부는 회사 연말정산 결과와 국세청 결정을 따릅니다. 2027년 귀속 개정분은 2026-12-21 기준 공포 전이라 반영하지 않았습니다.</p>
       </div>
@@ -1097,6 +1100,7 @@ footer a{color:var(--brand-d)}
         "신용카드·체크카드·현금영수증·전통시장·대중교통 연간 사용액의 25% 문턱·기본한도(자녀 가산)·추가한도 계산",
         "월세 세액공제 17%/15%(한도 1,000만원)와 총급여 8,000만원 초과 제외 판정",
         "연금저축 600만원·IRP 합산 900만원 한도(15%/12%)와 보장성보험·의료비·교육비·기부금·고향사랑기부금 세액공제",
+        "표준세액공제 13만원과 특별소득공제(건강·장기요양·고용보험료)+특별세액공제+월세 중 유리한 쪽 택일(A안/B안) 및 교육비 자녀 1명당 한도(자녀 수 반영)",
         "공제 한도 소진율 5개와 추가 절세 여력·절세 팁 표시, 2026년 귀속 기준 및 2027년 귀속 개정분 미반영 각주"
       ]
     },
@@ -1108,7 +1112,7 @@ footer a{color:var(--brand-d)}
           "name": "이 계산기 결과가 실제 연말정산 환급액과 같나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "참고용 추정치입니다. 2026년 귀속 세법 수치와 2026년 4대보험 요율로 엑셀 키트의 06 대시보드와 같은 수식·같은 반올림 순서로 계산합니다. 다만 4대보험은 총급여로 자동 추정하고, 부양가족은 인원 수로만 반영하며, 중소기업 감면·출산·혼인 세액공제·문화체육 카드·주택청약·대출 공제 등은 빠져 있습니다. 실제 환급액은 국세청 간소화 자료와 회사 연말정산 결과를 따릅니다."
+            "text": "참고용 추정치입니다. 2026년 귀속 세법 수치와 2026년 4대보험 요율로 엑셀 키트의 06 대시보드와 같은 계산 순서·같은 반올림 규칙을 적용합니다. 다만 표준세액공제는 특별소득공제(건강·장기요양·고용보험료)+특별세액공제+월세와 유리한 쪽을 고르는 법정 택일 구조(A안/B안)로 계산하고, 교육비 한도는 입력한 자녀 수만큼 적용하므로 이 두 항목은 키트(차액 방식·1명분 한도)와 수치가 다를 수 있습니다. 그 밖에 4대보험은 총급여로 자동 추정하고, 부양가족은 인원 수로만 반영하며, 중소기업 감면·출산·혼인 세액공제·문화체육 카드·주택청약·대출 공제 등은 빠져 있습니다. 실제 환급액은 국세청 간소화 자료와 회사 연말정산 결과를 따릅니다."
           }
         },
         {
@@ -1116,7 +1120,7 @@ footer a{color:var(--brand-d)}
           "name": "월세 세액공제가 왜 0원으로 나오나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "세 가지 중 하나입니다. ① 총급여 8,000만원(종합소득금액 7,000만원) 초과라 대상이 아닌 경우, ② 요건 체크가 꺼져 있는 경우(무주택 세대주·전입신고 주소 일치·국민주택규모 85㎡ 이하 또는 기준시가 4억원 이하), ③ 월세액을 0으로 둔 경우입니다. 요건을 충족하면 총급여 5,500만원 이하 17%, 5,500만원 초과~8,000만원 이하 15%로 연 1,000만원 한도까지 공제합니다."
+            "text": "세 가지 중 하나입니다. ① 총급여 8,000만원(종합소득금액 7,000만원)을 초과해 대상이 아닌 경우, ② 요건 체크가 꺼져 있는 경우(무주택 세대주·전입신고 주소 일치·국민주택규모 85㎡ 이하 또는 기준시가 4억원 이하 — 2026년부터 기본공제대상 자녀 3명 이상이면 100㎡ 이하까지 인정), ③ 월세액을 0으로 둔 경우입니다. 요건을 충족하면 총급여 5,500만원 이하 17%, 5,500만원 초과~8,000만원 이하 15%로 부부 합산 연 1,000만원 한도까지 공제하며, 주소를 달리하는 무주택 맞벌이 배우자는 각자 공제(부부 합산 1,000만원 한도)받습니다."
           }
         },
         {
@@ -1197,7 +1201,7 @@ footer a{color:var(--brand-d)}
 </script>
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
-   2026년 귀속 연말정산 계산 엔진 (2027년 1~2월 신고 기준)
+   2026년 귀속 연말정산 계산 엔진 (2027년 1~2월 정산 기준)
    - 엑셀 키트의 01~05 시트 수식과 06_예상환급액_대시보드를 같은 순서로 옮겼습니다.
    - 반올림 규칙도 엑셀과 같게: ROUND(x, n) = 반올림, ROUNDDOWN(x,-1) = 10원 미만 절사.
    - 모든 금액은 원(정수) 단위, 내부 계산은 엑셀처럼 실수 그대로 두고 ROUND 지점만 반올림.
@@ -1247,7 +1251,7 @@ var YT = (function () {
     var f = Math.pow(10, nd == null ? 0 : nd);
     var s = x >= 0 ? 1 : -1;
     var v = Math.abs(x) * f;
-    return s * Math.floor(v + 0.5 + 1e-9 * Math.max(1, v)) / f;
+    return s * Math.floor(v + 0.5 + 1e-7) / f;
   }
   function rnd0(x) { return rnd(x, 0); }
   /* ROUNDDOWN(ROUND(x,4),-1) — 지방소득세 10원 미만 절사 등 */
@@ -1301,7 +1305,8 @@ var YT = (function () {
     raw = raw || {};
     var depCount = Math.floor(nz(raw.depCount));
     if (depCount < 1) depCount = 1;
-    if (depCount > 15) depCount = 15;
+    var depClamped = false;
+    if (depCount > 15) { depCount = 15; depClamped = true; }
     var oldCount = Math.floor(nz(raw.oldCount));
     var disCount = Math.floor(nz(raw.disCount));
     var child9 = Math.floor(nz(raw.child9));
@@ -1323,7 +1328,7 @@ var YT = (function () {
       prepaidMode: raw.prepaidMode === 'total' ? 'total' : 'income',
       prepaid: Math.floor(nz(raw.prepaid)),
       depCount: depCount, oldCount: oldCount, disCount: disCount,
-      child9: child9, childU9: childU9, clamped: clamped,
+      child9: child9, childU9: childU9, clamped: clamped, depClamped: depClamped,
       cardCredit: Math.floor(nz(raw.cardCredit)),
       cardCheck: Math.floor(nz(raw.cardCheck)),
       cardMarket: Math.floor(nz(raw.cardMarket)),
@@ -1415,8 +1420,12 @@ var YT = (function () {
     var medSB = Math.max(0, I.medSelf - medRem);
     var medCredit = rnd0(medGB * C.medR + medSB * C.medR);
 
-    var eduChildBase = Math.min(I.eduChild, C.eduCap1);
-    var eduColBase = Math.min(I.eduCollege, C.eduCap2);
+    /* 교육비는 자녀 1명당 한도(취학전·초중고 300만 / 대학 900만) → 입력한 자녀 수만큼(0명이면 1명분) */
+    var eduKids = Math.max(1, kids);
+    var eduCap1Tot = C.eduCap1 * eduKids;
+    var eduCap2Tot = C.eduCap2 * eduKids;
+    var eduChildBase = Math.min(I.eduChild, eduCap1Tot);
+    var eduColBase = Math.min(I.eduCollege, eduCap2Tot);
     var eduCredit = rnd0((eduChildBase + eduColBase) * C.eduR);
 
     var donLimitGen = winc * 0.3;
@@ -1434,30 +1443,89 @@ var YT = (function () {
     var donCredit = donGenCredit + homeCredit;
 
     /* ── 06 대시보드(계산 엔진) ── */
-    var spec = hea + ltc + emp;
+    var specAll = hea + ltc + emp;
     var etcDed = cardDed;
-    var dedRaw = depTotal + pen + spec + etcDed;
+
+    /* 소득세법 §59의4⑨ 제1호: 표준세액공제 13만원은 특별소득공제(건강·장기요양·고용보험료)·
+       특별세액공제·월세 세액공제를 신청하지 않은 경우에만 적용된다.
+       A안 = 특별소득공제 + 특별세액공제 + 월세 (표준세액공제 0)
+       B안 = 특별소득공제 제외 + 특별세액공제·월세 0 대신 표준세액공제 130,000원
+             (연금보험료공제(국민연금)·인적공제·신용카드 소득공제는 유지)
+       두 안을 각각 정산해 결정세액(소득세 + 지방세)이 작은 쪽을 채택한다(동률이면 A안). */
+    function settle(useSpec, useSpecial) {
+      var sp = useSpec ? specAll : 0;
+      var dRaw = depTotal + pen + sp + etcDed;
+      var cOver = Math.max(0, cardDed - C.capTotal);
+      var dApplied = dRaw - cOver;
+      var tBase = Math.max(0, tinc - dApplied);
+      var b = bracket(tBase);
+      var tx = tBase > 0 ? Math.max(0, rnd0(tBase * b.rate - b.ded)) : 0;
+      var eC = earnCap(gross);
+      var eCr = 0;
+      if (tx > 0) {
+        var calc = tx <= C.earnBase ? tx * 0.55 : 715000 + (tx - C.earnBase) * 0.30;
+        eCr = rnd0(Math.min(eC, calc));
+      }
+      var inCr = useSpecial ? insCredit : 0;
+      var meCr = useSpecial ? medCredit : 0;
+      var edCr = useSpecial ? eduCredit : 0;
+      var doCr = useSpecial ? donCredit : 0;
+      var reCr = useSpecial ? rentCredit : 0;
+      var spSum = inCr + meCr + edCr + doCr + reCr;
+      var stCr = (!useSpecial && tx > 0) ? C.stdCredit : 0;
+      var crTotal = eCr + childCredit + penAccCredit + inCr + meCr + edCr + doCr + reCr + stCr;
+      var dec = Math.max(0, tx - crTotal);
+      var decLocal = fl10(rnd(dec * 0.1, 4));
+      return {
+        spec: sp, dedRaw: dRaw, capOver: cOver, dedApplied: dApplied, taxBase: tBase, rate: b.rate, ded: b.ded,
+        tax: tx, earnCap: eC, earnCredit: eCr,
+        insCredit: inCr, medCredit: meCr, eduCredit: edCr, donCredit: doCr, rentCredit: reCr,
+        specialSum: spSum, stdCredit: stCr, creditTotal: crTotal,
+        decided: dec, decidedLocal: decLocal, decidedTot: dec + decLocal
+      };
+    }
+    var planA = settle(true, true);
+    var planB = settle(false, false);
+    var stdPlan = planB.decidedTot < planA.decidedTot ? 'B' : 'A';
+    var S = stdPlan === 'B' ? planB : planA;
+
+    var spec = S.spec;
+    var dedRaw = S.dedRaw;
     var capTarget = cardDed;
-    var capOver = Math.max(0, capTarget - C.capTotal);
-    var dedApplied = dedRaw - capOver;
-    var taxBase = Math.max(0, tinc - dedApplied);
-    var br = bracket(taxBase);
-    var tax = taxBase > 0 ? Math.max(0, rnd0(taxBase * br.rate - br.ded)) : 0;
+    var capOver = S.capOver;
+    var dedApplied = S.dedApplied;
+    var taxBase = S.taxBase;
+    var rate = S.rate, bDed = S.ded;
+    var tax = S.tax;
     var relief = 0;
     var taxAfter = Math.max(0, tax - relief);
-    var eCap = earnCap(gross);
-    var ec = 0;
-    if (tax > 0) {
-      var calcEc = tax <= C.earnBase ? tax * 0.55 : 715000 + (tax - C.earnBase) * 0.30;
-      ec = rnd0(Math.min(eCap, calcEc) * (tax > 0 ? 1 - relief / tax : 1));
+    var eCap = S.earnCap;
+    var ec = S.earnCredit;
+    var specialSum = S.specialSum;
+    var stdCredit = S.stdCredit;
+    var creditTotal = S.creditTotal;
+    var decided = S.decided;
+    var decidedLocal = S.decidedLocal;
+    var decidedTot = S.decidedTot;
+    var credits = {
+      earn: S.earnCredit, child: childCredit, pen: penAccCredit, ins: S.insCredit, med: S.medCredit,
+      edu: S.eduCredit, don: S.donCredit, rent: S.rentCredit, std: S.stdCredit
+    };
+
+    /* 총급여 0(입력 대기)이면 카드 공제·세액공제·소득공제·과세표준·산출세액을 모두 0으로 */
+    if (gross <= 0) {
+      cardTot = 0; cardTh = 0; cardRaw = 0; cardBaseLimit = 0; cardAddLimit = 0; cardBaseDed = 0; cardAddTarget = 0; cardAddDed = 0; cardDed = 0;
+      aCredit = 0; aCheck = 0; aCult = 0; aMarket = 0; aTransit = 0;
+      eCredit = 0; eCheck = 0; eCult = 0; eMarket = 0; eTransit = 0;
+      rentRate = 0; rentBase = 0; rentCredit = 0;
+      penAccRate = 0; penAccCredit = 0; penAccRoom = 0;
+      insCredit = 0; medCredit = 0; eduCredit = 0; donCredit = 0; homeCredit = 0; donGenCredit = 0;
+      medGB = 0; medSB = 0; eduChildBase = 0; eduColBase = 0; donBase = 0; donLimitGen = 0;
+      spec = 0; etcDed = 0; dedRaw = 0; capTarget = 0; capOver = 0; dedApplied = 0;
+      taxBase = 0; rate = 0; bDed = 0; tax = 0; taxAfter = 0; eCap = 0; ec = 0;
+      specialSum = 0; stdCredit = 0; creditTotal = 0; decided = 0; decidedLocal = 0; decidedTot = 0;
+      credits = { earn: 0, child: 0, pen: 0, ins: 0, med: 0, edu: 0, don: 0, rent: 0, std: 0 };
     }
-    var specialSum = insCredit + medCredit + eduCredit + donCredit + rentCredit;
-    /* 표준세액공제 = 특별·월세 세액공제와 택일 — 13만원에서 특별·월세 세액공제 합계를 뺀 차액(최소 0) */
-    var stdCredit = tax <= 0 ? 0 : Math.max(0, C.stdCredit - specialSum);
-    var creditTotal = ec + childCredit + penAccCredit + insCredit + medCredit + eduCredit + donCredit + rentCredit + stdCredit;
-    var decided = Math.max(0, taxAfter - creditTotal);
-    var decidedLocal = fl10(rnd(decided * 0.1, 4));
-    var decidedTot = decided + decidedLocal;
 
     /* ── 기납부세액 ── */
     var preIncome, preLocal, preTot;
@@ -1470,8 +1538,8 @@ var YT = (function () {
       preLocal = fl10(rnd(preIncome * 0.1, 4));
       preTot = preIncome + preLocal;
     }
-    var refundIncome = preIncome - decided;
-    var refundTotal = preTot - decidedTot;
+    var refundIncome = gross > 0 ? preIncome - decided : 0;
+    var refundTotal = gross > 0 ? preTot - decidedTot : 0;
     var verdict;
     if (gross <= 0) verdict = 'zero';
     else if (refundTotal > 0) verdict = 'refund';
@@ -1484,7 +1552,7 @@ var YT = (function () {
     var lostCredit = Math.max(0, creditTotal - taxAfter);
 
     /* ── 한도 소진율 (카드 기본·추가, 월세, 연금, 보장성보험) ── */
-    var marginal = tax > 0 ? br.rate : 0;
+    var marginal = tax > 0 ? rate : 0;
     var rentRoomOn = rentOk && tax > 0; /* 요건 미충족(고소득 포함)·산출세액 0이면 월세 절세 여력 0 */
     /* 카드 한도는 '지출액'이 아니라 '공제액' 단위 → 남은 한도 × 한계세율 = 추가 절세 여력 */
     var limits = [
@@ -1504,9 +1572,13 @@ var YT = (function () {
         ratio: insBase / C.insCap,
         room: tax > 0 ? rnd0(Math.max(0, C.insCap - insBase) * C.insR) : 0 }
     ];
-    var avgRatio = 0, totalRoom = 0;
-    limits.forEach(function (l) { avgRatio += l.ratio; totalRoom += l.room; });
+    var avgRatio = 0, totalRoomRaw = 0;
+    limits.forEach(function (l) { avgRatio += l.ratio; totalRoomRaw += l.room; });
     avgRatio = avgRatio / limits.length;
+    /* 절세 여력은 남은 결정세액(산출세액 − 적용 세액공제)을 넘지 않도록 캡 */
+    var roomCap = Math.max(0, tax - savedByCredit);
+    limits.forEach(function (l) { l.roomRaw = l.room; l.room = Math.min(l.room, roomCap); });
+    var totalRoom = Math.min(totalRoomRaw, roomCap);
 
     return {
       I: I,
@@ -1514,7 +1586,7 @@ var YT = (function () {
       pen: pen, hea: hea, ltc: ltc, emp: emp, insTotal: insTotal,
       dep: {
         basic: basicDep, old: oldAdd, dis: disAdd, total: depTotal,
-        kids: kids, child9: I.child9, childU9: I.childU9, childCredit: childCredit, clamped: I.clamped
+        kids: kids, child9: I.child9, childU9: I.childU9, childCredit: childCredit, clamped: I.clamped, depClamped: I.depClamped
       },
       card: {
         tot: cardTot, th: cardTh, raw: cardRaw, baseLimit: cardBaseLimit, addLimit: cardAddLimit,
@@ -1527,21 +1599,19 @@ var YT = (function () {
       penAcc: { saveInc: psInc, irpInc: irpInc, base: penBaseAcc, rate: penAccRate, credit: penAccCredit, room: penAccRoom, cap: C.penTotalCap },
       insAcc: { base: insBase, credit: insCredit, cap: C.insCap },
       med: { th: medTh, gBase: medGB, sBase: medSB, credit: medCredit, cap: C.medCap },
-      edu: { childBase: eduChildBase, colBase: eduColBase, credit: eduCredit, cap1: C.eduCap1, cap2: C.eduCap2 },
+      edu: { childBase: eduChildBase, colBase: eduColBase, credit: eduCredit, cap1: eduCap1Tot, cap2: eduCap2Tot, cap1Unit: C.eduCap1, cap2Unit: C.eduCap2, kids: eduKids },
       don: { genBase: donBase, genLimit: donLimitGen, genCredit: donGenCredit, homeIn: homeIn, homeCredit: homeCredit, credit: donCredit, homeMax: C.homeMax },
       spec: spec, etcDed: etcDed, dedRaw: dedRaw, capTarget: capTarget, capOver: capOver, dedApplied: dedApplied,
-      taxBase: taxBase, rate: br.rate, ded: br.ded, tax: tax, relief: relief, taxAfter: taxAfter,
+      taxBase: taxBase, rate: rate, ded: bDed, tax: tax, relief: relief, taxAfter: taxAfter,
       earnCap: eCap, earnCredit: ec,
-      credits: {
-        earn: ec, child: childCredit, pen: penAccCredit, ins: insCredit, med: medCredit,
-        edu: eduCredit, don: donCredit, rent: rentCredit, std: stdCredit
-      },
+      credits: credits,
       creditTotal: creditTotal, specialSum: specialSum,
       decided: decided, decidedLocal: decidedLocal, decidedTot: decidedTot,
       prepaid: { mode: I.prepaidMode, income: preIncome, local: preLocal, total: preTot },
       refundIncome: refundIncome, refundTotal: refundTotal, verdict: verdict,
       effRate: effRate, burdenRate: burdenRate, savedByCredit: savedByCredit, lostCredit: lostCredit,
-      limits: limits, avgRatio: avgRatio, totalRoom: totalRoom, marginal: marginal
+      limits: limits, avgRatio: avgRatio, totalRoom: totalRoom, totalRoomRaw: totalRoomRaw, roomCap: roomCap, marginal: marginal,
+      stdPlan: stdPlan, plans: { A: planA, B: planB }
     };
   }
 
@@ -1755,13 +1825,16 @@ var KIT_CONFIG = {
   function renderWarnings(res) {
     var out = [];
     var I = res.I, gross = res.gross;
+    if (res.dep.depClamped) {
+      out.push(['<b>기본공제 인원은 최대 15명까지 입력할 수 있습니다.</b> 15명으로 조정해 계산했습니다.', '']);
+    }
     if (gross <= 0) {
       out.push(['<b>총급여를 입력하세요.</b> 총급여액과 기납부세액을 넣으면 예상 환급액·추가 납부액이 계산됩니다.', '']);
     } else {
       if (res.dep.clamped === 'kids') out.push(['기본공제 인원(본인 제외)보다 자녀·경로·장애 인원이 많아 <b>기본공제 인원 안에 맞게 조정</b>해 계산했습니다. 부양가족 수를 확인하세요.', '']);
       if (res.dep.clamped === 'old' || res.dep.clamped === 'dis') out.push(['경로우대·장애인 인원이 기본공제 인원(본인 제외)보다 많아 <b>인원 한도 안으로 조정</b>해 계산했습니다.', '']);
       if (I.rent > 0 && !res.rent.incomeOk) out.push(['<b>총급여 ' + won(gross) + '은 월세 세액공제 기준(총급여 8,000만원·종합소득금액 7,000만원 이하)을 넘어 대상이 아닙니다.</b> 월세 세액공제를 0원으로 계산했습니다.', '']);
-      else if (I.rent > 0 && res.rent.incomeOk && !res.rent.ok) out.push(['<b>월세 요건 체크가 꺼져 있습니다.</b> 무주택 세대주·전입신고 주소 일치·국민주택규모(85㎡ 이하) 또는 기준시가 4억원 이하를 충족하면 체크하세요. 지금은 월세 세액공제 0원입니다.', '']);
+      else if (I.rent > 0 && res.rent.incomeOk && !res.rent.ok) out.push(['<b>월세 요건 체크가 꺼져 있습니다.</b> 무주택 세대주·전입신고 주소 일치·국민주택규모(85㎡ 이하, 기본공제대상 자녀 3명 이상은 100㎡ 이하) 또는 기준시가 4억원 이하를 충족하면 체크하세요. 주소를 달리하는 무주택 맞벌이 배우자는 각자 공제(부부 합산 1,000만원 한도)받습니다. 지금은 월세 세액공제 0원입니다.', '']);
       if (res.card.tot > 0 && res.card.tot <= res.card.th) out.push(['<b>카드 사용액 합계 ' + won(res.card.tot) + '이 총급여 25% 문턱 ' + won(res.card.th) + '에 미달</b>해 카드 소득공제가 0원입니다(문턱까지 ' + won(res.card.shortTh) + ' 남음).', '']);
       if (res.capOver > 0) out.push(['소득공제 종합한도(2,500만원)를 <b>' + won(res.capOver) + ' 초과</b>해 초과분은 공제되지 않았습니다.', '']);
       if (res.lostCredit > 0) out.push(['<b>세액공제 합계가 산출세액을 ' + won(res.lostCredit) + ' 넘어</b> 초과분은 사라집니다. 맞벌이면 소득이 높은 쪽에 공제를 몰아주는 방법을 키트 07 시트에서 비교해 보세요.', '']);
@@ -1787,8 +1860,16 @@ var KIT_CONFIG = {
     setText('dDepDis', won(res.dep.dis)); setText('nDepDis', I.disCount + '명 × 200만원');
     setText('dDepTotal', won(res.dep.total));
 
+    var isB = res.stdPlan === 'B';
     setText('dPen', won(res.pen)); setText('dHea', won(res.hea)); setText('dLtc', won(res.ltc)); setText('dEmp', won(res.emp));
     setText('dInsTotal', won(res.insTotal));
+    setText('nHea', (isB ? 'B안 — 특별소득공제 미적용 · ' : 'A안 특별소득공제 · ') + '3.595%');
+    setText('nLtc', '건강보험료의 13.14%' + (isB ? ' · B안 미적용' : ''));
+    setText('nEmp', '0.9%' + (isB ? ' · B안 특별소득공제 미적용' : ' · 특별소득공제'));
+    setText('nInsTotal', '국민연금은 연금보험료공제(양안 유지) · 건강·장기요양·고용은 ' + (isB ? 'B안 특별소득공제 미적용' : 'A안 특별소득공제'));
+    setText('dSpec', won(res.spec));
+    setText('nSpec', isB ? 'B안 적용 — 미적용(0원) · 표준세액공제 선택' : 'A안 적용 — 건강보험 + 장기요양 + 고용보험');
+    setText('nDedRaw', isB ? '② + 국민연금 + 특별소득공제(0원) + ④ — B안' : '② + 국민연금 + 특별소득공제 + ④ — A안');
 
     setText('dCardTot', won(c.tot)); setText('dCardTh', won(c.th));
     if (c.tot >= c.th && c.tot > 0) { setText('nCardOver', '초과분'); setText('dCardOver', won(Math.max(0, c.tot - c.th))); }
@@ -1818,32 +1899,42 @@ var KIT_CONFIG = {
     setText('dPenCredit', won(res.credits.pen));
     setText('nPenCredit', '인정 ' + won(pa.base) + ' × ' + ratePct(pa.rate));
     setText('dInsCredit', won(res.credits.ins));
-    setText('nInsCredit', '인정 ' + won(ins.base) + ' × 12%');
+    setText('nInsCredit', isB ? 'B안(표준세액공제) 선택 — 특별세액공제 미적용' : '인정 ' + won(ins.base) + ' × 12%');
     setText('dMedCredit', won(res.credits.med));
-    setText('nMedCredit', '문턱 ' + won(med.th) + ' 차감 후 ' + won(med.gBase + med.sBase) + ' × 15%');
+    setText('nMedCredit', isB ? 'B안(표준세액공제) 선택 — 특별세액공제 미적용' : '문턱 ' + won(med.th) + ' 차감 후 ' + won(med.gBase + med.sBase) + ' × 15%');
     setText('dEduCredit', won(res.credits.edu));
-    setText('nEduCredit', '인정 ' + won(res.edu.childBase + res.edu.colBase) + ' × 15%');
+    setText('nEduCredit', isB ? 'B안(표준세액공제) 선택 — 특별세액공제 미적용' : '인정 ' + won(res.edu.childBase + res.edu.colBase) + ' × 15% · 자녀 ' + res.edu.kids + '명 기준 한도(취학전·초중고 ' + fmt(res.edu.cap1) + '원 · 대학 ' + fmt(res.edu.cap2) + '원)');
     setText('dDonCredit', won(res.credits.don));
-    setText('nDonCredit', '일반 ' + won(res.credits.don - res.don.homeCredit) + ' + 고향사랑 ' + won(res.don.homeCredit));
+    setText('nDonCredit', isB ? 'B안(표준세액공제) 선택 — 특별세액공제 미적용' : '일반 ' + won(res.credits.don - res.don.homeCredit) + ' + 고향사랑 ' + won(res.don.homeCredit));
     setText('dRentCredit', won(res.credits.rent));
-    setText('nRentCredit', res.rent.base > 0 ? '대상 월세 ' + won(res.rent.base) + ' × ' + ratePct(res.rent.rate) : (gross > 0 ? '대상 아님(0원)' : '총급여 입력 대기'));
+    setText('nRentCredit', isB ? 'B안(표준세액공제) 선택 — 월세 세액공제 미적용'
+      : (res.rent.base > 0 ? '대상 월세 ' + won(res.rent.base) + ' × ' + ratePct(res.rent.rate) : (gross > 0 ? '대상 아님(0원)' : '총급여 입력 대기')));
     setText('dStdCredit', won(res.credits.std));
+    setText('nStdCredit', isB ? 'B안 적용 — 표준세액공제 130,000원 (특별소득공제·특별세액공제·월세 미적용)'
+      : 'A안 적용 — 특별소득공제+특별세액공제+월세 적용, 표준세액공제 미적용(소득세법 §59의4⑨)');
     setText('dCreditTotal', won(res.creditTotal));
     setText('nCreditTotal', res.tax > 0 ? '산출세액 ' + won(res.tax) + ' 중 ' + won(res.savedByCredit) + ' 절감' : '산출세액 0원');
 
     setText('dDecided', won(res.decided));
     setText('dDecidedLocal', won(res.decidedLocal));
-    setText('nDecidedLocal', '결정 소득세 × 10% · 10원 미만 절사');
+    setText('nDecidedLocal', '결정 소득세 × 10% · 10원 미만 절사(홈택스 처리 기준)');
     setText('dDecidedTot', won(res.decidedTot));
     setText('dPreIncome', won(res.prepaid.income));
     setText('dPreLocal', won(res.prepaid.local));
-    setText('nPreLocal', prepaidMode === 'total' ? '합계 입력 → 1.1로 나눠 참고 표시' : '소득세 × 10% · 10원 미만 절사');
+    setText('nPreLocal', prepaidMode === 'total' ? '합계 입력 → 1.1로 나눠 참고 표시' : '소득세 × 10% · 10원 미만 절사(홈택스 처리 기준)');
     setText('dPreTotal', won(res.prepaid.total));
+
+    var en = $('eduCapNote');
+    if (en) {
+      en.textContent = gross > 0
+        ? '적용 한도 — 자녀 ' + res.edu.kids + '명 기준' + (res.dep.kids > 0 ? '' : ' (자녀가 0명이면 최소 1명분)') + ': 취학전·초중고 ' + won(res.edu.cap1) + ' · 대학 ' + won(res.edu.cap2) + '.'
+        : '총급여를 입력하면 자녀 수에 맞춘 교육비 한도를 계산합니다.';
+    }
 
     var rowRI = $('dRefundIncome'), rowRT = $('dRefundTotal');
     setText('dRefundIncome', signed(res.refundIncome));
     rowRI.parentNode.className = 'rowline sub' + (res.refundIncome > 0 ? ' pos' : (res.refundIncome < 0 ? ' neg' : ''));
-    setText('dRefundTotal', signed(res.refundTotal));
+    setText('dRefundTotal', res.refundTotal < 0 ? won(-res.refundTotal) : signed(res.refundTotal));
     $('labelRefundTotal').textContent = res.refundTotal > 0 ? '예상 환급액 (지방세 포함)'
       : (res.refundTotal < 0 ? '추가 납부액 (지방세 포함)' : '예상 환급액 (지방세 포함)');
     rowRT.className = 'rowline hi' + (res.refundTotal > 0 ? ' pos' : (res.refundTotal < 0 ? ' neg' : ''));
@@ -1907,7 +1998,7 @@ var KIT_CONFIG = {
     } else {
       var txt = '평균 한도 소진율 <b>' + pct1(res.avgRatio) + '</b>';
       if (res.marginal > 0) {
-        txt += ' · 남은 한도로 더 줄일 수 있는 세금 <b>' + won(res.totalRoom) + '</b> (한계세율 ' + ratePct(res.marginal) + ' 기준)';
+        txt += ' · 남은 한도로 더 줄일 수 있는 세금 <b>' + won(res.totalRoom) + '</b> (한계세율 ' + ratePct(res.marginal) + ' 기준' + (res.totalRoomRaw > res.totalRoom ? ' · 결정세액 한도 내' : '') + ')';
       } else {
         txt += ' · 산출세액이 0원이라 한도를 더 채워도 줄어들 세금이 없습니다';
       }
@@ -1927,6 +2018,7 @@ var KIT_CONFIG = {
 
     var m = res.marginal;
     var mTxt = ratePct(m);
+    var isB = res.stdPlan === 'B';
     var c = res.card, r = res.rent, pa = res.penAcc, ins = res.insAcc, med = res.med;
 
     if (res.lostCredit > 0) {
@@ -1943,8 +2035,10 @@ var KIT_CONFIG = {
     if (pa.base < pa.cap) {
       var penRem = pa.cap - pa.base;
       var roomToSave = Math.min(penRem, Math.max(0, 6000000 - I.penSave));
+      var penGain = Math.min(pa.room, res.roomCap);
       var tPen = '연금계좌 한도 900만원 중 <b>' + won(penRem) + '</b> 남았습니다. ';
-      if (m > 0) tPen += '12월 31일 16시 전까지 더 넣으면 세액공제 <b>' + won(pa.room) + '</b>이 늘어납니다(공제율 ' + ratePct(pa.rate) + ', 산출세액 한도 내). ';
+      if (m > 0 && penGain > 0) tPen += '12월 31일 16시 전까지 더 넣으면 세금이 최대 <b>' + won(penGain) + '</b> 줄어듭니다(공제율 ' + ratePct(pa.rate) + ', 남은 결정세액 한도 내). ';
+      else if (m > 0) tPen += '12월 31일 16시 전까지 더 넣을 수 있지만 이미 다른 세액공제로 결정세액이 0원에 가까워 지금은 더 줄어들 세금이 없습니다. ';
       else tPen += '12월 31일 16시 전까지 더 넣을 수 있지만 지금은 산출세액이 0원이라 세액공제로 줄어들 세금은 없습니다. ';
       if (roomToSave > 0) tPen += '연금저축 한도(600만원)까지 ' + won(roomToSave) + '을 더 넣을 수 있고, 그 다음은 IRP로 넣습니다.';
       else tPen += '연금저축 600만원은 이미 채웠으니 <b>IRP·DC 추가납입</b>으로 넣어야 합니다.';
@@ -1977,9 +2071,9 @@ var KIT_CONFIG = {
     if (I.rent > 0 && !r.incomeOk) {
       add('월세', 'warn', '총급여 <b>' + won(gross) + '</b>은 월세 세액공제 기준(총급여 8,000만원·종합소득금액 7,000만원 이하)을 넘어 <b>대상이 아닙니다</b>. 월세 공제 0원으로 계산했습니다.');
     } else if (I.rent > 0 && r.incomeOk && !r.ok) {
-      add('월세', 'warn', '월세 <b>요건 체크</b>를 켜야 세액공제가 계산됩니다 — 무주택 세대주(요건 맞는 세대원)·전입신고 주소 일치·국민주택규모(85㎡ 이하) 또는 기준시가 4억원 이하.');
+      add('월세', 'warn', '월세 <b>요건 체크</b>를 켜야 세액공제가 계산됩니다 — 무주택 세대주(요건 맞는 세대원)·전입신고 주소 일치·국민주택규모(85㎡ 이하, 기본공제대상 자녀 3명 이상은 100㎡ 이하) 또는 기준시가 4억원 이하.');
     } else if (r.base > 0 && r.base < r.cap) {
-      var rentRoom = Math.round((r.cap - r.base) * r.rate);
+      var rentRoom = Math.min(Math.round((r.cap - r.base) * r.rate), res.roomCap);
       add('월세', '', '월세 세액공제 한도 1,000만원 중 <b>' + won(r.cap - r.base) + '</b> 여유가 있습니다. 지금 공제율 <b>' + ratePct(r.rate) + '</b>(' + (r.rate === 0.17 ? '총급여 5,500만원 이하' : '총급여 5,500만원 초과') + ')로 한도까지 채우면 최대 <b>' + won(rentRoom) + '</b> 추가 절세입니다.');
       if (r.rate === 0.15) {
         add('월세', '', '총급여가 5,500만원을 넘어 월세 공제율이 17%가 아니라 <b>15%</b>가 적용됐습니다(5,500만원 이하 17%).');
@@ -1987,7 +2081,7 @@ var KIT_CONFIG = {
     } else if (r.base > 0 && r.rate === 0.17) {
       add('월세', 'ok', '총급여 5,500만원 이하라 월세 공제율 <b>17%</b>가 적용됐습니다 — 세액공제 ' + won(r.credit) + '.');
     } else if (I.rent === 0 && r.incomeOk) {
-      add('월세', '', '월세를 내고 있다면 연간 월세액을 넣어 보세요 — 공제율 <b>' + ratePct(r.rate) + '</b>, 연 1,000만원 한도입니다(무주택 세대주·전입신고 등 요건 충족 시).');
+      add('월세', '', '월세를 내고 있다면 연간 월세액을 넣어 보세요 — 공제율 <b>' + ratePct(r.rate) + '</b>, 부부 합산 연 1,000만원 한도입니다(무주택 세대주·전입신고 등 요건 충족 시 — 2026년부터 기본공제대상 자녀 3명 이상은 100㎡ 이하까지, 주소를 달리하는 무주택 맞벌이는 각자 공제·부부 합산 1,000만원 한도).');
     }
 
     /* 보장성보험 */
@@ -2007,9 +2101,10 @@ var KIT_CONFIG = {
       add('의료비', '', '그 외 부양가족 의료비는 <b>연 700만원 한도</b>라 초과분은 공제되지 않았습니다. 본인·65세 이상·6세 이하·장애인 의료비는 한도가 없으니 나눠 넣으세요.');
     }
 
-    /* 교육비 */
-    if (I.eduChild > 3000000) add('교육비', '', '취학전·초중고 자녀 교육비는 1명당 <b>300만원까지</b>만 공제됩니다(입력 ' + won(I.eduChild) + ').');
-    if (I.eduCollege > 9000000) add('교육비', '', '대학생 자녀 교육비는 1명당 <b>900만원까지</b>만 공제됩니다(입력 ' + won(I.eduCollege) + ').');
+    /* 교육비 — 자녀 1명당 한도 × max(1, 자녀 수) */
+    if (I.eduChild > res.edu.cap1) add('교육비', '', '취학전·초중고 자녀 교육비는 1명당 <b>300만원</b>이라 자녀 ' + res.edu.kids + '명 기준 <b>' + won(res.edu.cap1) + '</b>까지만 공제됩니다(입력 ' + won(I.eduChild) + ').');
+    if (I.eduCollege > res.edu.cap2) add('교육비', '', '대학생 자녀 교육비는 1명당 <b>900만원</b>이라 자녀 ' + res.edu.kids + '명 기준 <b>' + won(res.edu.cap2) + '</b>까지만 공제됩니다(입력 ' + won(I.eduCollege) + ').');
+    if (res.dep.kids === 0 && (I.eduChild > 0 || I.eduCollege > 0)) add('교육비', '', '자녀 수(9세 이상·9세 미만)가 0명으로 입력되어 있어 교육비 한도를 <b>1명분</b>(취학전·초중고 300만원·대학 900만원)으로 계산했습니다. 자녀 수를 입력하면 한도가 늘어납니다.');
 
     /* 기부금 */
     if (I.donGeneral > 0 && res.don.genLimit > 0 && I.donGeneral > res.don.genLimit) {
@@ -2024,18 +2119,18 @@ var KIT_CONFIG = {
     }
     if (I.donHometown > 20000000) add('기부금', '', '고향사랑기부금은 <b>연 2,000만원</b>까지만 인정됩니다.');
 
-    /* 표준세액공제 — 특별·월세 세액공제와 택일(13만원에서 뺀 차액) */
-    if (res.credits.std > 0) {
-      if (res.specialSum > 0) {
-        add('표준', 'ok', '특별·월세 세액공제 합계가 <b>' + won(res.specialSum) + '</b>으로 표준세액공제 13만원에 못 미쳐, 차액 <b>' + won(res.credits.std) + '</b>가 표준세액공제로 자동 적용됐습니다(특별·월세 세액공제와 택일 구조).');
-      } else {
-        add('표준', 'ok', '특별세액공제·월세액 세액공제가 없어 <b>표준세액공제 13만원</b>이 자동 적용됐습니다. 의료비·교육비·기부금·보험료 등을 넣으면 표준세액공제 대신 해당 세액공제가 적용됩니다(합계가 13만원보다 클 때 유리).');
-      }
+    /* 표준세액공제 — 특별소득공제(건강·장기요양·고용보험료)+특별세액공제+월세와 택일 (A안/B안 중 유리한 쪽) */
+    var plA = res.plans.A, plB = res.plans.B;
+    if (isB) {
+      add('표준', 'ok', 'A안(특별소득공제 ' + won(plA.spec) + ' + 특별세액공제·월세 ' + won(plA.specialSum) + ') 결정세액 합계 <b>' + won(plA.decidedTot) + '</b>보다 B안(표준세액공제 13만원, 특별소득공제·특별세액공제·월세 미적용) <b>' + won(plB.decidedTot) + '</b>이 더 유리해 <b>B안</b>으로 계산했습니다(소득세법 §59의4⑨ — 표준세액공제는 다른 공제를 신청하지 않은 경우에만 적용).');
+    } else if (plA.spec > 0 || plA.specialSum > 0) {
+      add('표준', 'ok', 'A안(특별소득공제 ' + won(plA.spec) + ' + 특별세액공제·월세 ' + won(plA.specialSum) + ') 결정세액 합계 <b>' + won(plA.decidedTot) + '</b>이 B안(표준세액공제 13만원) <b>' + won(plB.decidedTot) + '</b>보다 유리해 <b>A안</b>으로 계산했습니다. 특별소득공제·특별세액공제·월세를 적용하면 표준세액공제 13만원은 함께 받을 수 없습니다.');
     }
 
     /* 종합 */
     if (res.totalRoom > 0 && res.tax > 0) {
-      add('절세', 'ok', '남은 한도로 더 줄일 수 있는 세금은 최대 <b>' + won(res.totalRoom) + '</b>입니다(한계세율 ' + mTxt + ' 기준 · 신용카드 기본·추가한도, 월세, 연금계좌, 보장성보험 5개 한도 합). 실제로 더 쓸 수 있는지·소득이 있는지는 각자 판단하세요.');
+      var capNote = res.totalRoomRaw > res.totalRoom ? ' — 남은 결정세액 ' + won(res.roomCap) + ' 한도로 캡' : '';
+      add('절세', 'ok', '남은 한도로 더 줄일 수 있는 세금은 최대 <b>' + won(res.totalRoom) + '</b>입니다(한계세율 ' + mTxt + ' 기준 · 신용카드 기본·추가한도, 월세, 연금계좌, 보장성보험 5개 한도 합' + capNote + '). 실제로 더 쓸 수 있는지·소득이 있는지는 각자 판단하세요.');
     }
     if (res.prepaid.total <= 0) {
       add('기납부', '', '기납부세액이 0원이면 결정세액만 보입니다 — 급여명세서의 소득세 연간 합계를 넣으면 예상 환급액·추가 납부액이 나옵니다.');
@@ -2073,18 +2168,20 @@ var KIT_CONFIG = {
 
     /* 월세 */
     var r = res.rent;
+    var isB = res.stdPlan === 'B';
     var rtxt;
     if (gross <= 0) rtxt = '총급여를 입력하면 대상 여부와 공제율(17%/15%)을 판정합니다.';
     else if (!r.incomeOk) rtxt = '⚠ 총급여 ' + won(gross) + '은 8,000만원 초과 — <b>월세 세액공제 대상이 아닙니다(0원)</b>.';
     else if (I.rent <= 0) rtxt = '월세액이 0원이면 월세 세액공제는 0원입니다.';
     else if (!r.ok) rtxt = '요건 체크가 꺼져 있어 <b>월세 세액공제 0원</b>으로 계산합니다.';
-    else rtxt = '✓ 공제율 <b>' + ratePct(r.rate) + '</b> · 공제대상 월세 ' + won(r.base) + ' × ' + ratePct(r.rate) + ' = 세액공제 <b>' + won(r.credit) + '</b>' + (r.base < r.cap ? ' · 한도 ' + won(r.cap - r.base) + ' 여유' : ' · 한도 소진');
+    else if (isB) rtxt = '✓ 공제율 <b>' + ratePct(r.rate) + '</b> · 공제대상 월세 ' + won(r.base) + ' × ' + ratePct(r.rate) + ' = 세액공제 ' + won(r.credit) + '이지만, A안보다 <b>B안(표준세액공제 13만원)</b>이 유리해 적용되지 않았습니다.';
+    else rtxt = '✓ 공제율 <b>' + ratePct(r.rate) + '</b> · 공제대상 월세 ' + won(r.base) + ' × ' + ratePct(r.rate) + ' = 세액공제 <b>' + won(res.credits.rent) + '</b>' + (r.base < r.cap ? ' · 한도 ' + won(r.cap - r.base) + ' 여유' : ' · 한도 소진');
     setHTML('rentStatus', rtxt);
 
     /* 연금 */
     var pa = res.penAcc;
     var pt = gross <= 0 ? '총급여를 입력하면 공제율(15%/12%)과 한도를 계산합니다.'
-      : '연금저축 인정 ' + won(pa.saveInc) + ' + IRP 인정 ' + won(pa.irpInc) + ' = <b>' + won(pa.base) + '</b> × ' + ratePct(pa.rate) + ' → 세액공제 <b>' + won(pa.credit) + '</b>' + (pa.base < pa.cap ? ' · 남은 한도 ' + won(pa.cap - pa.base) + ' (세액공제 여력 ' + won(pa.room) + ')' : ' · 900만원 한도 소진');
+      : '연금저축 인정 ' + won(pa.saveInc) + ' + IRP 인정 ' + won(pa.irpInc) + ' = <b>' + won(pa.base) + '</b> × ' + ratePct(pa.rate) + ' → 세액공제 <b>' + won(res.credits.pen) + '</b>' + (pa.base < pa.cap ? ' · 남은 한도 ' + won(pa.cap - pa.base) + ' (세금 절감 여력 ' + won(Math.min(pa.room, res.roomCap)) + ')' : ' · 900만원 한도 소진');
     setHTML('penStatus', pt);
 
     /* 의료비 */
@@ -2093,12 +2190,16 @@ var KIT_CONFIG = {
     if (gross <= 0) mtxt = '총급여를 입력하면 3% 문턱을 계산합니다.';
     else if (mt === 0) mtxt = '총급여 3% 문턱은 <b>' + won(md.th) + '</b> — 의료비가 이 금액을 넘는 부분부터 15% 공제합니다.';
     else if (mt <= md.th) mtxt = '문턱 <b>' + won(md.th) + '</b> · 의료비 ' + won(mt) + ' → 문턱 미달로 <b>세액공제 0원</b>';
-    else mtxt = '문턱 ' + won(md.th) + ' 차감 후 공제대상 ' + won(md.gBase + md.sBase) + '(일반 ' + won(md.gBase) + ' + 본인등 ' + won(md.sBase) + ') × 15% = <b>' + won(md.credit) + '</b>';
+    else if (isB) mtxt = '문턱 ' + won(md.th) + ' 차감 후 공제대상 ' + won(md.gBase + md.sBase) + ' × 15% = 세액공제 ' + won(md.credit) + '이지만, A안보다 <b>B안(표준세액공제 13만원)</b>이 유리해 적용되지 않았습니다.';
+    else mtxt = '문턱 ' + won(md.th) + ' 차감 후 공제대상 ' + won(md.gBase + md.sBase) + '(일반 ' + won(md.gBase) + ' + 본인등 ' + won(md.sBase) + ') × 15% = <b>' + won(res.credits.med) + '</b>';
     setHTML('medStatus', mtxt);
 
     /* 인적공제 경고 */
     var dw = $('depWarn');
-    if (res.dep.clamped) {
+    if (res.dep.depClamped) {
+      dw.hidden = false;
+      dw.innerHTML = '<b>인원을 확인하세요.</b> 기본공제 인원은 최대 15명까지 입력할 수 있습니다 — 15명으로 조정해 계산했습니다.';
+    } else if (res.dep.clamped) {
       dw.hidden = false;
       dw.innerHTML = '<b>인원을 확인하세요.</b> 기본공제 인원(본인 제외 ' + (I.depCount - 1) + '명) 안에 자녀·경로우대·장애인 인원이 들어가야 합니다 — 초과분은 조정해 계산했습니다.';
     } else {
@@ -2120,6 +2221,7 @@ var KIT_CONFIG = {
   }
 
   /* ── CTA: KIT_CONFIG.url 한 곳으로 모든 키트 링크 교체 ─── */
+  var kitNoteOrig = null;
   function applyKitConfig() {
     var url = String(KIT_CONFIG.url || '').trim();
     var nodes = document.querySelectorAll('[data-kit-cta]');
@@ -2143,10 +2245,22 @@ var KIT_CONFIG = {
         else if (label) label.textContent = '준비 중 · 구성 보기 →';
         else { var go2 = a.querySelector('.bk-rel-go'); if (go2) go2.textContent = '구성 보기 →'; }
       }
+      /* 연관 카드 .bk-rel-sub의 '준비 중' 문구도 URL 활성화 시 제거, 비우면 복원 */
+      var sub = a.querySelector('.bk-rel-sub');
+      if (sub) {
+        if (sub.getAttribute('data-orig-text') === null) sub.setAttribute('data-orig-text', sub.textContent);
+        var origSub = sub.getAttribute('data-orig-text');
+        sub.textContent = url ? origSub.replace(/\s*·\s*준비 중\s*$/, '').trim() : origSub;
+      }
     });
     var kn = $('kitNote');
-    if (kn && url) {
-      kn.textContent = '결제 즉시 다운로드 · 판매 페이지에서 구성·환불 조건을 확인하세요. 판매 링크에는 utm_source=bykosh&utm_medium=web&utm_campaign=year-end-tax-calc&utm_content=year-end-tax-kit 이 붙어 있습니다.';
+    if (kn) {
+      if (kitNoteOrig === null) kitNoteOrig = kn.innerHTML;
+      if (url) {
+        kn.textContent = '결제 즉시 다운로드 · 판매 페이지에서 구성·환불 조건을 확인하세요. 크몽 결제 시 구매 수수료 4.5%(VAT 포함, 최소 900원)가 별도로 붙어 12,000원은 실결제 12,900원, 15,000원은 실결제 15,900원입니다. 판매 링크에는 utm_source=bykosh&utm_medium=web&utm_campaign=year-end-tax-calc&utm_content=year-end-tax-kit 이 붙어 있습니다.';
+      } else {
+        kn.innerHTML = kitNoteOrig;
+      }
     }
   }
 
