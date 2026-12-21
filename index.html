@@ -58,7 +58,8 @@
         {"@type": "ListItem", "position": 15, "name": "라이프 ROI 계산기 · 실질 시급·자취 정산·시간 vs 돈", "url": "https://bykosh.com/life-roi/"},
         {"@type": "ListItem", "position": 16, "name": "4대보험 vs 3.3% 실수령액 비교 계산기", "url": "https://bykosh.com/net-pay-calculator/"},
         {"@type": "ListItem", "position": 17, "name": "사회복지 보조금 5단 비목·단가 1분 검증 계산기", "url": "https://bykosh.com/welfare-calculator/"},
-        {"@type": "ListItem", "position": 18, "name": "퇴직금·미사용 연차수당 계산기", "url": "https://bykosh.com/severance-calculator/"}
+        {"@type": "ListItem", "position": 18, "name": "퇴직금·미사용 연차수당 계산기", "url": "https://bykosh.com/severance-calculator/"},
+        {"@type": "ListItem", "position": 19, "name": "1998년 동백 사진관의 8번째 필름", "url": "https://bykosh.com/case-01/"}
       ]
     }
   ]
@@ -602,6 +603,51 @@
   .prod-price em { display: block; font-style: normal; font-size: 10.5px; font-weight: 800; color: var(--brand); }
   a.prod-price:hover b, a.prod-price:hover em { text-decoration: underline; }
   .shop-note { margin: 8px 2px 0; color: var(--muted); font-size: 11.5px; }
+  .prod-main small.prod-fee { margin-top: 3px; color: #7c4a03; font-size: 10.8px; font-weight: 800; line-height: 1.45; }
+  .shop-extra { margin: 8px 2px 0; color: var(--ink-2); font-size: 12px; line-height: 1.6; }
+  .shop-extra a { display: inline-flex; align-items: center; min-height: 44px; color: #7c4a03; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+  .shop-extra .fee-note { color: #7c4a03; font-weight: 700; }
+
+  /* 첫 화면 상품 동선 스트립 (2026-12-21 · 전환 QA P0-2) — .quick 바로 아래 → #shop */
+  .shop-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    min-height: 48px;
+    margin: 10px 0 0;
+    padding: 10px 14px;
+    border: 1px solid #cfdcfb;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #eaf2ff 0%, #f6f9ff 100%);
+    color: var(--ink);
+    font-size: 12.4px;
+    line-height: 1.5;
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform 0.16s ease, border-color 0.16s ease;
+  }
+  .shop-strip:hover { transform: translateY(-1px); border-color: #a9c1f2; }
+  .shop-strip:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .shop-strip-t { flex: 1 1 200px; min-width: 0; }
+  .shop-strip-t .si { white-space: nowrap; }
+  .shop-strip b { color: var(--brand); font-weight: 800; }
+  .shop-strip-go {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  #shop { scroll-margin-top: 58px; }
 
   /* 접히는 소개·FAQ */
   .acc {
@@ -834,6 +880,11 @@
       </a>
     </section>
 
+    <a class="shop-strip" href="#shop" aria-label="디지털 템플릿 4종 가격 보기">
+      <span class="shop-strip-t"><b>디지털 템플릿 4종</b> — <span class="si">프로포절 팩 29,900원</span> · <span class="si">AI 오피스 12,900원</span> · <span class="si">급여 시트 6,900원</span> · <span class="si">워홀 노션 9,900원</span></span>
+      <span class="shop-strip-go">보기 ↓</span>
+    </a>
+
     <section class="section" id="weekly" aria-labelledby="weekly-title">
       <div class="head-row">
         <h2 id="weekly-title">이번 주 생활 가이드</h2>
@@ -865,11 +916,11 @@
     </section>
 
     <div class="filters" id="filters" role="group" aria-label="카테고리 필터">
-      <button type="button" data-filter="all" aria-pressed="true">전체 <span class="fcount">20</span></button>
+      <button type="button" data-filter="all" aria-pressed="true">전체 <span class="fcount">21</span></button>
       <button type="button" data-filter="tool" aria-pressed="false">생활도구 <span class="fcount">9</span></button>
-      <button type="button" data-filter="game" aria-pressed="false">웹게임 <span class="fcount">7</span></button>
+      <button type="button" data-filter="game" aria-pressed="false">웹게임 <span class="fcount">8</span></button>
       <button type="button" data-filter="guide" aria-pressed="false">가이드 <span class="fcount">4</span></button>
-      <span class="fnow" id="fnow" aria-live="polite">20개</span>
+      <span class="fnow" id="fnow" aria-live="polite">21개</span>
     </div>
 
     <span id="all" class="anchor" aria-hidden="true"></span>
@@ -931,6 +982,12 @@
         <span class="ctitle">Notevy (노트비)</span>
         <span class="cdesc">PDF에 펜으로 풀면 그 자리에서 채점하는 앱</span>
         <span class="ctag">안드로이드</span>
+      </a>
+      <a class="c" href="/case-01/" data-cat="game">
+        <span class="c-top"><span class="cicon ic-game ic-small" aria-hidden="true">필름</span><span class="cnew">NEW</span></span>
+        <span class="ctitle">1998년 동백 사진관의 8번째 필름</span>
+        <span class="cdesc">단서 10종을 모아 타임라인을 맞히는 1인용 레트로 추리</span>
+        <span class="ctag">추리 게임</span>
       </a>
       <a class="c" href="/night/" data-cat="game">
         <span class="c-top"><span class="cicon ic-game" aria-hidden="true">밤</span></span>
@@ -1028,7 +1085,7 @@
         <p>bykosh가 만든 4종 · 래피드(latpeed.com)에서 결제, 일부는 크몽에서도</p>
       </div>
       <div class="shop">
-        <a class="prod" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline" aria-label="래피드에서 알바 급여·주휴수당 자동 계산 시트 6,900원에 구매">
+        <a class="prod" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="shop" aria-label="래피드에서 알바 급여·주휴수당 자동 계산 시트 6,900원에 구매">
           <span class="prod-badge">시트</span>
           <span class="prod-main">
             <strong>알바 급여·주휴수당 자동 계산 시트</strong>
@@ -1047,20 +1104,20 @@
               <a class="prod-prev" href="/preview/ai-office-10p.pdf" target="_blank" rel="noopener">미리보기 PDF</a>
               <a class="prod-prev prod-prev--kmong" href="https://kmong.com/gig/906009?utm_source=bykosh&amp;utm_medium=hub" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline">크몽 22,000원 ↗</a>
             </span>
+            <small class="prod-fee">크몽 결제 시 수수료 4.5%(VAT 포함) 별도(결제 금액 22,990원)</small>
           </span>
-          <a class="prod-price" href="https://www.latpeed.com/products/XE8V0?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline" aria-label="래피드에서 AI 오피스 구축 키트 12,900원에 구매"><small>래피드에서</small><b>12,900원</b><em>구매 ↗</em></a>
+          <a class="prod-price" href="https://www.latpeed.com/products/XE8V0?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="shop" aria-label="래피드에서 AI 오피스 구축 키트 12,900원에 구매"><small>래피드에서</small><b>12,900원</b><em>구매 ↗</em></a>
         </div>
         <div class="prod">
           <span class="prod-badge">노션</span>
           <span class="prod-main">
-            <a class="prod-hit" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline"><strong>2027 뉴질랜드 워홀 노션 템플릿</strong></a>
+            <a class="prod-hit" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="shop"><strong>2027 뉴질랜드 워홀 노션 템플릿</strong></a>
             <small>노션 DB 7개 + 영문 템플릿 10종 · 출국 준비부터 IRD 환급까지 · bykosh</small>
             <span class="prod-links">
-              <a class="prod-prev" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline">상세 안내 →</a>
-              <a class="prod-prev prod-prev--kmong" href="https://kmong.com/gig/905795?utm_source=bykosh&amp;utm_medium=hub" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline">크몽 맞춤 대행 15,000원~ ↗</a>
+              <a class="prod-prev" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="shop">상세 안내 →</a>
             </span>
           </span>
-          <a class="prod-price" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline" aria-label="래피드에서 2027 뉴질랜드 워홀 노션 템플릿 9,900원에 구매"><small>래피드에서</small><b>9,900원</b><em>구매 ↗</em></a>
+          <a class="prod-price" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="shop" aria-label="래피드에서 2027 뉴질랜드 워홀 노션 템플릿 9,900원에 구매"><small>래피드에서</small><b>9,900원</b><em>구매 ↗</em></a>
         </div>
         <div class="prod">
           <span class="prod-badge">복지</span>
@@ -1071,10 +1128,11 @@
               <a class="prod-prev" href="/welfare/">구성·미리보기 랜딩 →</a>
             </span>
           </span>
-          <a class="prod-price" href="https://www.latpeed.com/products/xFKOC?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline" aria-label="래피드에서 사회복지 프로포절 통합관리 팩 Deluxe 29,900원에 구매"><small>래피드에서</small><b>29,900원</b><em>구매 ↗</em></a>
+          <a class="prod-price" href="https://www.latpeed.com/products/xFKOC?utm_source=bykosh&amp;utm_medium=hub-shop" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="shop" aria-label="래피드에서 사회복지 프로포절 통합관리 팩 Deluxe 29,900원에 구매"><small>래피드에서</small><b>29,900원</b><em>구매 ↗</em></a>
         </div>
       </div>
-      <p class="shop-note">표시한 가격·구성은 2026-12-21 각 판매 페이지에서 확인한 값입니다. 결제는 래피드(latpeed.com)·크몽에서 이루어지며, 무료로 쓰는 계산기는 위 목록에 있습니다.</p>
+      <p class="shop-note">표시한 가격·구성은 2026-12-21 각 판매 페이지에서 확인한 값입니다. 결제는 래피드(latpeed.com)·크몽에서 이루어지며, 크몽 결제 시 수수료 4.5%(VAT 포함)가 별도로 붙습니다. 무료로 쓰는 계산기는 위 목록에 있습니다.</p>
+      <p class="shop-extra">노션 작업판 세팅을 대신 맡기고 싶다면 <a href="https://kmong.com/gig/905795?utm_source=bykosh&amp;utm_medium=hub" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline">크몽 노션 세팅 맞춤 대행 15,000원~ ↗</a><span class="fee-note"> · 크몽 결제 시 수수료 4.5%(VAT 포함) 별도</span></p>
     </section>
 
     <section class="section" id="about" aria-labelledby="about-title">
@@ -1093,7 +1151,7 @@
             생존 워킹 게임이고, 무인도 생존 시뮬레이터는 하루에 한 번 행동을 골라 결말까지 가는 텍스트 게임입니다. 5천만 분의 1은 통계청 지표로 태어나 한평생을
             살아보는 인생 시뮬레이션이고, 2126은 AI와 기후위기가 지나간 100년을 15개의 선택으로 따라가는 미래 시뮬레이터입니다. 편의점 마감 60초는 마감 1분 전
             편의점에 몰려오는 손님을 계산·거절·폐기 세 방향으로 순간 판단해 쳐내는 타임어택 아케이드입니다. 테라심은 종족을 고르고 10턴 동안 진화와 재앙을
-            선택해 행성과 문명을 키우는 시뮬레이션이고, Survive 12 Seconds는 12초 동안 적을 피해 버티는 짧은 아케이드입니다. 일곱 게임 모두 기록이 브라우저에만
+            선택해 행성과 문명을 키우는 시뮬레이션이고, Survive 12 Seconds는 12초 동안 적을 피해 버티는 짧은 아케이드입니다. 『1998년 동백 사진관의 8번째 필름』은 사라진 사진관 주인과 접수 장부에 없는 8번째 필름을 단서 10종과 타임라인으로 추적하는 레트로 사건파일 추리 게임입니다. 게임은 모두 기록이 브라우저에만
             저장되어 서버로 올라가지 않습니다.
           </p>
           <p>
@@ -1166,6 +1224,7 @@
       <a href="/cvs/">편의점 마감 60초</a>
       <a href="/terrasim/">테라심</a>
       <a href="/lab/survive-12s/">Survive 12 Seconds</a>
+      <a href="/case-01/">동백 사진관</a>
       <a href="/juhyu-calculator/">주휴수당 계산기</a>
       <a href="/net-pay-calculator/">4대보험 vs 3.3% 실수령액</a>
       <a href="/severance-calculator/">퇴직금·연차수당 계산기</a>
@@ -1239,6 +1298,9 @@
         var y = anchor.getBoundingClientRect().top + window.scrollY - 54;
         window.scrollTo({ top: Math.max(y, 0), behavior: 'auto' });
       }
+    } else if (now) {
+      // 필터와 무관한 해시(#shop 등)이거나 첫 진입이면 현재 표시 개수를 카드 수에 맞춘다
+      now.textContent = cards.length + '개';
     }
   }
   window.addEventListener('hashchange', fromHash);
