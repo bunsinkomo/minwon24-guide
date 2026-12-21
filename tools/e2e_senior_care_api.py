@@ -787,8 +787,9 @@ def main():
                    timeout=3000, desc="locked 표시")
         ok("2초 동안 입력이 잠깁니다" in page_c.locator("#connectMsg").inner_text(), "Retry-After(2초) 반영 안내")
         ok(page_c.locator("#codeInput").is_disabled() and page_c.locator("#connectSeniorBtn").is_disabled()
-           and page_c.locator("#newCodeBtn").is_disabled() and page_c.locator("#fillCodeBtn").is_disabled(),
+           and page_c.locator("#newCodeBtn").is_disabled(),
            "잠금 중 입력·버튼 비활성화")
+        ok(page_c.locator("#fillCodeBtn").count() == 0, "시연용 「코드 채우기」 버튼 제거됨")
         wait_until(lambda: page_c.locator("#attemptsLeft").inner_text().strip() == "남은 입력 기회 5번",
                    timeout=4000, desc="잠금 자동 해제")
         ok("잠금이 풀렸어요" in page_c.locator("#connectMsg").inner_text(), "잠금 해제 안내")
@@ -885,7 +886,7 @@ def main():
         wait_until(lambda: page_d.locator("#screen-senior:not([hidden])").count() == 1, timeout=4000,
                    desc="D 어르신 화면")
         ok(page_d.locator("#demoToggleBtn").is_visible() and not page_d.locator("#reconnectBtn").is_visible(),
-           "어르신 화면은 「데모 도구」 뒤에 연결 해제 버튼")
+           "어르신 화면은 「연결 설정」 뒤에 연결 해제 버튼")
         page_d.click("#demoToggleBtn")
         page_d.click("#reconnectBtn")
         ok(page_d.locator("#reconnectConfirm").is_visible(), "어르신 연결 해제 한 번 더 확인")
@@ -901,13 +902,13 @@ def main():
         stored_d = page_d.evaluate("() => JSON.parse(localStorage.getItem('seniorCareApi.v1') || 'null')")
         ok(stored_d.get("token") is None and stored_d.get("role") is None, "어르신 로컬 토큰·역할 정리")
 
-        # 「시연용: 코드 채우기」 → 데모 모드 전환(이후 API 호출 없음)
+        # 시연용 「코드 채우기」 버튼은 화면에서 제거됨 — 내부 확인 모드는 ?demo=1 로만 진입(API 호출 0)
+        ok(page_d.locator("#fillCodeBtn").count() == 0, "「코드 채우기」 버튼 제거")
         api_calls_before = len(mock_c.requests)
-        page_d.click("#fillCodeBtn")
-        ok(page_d.input_value("#codeInput") == read_invite_code_from_text(page_d.locator("#inviteCode").inner_text()),
-           "「코드 채우기」가 데모 초대 코드를 채움")
-        ok(page_d.evaluate("() => sessionStorage.getItem('seniorCareProto.demo.v1')") == "1",
-           "데모 플래그(sessionStorage) 설정")
+        page_d.goto(base + "?demo=1", wait_until="load")
+        demo_code = read_invite_code_from_text(page_d.locator("#inviteCode").inner_text())
+        ok(bool(demo_code), "?demo=1 로컬 확인 모드 초대 코드 표시")
+        page_d.fill("#codeInput", demo_code)
         page_d.click("#connectSeniorBtn")
         wait_until(lambda: page_d.locator("#screen-senior:not([hidden])").count() == 1, timeout=3000,
                    desc="데모 어르신 화면")

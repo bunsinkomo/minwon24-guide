@@ -202,14 +202,14 @@ def main():
         ok(ev0 is not None and ev0["params"].get("result") == "created" and ev0["params"].get("is_demo") is False,
            "로드 시 senior_invite_create(is_demo:false) 기록")
 
-        # 시연용 「코드 채우기」 → 어르신으로 시작
-        page.click("#fillCodeBtn")
-        ok(page.input_value("#codeInput") == code, "시연용 코드 채우기 동작")
+        # 시연용 「코드 채우기」 버튼 제거 → 초대 코드를 직접 입력해 어르신으로 시작
+        ok(page.locator("#fillCodeBtn").count() == 0, "시연용 「코드 채우기」 버튼 제거")
+        page.fill("#codeInput", code)
         page.click("#connectSeniorBtn")
         page.wait_for_selector("#screen-senior:not([hidden])")
         ev = last_event(page, "senior_invite_connect")
-        ok(ev is not None and ev["params"] == {"result": "ok", "is_demo": True},
-           "senior_invite_connect(result:ok, is_demo:true)")
+        ok(ev is not None and ev["params"] == {"result": "ok", "is_demo": False},
+           "senior_invite_connect(result:ok)")
 
         # 일정 없음 화면
         ok(page.locator("#seniorEmpty").is_visible(), "일정 없을 때 빈 안내 표시")
@@ -218,12 +218,12 @@ def main():
         ok(not page.locator("#seniorNext").is_visible(), "다음 예정 일정 없으면 다음 일정 줄 숨김")
 
         # 실사용 상태 어르신 화면 — 데모 UI 접힘
-        ok(page.locator("#demoToggleBtn").is_visible(), "어르신 화면에 작은 「데모 도구」 버튼")
+        ok(page.locator("#demoToggleBtn").is_visible(), "어르신 화면에 작은 「연결 설정」 버튼")
         ok(not page.locator("#modeSwitch").is_visible(), "어르신 화면에서 화면 전환 버튼 접힘")
         ok(not page.locator("#reconnectBtn").is_visible(), "어르신 화면에서 초대 코드 화면 버튼 접힘")
         page.click("#demoToggleBtn")
         ok(page.locator("#modeSwitch").is_visible() and page.locator("#reconnectBtn").is_visible(),
-           "「데모 도구」 열면 화면 전환·초대 코드 화면 나타남")
+           "「연결 설정」 열면 화면 전환·초대 코드 화면 나타남")
         ok(page.get_attribute("#demoToggleBtn", "aria-expanded") == "true", "aria-expanded=true")
         page.click("#modeChildBtn")
         page.wait_for_selector("#screen-child:not([hidden])")
@@ -556,7 +556,7 @@ def main():
         page = new_page(ctx, errs, reqs)
         page.goto(base, wait_until="load")
         page.wait_for_timeout(200)
-        page.click("#fillCodeBtn")
+        page.fill("#codeInput", read_invite_code(page))
         page.click("#connectChildBtn")
         page.wait_for_selector("#screen-child:not([hidden])")
         future_c = today_kst() + datetime.timedelta(days=6)
@@ -588,13 +588,13 @@ def main():
         p1.goto(base, wait_until="load")
         p1.wait_for_timeout(200)
         code_d = read_invite_code(p1)
-        p1.click("#fillCodeBtn")
+        p1.fill("#codeInput", code_d)
         p1.click("#connectSeniorBtn")
         p1.wait_for_selector("#screen-senior:not([hidden])")
         p2.goto(base, wait_until="load")
         p2.wait_for_timeout(200)
         ok(p2.locator("#inviteCode").inner_text().strip() == code_d[:4] + " " + code_d[4:], "두 번째 탭도 같은 초대 코드 공유")
-        p2.click("#fillCodeBtn")
+        p2.fill("#codeInput", code_d)
         p2.click("#connectChildBtn")
         p2.wait_for_selector("#screen-child:not([hidden])")
         fill_schedule_form(p2, hospital="두탭병원", dept="", time_str="11:00", prep="신분증")
@@ -630,7 +630,7 @@ def main():
         }""")
         wait_until(lambda: "만료" in page.locator("#codeStatus").inner_text(), desc="만료 표시")
         ok("코드가 만료됐어요" in page.locator("#codeStatus").inner_text(), "만료 코드 상태 문구")
-        ok(page.locator("#fillCodeBtn").is_disabled(), "만료 시 시연용 코드 채우기 비활성화")
+        ok(page.locator("#fillCodeBtn").count() == 0, "시연용 코드 채우기 버튼 제거(만료 상태)")
         page.fill("#codeInput", code_e)
         page.click("#connectSeniorBtn")
         ok("초대 코드가 만료됐어요" in page.locator("#connectMsg").inner_text(), "만료 코드 연결 차단")

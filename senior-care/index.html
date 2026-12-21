@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://hospitalday-api.bykosh.workers.dev; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>어르신 병원 일정 — 부모님 병원 가는 날 확인 (시제품)</title>
-<meta name="description" content="어르신과 자녀가 초대 코드로 연결되어 병원 진료 일정을 큰 글씨 카드로 확인하는 시니어 돌봄 프로토타입. 어르신이 '확인했어요'를 누르면 자녀 화면에 확인 완료가 표시됩니다.">
+<title>병원가는날 — 부모님 병원 가는 날, 어르신 병원 일정 확인</title>
+<meta name="description" content="병원가는날은 어르신과 자녀가 초대 코드로 연결되어 병원 진료 일정을 큰 글씨 카드로 확인하는 앱입니다. 어르신이 「확인했어요」·「출발했어요」를 누르면 자녀 화면에 바로 표시됩니다.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0B4F9C">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="병원 일정">
+<meta name="apple-mobile-web-app-title" content="병원가는날">
 <link rel="canonical" href="https://bykosh.com/senior-care/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="bykosh.com">
-<meta property="og:title" content="어르신 병원 일정 — 시니어 돌봄 프로토타입">
-<meta property="og:description" content="부모님 병원 가는 날, 큰 글씨 카드로 확인하고 '확인했어요' 한 번으로 자녀에게 안심을 전합니다.">
+<meta property="og:title" content="병원가는날 — 어르신 병원 일정">
+<meta property="og:description" content="부모님 병원 가는 날, 큰 글씨 카드로 확인하고 「확인했어요」 한 번으로 자녀에게 안심을 전합니다.">
 <meta property="og:url" content="https://bykosh.com/senior-care/">
 <meta property="og:locale" content="ko_KR">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -29,12 +29,11 @@
     <div class="brand-row">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">+</span>
-        <span class="brand-name">어르신 병원 일정</span>
-        <span class="brand-tag">시제품</span>
+        <span class="brand-name">병원가는날</span>
       </div>
       <div class="top-actions">
         <button type="button" id="reconnectBtn" class="link-btn" hidden>초대 코드 화면</button>
-        <button type="button" id="demoToggleBtn" class="demo-toggle" aria-expanded="false" aria-controls="modeSwitch reconnectBtn" hidden>⋯ 데모 도구</button>
+        <button type="button" id="demoToggleBtn" class="demo-toggle" aria-expanded="false" aria-controls="modeSwitch reconnectBtn" hidden>⋯ 연결 설정</button>
       </div>
     </div>
     <nav class="mode-switch" id="modeSwitch" aria-label="화면 전환" hidden>
@@ -66,8 +65,7 @@
         <div class="timer-bar" aria-hidden="true"><span id="timerBar"></span></div>
         <p class="code-status" id="codeStatus">10분 안에 입력해야 해요.</p>
         <div class="code-card-actions">
-          <button type="button" class="btn-secondary" id="fillCodeBtn">시연용: 코드 채우기</button>
-          <button type="button" class="btn-ghost" id="newCodeBtn">새 코드 받기</button>
+          <button type="button" class="btn-secondary" id="newCodeBtn">새 코드 받기</button>
         </div>
       </div>
 
@@ -82,7 +80,7 @@
           <button type="button" class="btn-connect btn-child" id="connectChildBtn">자녀로 시작</button>
         </div>
       </form>
-      <p class="footnote">시연용 「코드 채우기」는 서버 없이 이 브라우저 안에서만 동작해요.<br>실제 이용 시 일정은 연결된 어르신·자녀 기기끼리만 공유되고, 진단명·복약·처방 정보는 받지 않아요.</p>
+      <p class="footnote">일정은 연결된 어르신·자녀 기기끼리만 공유되고, 진단명·복약·처방 정보는 받지 않아요.</p>
     </section>
 
     <!-- 2. 어르신 화면 -->

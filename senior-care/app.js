@@ -2,7 +2,7 @@
  * - 실사용 모드(bykosh.com 또는 ?api=1): Workers API(https://hospitalday-api.bykosh.workers.dev)와 연동
  *   · 이 기기의 토큰·진행 중 초대는 localStorage `seniorCareApi.v1`에 보관하고
  *     POST /api/invites → POST /api/invites/claim(3~5초 폴링) · GET /api/schedules(3~5초 폴링 + 화면 복귀 즉시 동기화)
- * - 데모 모드(isDemo / 시연용 「코드 채우기」·역할 빠른 전환, 또는 로컬 개발 호스트):
+ * - 내부 확인 모드(isDemo / ?demo=1·역할 빠른 전환, 또는 로컬 개발 호스트):
  *   API 호출 없이 기존 localStorage(`seniorCareProto.v1`) 기반 로컬 시뮬레이션으로 동작
  *   (연결: 같은 브라우저 탭 간 공유 · 화면 모드: sessionStorage로 탭마다 따로 · 계측: 로컬 버퍼 4종)
  * - 0.5.5-rc5: 자녀 카드 상태 배지 「가는 중 · HH:MM」(departedAt 우선) · 카카오맵/네이버지도 길찾기 링크
@@ -1045,7 +1045,7 @@
     connectSeniorBtn.disabled = locked;
     connectChildBtn.disabled = locked;
     newCodeBtn.disabled = locked || liveInviteBusy;
-    fillCodeBtn.disabled = locked;
+    if (fillCodeBtn) fillCodeBtn.disabled = locked;
 
     if (locked) {
       attemptsEl.textContent = '입력 잠금 중';
@@ -1075,7 +1075,7 @@
     connectSeniorBtn.disabled = locked;
     connectChildBtn.disabled = locked;
     newCodeBtn.disabled = locked;
-    fillCodeBtn.disabled = locked || expired;
+    if (fillCodeBtn) fillCodeBtn.disabled = locked || expired;
 
     if (locked) {
       attemptsEl.textContent = '입력 잠금 중';
@@ -1221,24 +1221,26 @@
     if (codeInput.value !== next) codeInput.value = next;
   });
 
-  fillCodeBtn.addEventListener('click', () => {
-    if (isLiveMode()) {
-      // 시연용 「코드 채우기」 → API 호출 없는 로컬 데모 모드로 전환
+  // 화면에서 제거된 내부 확인용 「코드 채우기」 버튼 호환(?demo=1 테스트 등에서만 동작)
+  if (fillCodeBtn) {
+    fillCodeBtn.addEventListener('click', () => {
+      if (isLiveMode()) {
+        markDemo();
+        ensureDemoInvite();
+        codeInput.value = shared.invite.code;
+        clearMsg(connectMsg);
+        renderConnect();
+        codeInput.focus();
+        return;
+      }
+      const inv = shared.invite;
+      if (!inv || Date.now() >= inv.expiresAt || inv.lockedUntil > Date.now()) return;
       markDemo();
-      ensureDemoInvite();
-      codeInput.value = shared.invite.code;
+      codeInput.value = inv.code;
       clearMsg(connectMsg);
-      renderConnect();
       codeInput.focus();
-      return;
-    }
-    const inv = shared.invite;
-    if (!inv || Date.now() >= inv.expiresAt || inv.lockedUntil > Date.now()) return;
-    markDemo();   // 시연용 「코드 채우기」 → 이어지는 이벤트를 is_demo: true로 구분
-    codeInput.value = inv.code;
-    clearMsg(connectMsg);
-    codeInput.focus();
-  });
+    });
+  }
 
   newCodeBtn.addEventListener('click', issueNewCode);
 
@@ -1626,11 +1628,11 @@
       reconnectConfirmOpen = false;
     }
 
-    // 어르신 화면(실사용·연결 완료 상태)에서는 데모 전환 UI와 연결 이탈 버튼을
-    // 작은 「데모 도구」 버튼 뒤에 접어 두어 실수로 빠져나가지 않게 한다.
+    // 어르신 화면(실사용·연결 완료 상태)에서는 연결 설정·이탈 버튼을
+    // 작은 「연결 설정」 버튼 뒤에 접어 두어 실수로 빠져나가지 않게 한다.
     demoToggleBtn.hidden = !isSenior;
     demoToggleBtn.setAttribute('aria-expanded', String(isSenior && demoRevealed));
-    demoToggleBtn.textContent = isLiveMode() ? '⋯ 연결 설정' : '⋯ 데모 도구';
+    demoToggleBtn.textContent = '⋯ 연결 설정';
     // 실사용 모드는 기기마다 하나의 역할 토큰만 있으므로 역할 빠른 전환은 데모 모드에서만 노출한다
     modeSwitch.hidden = screen === 'connect' || (isSenior && !demoRevealed) || isLiveMode();
     reconnectBtn.hidden = screen === 'connect' || (isSenior && !demoRevealed);
