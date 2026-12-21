@@ -11,7 +11,15 @@
 2026-12-22 AdSense 클린 모드 P1-2: 심사 중에는 전역 네비(「자취핫딜」/Deals/お買い得)와
 전역 푸터의 /deals/ 링크를 숨긴다. /deals/ 페이지 자체와 기존 유입 URL 은 그대로 둔다.
 `--paid` 로 돌리면 네비·푸터의 /deals/ 링크가 복원된다.
+
+2026-12-22 AdSense 클린 모드 P1-2 후속(본문): 사이트맵 63 URL 의 <main> 본문에 남은 /deals/
+링크 13개(11쪽)와 사이트맵 밖 noindex 5쪽(게임 4종·/notevy/)의 /deals/ 링크를 클린 모드에서
+숨기거나 /guides/·/health-insurance-calculator/·/minwon24/ 등 정보 페이지로 바꾼다.
+원문 앵커는 `<!-- BK-MAIN-DEALS-OFF:<key>:<base64> -->` 마커에 넣어 두었다가 `--paid` 에서
+원래 문구와 자리 그대로 되돌린다. BK-REL 연관 카드의 deals 카드는 클린 모드에서 다른 무료 카드로
+교체하고 `--paid` 에서 deals 카드로 되돌린다.
 """
+import base64
 import io
 import os
 import re
@@ -350,8 +358,209 @@ def apply_footer_deals(html):
     return re.sub(r'<footer\b[^>]*>.*?</footer>', one, html, flags=re.S)
 
 
+# 2026-12-22 P1-2 후속: 본문 <main> 의 /deals/ 앵커 링크를 클린 모드에서 숨기거나 정보 페이지로
+# 교체한다. (key, 원문 앵커, 클린 모드 대체 앵커 또는 None) — 원문은 마커에 base64 로 보관했다가
+# --paid 에서 같은 자리·같은 문구로 되돌린다.
+def _block(*lines):
+    return "\n".join(lines)
+
+
+MAIN_DEALS_OFF = {
+    "index.html": [
+        ("home-quick",
+         _block('<a class="q" href="/deals/">',
+                '        <span class="qi qi-deal" aria-hidden="true">%</span>',
+                '        <span class="qt">자취 핫딜 20종</span>',
+                '        <span class="qs">매일 12시 갱신</span>',
+                '      </a>'),
+         _block('      <a class="q" href="/health-insurance-calculator/">',
+                '        <span class="qi qi-deal" aria-hidden="true">건</span>',
+                '        <span class="qt">건강보험료 비교</span>',
+                '        <span class="qs">피부양자·지역·임의계속</span>',
+                '      </a>')),
+        ("home-gmore",
+         '<a class="gmore" href="/deals/">20종 가격과 예산표 보기 →</a>',
+         '          <a class="gmore" href="/guides/">생활 가이드 모음 보기 →</a>'),
+        ("home-card",
+         _block('<a class="c" href="/deals/" data-cat="tool">',
+                '        <span class="c-top"><span class="cicon ic-tool ic-small" aria-hidden="true">20</span></span>',
+                '        <span class="ctitle">자취 살림 핫딜 20종</span>',
+                '        <span class="cdesc">화장지·즉석밥·겨울템을 쿠팡 판매가로</span>',
+                '        <span class="ctag">매일 갱신</span>',
+                '      </a>'),
+         _block('      <a class="c" href="/minwon24/" data-cat="tool">',
+                '        <span class="c-top"><span class="cicon ic-minwon" aria-hidden="true">24</span></span>',
+                '        <span class="ctitle">무인민원발급기 위치 안내</span>',
+                '        <span class="cdesc">충남·경기 36개 시군 설치장소와 운영시간</span>',
+                '        <span class="ctag">민원24</span>',
+                '      </a>')),
+    ],
+    "life-roi/index.html": [
+        ("life-roi-tool",
+         _block('<a class="tool-card" href="/deals/">',
+                '        <span class="kind">자취 살림</span>',
+                '        <strong>자취방 살림·겨울나기 20종</strong>',
+                '        <span>롤화장지·세제·즉석밥부터 전기요금 계산 예시까지, 첫 달 예산표로 정리했습니다.</span>',
+                '        <span class="go">목록 보기 →</span>',
+                '      </a>'),
+         _block('      <a class="tool-card" href="/health-insurance-calculator/">',
+                '        <span class="kind">건강보험</span>',
+                '        <strong>2027 건강보험료 비교 계산기</strong>',
+                '        <span>피부양자 자격 기준·지역가입자·임의계속가입 36개월 손익을 비교합니다.</span>',
+                '        <span class="go">계산하기 →</span>',
+                '      </a>')),
+    ],
+    "guides/index.html": [
+        ("guides-li",
+         '<li><a href="/deals/">자취방 살림·겨울나기 특가 <span>보기 →</span></a></li>',
+         '    <li><a href="/health-insurance-calculator/">2027 건강보험료 비교 계산기 — 피부양자 자격·지역가입자·임의계속가입 <span>계산하기 →</span></a></li>'),
+    ],
+    "juhyu-calculator/index.html": [
+        ("juhyu-altcta",
+         '<a class="alt-cta" href="/deals/"><b>자취방 살림·겨울나기 특가 20종</b> — 화장지·세제·즉석밥 단가 비교하기 →</a>',
+         '    <a class="alt-cta" href="/health-insurance-calculator/"><b>2027 건강보험료 비교 계산기</b> — 피부양자 자격·지역가입자·임의계속가입 손익 →</a>'),
+    ],
+    # 사이트맵 밖 noindex 페이지(게임 4종) — 심사 동선 밖이지만 남은 /deals/ 링크도 함께 숨긴다.
+    "2126/index.html": [
+        ("2126-end-deals",
+         _block('<a class="end-deals" href="/deals/">',
+                '          <span class="ed-k" data-k="dealsKick"></span>',
+                '          <span class="ed-t" data-k="dealsCta"></span>',
+                '          <span class="ed-s" data-k="dealsSub"></span>',
+                '        </a>'),
+         None),
+    ],
+    "cvs/index.html": [
+        ("cvs-result-deals",
+         _block('<a class="r-deals" href="/deals/">',
+                '        <span class="r-deals-ico" aria-hidden="true">🛒</span>',
+                '        <span class="r-deals-title">자취방 꿀템 20종 보기 <span aria-hidden="true">→</span></span>',
+                '        <span class="r-deals-sub">겨울 살림·대용량 간식 · 쿠팡 파트너스 링크</span>',
+                '      </a>'),
+         None),
+    ],
+    "korea-life/index.html": [
+        ("korea-life-report-deals",
+         _block('<a class="report-deals" href="/deals/">',
+                '      <span class="rd-k">생활 살림</span>',
+                '      <span class="rd-t">자취방 겨울 살림·간식 20종 보기 <span class="arrow" aria-hidden="true">→</span></span>',
+                '      <span class="rd-s">쿠팡 판매가로 100g·1개당 단가까지 정리한 목록 · 쿠팡 파트너스 링크</span>',
+                '    </a>'),
+         None),
+    ],
+    "night/index.html": [
+        ("night-deals-cta",
+         _block('<a class="deals-cta" href="/deals/">',
+                '      <span class="deals-cta-ico" aria-hidden="true">🛒</span>',
+                '      <span class="deals-cta-body">',
+                '        <span class="deals-cta-title">오늘의 자취방 꿀템 20종 보기</span>',
+                '        <span class="deals-cta-sub">겨울 살림부터 대용량 간식까지 · 쿠팡 파트너스 링크</span>',
+                '      </span>',
+                '      <span class="deals-cta-arrow" aria-hidden="true">→</span>',
+                '    </a>'),
+         None),
+    ],
+}
+
+# 사이트맵 63 URL 중 본문 /deals/ 링크가 있던 11쪽 — 클린 0건·--paid 복원 확인용
+SITEMAP_DEALS_PAGES = [
+    "index.html", "life-roi/index.html", "ai-office/index.html",
+    "en/korea-wh/index.html", "en/korea-wh/pay/index.html",
+    "ja/korea-wh/index.html", "ja/korea-wh/pay/index.html",
+    "survey/index.html", "welfare/index.html", "guides/index.html",
+    "juhyu-calculator/index.html",
+]
+MAIN_DEALS_ANCHOR_RE = re.compile(r'<a\b[^>]*\bhref=["\'][^"\']*/deals/[^"\']*["\']', re.I)
+
+
+def main_deals_marker(key, orig):
+    b64 = base64.b64encode(orig.encode("utf-8")).decode("ascii")
+    return f"<!-- BK-MAIN-DEALS-OFF:{key}:{b64} -->"
+
+
+def apply_main_deals(path, html):
+    """본문의 /deals/ 앵커를 클린 모드에서 숨김/교체하고 --paid 에서 원문 그대로 되돌린다."""
+    for key, orig, repl in MAIN_DEALS_OFF.get(path, []):
+        marker = main_deals_marker(key, orig)
+        if CLEAN:
+            if orig in html:
+                block = marker + ("\n" + repl if repl else "")
+                html = html.replace(orig, block, 1)
+            elif marker not in html:
+                raise SystemExit(f"본문 /deals/ 링크 원문 없음: {path} ({key})")
+        else:
+            clean_block = marker + ("\n" + repl if repl else "")
+            if clean_block in html:
+                html = html.replace(clean_block, orig, 1)
+            elif orig not in html:
+                raise SystemExit(f"--paid 복원 표식 없음: {path} ({key})")
+    return html
+
+
+def sitemap_html_paths():
+    """sitemap.xml 의 <loc> → 저장소 상대 HTML 경로."""
+    out = []
+    for u in re.findall(r"<loc>\s*(.*?)\s*</loc>", read("sitemap.xml"), re.S):
+        if not u.startswith("https://bykosh.com/"):
+            continue
+        p = u[len("https://bykosh.com/"):].split("#")[0].split("?")[0]
+        f = "index.html" if p == "" else (p + "index.html" if p.endswith("/") else p)
+        out.append((u, f))
+    return out
+
+
+def check_main_deals():
+    """클린 모드: 사이트맵 63 URL(과 공개 HTML 전체)의 <a href=.../deals/...> 0건을 검증한다.
+
+    --paid: 본문 마커가 모두 풀렸는지, 사이트맵 11쪽에 /deals/ 링크가 되살아났는지 확인한다.
+    """
+    bad = []
+    sm = sitemap_html_paths()
+    if len(sm) != 63:
+        bad.append(f"sitemap URL {len(sm)}개 (63 기대)")
+    if CLEAN:
+        for u, f in sm:
+            if not os.path.exists(os.path.join(ROOT, f)):
+                bad.append(f"사이트맵 파일 없음: {u}")
+                continue
+            html = re.sub(r"<!--.*?-->", "", read(f), flags=re.S)
+            if MAIN_DEALS_ANCHOR_RE.search(html):
+                bad.append(f"{f}: 클린 모드인데 사이트맵 본문 /deals/ 링크 남음 ({u})")
+        for path in site_html_files():
+            if path == "deals/index.html":
+                continue
+            html = re.sub(r"<!--.*?-->", "", read(path), flags=re.S)
+            if MAIN_DEALS_ANCHOR_RE.search(html):
+                bad.append(f"{path}: 클린 모드인데 본문 /deals/ 앵커 링크 남음")
+        for path, items in MAIN_DEALS_OFF.items():
+            html = read(path)
+            for key, orig, _repl in items:
+                if main_deals_marker(key, orig) not in html:
+                    bad.append(f"{path}: {key} 클린 마커 없음")
+                if orig in html:
+                    bad.append(f"{path}: {key} 원문 /deals/ 링크 그대로 남음")
+        for path in SITEMAP_DEALS_PAGES:
+            html = read(path)
+            if MAIN_DEALS_ANCHOR_RE.search(re.sub(r"<!--.*?-->", "", html, flags=re.S)):
+                bad.append(f"{path}: 클린 모드인데 사이트맵 본문 /deals/ 링크 남음")
+    else:
+        for path in site_html_files():
+            if "BK-MAIN-DEALS-OFF" in read(path):
+                bad.append(f"{path}: --paid 인데 BK-MAIN-DEALS-OFF 표식이 남음")
+        for path, items in MAIN_DEALS_OFF.items():
+            html = read(path)
+            for key, orig, _repl in items:
+                if orig not in html:
+                    bad.append(f"{path}: --paid 인데 {key} 원문 /deals/ 링크 없음")
+        for path in SITEMAP_DEALS_PAGES:
+            html = re.sub(r"<!--.*?-->", "", read(path), flags=re.S)
+            if not MAIN_DEALS_ANCHOR_RE.search(html):
+                bad.append(f"{path}: --paid 인데 본문 /deals/ 링크 없음")
+    return bad
+
+
 def commit(path, html):
-    write(path, apply_footer_deals(html))
+    write(path, apply_main_deals(path, apply_footer_deals(html)))
     changed.append(path)
 
 
@@ -380,7 +589,7 @@ def apply_ai_office():
     html = ensure_css(read(path), path)
     html = remove_marked(html)
     html = put_before(html, '<div class="page">', bar("ko"))
-    html = place_rel(html, rel(["calc", "roi", "deals"]))
+    html = place_rel(html, rel(["calc", "roi", "guides" if CLEAN else "deals"]))
     commit(path, html)
 
 
@@ -390,7 +599,7 @@ def apply_welfare():
     html = ensure_css(read(path), path)
     html = remove_marked(html)
     html = put_before(html, '<div class="page">', bar("ko"))
-    html = place_rel(html, rel(["ai-office", "calc", "deals"]))
+    html = place_rel(html, rel(["ai-office", "calc", "guides" if CLEAN else "deals"]))
     commit(path, html)
 
 
@@ -513,14 +722,14 @@ def apply_docs():
 
     path = "notevy/index.html"
     html = read(path)
-    html = place_rel(html, rel(["roi", "deals", "calc"]))
+    html = place_rel(html, rel(["roi", "guides" if CLEAN else "deals", "calc"]))
     commit(path, html)
 
     path = "survey/index.html"
     html = ensure_css(read(path), path)
     html = replace_once(html, r'<header class="site-head">.*?</header>', bar("ko")) \
         if BAR_START not in html else replace_marked(html, bar("ko"))
-    html = place_rel(html, rel(["calc", "deals", "ai-office"], medium="survey"))
+    html = place_rel(html, rel(["calc", "guides" if CLEAN else "deals", "ai-office"], medium="survey"))
     commit(path, html)
 
     path = "404.html"
@@ -544,7 +753,7 @@ def apply_tools():
     path = "life-roi/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["calc", "deals", "ai-office", "guides" if CLEAN else "sheet"], medium="life-roi"))
+    html = place_rel(html, rel(["calc", "refund" if CLEAN else "deals", "ai-office", "guides" if CLEAN else "sheet"], medium="life-roi"))
     commit(path, html)
 
     # 주휴수당 계산기 — 시트 CTA 는 계산 결과 직후(#sheetCta)에 있고, 하단 카드로 AI 오피스를 잇는다
@@ -595,10 +804,10 @@ def apply_korea_wh():
     언어 전환은 슬림 바 오른쪽으로 옮기고, 로컬 헤더에서는 로고를 뺀다(로고 중복 제거).
     """
     for path, lang, keys in (
-        ("en/korea-wh/index.html", "en", ["pay", "calc", "deals"]),
-        ("en/korea-wh/pay/index.html", "en", ["calc", "guides", "deals"]),
-        ("ja/korea-wh/index.html", "ja", ["pay", "calc", "deals"]),
-        ("ja/korea-wh/pay/index.html", "ja", ["calc", "guides", "deals"]),
+        ("en/korea-wh/index.html", "en", ["pay", "calc", "guides" if CLEAN else "deals"]),
+        ("en/korea-wh/pay/index.html", "en", ["calc", "guides", "roi" if CLEAN else "deals"]),
+        ("ja/korea-wh/index.html", "ja", ["pay", "calc", "guides" if CLEAN else "deals"]),
+        ("ja/korea-wh/pay/index.html", "ja", ["calc", "guides", "roi" if CLEAN else "deals"]),
     ):
         html = ensure_css(read(path), path)
         if path.endswith("korea-wh/index.html"):
@@ -766,6 +975,7 @@ def check():
     bad += check_deals_rel()
     bad += check_utm_keep()
     bad += check_deals_nav_footer()
+    bad += check_main_deals()
     print("검사", len(CHECK_TARGETS) + 8, "페이지")
     if bad:
         print("\n".join(" - " + b for b in bad))

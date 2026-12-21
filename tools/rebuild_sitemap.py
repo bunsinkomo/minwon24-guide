@@ -22,11 +22,10 @@ LASTMOD = "2026-12-15"
 # 이번 실행에서 실제로 고친 URL만 lastmod를 올린다. 전체를 매번 올리면 lastmod 신호가
 # 무의미해지므로(Google은 신뢰할 수 없는 lastmod를 무시한다) 페이지별로 따로 적는다.
 LASTMOD_BY_PATH = {
-    "/en/korea-wh/": "2026-12-16",
+    "/en/korea-wh/": "2026-12-22",
     "/en/korea-wh/pay/": "2026-12-22",
     "/ai-office/": "2026-12-22",
     "/refund-calculator/": "2026-12-21",
-    "/juhyu-calculator/": "2026-12-21",
     "/case-01/": "2026-12-22",
     # 2026-12-19: 양주시 17단계 신설 + 36개 지역 동기화(허브·소개·문의·방침·야간 가이드·가이드)
     "/yangju/": "2026-12-19",
@@ -34,10 +33,8 @@ LASTMOD_BY_PATH = {
     "/about/": "2026-12-22",
     "/contact/": "2026-12-21",
     "/privacy.html": "2026-12-22",
-    "/guides/": "2026-12-21",
     "/guides/minwon24-night-guide.html": "2026-12-21",
     "/guides/juhyu-guide.html": "2026-12-21",
-    "/life-roi/": "2026-12-21",
     # 2026-12-21: /welfare-calculator/ 신설 + /severance-calculator/ 신설 + /welfare/·/net-pay-calculator/·/juhyu-calculator/·/refund-calculator/ 연결 + 허브 카드·푸터
     # 2026-12-21 (자율 가동 2차): 미색인 시군 5곳 본문 보강(#route·#p24·FAQ)
     "/uiwang/": "2026-12-21",
@@ -67,6 +64,12 @@ LASTMOD_BY_PATH = {
     "/ja/korea-wh/pay/": "2026-12-22",
     "/welfare/": "2026-12-22",
     "/": "2026-12-22",
+    # 2026-12-22 클린 모드 본문 /deals/ 링크 13개(11쪽) 숨김·교체 — 나머지 6쪽 lastmod 갱신
+    "/life-roi/": "2026-12-22",
+    "/ja/korea-wh/": "2026-12-22",
+    "/survey/": "2026-12-22",
+    "/guides/": "2026-12-22",
+    "/juhyu-calculator/": "2026-12-22",
 }
 
 CITIES = [
