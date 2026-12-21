@@ -38,6 +38,7 @@ CARDS = {
     "calc": ("급여", "알바 급여·주휴수당 계산기", "요일별 교대·결근·3.3%와 4대보험 실수령액까지", "/juhyu-calculator/"),
     "netpay": ("급여 비교", "4대보험 vs 3.3% 실수령액", "같은 월급, 4대보험과 3.3% 한 달 차이와 유리한 조건", "/net-pay-calculator/"),
     "severance": ("퇴직 정산", "퇴직금·미사용 연차수당 계산기", "평균임금·퇴직소득세와 미사용 연차수당 한 화면", "/severance-calculator/"),
+    "unemployment": ("퇴직·실업", "실업급여(구직급여) 계산기", "상한·하한과 소정급여일수 120~270일, 총 예상 수급액", "/unemployment-calculator/"),
     "roi": ("생활도구", "라이프 ROI 계산기", "실질 시급·자취 정산·시간과 돈 비교", "/life-roi/"),
     "refund": ("세금 환급", "월세·3.3% 환급 계산기", "월세 세액공제 17%와 5월 종소세 환급", "/refund-calculator/"),
     "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
@@ -83,6 +84,35 @@ CARDS_JA = {
 SPONSORED = {"sheet"}
 GO = {"sheet": {"ko": "시트 보기 →", "en": "See the sheet →", "ja": "シートを見る →"}}
 UTM_SOURCE = "bykosh"
+# 유료 카드 상품 코드 — 연관 카드 링크에도 utm_content 로 붙여 CTA(result·bottom)와 상품을 맞춘다.
+# 2026-12-21: rel() 이 ?utm_source=...&utm_medium=... 를 통째로 다시 쓰면서
+#   /net-pay-calculator/ 연관 카드의 utm_content=mdcw2 가 지워지던 문제를 고치고,
+#   기존 링크에 있던 UTM 파라미터(utm_content 등)를 보존한 채 빠진 것만 채운다.
+UTM_CONTENT = {"sheet": "mdcw2"}
+
+
+def sponsored_url(href, medium, key):
+    """유료 카드 주소에 utm_source·utm_medium·utm_content 를 채운다.
+
+    href 에 이미 들어 있는 쿼리(기존 utm_content·utm_campaign 등)는 그대로 둔다.
+    utm_source·utm_medium 은 페이지 기준값으로 맞추고, utm_content 는 없을 때만 UTM_CONTENT 값으로 채운다.
+    """
+    base, sep, query = href.partition("?")
+    params = [p for p in query.split("&") if p] if sep else []
+
+    def put(k, v, force):
+        for i, p in enumerate(params):
+            if p.split("=", 1)[0] == k:
+                if force:
+                    params[i] = f"{k}={v}"
+                return
+        params.append(f"{k}={v}")
+
+    put("utm_source", UTM_SOURCE, True)
+    put("utm_medium", medium, True)
+    if key in UTM_CONTENT:
+        put("utm_content", UTM_CONTENT[key], False)
+    return base + "?" + "&".join(params)
 
 # 민원24 지역 36곳 (충남 15 · 경기 21) — 접힌 목록으로 모든 지역 링크를 유지한다
 REGIONS = [
@@ -152,7 +182,7 @@ def rel(keys, lang="ko", dark=False, heading=None, medium="rel", on_dark=False):
         tag, title, sub, href = table[key]
         go_label = GO.get(key, {}).get(lang, go)
         if key in SPONSORED:
-            href = f'{href}?utm_source={UTM_SOURCE}&utm_medium={medium}'.replace("&", "&amp;")
+            href = sponsored_url(href, medium, key).replace("&", "&amp;")
             attrs = ' target="_blank" rel="noopener noreferrer sponsored"'
             card_cls = "bk-rel-card bk-rel-card--buy"
         else:
@@ -334,6 +364,16 @@ def apply_severance_calculator():
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
     html = place_rel(html, rel(["netpay", "calc", "refund", "sheet"], medium="severance_calc"))
+    commit(path, html)
+
+
+def apply_unemployment_calculator():
+    """실업급여(구직급여) 계산기(/unemployment-calculator/): 공통 슬림 네비 + 연관 카드.
+    2026-12-21 신설 — 연관 카드 4장은 /severance-calculator/, /net-pay-calculator/, /juhyu-calculator/, 래피드 mdcw2."""
+    path = "unemployment-calculator/index.html"
+    html = ensure_css(read(path), path)
+    html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
+    html = place_rel(html, rel(["severance", "netpay", "calc", "sheet"], medium="unemployment_calc"))
     commit(path, html)
 
 
@@ -565,7 +605,7 @@ def apply_games():
 
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
-    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
     "guides/minwon24-night-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
@@ -591,6 +631,7 @@ def check():
             bad.append(f"{path}: 연관 카드 없음")
         bad += check_sponsored(path, html)
     bad += check_deals_rel()
+    bad += check_utm_keep()
     print("검사", len(CHECK_TARGETS) + 8, "페이지")
     if bad:
         print("\n".join(" - " + b for b in bad))
@@ -623,6 +664,26 @@ def check_sponsored(path, html):
             bad.append(f"{path}: 유료 카드 래피드 mdcw2 링크 아님")
         if "utm_source=bykosh" not in href or "utm_medium=" not in href:
             bad.append(f"{path}: 유료 카드 utm_source=bykosh&utm_medium 없음")
+        if "utm_content=" not in href:
+            bad.append(f"{path}: 유료 카드 utm_content 없음")
+        if "?" not in href or "??" in href or href.count("?") > 1:
+            bad.append(f"{path}: 유료 카드 쿼리 구분자 오류")
+    return bad
+
+
+def check_utm_keep():
+    """기존 링크의 UTM 파라미터(utm_content 등)를 보존하는지 — 2026-12-21 utm_content=mdcw2 유실 회귀 방지."""
+    bad = []
+    got = sponsored_url("https://www.latpeed.com/products/mdcw2?utm_source=bykosh&utm_medium=netpay&utm_content=mdcw2", "netpay", "sheet")
+    want = "https://www.latpeed.com/products/mdcw2?utm_source=bykosh&utm_medium=netpay&utm_content=mdcw2"
+    if got != want:
+        bad.append(f"sponsored_url: 기존 utm_content 보존 실패 → {got}")
+    got2 = sponsored_url("https://www.latpeed.com/products/mdcw2", "severance_calc", "sheet")
+    if got2 != "https://www.latpeed.com/products/mdcw2?utm_source=bykosh&utm_medium=severance_calc&utm_content=mdcw2":
+        bad.append(f"sponsored_url: 신규 링크 utm_content 누락 → {got2}")
+    got3 = sponsored_url("https://www.latpeed.com/products/mdcw2?utm_campaign=x", "rel", "sheet")
+    if "utm_campaign=x" not in got3 or "utm_content=mdcw2" not in got3 or "utm_medium=rel" not in got3:
+        bad.append(f"sponsored_url: 기존 쿼리 보존 실패 → {got3}")
     return bad
 
 
@@ -645,6 +706,7 @@ def main():
     apply_welfare()
     apply_welfare_calculator()
     apply_severance_calculator()
+    apply_unemployment_calculator()
     apply_guides()
     apply_docs()
     apply_tools()
