@@ -406,7 +406,7 @@ footer a{color:var(--brand-d)}
 
       <div class="field">
         <label class="label" for="monthOrd">월 통상임금 <span class="opt">선택 · 평균임금과 비교</span></label>
-        <div class="inputbox"><input id="monthOrd" type="text" inputmode="numeric" value="3,500,000" maxlength="15" autocomplete="off" aria-describedby="ordHint"><span class="unit">원</span></div>
+        <div class="inputbox"><input id="monthOrd" type="text" inputmode="numeric" placeholder="예: 3,500,000" maxlength="15" autocomplete="off" aria-describedby="ordHint"><span class="unit">원</span></div>
         <div class="chips-fill">
           <button type="button" class="chip" data-ord="2500000">월 250만</button>
           <button type="button" class="chip" data-ord="3000000">월 300만</button>
@@ -460,7 +460,7 @@ footer a{color:var(--brand-d)}
       <h2 class="card-t"><span class="dot"></span>계산 내역</h2>
       <div class="rows">
         <div class="rowline"><span class="k">1일 평균임금 <span class="opt">3개월 급여 ÷ 총일수</span></span><span class="v num" id="dAvg">115,385원</span></div>
-        <div class="rowline"><span class="k">1일 통상임금 <span class="opt">월 통상임금 ÷ 209 × 8</span></span><span class="v num" id="dOrd">133,971원</span></div>
+        <div class="rowline"><span class="k">1일 통상임금 <span class="opt">월 통상임금 ÷ 209 × 8</span></span><span class="v num" id="dOrd">비교 안 함</span></div>
         <div class="rowline"><span class="k">기초일액 <span class="opt">평균·통상 중 큰 금액, 상한 적용</span></span><span class="v num" id="dBase">113,500원</span></div>
         <div class="rowline"><span class="k">기초일액 × 60%</span><span class="v num" id="dRate">68,100원</span></div>
         <div class="rowline"><span class="k" id="dUpperLbl">2026년 1일 상한액</span><span class="v num" id="dUpper">68,100원</span></div>
@@ -1195,7 +1195,7 @@ footer a{color:var(--brand-d)}
     insMonths.value = '36';
     unitDays.value = '360';
     pay3m.value = '10,500,000';
-    if (monthOrd) monthOrd.value = '3,500,000';
+    if (monthOrd) monthOrd.value = '';
     dailyHours.value = '8';
     plan2027.checked = false;
     reasonState = 'invol';
