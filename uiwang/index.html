@@ -141,6 +141,7 @@
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
 <script defer src="/ga.js"></script>
+<style>/* 접근성(WCAG 1.4.1): 본문 문단 안 인라인 링크는 밑줄로 구분 */ main p a{text-decoration:underline;text-underline-offset:2px}</style>
 <link rel="stylesheet" href="../assets/site-kit.css">
 </head>
 <body>
@@ -186,7 +187,7 @@
 <main id="main">
   <div class="wrap">
 
-    <div class="toc" aria-label="목차">
+    <div class="toc" role="navigation" aria-label="목차">
       <strong>이 페이지 목차</strong>
       <ul>
         <li><a href="#summary">한눈에 보기</a></li>
@@ -235,7 +236,7 @@
     <section id="night">
       <h2>24시간 2곳, 자정까지는 3곳</h2>
       <p class="section-lead">00:00~24:00로 적힌 기기는 두 곳입니다. 시청만 등기까지 되고, 내손2동 방풍공간은 등기 없이 가족관계까지 됩니다. 자정을 넘겨야 하면 두 곳 중 하나로 가야 합니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>의왕시에서 자정 무렵까지 여는 무인민원발급기 4곳</caption>
           <thead>
@@ -265,7 +266,7 @@
           <p>고천·오전·부곡·내손1·내손2·청계동 주민센터 민원실 안에 있고 평일 09:00~18:00에만 열립니다. 휴일에는 닫고, 그 시간에 등기가 필요하면 시청으로 가야 합니다.</p>
         </div>
       </div>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>의왕시 등기사항증명서 발급 가능 기기 7곳</caption>
           <thead>
@@ -288,7 +289,7 @@
     <section id="day">
       <h2>22시까지 여는 8곳</h2>
       <p class="section-lead">방풍공간 2곳과 농협 365코너 3곳, 병원, 커뮤니티센터, 포일어울림센터입니다. 대부분 22시에 닫고, 포일어울림센터는 21시에 닫습니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>의왕시 시간제 운영 무인민원발급기 8곳</caption>
           <thead>
@@ -312,7 +313,7 @@
     <section id="family">
       <h2>가족관계·제적까지 되는 곳은 11곳</h2>
       <p class="section-lead">정부24 설치정보 기준으로 가족관계등록부와 제적부가 나오는 기기는 11곳입니다. 나머지 7곳은 주민등록 등 기본 서류만 됩니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>의왕시 가족관계등록부·제적부 발급 가능 기기</caption>
           <thead>
@@ -340,7 +341,7 @@
     <section id="area">
       <h2>동별 정리</h2>
       <p class="section-lead">정부24에 등록된 주소의 동을 기준으로 묶었습니다. 오전동·내손동·삼동에 각 4곳으로 가장 많습니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>의왕시 동별 무인민원발급기</caption>
           <thead>
@@ -364,7 +365,7 @@
     <section id="time">
       <h2>24시간 기기라도 시간이 정해진 서류</h2>
       <p class="section-lead">기기 운영시간과 서류 발급시간은 따로입니다. 국세 증명 일부는 밤 10시에 끊기고, 가족관계·등기 서류는 법원 시스템 점검 시간에 나오지 않습니다. 의왕시 표에는 국세 증명 발급시간이 따로 적혀 있지 않아 공통 기준(08:00~22:00)을 적용했습니다. 24시간 기기라도 매주 목요일 21:00부터 익일 06:00까지는 가족관계 서류가 끊깁니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>무인민원발급기 서류별 발급시간(공통)</caption>
           <thead>
@@ -385,7 +386,7 @@
       <p class="table-note">국세 증명 가운데 납세증명·소득금액증명 등은 오전 8시부터 밤 10시까지만 발급됩니다(정부24·각 지자체 공통 기준). 나머지 서류는 기기가 열려 있으면 발급되지만, 가족관계등록부와 등기부등본은 대법원 시스템을 쓰기 때문에 아래 정기 점검 시간에는 24시간 기기에서도 나오지 않습니다.</p>
 
       <h3>법원 서류 정기 중단 시간</h3>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>가족관계등록부·등기부등본 서비스 중단 일정</caption>
           <thead>
@@ -406,7 +407,7 @@
     <section id="fee">
       <h2>의왕시 무인민원발급기 수수료</h2>
       <p class="section-lead">의왕은 등본·가족관계가 무료인 지자체입니다. 유료는 등기와 토지·건축·차량 서류 일부이고, 발급 가능한 서류는 모두 82종입니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>의왕시 무인민원발급기 수수료(관내·관외)</caption>
           <thead>
@@ -536,7 +537,7 @@
     <section id="local-help" aria-labelledby="local-help-h">
       <h2 id="local-help-h">의왕에서 일자리·가족·건강 상담이 필요할 때</h2>
       <p class="section-lead">의왕시 페이지에는 민원실 창구 안내가 따로 없어, 시청 종합민원실과 목·토 여권 연장 운영부터 의왕고용센터(과천시까지 관할), 의왕시 가족센터, 의왕시보건소를 2026년 12월 22일 공식 안내에서 확인해 정리했습니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>의왕시 민원실·고용·가족·보건 기관 (2026-12-22 확인)</caption>
           <thead><tr><th scope="col">기관</th><th scope="col">위치</th><th scope="col">전화</th><th scope="col">하는 일</th></tr></thead>

@@ -145,6 +145,7 @@
   .fcard{padding:13px 12px}
 }
 </style>
+<style>/* 접근성(WCAG 1.4.1): 본문 문단 안 인라인 링크는 밑줄로 구분 */ main p a{text-decoration:underline;text-underline-offset:2px}</style>
 <link rel="stylesheet" href="../assets/site-kit.css">
 </head>
 <body>
@@ -189,7 +190,7 @@
 <main id="main">
   <div class="wrap">
 
-    <div class="toc" aria-label="목차">
+    <div class="toc" role="navigation" aria-label="목차">
       <strong>아산시 페이지 목차</strong>
       <ul>
         <li><a href="#summary">한눈에 보기</a></li>
@@ -264,7 +265,7 @@
     <section id="night">
       <h2>365일 24시간 운영 발급기 20대</h2>
       <p class="section-lead">아산시가 '365일 24시간 연장 운영'으로 공지한 발급기입니다. '발급 가능 서류' 칸에 등기부등본·가족관계가 적혀 있지 않으면 그 서류는 나오지 않습니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>아산시 24시간 무인민원발급기 (2026년 4월 기준)</caption>
           <thead>
@@ -410,7 +411,7 @@
     <section id="hours">
       <h2>평일·주말 운영시간 (24시간이 아닌 발급기)</h2>
       <p class="section-lead">행정복지센터와 주민센터 발급기의 운영시간입니다. 평일 저녁·주말 오전에 급할 때 참고하세요.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>아산시 읍면동 행정복지센터 발급기 운영시간</caption>
           <thead>
@@ -449,7 +450,7 @@
     <section id="spots">
       <h2>마트·은행·역·관공서에 있는 발급기</h2>
       <p class="section-lead">장 보러 가거나 이동하는 길에 들를 수 있는 곳입니다. 24시간은 아니지만 운영시간이 길어 저녁에도 쓸 수 있습니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>아산시 생활 거점 발급기 운영시간</caption>
           <thead>
@@ -552,7 +553,7 @@
     <section id="local-help" aria-labelledby="local-help-h">
       <h2 id="local-help-h">아산시청 민원실과 일자리·가족·건강 상담 연락처</h2>
       <p class="section-lead">아산시 페이지에는 민원실 창구 안내가 따로 없어, 시청 민원실 이용시간과 함께 아산고용센터·아산시 가족센터·아산시보건소를 2026년 12월 22일 공식 안내에서 확인해 정리했습니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>아산시 민원실·고용·가족·보건 기관 (2026-12-22 확인)</caption>
           <thead><tr><th scope="col">기관</th><th scope="col">위치</th><th scope="col">전화</th><th scope="col">하는 일</th></tr></thead>

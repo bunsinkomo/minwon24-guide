@@ -46,22 +46,6 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "주말 낮에 등기부등본이 필요하면 어디로 가면 되나요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "시청 본관 1층 안내실 옆 발급기가 주말에도 24시간이고 등기부등본까지 나옵니다. 철산1동·철산3동·광명3·4·5동처럼 출입구 옆 옥외부스로 설치된 동 센터도 주말에 그대로 쓸 수 있습니다. 중앙대학교 광명병원과 광명시민체육관은 24시간이어도 등기가 되지 않습니다."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "일직동·학온동에서 밤에 가까운 발급기는 어디인가요?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "일직동 행정복지센터(양지로 17, 유플래닛 6층 출입구 옆)와 중앙대학교 광명병원(덕안로 110, 1층)이 24시간입니다. 등기부등본까지 필요하면 일직동 센터로 가야 하고, 병원 기기는 가족관계증명서까지만 나옵니다. 학온동은 가학동 서독로104번길 14 출입구 옆 부스가 24시간입니다."
-          }
-        },
-        {
-          "@type": "Question",
           "name": "광명에서 24시간 열리는 발급기는 몇 곳인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -107,6 +91,22 @@
             "@type": "Answer",
             "text": "철산2동과 광명6동이 다릅니다. 광명시 설치현황 표에는 철산2동·광명6동이 24시간으로 적혀 있지만, 정부24 설치정보에는 두 곳 모두 평일 09:00~18:00로 등록돼 있습니다. 밤에 가기 전에 시청(02-2680-6303)에 확인하는 편이 안전합니다."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "주말 낮에 등기부등본이 필요하면 어디로 가면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "시청 본관 1층 안내실 옆 발급기가 주말에도 24시간이고 등기부등본까지 나옵니다. 철산1동·철산3동·광명3·4·5동처럼 출입구 옆 옥외부스로 설치된 동 센터도 주말에 그대로 쓸 수 있습니다. 중앙대학교 광명병원과 광명시민체육관은 24시간이어도 등기가 되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "일직동·학온동에서 밤에 가까운 발급기는 어디인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일직동 행정복지센터(양지로 17, 유플래닛 6층 출입구 옆)와 중앙대학교 광명병원(덕안로 110, 1층)이 24시간입니다. 등기부등본까지 필요하면 일직동 센터로 가야 하고, 병원 기기는 가족관계증명서까지만 나옵니다. 학온동은 가학동 서독로104번길 14 출입구 옆 부스가 24시간입니다."
+          }
         }
       ]
     }
@@ -117,6 +117,7 @@
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
 <script defer src="/ga.js"></script>
+<style>/* 접근성(WCAG 1.4.1): 본문 문단 안 인라인 링크는 밑줄로 구분 */ main p a{text-decoration:underline;text-underline-offset:2px}</style>
 <link rel="stylesheet" href="../assets/site-kit.css">
 </head>
 <body>
@@ -162,7 +163,7 @@
 <main id="main">
   <div class="wrap">
 
-    <div class="toc" aria-label="목차">
+    <div class="toc" role="navigation" aria-label="목차">
       <strong>이 페이지 목차</strong>
       <ul>
         <li><a href="#summary">한눈에 보기</a></li>
@@ -204,7 +205,7 @@
     <section id="night">
       <h2>연중 24시간 발급기 21곳</h2>
       <p class="section-lead">평일·휴일 모두 24시간으로 적힌 곳입니다. 동 행정복지센터 옥외부스가 많아 밤에도 접근하기 쉽습니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>광명시 연중 24시간 무인민원발급기 21곳</caption>
           <thead>
@@ -265,7 +266,7 @@
     <section id="late">
       <h2>24시간은 아니지만 쓰기 좋은 17곳</h2>
       <p class="section-lead">역 4곳, 은행 365코너 2곳, 아파트·기업 기기, 평일 운영 동 센터입니다. 등기부등본은 나오지 않는 곳이 대부분입니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>광명시 시간제·평일 운영 무인민원발급기 17곳</caption>
           <thead>
@@ -298,7 +299,7 @@
     <section id="area">
       <h2>동별 정리</h2>
       <p class="section-lead">광명시는 13개 행정동으로 이루어져 있습니다. 정부24 주소를 기준으로 24시간 기기를 나눠 봤습니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>광명시 동별 24시간 발급기</caption>
           <thead>
@@ -319,7 +320,7 @@
     <section id="time">
       <h2>24시간 기기라도 시간이 정해진 서류</h2>
       <p class="section-lead">기기 운영시간과 서류 발급시간은 따로입니다. 국세 증명 일부는 밤 10시에 끊기고, 가족관계·등기 서류는 법원 시스템 점검 시간에 나오지 않습니다. 광명시도 국세 증명 가운데 7종을 09:00~22:00에만 발급한다고 안내합니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>무인민원발급기 서류별 발급시간(공통)</caption>
           <thead>
@@ -340,7 +341,7 @@
       <p class="table-note">국세 증명 가운데 납세증명·소득금액증명 등은 오전 8시부터 밤 10시까지만 발급됩니다(정부24·각 지자체 공통 기준). 나머지 서류는 기기가 열려 있으면 발급되지만, 가족관계등록부와 등기부등본은 대법원 시스템을 쓰기 때문에 아래 정기 점검 시간에는 24시간 기기에서도 나오지 않습니다.</p>
 
       <h3>법원 서류 정기 중단 시간</h3>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>가족관계등록부·등기부등본 서비스 중단 일정</caption>
           <thead>
@@ -362,7 +363,7 @@
     <section id="fee">
       <h2>광명시 무인민원발급기 수수료</h2>
       <p class="section-lead">124종 가운데 부동산등기부등본만 1,000원이고 나머지는 무료입니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>광명시 무인민원발급기 수수료</caption>
           <thead>
@@ -450,7 +451,7 @@
     <section id="local-help" aria-labelledby="local-help-h">
       <h2 id="local-help-h">광명에서 일자리·가족·건강 상담이 필요할 때</h2>
       <p class="section-lead">광명시 페이지에는 민원실 창구 안내가 따로 없어, 시청 종합민원실과 목요 야간민원실, 광명고용센터, 광명시 가족센터, 광명시 보건소를 2026년 12월 22일 공식 안내에서 확인해 정리했습니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>광명시 민원실·고용·가족·보건 기관 (2026-12-22 확인)</caption>
           <thead><tr><th scope="col">기관</th><th scope="col">위치</th><th scope="col">전화</th><th scope="col">하는 일</th></tr></thead>

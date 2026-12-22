@@ -145,6 +145,7 @@
   .fcard{padding:13px 12px}
 }
 </style>
+<style>/* 접근성(WCAG 1.4.1): 본문 문단 안 인라인 링크는 밑줄로 구분 */ main p a{text-decoration:underline;text-underline-offset:2px}</style>
 <link rel="stylesheet" href="../assets/site-kit.css">
 </head>
 <body>
@@ -190,7 +191,7 @@
 <main id="main">
   <div class="wrap">
 
-    <div class="toc" aria-label="목차">
+    <div class="toc" role="navigation" aria-label="목차">
       <strong>천안시 페이지 목차</strong>
       <ul>
         <li><a href="#summary">한눈에 보기</a></li>
@@ -265,7 +266,7 @@
     <section id="night">
       <h2>365일 24시간 운영 발급기 10개소</h2>
       <p class="section-lead">천안시청 「무인민원발급기 이용안내」의 24시간 운영 목록입니다. 병원 발급기는 '개원일' 기준 24시간이라, 응급실 운영 시간과 함께 움직입니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>천안시 24시간 무인민원발급기 (천안시청 원문, 2026-12-05 대조)</caption>
           <thead>
@@ -362,7 +363,7 @@
     <section id="hours">
       <h2>24시간은 아니지만 늦게까지 여는 발급기</h2>
       <p class="section-lead">밤 10시 전후라면 아래 발급기도 선택지가 됩니다. 특히 두정역은 새벽 4시 30분부터 열려 첫차 시간대에 유용합니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>천안시 연중·시간제 운영 발급기 (24시간 제외)</caption>
           <thead>
@@ -397,7 +398,7 @@
     <section id="desk">
       <h2>평일 09:00~18:00 행정복지센터 발급기</h2>
       <p class="section-lead">낮 시간에 볼일이 있다면 동주민센터가 가장 가깝습니다. 주말에는 운영하지 않는 곳이 대부분입니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>천안시 행정복지센터·관공서 발급기 (평일 운영)</caption>
           <thead>
@@ -460,7 +461,7 @@
     <section id="stop">
       <h2>법원 서류는 이 시간에 막힙니다</h2>
       <p class="section-lead">등기부등본과 가족관계증명서는 대법원 시스템을 쓰기 때문에, 24시간 발급기라도 아래 시간에는 발급되지 않습니다. 천안시청 안내 기준입니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>무인민원발급창구 서비스 중단 시간</caption>
           <thead>
@@ -511,7 +512,7 @@
     <section id="local-help" aria-labelledby="local-help-h">
       <h2 id="local-help-h">천안에서 일자리·가족·건강 상담이 필요할 때</h2>
       <p class="section-lead">천안시 페이지에는 민원실 창구 안내가 따로 없어, 시청 종합민원실과 월요 야간 여권민원실, 천안고용복지+센터, 가족센터 계열 두 기관, 동남구·서북구보건소를 2026년 12월 22일 공식 안내에서 확인해 정리했습니다.</p>
-      <div class="table-wrap">
+      <div class="table-wrap" tabindex="0">
         <table>
           <caption>천안시 민원실·고용·가족·보건 기관 (2026-12-22 확인)</caption>
           <thead><tr><th scope="col">기관</th><th scope="col">위치</th><th scope="col">전화</th><th scope="col">하는 일</th></tr></thead>
