@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부가가치세 계산기 | 2026년 2기 확정신고 · 일반·간이과세 예상 납부세액·유불리 비교</title>
+<meta name="description" content="과세유형과 업종, 매출·매입 공급대가만 넣으면 2026년 2기 부가가치세 확정신고 예상 납부세액을 계산합니다. 간이과세자는 업종별 부가가치율(15~40%)·매입 0.5%·카드발행세액공제 1.3%(연 1,000만원)·전자세금계산서 건당 200원·4,800만원 미만 납부의무 면제를, 일반과세자는 매출세액−공제매입세액−의제매입−예정고지를 반영합니다. 간이 vs 일반 유불리·손익분기 매입률·종합소득세 연계 실질 순수익·불공제 매입 분리 경고·2027년 신고 일정까지 무료로 확인하세요.">
+<meta name="keywords" content="부가가치세 계산기, 부가세 계산기, 간이과세자 부가세, 일반과세자 부가세, 2026년 2기 부가가치세, 2027년 1월 25일 부가세, 간이과세 기준 1억 400만원, 납부의무 면제 4800만원, 업종별 부가가치율, 카드발행세액공제 1.3%, 전자세금계산서 발급세액공제 200원, 의제매입세액, 불공제 매입, 손익분기 매입률, 간이 일반 유불리, 부가세 신고 일정, 면세겸영 안분, 부가가치세법 제22149호, 2027 부가세">
+<meta name="author" content="bykosh">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bykosh.com/vat-calculator/">
+<meta name="theme-color" content="#4338CA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="부가가치세 계산기 | 2026년 2기 확정신고 · 일반·간이과세 예상 납부세액·유불리 비교">
+<meta property="og:description" content="매출·매입 공급대가만 넣으면 2026년 2기 부가가치세 예상 납부세액, 간이 vs 일반 유불리, 손익분기 매입률, 불공제 매입 경고, 2027년 신고 일정까지 바로 계산합니다.">
+<meta property="og:url" content="https://bykosh.com/vat-calculator/">
+<meta property="og:image" content="https://bykosh.com/assets/og-bykosh.png">
+<meta property="og:image:alt" content="부가가치세 계산기 — bykosh.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="부가가치세 계산기 | 2026년 2기 확정신고 · 일반·간이과세 예상 납부세액·유불리 비교">
+<meta name="twitter:description" content="매출·매입 공급대가만 넣으면 2026년 2기 부가가치세 예상 납부세액, 간이 vs 일반 유불리, 손익분기 매입률, 불공제 매입 경고, 2027년 신고 일정까지 바로 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234338CA'/%3E%3Ctext x='50' y='72' font-size='54' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#4338CA; --brand-d:#3730A3; --brand-deep:#312E81; --brand-soft:#EEF0FF;
+  --bg:#F2F4F6; --card:#FFFFFF;
+  --ink:#191F28; --ink2:#333D4B; --gray:#5C6673; --gray2:#59636F; --line:#E5E8EB;
+  --green:#007A4B; --green-soft:#E5F8F0;
+  --red:#C62F3C; --amber:#B45309; --amber-soft:#FFF6E5;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(23,23,23,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:16px; line-height:1.6; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
+.skip:focus{left:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gray);padding:6px 2px 0;flex-wrap:wrap}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);text-decoration:none;font-weight:700}
+.crumb a:hover{color:var(--brand-d)}
+
+/* hero */
+.hero{padding:18px 2px 6px}
+.hero .eyebrow{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.01em;margin:0 0 8px}
+.hero h1{margin:0 0 12px;font-size:clamp(25px,7.4vw,32px);line-height:1.3;letter-spacing:-.045em;font-weight:800}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.68}
+.hero p b{color:var(--ink);font-weight:800}
+.hero .hero-note{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--amber-soft);
+  font-size:12.4px;line-height:1.6;color:#6B3F06;letter-spacing:-.01em}
+.hero .hero-note b{color:#5A3304}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border-radius:999px;padding:7px 11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+
+/* calculator */
+.calcwrap{margin-top:18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:12px}
+.card-t{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:15.5px;font-weight:800;letter-spacing:-.03em;flex-wrap:wrap}
+.card-t .dot{width:5px;height:15px;border-radius:3px;background:var(--brand);flex:none}
+.card-t .step{font-size:11.5px;font-weight:800;color:var(--brand-d);background:var(--brand-soft);border-radius:999px;padding:2px 8px;letter-spacing:0}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:6px;flex-wrap:wrap}
+.label .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+.hint{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.55}
+.inputbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 12px;transition:border-color .15s,background .15s}
+.inputbox:focus-within{border-color:var(--brand);background:#fff}
+.inputbox input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:17px;font-weight:700;color:var(--ink);padding:13px 0;text-align:right;letter-spacing:-.02em}
+.inputbox input::-webkit-outer-spin-button,.inputbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inputbox input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.inputbox .unit{font-size:13.5px;font-weight:700;color:var(--gray);margin-left:6px;flex:none}
+.selbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 6px 0 4px;transition:border-color .15s,background .15s}
+.selbox:focus-within{border-color:var(--brand);background:#fff}
+.selbox select{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);padding:14px 22px 14px 9px;letter-spacing:-.02em;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235C6673' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center;background-size:11px 7px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row>div{min-width:0}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.row3>div{min-width:0}
+.seg{display:flex;background:#F2F4F6;border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;min-height:44px;padding:8px 4px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap;letter-spacing:-.02em}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.chips-fill{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{border:0;background:var(--brand-soft);color:var(--brand-d);font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;transition:.15s}
+.chip:hover{background:#E0E3FF}
+.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.checks{display:grid;gap:8px}
+.check{display:flex;align-items:flex-start;gap:10px;background:#F7F8FA;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--ink2);min-height:44px;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1.5px solid #C6CCD4;border-radius:7px;background:#fff;position:relative;cursor:pointer;margin-top:1px}
+.check input:checked{background:var(--brand);border-color:var(--brand)}
+.check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(43deg)}
+.check input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.check b{color:var(--ink);font-weight:800}
+.btn-calc{width:100%;margin-top:4px;border:0;border-radius:16px;background:var(--brand);color:#fff;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;padding:16px;cursor:pointer;transition:.15s;box-shadow:0 6px 16px rgba(67,56,202,.26);min-height:52px}
+.btn-calc:hover{background:var(--brand-d)}
+.btn-calc:active{transform:translateY(1px)}
+.calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
+.modepanel[hidden]{display:none}
+
+/* unit check blocks */
+.uchk{background:#F7F8FA;border-radius:16px;padding:14px;margin-bottom:10px}
+.uchk:last-child{margin-bottom:0}
+.uchk-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.uchk-h b{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.uchk .field{margin-bottom:10px}
+.uchk .hint{margin-top:8px}
+.uchk .row3 input{font-size:15.5px}
+.uchk .row .inputbox input{font-size:15.5px}
+.uchk .inputbox .unit{font-size:12.5px;margin-left:4px}
+.uchk .selbox select{font-size:13.5px}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 9px;white-space:nowrap;letter-spacing:-.01em}
+.badge.ok{background:var(--green-soft);color:var(--green)}
+.badge.warn{background:var(--amber-soft);color:var(--amber)}
+.badge.fail{background:#FDE8EA;color:var(--red)}
+.badge.skip{background:#E9ECEF;color:var(--gray2)}
+
+/* receipt */
+.receipt{background:linear-gradient(160deg,#4F46E5 0%,#4338CA 58%,#3730A3 100%);color:#fff;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(49,46,129,.24);scroll-margin-top:70px}
+.receipt .rbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.receipt .rb{font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.14);color:#fff}
+.receipt .rt{font-size:13px;font-weight:700;color:#D9D6FF;letter-spacing:-.01em;margin:0}
+.receipt .big{font-size:clamp(30px,9vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.12;margin:4px 0 4px;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.receipt .big .won-unit{font-size:19px;font-weight:700;color:#E4E1FF}
+.receipt .rsub{font-size:12.5px;color:#DCD9FF;font-weight:600;line-height:1.55;margin:0}
+.receipt .rsub b{color:#fff;font-weight:800}
+.receipt .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.22)}
+.receipt .rgrid div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.receipt .rgrid .k{font-size:11px;color:#D3CFFF;font-weight:700}
+.receipt .rgrid .v{font-size:14.5px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.receipt .rgrid .v.good{color:#C7F0D8}
+.receipt .rgrid .v.bad{color:#FFD9DC}
+.receipt.zero{background:linear-gradient(160deg,#475569 0%,#334155 60%,#1E293B 100%);box-shadow:0 10px 30px rgba(30,41,59,.2)}
+.warnbox{margin:12px 0 0;background:var(--amber-soft);border:1px solid #F3D9A6;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.65;color:#7A4B06}
+.warnbox b{color:#6B3F00;font-weight:800}
+.warnbox .wi{padding:3px 0}
+.warnbox .wi b{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:5px;color:#fff;background:var(--amber);vertical-align:1px}
+.warnbox .wi.fail b{background:var(--red)}
+.warnbox.ok{background:var(--green-soft);border-color:#BFE8D5;color:#14532D}
+.warnbox.ok b{color:#0B5A34}
+.warnbox.ok .wi b{background:var(--green)}
+#warnOut:empty{display:none}
+
+/* allocation rows */
+.arow{padding:12px 0;border-bottom:1px solid var(--line)}
+.arow:last-of-type{border-bottom:0;padding-bottom:4px}
+.ahead{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.aname{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.aval{font-size:14.5px;font-weight:800;margin-left:auto}
+.apct{font-size:13px;font-weight:800;color:var(--brand-d);width:50px;text-align:right}
+.abar{height:8px;border-radius:99px;background:#EEF1F4;margin:7px 0 6px;overflow:hidden}
+.abar i{display:block;height:100%;border-radius:99px;background:var(--brand);width:0;transition:width .2s}
+.arow[data-key="project"] .abar i{background:#0F766E}
+.arow[data-key="operate"] .abar i{background:#B45309}
+.arow[data-key="capital"] .abar i{background:#2563EB}
+.arow[data-key="other"] .abar i{background:#64748B}
+.anote{margin:0;font-size:12px;color:var(--gray);line-height:1.55;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.arow .astat{margin-left:0}
+
+/* rows */
+.rows{border-top:1px solid var(--line)}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rowline:last-child{border-bottom:0}
+.rowline .k{font-size:13.5px;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.rowline .v{font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.formula{font-size:12px;color:var(--gray);background:#F7F8FA;border-radius:10px;padding:10px 12px;margin-top:12px;line-height:1.65}
+.formula b{color:var(--ink2);font-weight:700}
+.note-sm{font-size:12px;color:var(--gray);margin:10px 0 0;line-height:1.6}
+
+/* sections */
+.sec{margin:30px 0 0}
+.sec h2{font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.sec .sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.sec h3{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:18px 0 8px}
+.info{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.list li{position:relative;padding:12px 14px 12px 40px;background:#F7F8FA;border-radius:14px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.list li::before{content:attr(data-n);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.list li b{color:var(--ink);font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.grid2 .cell{background:#F7F8FA;border-radius:14px;padding:13px 14px}
+.grid2 .cell h4{margin:0 0 4px;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.grid2 .cell p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.tblwrap{margin:0 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+caption{caption-side:top;padding:12px 14px 2px;text-align:left;font-size:12px;color:var(--gray);font-weight:700}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#F7F8FA;font-size:11.5px;font-weight:800;color:var(--gray2);white-space:nowrap}
+tbody tr:last-child{background:transparent}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr.hi td{background:#F5F4FF;font-weight:800}
+tbody a{color:var(--brand-d);text-decoration:none;font-weight:700}
+.note{font-size:12.5px;color:var(--gray);background:#F7F8FA;border-radius:12px;padding:12px 14px;margin:0 0 10px;line-height:1.65}
+.note b{color:var(--ink2)}
+.note a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.faq h2{font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.faq .sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.faq details{background:#fff;border-radius:14px;box-shadow:var(--shadow);margin:0 0 8px;padding:0 16px}
+.faq summary{display:flex;align-items:center;min-height:52px;padding:12px 0;font-size:14.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;list-style:none;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";flex:none;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.faq details[open] summary{border-bottom:1px solid var(--line)}
+.faq .a{padding:12px 0 14px 28px;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.faq .a b{color:var(--ink);font-weight:800}
+.faq .a a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.src{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;font-size:12.5px}
+.src li{padding-left:14px;position:relative;line-height:1.6;color:var(--ink2)}
+.src li::before{content:"·";position:absolute;left:2px;color:var(--brand)}
+.src a{color:var(--brand-d);font-weight:700;text-decoration:none;word-break:break-all}
+
+/* 4열 이상 표는 좁은 화면에서 카드형으로 편다 */
+@media (max-width:600px){
+  .tbl-cards table,.tbl-cards tbody,.tbl-cards tr,.tbl-cards td{display:block;width:100%}
+  .tbl-cards thead{display:none}
+  .tbl-cards caption{display:block;width:100%;padding:12px 14px 4px}
+  .tbl-cards tbody tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+  .tbl-cards tbody tr:last-child{margin-bottom:0}
+  .tbl-cards td,.tbl-cards td.num{border:0;padding:4px 0;text-align:left;white-space:normal;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+  .tbl-cards td:first-child{display:block;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);padding:0 0 7px;margin-bottom:5px;font-size:14px}
+  .tbl-cards td::before{content:attr(data-label);color:var(--gray);font-weight:700;font-size:11.5px;flex:none}
+  .tbl-cards td:first-child::before{content:none}
+  .tbl-cards tbody tr.hi td{background:transparent}
+  .tbl-cards tbody tr.hi{border-color:#C7C9F5;background:#FAF9FF}
+}
+
+/* footer */
+footer{margin-top:34px;padding:20px 2px 0;border-top:1px solid var(--line);font-size:12px;color:var(--gray);line-height:1.75}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+footer .fl a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none;font-weight:700;font-size:12.5px}
+footer .fl a:hover{color:var(--brand-d)}
+footer p{margin:0 0 8px}
+footer a{color:var(--brand-d)}
+@media (max-width:520px){
+  .row3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:400px){
+  .grid2{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .row3{grid-template-columns:1fr}
+  .uchk .row,.uchk .row3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:330px){
+  .uchk .row,.uchk .row3{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* 하단 가이드는 접어 두고 계산기를 먼저 */
+.sec .acc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.sec .acc>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:14px 18px;cursor:pointer;list-style:none}
+.sec .acc>summary::-webkit-details-marker{display:none}
+.sec .acc>summary:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.sec .acc>summary h2{margin:0;font-size:clamp(15.5px,4.2vw,17px);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.sec .acc>summary .chev{margin-left:auto;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-d);font-size:14px;font-weight:800;line-height:1}
+.sec .acc>summary .chev::before{content:"+"}
+.sec .acc[open]>summary .chev::before{content:"\2212"}
+.sec .acc[open]>summary{border-bottom:1px solid var(--line)}
+.sec .acc .acc-body{padding:14px 18px 18px}
+.sec .acc .info{background:transparent;box-shadow:none;padding:0}
+.sec .acc .tblwrap{box-shadow:none;border:1px solid var(--line)}
+.sec .acc .acc-body>:last-child{margin-bottom:0}
+@media (max-width:600px){
+  .hero{padding:10px 2px 4px}
+  .hero .eyebrow{margin-bottom:5px;font-size:11.5px}
+  .hero h1{font-size:clamp(21px,6vw,25px);line-height:1.28;margin:0 0 8px}
+  .hero p{font-size:12.8px;line-height:1.58}
+  .hero .chips{margin-top:9px;gap:5px}
+  .hero .chips span{font-size:11px;padding:5px 9px}
+  .calcwrap{margin-top:12px}
+  .sec{margin-top:20px}
+  .sec .acc>summary{min-height:50px;padding:12px 15px}
+  .sec .acc .acc-body{padding:12px 15px 15px}
+  .card{padding:18px 15px}
+  .receipt{padding:20px 16px 16px}
+  .uchk{padding:12px}
+}
+/* ══════════ 부가가치세 계산기 추가 스타일 (기본 토큰은 위 공통 CSS 그대로) ══════════ */
+.receipt.zero{background:linear-gradient(160deg,#475569 0%,#334155 60%,#1E293B 100%);box-shadow:0 10px 30px rgba(30,41,59,.2)}
+.receipt .big.small{font-size:clamp(21px,6vw,29px);letter-spacing:-.03em}
+.receipt .rgrid.cols4{grid-template-columns:repeat(4,1fr)}
+.receipt .rgrid .v.sm{font-size:13px}
+@media (max-width:560px){.receipt .rgrid.cols4{grid-template-columns:1fr 1fr}}
+
+/* 푸터 문단 안 링크도 터치 타깃 44px */
+footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16px;vertical-align:middle}
+
+/* 행·뱃지 공통 */
+.rowline{flex-wrap:wrap}
+.rowline .k{font-weight:700;min-width:0;flex:1 1 170px}
+.rowline .k small{font-size:11.5px;color:var(--gray);font-weight:600}
+.rowline .v{font-variant-numeric:tabular-nums}
+.rowline.sub{padding:8px 0}
+.rowline.sub .k{padding-left:12px;font-weight:600;color:var(--gray);font-size:13px}
+.rowline.sub .v{font-weight:700;color:var(--ink2);font-size:14px}
+.rowline.hi{background:#F5F4FF;margin:0 -10px;padding:10px;border-radius:10px;border-bottom-color:transparent}
+.rowline.hi .k{color:var(--ink);font-weight:800}
+.rowline.hi .v{color:var(--brand-d);font-size:15.5px}
+.rowline.hi .k small{color:var(--gray);font-weight:600}
+.rowline .v.sm{font-size:13px;font-weight:800}
+.rowline .v .badge{margin-left:4px;vertical-align:1px}
+.row-note{font-size:12px;color:var(--gray);line-height:1.62;margin:-2px 0 8px;padding:0 2px}
+.row-note b{color:var(--ink2);font-weight:800}
+.row-note:empty{display:none}
+.sub-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:800;letter-spacing:-.02em;margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.sub-h .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+
+/* 비교·결과 */
+.cmp-verdict{margin:0 0 6px;font-size:16px;font-weight:800;letter-spacing:-.025em;line-height:1.45;color:var(--brand-d)}
+.detailrow{margin:12px 0 0;gap:9px}
+.detail-box{background:#F7F8FA;border-radius:16px;padding:4px 12px 8px;min-width:0;transition:opacity .15s}
+.detail-box .sub-h{margin:8px 0 2px;padding-top:8px;border-top:0;font-size:13.5px}
+.detail-box .rowline{padding:7px 0}
+.detail-box .rowline .k{font-size:12.5px}
+.detail-box .rowline .v{font-size:13.5px}
+.detail-box .rowline.hi{margin:0 -6px;padding:8px 6px}
+.detail-box .rowline.hi .v{font-size:14.5px}
+
+/* 시나리오·기준표 (가로 스크롤 허용) */
+.simwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);box-shadow:none}
+.sim-tbl{min-width:620px;font-size:12px}
+.sim-tbl th,.sim-tbl td{padding:7px 8px;white-space:nowrap}
+.sim-tbl thead th{font-size:10.8px}
+.sim-tbl tbody tr.cur td{background:#F5F4FF;font-weight:800}
+.sim-tbl tbody tr.dim td{color:var(--gray)}
+.ratewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);box-shadow:none}
+.rate-tbl{min-width:560px;font-size:11.5px}
+.rate-tbl th,.rate-tbl td{padding:6px 8px}
+.rate-tbl td.note-col{color:var(--gray);font-size:10.8px;line-height:1.45;white-space:normal;min-width:190px}
+.rate-tbl td.val{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.rate-tbl tbody tr.sec-row td{background:#EEF0FF;font-weight:800;color:var(--brand-d);font-size:11.5px}
+
+/* 근거·기준표 안 표 */
+.sec .acc h3{scroll-margin-top:70px}
+.sec .acc .note{background:#F7F8FA}
+.calc-note b{color:var(--ink2);font-weight:800}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script defer src="/ga.js"></script>
+<link rel="stylesheet" href="../assets/site-kit.css">
+</head>
+<body>
+<a class="skip" href="#calculators">계산기로 바로 가기</a>
+
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools" aria-current="page">생활도구</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/guides/">가이드</a>
+      <a href="/#games">게임</a>
+      <a href="/about/">소개</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
+
+<main class="wrap" id="main">
+  <nav class="crumb" aria-label="위치">
+    <a href="/">bykosh</a><span aria-hidden="true">›</span><a href="/#tools">생활도구</a><span aria-hidden="true">›</span><span>부가가치세 계산기</span>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">2026년 2기 확정신고 · 2027-01-25(월) 마감 · 무료 계산</p>
+    <h1>부가가치세<br>얼마를 내야 할까</h1>
+    <p>과세유형과 업종, 매출·매입 공급대가만 넣으면 <b>일반과세자·간이과세자·면세겸영</b>의 2026년 2기 부가가치세 확정신고 <b>예상 납부세액</b>을 계산합니다. 간이과세자 업종별 부가가치율(15~40%)·매입 0.5%·카드발행세액공제 1.3%(연 1,000만원)·전자세금계산서 건당 200원·4,800만원 미만 납부의무 면제, 일반과세자 매출세액−공제매입세액−의제매입, 그리고 <b>간이 vs 일반 유불리·손익분기 매입률·종합소득세 연계 실질 순수익</b>까지 한 화면에서 확인하세요.</p>
+    <p class="hero-note"><b>기준 안내.</b> 2026-12-22 공포·2027-01-01 시행된 <b>법률 제22149호</b>(부가가치세법 일부개정)를 반영했습니다 — 카드·현금영수증 발행세액공제 1.3%·연 1,000만원은 <b>2027-12-31까지 1년 연장</b>(2028년부터 1.0%·연 500만원), 음식점 의제매입세액 우대(과세표준 2억원 이하 개인 9/109)는 <b>2028-12-31까지 2년 연장</b>. 신고 대상은 2026년 2기 확정신고(일반 7~12월 / 간이 2026년 1~12월, 기한 <b>2027-01-25(월)</b>)입니다. 실제 납부세액·가산세·과세유형·환급 여부는 홈택스 신고 결과와 세무대리인 확인을 따릅니다.</p>
+    <div class="chips">
+      <span>간이 기준 1억 400만 · 납부면제 4,800만</span>
+      <span>업종별 부가가치율 15~40%</span>
+      <span>카드발행세액공제 1.3% · 연 1,000만</span>
+      <span>전자세금계산서 건당 200원</span>
+      <span>불공제 매입 자동 분리</span>
+      <span>화면 안에서만 계산</span>
+    </div>
+  </section>
+
+  <section class="calcwrap" id="calculators" aria-label="부가가치세 예상 납부세액·유불리 비교 계산기">
+
+    <!-- 1. 사업자 기본 정보 -->
+    <div class="card">
+      <h2 class="card-t"><span class="dot"></span><span class="step">1</span>사업자 기본 정보 — 과세유형·업종·직전연도 공급대가</h2>
+
+      <div class="row">
+        <div class="field">
+          <span class="label" id="bizLabel">사업자 형태</span>
+          <div class="seg" role="group" aria-labelledby="bizLabel">
+            <button type="button" data-biz="개인사업자" aria-pressed="true">개인사업자</button>
+            <button type="button" data-biz="법인사업자" aria-pressed="false">법인사업자</button>
+          </div>
+          <p class="hint">법인은 간이과세 불가 · 카드발행세액공제·전자세금계산서 공제 대상에서 제외됩니다.</p>
+        </div>
+        <div class="field">
+          <span class="label" id="vatLabel">과세유형</span>
+          <div class="seg" role="group" aria-labelledby="vatLabel">
+            <button type="button" data-vat="일반과세자" aria-pressed="false">일반과세자</button>
+            <button type="button" data-vat="간이과세자" aria-pressed="true">간이과세자</button>
+            <button type="button" data-vat="면세겸영" aria-pressed="false">면세겸영</button>
+          </div>
+          <p class="hint">선택한 유형의 신고서로 예상 납부세액을 계산하고, 다른 유형과의 유불리도 함께 비교합니다.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label class="label" for="industry">업종 <span class="opt">간이과세자 부가가치율 15~40%</span></label>
+          <div class="selbox"><select id="industry">
+            <option value="소매업·음식점업" selected>소매업·음식점업 — 15%</option>
+            <option value="제조업·농림어업">제조업·농림어업 — 20%</option>
+            <option value="숙박업">숙박업 — 25%</option>
+            <option value="건설업·운수창고업·정보통신업">건설업·운수창고업·정보통신업(IT) — 30%</option>
+            <option value="금융보험·전문과학기술·사업지원·부동산">금융보험·전문과학기술·사업지원·부동산 — 40%</option>
+            <option value="그 밖의 서비스업">그 밖의 서비스업 — 30%</option>
+          </select></div>
+          <p class="hint">IT·프리랜서는 정보통신업(30%) 또는 그 밖의 서비스업(30%)으로 봅니다. 부동산임대업·과세유흥장소는 간이 기준이 4,800만원입니다.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="period">신고기간</label>
+          <div class="selbox"><select id="period">
+            <option value="간이 연간 (1~12월)" selected>간이 연간 (1~12월)</option>
+            <option value="2026년 2기 (7~12월)">2026년 2기 (7~12월)</option>
+            <option value="2026년 1기 (1~6월)">2026년 1기 (1~6월)</option>
+          </select></div>
+          <p class="hint">간이는 연 1회(1~12월), 일반과세자는 1기·2기로 신고합니다.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label class="label" for="prevSupply">직전 연도(2025년) 공급대가 <span class="opt">간이 기준 판정</span></label>
+          <div class="inputbox"><input id="prevSupply" type="text" inputmode="numeric" value="68,000,000" autocomplete="off"><span class="unit">원</span></div>
+          <div class="chips-fill" aria-label="직전 연도 공급대가 빠른 선택">
+            <button type="button" class="chip" data-prevsupply="40000000">4,000만</button>
+            <button type="button" class="chip" data-prevsupply="48000000">4,800만</button>
+            <button type="button" class="chip" data-prevsupply="68000000">6,800만</button>
+            <button type="button" class="chip" data-prevsupply="104000000">1억 400만</button>
+            <button type="button" class="chip" data-prevsupply="150000000">1억 5,000만</button>
+          </div>
+          <p class="hint">1억 400만원 미만이면 간이과세 대상(개인), 4,800만원 미만이면 영수증 발급 대상입니다.</p>
+        </div>
+        <div class="field">
+          <span class="label" id="consumerLabel">소비자 대상 업종 <span class="opt">카드발행세액공제 대상 판정</span></span>
+          <div class="seg" role="group" aria-labelledby="consumerLabel">
+            <button type="button" data-consumer="예" aria-pressed="true">예</button>
+            <button type="button" data-consumer="아니오" aria-pressed="false">아니오</button>
+          </div>
+          <p class="hint">소매·음식·숙박처럼 신용카드·현금영수증 매출이 있는 업종이면 ‘예’. 직전 공급가액 10억원 초과·법인은 대상이 아닙니다.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label class="label" for="prepaid">예정고지세액 <span class="opt">기납부세액 · 10월에 낸 금액</span></label>
+          <div class="inputbox"><input id="prepaid" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">일반과세자·간이 모두 확정신고 시 차감됩니다. 없으면 0.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="basicDed">종합소득세 기본공제 <span class="opt">연 · 유불리 비교용</span></label>
+          <div class="inputbox"><input id="basicDed" type="text" inputmode="numeric" value="1,500,000" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">본인 기본공제 150만원 가정. 다른 소득·공제는 반영하지 않은 단순 비교입니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 매출 -->
+    <div class="card">
+      <h2 class="card-t"><span class="dot"></span><span class="step">2</span>매출 — 공급대가(부가세 포함)로 입력</h2>
+
+      <div class="row">
+        <div class="field">
+          <label class="label" for="salesInvoice">세금계산서 매출 <span class="opt">공급대가</span></label>
+          <div class="inputbox"><input id="salesInvoice" type="text" inputmode="numeric" value="6,000,000" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">세금계산서를 발급한 과세 매출.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="salesCard">신용카드·현금영수증 매출 <span class="opt">공급대가</span></label>
+          <div class="inputbox"><input id="salesCard" type="text" inputmode="numeric" value="66,000,000" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">카드·현금영수증 매출은 카드발행세액공제(1.3%) 대상입니다.</p>
+        </div>
+      </div>
+
+      <div class="row3">
+        <div class="field">
+          <label class="label" for="salesEtc">기타 매출 <span class="opt">공급대가</span></label>
+          <div class="inputbox"><input id="salesEtc" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">현금 매출 등 증빙 없는 과세 매출.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="salesExempt">면세 매출 <span class="opt">선택</span></label>
+          <div class="inputbox"><input id="salesExempt" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">면세겸영 시 공통매입 안분비율에 반영.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="salesZero">영세율 매출 <span class="opt">선택</span></label>
+          <div class="inputbox"><input id="salesZero" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">수출 등 영세율 매출(매출세액 0).</p>
+        </div>
+      </div>
+      <p class="calc-note" style="text-align:left;margin-top:10px">과세 매출은 <b>공급가액 = ROUND(공급대가 ÷ 1.1)</b>, <b>매출세액 = 공급대가 − 공급가액</b>으로 자동 분리합니다. 모든 금액은 부가세가 포함된 공급대가 기준입니다.</p>
+    </div>
+
+    <!-- 3. 매입 -->
+    <div class="card">
+      <h2 class="card-t"><span class="dot"></span><span class="step">3</span>매입 — 공제 매입과 불공제 매입 분리</h2>
+
+      <h3 class="sub-h" style="margin-top:0;padding-top:0;border-top:0">공제 매입 <span class="opt">사업용 · 공급대가</span></h3>
+      <div class="row3">
+        <div class="field">
+          <label class="label" for="buyInvoice">세금계산서 매입 <span class="opt">공급대가</span></label>
+          <div class="inputbox"><input id="buyInvoice" type="text" inputmode="numeric" value="28,710,000" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">매입처별 세금계산서합계표에 반영됩니다.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="buyCard">카드·현금영수증 매입 <span class="opt">공급대가</span></label>
+          <div class="inputbox"><input id="buyCard" type="text" inputmode="numeric" value="550,000" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">사업용 카드·지출증빙 현금영수증.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="buyCommon">과세·면세 공통매입 <span class="opt">공급대가</span></label>
+          <div class="inputbox"><input id="buyCommon" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">면세겸영·공통매입은 과세 공급 비중으로 안분합니다.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-h">불공제 매입 <span class="opt">자동 분리 · 공급대가</span></h3>
+      <div class="row3">
+        <div class="field">
+          <label class="label" for="nocreditEntertain">접대비·교제비</label>
+          <div class="inputbox"><input id="nocreditEntertain" type="text" inputmode="numeric" value="660,000" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">사업 관련 접대라도 매입세액 불공제(§39①2호).</p>
+        </div>
+        <div class="field">
+          <label class="label" for="nocreditCar">비영업용 소형승용차</label>
+          <div class="inputbox"><input id="nocreditCar" type="text" inputmode="numeric" value="440,000" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">구입·임차·유지·수선 매입세액 불공제(운수업 등 사업용 제외).</p>
+        </div>
+        <div class="field">
+          <label class="label" for="nocreditPersonal">개인 경비·가족</label>
+          <div class="inputbox"><input id="nocreditPersonal" type="text" inputmode="numeric" value="220,000" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">사업과 직접 관계 없는 지출(§39①4호).</p>
+        </div>
+      </div>
+      <p class="calc-note" style="text-align:left;margin-top:10px">불공제 매입은 부가세 포함 공급대가 기준으로 매입세액(공급대가 − ROUND(공급대가 ÷ 1.1))만 분리해 <b>신고서에서 제외</b>합니다. 매입세액 공제는 적격증빙(세금계산서·사업용 카드·지출증빙 현금영수증)을 받은 과세 매입에만 적용됩니다.</p>
+    </div>
+
+    <!-- 4. 세액공제·기타 -->
+    <div class="card">
+      <h2 class="card-t"><span class="dot"></span><span class="step">4</span>세액공제 · 의제매입세액</h2>
+
+      <div class="row">
+        <div class="field">
+          <label class="label" for="etaxCnt">전자세금계산서 발행 건수 <span class="opt">건당 200원 · 연 100만원 한도</span></label>
+          <div class="inputbox"><input id="etaxCnt" type="text" inputmode="numeric" value="12" autocomplete="off"><span class="unit">건</span></div>
+          <p class="hint">직전 공급가액 3억원 미만 개인사업자만 적용. 영수증 발급 대상 간이(직전 4,800만원 미만)는 제외됩니다.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="deemedPurchase">의제매입세액 대상 매입가액 <span class="opt">면세농산물 · 선택</span></label>
+          <div class="inputbox"><input id="deemedPurchase" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">음식점·제조업 등 일반과세자의 면세농산물 매입가액. 공제율·한도율이 업종·과세표준에 따라 달라집니다.</p>
+        </div>
+      </div>
+
+      <p class="calc-note">입력하는 즉시 계산합니다 · 화면 안에서만 처리하고 아무것도 저장하지 않습니다</p>
+    </div>
+
+    <button type="button" class="btn-calc" id="calcBtn">결과 확인하기</button>
+
+    <!-- 결과 요약 -->
+    <div class="receipt" id="resultOut" aria-live="polite" style="margin-top:12px">
+      <div class="rbadges">
+        <span class="rb" id="resBadge1">간이과세자</span>
+        <span class="rb" id="resBadge2">계산 대기</span>
+        <span class="rb" id="resBadge3">—</span>
+      </div>
+      <p class="rt" id="resLabel">2026년 2기 부가가치세 확정신고 예상 납부세액</p>
+      <p class="big"><span id="resAmount">—</span><span class="won-unit">원</span></p>
+      <p class="rsub" id="resSub">과세유형과 매출·매입을 입력하면 결과가 바로 나옵니다.</p>
+      <div class="rgrid cols4">
+        <div><span class="k">과세표준</span><span class="v sm" id="kpiBase">—</span></div>
+        <div><span class="k">산출세액</span><span class="v sm" id="kpiOut">—</span></div>
+        <div><span class="k">공제 세액</span><span class="v sm" id="kpiCredit">—</span></div>
+        <div><span class="k">실효 부가세율</span><span class="v sm" id="kpiEff">—</span></div>
+        <div><span class="k">일반 vs 간이 차액</span><span class="v sm" id="kpiDiff">—</span></div>
+        <div><span class="k">불공제 매입세액</span><span class="v sm" id="kpiNoCredit">—</span></div>
+        <div><span class="k">카드발행세액공제</span><span class="v sm" id="kpiCard">—</span></div>
+        <div><span class="k">예정고지 차감</span><span class="v sm" id="kpiPrepaid">—</span></div>
+      </div>
+      <div class="warnbox" id="resWarn"></div>
+    </div>
+
+    <!-- ① 부가가치세 자동 계산 -->
+    <div class="card" id="calcCard">
+      <h2 class="card-t"><span class="dot"></span><span class="step">①</span>부가가치세 자동 계산 <span class="badge skip" id="calcFormBadge">—</span></h2>
+      <p class="cmp-verdict" id="calcVerdict">—</p>
+
+      <div class="row detailrow">
+        <div class="detail-box" id="genBox">
+          <h3 class="sub-h">일반과세자 신고서 <span class="badge skip" id="genBadge">참고</span></h3>
+          <div class="rows">
+            <div class="rowline sub"><span class="k">세금계산서 매출 공급가액</span><span class="v" id="genInvoice">—</span></div>
+            <div class="rowline sub"><span class="k">카드·현금영수증 매출 공급가액</span><span class="v" id="genCard">—</span></div>
+            <div class="rowline sub"><span class="k">기타 매출 공급가액</span><span class="v" id="genEtc">—</span></div>
+            <div class="rowline sub"><span class="k">과세표준 (과세 공급가액)</span><span class="v" id="genBase">—</span></div>
+            <div class="rowline sub"><span class="k">영세율 매출 공급가액</span><span class="v" id="genZero">—</span></div>
+            <div class="rowline hi"><span class="k">매출세액</span><span class="v" id="genOut">—</span></div>
+            <div class="rowline sub"><span class="k">(−) 공제 매입세액</span><span class="v" id="genIn">—</span></div>
+            <div class="rowline sub"><span class="k">불공제 매입세액</span><span class="v" id="genNoCredit">—</span></div>
+            <div class="rowline sub"><span class="k">의제매입 대상 매입가액</span><span class="v" id="genDeemedBase">—</span></div>
+            <div class="rowline sub"><span class="k">의제매입 공제율 · 한도율</span><span class="v" id="genDeemedRate">—</span></div>
+            <div class="rowline sub"><span class="k">의제매입 한도액</span><span class="v" id="genDeemedLimit">—</span></div>
+            <div class="rowline sub"><span class="k">(−) 의제매입세액 공제</span><span class="v" id="genDeemedCredit">—</span></div>
+            <div class="rowline sub"><span class="k">전자세금계산서 발급 건수</span><span class="v" id="genEtaxCnt">—</span></div>
+            <div class="rowline sub"><span class="k">(−) 전자세금계산서 발급세액공제</span><span class="v" id="genEtaxCredit">—</span></div>
+            <div class="rowline sub"><span class="k">공제 전 납부세액</span><span class="v" id="genBeforeCard">—</span></div>
+            <div class="rowline sub"><span class="k">카드발행세액공제 (계산 · 적용)</span><span class="v" id="genCardCredit">—</span></div>
+            <div class="rowline sub"><span class="k">공제 후 납부세액</span><span class="v" id="genAfter">—</span></div>
+            <div class="rowline sub"><span class="k">(−) 예정고지·기납부세액</span><span class="v" id="genPrepaid">—</span></div>
+            <div class="rowline hi"><span class="k">일반과세자 최종 납부(환급)세액</span><span class="v" id="genFinal">—</span></div>
+            <div class="rowline sub"><span class="k">실효 부가세율</span><span class="v" id="genEff">—</span></div>
+          </div>
+        </div>
+
+        <div class="detail-box" id="simBox">
+          <h3 class="sub-h">간이과세자 신고서 <span class="badge skip" id="simBadge">적용</span></h3>
+          <div class="rows">
+            <div class="rowline sub"><span class="k">과세 매출 공급대가</span><span class="v" id="simTaxable">—</span></div>
+            <div class="rowline sub"><span class="k">영세율 매출 공급대가</span><span class="v" id="simZero">—</span></div>
+            <div class="rowline sub"><span class="k">면세 매출 공급대가</span><span class="v" id="simExempt">—</span></div>
+            <div class="rowline sub"><span class="k">과세표준 (과세+영세율 공급대가)</span><span class="v" id="simBase">—</span></div>
+            <div class="rowline sub"><span class="k">업종별 부가가치율</span><span class="v" id="simRate">—</span></div>
+            <div class="rowline hi"><span class="k">산출세액 (공급대가×부가가치율×10%)</span><span class="v" id="simOut">—</span></div>
+            <div class="rowline sub"><span class="k">(−) 매입세액 공제 (공급대가×0.5%)</span><span class="v" id="simIn">—</span></div>
+            <div class="rowline sub"><span class="k">(−) 전자세금계산서 발급세액공제</span><span class="v" id="simEtax">—</span></div>
+            <div class="rowline sub"><span class="k">공제 전 납부세액</span><span class="v" id="simBeforeCard">—</span></div>
+            <div class="rowline sub"><span class="k">카드발행세액공제 (계산 · 적용)</span><span class="v" id="simCardCredit">—</span></div>
+            <div class="rowline sub"><span class="k">공제 후 납부세액</span><span class="v" id="simAfter">—</span></div>
+            <div class="rowline sub"><span class="k">납부의무 면제 판정 (4,800만원 미만)</span><span class="v" id="simExemptYn">—</span></div>
+            <div class="rowline sub"><span class="k">면제 반영 후 세액</span><span class="v" id="simExemptAfter">—</span></div>
+            <div class="rowline sub"><span class="k">(−) 예정고지·기납부세액</span><span class="v" id="simPrepaid">—</span></div>
+            <div class="rowline hi"><span class="k">간이과세자 최종 납부(환급)세액</span><span class="v" id="simFinal">—</span></div>
+            <div class="rowline sub"><span class="k">실효 부가세율</span><span class="v" id="simEff">—</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-h">면세겸영 안분 <span class="opt">공통매입세액 = 공통매입세액 × 안분비율</span></h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">공통매입세액</span><span class="v" id="xCommonTax">—</span></div>
+        <div class="rowline sub"><span class="k">안분비율 (과세+영세율 ÷ 전체 공급가액)</span><span class="v" id="xRatio">—</span></div>
+        <div class="rowline sub"><span class="k">공통매입세액 중 공제</span><span class="v" id="xCommonCredit">—</span></div>
+        <div class="rowline sub"><span class="k">공통매입세액 중 불공제</span><span class="v" id="xCommonNoCredit">—</span></div>
+        <div class="rowline sub"><span class="k">면세 공급대가</span><span class="v" id="xExempt">—</span></div>
+      </div>
+
+      <h3 class="sub-h">가산세 참고 <span class="opt">미신고·지연 시 추정</span></h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">가산세 기준 세액</span><span class="v" id="penBase">—</span></div>
+        <div class="rowline sub"><span class="k">무신고 가산세 (20%)</span><span class="v" id="penNoReport">—</span></div>
+        <div class="rowline sub"><span class="k">부정 무신고 가산세 (40%)</span><span class="v" id="penFraud">—</span></div>
+        <div class="rowline sub"><span class="k">세금계산서 미발급 가산세 (공급가액 2%)</span><span class="v" id="penInvoice">—</span></div>
+        <div class="rowline sub"><span class="k">전자세금계산서 미전송 가산세 (0.5%)</span><span class="v" id="penEtax">—</span></div>
+      </div>
+      <p class="row-note">가산세는 참고용 추정입니다. 납부지연 가산세는 미납세액 × 경과일수 × 0.022%/일이며, 과소신고 10%·세금계산서 지연발급 1%·미등록 1%가 별도로 적용될 수 있습니다(국세기본법 §47의2~§47의4, 부가가치세법 §60).</p>
+    </div>
+
+    <!-- ② 간이 vs 일반 유불리 비교 -->
+    <div class="card" id="cmpCard">
+      <h2 class="card-t"><span class="dot"></span><span class="step">②</span>간이 vs 일반 유불리 비교 <span class="badge skip" id="cmpBadge">—</span></h2>
+      <p class="cmp-verdict" id="cmpVerdict">—</p>
+      <p class="row-note" id="cmpDesc"></p>
+
+      <h3 class="sub-h">부가가치세 비교</h3>
+      <div class="tblwrap tbl-cards">
+        <table>
+          <caption>같은 장부를 일반과세자·간이과세자로 각각 계산 — 차액 = 일반 − 간이 (양수면 간이 유리)</caption>
+          <thead><tr><th>항목</th><th class="num">일반과세자</th><th class="num">간이과세자</th></tr></thead>
+          <tbody>
+            <tr><td data-label="항목">매출세액</td><td class="num" data-label="일반과세자" id="cmpGenOut">—</td><td class="num" data-label="간이과세자" id="cmpSimOut">—</td></tr>
+            <tr><td data-label="항목">(−) 매입세액 공제</td><td class="num" data-label="일반과세자" id="cmpGenIn">—</td><td class="num" data-label="간이과세자" id="cmpSimIn">—</td></tr>
+            <tr><td data-label="항목">공제 전 납부세액</td><td class="num" data-label="일반과세자" id="cmpGenBefore">—</td><td class="num" data-label="간이과세자" id="cmpSimBefore">—</td></tr>
+            <tr><td data-label="항목">(−) 카드발행세액공제</td><td class="num" data-label="일반과세자" id="cmpGenCard">—</td><td class="num" data-label="간이과세자" id="cmpSimCard">—</td></tr>
+            <tr class="hi"><td data-label="항목">예상 부가가치세</td><td class="num" data-label="일반과세자" id="cmpGenVat">—</td><td class="num" data-label="간이과세자" id="cmpSimVat">—</td></tr>
+            <tr class="hi"><td data-label="항목">부가세 차액 (일반 − 간이)</td><td class="num" colspan="2" data-label="차액" id="cmpDiffVat">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">종합소득세 연계 실질 순수익 비교</h3>
+      <div class="tblwrap tbl-cards">
+        <table>
+          <caption>부가세 차이와 소득세 차이를 합쳐 실질 순수익으로 비교 (기본공제 가정 · 단순 비교)</caption>
+          <thead><tr><th>항목</th><th class="num">일반과세자</th><th class="num">간이과세자</th></tr></thead>
+          <tbody>
+            <tr><td data-label="항목">사업소득 (매출 − 매입)</td><td class="num" data-label="일반과세자" id="cmpGenIncome">—</td><td class="num" data-label="간이과세자" id="cmpSimIncome">—</td></tr>
+            <tr><td data-label="항목">(−) 기본공제</td><td class="num" data-label="일반과세자" id="cmpGenDed">—</td><td class="num" data-label="간이과세자" id="cmpSimDed">—</td></tr>
+            <tr><td data-label="항목">과세표준</td><td class="num" data-label="일반과세자" id="cmpGenTaxBase">—</td><td class="num" data-label="간이과세자" id="cmpSimTaxBase">—</td></tr>
+            <tr><td data-label="항목">종합소득세</td><td class="num" data-label="일반과세자" id="cmpGenTax">—</td><td class="num" data-label="간이과세자" id="cmpSimTax">—</td></tr>
+            <tr><td data-label="항목">지방소득세 포함 세액</td><td class="num" data-label="일반과세자" id="cmpGenTaxAll">—</td><td class="num" data-label="간이과세자" id="cmpSimTaxAll">—</td></tr>
+            <tr class="hi"><td data-label="항목">실질 순수익 (매출 − 매입 − 부가세 − 소득세)</td><td class="num" data-label="일반과세자" id="cmpGenNet">—</td><td class="num" data-label="간이과세자" id="cmpSimNet">—</td></tr>
+            <tr class="hi"><td data-label="항목">실질 순수익 차액 (간이 − 일반)</td><td class="num" colspan="2" data-label="차액" id="cmpNetDiff">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="row-note" id="cmpNetNote"></p>
+
+      <h3 class="sub-h">손익분기 매입률</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">현재 매입률 (공제 매입 공급대가 ÷ 과세 매출 공급대가)</span><span class="v" id="cmpCurRate">—</span></div>
+        <div class="rowline hi"><span class="k">손익분기 매입률 <small>(1/11 − 부가가치율×10%) ÷ (1/11 − 0.5%)</small></span><span class="v" id="cmpBep">—</span></div>
+        <div class="rowline"><span class="k">판정</span><span class="v sm" id="cmpBepVerdict">—</span></div>
+      </div>
+
+      <h3 class="sub-h">매입률별 유불리 시나리오 <span class="opt">70% · 80% · 90% · 100% 강조</span></h3>
+      <div class="tblwrap simwrap">
+        <table class="sim-tbl">
+          <caption>매입률 = 매입 공급대가 ÷ 매출 공급대가 · 일반 부가세·간이 부가세와 각 실질 순수익 비교</caption>
+          <thead><tr><th>매입률</th><th class="num">매입액</th><th class="num">일반 부가세</th><th class="num">간이 부가세</th><th class="num">일반 순수익</th><th class="num">간이 순수익</th><th>판정</th></tr></thead>
+          <tbody id="scBody"></tbody>
+        </table>
+      </div>
+      <p class="row-note">시나리오는 매입률만 바꾼 단순 비교입니다. 매입액이 늘면 차감할 매입세액이 커져 일반과세가 유리해지고, 매입률이 손익분기보다 낮으면 간이과세가 유리합니다.</p>
+    </div>
+
+    <!-- ③ 과세유형·불공제 매입 점검 -->
+    <div class="card" id="auditCard">
+      <h2 class="card-t"><span class="dot"></span><span class="step">③</span>과세유형 · 불공제 매입 점검 <span class="badge skip" id="auditBadge">—</span></h2>
+      <p class="cmp-verdict" id="auditVerdict">—</p>
+
+      <h3 class="sub-h">과세유형 자동 판정</h3>
+      <div class="rows">
+        <div class="rowline"><span class="k">간이과세 대상 여부</span><span class="v sm" id="agSim">—</span></div>
+        <div class="rowline"><span class="k">납부의무 면제 여부 (공급대가 4,800만원 미만)</span><span class="v sm" id="agExempt">—</span></div>
+        <div class="rowline sub"><span class="k">업종별 부가가치율</span><span class="v" id="agRate">—</span></div>
+        <div class="rowline sub"><span class="k">간이 예상 실효세율 (부가가치율 × 10%)</span><span class="v" id="agEff">—</span></div>
+        <div class="rowline sub"><span class="k">카드발행세액공제 대상</span><span class="v" id="agCard">—</span></div>
+        <div class="rowline"><span class="k">선택 과세유형 점검</span><span class="v sm" id="agWarn">—</span></div>
+      </div>
+
+      <h3 class="sub-h">매입세액 공제 · 불공제 자동 분리</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">공제 매입세액</span><span class="v" id="biCredit">—</span></div>
+        <div class="rowline sub"><span class="k">불공제 매입세액</span><span class="v" id="biNoCredit">—</span></div>
+        <div class="rowline sub"><span class="k">전체 매입세액 (공제 + 불공제)</span><span class="v" id="biTotal">—</span></div>
+        <div class="rowline sub"><span class="k">공통매입세액 · 공제 / 불공제</span><span class="v" id="biCommon">—</span></div>
+        <div class="rowline sub"><span class="k">불공제 비율</span><span class="v" id="biNoCreditRatio">—</span></div>
+        <div class="rowline sub"><span class="k">접대비·교제비 불공제 매입세액</span><span class="v" id="ncEntertain">—</span></div>
+        <div class="rowline sub"><span class="k">비영업용 소형승용차 불공제 매입세액</span><span class="v" id="ncCar">—</span></div>
+        <div class="rowline sub"><span class="k">개인 경비·가족 불공제 매입세액</span><span class="v" id="ncPersonal">—</span></div>
+      </div>
+      <div class="warnbox" id="auditWarn"></div>
+      <p class="row-note"><b>불공제 매입세액은 신고서에 반영하지 마세요.</b> 사업과 관련이 있다고 판단되면 적격증빙과 용도를 다시 확인하고 세무대리인·국세청(126)에 문의하세요. 공통매입세액은 과세·영세율 공급가액 비중으로 안분합니다(§40).</p>
+    </div>
+
+    <!-- ④ 2027 신고 일정 -->
+    <div class="card" id="calCard">
+      <h2 class="card-t"><span class="dot"></span><span class="step">④</span>2027 부가가치세 · 종합소득세 신고 일정</h2>
+      <p class="cmp-verdict" id="calNext">가장 가까운 신고: 2026년 2기 부가가치세 확정신고 · 2027-01-25(월)</p>
+      <div class="tblwrap tbl-cards">
+        <table>
+          <caption>2026년 귀속 · 2027~2028년 신고·납부 일정 (2026-12-22 확인)</caption>
+          <thead><tr><th>일정</th><th>신고 · 납부</th><th>대상</th><th>비고</th></tr></thead>
+          <tbody>
+              <tr class="hi"><td data-label="일정">2027-01-25 (월)</td><td data-label="신고 · 납부">2026년 2기 부가가치세 확정신고·납부</td><td data-label="대상">일반·간이</td><td data-label="비고">일반: 2026.7~12월 / 간이: 2026.1~12월 연 1회 — 2026년 2기 확정신고 대상</td></tr>
+              <tr><td data-label="일정">2027-04-26 (월)</td><td data-label="신고 · 납부">2027년 1기 예정신고·예정고지 납부</td><td data-label="대상">일반 · 개인 예정고지</td><td data-label="비고">1~3월분 · 4/25(일) → 4/26(월) · 개인 일반은 직전 납부세액의 50% 예정고지</td></tr>
+              <tr><td data-label="일정">2027-05-31 (월)</td><td data-label="신고 · 납부">2026년 종합소득세 확정신고·납부</td><td data-label="대상">개인사업자</td><td data-label="비고">2026년 사업소득 신고 (5/1~5/31) — 간이과세자는 부가세 납부액을 필요경비 산입</td></tr>
+              <tr><td data-label="일정">2027-07-01 (목)</td><td data-label="신고 · 납부">간이과세 ↔ 일반과세 과세유형 전환 적용</td><td data-label="대상">해당 사업자</td><td data-label="비고">2026년 공급대가 1억 400만원 이상 → 2027.7.1 일반 전환 / 4,800만원 미만 → 영수증 발급 대상</td></tr>
+              <tr><td data-label="일정">2027-07-26 (월)</td><td data-label="신고 · 납부">2027년 1기 부가가치세 확정신고·납부</td><td data-label="대상">일반과세자</td><td data-label="비고">1~6월분 · 7/25(일) → 7/26(월)</td></tr>
+              <tr><td data-label="일정">2027-10-25 (월)</td><td data-label="신고 · 납부">2027년 2기 예정신고·예정고지 납부</td><td data-label="대상">일반과세자</td><td data-label="비고">7~9월분 · 직전 납부세액의 50% 예정고지(50만원 미만 생략)</td></tr>
+              <tr><td data-label="일정">2028-01-25 (화)</td><td data-label="신고 · 납부">2027년 2기 부가가치세 확정신고·납부</td><td data-label="대상">일반·간이</td><td data-label="비고">일반: 2027.7~12월 / 간이: 2027.1~12월</td></tr>
+              <tr><td data-label="일정">2028-05-31 (수)</td><td data-label="신고 · 납부">2027년 종합소득세 확정신고·납부</td><td data-label="대상">개인사업자</td><td data-label="비고">5/1~5/31 · 2027년 귀속 소득</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="row-note">신고기한이 토·일요일이면 다음 월요일로 넘어갑니다(예: 2027-04-25(일) → 04-26(월), 07-25(일) → 07-26(월)). 간이과세자는 1~12월을 연 1회 신고하고, 2026년 공급대가 1억 400만원 이상이면 2027-07-01 일반과세로 전환됩니다.</p>
+    </div>
+
+    <p class="note"><b>기준 안내.</b> 이 계산기는 2026-12-22 확인 시점의 공개 자료(부가가치세법·시행령, 국세기본법, 국세청 안내, 법률 제22149호 2026-12-22 공포분)로 계산합니다. 2026-12-22 공포·2027-01-01 시행 개정은 카드·현금영수증 발행세액공제 1.3%·연 1,000만원의 2027-12-31까지 1년 연장(2028년부터 1.0%·연 500만원)과 음식점 의제매입세액 우대(과세표준 2억원 이하 개인 9/109)의 2028-12-31까지 2년 연장입니다. 계산 결과는 참고용 추정치이며 세무·법률 자문이 아닙니다. 실제 납부세액·가산세·과세유형·환불 여부는 홈택스 신고 결과와 세무대리인의 확인을 따릅니다. (국세상담 126 · 홈택스 hometax.go.kr)</p>
+  </section>
+
+  <!-- 이 계산기가 하는 것 / 못 하는 것 -->
+  <section class="sec">
+    <details class="acc" open>
+      <summary><h2>이 계산기가 하는 것 · 못 하는 것</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">부가가치세 신고 키트의 엑셀 시트(01~06) 계산 로직을 그대로 옮겨 <b>입력 즉시 자동 계산</b>합니다. 아래 항목은 반영 범위를 확인하세요.</p>
+        <div class="tblwrap tbl-cards">
+          <table>
+            <caption>항목별 계산 범위</caption>
+            <thead><tr><th>항목</th><th>반영</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="항목">일반과세자 부가가치세 (매출세액 − 공제매입세액 − 의제매입 − 전자세금계산서 − 카드발행세액공제 − 예정고지)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">매출·매입 모두 공급대가(부가세 포함)로 받아 공급가액 = ROUND(공급대가÷1.1)로 분리합니다.</td></tr>
+              <tr><td data-label="항목">간이과세자 부가가치세 (공급대가×업종 부가가치율×10% − 매입 0.5% − 전자세금계산서 − 카드발행세액공제, 4,800만원 미만 납부의무 면제)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">간이는 공제 초과분 환급이 없습니다(§63⑥). 납부의무 면제도 신고는 해야 합니다.</td></tr>
+              <tr><td data-label="항목">면세겸영 안분 (공통매입세액 × 과세·영세율 공급가액 비중)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">공통매입은 과세·면세 공급가액으로 안분합니다(§40).</td></tr>
+              <tr><td data-label="항목">간이 vs 일반 유불리 (부가세 차액 · 종합소득세 연계 실질 순수익 · 손익분기 매입률 · 70/80/90/100% 시나리오)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">종합소득세는 입력한 기본공제만 반영한 단순 비교입니다. 경비율·다른 소득·각종 공제에 따라 달라집니다.</td></tr>
+              <tr><td data-label="항목">불공제 매입 자동 분리 (접대비·비영업용 소형승용차·개인 경비) · 과세유형 판정 · 가산세 참고</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">불공제 매입은 공급대가 기준으로 매입세액을 분리해 공제에서 제외합니다.</td></tr>
+              <tr><td data-label="항목">신고 장부의 개별 거래처·월별 매출·매입 줄 단위 입력</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">유형별 합계(공급대가)로 입력합니다. 줄별 장부·전표·증빙 관리가 필요하면 엑셀 키트나 세무 프로그램을 쓰세요.</td></tr>
+              <tr><td data-label="항목">매입세액 공제 가능 여부의 개별 판정 (면세사업용·토지·사업자등록 전 지출 등)</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">불공제 입력칸 3종 외의 불공제·면세 매입은 공제 매입에 넣지 말고 아래 체크리스트를 확인하세요.</td></tr>
+              <tr><td data-label="항목">감가상각·재고·의제매입 공제한도 세부·대손세액공제·재활용매입세액 등 개별 세액공제</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">의제매입세액은 입력한 매입가액에 업종·과세표준별 공제율과 한도율만 적용합니다.</td></tr>
+              <tr><td data-label="항목">가산세 확정액 · 실제 과세유형 전환 고지 · 환급 결과</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">가산세는 참고용 추정입니다. 실제 고지·환급은 홈택스·세무대리인 확인을 따릅니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-bottom:0">이 계산기는 <b>참고용</b>이며 세무·법률 자문이 아닙니다. 실제 신고는 홈택스의 신고 결과와 세무대리인의 확인을 거치세요. (국세상담 126)</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 계산 구조 -->
+  <section class="sec" id="calcRules">
+    <details class="acc">
+      <summary><h2>부가가치세 계산 구조 — 일반과세자 · 간이과세자 · 면세겸영</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">과세유형에 따라 같은 장부라도 세금이 크게 달라집니다. 아래 계산식은 이 계산기와 같은 날 제작한 부가가치세 신고 키트의 수식과 같습니다.</p>
+
+        <h3>① 일반과세자 신고서</h3>
+        <div class="tblwrap tbl-cards">
+          <table>
+            <caption>일반과세자 계산식 (2026년 2기 확정신고)</caption>
+            <thead><tr><th>구분</th><th>계산식</th></tr></thead>
+            <tbody>
+              <tr><td data-label="구분">매출세액</td><td data-label="계산식">세금계산서·카드·기타 과세 매출의 공급대가를 각각 1.1로 나눠 <b>공급가액 = ROUND(공급대가÷1.1)</b>을 구하고, <b>매출세액 = 공급대가 − 공급가액</b>의 합계</td></tr>
+              <tr><td data-label="구분">공제 매입세액</td><td data-label="계산식">공제 대상 매입의 공급대가 − ROUND(공급대가÷1.1). 공통매입은 과세·영세율 공급가액 비중만큼 안분</td></tr>
+              <tr><td data-label="구분">의제매입세액</td><td data-label="계산식">MIN(면세농산물 매입가액, 과세표준×공제한도율) × 업종별 공제율 (음식점 개인 과표 2억 이하 9/109·한도 75%, 제조업 4/104, 그 밖 2/102)</td></tr>
+              <tr><td data-label="구분">전자세금계산서 발급세액공제</td><td data-label="계산식">MIN(발행 건수×200원, 연 100만원) — 직전 공급가액 3억원 미만 개인사업자</td></tr>
+              <tr><td data-label="구분">카드발행세액공제</td><td data-label="계산식">MIN(카드·현금영수증 매출 공급대가×1.3%, 연 1,000만원) — 공제 전 납부세액을 넘으면 환급 없음(§46②)</td></tr>
+              <tr class="hi"><td data-label="구분">최종 납부(환급)세액</td><td data-label="계산식">매출세액 − 공제매입세액 − 의제매입세액 − 전자세금계산서 공제 − 카드발행세액공제 − 예정고지·기납부세액</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>② 간이과세자 신고서 — 업종별 부가가치율 15~40%</h3>
+        <div class="tblwrap tbl-cards">
+          <table>
+            <caption>간이과세자 계산식</caption>
+            <thead><tr><th>구분</th><th>계산식</th></tr></thead>
+            <tbody>
+              <tr><td data-label="구분">과세표준</td><td data-label="계산식">과세 매출 공급대가 + 영세율 매출 공급대가 (면세 매출 제외)</td></tr>
+              <tr><td data-label="구분">산출세액</td><td data-label="계산식">과세 매출 공급대가 × 업종별 부가가치율 × 10%</td></tr>
+              <tr><td data-label="구분">매입세액 공제</td><td data-label="계산식">공제 대상 매입 공급대가(세금계산서·카드·현금영수증 등) × 0.5%</td></tr>
+              <tr><td data-label="구분">전자세금계산서·카드발행세액공제</td><td data-label="계산식">일반과세자와 같은 방식(전자세금계산서는 영수증 발급 대상 간이 제외)</td></tr>
+              <tr><td data-label="구분">납부의무 면제</td><td data-label="계산식">해당 과세기간 공급대가 4,800만원 미만이면 납부의무 면제(신고는 해야 함)</td></tr>
+              <tr class="hi"><td data-label="구분">최종 납부세액</td><td data-label="계산식">MAX(0, 산출세액 − 매입세액 공제 − 전자세금계산서 − 카드발행세액공제) − 예정고지·기납부세액 (환급 없음)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tblwrap tbl-cards">
+          <table>
+            <caption>업종별 부가가치율 — 부가가치세법 시행령 §111②</caption>
+            <thead><tr><th>업종</th><th class="num">부가가치율</th><th>근거</th></tr></thead>
+            <tbody>
+              <tr><td data-label="업종">소매업·음식점업</td><td class="num" data-label="부가가치율">15%</td><td data-label="근거">§111②1호 — 소매업, 재생용 재료수집·판매업, 음식점업</td></tr>
+              <tr><td data-label="업종">제조업·농림어업</td><td class="num" data-label="부가가치율">20%</td><td data-label="근거">§111②2호 — 제조업, 농업·임업·어업, 소화물 전문 운송업</td></tr>
+              <tr><td data-label="업종">숙박업</td><td class="num" data-label="부가가치율">25%</td><td data-label="근거">§111②3호 — 숙박업</td></tr>
+              <tr><td data-label="업종">건설업·운수창고업·정보통신업</td><td class="num" data-label="부가가치율">30%</td><td data-label="근거">§111②4호 — 건설업, 운수·창고업, 정보통신업</td></tr>
+              <tr><td data-label="업종">금융보험·전문과학기술·사업지원·부동산</td><td class="num" data-label="부가가치율">40%</td><td data-label="근거">§111②5호 — 금융·보험, 전문·과학·기술, 사업시설관리·사업지원·임대, 부동산 관련, 부동산임대업</td></tr>
+              <tr><td data-label="업종">그 밖의 서비스업</td><td class="num" data-label="부가가치율">30%</td><td data-label="근거">§111②6호 — 그 밖의 서비스업</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>③ 간이 vs 일반 손익분기 매입률</h3>
+        <div class="formula">
+          손익분기 매입률 = <b>(1/11 − 부가가치율 × 10%) ÷ (1/11 − 0.5%)</b><br>
+          현재 매입률(공제 매입 공급대가 ÷ 과세 매출 공급대가)이 손익분기보다 낮으면 간이과세가, 높으면 일반과세가 유리합니다.<br>
+          예) 소매·음식점업(부가가치율 15%) 손익분기 매입률 = (1/11 − 1.5%) ÷ (1/11 − 0.5%) ≈ 88.4%
+        </div>
+        <p class="note">종합소득세 비교는 사업소득에서 기본공제(기본 150만원)를 뺀 과세표준에 종합소득세율(6~45%, 누진공제)과 지방소득세 10%를 적용합니다. 간이과세자는 부가세 납부액을 필요경비로 반영합니다. 실제 소득세는 경비율·다른 소득·각종 공제·세액공제에 따라 달라집니다.</p>
+
+        <h3>④ 공통매입세액 안분 (면세겸영)</h3>
+        <div class="formula">
+          안분비율 = (과세 공급가액 + 영세율 공급가액) ÷ (과세 + 영세율 + 면세 공급가액)<br>
+          공제 공통매입세액 = 공통매입세액 × 안분비율 (원 단위 반올림) · 나머지는 불공제
+        </div>
+        <p class="note">계산기는 공급대가로 입력받으므로 안분비율도 과세·영세율·면세 공급대가의 합계로 계산합니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 공제 체크리스트 -->
+  <section class="sec" id="checkGuide">
+    <details class="acc">
+      <summary><h2>매입세액 공제 12종 · 신고 서류 8종 · 불공제 주의</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <h3 style="margin-top:0">매입세액 공제 가능 · 불공제 한눈에 보기</h3>
+        <div class="tblwrap tbl-cards">
+          <table>
+            <caption>부가가치세법 §39 — 공제되는 매입세액과 불공제 매입세액</caption>
+            <thead><tr><th>항목</th><th>구분</th><th>설명</th></tr></thead>
+            <tbody>
+              <tr><td data-label="항목">세금계산서 (매입처별 합계표)</td><td data-label="구분"><span class="badge ok">공제</span></td><td data-label="설명">공급가액×10% · 매입처별 세금계산서합계표 홈택스 전송 확인</td></tr>
+              <tr><td data-label="항목">신용카드매출전표 (사업용)</td><td data-label="구분"><span class="badge ok">공제</span></td><td data-label="설명">사업용 카드 결제분 · &#x27;신용카드매출전표등 수령명세서&#x27; 제출</td></tr>
+              <tr><td data-label="항목">현금영수증 (지출증빙)</td><td data-label="구분"><span class="badge ok">공제</span></td><td data-label="설명">사업자번호로 발급받은 지출증빙용만</td></tr>
+              <tr><td data-label="항목">전자세금계산서</td><td data-label="구분"><span class="badge ok">공제</span></td><td data-label="설명">발급명세 전송·수취 내역 확인 (건당 200원 공제도 함께)</td></tr>
+              <tr><td data-label="항목">의제매입세액 (면세농산물)</td><td data-label="구분"><span class="badge warn">조건부</span></td><td data-label="설명">음식점·제조업 등 · 공제율 9/109·8/108·4/104 · 공제한도 적용</td></tr>
+              <tr><td data-label="항목">공통매입세액 (과세·면세 공통)</td><td data-label="구분"><span class="badge warn">조건부</span></td><td data-label="설명">과세·영세율 공급가액 비중으로 안분 (§40) — 계산기 3단계 &#x27;과세·면세 공통매입&#x27;</td></tr>
+              <tr><td data-label="항목">접대비 · 교제비</td><td data-label="구분"><span class="badge fail">불공제</span></td><td data-label="설명">사업 관련 접대라도 매입세액 불공제 (§39①2호)</td></tr>
+              <tr><td data-label="항목">비영업용 소형승용차</td><td data-label="구분"><span class="badge fail">불공제</span></td><td data-label="설명">구입·임차·유지·수선 (운수업 등 사업용 제외)</td></tr>
+              <tr><td data-label="항목">개인적 지출 · 가족 경비</td><td data-label="구분"><span class="badge fail">불공제</span></td><td data-label="설명">사업과 직접 관계 없는 지출 (§39①4호)</td></tr>
+              <tr><td data-label="항목">면세사업용 매입</td><td data-label="구분"><span class="badge fail">불공제</span></td><td data-label="설명">면세 매출에 사용된 매입세액 (안분 대상)</td></tr>
+              <tr><td data-label="항목">토지 · 부동산 관련</td><td data-label="구분"><span class="badge fail">불공제</span></td><td data-label="설명">토지 조성·취득·개량 등 (§39①5호)</td></tr>
+              <tr><td data-label="항목">사업자등록 전 매입 · 미수령</td><td data-label="구분"><span class="badge fail">불공제</span></td><td data-label="설명">등록 전 지출·세금계산서 미수령/불규칙 기재</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">불공제로 분류된 매입세액은 신고서에 반영하지 마세요. 사업 관련이 있다고 판단되면 적격증빙과 용도를 다시 확인하고 세무대리인·국세청(126)에 문의하세요.</p>
+
+        <h3>신고 준비 서류 8종</h3>
+        <div class="tblwrap tbl-cards">
+          <table>
+            <caption>홈택스 신고 시 함께 확인할 서류</caption>
+            <thead><tr><th>서류</th><th>대상</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="서류">매출처별 세금계산서합계표</td><td data-label="대상">세금계산서 발급 사업자</td><td data-label="비고">홈택스 자동 생성</td></tr>
+              <tr><td data-label="서류">매입처별 세금계산서합계표</td><td data-label="대상">세금계산서 수취 사업자</td><td data-label="비고">홈택스 자동 생성</td></tr>
+              <tr><td data-label="서류">신용카드매출전표 등 수령명세서</td><td data-label="대상">카드·현금영수증 매입 공제 시</td><td data-label="비고">홈택스 작성</td></tr>
+              <tr><td data-label="서류">신용카드·현금영수증 매출 내역</td><td data-label="대상">카드발행세액공제 대상</td><td data-label="비고">카드사·PG 정산자료</td></tr>
+              <tr><td data-label="서류">현금영수증 매출·매입 내역</td><td data-label="대상">현금영수증 가맹점</td><td data-label="비고">홈택스 조회</td></tr>
+              <tr><td data-label="서류">의제매입세액공제신고서</td><td data-label="대상">음식점·제조업 등 (일반과세자)</td><td data-label="비고">홈택스 작성</td></tr>
+              <tr><td data-label="서류">전자세금계산서 발급세액공제신고서</td><td data-label="대상">전자세금계산서 발급 개인사업자</td><td data-label="비고">홈택스 작성</td></tr>
+              <tr><td data-label="서류">면세사업 수입금액 명세서</td><td data-label="대상">면세겸영 사업자</td><td data-label="비고">홈택스 작성</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 기준표 -->
+  <section class="sec" id="rateRules">
+    <details class="acc">
+      <summary><h2>2026~2027 기준표 — 세율 · 간이 기준 · 공제율 · 가산세</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <h3 style="margin-top:0">적용 기준값 (확인일 2026-12-22 · 법률 제22149호 반영)</h3>
+        <p class="sub">2026년 2기 확정신고와 2027년 신고에 적용되는 부가가치세법·시행령 기준값입니다.</p>
+        <div class="tblwrap ratewrap">
+          <table class="rate-tbl">
+            <caption>기준표 — 값과 근거·출처</caption>
+            <thead><tr><th>항목</th><th>기준값</th><th>단위</th><th>근거 · 출처</th></tr></thead>
+            <tbody>
+              <tr class="sec-row"><td colspan="4">① 과세유형 · 기준금액 · 세율 — 부가가치세법 §61·§69·§46, 시행령 §109·§111</td></tr>
+              <tr><td data-label="항목">부가가치세율</td><td class="val" data-label="기준값">10%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">부가가치세법 §30 — 공급가액의 10%.</td></tr>
+              <tr><td data-label="항목">간이과세 적용 기준 (직전 연도 공급대가)</td><td class="val" data-label="기준값">104,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">부가가치세법 §61① · 시행령 §109① — 직전 연도 공급대가 합계액 1억 400만원 미만인 개인사업자. 부동산임대업·과세유흥장소는 4,800만원 미만(§61①3호).</td></tr>
+              <tr><td data-label="항목">간이과세자 납부의무 면제 기준 (해당 과세기간 공급대가)</td><td class="val" data-label="기준값">48,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">부가가치세법 §69① — 해당 과세기간 공급대가 4,800만원 미만이면 납부의무 면제(신고는 해야 함).</td></tr>
+              <tr><td data-label="항목">영수증 발급 대상 기준 (직전 연도 공급대가)</td><td class="val" data-label="기준값">48,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">부가가치세법 §36①2호 — 직전 연도 공급대가 4,800만원 미만인 간이과세자.</td></tr>
+              <tr><td data-label="항목">부동산임대업·과세유흥장소 간이 기준</td><td class="val" data-label="기준값">48,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">부가가치세법 §61①3호 — 해당 업종 공급대가 4,800만원 이상이면 간이과세 배제.</td></tr>
+              <tr><td data-label="항목">신용카드매출전표등 발행세액공제율 (2026~2027)</td><td class="val" data-label="기준값">1.3%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">부가가치세법 §46①3호 — 1.3%(2026-12-31까지). 법률 제22149호(2026-12-22 공포, 2027-01-01 시행)로 2027-12-31까지 1년 연장.</td></tr>
+              <tr><td data-label="항목">발행세액공제 연간 한도 (2026~2027)</td><td class="val" data-label="기준값">10,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">§46①3호 — 연 1,000만원(2027-12-31까지 연장).</td></tr>
+              <tr><td data-label="항목">발행세액공제 기본 공제율 (2028년~)</td><td class="val" data-label="기준값">1%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">§46①3호 본문 — 1%. 우대 연장이 끝나면 적용.</td></tr>
+              <tr><td data-label="항목">발행세액공제 기본 연간 한도 (2028년~)</td><td class="val" data-label="기준값">5,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">§46①3호 본문 — 연 500만원.</td></tr>
+              <tr><td data-label="항목">발행세액공제 대상 직전 연도 공급가액 상한</td><td class="val" data-label="기준값">1,000,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">시행령 §88③ — 사업장 기준 10억원 초과 개인사업자 및 법인사업자는 제외.</td></tr>
+              <tr><td data-label="항목">간이과세자 매입세액 공제율 (세금계산서등 공급대가)</td><td class="val" data-label="기준값">0.5%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">부가가치세법 §63③1호 — 세금계산서·신용카드매출전표·현금영수증 등 공급대가 × 0.5%.</td></tr>
+              <tr><td data-label="항목">간이과세자 신용카드매출전표 등 수령 공제율</td><td class="val" data-label="기준값">0.5%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">부가가치세법 §63③1호 — 공급대가 × 0.5%.</td></tr>
+              <tr><td data-label="항목">전자세금계산서 발급세액공제 — 건당</td><td class="val" data-label="기준값">200원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">부가가치세법 §47① · 시행령 §89② — 건당 200원, 연 100만원 한도(직전 공급가액 3억원 미만 개인사업자). 간이는 §63④ 준용(영수증 발급 대상 간이과세자는 제외).</td></tr>
+              <tr><td data-label="항목">전자세금계산서 발급세액공제 — 연 한도</td><td class="val" data-label="기준값">1,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">부가가치세법 §47① — 연간 100만원.</td></tr>
+              <tr><td data-label="항목">전자세금계산서 공제 대상 직전 공급가액</td><td class="val" data-label="기준값">300,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">시행령 §89① — 직전 연도 사업장별 공급가액(면세 포함) 3억원 미만 개인사업자.</td></tr>
+              <tr><td data-label="항목">예정고지 비율 (직전 과세기간 납부세액)</td><td class="val" data-label="기준값">50%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">부가가치세법 §48③ — 개인 일반과세자·소규모 법인(직전 공급가액 1.5억원 미만).</td></tr>
+              <tr><td data-label="항목">예정고지 생략 기준 금액</td><td class="val" data-label="기준값">500,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">부가가치세법 §48③1호 — 징수할 금액이 50만원 미만이면 고지 생략.</td></tr>
+              <tr><td data-label="항목">소규모 법인 예정고지 대상 공급가액</td><td class="val" data-label="기준값">150,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">국세청 부가가치세 개요 — 직전 과세기간 공급가액 합계액 1억 5천만원 미만.</td></tr>
+              <tr class="sec-row"><td colspan="4">② 업종별 부가가치율 — 부가가치세법 시행령 §111② (2021.7.1 이후)</td></tr>
+              <tr class="sec-row"><td colspan="4">③ 의제매입세액 공제율 · 공제한도율 — 부가가치세법 §42, 시행령 §84</td></tr>
+              <tr><td data-label="항목">음식점업 개인 — 과세표준 2억원 이하 공제율</td><td class="val" data-label="기준값">8.26%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">부가가치세법 §42① · 시행령 §84 — 2026-12-02 본회의(법률 제22149호)로 2028-12-31까지 2년 연장.</td></tr>
+              <tr><td data-label="항목">음식점업 개인 — 과세표준 2억원 초과 공제율</td><td class="val" data-label="기준값">7.41%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">시행령 §84.</td></tr>
+              <tr><td data-label="항목">음식점업 법인 — 공제율</td><td class="val" data-label="기준값">5.66%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">시행령 §84.</td></tr>
+              <tr><td data-label="항목">제조업 중소기업·개인 — 공제율</td><td class="val" data-label="기준값">3.85%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">시행령 §84 — 제과점·도정업·제분업·떡방앗간 개인은 6/106.</td></tr>
+              <tr><td data-label="항목">그 밖의 사업자 — 공제율</td><td class="val" data-label="기준값">1.96%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">시행령 §84.</td></tr>
+              <tr><td data-label="항목">공제한도율 — 음식점 개인 (과세표준 1억원 이하)</td><td class="val" data-label="기준값">75%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">시행령 §84 — 2028-12-31까지.</td></tr>
+              <tr><td data-label="항목">공제한도율 — 음식점 개인 (1억원 초과~2억원 이하)</td><td class="val" data-label="기준값">70%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">시행령 §84.</td></tr>
+              <tr><td data-label="항목">공제한도율 — 음식점 개인 (2억원 초과)</td><td class="val" data-label="기준값">60%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">시행령 §84.</td></tr>
+              <tr><td data-label="항목">공제한도율 — 기타 개인 (과세표준 2억원 이하)</td><td class="val" data-label="기준값">65%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">시행령 §84.</td></tr>
+              <tr><td data-label="항목">공제한도율 — 기타 개인 (과세표준 2억원 초과)</td><td class="val" data-label="기준값">55%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">시행령 §84.</td></tr>
+              <tr><td data-label="항목">공제한도율 — 법인</td><td class="val" data-label="기준값">50%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">시행령 §84.</td></tr>
+              <tr class="sec-row"><td colspan="4">④ 가산세율 — 국세기본법 §47의2~§47의4, 부가가치세법 §60</td></tr>
+              <tr><td data-label="항목">무신고 가산세 (일반)</td><td class="val" data-label="기준값">20%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">국세기본법 §47의2①2호 — 무신고납부세액의 20%.</td></tr>
+              <tr><td data-label="항목">무신고 가산세 (부정행위)</td><td class="val" data-label="기준값">40%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">국세기본법 §47의2①1호 — 40%(역외 60%).</td></tr>
+              <tr><td data-label="항목">과소신고 가산세 (일반)</td><td class="val" data-label="기준값">10%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">국세기본법 §47의3①2호 — 10%(부정 40%).</td></tr>
+              <tr><td data-label="항목">납부지연 가산세 이자율 (1일)</td><td class="val" data-label="기준값">0.02%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">국세기본법 §47의4 — 미납세액 × 경과일수 × 0.022%.</td></tr>
+              <tr><td data-label="항목">세금계산서 미발급 가산세</td><td class="val" data-label="기준값">2%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">부가가치세법 §60②2호 — 공급가액의 2%.</td></tr>
+              <tr><td data-label="항목">세금계산서 지연발급 가산세</td><td class="val" data-label="기준값">1%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">부가가치세법 §60②1호 — 공급가액의 1%.</td></tr>
+              <tr><td data-label="항목">전자세금계산서 미전송 가산세</td><td class="val" data-label="기준값">0.5%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">부가가치세법 §60②4호 — 공급가액의 0.5%.</td></tr>
+              <tr><td data-label="항목">미등록 가산세</td><td class="val" data-label="기준값">1%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">부가가치세법 §60①1호 — 공급가액의 1%.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>종합소득세율표 (지방소득세 10% 별도)</h3>
+        <div class="tblwrap tbl-cards">
+          <table>
+            <caption>2026년 귀속 종합소득세 — 유불리 비교에 적용</caption>
+            <thead><tr><th>과세표준 구간</th><th class="num">소득세율</th><th class="num">누진공제</th></tr></thead>
+            <tbody>
+              <tr><td data-label="과세표준 구간">1,400만원 이하</td><td class="num" data-label="소득세율">6%</td><td class="num" data-label="누진공제">0원</td></tr>
+              <tr><td data-label="과세표준 구간">1,400만원 초과 ~ 5,000만원 이하</td><td class="num" data-label="소득세율">15%</td><td class="num" data-label="누진공제">1,260,000원</td></tr>
+              <tr><td data-label="과세표준 구간">5,000만원 초과 ~ 8,800만원 이하</td><td class="num" data-label="소득세율">24%</td><td class="num" data-label="누진공제">5,760,000원</td></tr>
+              <tr><td data-label="과세표준 구간">8,800만원 초과 ~ 1.5억원 이하</td><td class="num" data-label="소득세율">35%</td><td class="num" data-label="누진공제">15,440,000원</td></tr>
+              <tr><td data-label="과세표준 구간">1.5억원 초과 ~ 3억원 이하</td><td class="num" data-label="소득세율">38%</td><td class="num" data-label="누진공제">19,940,000원</td></tr>
+              <tr><td data-label="과세표준 구간">3억원 초과 ~ 5억원 이하</td><td class="num" data-label="소득세율">40%</td><td class="num" data-label="누진공제">25,940,000원</td></tr>
+              <tr><td data-label="과세표준 구간">5억원 초과 ~ 10억원 이하</td><td class="num" data-label="소득세율">42%</td><td class="num" data-label="누진공제">35,940,000원</td></tr>
+              <tr><td data-label="과세표준 구간">10억원 초과</td><td class="num" data-label="소득세율">45%</td><td class="num" data-label="누진공제">65,940,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-bottom:0">2026-12-22 공포·2027-01-01 시행 법률 제22149호: 카드·현금영수증 발행세액공제 1.3%·연 1,000만원 → 2027-12-31까지 1년 연장(2028년부터 1.0%·연 500만원), 음식점 의제매입 우대(과세표준 2억원 이하 개인 9/109) → 2028-12-31까지 2년 연장, 세금계산서 기재사항 ‘작성 연월일’ → ‘공급 연월일’(2027-07-01 시행).</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq">
+    <h2>자주 묻는 질문</h2>
+    <p class="sub">부가가치세 계산에서 가장 많이 나오는 질문만 모았습니다.</p>
+    <details>
+      <summary>부가가치세는 어떻게 계산하나요? (일반과세자·간이과세자)</summary>
+      <div class="a">일반과세자는 매출세액에서 공제 매입세액·의제매입세액·전자세금계산서 발급세액공제·카드발행세액공제를 빼고 예정고지·기납부세액을 차감합니다. 매출세액은 과세 매출 공급대가를 1.1로 나눈 공급가액의 10%이고, 공급가액 = ROUND(공급대가÷1.1), 매출세액 = 공급대가 − 공급가액으로 계산합니다. 간이과세자는 과세 매출 공급대가 × 업종별 부가가치율 × 10%에서 매입세액 공제(공급대가×0.5%)·전자세금계산서·카드발행세액공제를 빼고, 공급대가 4,800만원 미만이면 납부의무가 면제됩니다(신고는 해야 함). 이 계산기 ① 카드에서 두 신고서를 함께 확인하세요.</div>
+    </details>
+    <details>
+      <summary>간이과세 기준 1억 400만원과 납부의무 면제 4,800만원은 무엇인가요?</summary>
+      <div class="a">간이과세 대상은 직전 연도(2025년) 공급대가 합계액이 1억 400만원 미만인 개인사업자입니다(부동산임대업·과세유흥장소는 4,800만원 미만). 해당 과세기간 공급대가가 4,800만원 미만이면 간이과세자 납부의무가 면제되지만 신고는 해야 하고, 직전 연도 공급대가 4,800만원 미만이면 영수증 발급 대상이 됩니다. 2026년 공급대가가 1억 400만원 이상이면 2027-07-01 일반과세로 전환됩니다. 이 계산기 ③ 카드에서 자동 판정을 확인하세요.</div>
+    </details>
+    <details>
+      <summary>업종별 부가가치율은 어떻게 정해지나요?</summary>
+      <div class="a">부가가치세법 시행령 §111②에 따라 소매업·음식점업 15%, 제조업·농림어업 20%, 숙박업 25%, 건설업·운수창고업·정보통신업 30%, 금융보험·전문과학기술·사업지원·부동산 40%, 그 밖의 서비스업 30%입니다. IT·프리랜서는 정보통신업 또는 그 밖의 서비스업(30%)으로 봅니다. 간이과세자의 간이 실효세율은 부가가치율×10%로 1.5~4% 수준입니다.</div>
+    </details>
+    <details>
+      <summary>간이과세자와 일반과세자 중 어느 쪽이 유리한가요?</summary>
+      <div class="a">같은 매출·매입이라면 보통 매입률이 낮을수록 간이과세, 높을수록 일반과세가 유리합니다. 이 계산기는 부가가치세 차액(일반 − 간이)과 종합소득세(기본공제 150만원 가정, 지방소득세 포함)까지 합친 실질 순수익 차이를 함께 보여 주고, 손익분기 매입률 = (1/11 − 부가가치율×10%) ÷ (1/11 − 0.5%)과 70%·80%·90%·100% 매입률 시나리오를 표시합니다. 소매·음식점업(15%)의 손익분기 매입률은 88.4%입니다. 실제 유불리는 경비율·다른 소득·공제·의제매입·매입세액 공제 가능 여부에 따라 달라집니다.</div>
+    </details>
+    <details>
+      <summary>카드발행세액공제와 전자세금계산서 발급세액공제는 얼마인가요?</summary>
+      <div class="a">카드·현금영수증 발행세액공제는 카드·현금영수증 매출 공급대가의 1.3%, 연 1,000만원 한도입니다. 법률 제22149호(2026-12-22 공포, 2027-01-01 시행)로 2027-12-31까지 1년 연장되었고, 2028년부터는 1.0%·연 500만원이 적용됩니다. 직전 연도 공급가액 10억원 초과 개인·법인은 대상이 아니고, 공제 전 납부세액을 넘는 부분은 환급되지 않습니다. 전자세금계산서 발급세액공제는 건당 200원·연 100만원 한도이며 직전 공급가액 3억원 미만 개인사업자만 받습니다. 영수증 발급 대상 간이과세자는 전자세금계산서 공제에서 제외됩니다.</div>
+    </details>
+    <details>
+      <summary>의제매입세액 공제는 무엇인가요?</summary>
+      <div class="a">음식점업·제조업 등 부가가치세 면세농산물을 매입해 과세 사업에 쓰는 경우 일정률을 매입세액으로 인정해 주는 제도입니다(부가가치세법 §42). 음식점업 개인은 과세표준 2억원 이하 9/109, 2억원 초과 8/108(법인 6/106), 제조업 4/104, 그 밖의 사업자 2/102이고, 공제한도율은 음식점 개인 75%/70%/60%, 그 밖 65%/55%, 법인 50%입니다. 음식점 우대(9/109)는 법률 제22149호로 2028-12-31까지 연장되었습니다. 계산기 4단계 의제매입 대상 매입가액에 입력하면 MIN(매입가액, 과세표준×한도율)×공제율로 계산합니다.</div>
+    </details>
+    <details>
+      <summary>어떤 매입세액은 공제되지 않나요?</summary>
+      <div class="a">부가가치세법 §39에 따라 접대비·교제비, 비영업용 소형승용차(운수업 등 사업용 제외), 개인적 지출·가족 경비, 면세사업용 매입, 토지·부동산 관련 매입, 사업자등록 전 매입·미수령 세금계산서 등은 매입세액을 공제하지 않습니다. 계산기 3단계의 불공제 입력칸에 넣으면 즉시 별도로 분리해 신고서에서 빼고, ③ 카드에서 불공제 매입세액과 비율을 보여 줍니다. 과세·면세 공통매입은 과세·영세율 공급가액 비중으로 안분합니다(§40).</div>
+    </details>
+    <details>
+      <summary>2027년 부가가치세·종합소득세 신고 일정은 어떻게 되나요?</summary>
+      <div class="a">2026년 2기 부가가치세 확정신고는 일반과세자 2026년 7~12월, 간이과세자 2026년 1~12월분을 2027-01-25(월)까지 신고·납부합니다. 이어 2027년 1기 예정신고·예정고지(04-26(월)), 2026년 종합소득세 확정신고(05-31(월)), 간이↔일반 과세유형 전환(07-01), 2027년 1기 확정신고(07-26(월)), 2기 예정신고(10-25(월)), 2028-01-25(화) 2027년 2기 확정신고, 2028-05-31(수) 2027년 종합소득세 신고 순입니다. 정확한 일정은 홈택스 안내를 확인하세요.</div>
+    </details>
+  </section>
+
+  <!-- sources -->
+  <section class="sec">
+    <details class="acc">
+      <summary><h2>이 페이지가 숫자를 확인한 방법 · 법령 출처</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">2026-12-22 확인 시점의 부가가치세법·시행령, 국세기본법, 국세청 안내와 법률 제22149호(2026-12-22 공포, 2027-01-01 시행)를 공개 자료에서 확인해 옮겼습니다. 계산식·반올림 순서는 같은 날 제작한 부가가치세 신고 키트의 독립 Python 모델과 260개 시나리오·61,360개 값을 대조해 원 단위 일치(0 failed)를 확인했습니다.</p>
+        <ul class="src">
+          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 부가가치세법 (시행 2027-01-01, 법률 제22149호, 2026-12-22 공포) — §46 카드 세액공제 연장·§42 의제매입 연장</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=011100&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 부가가치세법 시행령 §111 (간이과세자 업종별 부가가치율, 시행 2026-04-01, 대통령령 제36133호)</a></li>
+          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 부가가치세법 §61 (간이과세 적용기준) · 시행령 §109 (직전 연도 공급대가 1억 400만원)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=006900&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 부가가치세법 §69 (간이과세자 납부의무 면제 — 공급대가 4,800만원 미만)</a></li>
+          <li><a href="https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1027281397" target="_blank" rel="noopener">국가법령정보센터 — 부가가치세법 §46 (신용카드 등의 사용에 따른 세액공제 — 1.3%·연 1,000만원, 2027-12-31 연장)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&amp;joNo=006300000&amp;lsId=001571&amp;mode=2&amp;print=print" target="_blank" rel="noopener">국가법령정보센터 — 부가가치세법 §63 (간이과세자의 과세표준과 세액 — 공급대가×부가가치율×10%, 매입 0.5% 공제)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=004700&amp;lsClsCd=L&amp;lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">국가법령정보센터 — 부가가치세법 §47 (전자세금계산서 발급세액공제 — 건당 200원·연 100만원), 시행령 §89</a></li>
+          <li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029489703" target="_blank" rel="noopener">국가법령정보센터 — 부가가치세법 §48·§49 (예정신고·확정신고와 납부 — 예정고지 50%)</a></li>
+          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 부가가치세법 §39 (매입세액의 불공제 — 접대비·비영업용 소형승용차·개인적 지출 등)</a></li>
+          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 부가가치세법 §42 (면세농산물 등 의제매입세액 공제), 시행령 §84</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032164307" target="_blank" rel="noopener">국가법령정보센터 — 국세기본법 §47의2~§47의4 (무신고 20%·과소신고 10%·납부지연 0.022%/일)</a></li>
+          <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7694&amp;mi=2272" target="_blank" rel="noopener">국세청 — 부가가치세 개요 — 과세기간·신고납부기간·예정고지 (개인 일반 50%, 50만원 미만 생략)</a></li>
+          <li><a href="https://www.taxnet.co.kr/upload-file-domain/20267/2026%EB%85%84_1%EA%B8%B0_%ED%99%95%EC%A0%95_%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8_%EC%8B%A0%EA%B3%A0%EC%95%88%EB%82%B4_%EB%A7%A4%EB%89%B4%EC%96%BC_9df3ade0.pdf" target="_blank" rel="noopener">국세청 — 2026년 제1기 확정 부가가치세 신고안내 매뉴얼 — 간이과세자 계산·업종별 부가가치율 표</a></li>
+          <li><a href="https://mofe.go.kr/com/cmm/fms/FileDown.do?atchFileId=ATCH_000000000033279&amp;fileSn=1" target="_blank" rel="noopener">재정경제부 — 2026년 세제개편 국회 본회의 의결 보도자료 (2026-12-03) — 카드 매출 세액공제 1.3%·1,000만원 2027년 연장</a></li>
+          <li><a href="https://www.sejungilbo.com/news/articleView.html?idxno=61417" target="_blank" rel="noopener">세정일보 — [2026 본회의 통과-부가세법] 음식점 의제매입·신용카드 세액공제 특례 연장 (2026-12-02)</a></li>
+          <li><a href="https://nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1350285" target="_blank" rel="noopener">국세청 — 간이과세 적용 합리화 보도자료 (2026-04-15) — 간이과세 기준 1억 400만원·세부담 1.5~4%</a></li>
+          <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/716/3-3-3-12/parsed/content.view.html?v=20261127" target="_blank" rel="noopener">법제처 easylaw — 간이과세자 — 부가가치율·납부세액 계산식·간이과세 적용기간 안내</a></li>
+          <li><a href="https://www.taxnet.co.kr/contents/practicecommentary/practicecommentary-detail?id=12408&amp;practiceCode=PG0020" target="_blank" rel="noopener">택스넷 — 부가가치세 자주 찾는 문답사례 (2026-07-08) — 카드 세액공제·의제매입세액·간이 계산</a></li>
+          <li><a href="https://www.taxnet.co.kr/upload-file-domain/20265/4c14e54f-88f0-47ef-acbc-ec8dbe383b25.pdf" target="_blank" rel="noopener">국세청 — 2026 세금절약 가이드 I 중소사업자·근로자·영세납세자를 위한 (2026-05) — 의제매입세액 공제한도</a></li>
+          <li><a href="https://cpadohyun.com/columns/simplified-vat-threshold.html" target="_blank" rel="noopener">공도현 회계사 — 간이과세자 기준 1억 400만원·4,800만원 정리 (2026-12-07) · 2027년 카드매출 세액공제 1.3% 유지</a></li>
+        </ul>
+        <p class="note" style="margin:10px 0 0">계산 결과는 참고용 추정치이며 세무·법률 자문이 아닙니다. 실제 납부세액·가산세·과세유형·환급 여부는 홈택스 신고 결과와 세무대리인의 확인을 따릅니다. 카드발행세액공제·의제매입세액 우대는 법률 제22149호로 연장된 기준(2027-12-31 / 2028-12-31까지)을 반영했습니다.</p>
+      </div>
+    </details>
+  </section>
+
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid bk-rel-grid--four">
+    <a class="bk-rel-card" href="/year-end-tax-calculator/">
+      <span class="bk-rel-tag">연말정산</span>
+      <b>연말정산 환급금 계산기</b>
+      <span class="bk-rel-sub">2026년 귀속 예상 환급액·추가 납부와 공제 한도 진단</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/health-insurance-calculator/">
+      <span class="bk-rel-tag">퇴직·건강보험</span>
+      <b>2027 건강보험료 비교 계산기</b>
+      <span class="bk-rel-sub">피부양자 탈락 판정·지역가입자·임의계속가입 36개월 손익</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/net-pay-calculator/">
+      <span class="bk-rel-tag">급여 비교</span>
+      <b>4대보험 vs 3.3% 실수령액</b>
+      <span class="bk-rel-sub">같은 월급, 4대보험과 3.3% 한 달 차이와 유리한 조건</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/jeonse-wolse-calculator/">
+      <span class="bk-rel-tag">전월세 비교</span>
+      <b>전세 vs 월세 손익 비교 계산기</b>
+      <span class="bk-rel-sub">전세대출·월세 세액공제·청년월세·반전세 전환율·전세가율</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+  <footer>
+    <div class="fl">
+      <a href="/">bykosh 허브</a>
+      <a href="/year-end-tax-calculator/">연말정산 계산기</a>
+      <a href="/health-insurance-calculator/">건강보험료 계산기</a>
+      <a href="/net-pay-calculator/">4대보험 실수령액 계산기</a>
+      <a href="/jeonse-wolse-calculator/">전세 vs 월세 계산기</a>
+      <a href="/welfare-calculator/">복지 보조금 검증 계산기</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p>부가가치세 계산기 · 기준 확인일 2026-12-22 · 최종 업데이트 2026-12-22</p>
+    <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 이 페이지는 제휴·상품 판매 링크를 싣지 않으며, 계산 결과는 참고용 추정치입니다. 실제 납부세액·가산세·환급은 홈택스 신고 결과와 세무대리인의 확인을 따릅니다.</p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "부가가치세 계산기 — 일반·간이과세 예상 납부세액·유불리 비교",
+      "url": "https://bykosh.com/vat-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "description": "매출·매입 공급대가와 과세유형(일반과세자·간이과세자·면세겸영)을 입력해 2026년 2기 부가가치세 확정신고 예상 납부세액을 계산하고, 간이 vs 일반 유불리·손익분기 매입률·종합소득세 연계 실질 순수익·불공제 매입 분리·2027년 신고 일정을 확인합니다.",
+      "featureList": [
+        "일반과세자 예상 납부세액 (매출세액 − 공제매입세액 − 의제매입세액 − 전자세금계산서 − 카드발행세액공제 − 예정고지)",
+        "간이과세자 예상 납부세액 (과세 공급대가×업종별 부가가치율(15~40%)×10% − 매입 0.5% − 전자세금계산서 − 카드발행세액공제 1.3%, 4,800만원 미만 납부의무 면제 자동 판정)",
+        "면세겸영 공통매입세액 안분 (과세·영세율 공급가액 비중)",
+        "간이 vs 일반 유불리 비교 — 부가가치세 차액, 종합소득세 연계 실질 순수익, 손익분기 매입률, 70%·80%·90%·100% 매입률 시나리오",
+        "불공제 매입 자동 분리 경고 (접대비·비영업용 소형승용차·개인 경비)",
+        "과세유형 자동 판정 — 간이과세 기준 1억 400만원, 납부의무 면제 4,800만원, 영수증 발급 기준, 카드발행세액공제 대상",
+        "2027년 부가가치세·종합소득세 신고 일정표와 가산세 참고",
+        "FAQ 8문항·2026~2027 기준표·매입세액 공제 체크리스트·법령 출처"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "부가가치세는 어떻게 계산하나요? (일반과세자·간이과세자)",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반과세자는 매출세액에서 공제 매입세액·의제매입세액·전자세금계산서 발급세액공제·카드발행세액공제를 빼고 예정고지·기납부세액을 차감합니다. 매출세액은 과세 매출 공급대가를 1.1로 나눈 공급가액의 10%이고, 공급가액 = ROUND(공급대가÷1.1), 매출세액 = 공급대가 − 공급가액으로 계산합니다. 간이과세자는 과세 매출 공급대가 × 업종별 부가가치율 × 10%에서 매입세액 공제(공급대가×0.5%)·전자세금계산서·카드발행세액공제를 빼고, 공급대가 4,800만원 미만이면 납부의무가 면제됩니다(신고는 해야 함). 이 계산기 ① 카드에서 두 신고서를 함께 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세 기준 1억 400만원과 납부의무 면제 4,800만원은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "간이과세 대상은 직전 연도(2025년) 공급대가 합계액이 1억 400만원 미만인 개인사업자입니다(부동산임대업·과세유흥장소는 4,800만원 미만). 해당 과세기간 공급대가가 4,800만원 미만이면 간이과세자 납부의무가 면제되지만 신고는 해야 하고, 직전 연도 공급대가 4,800만원 미만이면 영수증 발급 대상이 됩니다. 2026년 공급대가가 1억 400만원 이상이면 2027-07-01 일반과세로 전환됩니다. 이 계산기 ③ 카드에서 자동 판정을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "업종별 부가가치율은 어떻게 정해지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "부가가치세법 시행령 §111②에 따라 소매업·음식점업 15%, 제조업·농림어업 20%, 숙박업 25%, 건설업·운수창고업·정보통신업 30%, 금융보험·전문과학기술·사업지원·부동산 40%, 그 밖의 서비스업 30%입니다. IT·프리랜서는 정보통신업 또는 그 밖의 서비스업(30%)으로 봅니다. 간이과세자의 간이 실효세율은 부가가치율×10%로 1.5~4% 수준입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "간이과세자와 일반과세자 중 어느 쪽이 유리한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "같은 매출·매입이라면 보통 매입률이 낮을수록 간이과세, 높을수록 일반과세가 유리합니다. 이 계산기는 부가가치세 차액(일반 − 간이)과 종합소득세(기본공제 150만원 가정, 지방소득세 포함)까지 합친 실질 순수익 차이를 함께 보여 주고, 손익분기 매입률 = (1/11 − 부가가치율×10%) ÷ (1/11 − 0.5%)과 70%·80%·90%·100% 매입률 시나리오를 표시합니다. 소매·음식점업(15%)의 손익분기 매입률은 88.4%입니다. 실제 유불리는 경비율·다른 소득·공제·의제매입·매입세액 공제 가능 여부에 따라 달라집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "카드발행세액공제와 전자세금계산서 발급세액공제는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "카드·현금영수증 발행세액공제는 카드·현금영수증 매출 공급대가의 1.3%, 연 1,000만원 한도입니다. 법률 제22149호(2026-12-22 공포, 2027-01-01 시행)로 2027-12-31까지 1년 연장되었고, 2028년부터는 1.0%·연 500만원이 적용됩니다. 직전 연도 공급가액 10억원 초과 개인·법인은 대상이 아니고, 공제 전 납부세액을 넘는 부분은 환급되지 않습니다. 전자세금계산서 발급세액공제는 건당 200원·연 100만원 한도이며 직전 공급가액 3억원 미만 개인사업자만 받습니다. 영수증 발급 대상 간이과세자는 전자세금계산서 공제에서 제외됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "의제매입세액 공제는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "음식점업·제조업 등 부가가치세 면세농산물을 매입해 과세 사업에 쓰는 경우 일정률을 매입세액으로 인정해 주는 제도입니다(부가가치세법 §42). 음식점업 개인은 과세표준 2억원 이하 9/109, 2억원 초과 8/108(법인 6/106), 제조업 4/104, 그 밖의 사업자 2/102이고, 공제한도율은 음식점 개인 75%/70%/60%, 그 밖 65%/55%, 법인 50%입니다. 음식점 우대(9/109)는 법률 제22149호로 2028-12-31까지 연장되었습니다. 계산기 4단계 의제매입 대상 매입가액에 입력하면 MIN(매입가액, 과세표준×한도율)×공제율로 계산합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 매입세액은 공제되지 않나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "부가가치세법 §39에 따라 접대비·교제비, 비영업용 소형승용차(운수업 등 사업용 제외), 개인적 지출·가족 경비, 면세사업용 매입, 토지·부동산 관련 매입, 사업자등록 전 매입·미수령 세금계산서 등은 매입세액을 공제하지 않습니다. 계산기 3단계의 불공제 입력칸에 넣으면 즉시 별도로 분리해 신고서에서 빼고, ③ 카드에서 불공제 매입세액과 비율을 보여 줍니다. 과세·면세 공통매입은 과세·영세율 공급가액 비중으로 안분합니다(§40)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 부가가치세·종합소득세 신고 일정은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 2기 부가가치세 확정신고는 일반과세자 2026년 7~12월, 간이과세자 2026년 1~12월분을 2027-01-25(월)까지 신고·납부합니다. 이어 2027년 1기 예정신고·예정고지(04-26(월)), 2026년 종합소득세 확정신고(05-31(월)), 간이↔일반 과세유형 전환(07-01), 2027년 1기 확정신고(07-26(월)), 2기 예정신고(10-25(월)), 2028-01-25(화) 2027년 2기 확정신고, 2028-05-31(수) 2027년 종합소득세 신고 순입니다. 정확한 일정은 홈택스 안내를 확인하세요."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "bykosh",
+          "item": "https://bykosh.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "생활도구",
+          "item": "https://bykosh.com/#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "부가가치세 계산기",
+          "item": "https://bykosh.com/vat-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   부가가치세(2026년 2기 확정신고 · 2027-01-25) — 계산 엔진
+   - bykosh.com 부가가치세 신고 키트(vat-tax-kit/_src/verify.py 의 독립 Python 모델)를
+     수식·반올림 순서 그대로 옮긴 순수 함수. DOM을 건드리지 않습니다.
+   - Excel ROUND(x,0) = 0.5는 0에서 먼 쪽(Math.floor(x+0.5)) 규칙.
+   - 결과는 키트 시트 셀 주소와 같은 키("01:D19", "03:C14", "04:E27" 등)의 평면 객체.
+   - 웹 전용 확장: 'web:100' — 매입률 100% 시나리오 한 줄(키트 04 시트 10~90% 9구간과 같은 식).
+   - 외부 전송·저장 없음.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+
+  /* 07_기준표_출처 — 2026-12-22 확인 (법률 제22149호 2026-12-22 공포, 2027-01-01 시행 반영) */
+  var CONST = {
+    vat_rate: 0.10,
+    sim_threshold: 104000000,
+    sim_exempt: 48000000,
+    receipt_threshold: 48000000,
+    sim_realestate_threshold: 48000000,
+    card_rate: 0.013,
+    card_cap: 10000000,
+    card_rate_base: 0.010,
+    card_cap_base: 5000000,
+    card_prev_cap: 1000000000,
+    simplified_purchase_rate: 0.005,
+    card_simple_collect_rate: 0.005,
+    e_tax_unit: 200,
+    e_tax_cap: 1000000,
+    e_tax_prev_cap: 300000000,
+    interim_notice_rate: 0.50,
+    interim_notice_min: 500000,
+    interim_corp_supply_cap: 150000000,
+    deemed_food_2eok: 0.08256880733945,
+    deemed_food: 0.074074074074074,
+    deemed_food_corp: 0.056603773584906,
+    deemed_manu: 0.038461538461538,
+    deemed_other: 0.019607843137255,
+    deemed_lim_food_1: 0.75,
+    deemed_lim_food_2: 0.70,
+    deemed_lim_food_3: 0.60,
+    deemed_lim_other_2eok: 0.65,
+    deemed_lim_other_over: 0.55,
+    deemed_lim_corp: 0.50,
+    pen_no_report: 0.20,
+    pen_no_report_fraud: 0.40,
+    pen_under_report: 0.10,
+    pen_daily: 0.00022,
+    pen_invoice_none: 0.02,
+    pen_invoice_late: 0.01,
+    pen_etax_none: 0.005,
+    pen_unregistered: 0.01
+  };
+
+  var IND_RATE = {
+    '소매업·음식점업': 0.15,
+    '제조업·농림어업': 0.20,
+    '숙박업': 0.25,
+    '건설업·운수창고업·정보통신업': 0.30,
+    '금융보험·전문과학기술·사업지원·부동산': 0.40,
+    '그 밖의 서비스업': 0.30
+  };
+
+  /* 종합소득세율표 — [하한, 세율, 누진공제, 라벨] */
+  var TAX_BRACKETS = [
+    [0, 0.06, 0, '1,400만원 이하'],
+    [14000000, 0.15, 1260000, '1,400만원 초과 ~ 5,000만원 이하'],
+    [50000000, 0.24, 5760000, '5,000만원 초과 ~ 8,800만원 이하'],
+    [88000000, 0.35, 15440000, '8,800만원 초과 ~ 1.5억원 이하'],
+    [150000000, 0.38, 19940000, '1.5억원 초과 ~ 3억원 이하'],
+    [300000000, 0.40, 25940000, '3억원 초과 ~ 5억원 이하'],
+    [500000000, 0.42, 35940000, '5억원 초과 ~ 10억원 이하'],
+    [1000000000, 0.45, 65940000, '10억원 초과']
+  ];
+
+  var SCEN_B = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9];
+
+  function rnd(x) { return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); }
+
+  function tax_rate_ded(base) {
+    var rate = TAX_BRACKETS[0][1], ded = TAX_BRACKETS[0][2];
+    for (var i = 0; i < TAX_BRACKETS.length; i++) {
+      if (base >= TAX_BRACKETS[i][0]) { rate = TAX_BRACKETS[i][1]; ded = TAX_BRACKETS[i][2]; }
+      else break;
+    }
+    return [rate, ded];
+  }
+
+  function income_tax(base) {
+    if (base <= 0) return 0;
+    var td = tax_rate_ded(base);
+    return rnd(base * td[0] - td[1]);
+  }
+
+  function eb(x) { return (x === null || x === undefined) ? '' : x; }
+  function isNone(x) { return x === null || x === undefined; }
+
+  function compute(P) {
+    P = P || {};
+    var C = CONST;
+    var O = {};
+    var biz = eb(P.biz_type);
+    var vat = eb(P.vat_type);
+    var ind = eb(P.industry);
+    var per = eb(P.period);
+    var prev = isNone(P.prev_supply) ? null : P.prev_supply;
+    var prepaid = isNone(P.prepaid) ? null : P.prepaid;
+    var consumer = eb(P.consumer_yn);
+    var sales = P.sales || [];
+    var buys = P.buys || [];
+    var dp = isNone(P.deemed_purchase) ? null : P.deemed_purchase;
+    var etax = isNone(P.etax_cnt) ? null : P.etax_cnt;
+    var under = isNone(P.under_report) ? null : P.under_report;
+    var days = isNone(P.late_days) ? null : P.late_days;
+    var basic = isNone(P.basic_ded) ? null : P.basic_ded;
+
+    /* ── 02 매출 ── */
+    var rows = [];
+    for (var i = 0; i < 16; i++) {
+      var typ, kind, amt;
+      if (i < sales.length && sales[i]) {
+        typ = sales[i][1]; kind = sales[i][2]; amt = sales[i][3];
+      } else {
+        typ = null; kind = null; amt = null;
+      }
+      if (isNone(amt) || amt === '') continue;
+      var g, h;
+      if (kind === '과세') { g = rnd(amt / 1.1); h = amt - g; }
+      else { g = amt; h = 0; }
+      rows.push([typ, kind, amt, g, h]);
+    }
+    function sumRows(fn) { var s = 0; for (var k = 0; k < rows.length; k++) if (fn(rows[k])) s += rows[k][fn.idx]; return s; }
+    var D28 = 0, D29 = 0, D30 = 0, D31 = 0, D32 = 0, D33 = 0, D34 = 0, D35 = 0, D37 = 0, D38 = 0;
+    for (var ri = 0; ri < rows.length; ri++) {
+      var tr = rows[ri];
+      if (tr[1] === '과세') {
+        D28 += tr[3]; D29 += tr[2]; D30 += tr[4];
+        if (tr[0] === '세금계산서') { D34 += tr[3]; D38 += tr[2]; }
+        if (tr[0] === '신용카드' || tr[0] === '현금영수증') { D35 += tr[3]; D37 += tr[2]; }
+      } else if (tr[1] === '영세율') { D31 += tr[3]; }
+      else if (tr[1] === '면세') { D32 += tr[2]; }
+      D33 += tr[2];
+    }
+    var D36 = Math.max(0, D28 - D34 - D35);
+    var denom = D28 + D31 + D32;
+    var D39 = denom ? (D28 + D31) / denom : 0.0;
+
+    /* ── 02 매입 ── */
+    var brows = [];
+    for (var bi = 0; bi < 16; bi++) {
+      var proof, use, bamt;
+      if (bi < buys.length && buys[bi]) {
+        proof = buys[bi][1]; use = buys[bi][2]; bamt = buys[bi][3];
+      } else {
+        proof = null; use = null; bamt = null;
+      }
+      if (isNone(bamt) || bamt === '') continue;
+      var bg, bh;
+      if (proof === '면세(계산서)') { bg = bamt; bh = 0; }
+      else { bg = rnd(bamt / 1.1); bh = bamt - bg; }
+      var judge;
+      if (!use) judge = '용도 선택';
+      else if (use === '사업용 매입(일반)') {
+        if (proof === '면세(계산서)') judge = '공제세액 없음(면세)';
+        else if (proof === '세금계산서' || proof === '신용카드' || proof === '현금영수증') judge = '공제';
+        else judge = '확인 필요';
+      } else if (use === '과세·면세 공통매입') judge = '안분 공제';
+      else judge = '불공제 — ' + String(use);
+      var jj;
+      if (judge === '공제') jj = bh;
+      else if (judge === '안분 공제') jj = rnd(bh * D39);
+      else jj = 0;
+      var kk = bh - jj;
+      brows.push([proof, use, bamt, bg, bh, judge, jj, kk]);
+    }
+    var D64 = 0, D65 = 0, D66 = 0, D67 = 0, D69 = 0, D71 = 0, D72 = 0;
+    for (var bj = 0; bj < brows.length; bj++) {
+      var br = brows[bj];
+      D64 += br[6]; D65 += br[7]; D66 += br[4];
+      if (br[1] === '과세·면세 공통매입') { D67 += br[4]; D69 += br[6]; }
+      if (br[1] === '사업용 매입(일반)' || br[1] === '과세·면세 공통매입') D71 += br[2];
+      if (br[0] === '면세(계산서)') D71 -= br[2];
+      if (br[0] === '세금계산서' && br[1] === '사업용 매입(일반)') D72 += br[2];
+    }
+    var D70 = D67 - D69;
+    var D73 = (D64 + D65) ? D65 / (D64 + D65) : 0.0;
+
+    /* ── 01 파생 ── */
+    var sim;
+    if (biz === '') sim = '입력 대기';
+    else if (biz === '법인사업자') sim = '법인 — 간이 불가';
+    else if (prev === null) sim = '입력 대기';
+    else if (prev < C.sim_threshold) sim = '간이 대상 (직전 1억 400만 미만)';
+    else sim = '일반과세 대상 (1억 400만 이상)';
+
+    var exempt;
+    if (D33 === 0) exempt = '입력 대기';
+    else if (vat === '') exempt = '입력 대기';
+    else if (vat.indexOf('간이') >= 0) exempt = (D33 < C.sim_exempt ? '납부의무 면제 (4,800만 미만)' : '과세 대상 (4,800만 이상)');
+    else exempt = '해당 없음 — 일반과세자';
+
+    var rate = ind ? (IND_RATE[ind] || 0.0) : 0.0;
+    var eff = rate * C.vat_rate;
+
+    var card_el;
+    if (biz === '') card_el = '입력 대기';
+    else if (biz === '법인사업자') card_el = '대상 아님 — 법인';
+    else if (consumer === '') card_el = '입력 대기';
+    else if (consumer === '아니오') card_el = '대상 아님 — 업종';
+    else if (prev === null) card_el = '입력 대기';
+    else if (prev > C.card_prev_cap) card_el = '대상 아님 — 10억 초과';
+    else card_el = '대상';
+
+    var warn;
+    if (vat === '') warn = '입력 대기';
+    else if (vat.indexOf('간이') >= 0) {
+      if (sim.indexOf('간이 대상') >= 0) warn = 'OK — 간이과세 기준 충족';
+      else if (sim.indexOf('법인') >= 0) warn = '⚠ 법인은 간이과세 불가 — 일반과세로 계산';
+      else warn = '⚠ 직전연도 1억 400만 이상 — 일반과세 전환 대상';
+    } else {
+      if (sim.indexOf('일반과세 대상') >= 0) warn = 'OK — 일반과세 기준 충족';
+      else warn = '⚠ 직전연도 1억 400만 미만 — 간이과세 가능(2027.7 전환)';
+    }
+
+    O['01:D19'] = sim; O['01:D20'] = exempt; O['01:D21'] = rate;
+    O['01:D22'] = eff; O['01:D23'] = card_el; O['01:D24'] = warn;
+
+    O['02:D28'] = D28; O['02:D29'] = D29; O['02:D30'] = D30; O['02:D31'] = D31;
+    O['02:D32'] = D32; O['02:D33'] = D33; O['02:D34'] = D34; O['02:D35'] = D35;
+    O['02:D36'] = D36; O['02:D37'] = D37; O['02:D38'] = D38; O['02:D39'] = D39;
+    O['02:D64'] = D64; O['02:D65'] = D65; O['02:D66'] = D66; O['02:D67'] = D67;
+    O['02:D69'] = D69; O['02:D70'] = D70; O['02:D71'] = D71; O['02:D72'] = D72;
+    O['02:D73'] = D73;
+
+    /* ── 03 계산서 ── */
+    var form = (vat === '일반과세자' || vat === '면세겸영') ? '일반과세자 신고서' : '간이과세자 신고서';
+    var C9 = form;
+    var C21 = D34, C22 = D35, C23 = D36, C24 = D28;
+    var C25 = D31, C26 = D30, C27 = D64, C28 = D65;
+    var C32 = dp;
+    var drate, dlim;
+    if (ind === '') { drate = ''; dlim = ''; }
+    else if (ind === '소매업·음식점업') {
+      if (biz === '법인사업자') drate = C.deemed_food_corp;
+      else if (C24 <= 200000000) drate = C.deemed_food_2eok;
+      else drate = C.deemed_food;
+      if (biz === '법인사업자') dlim = C.deemed_lim_corp;
+      else if (C24 <= 100000000) dlim = C.deemed_lim_food_1;
+      else if (C24 <= 200000000) dlim = C.deemed_lim_food_2;
+      else dlim = C.deemed_lim_food_3;
+    } else {
+      drate = (ind === '제조업·농림어업') ? C.deemed_manu : C.deemed_other;
+      if (biz === '법인사업자') dlim = C.deemed_lim_corp;
+      else if (C24 <= 200000000) dlim = C.deemed_lim_other_2eok;
+      else dlim = C.deemed_lim_other_over;
+    }
+    var C33 = drate;
+    var C34 = dlim;
+    var C35 = (C34 === '') ? 0 : rnd(C24 * C34);
+    var C36;
+    if (C9 !== '일반과세자 신고서') C36 = 0;
+    else if (C32 === null) C36 = 0;
+    else C36 = rnd(Math.min(C32, C35) * C33);
+
+    var C40 = etax;
+    var C41;
+    if (etax === null) C41 = 0;
+    else if (biz === '개인사업자' && prev !== null && prev < C.e_tax_prev_cap &&
+             ((vat.indexOf('간이') < 0) || prev >= C.receipt_threshold)) {
+      C41 = Math.min(etax * C.e_tax_unit, C.e_tax_cap);
+    } else C41 = 0;
+    var C42 = Math.max(0, C26 - C27 - C36 - C41);
+    var C43 = (card_el === '대상') ? Math.min(rnd(D37 * C.card_rate), C.card_cap) : 0;
+    var C44 = Math.min(C43, C42);
+    var C45 = C26 - C27 - C36 - C41 - C44;
+    var C46 = (prepaid !== null) ? prepaid : 0;
+    var C47 = C45 - C46;
+    var C48 = D33 ? C47 / D33 : 0.0;
+
+    var C52 = D29, C53 = D31, C54 = D32;
+    var C55 = C52 + C53;
+    var C56 = rate;
+    var C57 = rnd(C52 * C56 * C.vat_rate);
+    var C58 = rnd(D71 * C.simplified_purchase_rate);
+    var C59 = C41;
+    var C60 = (card_el === '대상') ? Math.min(rnd(D37 * C.card_rate), C.card_cap) : 0;
+    var C61 = Math.max(0, C57 - C58 - C59);
+    var C62 = Math.min(C60, C61);
+    var C63 = Math.max(0, C57 - C58 - C59 - C62);
+    var C64 = (D33 === 0) ? '입력 대기' : (C55 < C.sim_exempt ? '면제' : '과세');
+    var C65 = (C64 === '면제') ? 0 : C63;
+    var C66 = C46;
+    var C67 = Math.max(0, C65 - C66);
+    var C68 = D33 ? C67 / D33 : 0.0;
+
+    var C14 = (C9 === '일반과세자 신고서') ? C47 : C67;
+    var C15 = (C9 === '일반과세자 신고서') ? C24 : C55;
+    var C16 = (C9 === '일반과세자 신고서') ? (C27 + C36 + C41 + C44) : (C58 + C59 + C62);
+    var C17 = (C9 === '일반과세자 신고서') ? C48 : C68;
+
+    O['03:C9'] = C9; O['03:C11'] = rate; O['03:C14'] = C14; O['03:C15'] = C15;
+    O['03:C16'] = C16; O['03:C17'] = C17;
+    O['03:C21'] = C21; O['03:C22'] = C22; O['03:C23'] = C23; O['03:C24'] = C24;
+    O['03:C25'] = C25; O['03:C26'] = C26; O['03:C27'] = C27; O['03:C28'] = C28;
+    O['03:C32'] = (C32 !== null) ? C32 : '';
+    O['03:C33'] = C33; O['03:C34'] = C34; O['03:C35'] = C35; O['03:C36'] = C36;
+    O['03:C40'] = (etax !== null) ? etax : '';
+    O['03:C41'] = C41; O['03:C42'] = C42; O['03:C43'] = C43; O['03:C44'] = C44;
+    O['03:C45'] = C45; O['03:C46'] = C46; O['03:C47'] = C47; O['03:C48'] = C48;
+
+    O['03:C52'] = C52; O['03:C53'] = C53; O['03:C54'] = C54; O['03:C55'] = C55;
+    O['03:C56'] = C56; O['03:C57'] = C57; O['03:C58'] = C58; O['03:C59'] = C59;
+    O['03:C60'] = C60; O['03:C61'] = C61; O['03:C62'] = C62; O['03:C63'] = C63;
+    O['03:C64'] = C64; O['03:C65'] = C65; O['03:C66'] = C66; O['03:C67'] = C67;
+    O['03:C68'] = C68;
+    O['03:C72'] = D67; O['03:C73'] = D39; O['03:C74'] = D69; O['03:C75'] = D70;
+    O['03:C76'] = D32;
+
+    var pen_base = (C9 === '일반과세자 신고서') ? Math.max(0, C45) : C65;
+    var E81 = rnd(pen_base * C.pen_no_report);
+    var E82 = rnd(pen_base * C.pen_no_report_fraud);
+    var E83 = (under === null) ? 0 : rnd(under * C.pen_under_report);
+    var E84 = (days === null) ? 0 : rnd(pen_base * days * C.pen_daily);
+    var E85 = rnd(D28 * C.pen_invoice_none);
+    var E86 = rnd(D28 * C.pen_invoice_late);
+    var E87 = rnd(D28 * C.pen_etax_none);
+    var E88 = rnd(D28 * C.pen_unregistered);
+    O['03:C81'] = pen_base; O['03:E81'] = E81; O['03:E82'] = E82; O['03:E83'] = E83;
+    O['03:E84'] = E84; O['03:E85'] = E85; O['03:E86'] = E86; O['03:E87'] = E87; O['03:E88'] = E88;
+
+    /* ── 04 유불리 비교 ── */
+    var S = D29;
+    var Ssup = D28;
+    var Pv = D71;
+    var pr = S ? Pv / S : 0.0;
+    var card_gross = D37;
+    var card_credit = (card_el === '대상') ? Math.min(rnd(card_gross * C.card_rate), C.card_cap) : 0;
+    var v = rate;
+    var gen_out_lin = rnd(S / 11);
+    var sim_out_lin = rnd(S * v * C.vat_rate);
+    var ded = (basic !== null) ? basic : 0;
+
+    var gen_out = D30, sim_out = rnd(S * v * C.vat_rate);
+    var gen_in = D64, sim_in = rnd(Pv * C.simplified_purchase_rate);
+    var gen_before = Math.max(0, gen_out - gen_in), sim_before = Math.max(0, sim_out - sim_in);
+    var gen_card = Math.min(card_credit, gen_before), sim_card = Math.min(card_credit, sim_before);
+    var gen_vat = Math.max(0, gen_before - gen_card), sim_vat = Math.max(0, sim_before - sim_card);
+    var E27 = gen_vat - sim_vat;
+
+    var gen_income = rnd(Ssup - rnd(Pv / 1.1));
+    var sim_income = rnd(S - Pv - sim_vat);
+    var gen_tb = Math.max(0, gen_income - ded), sim_tb = Math.max(0, sim_income - ded);
+    var gen_tax = income_tax(gen_tb), sim_tax = income_tax(sim_tb);
+    var gen_tax_all = rnd(gen_tax * 1.1), sim_tax_all = rnd(sim_tax * 1.1);
+    var gen_net = S - Pv - gen_vat - gen_tax_all;
+    var sim_net = S - Pv - sim_vat - sim_tax_all;
+    var E37 = sim_net - gen_net;
+
+    var bep = (v === 0) ? '' : (1 / 11 - v * C.vat_rate) / (1 / 11 - C.simplified_purchase_rate);
+    var bep_verdict;
+    if (S === 0) bep_verdict = '입력 대기';
+    else if (biz === '법인사업자') bep_verdict = '법인 — 간이과세 불가 (참고용 비교)';
+    else if (pr < bep) bep_verdict = '간이과세 유리 — 현재 매입률이 손익분기 미만';
+    else bep_verdict = '일반과세 유리 — 현재 매입률이 손익분기 이상';
+
+    O['04:C8'] = S; O['04:C9'] = Ssup; O['04:C10'] = Pv; O['04:C11'] = pr;
+    O['04:C12'] = card_gross; O['04:C13'] = card_credit; O['04:C14'] = v;
+    O['04:C15'] = gen_out_lin; O['04:C16'] = sim_out_lin; O['04:C17'] = ded;
+    O['04:C18'] = (biz !== '' ? biz : 0); O['04:C19'] = D32;
+    O['04:C23'] = gen_out; O['04:D23'] = sim_out;
+    O['04:C24'] = gen_in; O['04:D24'] = sim_in;
+    O['04:C25'] = gen_before; O['04:D25'] = sim_before;
+    O['04:C26'] = gen_card; O['04:D26'] = sim_card;
+    O['04:C27'] = gen_vat; O['04:D27'] = sim_vat; O['04:E27'] = E27;
+    O['04:C32'] = gen_income; O['04:D32'] = sim_income;
+    O['04:C33'] = ded; O['04:D33'] = ded;
+    O['04:C34'] = gen_tb; O['04:D34'] = sim_tb;
+    O['04:C35'] = gen_tax; O['04:D35'] = sim_tax;
+    O['04:C36'] = gen_tax_all; O['04:D36'] = sim_tax_all;
+    O['04:C37'] = gen_net; O['04:D37'] = sim_net; O['04:E37'] = E37;
+    O['04:C42'] = pr; O['04:C43'] = bep; O['04:C44'] = bep_verdict;
+
+    function scenRow(b) {
+      var c_amt = rnd(S * b);
+      var d = Math.max(0, gen_out_lin - rnd(c_amt / 11));
+      var e = Math.max(0, sim_out_lin - rnd(c_amt * C.simplified_purchase_rate));
+      var f = Math.max(0, rnd((S - c_amt) / 1.1) - ded);
+      var g = Math.max(0, (S - c_amt - e) - ded);
+      var h, iv;
+      if (f <= 0) h = 0;
+      else { var t1 = tax_rate_ded(f); h = rnd(rnd(f * t1[0] - t1[1]) * 1.1); }
+      if (g <= 0) iv = 0;
+      else { var t2 = tax_rate_ded(g); iv = rnd(rnd(g * t2[0] - t2[1]) * 1.1); }
+      var j = S - c_amt - d - h;
+      var k = S - c_amt - e - iv;
+      var L = (k > j) ? '간이 유리' : (k < j ? '일반 유리' : '동일');
+      return { C: c_amt, D: d, E: e, F: f, G: g, H: h, I: iv, J: j, K: k, L: L };
+    }
+
+    for (var si = 0; si < 9; si++) {
+      var r = 50 + si;
+      var row = scenRow(SCEN_B[si]);
+      O['04:C' + r] = row.C; O['04:D' + r] = row.D; O['04:E' + r] = row.E;
+      O['04:F' + r] = row.F; O['04:G' + r] = row.G; O['04:H' + r] = row.H;
+      O['04:I' + r] = row.I; O['04:J' + r] = row.J; O['04:K' + r] = row.K;
+      O['04:L' + r] = row.L;
+    }
+    /* 웹 전용 확장: 매입률 100% 한 줄 */
+    var row100 = scenRow(1.0);
+    O['web:100'] = row100;
+    O['web:row70'] = {
+      C: O['04:C56'], D: O['04:D56'], E: O['04:E56'], F: O['04:F56'], G: O['04:G56'],
+      H: O['04:H56'], I: O['04:I56'], J: O['04:J56'], K: O['04:K56'], L: O['04:L56']
+    };
+    O['web:row80'] = {
+      C: O['04:C57'], D: O['04:D57'], E: O['04:E57'], F: O['04:F57'], G: O['04:G57'],
+      H: O['04:H57'], I: O['04:I57'], J: O['04:J57'], K: O['04:K57'], L: O['04:L57']
+    };
+    O['web:row90'] = {
+      C: O['04:C58'], D: O['04:D58'], E: O['04:E58'], F: O['04:F58'], G: O['04:G58'],
+      H: O['04:H58'], I: O['04:I58'], J: O['04:J58'], K: O['04:K58'], L: O['04:L58']
+    };
+
+    /* ── 06 대시보드 ── */
+    var kpi8 = (C9 === '일반과세자 신고서') ? C44 : C62;
+    O['06:B12'] = C14; O['06:E12'] = C15;
+    O['06:H12'] = (C9 === '일반과세자 신고서') ? C26 : C57;
+    O['06:K12'] = C16; O['06:B16'] = C17; O['06:E16'] = E27;
+    O['06:H16'] = D65; O['06:K16'] = kpi8;
+    var c8_disp = (vat !== '') ? vat : '';
+    if (D33 === 0) {
+      O['06:B6'] = '입력 대기 — 01·02 시트를 채우면 자동으로 계산됩니다';
+      O['06:B7'] = '과세유형·업종·신고기간·직전 연도 공급대가를 01 시트에서 고르고, 02 시트에 매출·매입을 적으세요';
+      O['06:B8'] = '';
+    } else {
+      O['06:B6'] = '2026년 2기 확정신고 · 예상 ' + (C14 < 0 ? '환급세액 ' : '납부세액 ') +
+        Math.abs(rnd(C14)).toLocaleString('en-US') + '원';
+      O['06:B7'] = '과세유형 ' + String(c8_disp) + ' · ' + String(ind) + ' · ' + String(per) +
+        ' · 신고기한 2027-01-25(월)';
+      O['06:B8'] = '과세표준 ' + rnd(C15).toLocaleString('en-US') + '원 · 공제 세액 ' +
+        rnd(C16).toLocaleString('en-US') + '원 · 과세유형 점검: ' + warn;
+    }
+    return O;
+  }
+
+  root.VATEngine = { compute: compute, CONST: CONST, IND_RATE: IND_RATE, TAX_BRACKETS: TAX_BRACKETS };
+})(typeof window !== 'undefined' ? window : this);
+
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+  function rndA(x) { return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); }
+  function fmt(n) {
+    if (!isFinite(n)) n = 0;
+    return Math.round(n).toLocaleString('ko-KR');
+  }
+  function won(n) {
+    if (n === '' || n === null || n === undefined) return '—';
+    n = Number(n); if (!isFinite(n)) return '—';
+    n = rndA(n);
+    return (n < 0 ? '−' + fmt(-n) : fmt(n)) + '원';
+  }
+  function signed(n) {
+    n = rndA(Number(n) || 0);
+    if (n > 0) return '+' + fmt(n) + '원';
+    if (n < 0) return '−' + fmt(-n) + '원';
+    return '0원';
+  }
+  function pct1(r) { return (Math.round(r * 1000) / 10).toFixed(1) + '%'; }
+  function pct2(r) { return (Math.round(r * 10000) / 100).toFixed(2) + '%'; }
+  function pct0(r) { return Math.round(r * 100) + '%'; }
+  function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
+  function setHTML(id, h) { var el = $(id); if (el) el.innerHTML = h; }
+  function setBadge(id, label, kind) {
+    var el = $(id); if (!el) return;
+    el.className = 'badge ' + (kind || 'skip');
+    el.textContent = label;
+  }
+
+  /* ── 상태 ───────────────────────────────────────────────── */
+  var S = { biz: '개인사업자', vat: '간이과세자', consumer: '예' };
+  var last = null;
+  var lastP = null;
+  var tracked = false;
+
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function markStart() {
+    if (tracked) return;
+    tracked = true;
+    track('calc_start', { form: 'vat_calculator' });
+  }
+
+  /* ── 입력 읽기 ───────────────────────────────────────────── */
+  function rawVal(id) { var el = $(id); return el ? String(el.value).trim() : ''; }
+  function readMoney(id) {
+    var raw = rawVal(id).replace(/[^0-9]/g, '');
+    if (raw === '') return '';
+    return Number(raw);
+  }
+  function readInt(id) {
+    var raw = rawVal(id).replace(/[^0-9]/g, '');
+    if (raw === '') return '';
+    return Number(raw);
+  }
+
+  /* 유형별 합계 입력 → 키트 모델의 장부 행(P)으로 변환 */
+  function buildP() {
+    var prev = readMoney('prevSupply');
+    var prepaid = readMoney('prepaid');
+    var basic = readMoney('basicDed');
+    var deemed = readMoney('deemedPurchase');
+    var etax = readInt('etaxCnt');
+
+    var sales = [];
+    var a;
+    a = readMoney('salesInvoice'); if (a > 0) sales.push(['세금계산서 매출', '세금계산서', '과세', a, '']);
+    a = readMoney('salesCard'); if (a > 0) sales.push(['카드·현금영수증 매출', '신용카드', '과세', a, '']);
+    a = readMoney('salesEtc'); if (a > 0) sales.push(['기타 매출', '기타', '과세', a, '']);
+    a = readMoney('salesZero'); if (a > 0) sales.push(['영세율 매출', '기타', '영세율', a, '']);
+    a = readMoney('salesExempt'); if (a > 0) sales.push(['면세 매출', '기타', '면세', a, '']);
+
+    var buys = [];
+    a = readMoney('buyInvoice'); if (a > 0) buys.push(['공제 매입 — 세금계산서', '세금계산서', '사업용 매입(일반)', a, '']);
+    a = readMoney('buyCard'); if (a > 0) buys.push(['공제 매입 — 카드·현금영수증', '신용카드', '사업용 매입(일반)', a, '']);
+    a = readMoney('buyCommon'); if (a > 0) buys.push(['과세·면세 공통매입', '세금계산서', '과세·면세 공통매입', a, '']);
+    a = readMoney('nocreditEntertain'); if (a > 0) buys.push(['불공제 — 접대비', '세금계산서', '접대비', a, '']);
+    a = readMoney('nocreditCar'); if (a > 0) buys.push(['불공제 — 비영업용 소형승용차', '세금계산서', '비영업용 소형승용차', a, '']);
+    a = readMoney('nocreditPersonal'); if (a > 0) buys.push(['불공제 — 개인 경비', '신용카드', '개인적 경비·가족', a, '']);
+
+    return {
+      biz_type: S.biz, vat_type: S.vat,
+      industry: $('industry').value,
+      period: $('period').value,
+      prev_supply: prev === '' ? null : prev,
+      prepaid: prepaid === '' ? null : prepaid,
+      consumer_yn: S.consumer,
+      sales: sales, buys: buys,
+      deemed_purchase: deemed === '' ? null : deemed,
+      etax_cnt: etax === '' ? null : etax,
+      under_report: null, late_days: null,
+      basic_ded: basic === '' ? null : basic
+    };
+  }
+
+  /* ── 입력칸 포맷 ─────────────────────────────────────────── */
+  var moneyIds = ['prevSupply', 'prepaid', 'basicDed', 'salesInvoice', 'salesCard', 'salesEtc',
+    'salesExempt', 'salesZero', 'buyInvoice', 'buyCard', 'buyCommon',
+    'nocreditEntertain', 'nocreditCar', 'nocreditPersonal', 'deemedPurchase'];
+  var intIds = ['etaxCnt'];
+  var selIds = ['industry', 'period'];
+
+  function formatMoneyInput(el) {
+    var digits = String(el.value).replace(/[^0-9]/g, '');
+    if (digits.length > 13) digits = digits.slice(0, 13);
+    digits = digits.replace(/^0+(?=\d)/, '');
+    el.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+  }
+  function formatIntInput(el) {
+    var digits = String(el.value).replace(/[^0-9]/g, '');
+    if (digits.length > 6) digits = digits.slice(0, 6);
+    digits = digits.replace(/^0+(?=\d)/, '');
+    el.value = digits;
+  }
+
+  moneyIds.forEach(function (id) {
+    var el = $(id); if (!el) return;
+    el.addEventListener('input', function () { formatMoneyInput(el); markStart(); recalc(); });
+  });
+  intIds.forEach(function (id) {
+    var el = $(id); if (!el) return;
+    el.addEventListener('input', function () { formatIntInput(el); markStart(); recalc(); });
+  });
+  selIds.forEach(function (id) {
+    var el = $(id); if (!el) return;
+    el.addEventListener('change', function () { markStart(); recalc(); });
+  });
+
+  /* ── 세그먼트 버튼 ───────────────────────────────────────── */
+  function wireSeg(attr, apply) {
+    var nodes = document.querySelectorAll('[' + attr + ']');
+    Array.prototype.forEach.call(nodes, function (b) {
+      b.addEventListener('click', function () {
+        apply(b.getAttribute(attr));
+        Array.prototype.forEach.call(nodes, function (o) {
+          o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+        });
+        markStart();
+        recalc();
+      });
+    });
+  }
+  wireSeg('data-biz', function (v) { S.biz = v; });
+  wireSeg('data-vat', function (v) { S.vat = v; });
+  wireSeg('data-consumer', function (v) { S.consumer = v; });
+
+  /* 빠른 선택 칩 */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-prevsupply]'), function (b) {
+    b.addEventListener('click', function () {
+      $('prevSupply').value = Number(b.getAttribute('data-prevsupply')).toLocaleString('ko-KR');
+      markStart(); recalc();
+    });
+  });
+
+  var calcBtn = $('calcBtn');
+  if (calcBtn) calcBtn.addEventListener('click', function () {
+    var out = $('resultOut'); if (out) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ── 렌더 ────────────────────────────────────────────────── */
+  function warningItems(O, P) {
+    var C = window.VATEngine.CONST;
+    var isGen = O['03:C9'] === '일반과세자 신고서';
+    var items = [];
+    var warn = String(O['01:D24'] || '');
+    var exempt = String(O['01:D20'] || '');
+    var cardEl = String(O['01:D23'] || '');
+    if (warn.indexOf('⚠') >= 0) {
+      items.push(['fail', '과세유형', warn.replace(/^⚠\s*/, '')]);
+    }
+    if (P.vat_type.indexOf('간이') >= 0 && exempt.indexOf('납부의무 면제') >= 0) {
+      items.push(['ok', '면제', '공급대가 4,800만원 미만 — 간이과세 납부의무 면제 대상입니다(신고는 해야 합니다).']);
+    }
+    if (O['02:D65'] > 0) {
+      items.push(['warn', '불공제', '불공제 매입세액 ' + won(O['02:D65']) + '은 공제에서 자동 분리했습니다. 신고서에 반영하지 마세요.']);
+    }
+    if (cardEl === '대상') {
+      var raw = isGen ? O['03:C43'] : O['03:C60'];
+      var bef = isGen ? O['03:C42'] : O['03:C61'];
+      if (raw >= C.card_cap) {
+        items.push(['warn', '카드공제', '카드·현금영수증 발행세액공제는 연 1,000만원 한도가 적용되었습니다.']);
+      }
+      if (raw > bef) {
+        items.push(['warn', '카드공제', '공제 전 납부세액을 넘는 카드발행세액공제는 환급되지 않아 ' + won(isGen ? O['03:C44'] : O['03:C62']) + '만 반영했습니다(§46②).']);
+      }
+    } else if (O['02:D37'] > 0) {
+      items.push(['warn', '카드공제', '카드발행세액공제 대상이 아닙니다 — ' + cardEl + '.']);
+    }
+    if (Number(P.etax_cnt) > 0 && O['03:C41'] === 0) {
+      items.push(['warn', '전자세금계산서', '전자세금계산서 발급세액공제가 적용되지 않았습니다(직전 공급가액 3억원 이상·법인·영수증 발급 대상 간이는 제외).']);
+    }
+    if (O['03:C72'] > 0) {
+      items.push(['ok', '면세겸영', '공통매입세액 ' + won(O['03:C72']) + '을 안분비율 ' + pct1(O['03:C73']) + '로 배분했습니다.']);
+    }
+    if (isGen && O['03:C47'] < 0) {
+      items.push(['ok', '환급', '예정고지·기납부세액이 납부세액보다 커 환급세액으로 표시됩니다. 실제 환급은 홈택스 확인을 따릅니다.']);
+    }
+    return items;
+  }
+
+  function renderWarning(id, items, emptyText) {
+    var el = $(id); if (!el) return;
+    if (!items.length) {
+      el.className = 'warnbox ok';
+      el.innerHTML = '<div class="wi"><b>OK</b>' + emptyText + '</div>';
+      return;
+    }
+    var hasWarn = items.some(function (it) { return it[0] !== 'ok'; });
+    el.className = hasWarn ? 'warnbox' : 'warnbox ok';
+    el.innerHTML = items.map(function (it) {
+      return '<div class="wi ' + (it[0] === 'fail' ? 'fail' : '') + '"><b>' + it[1] + '</b>' + it[2] + '</div>';
+    }).join('');
+  }
+
+  function render(O, P) {
+    var isGen = O['03:C9'] === '일반과세자 신고서';
+    var waiting = (O['02:D33'] === 0);
+    var finalAmt = O['03:C14'];
+    var exempt = String(O['01:D20'] || '');
+    var isExempt = (P.vat_type.indexOf('간이') >= 0 && exempt.indexOf('납부의무 면제') >= 0);
+    var C15 = O['03:C15'], C16 = O['03:C16'], C17 = O['03:C17'];
+    var E27 = O['04:E27'], E37 = O['04:E37'];
+
+    /* 요약 카드 */
+    setText('resBadge1', P.vat_type + (isGen ? ' · 일반 신고서' : ' · 간이 신고서'));
+    var b2 = waiting ? '계산 대기' : (isExempt ? '납부의무 면제' : (finalAmt < 0 ? '환급' : '납부'));
+    var b2el = $('resBadge2'); if (b2el) b2el.textContent = b2;
+    setText('resBadge3', String(O['01:D19'] || '—'));
+    setText('resLabel', finalAmt < 0 && !waiting ? '2026년 2기 부가가치세 확정신고 예상 환급세액' : '2026년 2기 부가가치세 확정신고 예상 납부세액');
+    setText('resAmount', waiting ? '—' : fmt(Math.abs(rndA(finalAmt))));
+    var outEl = $('resultOut');
+    if (outEl) outEl.classList.toggle('zero', waiting);
+
+    var sub;
+    if (waiting) {
+      sub = '매출을 입력하면 예상 부가가치세를 바로 계산합니다.';
+    } else {
+      var vv = (E27 > 0) ? ('부가세는 간이과세가 ' + won(E27) + ' 유리') :
+               (E27 < 0 ? ('부가세는 일반과세가 ' + won(-E27) + ' 유리') : '부가세는 동일');
+      sub = P.vat_type + ' · ' + P.industry + ' · 과세표준 ' + won(C15) + ' · 공제 세액 ' + won(C16) +
+            ' · ' + vv + ' · 신고기한 2027-01-25(월)';
+    }
+    setText('resSub', sub);
+
+    setText('kpiBase', waiting ? '—' : won(C15));
+    setText('kpiOut', waiting ? '—' : won(isGen ? O['03:C26'] : O['03:C57']));
+    setText('kpiCredit', waiting ? '—' : won(C16));
+    setText('kpiEff', waiting ? '—' : pct2(C17));
+    setText('kpiDiff', waiting ? '—' : signed(E27));
+    setText('kpiNoCredit', waiting ? '—' : won(O['02:D65']));
+    setText('kpiCard', waiting ? '—' : won(isGen ? O['03:C44'] : O['03:C62']));
+    setText('kpiPrepaid', waiting ? '—' : won(isGen ? O['03:C46'] : O['03:C66']));
+
+    var items = warningItems(O, P);
+    if (waiting) {
+      var w0 = $('resWarn');
+      if (w0) { w0.className = 'warnbox ok'; w0.innerHTML = '<div class="wi"><b>안내</b>매출을 입력하면 과세유형·불공제 매입 경고가 여기에 표시됩니다.</div>'; }
+    } else {
+      renderWarning('resWarn', items, '과세유형 기준을 충족하고, 별도로 주의할 경고가 없습니다.');
+    }
+
+    /* ① 신고서 */
+    setText('calcFormBadge', O['03:C9']);
+    var finalTxt = (finalAmt < 0) ? ('예상 환급세액 ' + won(-finalAmt)) : ('예상 납부세액 ' + won(finalAmt));
+    setText('calcVerdict', waiting ? '매출을 입력하면 신고서를 계산합니다.' :
+      ('선택한 ' + P.vat_type + ' 기준으로 ' + O['03:C9'] + '를 계산했습니다 · ' + finalTxt +
+       (isGen ? ' (실효 ' + pct2(O['03:C48']) + ')' : ' (실효 ' + pct2(O['03:C68']) + ')')));
+    setBadge('genBadge', isGen ? '적용' : '참고', isGen ? 'ok' : 'skip');
+    setBadge('simBadge', isGen ? '참고' : '적용', isGen ? 'skip' : 'ok');
+    var gb = $('genBox'), sb = $('simBox');
+    if (gb) gb.style.opacity = isGen ? '1' : '.72';
+    if (sb) sb.style.opacity = isGen ? '.72' : '1';
+
+    setText('genInvoice', won(O['03:C21'])); setText('genCard', won(O['03:C22']));
+    setText('genEtc', won(O['03:C23'])); setText('genBase', won(O['03:C24']));
+    setText('genZero', won(O['03:C25'])); setText('genOut', won(O['03:C26']));
+    setText('genIn', won(O['03:C27'])); setText('genNoCredit', won(O['03:C28']));
+    setText('genDeemedBase', (O['03:C32'] === '' || O['03:C32'] === 0) ? '—' : won(O['03:C32']));
+    setText('genDeemedRate', O['03:C33'] === '' ? '—' : (pct2(O['03:C33']) + ' · 한도 ' + pct0(O['03:C34'])));
+    setText('genDeemedLimit', O['03:C34'] === '' ? '—' : won(O['03:C35']));
+    setText('genDeemedCredit', won(O['03:C36']));
+    setText('genEtaxCnt', O['03:C40'] === '' ? '—' : (fmt(Number(O['03:C40'])) + '건'));
+    setText('genEtaxCredit', won(O['03:C41'])); setText('genBeforeCard', won(O['03:C42']));
+    setText('genCardCredit', won(O['03:C43']) + ' · ' + won(O['03:C44']));
+    setText('genAfter', won(O['03:C45'])); setText('genPrepaid', won(O['03:C46']));
+    setText('genFinal', won(O['03:C47'])); setText('genEff', pct2(O['03:C48']));
+
+    setText('simTaxable', won(O['03:C52'])); setText('simZero', won(O['03:C53']));
+    setText('simExempt', won(O['03:C54'])); setText('simBase', won(O['03:C55']));
+    setText('simRate', pct0(O['03:C56'])); setText('simOut', won(O['03:C57']));
+    setText('simIn', won(O['03:C58'])); setText('simEtax', won(O['03:C59']));
+    setText('simBeforeCard', won(O['03:C61']));
+    setText('simCardCredit', won(O['03:C60']) + ' · ' + won(O['03:C62']));
+    setText('simAfter', won(O['03:C63'])); setText('simExemptYn', String(O['03:C64']));
+    setText('simExemptAfter', won(O['03:C65'])); setText('simPrepaid', won(O['03:C66']));
+    setText('simFinal', won(O['03:C67'])); setText('simEff', pct2(O['03:C68']));
+
+    setText('xCommonTax', won(O['03:C72'])); setText('xRatio', pct1(O['03:C73']));
+    setText('xCommonCredit', won(O['03:C74'])); setText('xCommonNoCredit', won(O['03:C75']));
+    setText('xExempt', won(O['03:C76']));
+    setText('penBase', won(O['03:C81'])); setText('penNoReport', won(O['03:E81']));
+    setText('penFraud', won(O['03:E82'])); setText('penInvoice', won(O['03:E85']));
+    setText('penEtax', won(O['03:E87']));
+
+    /* ② 유불리 비교 */
+    var genVat = O['04:C27'], simVat = O['04:D27'];
+    var genNet = O['04:C37'], simNet = O['04:D37'];
+    var vatVerdict = (E27 > 0) ? ('간이과세가 ' + won(E27) + ' 유리') :
+                     (E27 < 0 ? ('일반과세가 ' + won(-E27) + ' 유리') : '동일');
+    var netVerdict = (E37 > 0) ? ('간이과세가 ' + won(E37) + ' 유리') :
+                     (E37 < 0 ? ('일반과세가 ' + won(-E37) + ' 유리') : '동일');
+    setText('cmpVerdict', waiting ? '매출·매입을 입력하면 유불리를 비교합니다.' :
+      ('부가가치세만 보면 ' + vatVerdict + ' · 종합소득세까지 보면 ' + netVerdict + '.'));
+    var ded = O['04:C33'];
+    setText('cmpDesc', waiting ? '' :
+      ('현재 매입률 ' + pct1(O['04:C11']) + ' vs 손익분기 매입률 ' + (O['04:C43'] === '' ? '—' : pct1(O['04:C43'])) +
+       ' · 기본공제 ' + won(ded) + ' 가정 · ' + O['04:C44']));
+    var cmpBadge = waiting ? ['입력 대기', 'skip'] :
+      (E37 > 0 ? ['간이 유리', 'ok'] : (E37 < 0 ? ['일반 유리', 'warn'] : ['동일', 'skip']));
+    setBadge('cmpBadge', cmpBadge[0], cmpBadge[1]);
+    setText('cmpGenOut', won(O['04:C23'])); setText('cmpSimOut', won(O['04:D23']));
+    setText('cmpGenIn', won(O['04:C24'])); setText('cmpSimIn', won(O['04:D24']));
+    setText('cmpGenBefore', won(O['04:C25'])); setText('cmpSimBefore', won(O['04:D25']));
+    setText('cmpGenCard', won(O['04:C26'])); setText('cmpSimCard', won(O['04:D26']));
+    setText('cmpGenVat', won(genVat)); setText('cmpSimVat', won(simVat));
+    setText('cmpDiffVat', signed(E27) + (E27 > 0 ? ' (간이 유리)' : (E27 < 0 ? ' (일반 유리)' : ' (동일)')));
+    setText('cmpGenIncome', won(O['04:C32'])); setText('cmpSimIncome', won(O['04:D32']));
+    setText('cmpGenDed', won(O['04:C33'])); setText('cmpSimDed', won(O['04:D33']));
+    setText('cmpGenTaxBase', won(O['04:C34'])); setText('cmpSimTaxBase', won(O['04:D34']));
+    setText('cmpGenTax', won(O['04:C35'])); setText('cmpSimTax', won(O['04:D35']));
+    setText('cmpGenTaxAll', won(O['04:C36'])); setText('cmpSimTaxAll', won(O['04:D36']));
+    setText('cmpGenNet', won(genNet)); setText('cmpSimNet', won(simNet));
+    setText('cmpNetDiff', signed(E37) + (E37 > 0 ? ' (간이 유리)' : (E37 < 0 ? ' (일반 유리)' : ' (동일)')));
+    setText('cmpNetNote', '차액 = 간이 − 일반 실질 순수익(양수면 간이과세 유리). 사업소득은 매출 − 매입 기준이며, 종합소득세는 기본공제만 반영한 단순 비교입니다.');
+    setText('cmpCurRate', pct1(O['04:C42']));
+    setText('cmpBep', O['04:C43'] === '' ? '—' : pct1(O['04:C43']));
+    setText('cmpBepVerdict', String(O['04:C44']));
+
+    var rowsHtml = '';
+    var labels = ['10%', '20%', '30%', '40%', '50%', '60%', '70%', '80%', '90%', '100%'];
+    for (var i = 0; i < 10; i++) {
+      var row = (i < 9) ? {
+        C: O['04:C' + (50 + i)], D: O['04:D' + (50 + i)], E: O['04:E' + (50 + i)],
+        J: O['04:J' + (50 + i)], K: O['04:K' + (50 + i)], L: O['04:L' + (50 + i)]
+      } : O['web:100'];
+      var cls = i >= 6 ? ' class="cur"' : '';
+      var verdictCls = row.L === '간이 유리' ? 'ok' : (row.L === '일반 유리' ? 'warn' : 'skip');
+      rowsHtml += '<tr' + cls + '><td data-label="매입률">' + labels[i] + '</td>' +
+        '<td class="num" data-label="매입액">' + won(row.C) + '</td>' +
+        '<td class="num" data-label="일반 부가세">' + won(row.D) + '</td>' +
+        '<td class="num" data-label="간이 부가세">' + won(row.E) + '</td>' +
+        '<td class="num" data-label="일반 순수익">' + won(row.J) + '</td>' +
+        '<td class="num" data-label="간이 순수익">' + won(row.K) + '</td>' +
+        '<td data-label="판정"><span class="badge ' + verdictCls + '">' + row.L + '</span></td></tr>';
+    }
+    setHTML('scBody', rowsHtml);
+
+    /* ③ 과세유형·불공제 매입 점검 */
+    var warn = String(O['01:D24'] || '');
+    var isOkWarn = warn.indexOf('OK') === 0;
+    setBadge('auditBadge', waiting ? '입력 대기' : (isOkWarn ? 'OK' : '주의'), waiting ? 'skip' : (isOkWarn ? 'ok' : 'warn'));
+    setText('auditVerdict', warningText(warn));
+    setText('agSim', String(O['01:D19']));
+    setText('agExempt', String(O['01:D20']));
+    setText('agRate', O['01:D21'] > 0 ? pct0(O['01:D21']) : '—');
+    setText('agEff', O['01:D22'] > 0 ? pct1(O['01:D22']) : '—');
+    setText('agCard', String(O['01:D23']));
+    setText('agWarn', warningText(warn));
+    setText('biCredit', won(O['02:D64']));
+    setText('biNoCredit', won(O['02:D65']));
+    setText('biTotal', won(O['02:D66']));
+    setText('biCommon', won(O['02:D67']) + ' · ' + won(O['02:D69']) + ' / ' + won(O['02:D70']));
+    setText('biNoCreditRatio', pct1(O['02:D73']));
+
+    function nc(id, amount) {
+      var h = amount > 0 ? amount - rndA(amount / 1.1) : 0;
+      setText(id, won(h));
+    }
+    nc('ncEntertain', readMoney('nocreditEntertain'));
+    nc('ncCar', readMoney('nocreditCar'));
+    nc('ncPersonal', readMoney('nocreditPersonal'));
+
+    if (waiting) {
+      var aw0 = $('auditWarn');
+      if (aw0) { aw0.className = 'warnbox ok'; aw0.innerHTML = '<div class="wi"><b>안내</b>매입을 입력하면 불공제 매입을 자동 분리합니다.</div>'; }
+    } else if (O['02:D65'] > 0) {
+      var aw = $('auditWarn');
+      if (aw) { aw.className = 'warnbox'; aw.innerHTML = '<div class="wi"><b>불공제</b>불공제 매입세액 ' + won(O['02:D65']) + '이(가) 자동 분리되었습니다. 이 금액은 신고서에서 제외하고, 적격증빙·용도를 다시 확인하세요.</div>'; }
+    } else {
+      var aw2 = $('auditWarn');
+      if (aw2) { aw2.className = 'warnbox ok'; aw2.innerHTML = '<div class="wi"><b>OK</b>불공제로 자동 분리된 매입세액이 없습니다.</div>'; }
+    }
+    setText('calNext', '가장 가까운 신고: 2026년 2기 부가가치세 확정신고 · 2027-01-25(월)' +
+      (waiting ? '' : ' · ' + P.vat_type + ' 기준 예상 ' + (finalAmt < 0 ? '환급 ' : '납부 ') + won(Math.abs(finalAmt))));
+  }
+
+  function warningText(w) {
+    var s = String(w || '');
+    if (s.indexOf('OK') === 0) return '✓ ' + s.replace(/^OK\s*—\s*/, '');
+    if (s.indexOf('⚠') === 0) return '⚠ ' + s.replace(/^⚠\s*/, '');
+    return s;
+  }
+
+  function recalc() {
+    var P = buildP();
+    var O = window.VATEngine.compute(P);
+    lastP = P; last = O;
+    render(O, P);
+    return O;
+  }
+
+  /* 첫 계산 */
+  recalc();
+
+  window.VATWeb = { recalc: recalc, readInputs: buildP, last: function () { return last; }, lastP: function () { return lastP; } };
+})();
+</script>
+</body>
+</html>
