@@ -333,10 +333,10 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
 /* 비교 카드 */
 .cmp-verdict{margin:0 0 6px;font-size:16px;font-weight:800;letter-spacing:-.025em;line-height:1.45;color:var(--brand-d)}
 .deadlinebox{margin-top:12px;padding:13px 15px;border-radius:15px;background:linear-gradient(150deg,#EEF0FF 0%,#F5F4FF 100%);border:1.5px solid #C7C9F5}
-.deadlinebox h4{margin:0 0 4px;font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--brand-d)}
+.deadlinebox h4,.deadlinebox h3{margin:0 0 4px;font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--brand-d)}
 .deadlinebox p{margin:0;font-size:12.8px;line-height:1.62;color:var(--ink2)}
 .deadlinebox.off{background:#F7F8FA;border-color:var(--line)}
-.deadlinebox.off h4{color:var(--gray2)}
+.deadlinebox.off h4,.deadlinebox.off h3{color:var(--gray2)}
 .cmp-table-note{font-size:11.5px;color:var(--gray);margin:8px 0 0;line-height:1.55}
 
 /* 재산등급 점수표: 숫자 표라 좁은 화면에서도 표 그대로 */
@@ -405,7 +405,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     <p class="eyebrow">2026년 확정 · 2027년 기준(장기요양 공포 전) · 무료 계산</p>
     <h1>퇴직하면 건보료<br>얼마나 내야 할까</h1>
     <p>퇴직일과 퇴직 후 소득·재산만 넣으면 <b>① 피부양자 자격 유지·탈락 판정</b>, <b>② 지역가입자 월 보험료</b>(소득 + 재산 1억원 공제 + 장기요양), <b>③ 임의계속가입 월 보험료</b>(보수월액보험료 50% 경감 + 장기요양), <b>④ 월·연·36개월 누적 손익 비교와 신청 마감일</b>을 한 화면에서 계산합니다.</p>
-    <p class="hero-note"><b>기준 안내.</b> 2026년은 확정 기준(건강보험료율 7.19%, 재산 부과점수당 211.5원, 장기요양 0.9448% → 건강보험료의 13.14%, 지역 월 하한 20,160원·상한 4,591,740원)입니다. 2027년은 2026-09-08 건정심에서 <b>7.19%·211.5원 동결</b>이 의결됐고, 장기요양보험료율 <b>0.9994%(건강보험료의 13.90%)</b>는 장기요양위원회 의결·입법예고·국무회의(2026-12-17)를 거쳐 <b>2026-12-21 기준 공포 전</b>입니다. 2027년 상·하한은 아직 고시 전이라 2026년 값을 가정했습니다.</p>
+    <p class="hero-note"><b>기준 안내.</b> 2026년은 확정 기준(건강보험료율 7.19%, 재산 부과점수당 211.5원, 장기요양 0.9448% → 건강보험료의 13.14%, 지역 월 하한 20,160원·상한 4,591,740원)입니다. 2027년은 2026-09-08 건정심에서 <b>7.19%·211.5원 동결</b>이 의결됐고, 장기요양보험료율 <b>0.9994%(건강보험료의 13.90%)</b>는 장기요양위원회 의결·입법예고를 거쳐 2026-12-22 국무회의에서 의결됐고, <b>2026-12-23 기준 공포 전</b>입니다. 2027년 상·하한은 아직 고시 전이라 2026년 값을 가정했습니다.</p>
     <div class="chips">
       <span>피부양자 합산소득 2,000만원</span>
       <span>재산 과표 5.4억 · 9억</span>
@@ -676,11 +676,17 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     <div class="card">
       <h2 class="card-t"><span class="dot"></span><span class="step">5</span>임의계속가입 — 고급 가정 <span class="opt">모르면 그대로 두세요</span></h2>
 
-      <div class="field">
-        <label class="label" for="wo50">임의계속가입 중 보수 외 소득 <span class="opt">연간 · 근로·연금 등</span></label>
-        <div class="inputbox"><input id="wo50" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
-        <p class="hint">직장가입자 보수 외 소득월액보험료와 같은 구조로, <b>연 2,000만원 초과분</b>에만 평가율(근로·연금 50%)을 곱해 7.19%를 더합니다. 경감(50%)은 적용되지 않습니다.</p>
+      <div class="row">
+        <div class="field">
+          <label class="label" for="wo100">보수 외 소득 — 사업·이자·배당 <span class="opt">연간 · 평가율 100%</span></label>
+          <div class="inputbox"><input id="wo100" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+        </div>
+        <div class="field">
+          <label class="label" for="wo50">보수 외 소득 — 근로·연금 <span class="opt">연간 · 평가율 50%</span></label>
+          <div class="inputbox"><input id="wo50" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+        </div>
       </div>
+      <p class="hint">직장가입자 보수 외 소득월액보험료와 같은 구조로, 두 금액을 합친 연간 보수 외 소득이 <b>2,000만원을 초과할 때만</b> 초과분을 12로 나눠 종목별 평가율(사업·이자·배당·기타 100%, 근로·연금 50%)을 곱하고 7.19%를 더합니다. 경감(50%)은 적용되지 않으며 <b>월 상한 4,591,740원</b>(2026년 고시 가정, 2027년 미고시)이 있습니다. 이자·배당 합계가 연 1,000만원 이하이면 합산하지 않고, 넘으면 전액 합산해 입력하세요.</p>
 
       <div class="row">
         <div class="field">
@@ -825,7 +831,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           <span class="v" id="volAvg">0원</span>
         </div>
         <div class="rowline sub">
-          <span class="k">보수월액보험료 <small>평균 보수월액 × 7.19%</small></span>
+          <span class="k">보수월액보험료 <small>평균 보수월액 × 7.19% · 상한 9,183,480원 / 하한 20,160원</small></span>
           <span class="v" id="volFull">0원</span>
         </div>
         <div class="rowline sub">
@@ -914,13 +920,13 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       </div>
 
       <div class="deadlinebox" id="cmpDeadlineBox">
-        <h4 id="cmpDeadlineTitle">신청 마감일 —</h4>
+        <h3 id="cmpDeadlineTitle">신청 마감일 —</h3>
         <p id="cmpDeadlineText">퇴직일을 입력하면 임의계속가입 신청 마감일이 계산됩니다.</p>
       </div>
       <p class="row-note" id="cmpNote"></p>
     </div>
 
-    <p class="note"><b>기준 안내.</b> 이 계산기는 국민건강보험법 시행령·시행규칙·보험료 경감고시와 국민건강보험공단 안내 기준(확인일 2026-12-21)으로 계산합니다. 2027년은 건강보험료율 7.19%·재산 부과점수당 211.5원이 <b>동결 의결</b>됐고, 장기요양보험료율 0.9994%(건강보험료의 13.90%)는 <b>공포 전</b>, 지역 월 하한·상한(20,160원 / 4,591,740원)은 <b>미고시로 2026년 값을 가정</b>했습니다. 계산 결과는 참고용 추정치이며 실제 피부양자 자격과 보험료는 공단의 결정·고지서를 따릅니다.</p>
+    <p class="note"><b>기준 안내.</b> 이 계산기는 국민건강보험법 시행령·시행규칙·보험료 경감고시와 국민건강보험공단 안내 기준(확인일 2026-12-23)으로 계산합니다. 보험료는 공단 고지·모의계산 방식에 따라 <b>10원 미만을 절사</b>합니다. 2027년은 건강보험료율 7.19%·재산 부과점수당 211.5원이 <b>동결 의결</b>됐고, 장기요양보험료율 0.9994%(건강보험료의 13.90%)는 <b>공포 전</b>, 지역 월 하한·상한(20,160원 / 4,591,740원)은 <b>미고시로 2026년 값을 가정</b>했습니다. 계산 결과는 참고용 추정치이며 실제 피부양자 자격과 보험료는 공단의 결정·고지서를 따릅니다.</p>
   </section>
 
   <!-- 이 계산기가 하는 것 / 못 하는 것 -->
@@ -939,7 +945,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
               <tr><td data-label="항목">부양요건 (관계·동거·혼인·나이·장애인·국가유공자)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">11개 관계별 규칙을 반영. ‘기타(공단 확인)’은 공단 판정으로 표시합니다.</td></tr>
               <tr><td data-label="항목">배우자 소득요건 (기혼자)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">기혼자가 배우자가 아닌 가족의 피부양자로 올라갈 때 배우자의 합산소득·사업소득·사업자등록을 확인합니다.</td></tr>
               <tr><td data-label="항목">지역가입자 보험료 (소득 정률제 + 재산 60등급 + 장기요양)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">재산 기본공제 1억원, 전월세 30% 평가, 주택금융부채 최대 5,000만원 공제, 소득월액 28만원 이하 최저보험료, 월 상·하한.</td></tr>
-              <tr><td data-label="항목">임의계속가입 보험료·자격·일정 (50% 경감·36개월·신청 마감일)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">평균 보수월액 × 7.19% × 50% + 장기요양. 보수 외 소득 2,000만원 초과분은 별도 반영.</td></tr>
+              <tr><td data-label="항목">임의계속가입 보험료·자격·일정 (50% 경감·36개월·신청 마감일)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">평균 보수월액 × 7.19% × 50% + 장기요양(보수월액보험료 상한 9,183,480원·하한 20,160원). 보수 외 소득 2,000만원 초과분은 평가율(100%/50%)로 별도 반영(월 상한 4,591,740원).</td></tr>
               <tr><td data-label="항목">가구 세대원 합산 (소득·재산 합산)</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">지역가입자 보험료는 <b>1인 기준</b>으로 산출합니다. 세대원이 있으면 소득·재산가산이 붙어 실제 보험료가 더 높을 수 있습니다.</td></tr>
               <tr><td data-label="항목">경감·지원 (노인·장애인·한부모·국가유공자 경감, 지자체 지원)</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">피부양자 부양요건의 장애인·유공자 예외에만 반영합니다.</td></tr>
               <tr><td data-label="항목">피부양자 재산요건의 공동재산·주택금융부채, 재건축 사업소득, 사실혼 배우자, 외국인 거주요건</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">세부 단서·공단의 개별 생계 확인은 반영하지 않습니다.</td></tr>
@@ -1028,12 +1034,12 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <h3>2026년 확정 vs 2027년 기준 — 이 계산기에 쓴 숫자</h3>
         <div class="tblwrap tbl-cards">
           <table>
-            <caption>건강보험·장기요양보험 요율·기준값 (확인일 2026-12-21)</caption>
+            <caption>건강보험·장기요양보험 요율·기준값 (확인일 2026-12-23)</caption>
             <thead><tr><th>항목</th><th>2026년 (확정)</th><th>2027년</th><th>상태</th></tr></thead>
             <tbody>
               <tr><td data-label="항목">건강보험료율 (직장·지역)</td><td data-label="2026년 (확정)">7.19%</td><td data-label="2027년">7.19%</td><td data-label="상태">2026-09-08 제15차 건정심 <b>동결 의결</b></td></tr>
               <tr><td data-label="항목">지역 재산 부과점수당 금액</td><td data-label="2026년 (확정)">211.5원</td><td data-label="2027년">211.5원</td><td data-label="상태">건정심 <b>동결 의결</b></td></tr>
-              <tr class="hi"><td data-label="항목">장기요양보험료율 (소득 대비)</td><td data-label="2026년 (확정)">0.9448%</td><td data-label="2027년">0.9994%</td><td data-label="상태">2027년은 의결·입법예고·국무회의(2026-12-17) 거친 <b>공포 전</b></td></tr>
+              <tr class="hi"><td data-label="항목">장기요양보험료율 (소득 대비)</td><td data-label="2026년 (확정)">0.9448%</td><td data-label="2027년">0.9994%</td><td data-label="상태">2027년은 의결·입법예고·국무회의(2026-12-22) 의결 거친 <b>공포 전</b></td></tr>
               <tr><td data-label="항목">장기요양 비율 (건강보험료 대비)</td><td data-label="2026년 (확정)">13.14%</td><td data-label="2027년">13.90%</td><td data-label="상태">0.9448÷7.19, 0.9994÷7.19 반올림</td></tr>
               <tr><td data-label="항목">지역 월 보험료 하한</td><td data-label="2026년 (확정)">20,160원</td><td data-label="2027년">20,160원 (가정)</td><td data-label="상태">고시 제2025-222호 · 2027년 <b>미고시</b></td></tr>
               <tr><td data-label="항목">지역 월 보험료 상한</td><td data-label="2026년 (확정)">4,591,740원</td><td data-label="2027년">4,591,740원 (가정)</td><td data-label="상태">고시 제2025-222호 · 2027년 <b>미고시</b></td></tr>
@@ -1047,7 +1053,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
             </tbody>
           </table>
         </div>
-        <p class="note" style="margin-bottom:0">2027년 장기요양보험료율 0.9994%는 2026-10-30 제5차 장기요양위원회 의결 → 시행령 개정안 입법예고(보건복지부공고 제2026-846호, 2026-11-10~12-14) → 국무회의(2026-12-17)를 거쳤으나 <b>2026-12-21 기준 공포 전</b>입니다. 확정·공포되면 이 계산기의 2027년 값은 그대로 적용됩니다(상·하한은 고시 후 다시 확인).</p>
+        <p class="note" style="margin-bottom:0">2027년 장기요양보험료율 0.9994%는 2026-10-30 제5차 장기요양위원회 의결 → 시행령 개정안 입법예고(보건복지부공고 제2026-846호, 2026-11-10~12-14) → 2026-12-22 국무회의에서 의결됐으나 <b>2026-12-23 기준 공포 전</b>입니다. 확정·공포되면 이 계산기의 2027년 값은 그대로 적용됩니다(상·하한은 고시 후 다시 확인).</p>
       </div>
     </details>
   </section>
@@ -1218,7 +1224,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     </details>
     <details>
       <summary>2027년 장기요양보험료율은 확정됐나요?</summary>
-      <div class="a">2027년 건강보험료율 7.19%와 지역 재산 부과점수당 211.5원은 2026-09-08 제15차 건정심에서 동결이 의결됐습니다. 장기요양보험료율 0.9994%(건강보험료의 13.90%)는 2026-10-30 장기요양위원회 의결, 입법예고(공고 제2026-846호), 국무회의(2026-12-17)를 거쳤으나 2026-12-21 기준 공포 전입니다. 2027년 지역 월 하한·상한은 아직 고시 전이어서 이 계산기는 2026년 값(20,160원·4,591,740원)을 가정했습니다.</div>
+      <div class="a">2027년 건강보험료율 7.19%와 지역 재산 부과점수당 211.5원은 2026-09-08 제15차 건정심에서 동결이 의결됐습니다. 장기요양보험료율 0.9994%(건강보험료의 13.90%)는 2026-10-30 장기요양위원회 의결, 입법예고(공고 제2026-846호)를 거쳐 2026-12-22 국무회의에서 의결됐으나 2026-12-23 기준 공포 전입니다. 2027년 지역 월 하한·상한은 아직 고시 전이어서 이 계산기는 2026년 값(20,160원·4,591,740원)을 가정했습니다.</div>
     </details>
     <details>
       <summary>지역가입자 보험료에 세대원 소득·재산 합산이 반영되나요?</summary>
@@ -1231,7 +1237,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     <details class="acc">
       <summary><h2>이 페이지가 숫자를 확인한 방법 · 법령 출처</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
-        <p class="sub" style="margin-top:0">2026년 확정 기준과 2027년 기준(동결 의결·공포 전 구분)을 공개 자료에서 확인해 옮겼습니다. 확인일은 <b>2026-12-21</b>이며, 계산식·반올림 순서는 같은 날 제작한 건강보험료 엑셀 키트의 독립 모델과 원 단위로 대조해 일치를 확인했습니다.</p>
+        <p class="sub" style="margin-top:0">2026년 확정 기준과 2027년 기준(동결 의결·공포 전 구분)을 공개 자료에서 확인해 옮겼습니다. 확인일은 <b>2026-12-23</b>이며, 계산식과 절사 순서는 국민건강보험공단 모의계산·고지 방식(10원 미만 절사)에 맞춰 대조해 확인했습니다.</p>
         <ul class="src">
           <li><a href="https://www.nhis.or.kr/nhis/together/wbhaea01000m01.do?articleNo=11008009&amp;mode=view" target="_blank" rel="noopener">국민건강보험공단 — 2026년도 보험료율 기준 안내 (2025-12-26)</a></li>
           <li><a href="https://www.nhis.or.kr/nhis/etc/20251204_banner_pop01.do" target="_blank" rel="noopener">국민건강보험공단 — 2026년도 보험료율 인상 안내 — 직장 7.19%·지역 211.5원·장기요양 0.9448%</a></li>
@@ -1251,7 +1257,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           <li><a href="https://www.law.go.kr/admRulInfoR.do?admRulSeq=2100000270516" target="_blank" rel="noopener">법제처 국가법령정보센터 — 보험료 경감고시 (보건복지부고시 제2025-221호, 시행 2026-01-01) §9 임의계속가입자 경감</a></li>
           <li><a href="https://www.nhis.or.kr/nhis/policy/wbhada01900m01.do" target="_blank" rel="noopener">국민건강보험공단 — 직장가입자 보수 외 소득월액보험료 — 2,000만원 공제·소득평가율</a></li>
           <li><a href="https://www.yna.co.kr/view/AKR20260908089800530" target="_blank" rel="noopener">연합뉴스 — 내년 건강보험료율 안 오른다…7.19%로 동결 (2026-09-08, 제15차 건정심)</a></li>
-          <li><a href="https://catbell.org/rulemaking/39715" target="_blank" rel="noopener">보건복지부 / 입법예고 — 2027년 장기요양보험료율 0.9994% 의결(2026-10-30 장기요양위원회) → 시행령 개정안 공고 제2026-846호(2026-11-10), 국무회의 2026-12-17, 공포 전</a></li>
+          <li><a href="https://catbell.org/rulemaking/39715" target="_blank" rel="noopener">보건복지부 / 입법예고 — 2027년 장기요양보험료율 0.9994% 의결(2026-10-30 장기요양위원회) → 시행령 개정안 공고 제2026-846호(2026-11-10), 2026-12-22 국무회의 의결, 공포 전</a></li>
+          <li><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794935" target="_blank" rel="noopener">정책브리핑 — 2027년 장기요양보험료율 0.9994% 확정 보도자료 (2026-12-22 국무회의 의결)</a></li>
           <li><a href="https://www.silvercare.org/info/notice_view.asp?b_idx=17458" target="_blank" rel="noopener">한국요양보호협회 — 2027년도 건강·장기요양보험료율 안내 (2026-12-16) — 건강 7.19% 동결·지역 211.5원 동결·장기요양 0.9994%(13.90%)</a></li>
         </ul>
         <p class="note" style="margin:10px 0 0">계산 결과는 참고용 추정치이며 법률·세무 자문이 아닙니다. 실제 피부양자 자격과 보험료는 국민건강보험공단의 자격 조회·결정·고지서를 따릅니다. 2027년 장기요양보험료율은 공포 전, 상·하한은 미고시 상태입니다.</p>
@@ -1332,7 +1339,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>건강보험료 피부양자 탈락·지역가입자·임의계속가입 손익 비교 계산기 · 기준 확인일 2026-12-21 · 최종 업데이트 2026-12-21</p>
+    <p>건강보험료 피부양자 탈락·지역가입자·임의계속가입 손익 비교 계산기 · 기준 확인일 2026-12-23 · 최종 업데이트 2026-12-23</p>
     <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 이 페이지는 제휴·상품 판매 링크를 싣지 않으며, 계산 결과는 참고용 추정치입니다. 실제 피부양자 자격과 보험료는 국민건강보험공단의 결정·고지서를 따릅니다.</p>
   </footer>
 </main>
@@ -1415,7 +1422,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           "name": "2027년 장기요양보험료율은 확정됐나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "2027년 건강보험료율 7.19%와 지역 재산 부과점수당 211.5원은 2026-09-08 제15차 건정심에서 동결이 의결됐습니다. 장기요양보험료율 0.9994%(건강보험료의 13.90%)는 2026-10-30 장기요양위원회 의결, 입법예고(공고 제2026-846호), 국무회의(2026-12-17)를 거쳤으나 2026-12-21 기준 공포 전입니다. 2027년 지역 월 하한·상한은 아직 고시 전이어서 이 계산기는 2026년 값(20,160원·4,591,740원)을 가정했습니다."
+            "text": "2027년 건강보험료율 7.19%와 지역 재산 부과점수당 211.5원은 2026-09-08 제15차 건정심에서 동결이 의결됐습니다. 장기요양보험료율 0.9994%(건강보험료의 13.90%)는 2026-10-30 장기요양위원회 의결, 입법예고(공고 제2026-846호)를 거쳐 2026-12-22 국무회의에서 의결됐으나 2026-12-23 기준 공포 전입니다. 2027년 지역 월 하한·상한은 아직 고시 전이어서 이 계산기는 2026년 값(20,160원·4,591,740원)을 가정했습니다."
           }
         },
         {
@@ -1457,9 +1464,9 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
    2027 건강보험료 피부양자·지역가입자·임의계속가입 손익 비교 — 계산 엔진
-   - bykosh.com 건강보험 키트(_src/kit_spec.py · verify.py 의 독립 모델)를
-     수식·반올림 순서 그대로 옮긴 순수 함수. DOM을 전혀 건드리지 않습니다.
-   - 모든 금액은 원 단위 절사(양수: 버림, Python int()와 동일).
+   - 국민건강보험법 시행령·시행규칙의 보험료 산정식과 절사 순서를
+     그대로 옮긴 순수 함수. DOM을 전혀 건드리지 않습니다.
+   - 모든 보험료 금액은 10원 미만 절사(FLOOR(x/10)*10).
    - 외부 전송·저장 없음.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function (root) {
@@ -1485,7 +1492,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
   /* 연도별 요율·기준값
      - 2026: 확정 (시행령 §44① 7.19%, 부과점수당 211.5원, 장기요양 0.9448% → 13.14%, 하한 20,160원 / 상한 4,591,740원)
      - 2027: 건강보험료율 7.19%·부과점수당 211.5원은 2026-09-08 제15차 건정심 동결 의결,
-             장기요양 0.9994%(→13.90%)는 의결·입법예고·국무회의(2026-12-17) 거친 공포 전,
+             장기요양 0.9994%(→13.90%)는 의결·입법예고·2026-12-22 국무회의 의결(공포 전),
              상·하한은 미고시로 2026년 값 가정 */
   var RATES = {
     2026: {
@@ -1494,8 +1501,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       work_cap: 9183480, work_floor: 20160,
       min_income_monthly: 280000, min_premium: 20160,
       prop_ded: 100000000, jeonwolse_rate: 0.30, rent_mult: 40, mortgage_ded_cap: 50000000,
-      eval_100: 1.0, eval_50: 0.5, wage_other_ded: 20000000,
-      vol_discount: 0.5, vol_months: 36, vol_elig_months: 12, vol_lookback: 18,
+      eval_100: 1.0, eval_50: 0.5, wage_other_ded: 20000000, wother_cap: 4591740,
+      vol_discount: 0.5, vol_months: 36, vol_elig_days: 365, vol_lookback: 18,
       vol_apply_months: 2, due_day: 10,
       pibu_income_limit: 20000000, pibu_biz_limit: 5000000, pibu_fin_threshold: 10000000,
       pibu_prop_base: 540000000, pibu_prop_high: 900000000, pibu_high_income: 10000000,
@@ -1509,18 +1516,24 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       work_cap: 9183480, work_floor: 20160,
       min_income_monthly: 280000, min_premium: 20160,
       prop_ded: 100000000, jeonwolse_rate: 0.30, rent_mult: 40, mortgage_ded_cap: 50000000,
-      eval_100: 1.0, eval_50: 0.5, wage_other_ded: 20000000,
-      vol_discount: 0.5, vol_months: 36, vol_elig_months: 12, vol_lookback: 18,
+      eval_100: 1.0, eval_50: 0.5, wage_other_ded: 20000000, wother_cap: 4591740,
+      vol_discount: 0.5, vol_months: 36, vol_elig_days: 365, vol_lookback: 18,
       vol_apply_months: 2, due_day: 10,
       pibu_income_limit: 20000000, pibu_biz_limit: 5000000, pibu_fin_threshold: 10000000,
       pibu_prop_base: 540000000, pibu_prop_high: 900000000, pibu_high_income: 10000000,
       pibu_sib_prop: 180000000, pibu_support_prop_cap: 900000000, pibu_sib_support_cap: 300000000,
       pibu_sib_age_lo: 30, pibu_sib_age_hi: 65,
-      ltc_status: '공포 전(국무회의 2026-12-17)'
+      ltc_status: '공포 전(국무회의 2026-12-22 의결)'
     }
   };
 
-  /* 원 단위 절사 — Python int()와 동일(0 방향 절사) */
+  /* 10원 미만 절사(FLOOR(x/10)*10) — 공단 고지·모의계산 관행.
+     부동소수점 오차로 10의 배수가 살짝 아래로 떨어지는 것을 막기 위해 1e-9를 더한다. */
+  function rd10(x) {
+    if (x === null || x === undefined || !isFinite(x)) return 0;
+    return x >= 0 ? Math.floor(x / 10 + 1e-9) * 10 : -Math.floor(-x / 10 + 1e-9) * 10;
+  }
+  /* 원 단위 절사(보험료가 아닌 소득·평균 보수월액 등) */
   function rd(x) {
     if (x === null || x === undefined || !isFinite(x)) return 0;
     return x >= 0 ? Math.floor(x) : -Math.floor(-x);
@@ -1563,18 +1576,20 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     return PROP_GRADES[Math.min(grade, 60) - 1][2];
   }
 
-  /* ── 본체: 키트 verify.py model(P)의 1:1 포팅 ─────────────────────────── */
+  /* ── 본체: 보험료 산정 모델 ────────────────────────────────────────────── */
   function compute(P) {
     P = P || {};
     var y = (Number(P.year) === 2026) ? 2026 : 2027;
     var R = RATES[y];
     var hea = R.hea_rate, ltc_ratio = R.ltc_ratio;
     var score_price = R.score_price, floor_ = R.local_floor, cap = R.local_cap;
+    var wfloor = R.work_floor, wcap = R.work_cap;
     var min_inc = R.min_income_monthly, min_prem = R.min_premium;
     var prop_ded = R.prop_ded, jw_rate = R.jeonwolse_rate, rent_mult = R.rent_mult;
     var mort_cap = R.mortgage_ded_cap, eval100 = R.eval_100, eval50 = R.eval_50;
-    var wother_ded = R.wage_other_ded, disc = R.vol_discount, vmonths = R.vol_months;
-    var elig = R.vol_elig_months, apply_m = R.vol_apply_months, due_day = R.due_day;
+    var wother_ded = R.wage_other_ded, wother_cap = R.wother_cap;
+    var disc = R.vol_discount, vmonths = R.vol_months;
+    var elig = R.vol_elig_days, apply_m = R.vol_apply_months, due_day = R.due_day;
     var pi = R.pibu_income_limit, pb = R.pibu_biz_limit, pfin = R.pibu_fin_threshold;
     var pbase = R.pibu_prop_base, phigh = R.pibu_prop_high, phinc = R.pibu_high_income;
     var psib = R.pibu_sib_prop, psup = R.pibu_support_prop_cap, psibsup = R.pibu_sib_support_cap;
@@ -1727,14 +1742,14 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var c20 = rd(pen * eval50), c21 = rd(wage * eval50), c22 = etc;
     var c23b = c17 + c18 + c19 + c20 + c21 + c22;
     var c24 = rd(c23b / 12.0);
-    var c27 = (c24 <= min_inc) ? min_prem : rd(c24 * hea);
+    var c27 = (c24 <= min_inc) ? min_prem : rd10(c24 * hea);
     var c31 = ptax, c32 = jeonwol, c33b = c31 + c32;
     var c34 = prop_ded, c35 = Math.min(mort, mort_cap);
     var c36 = Math.max(0, c33b - c34 - c35);
-    var c37 = propGrade(c36), c38 = propPoints(c37), c39 = rd(c38 * score_price);
+    var c37 = propGrade(c36), c38 = propPoints(c37), c39 = rd10(c38 * score_price);
     var c45 = c27 + c39;
     var c46 = Math.max(floor_, Math.min(cap, c45));
-    var c47 = rd(c46 * ltc_ratio), c48 = c46 + c47, c49 = c48 * 12;
+    var c47 = rd10(c46 * ltc_ratio), c48 = c46 + c47, c49 = c48 * 12;
 
     /* ── 05 임의계속가입 ── */
     var c8v;
@@ -1751,13 +1766,15 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       due.d = due_day;
       deadline = addMonths(due, apply_m);
     }
-    var c23v = rd(wage_avg * hea);
-    var c25v = rd(c23v * (1 - disc));
+    var c23_raw = rd10(wage_avg * hea);
+    var c23v = (wage_avg > 0) ? Math.min(wcap, Math.max(wfloor, c23_raw)) : 0;
+    var c25v = rd10(c23v * (1 - disc));
     var c26 = wo100 + wo50;
     var c27v = c26 ? ((wo100 * eval100 + wo50 * eval50) / c26) : 0;
-    var c28v = (c26 > wother_ded) ? rd(Math.max(0, c26 - wother_ded) / 12.0 * c27v * hea) : 0;
+    var c28_raw = (c26 > wother_ded) ? rd10(Math.max(0, c26 - wother_ded) / 12.0 * c27v * hea) : 0;
+    var c28v = Math.min(wother_cap, c28_raw);
     var c29v = c25v + c28v;
-    var c30v = rd(c29v * ltc_ratio);
+    var c30v = rd10(c29v * ltc_ratio);
     var c31v = c29v + c30v;
     var c32v = c31v * 12;
 
@@ -1778,8 +1795,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var years = [];
     for (var m = 1; m <= 36; m++) {
       var yr = Math.floor((m - 1) / 12) + 1;
-      var dvol = rd(c31v * Math.pow(1 + vg, yr - 1));
-      var dloc = rd(c48 * Math.pow(1 + lg, yr - 1));
+      var dvol = rd10(c31v * Math.pow(1 + vg, yr - 1));
+      var dloc = rd10(c48 * Math.pow(1 + lg, yr - 1));
       var df = dloc - dvol;
       cum += df;
       diffs.push(df); cums.push(cum);
@@ -1832,7 +1849,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       vol: {
         c8v: c8v, c10: c10,
         acq: iso(acq), first: iso(first), due: iso(due), deadline: iso(deadline),
-        c22: wage_avg, c23: c23v, c25: c25v, c26: c26, c27: c27v, c28: c28v,
+        c22: wage_avg, c23: c23v, c23_raw: c23_raw, c25: c25v, c26: c26, c27: c27v, c28: c28v, c28_raw: c28_raw,
         c29: c29v, c30: c30v, c31: c31v, c32: c32v,
         c43: c43, c44: c44, c45: c45v, c46: c46v, c47: c47v, c48: c48v,
         c90: revers, c91: cums[cums.length - 1],
@@ -1956,10 +1973,10 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       veteran: S.veteran,
       biz_reg: S.bizReg,
       sub_cond: S.subCond,
-      career: S.careerOk ? 18 : 10,
+      career: S.careerOk ? 365 : 364,
       ceo: S.ceo,
       wage12: w12,
-      wage_other100: 0,
+      wage_other100: readNum('wo100'),
       wage_other50: readNum('wo50'),
       biz: readNum('biz'),
       rental: readNum('rental'),
@@ -1983,7 +2000,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
 
   /* ── 입력칸 포맷 ─────────────────────────────────────────── */
   var moneyIds = ['wageAvg', 'biz', 'fin', 'rental', 'pension', 'wage', 'etc',
-    'propTax', 'deposit', 'monthlyRent', 'mortgage', 'wo50', 'spIncome', 'spBiz'];
+    'propTax', 'deposit', 'monthlyRent', 'mortgage', 'wo100', 'wo50', 'spIncome', 'spBiz'];
   var smallNumIds = ['age', 'lg', 'vg'];
 
   function formatMoneyInput(el) {
@@ -2383,7 +2400,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     setText('volDisc', won(v.c25));
     setText('volOther', won(v.c28));
     if (v.c26 > R.wage_other_ded) {
-      setHTML('volOtherNote', '보수 외 소득 ' + won(v.c26) + ' − 2,000만원 = ' + won(v.c26 - R.wage_other_ded) + ' ÷ 12 × 평가율 ' + pct1(v.c27) + ' × 7.19% = <b>' + won(v.c28) + '</b>');
+      var capTxt = (v.c28_raw > v.c28) ? ' → 월 상한 ' + fmt(R.wother_cap) + '원 적용(2026년 고시 가정)' : '';
+      setHTML('volOtherNote', '보수 외 소득 ' + won(v.c26) + ' − 2,000만원 = ' + won(v.c26 - R.wage_other_ded) + ' ÷ 12 × 평가율 ' + pct1(v.c27) + ' × 7.19% = <b>' + won(v.c28) + '</b>' + capTxt);
     } else {
       setText('volOtherNote', v.c26 > 0 ? '보수 외 소득 ' + won(v.c26) + '은 2,000만원 이하 → 보수 외 소득월액보험료 0원.' : '보수 외 소득 2,000만원 이하 → 보수 외 소득월액보험료 0원.');
     }
@@ -2400,7 +2418,10 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     if (!v.deadline) setText('volScheduleNote', '퇴직일을 입력하면 자격 취득일·최초 부과 월·납부기한·신청 마감일이 계산됩니다.');
     else if (eligible) setText('volScheduleNote', '지역가입자가 된 뒤 처음 고지받은 지역보험료의 납부기한(' + v.due + ')에서 2개월이 지나기 전까지 신청해야 합니다. 마감일은 ' + v.deadline + '입니다.');
     else setText('volScheduleNote', '임의계속가입 대상이 아니면 위 일정은 적용되지 않습니다.');
-    setHTML('volRateNote', '임의계속가입 보험료 = 퇴직 전 12개월 평균 보수월액 × 7.19% × 50%(경감) + 보수 외 소득월액보험료 + 장기요양보험료(건강보험료 × ' + ltcPct + '). 최대 36개월 유지 후 지역가입자로 전환됩니다.' +
+    var clampTxt = '';
+    if (v.c23_raw > R.work_cap) clampTxt = ' 보수월액보험료는 상한 ' + fmt(R.work_cap) + '원 적용(2026년 고시 가정).';
+    else if (v.c23_raw > 0 && v.c23_raw < R.work_floor) clampTxt = ' 보수월액보험료는 하한 ' + fmt(R.work_floor) + '원 적용(2026년 고시 가정).';
+    setHTML('volRateNote', '임의계속가입 보험료 = 퇴직 전 12개월 평균 보수월액 × 7.19% × 50%(경감) + 보수 외 소득월액보험료 + 장기요양보험료(건강보험료 × ' + ltcPct + '). 최대 36개월 유지 후 지역가입자로 전환됩니다.' + clampTxt +
       (m.year === 2027 ? ' 2027년 장기요양 비율 13.90%는 공포 전 기준입니다.' : ''));
   }
 

@@ -89,7 +89,7 @@ LASTMOD_BY_PATH = {
     "/unemployment-calculator/": "2026-12-22",
     "/year-end-tax-calculator/": "2026-12-22",
     "/net-pay-calculator/": "2026-12-22",
-    "/health-insurance-calculator/": "2026-12-22",
+    "/health-insurance-calculator/": "2026-12-23",
     # 2026-12-22: /jeonse-wolse-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
     "/jeonse-wolse-calculator/": "2026-12-23",
     # 2026-12-22: /vat-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
