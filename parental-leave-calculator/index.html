@@ -833,6 +833,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="rowline sub"><span class="k">부모2 감액 후 합계 (회사 금품 반영)</span><span class="v" id="lvAdj2">—</span></div>
       </div>
       <div class="warnbox" id="leaveWarn"></div>
+      <p class="row-note">‘부모1 선지급액·추가 정산액’은 부모1이 먼저 육아휴직을 신청한다고 가정한 표시입니다. 부모2가 먼저 신청하면 선지급·정산 순서가 반대가 되며, 가구 최종 합계는 같습니다.</p>
 
       <h3 class="sub-h">부모1 월별 급여 표 <span class="opt">1~6개월 통상임금 100% · 7개월~ 80% · 하한 70만</span></h3>
       <div class="tblwrap simwrap">
@@ -927,7 +928,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="rowline sub"><span class="k">공단 지급 합계 (비과세)</span><span class="v" id="btIns">—</span></div>
         <div class="rowline sub"><span class="k">회사 지급 합계 (과세)</span><span class="v" id="btCo">—</span></div>
       </div>
-      <p class="row-note">고용보험 급여(공단 지급)는 비과세이고, 회사가 근로기준법에 따라 직접 지급하는 출산전후휴가 유급분(차액)은 과세됩니다. 최저임금 하한은 <b>휴가 시작일</b> 기준으로 2026년 10,320원 / 2027년 10,700원을 적용합니다.</p>
+      <p class="row-note">고용보험 급여(공단 지급)는 비과세이고, 회사가 근로기준법에 따라 직접 지급하는 출산전후휴가 유급분(차액)은 과세됩니다. 최저임금 하한과 상한액은 <b>출생 연도</b> 기준으로 2026년(10,320원·확정 상한) / 2027년(10,700원·행정예고 상한)을 자동 선택합니다. 산전 휴가로 휴가 기간이 연도를 걸치면 휴가 시작일 기준 최저임금·상한을 별도로 확인하세요.</p>
     </div>
 
     <!-- ④ 육아기 근로시간 단축 -->
@@ -1005,7 +1006,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
               <tr><td data-label="항목">배우자 출산전후휴가 20일 · 난임치료휴가 4일 · 배우자 유산·사산휴가 3일</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">우선지원대상기업만 공단 지급. 1일 통상임금 = ÷209×8 (출산전후는 ÷30).</td></tr>
               <tr><td data-label="항목">육아기 근로시간 단축급여 — 최초 10시간 100%(기준금액 상한 250만) · 나머지 80%(160만) · 하한 50만 · 감액</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">2026-01-01 상향 기준, 2027년 동일. 주 15~35시간.</td></tr>
               <tr><td data-label="항목">부모급여·첫만남이용권·아동수당(현행) ↔ 아이맞이지원금·아동기본수당·가정보육 가산금(2027 개편)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">24개월 표 · 전환기 차액 정산 참고값(복지부 예시 공식). 가정보육 가산금 1~6월 소급은 미확인.</td></tr>
-              <tr><td data-label="항목">개월 미만 일할(월 중간 휴직 시작·종료) · 단기 육아휴직(1~2주) · 공무원·교원 배우자 6+6 · 자동육아휴직제 · 2027년 6월 예정 제도</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">법령·지침 확인 후 고용센터 상담이 필요합니다.</td></tr>
+              <tr><td data-label="항목">개월 미만 일할(월 중간 휴직 시작·종료) · 단기 육아휴직(1~2주) · 공무원·교원 배우자 6+6 · 자동육아휴직제 · 본인 유산·사산휴가(10~90일) · 배우자 출산전후휴가 §104 감액(FAQ 참고) · 2027년 6월 예정 제도(근로·자녀장려금 수급 가구 무급 30일 상한 폐지·1인 자영업자 육아수당)</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">법령·지침 확인 후 고용센터 상담이 필요합니다.</td></tr>
               <tr><td data-label="항목">사업주 지원금(대체인력·업무분담·육아휴직 지원금 특례)</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">근로자 수령액 계산 범위입니다.</td></tr>
             </tbody>
           </table>
@@ -1156,7 +1157,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
               <tr><td data-label="항목">아이맞이지원금 — 둘째</td><td class="val" data-label="기준값">12,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">둘째 1,200만원.</td></tr>
               <tr><td data-label="항목">아이맞이지원금 — 셋째 이상</td><td class="val" data-label="기준값">15,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">셋째 이상 1,500만원.</td></tr>
               <tr><td data-label="항목">아이맞이지원금 — 우대지역 추가</td><td class="val" data-label="기준값">5,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">행정안전부 지방우대지수 우대지역 +500만원.</td></tr>
-              <tr><td data-label="항목">아동기본수당 — 월 (기본지역, 13세 미만)</td><td class="val" data-label="기준값">200,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">월 20만원(현금 10 + 지역사랑상품권 10) — 0세~13세 미만. 2027년 10세 미만 → 매년 1세 상향(2030년 13세 미만).</td></tr>
+              <tr><td data-label="항목">아동기본수당 — 월 (기본지역, 13세 미만)</td><td class="val" data-label="기준값">200,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">월 20만원(현금 10 + 지역사랑상품권 10) — 2027-01-01 이후 출생아, 13세 미만. (별도로 2026-12-31 이전 출생아의 종전 아동수당은 2027년 10세 미만 → 매년 1세 상향, 2030년 13세 미만.)</td></tr>
               <tr><td data-label="항목">아동기본수당 — 월 (우대지역)</td><td class="val" data-label="기준값">300,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">우대지역 월 30만원 (현금 15 + 상품권 15).</td></tr>
               <tr><td data-label="항목">아동기본수당 — 0~1세 가정보육 가산금 (월)</td><td class="val" data-label="기준값">300,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">어린이집 미이용 0~1세 +월 30만원 → 기본지역 가정보육 0~1세 월 50만원·우대지역 60만원.</td></tr>
               <tr class="sec-row"><td colspan="4">⑥ 사업주 지원금 — 고용보험법 시행령 §29, 고용노동부고시 제2026-52호 별표 5 (2026.1.1~)</td></tr>
@@ -1258,9 +1259,9 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           <li><a href="https://www.work24.go.kr/cm/c/f/1100/selecSimulate12.do?systClId=SC00000251&amp;systId=SI00000402" target="_blank" rel="noopener">고용24 — 육아휴직급여 모의계산 · 육아기 근로시간 단축급여 · 부모함께육아휴직제 안내</a></li>
           <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/2604/4-2-1-4/parsed/content.view.html" target="_blank" rel="noopener">법제처 easylaw — 육아휴직급여·출산전후휴가급여·대체인력지원금·업무분담지원금 안내</a></li>
           <li><a href="https://www.betterfuture.go.kr/home/kor/M916047858/board.do?act=detail&amp;idx=3131" target="_blank" rel="noopener">인구전략위원회 — 2027년 7월 이후 아이맞이지원금·아동기본수당 개편 Q&amp;A (2026.9.23 — 예산 확정, 법률 미공포)</a></li>
-          <li><a href="https://www.bokjiro.go.kr/" target="_blank" rel="noopener">복지로 — 2026년 부모급여 지원 안내 (2026.1.13) · 아동수당 신청 안내</a></li>
+          <li><a href="https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309189_1141.html" target="_blank" rel="noopener">복지로 — 2026년 부모급여 지원 안내 (2026.1.13) · 아동수당 신청 안내</a></li>
           <li><a href="https://www.gov.kr/portal/service/serviceInfo/135200005015" target="_blank" rel="noopener">정부24 — 첫만남이용권 지원 — 첫째 200만원, 둘째 이상 300만원 (2024.1.1 이후 출생아)</a></li>
-          <li><a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부 — 출산전후휴가 급여등 상한액 고시 행정예고 — 공고 제2026-614호 (2026.12.18) — 2027년 30일 225만원·배우자 20일 1,722,400원 (확정 고시 전)</a></li>
+          <li><a href="https://moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200882" target="_blank" rel="noopener">고용노동부 — 출산전후휴가 급여등 상한액 고시 행정예고 — 공고 제2026-614호 (2026.12.18) — 2027년 30일 225만원·배우자 20일 1,722,400원 (확정 고시 전)</a></li>
           <li><a href="https://www.betterfuture.go.kr/home/kor/M916047858/board.do?act=detail&amp;idx=3131" target="_blank" rel="noopener">국회 · 인구전략위원회 — 아동수당법 개정안(2224172) — 2026.12.21 법사위 수정가결·본회의 대기 — 아이맞이지원금·아동기본수당 2027.7.1 시행·2027.1.1 출생아 소급 (2027년 예산 확정)</a></li>
           <li><a href="https://moel.go.kr/policy/policydata/view.do?bbs_seq=20250100172" target="_blank" rel="noopener">고용노동부 — 2025년 1월 1일부터 달라지는 육아지원제도 — 사후지급금 폐지·상한 인상·1년 6개월 (2025.1.6)</a></li>
           <li><a href="https://moel.go.kr/news/hongbo/hongboList.do?bbs_seq=20260100596" target="_blank" rel="noopener">고용노동부 — 육아휴직 업무분담 지원금 — 30인 미만 월 최대 60만원 (2026.1.15 홍보자료)</a></li>
@@ -1497,7 +1498,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     leave_rate2: 1.0, leave_cap2: 2000000,
     leave_rate3: 0.80, leave_cap3: 1600000,
     leave_floor: 700000,
-    leave_ext_months: 18, leave_ext_min: 3, leave_min_days: 30, leave_ins_days: 180,
+    leave_ext_months: 18, leave_ext_min: 3, leave_base_months: 12, leave_min_days: 30, leave_ins_days: 180,
     joint_age: 18, joint_months: 6,
     joint_cap1: 2500000, joint_cap2: 2500000, joint_cap3: 3000000,
     joint_cap4: 3500000, joint_cap5: 4000000, joint_cap6: 4500000,
@@ -1600,10 +1601,14 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     else ext18 = '불가 — 부모 모두 각 3개월 이상 사용 시 가능 (기본 12개월)';
 
     var leave_check;
+    var ext_unmet = (ext18.indexOf('불가') >= 0);
     if (m1 === 0) leave_check = '입력 대기';
-    else if (m1 > C.leave_ext_months && ext18.indexOf('불가') >= 0) leave_check = '⚠ 12개월 초과 — 1년 6개월 요건 미충족';
-    else if (m2 > 0 && m2 > C.leave_ext_months && ext18.indexOf('불가') >= 0) leave_check = '⚠ 부모2 12개월 초과 — 1년 6개월 요건 미충족';
+    else if (m1 > C.leave_base_months && ext_unmet) leave_check = '⚠ 12개월 초과 — 1년 6개월 요건 미충족';
+    else if (m2 > 0 && m2 > C.leave_base_months && ext_unmet) leave_check = '⚠ 부모2 12개월 초과 — 1년 6개월 요건 미충족';
     else leave_check = 'OK — 최대 ' + numstr(Math.max(m1, m2)) + '개월 사용';
+    /* D-1 수정: 1년 6개월 요건 미충족 시 급여는 기본 한도(leave_base_months=12)까지만 반영 */
+    var m1_eff = ext_unmet ? Math.min(m1, C.leave_base_months) : m1;
+    var m2_eff = ext_unmet ? Math.min(m2, C.leave_base_months) : m2;
 
     var redchk1;
     if (red1 === '') redchk1 = '입력 대기';
@@ -1664,7 +1669,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         var gen_rate = (m <= 6) ? C.leave_rate1 : C.leave_rate3;
         var gen_cap = m <= 3 ? C.leave_cap1 : (m <= 6 ? C.leave_cap2 : C.leave_cap3);
         var gen = Math.min(Math.max(wage * gen_rate, C.leave_floor), gen_cap);
-        var gain = (typ.indexOf('부모함께') >= 0) ? (pay - gen) : 0;
+        var gain = (typ.indexOf('부모함께') >= 0 || typ.indexOf('한부모') >= 0) ? (pay - gen) : 0;
         var note = (pay === cap) ? '상한 적용' : '';
         rows.push({ seg: seg, rate: rate, cap: cap, base: base, pay: pay, gen: gen, gain: gain, note: note });
       }
@@ -1672,8 +1677,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     }
 
     var ben1 = num(P.ben1), ben2 = num(P.ben2);
-    var p1 = leave_rows(w1, m1, type1, common);
-    var p2 = leave_rows(w2, m2, type2, common);
+    var p1 = leave_rows(w1, m1_eff, type1, common);
+    var p2 = leave_rows(w2, m2_eff, type2, common);
     var i, x, r;
     for (i = 0; i < p1.length; i++) { x = p1[i]; x.adj = Math.max(0, Math.min(x.pay, w1 - ben1)); }
     for (i = 0; i < p2.length; i++) { x = p2[i]; x.adj = Math.max(0, Math.min(x.pay, w2 - ben2)); }
@@ -1699,23 +1704,27 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     O['02:C26'] = '유효 ' + c26 + '개월'; O['02:C48'] = '유효 ' + c48 + '개월';
 
     var cal_d = 0, cal_f = 0;
-    /* C-1 수정: 가구 월별 달력을 개시 시점 + 사용 개월만큼(최대 60개월) 확장
-       (k=1..18 → 52~69행, k=19.. → 71행~; 70행은 합계 자리라 건너뜀) */
+    /* C-1 수정: 가구 월별 달력을 개시 시점 + 사용 개월만큼(최대 60개월) 확장.
+       D-2 수정: 달력은 전용 키 CAL:k에 저장해 요약 대역(02:D74:D91)·감액 대역(02:D95:D98)과의
+       충돌을 원천 차단. k=1..18은 기존 독자 호환을 위해 02:C52:H69에 같은 값을 병기. */
     var ncal = Math.max(18, Math.min(60, Math.max(start1 + m1, start2 + m2)));
     for (var k = 1; k <= ncal; k++) {
-      r = (k <= 18) ? (51 + k) : (52 + k);
       var idx1 = k - start1, cval, dval;
-      if (idx1 >= 1 && idx1 <= m1) { cval = idx1; dval = p1[idx1 - 1].pay; } else { cval = '-'; dval = 0; }
+      if (idx1 >= 1 && idx1 <= m1_eff) { cval = idx1; dval = p1[idx1 - 1].pay; } else { cval = '-'; dval = 0; }
       var idx2 = k - start2, eval_, fval;
-      if (idx2 >= 1 && idx2 <= m2) { eval_ = idx2; fval = p2[idx2 - 1].pay; } else { eval_ = '-'; fval = 0; }
+      if (idx2 >= 1 && idx2 <= m2_eff) { eval_ = idx2; fval = p2[idx2 - 1].pay; } else { eval_ = '-'; fval = 0; }
       var gval = dval + fval;
       var meme;
       if (dval > 0 && fval > 0) meme = '맞돌봄 — 부모 모두 육아휴직';
       else if (dval > 0) meme = '부모1만';
       else if (fval > 0) meme = '부모2만';
       else meme = '-';
-      O['02:C' + r] = cval; O['02:D' + r] = dval; O['02:E' + r] = eval_; O['02:F' + r] = fval;
-      O['02:G' + r] = gval; O['02:H' + r] = meme;
+      O['CAL:' + k] = { c: cval, d: dval, e: eval_, f: fval, g: gval, h: meme };
+      if (k <= 18) {
+        r = 51 + k;
+        O['02:C' + r] = cval; O['02:D' + r] = dval; O['02:E' + r] = eval_; O['02:F' + r] = fval;
+        O['02:G' + r] = gval; O['02:H' + r] = meme;
+      }
       cal_d += dval; cal_f += fval;
     }
     /* C-1: 가구 합계는 달력 행 수와 무관하게 부모1 전 기간 + 부모2 전 기간 합 */
@@ -1786,6 +1795,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var D30 = use_ok ? sp_cap * D25 / C.spouse_days : 0;
     var D31 = (use_ok && D27 === '우선지원대상기업') ? Math.min(D29, D30) : 0;
     var D32 = use_ok ? ((D27 === '우선지원대상기업') ? Math.max(0, D29 - D31) : D29) : 0;
+    if (D32 > 0 && D32 < 1) D32 = 0; /* m-3: 1원 미만 회사 차액은 0원 처리 */
     var D33 = D31 + D32;
     O['03:D24'] = D24; O['03:D25'] = D25; O['03:D26'] = D26; O['03:D27'] = D27;
     O['03:D28'] = D28; O['03:D29'] = D29; O['03:D30'] = D30; O['03:D31'] = D31; O['03:D32'] = D32; O['03:D33'] = D33;
@@ -2289,7 +2299,7 @@ var KIT_CONFIG = {
     if (waiting) {
       sub = '출생일과 부모 통상임금·휴직 개월을 입력하면 결과가 바로 나옵니다.';
     } else {
-      sub = '육아휴직 ' + won(O['06:E12']) + ' (부모함께 이득 ' + won(O['06:H12']) + ') · 출산전후휴가 ' + won(O['06:K12']) +
+      sub = '육아휴직 ' + won(O['06:E12']) + ' (' + ((P.single === '예') ? '한부모 특례 이득 ' : '부모함께 이득 ') + won(O['06:H12']) + ') · 출산전후휴가 ' + won(O['06:K12']) +
         ' · 단축 월 ' + won(O['06:E16']) + ' · 양육지원 24개월 ' + won(O['06:H16']) +
         (P.birthdate ? ' · 자녀 ' + P.birthdate + ' 출생' : '');
     }
@@ -2308,6 +2318,7 @@ var KIT_CONFIG = {
     /* 결과 경고 */
     var items = [];
     if (String(O['01:D46']).indexOf('⚠') === 0) items.push(['fail', '기간', warnText(O['01:D46'])]);
+    if (String(O['01:D46']).indexOf('12개월 초과') >= 0) items.push(['warn', '기간 요건', '1년 6개월 특례는 부모 모두 각 3개월 이상 육아휴직을 사용해야 적용됩니다. 요건을 충족하지 못해 12개월을 넘는 기간은 급여에서 제외했습니다(최대 12개월 반영).']);
     if (String(O['01:D47']).indexOf('⚠') === 0) items.push(['warn', '단축', '부모1 — ' + warnText(O['01:D47'])]);
     if (String(O['01:D48']).indexOf('⚠') === 0) items.push(['warn', '단축', '부모2 — ' + warnText(O['01:D48'])]);
     if (String(O['01:D49']).indexOf('⚠') === 0) items.push(['warn', '요건', '부모1 — ' + warnText(O['01:D49'])]);
@@ -2333,7 +2344,7 @@ var KIT_CONFIG = {
     var famKind = stage.indexOf('현행') === 0 ? 'ok' : (stage.indexOf('전환기') === 0 ? 'warn' : (stage.indexOf('개편') === 0 ? 'warn' : 'skip'));
     setBadge('famBadge', stage.indexOf('현행') === 0 ? '현행' : (stage.indexOf('전환기') === 0 ? '전환기' : (stage.indexOf('개편') === 0 ? '개편' : '입력 대기')), famKind);
     setText('famVerdict', waiting ? '출생일과 지역·출생 순위를 입력하면 양육지원을 계산합니다.' :
-      (stageShort(stage) + ' · 적용 24개월 ' + won(O['05:E92']) + ' (현행 ' + won(O['05:E90']) + ' / 개편 ' + won(O['05:E91']) +
+      (stageShort(stage) + ' · 적용 24개월' + (stage.indexOf('전환기') === 0 ? '(개편 기준·가정보육 가산금 1~6월 소급 가정)' : '') + ' ' + won(O['05:E92']) + ' (현행 ' + won(O['05:E90']) + ' / 개편 ' + won(O['05:E91']) +
        ' · 차이 ' + signed(O['05:E93']) + ')'));
     setText('famStage', String(O['05:E21']));
     setText('famPref', String(O['05:E22']));
@@ -2386,6 +2397,11 @@ var KIT_CONFIG = {
 
     /* ② 육아휴직 */
     var m1 = numOr0(P.months1), m2 = numOr0(P.months2);
+    /* D-1: 1년 6개월 요건 미충족으로 12개월 한도가 적용되면 표·구성도 12개월까지만 표시 */
+    var cap12 = String(O['01:D46']).indexOf('12개월 초과') >= 0;
+    var lbm = window.PLEngine.CONST.leave_base_months;
+    var m1e = cap12 ? Math.min(m1, lbm) : m1;
+    var m2e = cap12 ? Math.min(m2, lbm) : m2;
     var t1 = String(O['01:D43'] || ''), t2 = String(O['01:D44'] || '');
     var leaveBadgeKind = (t1.indexOf('부모함께') >= 0) ? 'ok' : (t1.indexOf('한부모') >= 0 ? 'warn' : (t1 === '입력 대기' ? 'skip' : 'skip'));
     setBadge('leaveBadge', t1 === '입력 대기' ? '입력 대기' : t1.replace(/\s*\(.*\)$/, ''), leaveBadgeKind);
@@ -2425,18 +2441,22 @@ var KIT_CONFIG = {
       }
       return pays.join('·') + '만원 = ' + won(O['02:D' + (base === 8 ? 88 : 89)]) + ' (상한 ' + caps.join('·') + '만원)';
     }
-    setText('lvComp1', compStr(8, m1));
-    setText('lvComp2', compStr(30, m2));
+    setText('lvComp1', compStr(8, m1e));
+    setText('lvComp2', compStr(30, m2e));
 
     var lvItems = [];
     if (String(O['02:D97']).indexOf('⚠') === 0) lvItems.push(['warn', '감액', '부모1 — 회사 금품 ' + won(P.ben1) + '이 통상임금과 급여를 넘어 초과분을 급여에서 뺐습니다(감액 후 ' + won(O['02:D90']) + ').']);
     if (String(O['02:D98']).indexOf('⚠') === 0) lvItems.push(['warn', '감액', '부모2 — 회사 금품 ' + won(P.ben2) + '이 통상임금과 급여를 넘어 초과분을 급여에서 뺐습니다(감액 후 ' + won(O['02:D91']) + ').']);
-    if (Number(O['02:D78']) > 0) lvItems.push(['ok', '6+6', '부모함께 특례 이득 ' + won(O['02:D78']) + ' — 공통 사용 ' + String(O['01:D42']) + '개월에만 6+6 상한을 적용했습니다. 첫 번째 부모는 일반급여로 먼저 받고 두 번째 신청 시 차액(' + won(O['02:D87']) + ')을 함께 정산합니다.']);
+    if (Number(O['02:D78']) > 0) {
+      if (t1.indexOf('한부모') >= 0) lvItems.push(['ok', '한부모', '한부모 특례 이득 ' + won(O['02:D78']) + ' — 1~3개월 상한 300만원(일반 250만원 대비 +50만원×3개월)을 적용했습니다.']);
+      else lvItems.push(['ok', '6+6', '부모함께 특례 이득 ' + won(O['02:D78']) + ' — 공통 사용 ' + String(O['01:D42']) + '개월에만 6+6 상한을 적용했습니다. 첫 번째 부모는 일반급여로 먼저 받고 두 번째 신청 시 차액(' + won(O['02:D87']) + ')을 함께 정산합니다.']);
+    }
     if (m1 > 0 && m2 === 0 && P.single !== '예') lvItems.push(['warn', '6+6', '부모2가 육아휴직을 쓰지 않으면 6+6 부모함께육아휴직제를 받을 수 없습니다(일반 기준으로 계산).']);
     if (Number(O['01:D42']) > 0 && Number(O['01:D42']) < 6 && (m1 > Number(O['01:D42']) || m2 > Number(O['01:D42']))) {
       lvItems.push(['warn', '공통 기간', '공통 사용 기간이 ' + String(O['01:D42']) + '개월이라 6+6 상한은 첫 ' + String(O['01:D42']) + '개월에만 적용되고, 나머지 개월은 일반 상한(1~3개월 250만·4~6개월 200만·7개월~ 160만원)이 적용됩니다.']);
     }
     if (t1.indexOf('한부모') >= 0) lvItems.push(['ok', '한부모', '한부모 특례 — 1~3개월 상한 300만원, 최대 18개월(3,420만원) 적용.']);
+    if (cap12) lvItems.push(['warn', '기간 요건', '1년 6개월 특례는 부모 모두 각 3개월 이상 육아휴직을 사용해야 적용됩니다. 요건 미충족으로 12개월을 넘는 기간은 급여에서 제외해 표에 반영했습니다(최대 12개월).']);
     renderWarn('leaveWarn', lvItems, '감액·기간 요건에서 주의할 항목이 없습니다.');
 
     function leaveTable(tbId, base, months) {
@@ -2462,21 +2482,21 @@ var KIT_CONFIG = {
       }
       setHTML(tbId, h);
     }
-    leaveTable('lvTbl1', 8, m1);
-    leaveTable('lvTbl2', 30, m2);
+    leaveTable('lvTbl1', 8, m1e);
+    leaveTable('lvTbl2', 30, m2e);
 
     var calHtml = '';
     var calN = Math.min(60, Math.max(numOr0(P.start1) + m1, numOr0(P.start2) + m2));
     if (calN <= 0) calHtml = '<tr class="dim"><td data-label="가구 월차">—</td><td class="num" data-label="부모1 월차">—</td><td class="num" data-label="부모1 급여">0원</td><td class="num" data-label="부모2 월차">—</td><td class="num" data-label="부모2 급여">0원</td><td class="num" data-label="가구 합계">0원</td><td data-label="비고">휴직 미사용</td></tr>';
     for (var k = 1; k <= calN; k++) {
-      var rr = (k <= 18) ? (51 + k) : (52 + k);
+      var cell = O['CAL:' + k] || { c: '-', d: 0, e: '-', f: 0, g: 0, h: '-' };
       calHtml += '<tr><td data-label="가구 월차">' + k + '개월차</td>' +
-        '<td class="num" data-label="부모1 월차">' + String(O['02:C' + rr]) + '</td>' +
-        '<td class="num" data-label="부모1 급여">' + won(O['02:D' + rr]) + '</td>' +
-        '<td class="num" data-label="부모2 월차">' + String(O['02:E' + rr]) + '</td>' +
-        '<td class="num" data-label="부모2 급여">' + won(O['02:F' + rr]) + '</td>' +
-        '<td class="num" data-label="가구 합계">' + won(O['02:G' + rr]) + '</td>' +
-        '<td data-label="비고">' + String(O['02:H' + rr]) + '</td></tr>';
+        '<td class="num" data-label="부모1 월차">' + String(cell.c) + '</td>' +
+        '<td class="num" data-label="부모1 급여">' + won(cell.d) + '</td>' +
+        '<td class="num" data-label="부모2 월차">' + String(cell.e) + '</td>' +
+        '<td class="num" data-label="부모2 급여">' + won(cell.f) + '</td>' +
+        '<td class="num" data-label="가구 합계">' + won(cell.g) + '</td>' +
+        '<td data-label="비고">' + String(cell.h) + '</td></tr>';
     }
     setHTML('calTbl', calHtml);
 
