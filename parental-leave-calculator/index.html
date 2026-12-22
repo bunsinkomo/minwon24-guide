@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 육아휴직급여·출산전후휴가·부모급여 계산기 | 6+6 부모육아휴직제·육아기 근로시간 단축 무료 계산</title>
+<meta name="description" content="출생일과 부모 통상임금·휴직 개월만 넣으면 육아휴직급여(일반 250·200·160만원, 6+6 부모함께 250~450만원, 한부모 300만원), 출산전후휴가(90·100·120일), 배우자 출산전후휴가 20일, 육아기 근로시간 단축급여, 그리고 출생일 3구간에 따른 부모급여·첫만남이용권(현행)과 아이맞이지원금·아동기본수당(2027 개편)을 한 화면에서 계산합니다. 선지급·추가 정산, 회사 금품 감액, 최저임금 하한, 2026 확정 vs 2027 행정예고 구분까지 무료로 확인하세요.">
+<meta name="keywords" content="육아휴직급여 계산기, 2027 육아휴직급여, 6+6 부모육아휴직제, 부모함께육아휴직제 계산기, 육아휴직 250만원, 출산전후휴가 급여 계산기, 출산휴가 90일 220만원, 2027 출산전후휴가 225만원, 배우자 출산전후휴가 20일, 1,684,210원, 1,722,400원, 부모급여 계산기, 부모급여 0세 100만, 1세 50만, 첫만남이용권 200만, 아이맞이지원금, 아동기본수당, 2027 육아휴직 개편, 육아기 근로시간 단축급여 250만 160만, 한부모 육아휴직 300만, 육아휴직 감액, 최저임금 하한, 우선지원대상기업 출산휴가, 2027 최저임금 10700원">
+<meta name="author" content="bykosh">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bykosh.com/parental-leave-calculator/">
+<meta name="theme-color" content="#4338CA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="2027 육아휴직급여·출산전후휴가·부모급여 계산기 | 6+6 부모육아휴직제·육아기 근로시간 단축 무료 계산">
+<meta property="og:description" content="출생일과 부모 통상임금만 넣으면 육아휴직급여(6+6 포함)·출산전후휴가·배우자 출산휴가·육아기 단축급여·부모급여와 2027 아이맞이지원금까지 바로 계산합니다.">
+<meta property="og:url" content="https://bykosh.com/parental-leave-calculator/">
+<meta property="og:image" content="https://bykosh.com/assets/og-bykosh.png">
+<meta property="og:image:alt" content="육아휴직·출산휴가·부모급여 계산기 — bykosh.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 육아휴직급여·출산전후휴가·부모급여 계산기 | 6+6 부모육아휴직제·육아기 근로시간 단축 무료 계산">
+<meta name="twitter:description" content="출생일과 부모 통상임금만 넣으면 육아휴직급여(6+6 포함)·출산전후휴가·배우자 출산휴가·육아기 단축급여·부모급여와 2027 아이맞이지원금까지 바로 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234338CA'/%3E%3Ctext x='50' y='71' font-size='50' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%EC%95%84%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#4338CA; --brand-d:#3730A3; --brand-deep:#312E81; --brand-soft:#EEF0FF;
+  --bg:#F2F4F6; --card:#FFFFFF;
+  --ink:#191F28; --ink2:#333D4B; --gray:#5C6673; --gray2:#59636F; --line:#E5E8EB;
+  --green:#007A4B; --green-soft:#E5F8F0;
+  --red:#C62F3C; --amber:#B45309; --amber-soft:#FFF6E5;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(23,23,23,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:16px; line-height:1.6; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
+.skip:focus{left:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gray);padding:6px 2px 0;flex-wrap:wrap}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);text-decoration:none;font-weight:700}
+.crumb a:hover{color:var(--brand-d)}
+
+/* hero */
+.hero{padding:18px 2px 6px}
+.hero .eyebrow{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.01em;margin:0 0 8px}
+.hero h1{margin:0 0 12px;font-size:clamp(25px,7.4vw,32px);line-height:1.3;letter-spacing:-.045em;font-weight:800}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.68}
+.hero p b{color:var(--ink);font-weight:800}
+.hero .hero-note{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--amber-soft);
+  font-size:12.4px;line-height:1.6;color:#6B3F06;letter-spacing:-.01em}
+.hero .hero-note b{color:#5A3304}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border-radius:999px;padding:7px 11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+
+/* calculator */
+.calcwrap{margin-top:18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:12px}
+.card-t{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:15.5px;font-weight:800;letter-spacing:-.03em;flex-wrap:wrap}
+.card-t .dot{width:5px;height:15px;border-radius:3px;background:var(--brand);flex:none}
+.card-t .step{font-size:11.5px;font-weight:800;color:var(--brand-d);background:var(--brand-soft);border-radius:999px;padding:2px 8px;letter-spacing:0}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:6px;flex-wrap:wrap}
+.label .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+.hint{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.55}
+.inputbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 12px;transition:border-color .15s,background .15s}
+.inputbox:focus-within{border-color:var(--brand);background:#fff}
+.inputbox input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:17px;font-weight:700;color:var(--ink);padding:13px 0;text-align:right;letter-spacing:-.02em}
+.inputbox input::-webkit-outer-spin-button,.inputbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inputbox input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.inputbox .unit{font-size:13.5px;font-weight:700;color:var(--gray);margin-left:6px;flex:none}
+.selbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 6px 0 4px;transition:border-color .15s,background .15s}
+.selbox:focus-within{border-color:var(--brand);background:#fff}
+.selbox select{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);padding:14px 22px 14px 9px;letter-spacing:-.02em;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235C6673' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center;background-size:11px 7px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row>div{min-width:0}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.row3>div{min-width:0}
+.seg{display:flex;background:#F2F4F6;border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;min-height:44px;padding:8px 4px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap;letter-spacing:-.02em}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.chips-fill{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{border:0;background:var(--brand-soft);color:var(--brand-d);font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;transition:.15s}
+.chip:hover{background:#E0E3FF}
+.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.checks{display:grid;gap:8px}
+.check{display:flex;align-items:flex-start;gap:10px;background:#F7F8FA;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--ink2);min-height:44px;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1.5px solid #C6CCD4;border-radius:7px;background:#fff;position:relative;cursor:pointer;margin-top:1px}
+.check input:checked{background:var(--brand);border-color:var(--brand)}
+.check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(43deg)}
+.check input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.check b{color:var(--ink);font-weight:800}
+.btn-calc{width:100%;margin-top:4px;border:0;border-radius:16px;background:var(--brand);color:#fff;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;padding:16px;cursor:pointer;transition:.15s;box-shadow:0 6px 16px rgba(67,56,202,.26);min-height:52px}
+.btn-calc:hover{background:var(--brand-d)}
+.btn-calc:active{transform:translateY(1px)}
+.calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
+.modepanel[hidden]{display:none}
+
+/* unit check blocks */
+.uchk{background:#F7F8FA;border-radius:16px;padding:14px;margin-bottom:10px}
+.uchk:last-child{margin-bottom:0}
+.uchk-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.uchk-h b{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.uchk .field{margin-bottom:10px}
+.uchk .hint{margin-top:8px}
+.uchk .row3 input{font-size:15.5px}
+.uchk .row .inputbox input{font-size:15.5px}
+.uchk .inputbox .unit{font-size:12.5px;margin-left:4px}
+.uchk .selbox select{font-size:13.5px}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 9px;white-space:nowrap;letter-spacing:-.01em}
+.badge.ok{background:var(--green-soft);color:var(--green)}
+.badge.warn{background:var(--amber-soft);color:var(--amber)}
+.badge.fail{background:#FDE8EA;color:var(--red)}
+.badge.skip{background:#E9ECEF;color:var(--gray2)}
+
+/* receipt */
+.receipt{background:linear-gradient(160deg,#4F46E5 0%,#4338CA 58%,#3730A3 100%);color:#fff;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(49,46,129,.24);scroll-margin-top:70px}
+.receipt .rbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.receipt .rb{font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.14);color:#fff}
+.receipt .rt{font-size:13px;font-weight:700;color:#D9D6FF;letter-spacing:-.01em;margin:0}
+.receipt .big{font-size:clamp(30px,9vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.12;margin:4px 0 4px;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.receipt .big .won-unit{font-size:19px;font-weight:700;color:#E4E1FF}
+.receipt .rsub{font-size:12.5px;color:#DCD9FF;font-weight:600;line-height:1.55;margin:0}
+.receipt .rsub b{color:#fff;font-weight:800}
+.receipt .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.22)}
+.receipt .rgrid div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.receipt .rgrid .k{font-size:11px;color:#D3CFFF;font-weight:700}
+.receipt .rgrid .v{font-size:14.5px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.receipt .rgrid .v.good{color:#C7F0D8}
+.receipt .rgrid .v.bad{color:#FFD9DC}
+.receipt.zero{background:linear-gradient(160deg,#475569 0%,#334155 60%,#1E293B 100%);box-shadow:0 10px 30px rgba(30,41,59,.2)}
+.warnbox{margin:12px 0 0;background:var(--amber-soft);border:1px solid #F3D9A6;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.65;color:#7A4B06}
+.warnbox b{color:#6B3F00;font-weight:800}
+.warnbox .wi{padding:3px 0}
+.warnbox .wi b{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:5px;color:#fff;background:var(--amber);vertical-align:1px}
+.warnbox .wi.fail b{background:var(--red)}
+.warnbox.ok{background:var(--green-soft);border-color:#BFE8D5;color:#14532D}
+.warnbox.ok b{color:#0B5A34}
+.warnbox.ok .wi b{background:var(--green)}
+#warnOut:empty{display:none}
+
+/* allocation rows */
+.arow{padding:12px 0;border-bottom:1px solid var(--line)}
+.arow:last-of-type{border-bottom:0;padding-bottom:4px}
+.ahead{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.aname{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.aval{font-size:14.5px;font-weight:800;margin-left:auto}
+.apct{font-size:13px;font-weight:800;color:var(--brand-d);width:50px;text-align:right}
+.abar{height:8px;border-radius:99px;background:#EEF1F4;margin:7px 0 6px;overflow:hidden}
+.abar i{display:block;height:100%;border-radius:99px;background:var(--brand);width:0;transition:width .2s}
+.arow[data-key="project"] .abar i{background:#0F766E}
+.arow[data-key="operate"] .abar i{background:#B45309}
+.arow[data-key="capital"] .abar i{background:#2563EB}
+.arow[data-key="other"] .abar i{background:#64748B}
+.anote{margin:0;font-size:12px;color:var(--gray);line-height:1.55;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.arow .astat{margin-left:0}
+
+/* rows */
+.rows{border-top:1px solid var(--line)}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rowline:last-child{border-bottom:0}
+.rowline .k{font-size:13.5px;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.rowline .v{font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.formula{font-size:12px;color:var(--gray);background:#F7F8FA;border-radius:10px;padding:10px 12px;margin-top:12px;line-height:1.65}
+.formula b{color:var(--ink2);font-weight:700}
+.note-sm{font-size:12px;color:var(--gray);margin:10px 0 0;line-height:1.6}
+
+/* sections */
+.sec{margin:30px 0 0}
+.sec h2{font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.sec .sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.sec h3{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:18px 0 8px}
+.info{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.list li{position:relative;padding:12px 14px 12px 40px;background:#F7F8FA;border-radius:14px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.list li::before{content:attr(data-n);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.list li b{color:var(--ink);font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.grid2 .cell{background:#F7F8FA;border-radius:14px;padding:13px 14px}
+.grid2 .cell h4{margin:0 0 4px;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.grid2 .cell p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.tblwrap{margin:0 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+caption{caption-side:top;padding:12px 14px 2px;text-align:left;font-size:12px;color:var(--gray);font-weight:700}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#F7F8FA;font-size:11.5px;font-weight:800;color:var(--gray2);white-space:nowrap}
+tbody tr:last-child{background:transparent}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr.hi td{background:#F5F4FF;font-weight:800}
+tbody a{color:var(--brand-d);text-decoration:none;font-weight:700}
+.note{font-size:12.5px;color:var(--gray);background:#F7F8FA;border-radius:12px;padding:12px 14px;margin:0 0 10px;line-height:1.65}
+.note b{color:var(--ink2)}
+.note a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.faq h2{font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.faq .sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.faq details{background:#fff;border-radius:14px;box-shadow:var(--shadow);margin:0 0 8px;padding:0 16px}
+.faq summary{display:flex;align-items:center;min-height:52px;padding:12px 0;font-size:14.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;list-style:none;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";flex:none;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.faq details[open] summary{border-bottom:1px solid var(--line)}
+.faq .a{padding:12px 0 14px 28px;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.faq .a b{color:var(--ink);font-weight:800}
+.faq .a a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.src{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;font-size:12.5px}
+.src li{padding-left:14px;position:relative;line-height:1.6;color:var(--ink2)}
+.src li::before{content:"·";position:absolute;left:2px;color:var(--brand)}
+.src a{color:var(--brand-d);font-weight:700;text-decoration:none;word-break:break-all}
+
+/* 4열 이상 표는 좁은 화면에서 카드형으로 편다 */
+@media (max-width:600px){
+  .tbl-cards table,.tbl-cards tbody,.tbl-cards tr,.tbl-cards td{display:block;width:100%}
+  .tbl-cards thead{display:none}
+  .tbl-cards caption{display:block;width:100%;padding:12px 14px 4px}
+  .tbl-cards tbody tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+  .tbl-cards tbody tr:last-child{margin-bottom:0}
+  .tbl-cards td,.tbl-cards td.num{border:0;padding:4px 0;text-align:left;white-space:normal;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+  .tbl-cards td:first-child{display:block;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);padding:0 0 7px;margin-bottom:5px;font-size:14px}
+  .tbl-cards td::before{content:attr(data-label);color:var(--gray);font-weight:700;font-size:11.5px;flex:none}
+  .tbl-cards td:first-child::before{content:none}
+  .tbl-cards tbody tr.hi td{background:transparent}
+  .tbl-cards tbody tr.hi{border-color:#C7C9F5;background:#FAF9FF}
+}
+
+/* footer */
+footer{margin-top:34px;padding:20px 2px 0;border-top:1px solid var(--line);font-size:12px;color:var(--gray);line-height:1.75}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+footer .fl a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none;font-weight:700;font-size:12.5px}
+footer .fl a:hover{color:var(--brand-d)}
+footer p{margin:0 0 8px}
+footer a{color:var(--brand-d)}
+@media (max-width:520px){
+  .row3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:400px){
+  .grid2{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .row3{grid-template-columns:1fr}
+  .uchk .row,.uchk .row3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:330px){
+  .uchk .row,.uchk .row3{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* 하단 가이드는 접어 두고 계산기를 먼저 */
+.sec .acc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.sec .acc>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:14px 18px;cursor:pointer;list-style:none}
+.sec .acc>summary::-webkit-details-marker{display:none}
+.sec .acc>summary:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.sec .acc>summary h2{margin:0;font-size:clamp(15.5px,4.2vw,17px);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.sec .acc>summary .chev{margin-left:auto;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-d);font-size:14px;font-weight:800;line-height:1}
+.sec .acc>summary .chev::before{content:"+"}
+.sec .acc[open]>summary .chev::before{content:"\2212"}
+.sec .acc[open]>summary{border-bottom:1px solid var(--line)}
+.sec .acc .acc-body{padding:14px 18px 18px}
+.sec .acc .info{background:transparent;box-shadow:none;padding:0}
+.sec .acc .tblwrap{box-shadow:none;border:1px solid var(--line)}
+.sec .acc .acc-body>:last-child{margin-bottom:0}
+@media (max-width:600px){
+  .hero{padding:10px 2px 4px}
+  .hero .eyebrow{margin-bottom:5px;font-size:11.5px}
+  .hero h1{font-size:clamp(21px,6vw,25px);line-height:1.28;margin:0 0 8px}
+  .hero p{font-size:12.8px;line-height:1.58}
+  .hero .chips{margin-top:9px;gap:5px}
+  .hero .chips span{font-size:11px;padding:5px 9px}
+  .calcwrap{margin-top:12px}
+  .sec{margin-top:20px}
+  .sec .acc>summary{min-height:50px;padding:12px 15px}
+  .sec .acc .acc-body{padding:12px 15px 15px}
+  .card{padding:18px 15px}
+  .receipt{padding:20px 16px 16px}
+  .uchk{padding:12px}
+}
+/* ══════════ 육아휴직·출산휴가·부모급여 계산기 추가 스타일 (기본 토큰은 위 공통 CSS 그대로) ══════════ */
+.receipt.zero{background:linear-gradient(160deg,#475569 0%,#334155 60%,#1E293B 100%);box-shadow:0 10px 30px rgba(30,41,59,.2)}
+.receipt .big.small{font-size:clamp(21px,6vw,29px);letter-spacing:-.03em}
+.receipt .rgrid.cols4{grid-template-columns:repeat(4,1fr)}
+.receipt .rgrid .v.sm{font-size:13px}
+@media (max-width:560px){.receipt .rgrid.cols4{grid-template-columns:1fr 1fr}}
+
+/* 푸터 문단 안 링크도 터치 타깃 44px */
+footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16px;vertical-align:middle}
+
+/* 날짜 입력 */
+.inputbox.datebox input{text-align:left;font-size:16px}
+.inputbox.datebox .unit{white-space:nowrap}
+
+/* 행·뱃지 공통 */
+.rowline{flex-wrap:wrap}
+.rowline .k{font-weight:700;min-width:0;flex:1 1 170px}
+.rowline .k small{font-size:11.5px;color:var(--gray);font-weight:600}
+.rowline .v{font-variant-numeric:tabular-nums}
+.rowline.sub{padding:8px 0}
+.rowline.sub .k{padding-left:12px;font-weight:600;color:var(--gray);font-size:13px}
+.rowline.sub .v{font-weight:700;color:var(--ink2);font-size:14px}
+.rowline.hi{background:#F5F4FF;margin:0 -10px;padding:10px;border-radius:10px;border-bottom-color:transparent}
+.rowline.hi .k{color:var(--ink);font-weight:800}
+.rowline.hi .v{color:var(--brand-d);font-size:15.5px}
+.rowline.hi .k small{color:var(--gray);font-weight:600}
+.rowline .v.sm{font-size:13px;font-weight:800}
+@media (max-width:420px){.rowline .v.sm{white-space:normal;text-align:right;overflow-wrap:anywhere}}
+.rowline .v .badge{margin-left:4px;vertical-align:1px}
+.row-note{font-size:12px;color:var(--gray);line-height:1.62;margin:-2px 0 8px;padding:0 2px}
+.row-note b{color:var(--ink2);font-weight:800}
+.row-note:empty{display:none}
+.sub-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:800;letter-spacing:-.02em;margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.sub-h .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+
+/* 비교·결과 */
+.cmp-verdict{margin:0 0 6px;font-size:16px;font-weight:800;letter-spacing:-.025em;line-height:1.45;color:var(--brand-d)}
+.detailrow{margin:12px 0 0;gap:9px}
+.detail-box{background:#F7F8FA;border-radius:16px;padding:4px 12px 8px;min-width:0;transition:opacity .15s}
+.detail-box .sub-h{margin:8px 0 2px;padding-top:8px;border-top:0;font-size:13.5px}
+.detail-box .rowline{padding:7px 0}
+.detail-box .rowline .k{font-size:12.5px}
+.detail-box .rowline .v{font-size:13.5px}
+.detail-box .rowline.hi{margin:0 -6px;padding:8px 6px}
+.detail-box .rowline.hi .v{font-size:14.5px}
+
+/* 시나리오·기준표 (가로 스크롤 허용) */
+.simwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);box-shadow:none}
+.sim-tbl{min-width:620px;font-size:12px}
+.sim-tbl th,.sim-tbl td{padding:7px 8px;white-space:nowrap}
+.sim-tbl thead th{font-size:10.8px}
+.sim-tbl tbody tr.cur td{background:#F5F4FF;font-weight:800}
+.sim-tbl tbody tr.dim td{color:var(--gray)}
+.sim-tbl tbody tr.hi td{background:#F5F4FF;font-weight:800}
+.ratewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);box-shadow:none}
+.rate-tbl{min-width:560px;font-size:11.5px}
+.rate-tbl th,.rate-tbl td{padding:6px 8px}
+.rate-tbl td.note-col{color:var(--gray);font-size:10.8px;line-height:1.45;white-space:normal;min-width:190px}
+.rate-tbl td.val{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.rate-tbl tbody tr.sec-row td{background:#EEF0FF;font-weight:800;color:var(--brand-d);font-size:11.5px}
+
+/* 안내·경고 박스 보강 */
+.warnbox .wi{padding:4px 0;font-size:12.4px}
+.warnbox .wi b,.warnbox .wi.fail b,.warnbox.ok .wi b,.warnbox.ok b{display:inline;font-size:inherit;font-weight:800;border-radius:0;padding:0;margin:0 6px 0 0;color:inherit;background:none;vertical-align:baseline}
+#resWarn:empty{display:none}
+#famWarn:empty,#leaveWarn:empty{display:none}
+
+/* 키트 CTA (판매 URL 승인 전: 준비 중 안내) */
+.res-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 0;padding:14px 16px;border-radius:16px;background:linear-gradient(150deg,#EEF0FF 0%,#F5F4FF 100%);border:1.5px solid #C7C9F5;text-decoration:none;color:var(--ink)}
+.res-cta-t{font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.5}
+.res-cta-p{font-size:12.5px;font-weight:800;color:var(--brand-d);white-space:nowrap}
+.res-cta.is-pending .res-cta-p{color:var(--gray)}
+.res-cta:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* 근거·기준표 안 표 */
+.sec .acc h3{scroll-margin-top:70px}
+.sec .acc .note{background:#F7F8FA}
+.calc-note b{color:var(--ink2);font-weight:800}
+.sec .acc .list{margin-top:10px}
+
+/* 기준 안내 (동적) */
+.receipt .basis-note{font-size:11.5px;color:#DCD9FF;font-weight:600;line-height:1.55;margin:8px 0 0;padding-top:8px;border-top:1px dashed rgba(255,255,255,.28)}
+.receipt .basis-note:empty{display:none}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script defer src="/ga.js"></script>
+<link rel="stylesheet" href="../assets/site-kit.css">
+</head>
+<body>
+<a class="skip" href="#calculators">계산기로 바로 가기</a>
+
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools" aria-current="page">생활도구</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/guides/">가이드</a>
+      <a href="/#games">게임</a>
+      <a href="/about/">소개</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
+
+<main class="wrap" id="main">
+  <nav class="crumb" aria-label="위치">
+    <a href="/">bykosh</a><span aria-hidden="true">›</span><a href="/#tools">생활도구</a><span aria-hidden="true">›</span><span>육아휴직·출산휴가·부모급여 계산기</span>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">2026 확정 + 2027 예고·개편 반영 · 2026-12-22 기준 · 무료 계산</p>
+    <h1>육아휴직급여<br>얼마 받을까</h1>
+    <p>출생일과 부모 통상임금·휴직 개월만 넣으면 <b>육아휴직급여(일반·6+6 부모함께·한부모)</b>, <b>출산전후휴가·배우자 출산전후휴가</b>, <b>육아기 근로시간 단축급여</b>, 그리고 출생일 3구간에 따른 <b>부모급여·첫만남이용권(현행) ↔ 아이맞이지원금·아동기본수당(2027 개편)</b>을 한 화면에서 계산합니다. 부모 각자의 <b>선지급액·추가 정산액</b>과 회사 금품 감액, 최저임금 하한까지 반영합니다.</p>
+    <p class="hero-note"><b>기준 안내.</b> 2026년은 시행 중인 확정 기준(고용노동부고시 제2026-78호 · 최저임금 10,320원)입니다. 2027년 출산전후휴가·배우자 출산전후휴가 상한(30일 <b>225만원</b>·배우자 20일 <b>1,722,400원</b>)은 2026-12-18 <b>행정예고(공고 제2026-614호)</b>안이며 확정 고시 전입니다. 2027-01-01 이후 출생아의 <b>아이맞이지원금·아동기본수당</b>은 아동수당법 개정안(의안 2224172)으로 2026-12-21 법제사법위원회 수정가결·<b>본회의 의결 대기</b> 상태입니다(시행 예정일 2027-07-01, 2027-01-01 출생아 소급). 2027년 최저임금은 10,700원으로 확정되었습니다.</p>
+    <div class="chips">
+      <span>출생일 3구간 자동 판정</span>
+      <span>6+6 상한 250·250·300·350·400·450만</span>
+      <span>출산전후 90·100·120일</span>
+      <span>배우자 20일 · 우선지원 vs 대규모</span>
+      <span>단축 최초 10시간 100%</span>
+      <span>화면 안에서만 계산</span>
+    </div>
+  </section>
+
+  <section class="calcwrap" id="calculators" aria-label="육아휴직·출산전후휴가·부모급여 계산기">
+
+    <!-- 1. 출생일·자녀 정보 -->
+    <div class="card">
+      <h2 class="card-t"><span class="dot"></span><span class="step">1</span>자녀 출생일 · 가족 정보</h2>
+
+      <div class="field">
+        <label class="label" for="birthdate">자녀 출생일 <span class="opt">3구간 자동 판정 · 2027년 상한 자동 선택</span></label>
+        <div class="inputbox datebox"><input id="birthdate" type="date" value="2027-01-18" min="2024-01-01" max="2028-12-31" autocomplete="off"><span class="unit">출생일</span></div>
+        <div class="chips-fill" aria-label="출생일 경계 빠른 선택">
+          <button type="button" class="chip" data-birthdate="2026-12-31">2026-12-31 (현행 끝)</button>
+          <button type="button" class="chip" data-birthdate="2027-01-01">2027-01-01 (전환기 시작)</button>
+          <button type="button" class="chip" data-birthdate="2027-06-30">2027-06-30 (전환기 끝)</button>
+          <button type="button" class="chip" data-birthdate="2027-07-01">2027-07-01 (개편 시작)</button>
+        </div>
+        <p class="hint">~2026-12-31 출생은 <b>현행</b>(부모급여 0세 100만·1세 50만 + 첫만남이용권 + 아동수당), 2027-01-01~06-30 출생은 <b>전환기</b>(7월까지 현행 선지급 후 차액 소급 정산), 2027-07-01 이후 출생은 <b>개편</b>(아이맞이지원금 + 아동기본수당)입니다. 2027년 이후 출생이면 출산전후휴가 상한도 2027년 예고값(225만원)을 적용합니다.</p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <span class="label" id="ctLabel">자녀 유형 <span class="opt">출산전후휴가 90·100·120일</span></span>
+          <div class="seg" role="group" aria-labelledby="ctLabel">
+            <button type="button" data-ct="단태아" aria-pressed="true">단태아</button>
+            <button type="button" data-ct="미숙아" aria-pressed="false">미숙아</button>
+            <button type="button" data-ct="다태아" aria-pressed="false">다태아</button>
+          </div>
+          <p class="hint">미숙아 100일(상한 750만 예고) · 다태아 120일(900만 예고).</p>
+        </div>
+        <div class="field">
+          <span class="label" id="orderLabel">출생 순위 <span class="opt">첫만남·아이맞이지원금</span></span>
+          <div class="seg" role="group" aria-labelledby="orderLabel">
+            <button type="button" data-order="첫째" aria-pressed="true">첫째</button>
+            <button type="button" data-order="둘째" aria-pressed="false">둘째</button>
+            <button type="button" data-order="셋째 이상" aria-pressed="false">셋째 이상</button>
+          </div>
+          <p class="hint">첫만남 첫째 200만·둘째 이상 300만 / 아이맞이 1,000·1,200·1,500만(+우대 500만).</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label class="label" for="region">거주 지역 <span class="opt">아동수당 추가 · 개편 우대지역</span></label>
+          <div class="selbox"><select id="region">
+            <option value="수도권">수도권 — 아동수당 월 10만원</option>
+            <option value="비수도권" selected>비수도권 — 아동수당 월 10만 5천원</option>
+            <option value="인구감소지역(우대)">인구감소지역(우대) — 월 11만원</option>
+            <option value="인구감소지역(특별)">인구감소지역(특별) — 월 12만원</option>
+          </select></div>
+          <p class="hint">우대·특별지역은 2027 개편에서도 우대지역(아동기본수당 월 30만·아이맞이 +500만)으로 봅니다. 구체적 대상 지역은 미확정입니다.</p>
+        </div>
+        <div class="field">
+          <span class="label" id="singleLabel">한부모 여부 <span class="opt">한부모 특례 1~3개월 상한 300만</span></span>
+          <div class="seg" role="group" aria-labelledby="singleLabel">
+            <button type="button" data-single="아니오" aria-pressed="true">아니오</button>
+            <button type="button" data-single="예" aria-pressed="false">예</button>
+          </div>
+          <p class="hint">한부모는 6+6 대신 1~3개월 상한 300만원·최대 18개월 특례를 적용합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 부모 통상임금·사업장 -->
+    <div class="card">
+      <h2 class="card-t"><span class="dot"></span><span class="step">2</span>부모 통상임금 · 사업장 규모 · 요건</h2>
+
+      <div class="row">
+        <div class="field">
+          <label class="label" for="w1">부모1 월 통상임금 <span class="opt">출산·육아휴직·단축 공통</span></label>
+          <div class="inputbox"><input id="w1" type="text" inputmode="numeric" value="3,200,000" autocomplete="off"><span class="unit">원</span></div>
+          <div class="chips-fill" aria-label="부모1 통상임금 빠른 선택">
+            <button type="button" class="chip" data-w1="2000000">200만</button>
+            <button type="button" class="chip" data-w1="2500000">250만</button>
+            <button type="button" class="chip" data-w1="3000000">300만</button>
+            <button type="button" class="chip" data-w1="3500000">350만</button>
+            <button type="button" class="chip" data-w1="4700000">470만</button>
+          </div>
+          <p class="hint">월급이 아니라 <b>통상임금</b>(기본급·고정수당) 기준입니다. 휴직 시작일 기준.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="w2">부모2 월 통상임금 <span class="opt">배우자 출산휴가·단축 기준</span></label>
+          <div class="inputbox"><input id="w2" type="text" inputmode="numeric" value="2,800,000" autocomplete="off"><span class="unit">원</span></div>
+          <div class="chips-fill" aria-label="부모2 통상임금 빠른 선택">
+            <button type="button" class="chip" data-w2="2000000">200만</button>
+            <button type="button" class="chip" data-w2="2500000">250만</button>
+            <button type="button" class="chip" data-w2="3000000">300만</button>
+            <button type="button" class="chip" data-w2="3500000">350만</button>
+          </div>
+          <p class="hint">부모2는 배우자 출산전후휴가·난임치료휴가 등 본인 명의 급여에도 쓰입니다.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <span class="label" id="size1Label">부모1 사업장 규모 <span class="opt">출산전후휴가 공단 지급 기간</span></span>
+          <div class="seg" role="group" aria-labelledby="size1Label">
+            <button type="button" data-size1="우선지원대상기업" aria-pressed="true">우선지원</button>
+            <button type="button" data-size1="대규모기업" aria-pressed="false">대규모</button>
+          </div>
+          <p class="hint">우선지원은 90·100·120일 전부 공단 지급, 대규모는 최초 60일(다태아 75일) 초과분만 공단 지급.</p>
+        </div>
+        <div class="field">
+          <span class="label" id="size2Label">부모2 사업장 규모 <span class="opt">배우자 출산전후휴가 공단 지급</span></span>
+          <div class="seg" role="group" aria-labelledby="size2Label">
+            <button type="button" data-size2="우선지원대상기업" aria-pressed="true">우선지원</button>
+            <button type="button" data-size2="대규모기업" aria-pressed="false">대규모</button>
+          </div>
+          <p class="hint">배우자 출산전후휴가는 <b>우선지원대상기업만</b> 공단에서 지급합니다. 대규모는 회사가 20일 전액 부담(공단 급여 없음).</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <span class="label" id="ins1Label">부모1 고용보험 피보험 180일 이상</span>
+          <div class="seg" role="group" aria-labelledby="ins1Label">
+            <button type="button" data-ins1="예" aria-pressed="true">예</button>
+            <button type="button" data-ins1="아니오" aria-pressed="false">아니오</button>
+          </div>
+          <p class="hint">휴직·단축 시작 전 피보험단위기간 합산 180일 이상.</p>
+        </div>
+        <div class="field">
+          <span class="label" id="ins2Label">부모2 고용보험 피보험 180일 이상</span>
+          <div class="seg" role="group" aria-labelledby="ins2Label">
+            <button type="button" data-ins2="예" aria-pressed="true">예</button>
+            <button type="button" data-ins2="아니오" aria-pressed="false">아니오</button>
+          </div>
+          <p class="hint">부모2가 육아휴직·단축을 쓸 때 적용됩니다.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="ageLabel">자녀 연령 요건 충족 <span class="opt">만 8세 이하 또는 초등학교 2학년 이하</span></span>
+        <div class="seg" role="group" aria-labelledby="ageLabel">
+          <button type="button" data-age="예" aria-pressed="true">예</button>
+          <button type="button" data-age="아니오" aria-pressed="false">아니오</button>
+        </div>
+        <p class="hint">육아휴직 대상 자녀인지 확인용입니다(입양 자녀 포함).</p>
+      </div>
+    </div>
+
+    <!-- 3. 육아휴직 계획 -->
+    <div class="card">
+      <h2 class="card-t"><span class="dot"></span><span class="step">3</span>육아휴직 계획 — 개월 · 개시 시점</h2>
+
+      <div class="row">
+        <div class="field">
+          <label class="label" for="months1">부모1 육아휴직 개월 <span class="opt">0~18개월</span></label>
+          <div class="inputbox"><input id="months1" type="text" inputmode="numeric" value="12" autocomplete="off"><span class="unit">개월</span></div>
+          <div class="chips-fill" aria-label="부모1 휴직 개월 빠른 선택">
+            <button type="button" class="chip" data-months1="0">0</button>
+            <button type="button" class="chip" data-months1="3">3</button>
+            <button type="button" class="chip" data-months1="6">6</button>
+            <button type="button" class="chip" data-months1="12">12</button>
+            <button type="button" class="chip" data-months1="18">18</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="start1">부모1 휴직 개시 시점 <span class="opt">생후 개월</span></label>
+          <div class="inputbox"><input id="start1" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">생후 개월</span></div>
+          <div class="chips-fill" aria-label="부모1 개시 시점 빠른 선택">
+            <button type="button" class="chip" data-start1="0">출생 직후</button>
+            <button type="button" class="chip" data-start1="6">생후 6개월</button>
+            <button type="button" class="chip" data-start1="12">생후 12개월</button>
+            <button type="button" class="chip" data-start1="17">생후 17개월</button>
+            <button type="button" class="chip" data-start1="18">생후 18개월</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label class="label" for="months2">부모2 육아휴직 개월 <span class="opt">0~18개월</span></label>
+          <div class="inputbox"><input id="months2" type="text" inputmode="numeric" value="6" autocomplete="off"><span class="unit">개월</span></div>
+          <div class="chips-fill" aria-label="부모2 휴직 개월 빠른 선택">
+            <button type="button" class="chip" data-months2="0">0</button>
+            <button type="button" class="chip" data-months2="3">3</button>
+            <button type="button" class="chip" data-months2="6">6</button>
+            <button type="button" class="chip" data-months2="12">12</button>
+            <button type="button" class="chip" data-months2="18">18</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="label" for="start2">부모2 휴직 개시 시점 <span class="opt">생후 개월</span></label>
+          <div class="inputbox"><input id="start2" type="text" inputmode="numeric" value="6" autocomplete="off"><span class="unit">생후 개월</span></div>
+          <div class="chips-fill" aria-label="부모2 개시 시점 빠른 선택">
+            <button type="button" class="chip" data-start2="0">출생 직후</button>
+            <button type="button" class="chip" data-start2="6">생후 6개월</button>
+            <button type="button" class="chip" data-start2="12">생후 12개월</button>
+            <button type="button" class="chip" data-start2="17">생후 17개월</button>
+            <button type="button" class="chip" data-start2="18">생후 18개월</button>
+          </div>
+        </div>
+      </div>
+      <p class="calc-note" style="text-align:left;margin-top:10px">6+6 부모함께육아휴직제는 부모 <b>각각의 개시 시점이 자녀 생후 18개월 이내</b>이고 부모 모두 휴직을 쓰면 적용됩니다. 공통 사용 기간 = <b>MIN(부모1, 부모2, 6개월)</b> — 순차로 써도 공통 사용 기간만큼 6+6 상한이 붙습니다.</p>
+    </div>
+
+    <!-- 4. 출산전후·배우자 출산전후휴가·난임·유산 -->
+    <div class="card">
+      <h2 class="card-t"><span class="dot"></span><span class="step">4</span>출산전후휴가 · 배우자 출산전후휴가 · 난임 · 유산·사산</h2>
+
+      <div class="row">
+        <div class="field">
+          <span class="label" id="spouseLabel">배우자 출산전후휴가 사용 <span class="opt">부모2 · 20일 유급</span></span>
+          <div class="seg" role="group" aria-labelledby="spouseLabel">
+            <button type="button" data-spouse="예" aria-pressed="true">예</button>
+            <button type="button" data-spouse="아니오" aria-pressed="false">아니오</button>
+          </div>
+          <p class="hint">출산 예정일 50일 전~출산 후 120일 · 소정근로일 기준 20일 · 분할 3회.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="spouse_days">배우자 출산전후휴가 사용 일수 <span class="opt">소정근로일</span></label>
+          <div class="inputbox"><input id="spouse_days" type="text" inputmode="numeric" value="20" autocomplete="off"><span class="unit">일</span></div>
+          <p class="hint">주말·공휴일을 뺀 소정근로일 기준입니다. 부분 사용 시 일할합니다.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <span class="label" id="infuserLabel">난임치료휴가 사용자 <span class="opt">최초 4일 유급 (2026-11-27~)</span></span>
+          <div class="seg" role="group" aria-labelledby="infuserLabel">
+            <button type="button" data-infuser="" aria-pressed="true">안 씀</button>
+            <button type="button" data-infuser="부모1" aria-pressed="false">부모1</button>
+            <button type="button" data-infuser="부모2" aria-pressed="false">부모2</button>
+          </div>
+          <p class="hint">연 6일 이내, 최초 4일 유급 · 우선지원대상기업만 공단 지급.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="infertile_days">난임치료휴가 유급 사용 일수 <span class="opt">0~4일</span></label>
+          <div class="inputbox"><input id="infertile_days" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">일</span></div>
+          <p class="hint">일 상한 2026년 84,210원 / 2027예고 86,120원.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="spouse_loss_days">배우자 유산·사산휴가 유급 일수 <span class="opt">최초 3일 유급 · 2026-09-18 신설</span></label>
+        <div class="inputbox"><input id="spouse_loss_days" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">일</span></div>
+        <p class="hint">부모2(배우자) 기준. 5일 범위 중 최초 3일 유급 · 우선지원대상기업만 공단 지급.</p>
+      </div>
+      <p class="calc-note" style="text-align:left;margin-top:10px">출산전후휴가(본인)는 <b>부모1</b>의 통상임금·사업장 규모·자녀 유형으로 자동 계산합니다. 90일(미숙아 100일·다태아 120일)은 <b>역일</b> 기준이고, 1일 통상임금 = max(월 통상임금, 최저임금×209) ÷ 30입니다.</p>
+    </div>
+
+    <!-- 5. 육아기 근로시간 단축 -->
+    <div class="card">
+      <h2 class="card-t"><span class="dot"></span><span class="step">5</span>육아기 근로시간 단축급여 — 부모별</h2>
+
+      <h3 class="sub-h" style="margin-top:0;padding-top:0;border-top:0">부모1</h3>
+      <div class="field">
+        <span class="label" id="red1Label">부모1 단축 사용</span>
+        <div class="seg" role="group" aria-labelledby="red1Label">
+          <button type="button" data-red1="예" aria-pressed="true">예</button>
+          <button type="button" data-red1="아니오" aria-pressed="false">아니오</button>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label class="label" for="red1_pre">단축 전 주 시간</label>
+          <div class="inputbox"><input id="red1_pre" type="text" inputmode="numeric" value="40" autocomplete="off"><span class="unit">시간</span></div>
+        </div>
+        <div class="field">
+          <label class="label" for="red1_post">단축 후 주 시간 <span class="opt">15~35</span></label>
+          <div class="inputbox"><input id="red1_post" type="text" inputmode="numeric" value="20" autocomplete="off"><span class="unit">시간</span></div>
+        </div>
+        <div class="field">
+          <label class="label" for="red1_months">단축 개월</label>
+          <div class="inputbox"><input id="red1_months" type="text" inputmode="numeric" value="12" autocomplete="off"><span class="unit">개월</span></div>
+        </div>
+      </div>
+
+      <h3 class="sub-h">부모2</h3>
+      <div class="field">
+        <span class="label" id="red2Label">부모2 단축 사용</span>
+        <div class="seg" role="group" aria-labelledby="red2Label">
+          <button type="button" data-red2="아니오" aria-pressed="true">아니오</button>
+          <button type="button" data-red2="예" aria-pressed="false">예</button>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field">
+          <label class="label" for="red2_pre">단축 전 주 시간</label>
+          <div class="inputbox"><input id="red2_pre" type="text" inputmode="numeric" value="40" autocomplete="off"><span class="unit">시간</span></div>
+        </div>
+        <div class="field">
+          <label class="label" for="red2_post">단축 후 주 시간 <span class="opt">15~35</span></label>
+          <div class="inputbox"><input id="red2_post" type="text" inputmode="numeric" value="40" autocomplete="off"><span class="unit">시간</span></div>
+        </div>
+        <div class="field">
+          <label class="label" for="red2_months">단축 개월</label>
+          <div class="inputbox"><input id="red2_months" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">개월</span></div>
+        </div>
+      </div>
+      <p class="calc-note" style="text-align:left;margin-top:10px">최초 10시간 단축분 = min(max(통상임금, 50만), 250만) × 최초 10시간 ÷ 단축 전 주 시간, 나머지 = min(max(통상임금×80%, 50만), 160만) × (단축시간−10) ÷ 단축 전 주 시간. <b>250만·160만은 지급액이 아닌 기준금액의 상한</b>입니다.</p>
+    </div>
+
+    <!-- 6. 어린이집·회사 금품 -->
+    <div class="card">
+      <h2 class="card-t"><span class="dot"></span><span class="step">6</span>어린이집 이용 · 회사 금품(감액)</h2>
+
+      <div class="row">
+        <div class="field">
+          <span class="label" id="dc0Label">0세 어린이집 이용 <span class="opt">부모급여 차액</span></span>
+          <div class="seg" role="group" aria-labelledby="dc0Label">
+            <button type="button" data-dc0="아니오" aria-pressed="true">아니오</button>
+            <button type="button" data-dc0="예" aria-pressed="false">예</button>
+          </div>
+          <p class="hint">2026년 기준 0세반 보육료 584,000원 차감 → 현금 416,000원.</p>
+        </div>
+        <div class="field">
+          <span class="label" id="dc1Label">1세 어린이집 이용 <span class="opt">부모급여 차액</span></span>
+          <div class="seg" role="group" aria-labelledby="dc1Label">
+            <button type="button" data-dc1="아니오" aria-pressed="true">아니오</button>
+            <button type="button" data-dc1="예" aria-pressed="false">예</button>
+          </div>
+          <p class="hint">1세반 보육료 515,000원 &gt; 부모급여 500,000원 → 차액 없음(0원).</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label class="label" for="ben1">부모1 사업주 월 금품 <span class="opt">육아휴직을 이유로 지급</span></label>
+          <div class="inputbox"><input id="ben1" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">회사 금품 + 급여가 시작일 기준 월 통상임금을 넘으면 초과분을 급여에서 뺍니다(시행령 §98).</p>
+        </div>
+        <div class="field">
+          <label class="label" for="ben2">부모2 사업주 월 금품 <span class="opt">육아휴직을 이유로 지급</span></label>
+          <div class="inputbox"><input id="ben2" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          <p class="hint">없으면 0. 6+6 상한 450만원도 통상임금을 넘게 해 주지는 않습니다.</p>
+        </div>
+      </div>
+
+      <p class="calc-note">입력하는 즉시 계산합니다 · 화면 안에서만 처리하고 아무것도 저장하지 않습니다</p>
+    </div>
+
+    <button type="button" class="btn-calc" id="calcBtn">결과 확인하기</button>
+
+    <!-- 결과 요약 -->
+    <div class="receipt" id="resultOut" aria-live="polite" style="margin-top:12px">
+      <div class="rbadges">
+        <span class="rb" id="resBadge1">—</span>
+        <span class="rb" id="resBadge2">—</span>
+        <span class="rb" id="resBadge3">—</span>
+      </div>
+      <p class="rt" id="resLabel">출산·육아휴직 기간 가구 총 예상 수령액 (자녀 24개월 기준)</p>
+      <p class="big"><span id="resAmount">—</span><span class="won-unit">원</span></p>
+      <p class="rsub" id="resSub">출생일과 부모 통상임금·휴직 개월을 입력하면 결과가 바로 나옵니다.</p>
+      <p class="basis-note" id="basisNote">—</p>
+      <div class="rgrid cols4">
+        <div><span class="k">육아휴직 합계</span><span class="v sm" id="kpiLeave">—</span></div>
+        <div><span class="k">6+6 이득</span><span class="v sm" id="kpiJointGain">—</span></div>
+        <div><span class="k">출산전후휴가</span><span class="v sm" id="kpiBirth">—</span></div>
+        <div><span class="k">배우자 출산휴가</span><span class="v sm" id="kpiSpouse">—</span></div>
+        <div><span class="k">단축 월 급여 (부모1)</span><span class="v sm" id="kpiRed">—</span></div>
+        <div><span class="k">양육지원 24개월</span><span class="v sm" id="kpiBen">—</span></div>
+        <div><span class="k">출산전후 공단 지급</span><span class="v sm" id="kpiBirthIns">—</span></div>
+        <div><span class="k">출산전후 회사 차액</span><span class="v sm" id="kpiBirthCo">—</span></div>
+      </div>
+      <div class="warnbox" id="resWarn"></div>
+    </div>
+
+    <!-- ① 출생일 3구간 · 양육지원 -->
+    <div class="card" id="famCard">
+      <h2 class="card-t"><span class="dot"></span><span class="step">①</span>출생일 3구간 · 부모급여 → 2027 개편 <span class="badge skip" id="famBadge">—</span></h2>
+      <p class="cmp-verdict" id="famVerdict">—</p>
+      <div class="rows">
+        <div class="rowline"><span class="k">출생일 구간 판정</span><span class="v sm" id="famStage">—</span></div>
+        <div class="rowline sub"><span class="k">개편 지역 구분 (기본·우대지역)</span><span class="v" id="famPref">—</span></div>
+        <div class="rowline sub"><span class="k">2026년 현행 — 아동수당 월액</span><span class="v" id="famAllowNow">—</span></div>
+        <div class="rowline sub"><span class="k">2026년 현행 — 첫만남이용권</span><span class="v" id="famFirstMeet">—</span></div>
+        <div class="rowline sub"><span class="k">현행 0세 부모급여 (월 · 어린이집 차액 반영)</span><span class="v" id="famP0">—</span></div>
+        <div class="rowline sub"><span class="k">현행 1세 부모급여 (월 · 어린이집 차액 반영)</span><span class="v" id="famP1">—</span></div>
+        <div class="rowline hi"><span class="k">현행 24개월 합계 (부모급여 + 아동수당 + 첫만남이용권)</span><span class="v" id="famCurTotal">—</span></div>
+        <div class="rowline sub"><span class="k">개편 — 아이맞이지원금 총액 (출생 후 1년 · 분기 4회)</span><span class="v" id="famIaGrant">—</span></div>
+        <div class="rowline sub"><span class="k">개편 — 아동기본수당 월액 (13세 미만)</span><span class="v" id="famIaAllow">—</span></div>
+        <div class="rowline sub"><span class="k">개편 — 0~1세 가정보육 가산금 (월)</span><span class="v" id="famIaCare">—</span></div>
+        <div class="rowline hi"><span class="k">개편 24개월 합계 (아동기본수당 + 가정보육 가산금 + 아이맞이지원금)</span><span class="v" id="famNewTotal">—</span></div>
+        <div class="rowline"><span class="k">이 출생일의 적용 총액 (24개월)</span><span class="v" id="famApply">—</span></div>
+        <div class="rowline sub"><span class="k">현행 vs 개편 차이 (개편 − 현행)</span><span class="v" id="famDiff">—</span></div>
+        <div class="rowline sub"><span class="k">전환기 — 아이맞이지원금 7월 이후 차액 정산</span><span class="v" id="famSettleGrant">—</span></div>
+        <div class="rowline sub"><span class="k">전환기 — 아동기본수당 7월 정산 참고값 (현재 지역 아동수당 반영: (월 20만 − 지역 아동수당) × 상반기 개월 수 + 7월분 20만)</span><span class="v" id="famSettleAllow">—</span></div>
+      </div>
+      <div class="warnbox" id="famWarn"></div>
+
+      <h3 class="sub-h">24개월 양육지원 시나리오 <span class="opt">현행 vs 2027 개편</span></h3>
+      <div class="tblwrap simwrap">
+        <table class="sim-tbl">
+          <caption>개월차 1~24 (출생월 = 1개월) · 현행 합계 = 부모급여(어린이집 차액 반영) + 아동수당 / 개편 합계 = 아동기본수당 + 가정보육 가산금 + 아이맞이지원금 분기분(3·6·9·12개월차)</caption>
+          <thead><tr><th>개월차</th><th class="num">현행 월 합계</th><th class="num">현행 누적</th><th class="num">개편 월 합계</th><th class="num">개편 누적</th></tr></thead>
+          <tbody id="famTbl"></tbody>
+        </table>
+      </div>
+      <p class="row-note">아이맞이지원금은 출생 후 1년간 분기별 4회(기본지역 첫째 250만×4) 현금 지급입니다. 전환기(2027-01~06 출생)는 7월까지 현행 부모급여·첫만남이용권을 먼저 받고, 7월 이후 개편 기준과의 차액을 정산합니다(복지부 예시: 1월생 첫째 기본지역 → 상반기 800만, 7월 이후 200만, 연 1,000만). <b>아동기본수당 7월 정산 참고값의 산출 근거</b>는 (월 20만 − 현재 지역 아동수당) × 상반기 개월 수 + 7월분 20만입니다 — 수도권(아동수당 10만)은 (20만−10만)×6+20만 = <b>80만원</b>, 비수도권(아동수당 10.5만)은 (20만−10.5만)×6+20만 = <b>77만원</b>으로, 위에 표시되는 값은 입력한 지역 기준입니다. 가정보육 가산금(월 30만)은 이 정산에 넣지 않았고 1~6월 소급 여부도 미확인입니다.</p>
+    </div>
+
+    <!-- ② 육아휴직급여 -->
+    <div class="card" id="leaveCard">
+      <h2 class="card-t"><span class="dot"></span><span class="step">②</span>육아휴직급여 — 일반 · 6+6 부모함께 · 한부모 <span class="badge skip" id="leaveBadge">—</span></h2>
+      <p class="cmp-verdict" id="leaveVerdict">—</p>
+
+      <h3 class="sub-h">6+6 부모함께육아휴직제 — 선지급 · 추가 정산 · 최종</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">부모함께 대상 판정</span><span class="v sm" id="lvJointOk">—</span></div>
+        <div class="rowline sub"><span class="k">공통 사용 기간 = MIN(부모1, 부모2, 6개월)</span><span class="v" id="lvCommon">—</span></div>
+        <div class="rowline sub"><span class="k">부모1 적용 유형</span><span class="v sm" id="lvType1">—</span></div>
+        <div class="rowline sub"><span class="k">부모2 적용 유형</span><span class="v sm" id="lvType2">—</span></div>
+        <div class="rowline sub"><span class="k">부모1 선지급액 (일반 육아휴직급여 기준)</span><span class="v" id="lvPrepaid1">—</span></div>
+        <div class="rowline sub"><span class="k">부모1 추가 정산액 (6+6 차액 · 두 번째 신청 시 함께 청구)</span><span class="v" id="lvSettle1">—</span></div>
+        <div class="rowline hi"><span class="k">부모1 최종 합계 (6+6 기준)</span><span class="v" id="lvFinal1">—</span></div>
+        <div class="rowline sub"><span class="k">부모1 지급 구성 (월별 지급액 · 위 표와 동일)</span><span class="v sm" id="lvComp1">—</span></div>
+        <div class="rowline hi"><span class="k">부모2 최종 합계</span><span class="v" id="lvFinal2">—</span></div>
+        <div class="rowline sub"><span class="k">부모2 지급 구성 (월별 지급액 · 위 표와 동일)</span><span class="v sm" id="lvComp2">—</span></div>
+        <div class="rowline"><span class="k">가구 육아휴직 합계 (부모1 + 부모2)</span><span class="v" id="lvTotal">—</span></div>
+        <div class="rowline sub"><span class="k">일반 기준 합계 (6+6 · 한부모 특례 없이)</span><span class="v" id="lvGen">—</span></div>
+        <div class="rowline sub"><span class="k">6+6 · 한부모 특례 이득</span><span class="v" id="lvGain">—</span></div>
+        <div class="rowline sub"><span class="k">부모1 평균 월액 · 최대 월액</span><span class="v" id="lvAvg">—</span></div>
+        <div class="rowline sub"><span class="k">1년 6개월(최대 18개월) 가능 여부</span><span class="v sm" id="lvExt18">—</span></div>
+        <div class="rowline sub"><span class="k">기간 요건 점검</span><span class="v sm" id="lvCheck">—</span></div>
+        <div class="rowline sub"><span class="k">부모1 요건 점검</span><span class="v sm" id="lvReq1">—</span></div>
+        <div class="rowline sub"><span class="k">부모2 요건 점검</span><span class="v sm" id="lvReq2">—</span></div>
+        <div class="rowline sub"><span class="k">부모1 감액 후 합계 (회사 금품 반영)</span><span class="v" id="lvAdj1">—</span></div>
+        <div class="rowline sub"><span class="k">부모2 감액 후 합계 (회사 금품 반영)</span><span class="v" id="lvAdj2">—</span></div>
+      </div>
+      <div class="warnbox" id="leaveWarn"></div>
+
+      <h3 class="sub-h">부모1 월별 급여 표 <span class="opt">1~6개월 통상임금 100% · 7개월~ 80% · 하한 70만</span></h3>
+      <div class="tblwrap simwrap">
+        <table class="sim-tbl">
+          <caption>부모1 — 구간·지급률·상한·월 급여 · 일반 기준 · 특례 이득 · 감액 후</caption>
+          <thead><tr><th>개월차</th><th>구간</th><th class="num">지급률</th><th class="num">상한</th><th class="num">기준액</th><th class="num">월 급여</th><th class="num">일반 기준</th><th class="num">특례 이득</th><th class="num">감액 후</th></tr></thead>
+          <tbody id="lvTbl1"></tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">부모2 월별 급여 표</h3>
+      <div class="tblwrap simwrap">
+        <table class="sim-tbl">
+          <caption>부모2 — 구간·지급률·상한·월 급여 · 일반 기준 · 특례 이득 · 감액 후</caption>
+          <thead><tr><th>개월차</th><th>구간</th><th class="num">지급률</th><th class="num">상한</th><th class="num">기준액</th><th class="num">월 급여</th><th class="num">일반 기준</th><th class="num">특례 이득</th><th class="num">감액 후</th></tr></thead>
+          <tbody id="lvTbl2"></tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">가구 월별 캘린더 <span class="opt">개시 시점 반영 · 최대 60개월(18개월 초과 순차 휴직 포함)</span></h3>
+      <div class="tblwrap simwrap">
+        <table class="sim-tbl">
+          <caption>가구 캘린더 — 부모1·부모2 월차와 지급액, 맞돌봄 여부</caption>
+          <thead><tr><th>가구 월차</th><th class="num">부모1 월차</th><th class="num">부모1 급여</th><th class="num">부모2 월차</th><th class="num">부모2 급여</th><th class="num">가구 합계</th><th>비고</th></tr></thead>
+          <tbody id="calTbl"></tbody>
+        </table>
+      </div>
+      <p class="row-note"><b>6+6 산술 예시.</b> 부모2가 12개월·월 통상임금 280만원이고 공통 사용 기간이 6개월이면 부모2의 실제 지급액은 250·250·280·280·280·280만 = <b>1,620만원</b>입니다(상한은 250·250·300·350·400·450만이지만 지급액은 통상임금과 상한 중 작은 쪽). 반대로 부모1이 2개월만 쓰면 공통 사용 기간이 2개월이 되어 부모2의 3~6개월은 6+6 상한이 아니라 <b>일반 상한</b>(1~3개월 250만·4~6개월 200만)이 적용됩니다. 월별 상한·지급액은 위 표의 ‘상한’·‘월 급여’ 열에서 확인하세요.</p>
+      <p class="row-note">가구 월별 캘린더는 부모가 순차로 휴직해 출생 후 18개월을 넘겨도(최대 60개월) 전 기간 급여가 합산되도록 계산합니다. 가구 총액은 <b>사업주 금품 감액 전</b> 금액이며, 감액 후 금액은 ‘감액 후 합계’·표의 ‘감액 후’ 열에 따로 표시합니다. 1개월 미만 일할 계산(그 달 일수로 나눠 곱하기)과 월 중간 시작·종료의 개월차 경계는 이 계산기에 반영하지 않았습니다. 실제 지급액은 관할 고용센터 심사·지급결정과 고용24 모의계산을 확인하세요.</p>
+    </div>
+
+    <!-- ③ 출산전후휴가·배우자·난임·유산 -->
+    <div class="card" id="birthCard">
+      <h2 class="card-t"><span class="dot"></span><span class="step">③</span>출산전후휴가 · 배우자 출산전후휴가 · 난임 · 유산·사산 <span class="badge skip" id="birthBadge">—</span></h2>
+      <p class="cmp-verdict" id="birthVerdict">—</p>
+
+      <h3 class="sub-h">출산전후휴가 (부모1) · <span id="birthDaysTxt">—</span></h3>
+      <div class="row detailrow">
+        <div class="detail-box" id="birthBox">
+          <div class="rows">
+            <div class="rowline sub"><span class="k">휴가 기간 (역일)</span><span class="v" id="brDays">—</span></div>
+            <div class="rowline sub"><span class="k">사업주 유급 일수 (최초 60일 · 다태아 75일)</span><span class="v" id="brPaid">—</span></div>
+            <div class="rowline sub"><span class="k">월 통상임금 (부모1)</span><span class="v" id="brWage">—</span></div>
+            <div class="rowline sub"><span class="k">1일 통상임금 = max(통상임금, 최저임금×209) ÷ 30</span><span class="v" id="brDayWage">—</span></div>
+            <div class="rowline sub"><span class="k">상한 총액 (2026 확정 / 2027 예고)</span><span class="v" id="brCap">—</span></div>
+            <div class="rowline sub"><span class="k">상한 1일</span><span class="v" id="brCapDay">—</span></div>
+            <div class="rowline sub"><span class="k">공단 지급 일수</span><span class="v" id="brInsDays">—</span></div>
+            <div class="rowline hi"><span class="k">공단 지급액 (고용보험)</span><span class="v" id="brIns">—</span></div>
+            <div class="rowline hi"><span class="k">회사 지급액 (차액 · 대규모는 유급분 전액)</span><span class="v" id="brCo">—</span></div>
+            <div class="rowline"><span class="k">출산전후휴가 합계 (공단 + 회사)</span><span class="v" id="brTotal">—</span></div>
+            <div class="rowline sub"><span class="k">상한 미적용 손실 참고 (기준액 − 합계)</span><span class="v" id="brLoss">—</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-h">배우자 출산전후휴가 (부모2 · 소정근로일 20일)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">사용 여부 · 일수</span><span class="v sm" id="spUse">—</span></div>
+        <div class="rowline sub"><span class="k">1일 통상임금 = max(통상임금 ÷ 209, 최저임금) × 8</span><span class="v" id="spDayWage">—</span></div>
+        <div class="rowline sub"><span class="k">기준액 (일급 × 일수)</span><span class="v" id="spBase">—</span></div>
+        <div class="rowline sub"><span class="k">상한 (20일 상한 × 일수 ÷ 20)</span><span class="v" id="spCap">—</span></div>
+        <div class="rowline hi"><span class="k">공단 지급액 (우선지원대상기업만)</span><span class="v" id="spIns">—</span></div>
+        <div class="rowline hi"><span class="k">회사 지급액</span><span class="v" id="spCo">—</span></div>
+        <div class="rowline"><span class="k">배우자 출산전후휴가 합계</span><span class="v" id="spTotal">—</span></div>
+      </div>
+
+      <h3 class="sub-h">난임치료휴가 (최초 4일 유급)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">사용자 · 유급 일수</span><span class="v sm" id="infUse">—</span></div>
+        <div class="rowline sub"><span class="k">1일 통상임금</span><span class="v" id="infDayWage">—</span></div>
+        <div class="rowline sub"><span class="k">기준액</span><span class="v" id="infBase">—</span></div>
+        <div class="rowline sub"><span class="k">상한 (일 상한 × 일수)</span><span class="v" id="infCap">—</span></div>
+        <div class="rowline hi"><span class="k">공단 지급액</span><span class="v" id="infIns">—</span></div>
+        <div class="rowline hi"><span class="k">회사 지급액</span><span class="v" id="infCo">—</span></div>
+        <div class="rowline"><span class="k">난임치료휴가 합계</span><span class="v" id="infTotal">—</span></div>
+      </div>
+
+      <h3 class="sub-h">배우자 유산·사산휴가 (최초 3일 유급)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">유급 일수</span><span class="v" id="slDays">—</span></div>
+        <div class="rowline sub"><span class="k">1일 통상임금</span><span class="v" id="slDayWage">—</span></div>
+        <div class="rowline sub"><span class="k">기준액</span><span class="v" id="slBase">—</span></div>
+        <div class="rowline sub"><span class="k">상한</span><span class="v" id="slCap">—</span></div>
+        <div class="rowline hi"><span class="k">공단 지급액</span><span class="v" id="slIns">—</span></div>
+        <div class="rowline hi"><span class="k">회사 지급액</span><span class="v" id="slCo">—</span></div>
+        <div class="rowline"><span class="k">배우자 유산·사산휴가 합계</span><span class="v" id="slTotal">—</span></div>
+      </div>
+
+      <h3 class="sub-h">출산·배우자 휴가 합계</h3>
+      <div class="rows">
+        <div class="rowline hi"><span class="k">합계 (출산전후 + 배우자 + 난임 + 유산·사산)</span><span class="v" id="btAll">—</span></div>
+        <div class="rowline sub"><span class="k">공단 지급 합계 (비과세)</span><span class="v" id="btIns">—</span></div>
+        <div class="rowline sub"><span class="k">회사 지급 합계 (과세)</span><span class="v" id="btCo">—</span></div>
+      </div>
+      <p class="row-note">고용보험 급여(공단 지급)는 비과세이고, 회사가 근로기준법에 따라 직접 지급하는 출산전후휴가 유급분(차액)은 과세됩니다. 최저임금 하한은 <b>휴가 시작일</b> 기준으로 2026년 10,320원 / 2027년 10,700원을 적용합니다.</p>
+    </div>
+
+    <!-- ④ 육아기 근로시간 단축 -->
+    <div class="card" id="redCard">
+      <h2 class="card-t"><span class="dot"></span><span class="step">④</span>육아기 근로시간 단축급여 <span class="badge skip" id="redBadge">—</span></h2>
+      <p class="cmp-verdict" id="redVerdict">—</p>
+
+      <h3 class="sub-h">부모1 단축</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">사용 · 단축 전→후 주 시간</span><span class="v sm" id="rd1Use">—</span></div>
+        <div class="rowline sub"><span class="k">단축 요건 점검</span><span class="v sm" id="rd1Chk">—</span></div>
+        <div class="rowline sub"><span class="k">피보험 180일 요건</span><span class="v sm" id="rd1Req">—</span></div>
+        <div class="rowline sub"><span class="k">① 최초 10시간분 기준금액 (min(max(통상임금,50만),250만))</span><span class="v" id="rd1BaseA">—</span></div>
+        <div class="rowline sub"><span class="k">① 최초 10시간분 급여</span><span class="v" id="rd1PayA">—</span></div>
+        <div class="rowline sub"><span class="k">② 나머지분 기준금액 (min(max(통상임금×80%,50만),160만))</span><span class="v" id="rd1BaseB">—</span></div>
+        <div class="rowline sub"><span class="k">② 나머지분 급여</span><span class="v" id="rd1PayB">—</span></div>
+        <div class="rowline hi"><span class="k">단축급여 월액</span><span class="v" id="rd1Month">—</span></div>
+        <div class="rowline sub"><span class="k">단축 후 회사 임금 (참고)</span><span class="v" id="rd1Co">—</span></div>
+        <div class="rowline sub"><span class="k">급여 + 회사 임금 vs 통상임금</span><span class="v sm" id="rd1Over">—</span></div>
+        <div class="rowline sub"><span class="k">감액 후 월 지급액</span><span class="v" id="rd1Paid">—</span></div>
+        <div class="rowline"><span class="k">단축 기간 합계 (감액 후 월액 × 개월)</span><span class="v" id="rd1Total">—</span></div>
+      </div>
+
+      <h3 class="sub-h">부모2 단축</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">사용 · 단축 전→후 주 시간</span><span class="v sm" id="rd2Use">—</span></div>
+        <div class="rowline sub"><span class="k">단축 요건 점검</span><span class="v sm" id="rd2Chk">—</span></div>
+        <div class="rowline sub"><span class="k">피보험 180일 요건</span><span class="v sm" id="rd2Req">—</span></div>
+        <div class="rowline sub"><span class="k">① 최초 10시간분 기준금액</span><span class="v" id="rd2BaseA">—</span></div>
+        <div class="rowline sub"><span class="k">① 최초 10시간분 급여</span><span class="v" id="rd2PayA">—</span></div>
+        <div class="rowline sub"><span class="k">② 나머지분 기준금액</span><span class="v" id="rd2BaseB">—</span></div>
+        <div class="rowline sub"><span class="k">② 나머지분 급여</span><span class="v" id="rd2PayB">—</span></div>
+        <div class="rowline hi"><span class="k">단축급여 월액</span><span class="v" id="rd2Month">—</span></div>
+        <div class="rowline sub"><span class="k">단축 후 회사 임금 (참고)</span><span class="v" id="rd2Co">—</span></div>
+        <div class="rowline sub"><span class="k">급여 + 회사 임금 vs 통상임금</span><span class="v sm" id="rd2Over">—</span></div>
+        <div class="rowline sub"><span class="k">감액 후 월 지급액</span><span class="v" id="rd2Paid">—</span></div>
+        <div class="rowline"><span class="k">단축 기간 합계</span><span class="v" id="rd2Total">—</span></div>
+      </div>
+
+      <h3 class="sub-h">단축 합계</h3>
+      <div class="rows">
+        <div class="rowline hi"><span class="k">부모1 + 부모2 단축급여 합계</span><span class="v" id="rdAll">—</span></div>
+        <div class="rowline sub"><span class="k">부모1 감액 후 월 지급액</span><span class="v" id="rdMonth">—</span></div>
+        <div class="rowline sub"><span class="k">회사 임금 합계 (단축 기간 참고)</span><span class="v" id="rdCo">—</span></div>
+      </div>
+
+      <h3 class="sub-h">단축 후 주 시간별 월 급여 시나리오 <span class="opt">부모1 통상임금 · 단축 전 주 시간 기준</span></h3>
+      <div class="tblwrap simwrap">
+        <table class="sim-tbl">
+          <caption>단축 후 주 시간 35·30·25·20·15시간 — ① 최초 10시간분 + ② 나머지분 = 월 급여 (감액 전, 2026년 상향 기준)</caption>
+          <thead><tr><th>단축 후 주 시간</th><th class="num">단축 시간</th><th class="num">① 최초 10시간분</th><th class="num">② 나머지분</th><th class="num">월 급여</th></tr></thead>
+          <tbody id="redScen"></tbody>
+        </table>
+      </div>
+      <p class="row-note">단축급여는 기준금액 상한(250만·160만)에 <b>단축 시간 ÷ 단축 전 주 소정근로시간</b>을 곱합니다. 40→30시간·통상 300만원이면 월 625,000원입니다. 감액 비교는 단축 시작일 직전 월 통상임금 기준이며, 회사가 임금을 보전하면 급여가 줄 수 있습니다.</p>
+    </div>
+
+    <p class="note"><b>기준 안내.</b> 이 계산기는 2026-12-22 확인 시점의 공개 자료(고용보험법·시행령 제36588호, 남녀고용평등법·시행령, 근로기준법 제74조, 고용노동부고시 제2026-78호, 공고 제2026-614호 행정예고, 최저임금 고시 제2025-47호·제2026-60호, 아동수당법 및 개정안 2224172)로 계산합니다. 2027년 출산전후휴가 상한(225만원)과 2027년 양육지원 개편(아이맞이지원금·아동기본수당)은 <b>확정 전</b> 예고·예정값입니다. 계산 결과는 참고용 추정치이며 법률·노무 자문이 아닙니다. 실제 지급액은 관할 고용센터 심사·지급결정과 고용24 모의계산을 따릅니다. (고용노동부 1350 · 고용24 work24.go.kr · 보건복지부·복지로)</p>
+  </section>
+
+  <!-- 이 계산기가 하는 것 / 못 하는 것 -->
+  <section class="sec">
+    <details class="acc" open>
+      <summary><h2>이 계산기가 하는 것 · 못 하는 것</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">2027 육아휴직·출산·부모급여 정산 키트의 엑셀 시트(01~06) 계산 로직을 그대로 옮겨 <b>입력 즉시 자동 계산</b>합니다. 아래 항목은 반영 범위를 확인하세요.</p>
+        <div class="tblwrap tbl-cards">
+          <table>
+            <caption>항목별 계산 범위</caption>
+            <thead><tr><th>항목</th><th>반영</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="항목">출생일 3구간 판정 — ~2026-12-31 현행 / 2027-01-01~06-30 전환기 / 2027-07-01~ 개편</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">2027 개편은 법사위 수정가결·본회의 대기(시행 2027-07-01 예정, 2027-01-01 출생아 소급) 기준입니다.</td></tr>
+              <tr><td data-label="항목">육아휴직급여 — 일반(250·200·160만 · 하한 70만) · 6+6 부모함께(250·250·300·350·400·450만) · 한부모(300·200·160만) · 회사 금품 감액</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">1~18개월 표, 선지급·추가 정산, 가구 월별 캘린더. 개월 미만 일할과 월 중간 시작은 미반영.</td></tr>
+              <tr><td data-label="항목">출산전후휴가(90·100·120일) — 우선지원 vs 대규모 · 2026 확정 상한 / 2027 예고 상한 · 최저임금 하한 · 다태아·미숙아</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">2027년 상한은 행정예고(공고 제2026-614호) 기준입니다. 부모1 통상임금·사업장 기준.</td></tr>
+              <tr><td data-label="항목">배우자 출산전후휴가 20일 · 난임치료휴가 4일 · 배우자 유산·사산휴가 3일</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">우선지원대상기업만 공단 지급. 1일 통상임금 = ÷209×8 (출산전후는 ÷30).</td></tr>
+              <tr><td data-label="항목">육아기 근로시간 단축급여 — 최초 10시간 100%(기준금액 상한 250만) · 나머지 80%(160만) · 하한 50만 · 감액</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">2026-01-01 상향 기준, 2027년 동일. 주 15~35시간.</td></tr>
+              <tr><td data-label="항목">부모급여·첫만남이용권·아동수당(현행) ↔ 아이맞이지원금·아동기본수당·가정보육 가산금(2027 개편)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">24개월 표 · 전환기 차액 정산 참고값(복지부 예시 공식). 가정보육 가산금 1~6월 소급은 미확인.</td></tr>
+              <tr><td data-label="항목">개월 미만 일할(월 중간 휴직 시작·종료) · 단기 육아휴직(1~2주) · 공무원·교원 배우자 6+6 · 자동육아휴직제 · 2027년 6월 예정 제도</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">법령·지침 확인 후 고용센터 상담이 필요합니다.</td></tr>
+              <tr><td data-label="항목">사업주 지원금(대체인력·업무분담·육아휴직 지원금 특례)</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">근로자 수령액 계산 범위입니다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 계산 구조 -->
+  <section class="sec" id="calcRules">
+    <details class="acc" open>
+      <summary><h2>육아휴직·출산전후휴가·부모급여 계산 구조 — 공식과 함정</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <h3 style="margin-top:0">① 출생일 3구간 — 부모급여에서 2027 개편까지</h3>
+        <div class="tblwrap tbl-cards">
+          <table>
+            <caption>출생일별 제도 — 2026-12-22 기준</caption>
+            <thead><tr><th>출생일</th><th>2027년 1~6월</th><th>2027년 7월 이후</th></tr></thead>
+            <tbody>
+              <tr><td data-label="출생일">2026-12-31까지</td><td data-label="2027년 1~6월">종전 아동수당(월 10만 + 지역 추가)·부모급여(0세 100만·1세 50만)·첫만남이용권</td><td data-label="2027년 7월 이후">종전 제도 유지 (2026년생은 만 2세까지 부모급여 계속)</td></tr>
+              <tr><td data-label="출생일">2027-01-01~06-30</td><td data-label="2027년 1~6월">출생월부터 종전 아동수당·부모급여·첫만남이용권 우선 지급</td><td data-label="2027년 7월 이후">아동기본수당·아이맞이지원금으로 개편, 1~6월 기지급액 차감 후 차액 일괄 정산</td></tr>
+              <tr class="hi"><td data-label="출생일">2027-07-01 이후</td><td data-label="2027년 1~6월">—</td><td data-label="2027년 7월 이후">처음부터 아동기본수당 + 아이맞이지원금 (법사위 수정가결·본회의 대기)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="list">
+          <li data-n="1"><b>아이맞이지원금</b> — 첫째 1,000만 / 둘째 1,200만 / 셋째 이상 1,500만원, 우대지역 +500만원. 출생 후 1년간 분기별 4회 현금(기본지역 첫째 250만×4).</li>
+          <li data-n="2"><b>아동기본수당</b> — 월 20만원(우대지역 30만원), 13세 미만. 절반 현금 + 절반 지역사랑상품권 등. <b>2026-12-31 이전 출생아는 종전 아동수당 월 10만원</b>(2027년 만 10세 미만)이며 아동기본수당 대상이 아닙니다.</li>
+          <li data-n="3"><b>0~1세 가정보육 가산금</b> — 어린이집 미이용 0~1세 월 30만원 추가 → 기본지역 월 50만원(현금 40 + 상품권 10)·우대지역 60만원. 2027-01-01 이후 출생아만.</li>
+          <li data-n="4"><b>2027-01-01~20 출생아 신청 안내</b> — 아동수당법 신청 절차 폐지는 2027-01-21 시행이므로 그 전 출생아는 종전 신청 규정이 적용되어 출생일 포함 60일 이내 신청 여부를 확인해야 합니다.</li>
+          <li data-n="5"><b>전환기 정산</b> — 2027년 7월 지급 시 아이맞이지원금 = 개편 기준 상반기 몫 − (1~6월 부모급여·첫만남이용권 지급액), 아동기본수당 = (20만 − 아동수당 10만) × 상반기 개월 수 + 7월분 20만. 복지부 예시(1월생 첫째 기본지역): 상반기 800만 → 7월 이후 200만 → 연 1,000만원.</li>
+        </ul>
+
+        <h3>② 육아휴직급여 — 일반 · 6+6 · 한부모</h3>
+        <div class="formula"><b>일반</b> 1~3개월 = min(max(통상임금×100%, 70만), 250만) · 4~6개월 = min(max(통상임금×100%, 70만), 200만) · 7개월~ = min(max(통상임금×80%, 70만), 160만)<br>
+        <b>6+6 부모함께</b> 공통 사용 기간 첫 6개월 상한 = 1·2개월 250만 · 3개월 300만 · 4개월 350만 · 5개월 400만 · 6개월 450만 (부모 각각, 하한 70만) · 공통 사용 기간 = MIN(부모1 개월, 부모2 개월, 6개월)<br>
+        <b>한부모</b> 1~3개월 300만 · 4~6개월 200만 · 7개월~ 160만 (하한 70만, 최대 18개월 3,420만원)<br>
+        <b>감액</b> 월 단위 (회사가 육아휴직을 이유로 준 금품 + 급여) &gt; 시작일 기준 월 통상임금 이면 초과분을 급여에서 뺌 (시행령 §98)</div>
+        <ul class="list">
+          <li data-n="1"><b>6+6 첫 번째 부모는 먼저 일반급여로 받고 나중에 차액 정산</b> — 두 번째 부모가 급여를 신청할 때 첫 부모의 추가 지급분이 함께 처리됩니다. 두 번째 부모가 휴직을 쓰지 않으면 첫 부모는 6+6을 받을 수 없습니다.</li>
+          <li data-n="2"><b>공통 사용 기간은 실제 겹친 기간이 아닙니다</b> — 순차로 써도 짧은 쪽의 누적 사용 기간이 기준입니다. 모 6개월·부 3개월이면 3개월까지만 6+6 상한(250·250·300), 모의 4~6개월은 일반 상한 200만원으로 돌아갑니다.</li>
+          <li data-n="3"><b>상한은 받는 금액이 아니라 최대치</b> — 통상임금이 낮으면 통상임금만큼, 반대로 아주 낮으면 하한 70만원을 적용합니다.</li>
+          <li data-n="4"><b>사후지급금(25%) 폐지</b> — 2025-01-01 이후 육아휴직 기간분은 매월 100% 지급합니다.</li>
+        </ul>
+
+        <h3>③ 출산전후휴가 · 배우자 출산전후휴가</h3>
+        <div class="formula"><b>출산전후휴가</b> 1일 통상임금 = max(월 통상임금, 최저임금×209) ÷ 30 · 기준액 = 일급 × 일수(90/100/120) · 상한 = 2026년 660만/7,333,330/880만, 2027년 예고 675만/750만/900만<br>
+        <b>우선지원대상기업</b> 공단 = min(기준액, 상한) · 회사 차액 = max(0, (일급 − 상한일) × 유급일수) &nbsp;|&nbsp; <b>대규모기업</b> 공단 = min(일급, 상한일) × (일수 − 유급일수) · 회사 = 일급 × 유급일수<br>
+        <b>배우자 출산전후휴가</b> 1일 통상임금 = max(통상임금 ÷ 209, 최저임금) × 8 · 공단 = min(일급×일수, 상한×일수/20) — 우선지원대상기업만 · 회사 = 잔액</div>
+        <ul class="list">
+          <li data-n="1"><b>상한 일수 기준이 두 가지</b> — 출산전후·유산·사산은 30일(역일) 기준(2026 일 73,333원 / 2027예고 75,000원), 배우자 출산전후·난임·배우자 유산·사산은 20일·8시간 기준(2026 일 84,210원 / 2027예고 86,120원)입니다. 모두 ÷30을 하면 배우자 출산휴가가 틀립니다.</li>
+          <li data-n="2"><b>최저임금 하한</b> — 휴가 시작일의 시간급 통상임금이 최저임금보다 낮으면 최저임금을 통상임금으로 봅니다(시행령 §101). 2026년 10,320원·2027년 10,700원. 육아휴직 하한 70만원은 금액으로 고정되어 최저임금과 무관합니다.</li>
+          <li data-n="3"><b>2027년 상한은 행정예고안</b> — 30일 225만원·배우자 20일 1,722,400원(공고 제2026-614호, 의견 제출 2026-12-28까지). 예산 사업설명서의 1,722,480원과 80원 차이가 있어 확정 고시를 확인해야 합니다.</li>
+        </ul>
+
+        <h3>④ 육아기 근로시간 단축급여</h3>
+        <div class="formula"><b>① 최초 10시간분</b> = min(max(월 통상임금, 50만), 250만) × min(10, 단축시간) ÷ 단축 전 주 소정근로시간<br>
+        <b>② 나머지분</b> = min(max(월 통상임금×80%, 50만), 160만) × max(0, 단축시간 − 10) ÷ 단축 전 주 소정근로시간<br>
+        <b>월 급여</b> = ① + ② · 단축 후 주 15~35시간 · 대상 만 12세 이하 또는 초6 이하 · 최대 3년(미사용 육아휴직 기간 × 2 가산)</div>
+        <p class="sub">250만·160만은 월 지급액 상한이 아니라 <b>기준금액(월 통상임금)의 상한</b>입니다. 40→30시간·통상임금 300만원이면 월 급여는 250만원이 아니라 625,000원입니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 기준표 -->
+  <section class="sec" id="rateRules">
+    <details class="acc" open>
+      <summary><h2>2026~2027 기준표 — 육아휴직 · 출산전후휴가 · 부모급여 · 단축급여</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <h3 style="margin-top:0">적용 기준값 (확인일 2026-12-22 · 확정·행정예고·예정 상태 구분)</h3>
+        <p class="sub">2026년 확정 기준과 2027년 행정예고·개편 예정값입니다. 2027년 출산전후휴가 상한과 2027년 양육지원 개편은 확정 전입니다.</p>
+        <div class="tblwrap ratewrap">
+          <table class="rate-tbl">
+            <caption>기준표 — 값과 근거·출처</caption>
+            <thead><tr><th>항목</th><th>기준값</th><th>단위</th><th>근거 · 출처</th></tr></thead>
+            <tbody>
+              <tr class="sec-row"><td colspan="4">① 육아휴직급여 — 고용보험법 시행령 §95 (2024.12.24 개정 · 2025.1.1 시행, 2027년에도 유지)</td></tr>
+              <tr><td data-label="항목">육아휴직급여 지급률 — 1~3개월 (통상임금 대비)</td><td class="val" data-label="기준값">100%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">§95①1호 — 월 통상임금 100%. 상한 250만원 초과 시 상한, 70만원 미만 시 하한.</td></tr>
+              <tr><td data-label="항목">육아휴직급여 월 상한 — 1~3개월</td><td class="val" data-label="기준값">2,500,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">§95①1호 — 250만원. 2025.1.1부터 150만원 → 250만원.</td></tr>
+              <tr><td data-label="항목">육아휴직급여 지급률 — 4~6개월 (통상임금 대비)</td><td class="val" data-label="기준값">100%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">§95①2호 — 월 통상임금 100%. 상한 200만원.</td></tr>
+              <tr><td data-label="항목">육아휴직급여 월 상한 — 4~6개월</td><td class="val" data-label="기준값">2,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">§95①2호 — 200만원.</td></tr>
+              <tr><td data-label="항목">육아휴직급여 지급률 — 7개월~종료 (통상임금 대비)</td><td class="val" data-label="기준값">80%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">§95①3호 — 월 통상임금의 80%. 상한 160만원.</td></tr>
+              <tr><td data-label="항목">육아휴직급여 월 상한 — 7개월~종료</td><td class="val" data-label="기준값">1,600,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">§95①3호 — 160만원.</td></tr>
+              <tr><td data-label="항목">육아휴직급여 월 하한 (전 구간 공통)</td><td class="val" data-label="기준값">700,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">§95① 단서 — 계산액이 70만원보다 적으면 70만원.</td></tr>
+              <tr><td data-label="항목">육아휴직 최대 기간 — 부모 모두 3개월 이상 사용 시</td><td class="val" data-label="기준값">18</td><td data-label="단위">개월</td><td class="note-col" data-label="근거·출처">남녀고용평등법 §19② — 부모 모두 3개월 이상 / 한부모 / 장애아동 부모는 1년 6개월 (2025.2.23 시행). 기본 12개월.</td></tr>
+              <tr><td data-label="항목">1년 6개월 연장 요건 — 부모 각 사용 개월</td><td class="val" data-label="기준값">3</td><td data-label="단위">개월</td><td class="note-col" data-label="근거·출처">남녀고용평등법 §19②1호 — 같은 자녀에 대해 부모가 각각 3개월 이상 육아휴직.</td></tr>
+              <tr><td data-label="항목">육아휴직급여 요건 — 육아휴직 기간</td><td class="val" data-label="기준값">30</td><td data-label="단위">일</td><td class="note-col" data-label="근거·출처">고용보험법 §70① — 30일 이상(단기 육아휴직은 30일 미만도 지급, 2026.8.20 시행).</td></tr>
+              <tr><td data-label="항목">육아휴직급여 요건 — 피보험단위기간</td><td class="val" data-label="기준값">180</td><td data-label="단위">일</td><td class="note-col" data-label="근거·출처">고용보험법 §70① — 육아휴직 시작 전 180일 이상.</td></tr>
+              <tr class="sec-row"><td colspan="4">② 부모함께육아휴직제(구 6+6) · 한부모 특례 — 고용보험법 시행령 §95의3 (2026.8.18 개정 · 2026.9.18 시행)</td></tr>
+              <tr><td data-label="항목">부모함께육아휴직제 대상 — 육아휴직 개시 시 자녀 생후 개월</td><td class="val" data-label="기준값">18</td><td data-label="단위">개월</td><td class="note-col" data-label="근거·출처">§95의3① — 자녀 생후 18개월 이내에 부모 모두 육아휴직. 기간 중 18개월을 도과해도 예정 기간은 적용.</td></tr>
+              <tr><td data-label="항목">부모함께육아휴직제 적용 기간 (공통 사용 기간)</td><td class="val" data-label="기준값">6</td><td data-label="단위">개월</td><td class="note-col" data-label="근거·출처">§95의3① — 부모가 공통으로 사용한 기간의 첫 6개월까지(겹치지 않아도 공통 사용 기간 기준).</td></tr>
+              <tr><td data-label="항목">부모함께 상한 — 공통 1개월차 (통상임금 100%)</td><td class="val" data-label="기준값">2,500,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">§95의3①1호 — 1·2개월차 250만원 (2025.2.23부터 1개월차도 250만원).</td></tr>
+              <tr><td data-label="항목">부모함께 상한 — 공통 2개월차 (통상임금 100%)</td><td class="val" data-label="기준값">2,500,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">§95의3①1호 — 250만원.</td></tr>
+              <tr><td data-label="항목">부모함께 상한 — 공통 3개월차 (통상임금 100%)</td><td class="val" data-label="기준값">3,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">§95의3①1호 — 300만원.</td></tr>
+              <tr><td data-label="항목">부모함께 상한 — 공통 4개월차 (통상임금 100%)</td><td class="val" data-label="기준값">3,500,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">§95의3①1호 — 350만원.</td></tr>
+              <tr><td data-label="항목">부모함께 상한 — 공통 5개월차 (통상임금 100%)</td><td class="val" data-label="기준값">4,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">§95의3①1호 — 400만원.</td></tr>
+              <tr><td data-label="항목">부모함께 상한 — 공통 6개월차 (통상임금 100%)</td><td class="val" data-label="기준값">4,500,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">§95의3①1호 — 450만원. 7개월차부터는 일반 기준(80%·160만원).</td></tr>
+              <tr><td data-label="항목">한부모 육아휴직급여 상한 — 1~3개월 (통상임금 100%)</td><td class="val" data-label="기준값">3,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">§95의3③1호 — 한부모는 1~3개월 300만원.</td></tr>
+              <tr><td data-label="항목">한부모 육아휴직급여 상한 — 4~6개월 (통상임금 100%)</td><td class="val" data-label="기준값">2,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">§95의3③2호 — 200만원.</td></tr>
+              <tr class="sec-row"><td colspan="4">③ 출산전후휴가 · 배우자 출산전후휴가 · 난임치료휴가 · 배우자 유산·사산휴가 — 고용보험법 §76·§101 / 2026년 확정 고시 제2026-78호 vs 2027년 행정예고 공고 제2026-614호</td></tr>
+              <tr><td data-label="항목">출산전후휴가 기간 — 단태아</td><td class="val" data-label="기준값">90</td><td data-label="단위">일</td><td class="note-col" data-label="근거·출처">근로기준법 §74① — 출산 전후 90일(출산 후 45일 이상).</td></tr>
+              <tr><td data-label="항목">출산전후휴가 기간 — 미숙아</td><td class="val" data-label="기준값">100</td><td data-label="단위">일</td><td class="note-col" data-label="근거·출처">근로기준법 §74① — 미숙아 100일(출산 후 45일 이상).</td></tr>
+              <tr><td data-label="항목">출산전후휴가 기간 — 다태아</td><td class="val" data-label="기준값">120</td><td data-label="단위">일</td><td class="note-col" data-label="근거·출처">근로기준법 §74① — 둘 이상 임신 120일(출산 후 60일 이상).</td></tr>
+              <tr><td data-label="항목">출산전후휴가 사업주 유급 일수 — 단태아·미숙아</td><td class="val" data-label="기준값">60</td><td data-label="단위">일</td><td class="note-col" data-label="근거·출처">근로기준법 §74④ — 최초 60일 유급(다태아 75일). 우선지원대상기업은 공단 지급액 한도에서 지급 책임 면제.</td></tr>
+              <tr><td data-label="항목">출산전후휴가 사업주 유급 일수 — 다태아</td><td class="val" data-label="기준값">75</td><td data-label="단위">일</td><td class="note-col" data-label="근거·출처">근로기준법 §74④ — 75일 유급.</td></tr>
+              <tr><td data-label="항목">출산전후휴가급여 상한 — 단태아 90일</td><td class="val" data-label="기준값">6,600,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">고시 제2026-78호 Ⅰ1 — 90일 660만원 (월 220만원). 2027년 고시는 2026-12-22 현재 미발표.</td></tr>
+              <tr><td data-label="항목">출산전후휴가급여 상한 — 미숙아 100일</td><td class="val" data-label="기준값">7,333,330원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">고시 제2026-78호 Ⅰ3 — 100일 7,333,330원.</td></tr>
+              <tr><td data-label="항목">출산전후휴가급여 상한 — 다태아 120일</td><td class="val" data-label="기준값">8,800,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">고시 제2026-78호 Ⅰ5 — 120일 880만원 (월 220만원).</td></tr>
+              <tr><td data-label="항목">출산전후휴가급여 상한 — 30일 기준</td><td class="val" data-label="기준값">2,200,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">고시 제2026-78호 — 2026년 1월 1일부터 210만원 → 220만원. 유효기간 2026-12-31까지.</td></tr>
+              <tr><td data-label="항목">배우자 출산전후휴가 기간</td><td class="val" data-label="기준값">20</td><td data-label="단위">일</td><td class="note-col" data-label="근거·출처">남녀고용평등법 §18조의2 — 20일 유급(2026.9.18부터 출산 예정일 50일 전~출산 후 120일, 분할 3회).</td></tr>
+              <tr><td data-label="항목">배우자 출산전후휴가 급여 상한 — 20일 (2026년 확정 고시)</td><td class="val" data-label="기준값">1,684,210원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">고시 제2026-78호 Ⅱ1 — 우선지원대상기업 근로자(고용보험 지급). 대규모기업은 사업주가 유급 부담.</td></tr>
+              <tr><td data-label="항목">출산전후휴가급여 상한 — 2027년 예고 (30일 기준)</td><td class="val" data-label="기준값">2,250,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">고용노동부 공고 제2026-614호(2026-12-18) 행정예고 — 확정 고시 전. 2026년 220만원 → 225만원.</td></tr>
+              <tr><td data-label="항목">출산전후휴가급여 상한 — 2027년 예고 (단태아 90일)</td><td class="val" data-label="기준값">6,750,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">행정예고 — 90일 675만원 (2026년 660만원). 확정 고시 전.</td></tr>
+              <tr><td data-label="항목">출산전후휴가급여 상한 — 2027년 예고 (미숙아 100일)</td><td class="val" data-label="기준값">7,500,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">행정예고 — 100일 750만원 (225만×100/30). 확정 고시 전.</td></tr>
+              <tr><td data-label="항목">출산전후휴가급여 상한 — 2027년 예고 (다태아 120일)</td><td class="val" data-label="기준값">9,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">행정예고 — 120일 900만원 (2026년 880만원). 확정 고시 전.</td></tr>
+              <tr><td data-label="항목">배우자 출산전후휴가 급여 상한 — 2027년 예고 (20일)</td><td class="val" data-label="기준값">1,722,400원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">행정예고 — 20일 1,722,400원 (2026년 1,684,210원). 예산 사업설명서 1,722,480원과 80원 차이 → 확정 고시 대기.</td></tr>
+              <tr><td data-label="항목">난임치료휴가 급여 상한 — 2027년 예고 (최초 4일)</td><td class="val" data-label="기준값">344,480원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">행정예고 — 4일 344,480원 (2026년 336,840원).</td></tr>
+              <tr><td data-label="항목">난임치료휴가 급여 상한 — 2027년 예고 (1일)</td><td class="val" data-label="기준값">86,120원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">행정예고 — 1일 86,120원 (2026년 84,210원).</td></tr>
+              <tr><td data-label="항목">배우자 유산·사산휴가 급여 상한 — 2027년 예고 (최초 3일)</td><td class="val" data-label="기준값">258,360원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">행정예고 — 3일 258,360원 (2026년 252,630원).</td></tr>
+              <tr><td data-label="항목">배우자 유산·사산휴가 급여 상한 — 2027년 예고 (1일)</td><td class="val" data-label="기준값">86,120원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">행정예고 — 1일 86,120원 (2026년 84,210원).</td></tr>
+              <tr><td data-label="항목">난임치료휴가 유급 일수 — 최초</td><td class="val" data-label="기준값">4</td><td data-label="단위">일</td><td class="note-col" data-label="근거·출처">남녀고용평등법 §18조의3 — 연 6일 이내, 2026.11.27부터 최초 4일 유급(이전 2일).</td></tr>
+              <tr><td data-label="항목">난임치료휴가 급여 상한 — 최초 4일</td><td class="val" data-label="기준값">336,840원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">고시 제2026-78호 Ⅲ1 — 4일 336,840원 (일 84,210원). 우선지원대상기업 한정.</td></tr>
+              <tr><td data-label="항목">난임치료휴가 급여 상한 — 1일</td><td class="val" data-label="기준값">84,210원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">고시 제2026-78호 Ⅲ4 — 1일 84,210원.</td></tr>
+              <tr><td data-label="항목">배우자 유산·사산휴가 급여 상한 — 1일</td><td class="val" data-label="기준값">84,210원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">고시 제2026-78호 Ⅳ — 최초 3일 유급, 3일분 252,630원. 우선지원대상기업 한정 (2026.9.18 신설).</td></tr>
+              <tr class="sec-row"><td colspan="4">④ 육아기 근로시간 단축급여 — 고용보험법 §73의2, 시행령 §104의2 (2026.1.1 개정 시행)</td></tr>
+              <tr><td data-label="항목">매주 최초 단축 시간 — 통상임금 100% 적용 구간</td><td class="val" data-label="기준값">10</td><td data-label="단위">시간</td><td class="note-col" data-label="근거·출처">시행령 §104의2 — 매주 최초 10시간 단축분은 통상임금 100%.</td></tr>
+              <tr><td data-label="항목">단축급여 지급률 — 최초 10시간</td><td class="val" data-label="기준값">100%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">시행령 §104의2 — 통상임금 100%.</td></tr>
+              <tr><td data-label="항목">단축급여 지급률 — 나머지 단축분</td><td class="val" data-label="기준값">80%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">시행령 §104의2 — 통상임금 80%.</td></tr>
+              <tr><td data-label="항목">단축급여 기준금액 월 상한 — 최초 10시간분</td><td class="val" data-label="기준값">2,500,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">시행령 §104의2 — 2026.1.1부터 220만원 → 250만원.</td></tr>
+              <tr><td data-label="항목">단축급여 기준금액 월 상한 — 나머지 단축분</td><td class="val" data-label="기준값">1,600,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">시행령 §104의2 — 2026.1.1부터 150만원 → 160만원.</td></tr>
+              <tr><td data-label="항목">단축급여 기준금액 월 하한 (두 구간 공통)</td><td class="val" data-label="기준값">500,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">시행령 §104의2 — 하한 50만원.</td></tr>
+              <tr><td data-label="항목">단축 후 주 소정근로시간 하한</td><td class="val" data-label="기준값">15</td><td data-label="단위">시간</td><td class="note-col" data-label="근거·출처">남녀고용평등법 §19조의2 — 주 15~35시간 범위에서 단축 (2025.2.23부터 대상 만 12세 이하·초6 이하, 최대 3년).</td></tr>
+              <tr><td data-label="항목">단축 후 주 소정근로시간 상한</td><td class="val" data-label="기준값">35</td><td data-label="단위">시간</td><td class="note-col" data-label="근거·출처">남녀고용평등법 §19조의2 — 주 35시간 이하.</td></tr>
+              <tr><td data-label="항목">육아기 단축 최대 기간 (기본)</td><td class="val" data-label="기준값">12</td><td data-label="단위">개월</td><td class="note-col" data-label="근거·출처">남녀고용평등법 §19조의2 — 1년. 육아휴직 미사용 기간 2배 가산 시 최대 3년(36개월).</td></tr>
+              <tr class="sec-row"><td colspan="4">⑤ 부모급여 · 아동수당 · 첫만남이용권 — 아동수당법 §4, 시행령 §2 (2026.3.27 개정)</td></tr>
+              <tr><td data-label="항목">부모급여 — 0세(1세 미만) 월</td><td class="val" data-label="기준값">1,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">아동수당법 §4⑤·시행령 §2①1 — 만 2세 미만, 0세 월 100만원 (2026년 동일).</td></tr>
+              <tr><td data-label="항목">부모급여 — 1세(1~2세 미만) 월</td><td class="val" data-label="기준값">500,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">시행령 §2①2 — 1세 월 50만원.</td></tr>
+              <tr><td data-label="항목">영유아보육료 — 만 0세 (어린이집 이용 시 차감)</td><td class="val" data-label="기준값">584,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">2026년 부모급여 차액: 0세 100만 − 58.4만 = 41.6만원.</td></tr>
+              <tr><td data-label="항목">영유아보육료 — 만 1세 (어린이집 이용 시 차감)</td><td class="val" data-label="기준값">515,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">2026년 1세 50만 − 51.5만 → 차액 없음(0원).</td></tr>
+              <tr><td data-label="항목">아동수당 월액 — 수도권</td><td class="val" data-label="기준값">100,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">아동수당법 §4① — 월 10만원. 2026년 만 9세 미만, 2027년 만 10세 미만(매년 1세 상향, 2030년 13세 미만).</td></tr>
+              <tr><td data-label="항목">아동수당 월액 — 비수도권 (+5,000원)</td><td class="val" data-label="기준값">105,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">아동수당법 §4⑥·시행령 §2②2 — 수도권 외 지역 월 5,000원 추가 (2026.1.1 소급).</td></tr>
+              <tr><td data-label="항목">아동수당 월액 — 인구감소지역(우대) (+1만원)</td><td class="val" data-label="기준값">110,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">시행령 §2②1 — 인구감소지역 월 1만원 추가, 보건복지부장관 고시 우대지역 49곳은 2만원.</td></tr>
+              <tr><td data-label="항목">아동수당 월액 — 인구감소지역(특별) (+2만원)</td><td class="val" data-label="기준값">120,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">시행령 §2②1 단서 — 특별지역 40곳은 월 2만원 추가. 지역사랑상품권 지급 시 +1만원(§4⑦).</td></tr>
+              <tr><td data-label="항목">첫만남이용권 — 첫째</td><td class="val" data-label="기준값">2,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">아동수당법 §10조의2 — 2024.1.1 이후 출생아 첫째 200만원.</td></tr>
+              <tr><td data-label="항목">첫만남이용권 — 둘째 이상</td><td class="val" data-label="기준값">3,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">아동수당법 §10조의2 — 둘째 이상 300만원.</td></tr>
+              <tr class="sec-row"><td colspan="4">⑤-b 2027년 개편(예정) — 아이맞이지원금 · 아동기본수당 (아동수당법 개정안 2224172: 2026-12-21 법사위 수정가결·본회의 대기, 2027-07-01 시행·2027-01-01 출생아 소급 적용 예정)</td></tr>
+              <tr><td data-label="항목">아이맞이지원금 — 첫째 (1년·분기 4회 현금)</td><td class="val" data-label="기준값">10,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">2027년 예산 확정(2026-12-02) — 첫째 1,000만원. 2027-07-01 이후 출생아부터 적용, 2027-01-01 출생아 소급.</td></tr>
+              <tr><td data-label="항목">아이맞이지원금 — 둘째</td><td class="val" data-label="기준값">12,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">둘째 1,200만원.</td></tr>
+              <tr><td data-label="항목">아이맞이지원금 — 셋째 이상</td><td class="val" data-label="기준값">15,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">셋째 이상 1,500만원.</td></tr>
+              <tr><td data-label="항목">아이맞이지원금 — 우대지역 추가</td><td class="val" data-label="기준값">5,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">행정안전부 지방우대지수 우대지역 +500만원.</td></tr>
+              <tr><td data-label="항목">아동기본수당 — 월 (기본지역, 13세 미만)</td><td class="val" data-label="기준값">200,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">월 20만원(현금 10 + 지역사랑상품권 10) — 0세~13세 미만. 2027년 10세 미만 → 매년 1세 상향(2030년 13세 미만).</td></tr>
+              <tr><td data-label="항목">아동기본수당 — 월 (우대지역)</td><td class="val" data-label="기준값">300,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">우대지역 월 30만원 (현금 15 + 상품권 15).</td></tr>
+              <tr><td data-label="항목">아동기본수당 — 0~1세 가정보육 가산금 (월)</td><td class="val" data-label="기준값">300,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">어린이집 미이용 0~1세 +월 30만원 → 기본지역 가정보육 0~1세 월 50만원·우대지역 60만원.</td></tr>
+              <tr class="sec-row"><td colspan="4">⑥ 사업주 지원금 — 고용보험법 시행령 §29, 고용노동부고시 제2026-52호 별표 5 (2026.1.1~)</td></tr>
+              <tr><td data-label="항목">대체인력지원금 월 최대 — 30인 미만 (육아휴직·출산전후휴가·유산·사산)</td><td class="val" data-label="기준값">1,400,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">시행령 §29④ — 피보험자 30인 미만 140만원(2026년 인상, 사후지급 폐지·복직 후 1개월 인수인계 포함).</td></tr>
+              <tr><td data-label="항목">대체인력지원금 월 최대 — 30인 이상</td><td class="val" data-label="기준값">1,300,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">시행령 §29④ — 30인 이상 130만원.</td></tr>
+              <tr><td data-label="항목">대체인력지원금 월 최대 — 육아기 근로시간 단축</td><td class="val" data-label="기준값">1,200,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">시행령 §29④ — 육아기 단축 120만원(공통).</td></tr>
+              <tr><td data-label="항목">대체인력지원금 한도 — 대체인력 월 임금 대비</td><td class="val" data-label="기준값">80%</td><td data-label="단위">비율</td><td class="note-col" data-label="근거·출처">고시 별표 5 제3호 — 월 임금(파견 대가)의 80% 초과 불가.</td></tr>
+              <tr><td data-label="항목">업무분담지원금 월 최대 — 30인 미만 (육아휴직·배우자 출산전후휴가)</td><td class="val" data-label="기준값">600,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">시행령 §29⑤ — 30인 미만 60만원(2026년 20만원→60만원). 분담자 최대 5명 합산 한도.</td></tr>
+              <tr><td data-label="항목">업무분담지원금 월 최대 — 30인 이상</td><td class="val" data-label="기준값">400,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">시행령 §29⑤ — 30인 이상 40만원.</td></tr>
+              <tr><td data-label="항목">업무분담지원금 월 최대 — 육아기 근로시간 단축</td><td class="val" data-label="기준값">200,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">시행령 §29⑤ — 육아기 단축 20만원.</td></tr>
+              <tr><td data-label="항목">육아휴직 지원금 특례 — 자녀 만 12개월 이내 첫 3개월</td><td class="val" data-label="기준값">1,000,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">고시 별표 5 제1호 — 만 12개월 이내 자녀 3개월 이상 연속 육아휴직 시 첫 3개월 월 100만원(대체인력지원금 중복 불가).</td></tr>
+              <tr><td data-label="항목">육아휴직 지원금 — 이후 월 (특례 후·만 12개월 초과)</td><td class="val" data-label="기준값">300,000원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">고시 별표 5 제1호 — 월 30만원(연 360만원), 남성 육아휴직 인센티브 월 10만원 별도.</td></tr>
+              <tr class="sec-row"><td colspan="4">⑦ 최저임금 — 최저임금법 §10, 고용노동부고시 (출산전후휴가 급여등 하한액 계산에 사용)</td></tr>
+              <tr><td data-label="항목">최저임금 — 2026년 시간급</td><td class="val" data-label="기준값">10,320원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">고용노동부고시 (2025.8.5) — 월 환산 2,156,880원(209시간).</td></tr>
+              <tr><td data-label="항목">최저임금 — 2027년 시간급</td><td class="val" data-label="기준값">10,700원</td><td data-label="단위">원</td><td class="note-col" data-label="근거·출처">고용노동부고시 제2026-60호 (2026.8.5) — 월 환산 2,236,300원(209시간).</td></tr>
+              <tr><td data-label="항목">월 환산 기준시간 수 (주 40시간)</td><td class="val" data-label="기준값">209</td><td data-label="단위">시간</td><td class="note-col" data-label="근거·출처">고용노동부 최저임금 월 환산 기준 — 주 40시간 + 유급주휴 8시간.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-bottom:0">2027년 출산전후휴가 급여등 상한액 고시 개정안(고용노동부 공고 제2026-614호, 2026-12-18)은 행정예고 상태로 의견 제출 기한이 2026-12-28까지입니다. 아동수당법 일부개정법률안(대안, 의안 2224172)은 2026-12-21 법제사법위원회 수정가결 후 본회의 의결을 기다리고 있습니다. 확정 고시·공포 시 이 계산기의 기준값을 갱신해야 합니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq">
+    <h2>자주 묻는 질문</h2>
+    <p class="sub">육아휴직·출산휴가·부모급여 계산에서 가장 많이 나오는 질문만 모았습니다.</p>
+    <details>
+      <summary>육아휴직급여는 어떻게 계산하나요? (일반·6+6·한부모)</summary>
+      <div class="a">일반 육아휴직급여는 1~3개월 통상임금 100%(상한 250만원), 4~6개월 통상임금 100%(상한 200만원), 7개월~ 통상임금 80%(상한 160만원)이고 전 구간 하한 70만원입니다. 부모함께육아휴직제(6+6)는 부모 각각의 개시 시점이 자녀 생후 18개월 이내이고 부모 모두 휴직을 쓸 때, 공통 사용 기간 첫 6개월의 상한이 1·2개월 250만 / 3개월 300만 / 4개월 350만 / 5개월 400만 / 6개월 450만원(부모 각각, 하한 70만원)으로 올라갑니다. 한부모는 1~3개월 상한 300만원·4~6개월 200만원·7개월~ 160만원이고 최대 18개월(3,420만원)입니다. 최대 12개월 합계는 상한 기준 2,310만원, 18개월은 3,270만원입니다.</div>
+    </details>
+    <details>
+      <summary>6+6 부모함께육아휴직제의 &#x27;공통 사용 기간&#x27;은 무엇이고, 선지급과 추가 정산은 어떻게 나뉘나요?</summary>
+      <div class="a">공통 사용 기간은 실제 달력상 겹친 기간이 아니라 두 부모가 각각 사용한 육아휴직 기간 중 짧은 쪽의 누적 사용 기간입니다. 순차로 써도 적용됩니다. 예를 들어 엄마 6개월·아빠 3개월이면 3개월까지만 6+6 상한(250·250·300만원)이 적용되고 엄마의 4~6개월은 일반 상한 200만원으로 돌아갑니다. 첫 번째 육아휴직자에게는 먼저 일반 육아휴직급여(선지급액)를 지급하고, 두 번째 부모가 급여를 신청할 때 6+6 적용 여부를 판단해 첫 번째 부모의 차액(추가 정산액)이 함께 처리됩니다. 두 번째 부모가 육아휴직을 쓰지 않으면 6+6을 받을 수 없습니다.</div>
+    </details>
+    <details>
+      <summary>출산전후휴가 급여는 2026년과 2027년이 어떻게 다른가요? 우선지원대상기업과 대규모기업은 무엇이 다른가요?</summary>
+      <div class="a">출산전후휴가는 단태아 90일, 미숙아 100일, 다태아 120일(역일)이고 최초 60일(다태아 75일)이 유급입니다. 2026년 확정 상한(고용노동부고시 제2026-78호)은 90일 660만원·100일 7,333,330원·120일 880만원(30일 기준 220만원)입니다. 2027년은 행정예고(공고 제2026-614호) 기준 90일 675만원·100일 750만원·120일 900만원(30일 기준 225만원)이며 확정 고시 전입니다. 우선지원대상기업은 휴가 전체 기간을 공단이 지급하고 회사는 상한을 넘는 차액만 냅니다. 대규모기업은 최초 60일(다태아 75일)을 회사가 통상임금 전액 부담하고, 그 초과 기간만 공단이 지급합니다.</div>
+    </details>
+    <details>
+      <summary>배우자 출산전후휴가 20일 급여는 얼마인가요?</summary>
+      <div class="a">배우자 출산전후휴가는 20일 유급이고 소정근로일 기준(주말·공휴일 제외)입니다. 우선지원대상기업 근로자만 고용보험에서 지급받으며, 대규모기업은 회사가 20일 통상임금 전액을 부담합니다. 1일 통상임금 = 월 통상임금 ÷ 209 × 8이고, 상한은 20일 기준 2026년 1,684,210원(1일 84,210원), 2027년 예고 1,722,400원(1일 86,120원)입니다. 월 통상임금 300만원이면 일급 114,832.54원×20일 = 2,296,650.72원으로, 공단 1,684,210원 + 회사 차액 약 612,440원이 됩니다.</div>
+    </details>
+    <details>
+      <summary>부모급여·첫만남이용권과 2027년 아이맞이지원금·아동기본수당은 어떻게 달라지나요?</summary>
+      <div class="a">2026-12-31 이전 출생아는 종전 제도가 유지됩니다. 부모급여 0세 월 100만원·1세 월 50만원, 첫만남이용권 첫째 200만원·둘째 이상 300만원, 아동수당 월 10만원(지역 추가 최대 2만원)입니다. 2027-01-01 이후 출생아는 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 이상 1,500만원, 우대지역 +500만원, 출생 후 1년간 분기 4회 현금)과 아동기본수당(월 20만원, 우대지역 30만원, 13세 미만)으로 바뀝니다. 0~1세 가정보육 가산금 월 30만원이 추가되어 기본지역 가정보육 0~1세는 월 50만원입니다. 이 개편은 법사위 수정가결·본회의 대기 상태로 시행 예정일은 2027-07-01입니다.</div>
+    </details>
+    <details>
+      <summary>2027년 1~6월 출생아의 차액 정산은 어떻게 계산하나요?</summary>
+      <div class="a">2027년 1~6월 출생아는 7월까지 종전 부모급여·첫만남이용권·아동수당을 먼저 받고, 7월 이후 개편 기준과의 차액을 정산합니다. 예를 들어 2027년 1월생 첫째 기본지역은 상반기 부모급여 100만×6 + 첫만남이용권 200만 = 800만원을 받고, 개편 기준 상반기 아이맞이지원금 몫 250만×2 = 500만원과의 차이 300만원을 차감해 7월 이후 200만원을 받아 연간 1,000만원이 됩니다. 아동기본수당은 (월 20만 − 아동수당 10만)×상반기 개월 수 + 7월분 20만으로 정산 예시가 안내됩니다. 가정보육 가산금의 1~6월 소급 여부는 아직 확인되지 않았습니다.</div>
+    </details>
+    <details>
+      <summary>육아기 근로시간 단축급여는 250만원·160만원을 그대로 받나요?</summary>
+      <div class="a">아니요. 250만원·160만원은 지급액 상한이 아니라 기준금액(월 통상임금)의 상한입니다. 매주 최초 10시간 단축분 = min(max(월 통상임금, 50만원), 250만원) × 최초 10시간 ÷ 단축 전 주 소정근로시간, 나머지 단축분 = min(max(월 통상임금×80%, 50만원), 160만원) × (단축시간−10) ÷ 단축 전 주 소정근로시간 입니다. 월 통상임금 300만원으로 주 40시간에서 30시간으로 줄이면 월 급여는 250만원이 아니라 625,000원이고, 20시간으로 줄이면 625,000 + 400,000 = 1,025,000원입니다.</div>
+    </details>
+    <details>
+      <summary>육아휴직 중 회사에서 금품을 받으면 어떻게 되나요?</summary>
+      <div class="a">육아휴직 시작일 기준 월 통상임금을 기준으로, 매월 단위로 (사업주가 육아휴직을 이유로 지급한 금품 + 육아휴직급여)가 월 통상임금을 넘으면 그 초과금액을 육아휴직급여에서 뺍니다(고용보험법 시행령 §98). 6+6 상한 450만원이나 한부모 상한 300만원이 적용되어도 회사 금품이 있으면 통상임금을 넘게 받을 수 없습니다. 출산전후휴가·배우자 출산휴가도 같은 취지의 감액 규정(§104)이 있습니다.</div>
+    </details>
+    <details>
+      <summary>육아휴직급여·출산전후휴가 급여는 세금을 떼나요?</summary>
+      <div class="a">고용보험에서 받는 육아휴직급여, 육아기 근로시간 단축급여, 출산전후휴가 급여등(출산전후·유산·사산·배우자 출산전후·난임치료·배우자 유산·사산)은 소득세법 제12조에 따라 비과세입니다. 다만 회사가 근로기준법에 따라 직접 지급하는 출산전후휴가 유급분(차액)과 대규모기업이 자체 부담하는 배우자 출산전후휴가 급여, 회사가 자체 규정으로 주는 휴직 기간 급여·보전금은 과세됩니다. 이 계산기는 공단 지급액과 회사 지급액을 나눠 보여 줍니다.</div>
+    </details>
+    <details>
+      <summary>2027년 최저임금은 얼마이고 어디에 적용되나요?</summary>
+      <div class="a">2027년 최저임금은 시간급 10,700원(월 환산 2,236,300원, 209시간)으로 확정되었습니다(고용노동부고시 제2026-60호). 출산전후휴가·배우자 출산전후휴가·난임치료휴가·배우자 유산·사산휴가 급여의 하한에 적용됩니다(시행령 §101: 휴가를 시작한 날의 시간급 통상임금이 최저임금보다 낮으면 최저임금을 통상임금으로 봄). 육아휴직 하한 70만원, 단축급여 하한 50만원은 금액으로 고정되어 최저임금이 올라도 자동으로 오르지 않습니다.</div>
+    </details>
+  </section>
+
+  <!-- sources -->
+  <section class="sec">
+    <details class="acc" open>
+      <summary><h2>이 페이지가 숫자를 확인한 방법 · 법령 출처</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">2026-12-22 확인 시점의 고용보험법·시행령(대통령령 제36588호), 남녀고용평등법·시행령, 근로기준법 제74조·시행규칙 제12조의2, 고용노동부고시 제2026-78호, 고용노동부 공고 제2026-614호(행정예고), 최저임금 고시 제2025-47호·제2026-60호, 아동수당법 및 개정안 2224172를 공개 자료에서 확인해 옮겼습니다. 계산식·반올림 순서는 같은 날 제작한 육아휴직·출산·부모급여 정산 키트의 독립 Python 모델과 347개 시나리오(샘플·변형 52·QA 24·경계 149·무작위 120)의 279,765개 값을 대조하고, 키트 01_샘플본.xlsx 캐시값 674개 숫자 키와도 원 단위 일치(0 failed)를 확인했습니다.</p>
+        <ul class="src">
+          <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?chrClsCd=010202&amp;joLnkStr=%EC%A0%9C95%EC%A1%B0&amp;joNo=009500000&amp;lsNm=%EA%B3%A0%EC%9A%A9%EB%B3%B4%ED%97%98%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=2&amp;print=print" target="_blank" rel="noopener">국가법령정보센터 — 고용보험법 시행령 §95 (육아휴직 급여 — 2026.9.18 시행, 대통령령 제36588호)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsInfoR.do?efYd=20260918&amp;lsiSeq=288717" target="_blank" rel="noopener">국가법령정보센터 — 고용보험법 시행령 §95의3 (부모함께육아휴직제·한부모 특례 — 2026.9.18 시행)</a></li>
+          <li><a href="https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029337507" target="_blank" rel="noopener">국가법령정보센터 — 고용보험법 §76·§101 (출산전후휴가 급여등 지급기간·상한 — 2026.11.27 시행, 법률 제21699호)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031083785" target="_blank" rel="noopener">국가법령정보센터 — 고용보험법 시행령 §29 (출산육아기 고용안정장려금 — 대체인력·업무분담 지원금)</a></li>
+          <li><a href="https://www.law.go.kr/lsInfoP.do?efYd=20260918&amp;lsiSeq=288719" target="_blank" rel="noopener">국가법령정보센터 — 남녀고용평등과 일·가정 양립 지원에 관한 법률 시행령 (2026.9.18 시행, 대통령령 제36589호 — 배우자 출산전후휴가·단기육아휴직)</a></li>
+          <li><a href="https://moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20261100886" target="_blank" rel="noopener">고용노동부 고시 — 출산전후휴가 급여등 상한액 고시 — 고용노동부고시 제2026-78호 (2026.11.27 시행 · 유효기간 2026.12.31)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000271634" target="_blank" rel="noopener">고용노동부 고시 — 출산전후휴가 급여등 상한액 고시 — 제2026-67호 (2026.9.18 시행) · 제2025-124호 (2026.1.1 시행, 220만원)</a></li>
+          <li><a href="https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=19744" target="_blank" rel="noopener">고용노동부 — 2027년도 적용 최저임금 시간급 10,700원 (2026.8.5 보도자료 · 고시 제2026-60호)</a></li>
+          <li><a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=19768" target="_blank" rel="noopener">고용노동부 — 「남녀고용평등법 시행령」·「고용보험법 시행령」 개정안 국무회의 의결 (2026.8.11 — 단기 육아휴직·배우자 출산전후휴가 확대·배우자 유산·사산휴가 신설)</a></li>
+          <li><a href="https://moel.go.kr/common/downloadFile.do?bbs_id=12&amp;bbs_seq=18736&amp;file_ext=pdf&amp;file_seq=20251201846" target="_blank" rel="noopener">고용노동부 — 2026년부터 달라지는 육아지원제도 — 육아기 근로시간 단축급여 상한 250만·160만원 (2025.12.16 보도자료)</a></li>
+          <li><a href="https://www.moel.go.kr/common/downloadFile.do?bbs_id=12&amp;bbs_seq=19813&amp;file_ext=pdf&amp;file_seq=20260801209" target="_blank" rel="noopener">고용노동부 — 난임치료휴가 2026.11.27부터 유급 4일·급여 상한 336,840원 (2026.8.24 보도자료)</a></li>
+          <li><a href="https://1350.moel.go.kr/rtmview.do?id=1000315161" target="_blank" rel="noopener">고용노동부 1350 상담 — 난임·배우자 출산휴가 급여 상한 1,684,210원(20일) · 출산전후휴가 상한 220만원(2026.1.1 개정)</a></li>
+          <li><a href="https://1350.moel.go.kr/rtmview.do?id=1000328531" target="_blank" rel="noopener">고용노동부 1350 상담 — 육아기 근로시간 단축급여 계산식 — 최초 10시간 100%(상한 250만)·나머지 80%(상한 160만), 하한 50만원</a></li>
+          <li><a href="https://1350.moel.go.kr/rtmview.do?id=1000318410" target="_blank" rel="noopener">고용노동부 1350 상담 — 부모함께육아휴직제(구 6+6) — 생후 18개월 이내·공통 사용 기간 첫 6개월 상한 250~450만원</a></li>
+          <li><a href="https://www.mohw.go.kr/menu.es?mid=a10711030600" target="_blank" rel="noopener">보건복지부 — 부모급여(영아수당) 지급 — 0세 월 100만원, 1세 월 50만원 (최종수정 2026.3.25)</a></li>
+          <li><a href="https://www.korea.kr/news/policyFocusView.do?newsId=148957936&amp;pkgId=49500831" target="_blank" rel="noopener">대한민국 정책브리핑 — 2026년 부모급여 이렇게 지원합니다 — 어린이집 이용 차액 0세 41.6만원·1세 차액 없음 (2026.1.14)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=284619" target="_blank" rel="noopener">국가법령정보센터 — 아동수당법 §4 (2026.3.20 개정, 법률 제21489호 — 13세 미만 매년 1세 상향, 비수도권·인구감소지역 추가지급)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&amp;lsiSeq=285049" target="_blank" rel="noopener">국가법령정보센터 — 아동수당법 시행령 §2 (2026.3.27 개정, 대통령령 제36224호 — 비수도권 5천원·인구감소지역 1만·특별 2만원)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20270121&amp;lsiSeq=291247" target="_blank" rel="noopener">국가법령정보센터 — 아동수당법 (2027.1.21 시행, 법률 제22101호 — 신청 절차 폐지·출생월부터 지급)</a></li>
+          <li><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148961693" target="_blank" rel="noopener">대한민국 정책브리핑 — 아동수당 13세 미만까지 단계적 확대 — 2026년 9세 미만, 2027년 10세 미만 (2026.3.30)</a></li>
+          <li><a href="https://www.korea.kr/multi/visualNewsView.do?newsId=148957546" target="_blank" rel="noopener">대한민국 정책브리핑 — 2026년 달라지는 제도 — 육아기 근로시간 단축급여 상한 250만·160만원 (2026.1.6)</a></li>
+          <li><a href="https://www.work24.go.kr/cm/c/f/1100/selecSimulate12.do?systClId=SC00000251&amp;systId=SI00000402" target="_blank" rel="noopener">고용24 — 육아휴직급여 모의계산 · 육아기 근로시간 단축급여 · 부모함께육아휴직제 안내</a></li>
+          <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/2604/4-2-1-4/parsed/content.view.html" target="_blank" rel="noopener">법제처 easylaw — 육아휴직급여·출산전후휴가급여·대체인력지원금·업무분담지원금 안내</a></li>
+          <li><a href="https://www.betterfuture.go.kr/home/kor/M916047858/board.do?act=detail&amp;idx=3131" target="_blank" rel="noopener">인구전략위원회 — 2027년 7월 이후 아이맞이지원금·아동기본수당 개편 Q&amp;A (2026.9.23 — 예산 확정, 법률 미공포)</a></li>
+          <li><a href="https://www.bokjiro.go.kr/" target="_blank" rel="noopener">복지로 — 2026년 부모급여 지원 안내 (2026.1.13) · 아동수당 신청 안내</a></li>
+          <li><a href="https://www.gov.kr/portal/service/serviceInfo/135200005015" target="_blank" rel="noopener">정부24 — 첫만남이용권 지원 — 첫째 200만원, 둘째 이상 300만원 (2024.1.1 이후 출생아)</a></li>
+          <li><a href="https://www.moel.go.kr/" target="_blank" rel="noopener">고용노동부 — 출산전후휴가 급여등 상한액 고시 행정예고 — 공고 제2026-614호 (2026.12.18) — 2027년 30일 225만원·배우자 20일 1,722,400원 (확정 고시 전)</a></li>
+          <li><a href="https://www.betterfuture.go.kr/home/kor/M916047858/board.do?act=detail&amp;idx=3131" target="_blank" rel="noopener">국회 · 인구전략위원회 — 아동수당법 개정안(2224172) — 2026.12.21 법사위 수정가결·본회의 대기 — 아이맞이지원금·아동기본수당 2027.7.1 시행·2027.1.1 출생아 소급 (2027년 예산 확정)</a></li>
+          <li><a href="https://moel.go.kr/policy/policydata/view.do?bbs_seq=20250100172" target="_blank" rel="noopener">고용노동부 — 2025년 1월 1일부터 달라지는 육아지원제도 — 사후지급금 폐지·상한 인상·1년 6개월 (2025.1.6)</a></li>
+          <li><a href="https://moel.go.kr/news/hongbo/hongboList.do?bbs_seq=20260100596" target="_blank" rel="noopener">고용노동부 — 육아휴직 업무분담 지원금 — 30인 미만 월 최대 60만원 (2026.1.15 홍보자료)</a></li>
+        </ul>
+        <p class="note" style="margin:10px 0 0">계산 결과는 참고용 추정치이며 법률·노무 자문이 아닙니다. 실제 지급액은 관할 고용센터 심사·지급결정과 고용24 모의계산을 따릅니다. 2027년 출산전후휴가 상한은 행정예고안, 2027년 양육지원 개편은 법사위 통과·본회의 대기 상태 기준입니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 정산 엑셀 키트 안내 (판매 URL 승인 후 KIT_CONFIG.url 한 곳만 바꾸면 연결) -->
+  <section class="sec" id="kit-preview">
+    <details class="acc">
+      <summary><h2>정산 엑셀 키트 미리보기 — 9시트 · 수식 945개</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">이 페이지와 같은 계산 모델을 담은 엑셀 키트(2027 육아휴직급여·6+6 부모육아휴직제·출산전후휴가·부모급여·육아기 근로시간 단축 올인원 정산 키트 v1.0)의 구성입니다. 판매 링크는 준비 중입니다.</p>
+        <ul class="list">
+          <li data-n="1"><b>01_가족기본정보</b> — 통상임금·회사 규모·자녀 생년월일·휴직 개월·단축 계획 → 부모함께 대상·공통 개월·1년 6개월 자동 판정</li>
+          <li data-n="2"><b>02_육아휴직_급여계산</b> — 부모1·2 1~18개월 표 · 가구 월별 캘린더 · 선지급/추가 정산 · 감액 점검</li>
+          <li data-n="3"><b>03_출산전후휴가_배우자휴가</b> — 90/100/120일 · 우선지원 vs 대규모 · 난임·유산·사산</li>
+          <li data-n="4"><b>04_육아기근로시간단축</b> — 최초 10시간분 + 나머지분 · 감액 점검</li>
+          <li data-n="5"><b>05_부모급여_아동수당</b> — 현행 24개월 · 2027 개편 24개월 · 전환기 차액 정산</li>
+          <li data-n="6"><b>06_대시보드</b> — KPI 8개 · 네이티브 차트 4종 · A4 인쇄영역</li>
+          <li data-n="7"><b>07_기준표_출처</b> — 기준값 30개(확정·행정예고·예정 상태 표시) · 공식 출처 30건</li>
+          <li data-n="8"><b>08_사업주지원금_일정체크</b> — 대체인력·업무분담·육아휴직 지원금 특례 · 체크리스트 12항목 · 캘린더</li>
+        </ul>
+        <a class="res-cta is-pending" href="#kit-preview" data-kit-cta data-kit-pending-href="#kit-preview">
+          <span class="res-cta-t">2027 육아휴직·출산·부모급여 올인원 정산 엑셀 키트 (9시트 · 수식 945개)</span>
+          <span class="res-cta-p" data-kit-cta-label>준비 중 · 구성 보기 →</span>
+        </a>
+        <p class="note" id="kitNote" style="margin:10px 0 0"><b>준비 중.</b> 판매 링크가 승인되면 이 안내와 버튼이 판매 페이지로 연결됩니다. 이 페이지는 제휴·상품 판매 링크를 싣지 않으며, 계산 결과는 참고용 추정치입니다.</p>
+      </div>
+    </details>
+  </section>
+
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid bk-rel-grid--four">
+    <a class="bk-rel-card" href="/year-end-tax-calculator/">
+      <span class="bk-rel-tag">연말정산</span>
+      <b>연말정산 환급금 계산기</b>
+      <span class="bk-rel-sub">2026년 귀속 예상 환급액·추가 납부와 공제 한도 진단</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/health-insurance-calculator/">
+      <span class="bk-rel-tag">퇴직·건강보험</span>
+      <b>2027 건강보험료 비교 계산기</b>
+      <span class="bk-rel-sub">피부양자 탈락 판정·지역가입자·임의계속가입 36개월 손익</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/net-pay-calculator/">
+      <span class="bk-rel-tag">급여 비교</span>
+      <b>4대보험 vs 3.3% 실수령액</b>
+      <span class="bk-rel-sub">같은 월급, 4대보험과 3.3% 한 달 차이와 유리한 조건</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/welfare-calculator/">
+      <span class="bk-rel-tag">복지 예산</span>
+      <b>복지 보조금 비목·단가 검증 계산기</b>
+      <span class="bk-rel-sub">프로포절 예산 5개 비목 비율·단가 상한 1분 점검</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+  <footer>
+    <div class="fl">
+      <a href="/">bykosh 허브</a>
+      <a href="/vat-calculator/">부가가치세 계산기</a>
+      <a href="/jeonse-wolse-calculator/">전세 vs 월세 계산기</a>
+      <a href="/year-end-tax-calculator/">연말정산 계산기</a>
+      <a href="/health-insurance-calculator/">건강보험료 계산기</a>
+      <a href="/welfare-calculator/">복지급여 계산기</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p>육아휴직·출산휴가·부모급여 계산기 · 기준 확인일 2026-12-22 · 최종 업데이트 2026-12-22</p>
+    <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 이 페이지는 제휴·상품 판매 링크를 싣지 않으며, 계산 결과는 참고용 추정치입니다. 실제 지급액은 관할 고용센터 심사·지급결정을 따릅니다.</p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "육아휴직·출산휴가·부모급여 계산기 — 6+6 부모육아휴직제·육아기 근로시간 단축",
+      "url": "https://bykosh.com/parental-leave-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "description": "출생일과 부모 통상임금·휴직 개월을 입력해 육아휴직급여(일반·6+6·한부모), 출산전후휴가·배우자 출산전후휴가, 육아기 근로시간 단축급여, 부모급여·첫만남이용권과 2027 개편 아이맞이지원금·아동기본수당을 계산합니다.",
+      "featureList": [
+        "출생일 3구간 판정 — ~2026-12-31 현행 / 2027-01-01~06-30 전환기(차액 소급 정산) / 2027-07-01~ 개편(아이맞이지원금·아동기본수당)",
+        "육아휴직급여 일반(250·200·160만원 · 하한 70만원) · 6+6 부모함께(250~450만원) · 한부모(300만원) · 선지급/추가 정산/최종 분리",
+        "출산전후휴가 90·100·120일 — 우선지원대상기업 vs 대규모기업, 2026 확정 220만 vs 2027 행정예고 225만, 최저임금 하한",
+        "배우자 출산전후휴가 20일(1,684,210원 / 2027예고 1,722,400원) · 난임치료휴가 4일 · 배우자 유산·사산휴가 3일",
+        "육아기 근로시간 단축급여 — 최초 10시간 100%(기준금액 상한 250만원), 나머지 80%(160만원), 하한 50만원, 15~35시간",
+        "회사 금품 초과분 감액 · 18개월 월별 급여 표 · 가구 월별 캘린더 · 단축 후 시간별 시나리오",
+        "24개월 양육지원 시나리오 표 · FAQ 10문항 · 2026~2027 기준표 · 법령 출처"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "육아휴직급여는 어떻게 계산하나요? (일반·6+6·한부모)",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일반 육아휴직급여는 1~3개월 통상임금 100%(상한 250만원), 4~6개월 통상임금 100%(상한 200만원), 7개월~ 통상임금 80%(상한 160만원)이고 전 구간 하한 70만원입니다. 부모함께육아휴직제(6+6)는 부모 각각의 개시 시점이 자녀 생후 18개월 이내이고 부모 모두 휴직을 쓸 때, 공통 사용 기간 첫 6개월의 상한이 1·2개월 250만 / 3개월 300만 / 4개월 350만 / 5개월 400만 / 6개월 450만원(부모 각각, 하한 70만원)으로 올라갑니다. 한부모는 1~3개월 상한 300만원·4~6개월 200만원·7개월~ 160만원이고 최대 18개월(3,420만원)입니다. 최대 12개월 합계는 상한 기준 2,310만원, 18개월은 3,270만원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "6+6 부모함께육아휴직제의 '공통 사용 기간'은 무엇이고, 선지급과 추가 정산은 어떻게 나뉘나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공통 사용 기간은 실제 달력상 겹친 기간이 아니라 두 부모가 각각 사용한 육아휴직 기간 중 짧은 쪽의 누적 사용 기간입니다. 순차로 써도 적용됩니다. 예를 들어 엄마 6개월·아빠 3개월이면 3개월까지만 6+6 상한(250·250·300만원)이 적용되고 엄마의 4~6개월은 일반 상한 200만원으로 돌아갑니다. 첫 번째 육아휴직자에게는 먼저 일반 육아휴직급여(선지급액)를 지급하고, 두 번째 부모가 급여를 신청할 때 6+6 적용 여부를 판단해 첫 번째 부모의 차액(추가 정산액)이 함께 처리됩니다. 두 번째 부모가 육아휴직을 쓰지 않으면 6+6을 받을 수 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "출산전후휴가 급여는 2026년과 2027년이 어떻게 다른가요? 우선지원대상기업과 대규모기업은 무엇이 다른가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "출산전후휴가는 단태아 90일, 미숙아 100일, 다태아 120일(역일)이고 최초 60일(다태아 75일)이 유급입니다. 2026년 확정 상한(고용노동부고시 제2026-78호)은 90일 660만원·100일 7,333,330원·120일 880만원(30일 기준 220만원)입니다. 2027년은 행정예고(공고 제2026-614호) 기준 90일 675만원·100일 750만원·120일 900만원(30일 기준 225만원)이며 확정 고시 전입니다. 우선지원대상기업은 휴가 전체 기간을 공단이 지급하고 회사는 상한을 넘는 차액만 냅니다. 대규모기업은 최초 60일(다태아 75일)을 회사가 통상임금 전액 부담하고, 그 초과 기간만 공단이 지급합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배우자 출산전후휴가 20일 급여는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배우자 출산전후휴가는 20일 유급이고 소정근로일 기준(주말·공휴일 제외)입니다. 우선지원대상기업 근로자만 고용보험에서 지급받으며, 대규모기업은 회사가 20일 통상임금 전액을 부담합니다. 1일 통상임금 = 월 통상임금 ÷ 209 × 8이고, 상한은 20일 기준 2026년 1,684,210원(1일 84,210원), 2027년 예고 1,722,400원(1일 86,120원)입니다. 월 통상임금 300만원이면 일급 114,832.54원×20일 = 2,296,650.72원으로, 공단 1,684,210원 + 회사 차액 약 612,440원이 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부모급여·첫만남이용권과 2027년 아이맞이지원금·아동기본수당은 어떻게 달라지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026-12-31 이전 출생아는 종전 제도가 유지됩니다. 부모급여 0세 월 100만원·1세 월 50만원, 첫만남이용권 첫째 200만원·둘째 이상 300만원, 아동수당 월 10만원(지역 추가 최대 2만원)입니다. 2027-01-01 이후 출생아는 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 이상 1,500만원, 우대지역 +500만원, 출생 후 1년간 분기 4회 현금)과 아동기본수당(월 20만원, 우대지역 30만원, 13세 미만)으로 바뀝니다. 0~1세 가정보육 가산금 월 30만원이 추가되어 기본지역 가정보육 0~1세는 월 50만원입니다. 이 개편은 법사위 수정가결·본회의 대기 상태로 시행 예정일은 2027-07-01입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 1~6월 출생아의 차액 정산은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 1~6월 출생아는 7월까지 종전 부모급여·첫만남이용권·아동수당을 먼저 받고, 7월 이후 개편 기준과의 차액을 정산합니다. 예를 들어 2027년 1월생 첫째 기본지역은 상반기 부모급여 100만×6 + 첫만남이용권 200만 = 800만원을 받고, 개편 기준 상반기 아이맞이지원금 몫 250만×2 = 500만원과의 차이 300만원을 차감해 7월 이후 200만원을 받아 연간 1,000만원이 됩니다. 아동기본수당은 (월 20만 − 아동수당 10만)×상반기 개월 수 + 7월분 20만으로 정산 예시가 안내됩니다. 가정보육 가산금의 1~6월 소급 여부는 아직 확인되지 않았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "육아기 근로시간 단축급여는 250만원·160만원을 그대로 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 250만원·160만원은 지급액 상한이 아니라 기준금액(월 통상임금)의 상한입니다. 매주 최초 10시간 단축분 = min(max(월 통상임금, 50만원), 250만원) × 최초 10시간 ÷ 단축 전 주 소정근로시간, 나머지 단축분 = min(max(월 통상임금×80%, 50만원), 160만원) × (단축시간−10) ÷ 단축 전 주 소정근로시간 입니다. 월 통상임금 300만원으로 주 40시간에서 30시간으로 줄이면 월 급여는 250만원이 아니라 625,000원이고, 20시간으로 줄이면 625,000 + 400,000 = 1,025,000원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "육아휴직 중 회사에서 금품을 받으면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "육아휴직 시작일 기준 월 통상임금을 기준으로, 매월 단위로 (사업주가 육아휴직을 이유로 지급한 금품 + 육아휴직급여)가 월 통상임금을 넘으면 그 초과금액을 육아휴직급여에서 뺍니다(고용보험법 시행령 §98). 6+6 상한 450만원이나 한부모 상한 300만원이 적용되어도 회사 금품이 있으면 통상임금을 넘게 받을 수 없습니다. 출산전후휴가·배우자 출산휴가도 같은 취지의 감액 규정(§104)이 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "육아휴직급여·출산전후휴가 급여는 세금을 떼나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고용보험에서 받는 육아휴직급여, 육아기 근로시간 단축급여, 출산전후휴가 급여등(출산전후·유산·사산·배우자 출산전후·난임치료·배우자 유산·사산)은 소득세법 제12조에 따라 비과세입니다. 다만 회사가 근로기준법에 따라 직접 지급하는 출산전후휴가 유급분(차액)과 대규모기업이 자체 부담하는 배우자 출산전후휴가 급여, 회사가 자체 규정으로 주는 휴직 기간 급여·보전금은 과세됩니다. 이 계산기는 공단 지급액과 회사 지급액을 나눠 보여 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 최저임금은 얼마이고 어디에 적용되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 최저임금은 시간급 10,700원(월 환산 2,236,300원, 209시간)으로 확정되었습니다(고용노동부고시 제2026-60호). 출산전후휴가·배우자 출산전후휴가·난임치료휴가·배우자 유산·사산휴가 급여의 하한에 적용됩니다(시행령 §101: 휴가를 시작한 날의 시간급 통상임금이 최저임금보다 낮으면 최저임금을 통상임금으로 봄). 육아휴직 하한 70만원, 단축급여 하한 50만원은 금액으로 고정되어 최저임금이 올라도 자동으로 오르지 않습니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "bykosh",
+          "item": "https://bykosh.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "생활도구",
+          "item": "https://bykosh.com/#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "육아휴직·출산휴가·부모급여 계산기",
+          "item": "https://bykosh.com/parental-leave-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   2027 육아휴직 · 부모함께육아휴직제(6+6) · 출산전후휴가 · 배우자 출산휴가 ·
+   육아기 근로시간 단축 · 부모급여/아동기본수당 — 계산 엔진
+   - 공식 법령·고시 기준값을 독립 검증한 계산 모델을
+     수식·반올림 순서 그대로 옮긴 순수 함수. DOM을 건드리지 않습니다.
+   - 결과는 항목별 셀 주소와 같은 키("01:D41", "02:G26", "03:D17", ...)의 평면 객체.
+   - 입력 날짜는 "YYYY-MM-DD" 문자열 또는 null.
+   - 외부 전송·저장 없음. 기준 확인일 2026-12-22.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+
+  /* 07_기준표_출처 — 2026-12-22 확인 */
+  var CONST = {
+    leave_rate1: 1.0, leave_cap1: 2500000,
+    leave_rate2: 1.0, leave_cap2: 2000000,
+    leave_rate3: 0.80, leave_cap3: 1600000,
+    leave_floor: 700000,
+    leave_ext_months: 18, leave_ext_min: 3, leave_min_days: 30, leave_ins_days: 180,
+    joint_age: 18, joint_months: 6,
+    joint_cap1: 2500000, joint_cap2: 2500000, joint_cap3: 3000000,
+    joint_cap4: 3500000, joint_cap5: 4000000, joint_cap6: 4500000,
+    single_cap1: 3000000, single_cap2: 2000000,
+    birth_days_single: 90, birth_days_premature: 100, birth_days_multi: 120,
+    birth_paid_single: 60, birth_paid_multi: 75,
+    birth_cap_single: 6600000, birth_cap_premature: 7333330, birth_cap_multi: 8800000,
+    birth_cap_month: 2200000,
+    spouse_days: 20, spouse_cap: 1684210,
+    birth_cap_month_2027: 2250000, birth_cap_single_2027: 6750000,
+    birth_cap_premature_2027: 7500000, birth_cap_multi_2027: 9000000,
+    spouse_cap_2027: 1722400,
+    infertile_cap_2027: 344480, infertile_cap_day_2027: 86120,
+    spouse_loss_cap_2027: 258360, spouse_loss_cap_day_2027: 86120,
+    infertile_days: 4, infertile_cap: 336840, infertile_cap_day: 84210,
+    spouse_loss_cap_day: 84210,
+    red_hours_first: 10, red_rate_first: 1.0, red_rate_rest: 0.80,
+    red_cap1: 2500000, red_cap2: 1600000, red_floor: 500000,
+    red_min_week: 15, red_max_week: 35, red_max_months: 12,
+    parent_0: 1000000, parent_1: 500000,
+    daycare_0: 584000, daycare_1: 515000,
+    child_allow_metro: 100000, child_allow_nonmetro: 105000,
+    child_allow_priority: 110000, child_allow_special: 120000,
+    first_meet_1: 2000000, first_meet_2: 3000000,
+    ia_first: 10000000, ia_second: 12000000, ia_third: 15000000,
+    ia_priority_add: 5000000,
+    ia_allow_base: 200000, ia_allow_priority: 300000,
+    ia_care_add: 300000,
+    emp_rep_lt30: 1400000, emp_rep_ge30: 1300000, emp_rep_red: 1200000, emp_rep_ratio: 0.80,
+    emp_share_lt30: 600000, emp_share_ge30: 400000, emp_share_red: 200000,
+    emp_leave_first: 1000000, emp_leave_after: 300000,
+    minwage_2026: 10320, minwage_2027: 10700, hours_month: 209
+  };
+
+  function rnd(x) { return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); }
+  function num(x) { return (typeof x === 'number' && isFinite(x)) ? x : 0; }
+  function s(x) { return (x === null || x === undefined) ? '' : String(x); }
+  function isnum(x) { return typeof x === 'number' && isFinite(x); }
+  function numstr(x) { return String(x); }
+  function t_num(x) {
+    var r = rnd(x);
+    return String(r).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function parseDate(bd) {
+    if (!bd || typeof bd !== 'string') return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(bd);
+    if (!m) return null;
+    return { y: Number(m[1]), m: Number(m[2]), d: Number(m[3]) };
+  }
+  function dnum(dt) { return dt.y * 10000 + dt.m * 100 + dt.d; }
+  function fmtDate(dt) {
+    var mm = (dt.m < 10 ? '0' : '') + dt.m, dd = (dt.d < 10 ? '0' : '') + dt.d;
+    return dt.y + '-' + mm + '-' + dd;
+  }
+
+  function compute(P) {
+    var C = CONST;
+    P = P || {};
+    var O = {};
+    var w1 = num(P.w1), w2 = num(P.w2);
+    var single = s(P.single), size1 = s(P.size1), size2 = s(P.size2);
+    var ins1 = s(P.ins1), ins2 = s(P.ins2);
+    var bd = parseDate(P.birthdate);
+    var yr27 = !!(bd && bd.y >= 2027);
+    var ctype = s(P.child_type);
+    var raw_s1 = P.start1, raw_s2 = P.start2;
+    var start1 = num(raw_s1), start2 = num(raw_s2);
+    var age_ok = s(P.age_ok), m1 = num(P.months1), m2 = num(P.months2);
+    var region = s(P.region), order = s(P.order);
+    var red1 = s(P.red1), r1pre = num(P.red1_pre), r1post = num(P.red1_post), r1m = num(P.red1_months);
+    var red2 = s(P.red2), r2pre = num(P.red2_pre), r2post = num(P.red2_post), r2m = num(P.red2_months);
+
+    /* ── 01 자동 판정 ── */
+    var joint_ok;
+    if (m1 === 0) joint_ok = '입력 대기';
+    else if (single === '') joint_ok = '입력 대기';
+    else if (single === '예') joint_ok = '대상 아님 — 한부모';
+    else if (m2 === 0) joint_ok = '대상 아님 — 부모2 휴직 없음';
+    else if (raw_s1 === null || raw_s1 === undefined || raw_s1 === '' || raw_s2 === null || raw_s2 === undefined || raw_s2 === '') joint_ok = '입력 대기';
+    else if (start1 >= C.joint_age || start2 >= C.joint_age) joint_ok = '대상 아님 — 생후 18개월 이상 개시';
+    else joint_ok = '대상 — 부모함께육아휴직제 적용';
+    var common = (joint_ok.indexOf('대상 —') >= 0) ? Math.min(m1, m2, C.joint_months) : 0;
+
+    var type1;
+    if (m1 === 0) type1 = '입력 대기';
+    else if (single === '예') type1 = '한부모 특례';
+    else if (joint_ok.indexOf('대상 —') >= 0) type1 = '부모함께 특례 (공통 ' + numstr(common) + '개월)';
+    else type1 = '일반 육아휴직급여';
+
+    var type2;
+    if (m2 === 0) type2 = '사용 안 함';
+    else if (single === '예') type2 = '한부모 특례';
+    else if (joint_ok.indexOf('대상 —') >= 0) type2 = '부모함께 특례 (공통 ' + numstr(common) + '개월)';
+    else type2 = '일반 육아휴직급여';
+
+    var ext18;
+    if (m1 === 0) ext18 = '입력 대기';
+    else if (single === '예') ext18 = '가능 — 한부모 (최대 18개월)';
+    else if (m1 >= C.leave_ext_min && m2 >= C.leave_ext_min) ext18 = '가능 — 부모 모두 각 3개월 이상 사용 (최대 18개월)';
+    else ext18 = '불가 — 부모 모두 각 3개월 이상 사용 시 가능 (기본 12개월)';
+
+    var leave_check;
+    if (m1 === 0) leave_check = '입력 대기';
+    else if (m1 > C.leave_ext_months && ext18.indexOf('불가') >= 0) leave_check = '⚠ 12개월 초과 — 1년 6개월 요건 미충족';
+    else if (m2 > 0 && m2 > C.leave_ext_months && ext18.indexOf('불가') >= 0) leave_check = '⚠ 부모2 12개월 초과 — 1년 6개월 요건 미충족';
+    else leave_check = 'OK — 최대 ' + numstr(Math.max(m1, m2)) + '개월 사용';
+
+    var redchk1;
+    if (red1 === '') redchk1 = '입력 대기';
+    else if (red1 !== '예') redchk1 = '사용 안 함';
+    else if (P.red1_pre === null || P.red1_pre === undefined || P.red1_pre === '' || P.red1_post === null || P.red1_post === undefined || P.red1_post === '') redchk1 = '입력 대기';
+    else if (r1post < C.red_min_week || r1post > C.red_max_week) redchk1 = '⚠ 단축 후 주 ' + numstr(r1post) + '시간 — 15~35시간 범위 밖';
+    else redchk1 = 'OK — 주 ' + numstr(r1pre - r1post) + '시간 단축 (' + numstr(r1pre) + '→' + numstr(r1post) + '시간)';
+
+    var redchk2;
+    if (red2 === '') redchk2 = '입력 대기';
+    else if (red2 !== '예') redchk2 = '사용 안 함';
+    else if (P.red2_pre === null || P.red2_pre === undefined || P.red2_pre === '' || P.red2_post === null || P.red2_post === undefined || P.red2_post === '') redchk2 = '입력 대기';
+    else if (r2post < C.red_min_week || r2post > C.red_max_week) redchk2 = '⚠ 단축 후 주 ' + numstr(r2post) + '시간 — 15~35시간 범위 밖';
+    else redchk2 = 'OK — 주 ' + numstr(r2pre - r2post) + '시간 단축 (' + numstr(r2pre) + '→' + numstr(r2post) + '시간)';
+
+    function req_text(m, ins) {
+      if (m === 0) return '사용 안 함';
+      if (ins === '예' && age_ok === '예') return 'OK — 피보험 180일·자녀 연령 충족';
+      if (ins !== '예') return '⚠ 피보험단위기간 180일 미만 — 급여 제한 가능';
+      return '⚠ 자녀 연령(만 8세 이하 또는 초2 이하) 확인 필요';
+    }
+    var req1 = (m1 === 0) ? '입력 대기' : req_text(m1, ins1);
+    var req2 = (m2 === 0) ? '사용 안 함' : req_text(m2, ins2);
+
+    var minwage;
+    if (!bd) minwage = '입력 대기';
+    else minwage = (bd.y >= 2027) ? C.minwage_2027 : C.minwage_2026;
+
+    var birth_days, paid_days;
+    if (ctype === '') { birth_days = '입력 대기'; paid_days = '입력 대기'; }
+    else if (ctype === '다태아') { birth_days = C.birth_days_multi; paid_days = C.birth_paid_multi; }
+    else if (ctype === '미숙아') { birth_days = C.birth_days_premature; paid_days = C.birth_paid_single; }
+    else { birth_days = C.birth_days_single; paid_days = C.birth_paid_single; }
+
+    O['01:D41'] = joint_ok; O['01:D42'] = common; O['01:D43'] = type1; O['01:D44'] = type2;
+    O['01:D45'] = ext18; O['01:D46'] = leave_check; O['01:D47'] = redchk1; O['01:D48'] = redchk2;
+    O['01:D49'] = req1; O['01:D50'] = req2; O['01:D51'] = minwage;
+    O['01:D52'] = birth_days; O['01:D53'] = paid_days;
+
+    /* ── 02 육아휴직 ── */
+    var jcaps = [C.joint_cap1, C.joint_cap2, C.joint_cap3, C.joint_cap4, C.joint_cap5, C.joint_cap6];
+
+    function leave_rows(wage, months, typ, com) {
+      var rows = [];
+      for (var m = 1; m <= 18; m++) {
+        if (m > months) { rows.push({ seg: '-', rate: '-', cap: 0, base: 0, pay: 0, gen: 0, gain: 0, note: '' }); continue; }
+        var seg;
+        if (typ.indexOf('한부모') >= 0) seg = m <= 3 ? '한부모 1~3개월' : (m <= 6 ? '한부모 4~6개월' : '한부모 7개월+');
+        else if (typ.indexOf('부모함께') >= 0 && m <= com) seg = '부모함께 ' + m + '개월차';
+        else seg = m <= 3 ? '일반 1~3개월' : (m <= 6 ? '일반 4~6개월' : '일반 7개월+');
+        var rate = (m <= 6) ? C.leave_rate1 : C.leave_rate3;
+        var cap;
+        if (typ.indexOf('한부모') >= 0) cap = m <= 3 ? C.single_cap1 : (m <= 6 ? C.single_cap2 : C.leave_cap3);
+        else if (typ.indexOf('부모함께') >= 0 && m <= com) cap = jcaps[m - 1];
+        else cap = m <= 3 ? C.leave_cap1 : (m <= 6 ? C.leave_cap2 : C.leave_cap3);
+        var base = wage * rate;
+        var pay = Math.min(Math.max(base, C.leave_floor), cap);
+        var gen_rate = (m <= 6) ? C.leave_rate1 : C.leave_rate3;
+        var gen_cap = m <= 3 ? C.leave_cap1 : (m <= 6 ? C.leave_cap2 : C.leave_cap3);
+        var gen = Math.min(Math.max(wage * gen_rate, C.leave_floor), gen_cap);
+        var gain = (typ.indexOf('부모함께') >= 0) ? (pay - gen) : 0;
+        var note = (pay === cap) ? '상한 적용' : '';
+        rows.push({ seg: seg, rate: rate, cap: cap, base: base, pay: pay, gen: gen, gain: gain, note: note });
+      }
+      return rows;
+    }
+
+    var ben1 = num(P.ben1), ben2 = num(P.ben2);
+    var p1 = leave_rows(w1, m1, type1, common);
+    var p2 = leave_rows(w2, m2, type2, common);
+    var i, x, r;
+    for (i = 0; i < p1.length; i++) { x = p1[i]; x.adj = Math.max(0, Math.min(x.pay, w1 - ben1)); }
+    for (i = 0; i < p2.length; i++) { x = p2[i]; x.adj = Math.max(0, Math.min(x.pay, w2 - ben2)); }
+
+    for (i = 0; i < p1.length; i++) {
+      x = p1[i]; r = 8 + i;
+      O['02:C' + r] = x.seg; O['02:D' + r] = x.rate; O['02:E' + r] = x.cap; O['02:F' + r] = x.base;
+      O['02:G' + r] = x.pay; O['02:H' + r] = x.gen; O['02:I' + r] = x.gain; O['02:K' + r] = x.adj;
+    }
+    for (i = 0; i < p2.length; i++) {
+      x = p2[i]; r = 30 + i;
+      O['02:C' + r] = x.seg; O['02:D' + r] = x.rate; O['02:E' + r] = x.cap; O['02:F' + r] = x.base;
+      O['02:G' + r] = x.pay; O['02:H' + r] = x.gen; O['02:I' + r] = x.gain; O['02:K' + r] = x.adj;
+    }
+
+    var G26 = 0, H26 = 0, I26 = 0, G48 = 0, H48 = 0, I48 = 0, c26 = 0, c48 = 0, K26 = 0, K48 = 0;
+    for (i = 0; i < 18; i++) {
+      G26 += p1[i].pay; H26 += p1[i].gen; I26 += p1[i].gain; K26 += p1[i].adj; if (p1[i].pay > 0) c26++;
+      G48 += p2[i].pay; H48 += p2[i].gen; I48 += p2[i].gain; K48 += p2[i].adj; if (p2[i].pay > 0) c48++;
+    }
+    O['02:G26'] = G26; O['02:H26'] = H26; O['02:I26'] = I26; O['02:K26'] = K26;
+    O['02:G48'] = G48; O['02:H48'] = H48; O['02:I48'] = I48; O['02:K48'] = K48;
+    O['02:C26'] = '유효 ' + c26 + '개월'; O['02:C48'] = '유효 ' + c48 + '개월';
+
+    var cal_d = 0, cal_f = 0;
+    /* C-1 수정: 가구 월별 달력을 개시 시점 + 사용 개월만큼(최대 60개월) 확장
+       (k=1..18 → 52~69행, k=19.. → 71행~; 70행은 합계 자리라 건너뜀) */
+    var ncal = Math.max(18, Math.min(60, Math.max(start1 + m1, start2 + m2)));
+    for (var k = 1; k <= ncal; k++) {
+      r = (k <= 18) ? (51 + k) : (52 + k);
+      var idx1 = k - start1, cval, dval;
+      if (idx1 >= 1 && idx1 <= m1) { cval = idx1; dval = p1[idx1 - 1].pay; } else { cval = '-'; dval = 0; }
+      var idx2 = k - start2, eval_, fval;
+      if (idx2 >= 1 && idx2 <= m2) { eval_ = idx2; fval = p2[idx2 - 1].pay; } else { eval_ = '-'; fval = 0; }
+      var gval = dval + fval;
+      var meme;
+      if (dval > 0 && fval > 0) meme = '맞돌봄 — 부모 모두 육아휴직';
+      else if (dval > 0) meme = '부모1만';
+      else if (fval > 0) meme = '부모2만';
+      else meme = '-';
+      O['02:C' + r] = cval; O['02:D' + r] = dval; O['02:E' + r] = eval_; O['02:F' + r] = fval;
+      O['02:G' + r] = gval; O['02:H' + r] = meme;
+      cal_d += dval; cal_f += fval;
+    }
+    /* C-1: 가구 합계는 달력 행 수와 무관하게 부모1 전 기간 + 부모2 전 기간 합 */
+    cal_d = G26; cal_f = G48;
+    var G70 = G26 + G48;
+    O['02:D70'] = cal_d; O['02:F70'] = cal_f; O['02:G70'] = G70;
+
+    var avg1 = (c26 > 0) ? (G26 / c26) : 0;
+    var avg2 = (c48 > 0) ? (G48 / c48) : 0;
+    O['02:D74'] = G26; O['02:D75'] = G48; O['02:D76'] = G70;
+    O['02:D77'] = H26 + H48; O['02:D78'] = I26 + I48;
+    O['02:D79'] = avg1; O['02:D80'] = avg2;
+    O['02:D81'] = joint_ok; O['02:D82'] = common;
+    O['02:D83'] = type1; O['02:D84'] = type2;
+    var mx = 0;
+    for (i = 0; i < 18; i++) { mx = Math.max(mx, p1[i].pay, p2[i].pay); }
+    O['02:D85'] = mx;
+    O['02:D86'] = H26; O['02:D87'] = I26; O['02:D88'] = G26; O['02:D89'] = G48;
+    O['02:D90'] = K26; O['02:D91'] = K48;
+
+    function ben_check(wage, ben, pays) {
+      if (wage === 0) return '입력 대기';
+      if (ben === 0) return 'OK — 회사 금품 없음 (감액 없음)';
+      var pm = 0; for (var j = 0; j < pays.length; j++) pm = Math.max(pm, pays[j]);
+      if (ben + pm > wage) return '⚠ 회사 금품 + 급여가 통상임금 초과 — 초과분 감액 (K열)';
+      return 'OK — 통상임금 이내';
+    }
+    var pays1 = p1.map(function (o) { return o.pay; });
+    var pays2 = p2.map(function (o) { return o.pay; });
+    O['02:D95'] = (P.ben1 !== null && P.ben1 !== undefined && P.ben1 !== '') ? P.ben1 : null;
+    O['02:D96'] = (P.ben2 !== null && P.ben2 !== undefined && P.ben2 !== '') ? P.ben2 : null;
+    O['02:D97'] = ben_check(w1, ben1, pays1);
+    O['02:D98'] = ben_check(w2, ben2, pays2);
+
+    /* ── 03 출산전후휴가 ── */
+    var D8 = isnum(birth_days) ? birth_days : 0;
+    var D9 = isnum(paid_days) ? paid_days : 0;
+    var D10 = w1;
+    var D11 = (size1 !== '') ? size1 : '입력 대기';
+    var mw = bd ? (yr27 ? C.minwage_2027 : C.minwage_2026) : 0;
+    var D12, D13;
+    if (D8 === 0) D13 = 0;
+    else if (ctype === '다태아') D13 = yr27 ? C.birth_cap_multi_2027 : C.birth_cap_multi;
+    else if (ctype === '미숙아') D13 = yr27 ? C.birth_cap_premature_2027 : C.birth_cap_premature;
+    else D13 = yr27 ? C.birth_cap_single_2027 : C.birth_cap_single;
+    var D14 = (D8 > 0) ? Math.max(D10, mw * C.hours_month) / 30 : 0;
+    D12 = (D8 > 0) ? D14 * D8 : 0;
+    var D15 = (D8 > 0) ? D13 / D8 : 0;
+    var D16 = (D8 === 0) ? 0 : ((D11 === '우선지원대상기업') ? D8 : D8 - D9);
+    var D17 = (D8 === 0) ? 0 : ((D11 === '우선지원대상기업') ? Math.min(D12, D13) : Math.min(D14, D15) * D16);
+    var D18 = (D8 === 0) ? 0 : ((D11 === '우선지원대상기업') ? Math.max(0, (D14 - D15) * D9) : D14 * D9);
+    var D19 = D17 + D18;
+    var D20 = Math.max(0, D12 - D19);
+    O['03:D8'] = D8; O['03:D9'] = D9; O['03:D10'] = D10; O['03:D11'] = D11;
+    O['03:D12'] = D12; O['03:D13'] = D13; O['03:D14'] = D14; O['03:D15'] = D15;
+    O['03:D16'] = D16; O['03:D17'] = D17; O['03:D18'] = D18; O['03:D19'] = D19; O['03:D20'] = D20;
+
+    var sp_use = s(P.spouse_use);
+    var sp_days = P.spouse_days;
+    var D24 = sp_use;
+    var D25 = (sp_days !== null && sp_days !== undefined) ? sp_days : null;
+    var D26 = w2;
+    var D27 = (size2 !== '') ? size2 : '입력 대기';
+    var D28 = (D26 > 0) ? Math.max(D26 / C.hours_month, mw) * 8 : 0;
+    var use_ok = (D24 === '예' && isnum(D25));
+    var D29 = use_ok ? D28 * D25 : 0;
+    var sp_cap = yr27 ? C.spouse_cap_2027 : C.spouse_cap;
+    var D30 = use_ok ? sp_cap * D25 / C.spouse_days : 0;
+    var D31 = (use_ok && D27 === '우선지원대상기업') ? Math.min(D29, D30) : 0;
+    var D32 = use_ok ? ((D27 === '우선지원대상기업') ? Math.max(0, D29 - D31) : D29) : 0;
+    var D33 = D31 + D32;
+    O['03:D24'] = D24; O['03:D25'] = D25; O['03:D26'] = D26; O['03:D27'] = D27;
+    O['03:D28'] = D28; O['03:D29'] = D29; O['03:D30'] = D30; O['03:D31'] = D31; O['03:D32'] = D32; O['03:D33'] = D33;
+
+    var inf_user = s(P.infertile_user);
+    var inf_days = P.infertile_days;
+    var D37 = inf_user, D38 = inf_days, D39, D40;
+    if (D37 === '부모1') { D39 = w1; D40 = (size1 !== '') ? size1 : '입력 대기'; }
+    else if (D37 === '부모2') { D39 = w2; D40 = (size2 !== '') ? size2 : '입력 대기'; }
+    else { D39 = 0; D40 = ''; }
+    var D41 = (D39 > 0) ? Math.max(D39 / C.hours_month, mw) * 8 : 0;
+    var inf_ok = isnum(D38) && D38 > 0;
+    var D42 = inf_ok ? D41 * D38 : 0;
+    var inf_day_cap = yr27 ? C.infertile_cap_day_2027 : C.infertile_cap_day;
+    var D43 = inf_ok ? inf_day_cap * D38 : 0;
+    var D44 = (inf_ok && D40 === '우선지원대상기업') ? Math.min(D42, D43) : 0;
+    var D45 = inf_ok ? ((D40 === '우선지원대상기업') ? Math.max(0, D42 - D44) : D42) : 0;
+    var D46 = D44 + D45;
+    O['03:D37'] = D37; O['03:D38'] = D38; O['03:D39'] = D39; O['03:D40'] = D40;
+    O['03:D41'] = D41; O['03:D42'] = D42; O['03:D43'] = D43; O['03:D44'] = D44; O['03:D45'] = D45; O['03:D46'] = D46;
+
+    var sl_days = P.spouse_loss_days;
+    var D50 = sl_days, D51 = w2;
+    var D52 = (size2 !== '') ? size2 : '입력 대기';
+    var D53 = (D51 > 0) ? Math.max(D51 / C.hours_month, mw) * 8 : 0;
+    var sl_ok = isnum(D50) && D50 > 0;
+    var D54 = sl_ok ? D53 * D50 : 0;
+    var sl_day_cap = yr27 ? C.spouse_loss_cap_day_2027 : C.spouse_loss_cap_day;
+    var D55 = sl_ok ? sl_day_cap * D50 : 0;
+    var D56 = (sl_ok && D52 === '우선지원대상기업') ? Math.min(D54, D55) : 0;
+    var D57 = sl_ok ? ((D52 === '우선지원대상기업') ? Math.max(0, D54 - D56) : D54) : 0;
+    var D58 = D56 + D57;
+    O['03:D50'] = D50; O['03:D51'] = D51; O['03:D52'] = D52; O['03:D53'] = D53;
+    O['03:D54'] = D54; O['03:D55'] = D55; O['03:D56'] = D56; O['03:D57'] = D57; O['03:D58'] = D58;
+    O['03:D62'] = D19; O['03:D63'] = D33; O['03:D64'] = D46; O['03:D65'] = D58;
+    O['03:D66'] = D19 + D33 + D46 + D58;
+    O['03:D67'] = D17 + D31 + D44 + D56;
+    O['03:D68'] = D18 + D32 + D45 + D57;
+
+    /* ── 04 육아기 근로시간 단축 ── */
+    function red_block(use_raw, pre, post, months_raw, wage, ins) {
+      var D = {};
+      D.use = (use_raw !== null && use_raw !== undefined && use_raw !== '') ? use_raw : '입력 대기';
+      D.pre = isnum(pre) ? pre : 0;
+      D.post = isnum(post) ? post : 0;
+      D.hours = (D.use === '예') ? Math.max(0, D.pre - D.post) : 0;
+      D.months = (D.use === '예') ? (isnum(months_raw) ? months_raw : 0) : 0;
+      D.wage = wage;
+      D.base_a = Math.min(Math.max(D.wage, C.red_floor), C.red_cap1);
+      D.pay_a = (D.use === '예' && D.pre > 0) ? D.base_a * Math.min(C.red_hours_first, D.hours) / D.pre : 0;
+      D.base_b = Math.min(Math.max(D.wage * C.red_rate_rest, C.red_floor), C.red_cap2);
+      D.pay_b = (D.use === '예' && D.pre > 0) ? D.base_b * Math.max(0, D.hours - C.red_hours_first) / D.pre : 0;
+      D.month = D.pay_a + D.pay_b;
+      D.company = (D.use === '예' && D.pre > 0) ? D.wage * D.post / D.pre : 0;
+      D.sum = D.month + D.company;
+      if (D.use === '' || D.use === '입력 대기') D.over = '입력 대기';
+      else if (D.use !== '예') D.over = '-';
+      else D.over = (D.sum > D.wage) ? '⚠ 초과 — 초과분 감액' : 'OK — 통상임금 이내';
+      D.paid = (D.use === '예') ? Math.min(D.month, Math.max(0, D.wage - D.company)) : 0;
+      D.total = D.paid * D.months;
+      if (D.use === '' || D.use === '입력 대기') D.chk = '입력 대기';
+      else if (D.use !== '예') D.chk = '사용 안 함';
+      else if (D.pre === 0 || D.post === 0) D.chk = '입력 대기';
+      else if (D.post < C.red_min_week || D.post > C.red_max_week) D.chk = '⚠ 단축 후 주 ' + numstr(D.post) + '시간 — 15~35시간 범위 밖';
+      else D.chk = 'OK — 주 ' + numstr(D.hours) + '시간 단축 (' + numstr(D.pre) + '→' + numstr(D.post) + '시간)';
+      if (D.use === '' || D.use === '입력 대기') D.req = '입력 대기';
+      else if (D.use !== '예') D.req = '사용 안 함';
+      else if (ins === '예') D.req = 'OK — 요건 충족 (30일 이상·180일 이상)';
+      else D.req = '⚠ 피보험단위기간 180일 미만 — 급여 제한 가능';
+      return D;
+    }
+    var d1 = red_block(red1, P.red1_pre, P.red1_post, P.red1_months, w1, ins1);
+    var d2 = red_block(red2, P.red2_pre, P.red2_post, P.red2_months, w2, ins2);
+    var keys = ['use', 'pre', 'post', 'hours', 'months', 'wage', 'base_a', 'pay_a', 'base_b', 'pay_b',
+      'month', 'company', 'sum', 'over', 'paid', 'total', 'chk', 'req'];
+    for (i = 0; i < keys.length; i++) {
+      O['04:D' + (8 + i)] = d1[keys[i]];
+      O['04:D' + (28 + i)] = d2[keys[i]];
+    }
+    O['04:D49'] = d1.total; O['04:D50'] = d2.total;
+    O['04:D51'] = d1.total + d2.total; O['04:D52'] = d1.paid;
+    O['04:D53'] = d1.company * d1.months + d2.company * d2.months;
+
+    /* ── 05 부모급여 · 아동수당 → 2027 개편 ── */
+    var dc0 = s(P.dc0), dc1 = s(P.dc1);
+    var E8 = (region !== '') ? region : '입력 대기';
+    var E9 = dc0, E10 = dc1;
+    var E11 = (order !== '') ? order : '입력 대기';
+    var E12;
+    if (region === '') E12 = '입력 대기';
+    else E12 = ({ '수도권': C.child_allow_metro, '비수도권': C.child_allow_nonmetro, '인구감소지역(우대)': C.child_allow_priority, '인구감소지역(특별)': C.child_allow_special })[region] || 0;
+    var E13 = (order === '') ? '입력 대기' : ((order === '첫째') ? C.first_meet_1 : C.first_meet_2);
+    var E14 = C.parent_0;
+    var E15 = Math.max(0, C.parent_0 - C.daycare_0);
+    var E16 = C.parent_1;
+    var E17 = Math.max(0, C.parent_1 - C.daycare_1);
+    var E21;
+    if (!bd) E21 = '입력 대기';
+    else if (dnum(bd) <= 20261231) E21 = '현행 — 2026-12-31 이전 출생';
+    else if (dnum(bd) < 20270701) E21 = '전환기 — 2027-01-01~06-30 출생 (7월까지 현행 선지급 → 차액 소급)';
+    else E21 = '개편 — 2027-07-01 이후 출생 (아이맞이지원금·아동기본수당)';
+    var E22 = (E8 === '입력 대기') ? '입력 대기' : ((E8 === '인구감소지역(우대)' || E8 === '인구감소지역(특별)') ? '우대지역' : '기본지역');
+    var E23, base_grant;
+    if (E11 === '입력 대기') E23 = '입력 대기';
+    else {
+      base_grant = (E11 === '첫째') ? C.ia_first : ((E11 === '둘째') ? C.ia_second : C.ia_third);
+      E23 = base_grant + ((E22 === '우대지역') ? C.ia_priority_add : 0);
+    }
+    var E24 = (E8 === '입력 대기') ? '입력 대기' : ((E22 === '우대지역') ? C.ia_allow_priority : C.ia_allow_base);
+    var E25 = C.ia_care_add;
+    O['05:E8'] = E8; O['05:E9'] = E9; O['05:E10'] = E10; O['05:E11'] = E11;
+    O['05:E12'] = E12; O['05:E13'] = E13; O['05:E14'] = E14; O['05:E15'] = E15;
+    O['05:E16'] = E16; O['05:E17'] = E17;
+    O['05:E21'] = E21; O['05:E22'] = E22; O['05:E23'] = E23; O['05:E24'] = E24; O['05:E25'] = E25;
+
+    var cc = 0, dd = 0, ee = 0, ee_run = 0, m;
+    for (m = 0; m < 24; m++) {
+      r = 29 + m;
+      var cv;
+      if (E8 === '입력 대기') cv = 0;
+      else if (m < 12) cv = (E9 === '예') ? E15 : E14;
+      else cv = (E10 === '예') ? E17 : E16;
+      var dv = isnum(E12) ? E12 : 0;
+      var ev = cv + dv;
+      cc += cv; dd += dv; ee += ev; ee_run += ev;
+      O['05:C' + r] = cv; O['05:D' + r] = dv; O['05:E' + r] = ev; O['05:F' + r] = ee_run;
+    }
+    var E53 = ee;
+    var D56 = isnum(E13) ? E13 : 0;
+    var D57 = E53 + D56;
+    var cc0 = 0, cc1 = 0;
+    for (m = 0; m < 12; m++) cc0 += O['05:C' + (29 + m)];
+    for (m = 12; m < 24; m++) cc1 += O['05:C' + (29 + m)];
+    O['05:C53'] = cc; O['05:D53'] = dd; O['05:E53'] = E53; O['05:F53'] = E53;
+    O['05:D54'] = cc0; O['05:D55'] = cc1;
+    O['05:D56'] = D56; O['05:D57'] = D57;
+
+    var nc = 0, nd = 0, ng = 0, nf = 0, nf_run = 0;
+    for (m = 0; m < 24; m++) {
+      r = 61 + m;
+      var ncv = isnum(E24) ? E24 : 0;
+      var ndv;
+      if (E8 === '입력 대기') ndv = 0;
+      else if (m < 12) ndv = (E9 === '예') ? 0 : E25;
+      else ndv = (E10 === '예') ? 0 : E25;
+      var nev = (isnum(E23) && (m === 2 || m === 5 || m === 8 || m === 11)) ? E23 / 4 : 0;
+      var nfv = ncv + ndv + nev;
+      nc += ncv; nd += ndv; ng += nev; nf += nfv; nf_run += nfv;
+      O['05:C' + r] = ncv; O['05:D' + r] = ndv; O['05:E' + r] = nev; O['05:F' + r] = nfv; O['05:G' + r] = nf_run;
+    }
+    var F85 = nf;
+    O['05:C85'] = nc; O['05:D85'] = nd; O['05:E85'] = ng; O['05:F85'] = F85; O['05:G85'] = F85;
+    var E90 = D57, E91 = F85;
+    var E92 = (E21.indexOf('현행') === 0) ? E90 : E91;
+    var E93 = E91 - E90;
+    var E94 = 0, E95 = 0;
+    if (E21.indexOf('전환기') === 0 && bd) {
+      var pre = 7 - bd.m;
+      var p0w = (E9 === '예') ? E15 : E14;
+      E94 = E23 - (p0w * pre + (isnum(E13) ? E13 : 0));
+      E95 = ((isnum(E24) ? E24 : 0) - (isnum(E12) ? E12 : 0)) * pre + (isnum(E24) ? E24 : 0);
+    }
+    O['05:E90'] = E90; O['05:E91'] = E91; O['05:E92'] = E92; O['05:E93'] = E93;
+    O['05:E94'] = E94; O['05:E95'] = E95;
+
+    /* ── 06 대시보드 ── */
+    var total = G70 + (D19 + D33 + D46 + D58) + (d1.total + d2.total) + E92;
+    var zero = ((G70 + G48) === 0);
+    var B6, B7, B8;
+    if (zero) {
+      B6 = '입력 대기 — 01_가족기본정보를 채우면 자동으로 계산됩니다';
+      B7 = '부모 통상임금·휴직 개월·출산일을 01 시트에 넣으세요';
+      B8 = '';
+    } else {
+      B6 = '가구 총 수령액 ' + t_num(total) + '원 · ' + type1 + ' / ' + type2;
+      B7 = '육아휴직 ' + t_num(G70) + '원 (부모함께 이득 ' + t_num(I26 + I48) + '원) · 출산전후휴가 ' + t_num(D19) + '원 · 자녀 ' + (bd ? fmtDate(bd) : '') + ' 출생';
+    }
+    /* M-6: 출생 연도에 따른 적용 기준 동적 표시 */
+    if (bd) {
+      if (bd.y >= 2027) {
+        B8 = '출생 연도 2027년 — 2027년 행정예고 기준(출산전후휴가 30일 225만원·배우자 20일 1,722,400원, 고용노동부 공고 제2026-614호 · 확정 고시 전) · 2027 개편(아이맞이지원금·아동기본수당) 예정 반영 · 최저임금 10,700원 · 사후지급금 폐지(2025.1.1~) · 부모함께 특례는 공통 사용 첫 6개월에만 적용';
+      } else {
+        B8 = '출생 연도 2026년 — 2026년 확정 기준(출산전후휴가 30일 220만원·배우자 20일 1,684,210원, 고용노동부고시 제2026-78호) · 최저임금 10,320원 · 사후지급금 폐지(2025.1.1~) · 부모함께 특례는 공통 사용 첫 6개월에만 적용';
+      }
+    } else {
+      B8 = '출생일을 입력하면 출생 연도에 따라 2026년 확정 기준 / 2027년 행정예고 기준이 자동 선택됩니다.';
+    }
+    var denom = w1 * m1;
+    var K16 = denom ? (G26 / denom) : 0;
+    O['06:B6'] = B6; O['06:B7'] = B7; O['06:B8'] = B8;
+    O['06:B12'] = total; O['06:E12'] = G70; O['06:H12'] = I26 + I48; O['06:K12'] = D19;
+    O['06:B16'] = D33; O['06:E16'] = d1.paid; O['06:H16'] = E92; O['06:K16'] = K16;
+
+    /* ── 08 사업주 지원금 ── */
+    var emp_size = s(P.emp_size), emp_type = s(P.emp_type);
+    var emp_wage = P.emp_wage, emp_months = P.emp_months;
+    var share_pay = P.share_pay, share_months = P.share_months;
+    var first_ok = s(P.first_ok);
+    var D18e, D21e;
+    if (emp_size === '') { D18e = '입력 대기'; D21e = '입력 대기'; }
+    else {
+      D18e = (emp_type === '육아기 근로시간 단축') ? C.emp_rep_red : ((emp_size === '30인 미만') ? C.emp_rep_lt30 : C.emp_rep_ge30);
+      D21e = (emp_type === '육아기 근로시간 단축') ? C.emp_share_red : ((emp_size === '30인 미만') ? C.emp_share_lt30 : C.emp_share_ge30);
+    }
+    var D19e = (isnum(D18e) && isnum(emp_wage)) ? Math.min(D18e, emp_wage * C.emp_rep_ratio) : 0;
+    var D20e = (isnum(D19e) && isnum(emp_months)) ? D19e * emp_months : 0;
+    var D22e = (isnum(D21e) && isnum(share_pay)) ? Math.min(D21e, share_pay) : 0;
+    var D23e = (isnum(D22e) && isnum(share_months)) ? D22e * share_months : 0;
+    var D24e;
+    if (first_ok === '예' && isnum(share_months)) D24e = Math.min(3, share_months) * C.emp_leave_first + Math.max(0, share_months - 3) * C.emp_leave_after;
+    else D24e = 0;
+    var D25e = D20e + D23e;
+    var chk = P._check;
+    if (chk === null || chk === undefined) chk = [];
+    var n_done = 0, n_undone = 0, n_na = 0;
+    for (i = 0; i < chk.length; i++) {
+      if (chk[i] === '완료') n_done++;
+      else if (chk[i] === '미완료') n_undone++;
+      else if (chk[i] === '해당 없음') n_na++;
+    }
+    var D43e = '완료 ' + n_done + ' · 미완료 ' + n_undone + ' · 해당 없음 ' + n_na;
+    O['08:D18'] = D18e; O['08:D19'] = D19e; O['08:D20'] = D20e;
+    O['08:D21'] = D21e; O['08:D22'] = D22e; O['08:D23'] = D23e;
+    O['08:D24'] = D24e; O['08:D25'] = D25e; O['08:D43'] = D43e;
+    return O;
+  }
+
+  root.PLEngine = { compute: compute, CONST: CONST };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   [판매 URL 교체 지점] 육아휴직·출산·부모급여 정산 엑셀 키트 판매 URL —
+   판매 승인 후 아래 url 한 곳만 바꾸면 data-kit-cta 링크·문구·target/rel 이 바뀝니다.
+   비어 있으면 '준비 중' 안내 + 페이지 안 구성(#kit-preview)으로 이동합니다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+var KIT_CONFIG = {
+  url: '',
+  price: '얼리버드 12,000원',
+  priceShort: '12,000원 →'
+};
+
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+  function rndA(x) { return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); }
+  function fmt(n) {
+    if (!isFinite(n)) n = 0;
+    return Math.round(n).toLocaleString('ko-KR');
+  }
+  function won(n) {
+    if (n === '' || n === null || n === undefined) return '—';
+    if (typeof n === 'string') return n;
+    n = Number(n); if (!isFinite(n)) return '—';
+    n = rndA(n);
+    return (n < 0 ? '−' + fmt(-n) : fmt(n)) + '원';
+  }
+  function signed(n) {
+    n = rndA(Number(n) || 0);
+    if (n > 0) return '+' + fmt(n) + '원';
+    if (n < 0) return '−' + fmt(-n) + '원';
+    return '0원';
+  }
+  function pct0(r) { return Math.round(r * 100) + '%'; }
+  function man(x) {
+    var v = Number(x) / 10000;
+    if (!isFinite(v)) return '0';
+    var r1 = Math.round(v * 10) / 10;
+    return (Math.abs(r1 - Math.round(r1)) < 1e-9) ? String(Math.round(r1)) : r1.toFixed(1);
+  }
+  function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
+  function setHTML(id, h) { var el = $(id); if (el) el.innerHTML = h; }
+  function setBadge(id, label, kind) {
+    var el = $(id); if (!el) return;
+    el.className = 'badge ' + (kind || 'skip');
+    el.textContent = label;
+  }
+  function warnText(w) {
+    var s = String(w || '');
+    if (s.indexOf('OK') === 0) return '✓ ' + s.replace(/^OK\s*—\s*/, '');
+    if (s.indexOf('⚠') === 0) return '⚠ ' + s.replace(/^⚠\s*/, '');
+    return s;
+  }
+  function numOr0(x) { return (typeof x === 'number' && isFinite(x)) ? x : 0; }
+
+  /* ── 상태 ───────────────────────────────────────────────── */
+  var S = {
+    single: '아니오', size1: '우선지원대상기업', size2: '우선지원대상기업',
+    ins1: '예', ins2: '예', age: '예', ct: '단태아', order: '첫째',
+    spouse: '예', infuser: '', red1: '예', red2: '아니오', dc0: '아니오', dc1: '아니오'
+  };
+  var last = null;
+  var lastP = null;
+  var tracked = false;
+
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function markStart() {
+    if (tracked) return;
+    tracked = true;
+    track('calc_start', { form: 'parental_leave_calculator' });
+  }
+
+  /* ── 입력 읽기 ───────────────────────────────────────────── */
+  function rawVal(id) { var el = $(id); return el ? String(el.value).trim() : ''; }
+  function readMoney(id) {
+    var raw = rawVal(id).replace(/[^0-9]/g, '');
+    if (raw === '') return null;
+    return Number(raw);
+  }
+  function readInt(id) {
+    var raw = rawVal(id).replace(/[^0-9]/g, '');
+    if (raw === '') return null;
+    return Number(raw);
+  }
+
+  function buildP() {
+    return {
+      w1: readMoney('w1'), w2: readMoney('w2'),
+      single: S.single,
+      size1: S.size1, size2: S.size2,
+      ins1: S.ins1, ins2: S.ins2,
+      birthdate: rawVal('birthdate'),
+      child_type: S.ct,
+      start1: readInt('start1'), start2: readInt('start2'),
+      age_ok: S.age,
+      months1: readInt('months1'), months2: readInt('months2'),
+      region: rawVal('region'), order: S.order,
+      red1: S.red1, red1_pre: readInt('red1_pre'), red1_post: readInt('red1_post'), red1_months: readInt('red1_months'),
+      red2: S.red2, red2_pre: readInt('red2_pre'), red2_post: readInt('red2_post'), red2_months: readInt('red2_months'),
+      spouse_use: S.spouse, spouse_days: readInt('spouse_days'),
+      infertile_user: S.infuser, infertile_days: readInt('infertile_days'),
+      spouse_loss_days: readInt('spouse_loss_days'),
+      dc0: S.dc0, dc1: S.dc1,
+      ben1: readMoney('ben1'), ben2: readMoney('ben2')
+    };
+  }
+
+  /* ── 입력칸 포맷 ─────────────────────────────────────────── */
+  var moneyIds = ['w1', 'w2', 'ben1', 'ben2'];
+  var intIds = ['months1', 'start1', 'months2', 'start2', 'spouse_days', 'infertile_days',
+    'spouse_loss_days', 'red1_pre', 'red1_post', 'red1_months', 'red2_pre', 'red2_post', 'red2_months'];
+
+  function formatMoneyInput(el) {
+    var digits = String(el.value).replace(/[^0-9]/g, '');
+    if (digits.length > 13) digits = digits.slice(0, 13);
+    digits = digits.replace(/^0+(?=\d)/, '');
+    el.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+  }
+  function formatIntInput(el) {
+    var digits = String(el.value).replace(/[^0-9]/g, '');
+    if (digits.length > 4) digits = digits.slice(0, 4);
+    digits = digits.replace(/^0+(?=\d)/, '');
+    el.value = digits;
+  }
+
+  moneyIds.forEach(function (id) {
+    var el = $(id); if (!el) return;
+    el.addEventListener('input', function () { formatMoneyInput(el); markStart(); recalc(); });
+  });
+  intIds.forEach(function (id) {
+    var el = $(id); if (!el) return;
+    el.addEventListener('input', function () { formatIntInput(el); markStart(); recalc(); });
+  });
+  var bdEl = $('birthdate');
+  if (bdEl) bdEl.addEventListener('change', function () { markStart(); recalc(); });
+  var regionEl = $('region');
+  if (regionEl) regionEl.addEventListener('change', function () { markStart(); recalc(); });
+
+  /* ── 세그먼트 버튼 ───────────────────────────────────────── */
+  function wireSeg(attr, apply) {
+    var nodes = document.querySelectorAll('[' + attr + ']');
+    Array.prototype.forEach.call(nodes, function (b) {
+      b.addEventListener('click', function () {
+        apply(b.getAttribute(attr));
+        Array.prototype.forEach.call(nodes, function (o) {
+          o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+        });
+        markStart();
+        recalc();
+      });
+    });
+  }
+  wireSeg('data-ct', function (v) { S.ct = v; });
+  wireSeg('data-order', function (v) { S.order = v; });
+  wireSeg('data-single', function (v) { S.single = v; });
+  wireSeg('data-size1', function (v) { S.size1 = v; });
+  wireSeg('data-size2', function (v) { S.size2 = v; });
+  wireSeg('data-ins1', function (v) { S.ins1 = v; });
+  wireSeg('data-ins2', function (v) { S.ins2 = v; });
+  wireSeg('data-age', function (v) { S.age = v; });
+  wireSeg('data-spouse', function (v) { S.spouse = v; });
+  wireSeg('data-infuser', function (v) { S.infuser = v; });
+  wireSeg('data-red1', function (v) { S.red1 = v; });
+  wireSeg('data-red2', function (v) { S.red2 = v; });
+  wireSeg('data-dc0', function (v) { S.dc0 = v; });
+  wireSeg('data-dc1', function (v) { S.dc1 = v; });
+
+  /* 빠른 선택 칩 */
+  var chipMap = [['data-birthdate', 'birthdate', false], ['data-w1', 'w1', true], ['data-w2', 'w2', true],
+    ['data-months1', 'months1', false], ['data-months2', 'months2', false],
+    ['data-start1', 'start1', false], ['data-start2', 'start2', false]];
+  chipMap.forEach(function (cm) {
+    Array.prototype.forEach.call(document.querySelectorAll('[' + cm[0] + ']'), function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute(cm[0]);
+        var el = $(cm[1]); if (!el) return;
+        el.value = cm[2] ? Number(v).toLocaleString('ko-KR') : v;
+        markStart(); recalc();
+      });
+    });
+  });
+
+  var calcBtn = $('calcBtn');
+  if (calcBtn) calcBtn.addEventListener('click', function () {
+    var out = $('resultOut'); if (out) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ── CTA: KIT_CONFIG.url 한 곳으로 키트 링크 교체 ─────────── */
+  var kitNoteOrig = null;
+  function applyKitConfig() {
+    var url = String(KIT_CONFIG.url || '').trim();
+    var nodes = document.querySelectorAll('[data-kit-cta]');
+    Array.prototype.forEach.call(nodes, function (a) {
+      var isBtn = a.hasAttribute('data-kit-cta-btn');
+      var label = a.querySelector('[data-kit-cta-label]');
+      if (url) {
+        a.setAttribute('href', url);
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer sponsored');
+        a.classList.remove('is-pending');
+        if (isBtn) a.textContent = KIT_CONFIG.price + ' · 육아휴직 정산 엑셀 키트 받기';
+        else if (label) label.textContent = KIT_CONFIG.priceShort;
+      } else {
+        a.classList.add('is-pending');
+        a.setAttribute('href', a.getAttribute('data-kit-pending-href') || '#kit-preview');
+        a.removeAttribute('target');
+        a.removeAttribute('rel');
+        if (isBtn) a.textContent = '준비 중 · 키트 구성 먼저 보기';
+        else if (label) label.textContent = '준비 중 · 구성 보기 →';
+      }
+    });
+    var kn = $('kitNote');
+    if (kn) {
+      if (kitNoteOrig === null) kitNoteOrig = kn.innerHTML;
+      if (url) kn.innerHTML = '<b>결제 즉시 다운로드.</b> 판매 페이지에서 구성·환불 조건을 확인하세요. 이 페이지는 제휴·상품 판매 링크를 싣지 않으며, 계산 결과는 참고용 추정치입니다.';
+      else kn.innerHTML = kitNoteOrig;
+    }
+  }
+  applyKitConfig();
+  window.KIT_CONFIG = KIT_CONFIG;
+  window.ParentalWeb = {
+    recalc: function () { return recalc(); },
+    readInputs: buildP,
+    last: function () { return last; },
+    lastP: function () { return lastP; },
+    applyKitConfig: applyKitConfig
+  };
+
+  /* ── 렌더 ────────────────────────────────────────────────── */
+  function stageShort(E21) {
+    var s = String(E21 || '');
+    if (s.indexOf('현행') === 0) return '현행 (2026-12-31 이전 출생)';
+    if (s.indexOf('전환기') === 0) return '전환기 (2027 상반기 출생)';
+    if (s.indexOf('개편') === 0) return '개편 (2027-07-01 이후 출생)';
+    return '출생일 미입력';
+  }
+
+  function renderWarn(id, items, okText) {
+    var el = $(id); if (!el) return;
+    if (!items.length) {
+      el.className = 'warnbox ok';
+      el.innerHTML = '<div class="wi"><b>OK</b>' + okText + '</div>';
+      return;
+    }
+    var hasWarn = items.some(function (it) { return it[0] !== 'ok'; });
+    el.className = hasWarn ? 'warnbox' : 'warnbox ok';
+    el.innerHTML = items.map(function (it) {
+      return '<div class="wi' + (it[0] === 'fail' ? ' fail' : '') + '"><b>' + it[1] + '</b>' + it[2] + '</div>';
+    }).join('');
+  }
+
+  function render(O, P) {
+    var waiting = !P.birthdate || !(Number(O['06:B12']) > 0);
+    var total = Number(O['06:B12']) || 0;
+    var stage = String(O['05:E21'] || '');
+    var yr27 = P.birthdate && P.birthdate >= '2027-01-01';
+
+    /* 요약 카드 */
+    setText('resBadge1', stageShort(stage));
+    setText('resBadge2', String(O['01:D43'] || '—'));
+    setText('resBadge3', P.birthdate ? ('자녀 ' + P.birthdate + ' 출생') : '출생일 미입력');
+    setText('resLabel', '출산·육아휴직 기간 가구 총 예상 수령액 (자녀 24개월 기준)');
+    setText('resAmount', waiting ? '—' : fmt(Math.abs(rndA(total))));
+    var outEl = $('resultOut');
+    if (outEl) outEl.classList.toggle('zero', waiting);
+
+    var sub;
+    if (waiting) {
+      sub = '출생일과 부모 통상임금·휴직 개월을 입력하면 결과가 바로 나옵니다.';
+    } else {
+      sub = '육아휴직 ' + won(O['06:E12']) + ' (부모함께 이득 ' + won(O['06:H12']) + ') · 출산전후휴가 ' + won(O['06:K12']) +
+        ' · 단축 월 ' + won(O['06:E16']) + ' · 양육지원 24개월 ' + won(O['06:H16']) +
+        (P.birthdate ? ' · 자녀 ' + P.birthdate + ' 출생' : '');
+    }
+    setText('resSub', sub);
+    setText('basisNote', String(O['06:B8'] || '—'));
+
+    setText('kpiLeave', waiting ? '—' : won(O['06:E12']));
+    setText('kpiJointGain', waiting ? '—' : won(O['06:H12']));
+    setText('kpiBirth', waiting ? '—' : won(O['06:K12']));
+    setText('kpiSpouse', waiting ? '—' : won(O['03:D33']));
+    setText('kpiRed', waiting ? '—' : won(O['04:D52']));
+    setText('kpiBen', waiting ? '—' : won(O['06:H16']));
+    setText('kpiBirthIns', waiting ? '—' : won(O['03:D17']));
+    setText('kpiBirthCo', waiting ? '—' : won(O['03:D18']));
+
+    /* 결과 경고 */
+    var items = [];
+    if (String(O['01:D46']).indexOf('⚠') === 0) items.push(['fail', '기간', warnText(O['01:D46'])]);
+    if (String(O['01:D47']).indexOf('⚠') === 0) items.push(['warn', '단축', '부모1 — ' + warnText(O['01:D47'])]);
+    if (String(O['01:D48']).indexOf('⚠') === 0) items.push(['warn', '단축', '부모2 — ' + warnText(O['01:D48'])]);
+    if (String(O['01:D49']).indexOf('⚠') === 0) items.push(['warn', '요건', '부모1 — ' + warnText(O['01:D49'])]);
+    if (String(O['01:D50']).indexOf('⚠') === 0) items.push(['warn', '요건', '부모2 — ' + warnText(O['01:D50'])]);
+    if (String(O['02:D97']).indexOf('⚠') === 0) items.push(['warn', '감액', '부모1 — 회사 금품 + 급여가 통상임금을 넘어 초과분을 급여에서 뺐습니다.']);
+    if (String(O['02:D98']).indexOf('⚠') === 0) items.push(['warn', '감액', '부모2 — 회사 금품 + 급여가 통상임금을 넘어 초과분을 급여에서 뺐습니다.']);
+    if (String(O['04:D21']).indexOf('⚠') === 0) items.push(['warn', '단축감액', '부모1 — 단축급여 + 회사 임금이 통상임금을 넘습니다.']);
+    if (String(O['04:D41']).indexOf('⚠') === 0) items.push(['warn', '단축감액', '부모2 — 단축급여 + 회사 임금이 통상임금을 넘습니다.']);
+    if (String(O['04:D24']).indexOf('⚠') === 0) items.push(['warn', '단축', '부모1 — ' + warnText(O['04:D24'])]);
+    if (String(O['04:D44']).indexOf('⚠') === 0) items.push(['warn', '단축', '부모2 — ' + warnText(O['04:D44'])]);
+    if (numOr0(P.ben1) > 0 || numOr0(P.ben2) > 0) items.push(['warn', '감액 전', '가구 총액은 사업주 금품 감액 전 금액입니다. 감액 후 육아휴직 합계는 부모1 ' + won(O['02:D90']) + ' · 부모2 ' + won(O['02:D91']) + '입니다.']);
+    if (stage.indexOf('전환기') === 0) items.push(['ok', '전환기', '2027년 1~6월 출생 — 7월까지 현행 부모급여·첫만남이용권을 선지급 받고 개편 기준과의 차액을 정산합니다.']);
+    if (yr27) items.push(['warn', '2027 기준', '2027년 출산전후휴가 상한은 행정예고(공고 제2026-614호) 기준이고, 2027년 양육지원 개편은 법사위 수정가결·본회의 대기 상태입니다.']);
+    if (P.dc0 === '예') items.push(['ok', '어린이집', '0세 어린이집 이용 — 부모급여 차액(현금 416,000원/월)으로 계산했습니다.']);
+    if (waiting) {
+      var w0 = $('resWarn');
+      if (w0) { w0.className = 'warnbox ok'; w0.innerHTML = '<div class="wi"><b>안내</b>출생일과 부모 통상임금·휴직 개월을 입력하면 요건·감액 경고가 여기에 표시됩니다.</div>'; }
+    } else {
+      renderWarn('resWarn', items, '기간·요건·감액 점검에서 주의할 항목이 없습니다.');
+    }
+
+    /* ① 출생 구간 · 양육지원 */
+    var famKind = stage.indexOf('현행') === 0 ? 'ok' : (stage.indexOf('전환기') === 0 ? 'warn' : (stage.indexOf('개편') === 0 ? 'warn' : 'skip'));
+    setBadge('famBadge', stage.indexOf('현행') === 0 ? '현행' : (stage.indexOf('전환기') === 0 ? '전환기' : (stage.indexOf('개편') === 0 ? '개편' : '입력 대기')), famKind);
+    setText('famVerdict', waiting ? '출생일과 지역·출생 순위를 입력하면 양육지원을 계산합니다.' :
+      (stageShort(stage) + ' · 적용 24개월 ' + won(O['05:E92']) + ' (현행 ' + won(O['05:E90']) + ' / 개편 ' + won(O['05:E91']) +
+       ' · 차이 ' + signed(O['05:E93']) + ')'));
+    setText('famStage', String(O['05:E21']));
+    setText('famPref', String(O['05:E22']));
+    setText('famAllowNow', won(O['05:E12']));
+    setText('famFirstMeet', won(O['05:E13']));
+    setText('famP0', P.dc0 === '예' ? (won(O['05:E15']) + ' (0세반 보육료 차감)') : won(O['05:E14']));
+    setText('famP1', P.dc1 === '예' ? (won(O['05:E17']) + ' (1세반 보육료 차감)') : won(O['05:E16']));
+    setText('famCurTotal', won(O['05:D57']));
+    setText('famIaGrant', won(O['05:E23']));
+    setText('famIaAllow', won(O['05:E24']));
+    setText('famIaCare', won(O['05:E25']));
+    setText('famNewTotal', won(O['05:E91']));
+    setText('famApply', won(O['05:E92']));
+    setText('famDiff', signed(O['05:E93']));
+    setText('famSettleGrant', stage.indexOf('전환기') === 0 ? won(O['05:E94']) : '—');
+    setText('famSettleAllow', stage.indexOf('전환기') === 0 ? won(O['05:E95']) : '—');
+
+    var famItems = [];
+    if (stage.indexOf('전환기') === 0) {
+      var preM = 7 - Number(P.birthdate.slice(5, 7));
+      var p0w = (P.dc0 === '예') ? O['05:E15'] : O['05:E14'];
+      var fm = (O['05:E13'] && typeof O['05:E13'] === 'number') ? O['05:E13'] : 0;
+      var regAllow = (typeof O['05:E12'] === 'number') ? O['05:E12'] : 0;
+      var iaGrant = (typeof O['05:E23'] === 'number') ? O['05:E23'] : 0;
+      var iaAllow = (typeof O['05:E24'] === 'number') ? O['05:E24'] : 0;
+      famItems.push(['warn', '전환기', '2027년 1~6월 출생 — 7월까지 현행 제도로 먼저 지급하고 7월 이후 차액을 정산합니다. ' +
+        '아이맞이지원금 차액 = 개편 총액 ' + won(iaGrant) + ' − (상반기 부모급여 ' + won(p0w) + '×' + preM + '개월 + 첫만남이용권 ' + won(fm) + ') = ' + won(O['05:E94']) + '. ' +
+        '아동기본수당 7월 정산 = (월 ' + won(iaAllow) + ' − ' + (P.region === '수도권' ? '수도권 아동수당 10만' : (P.region === '비수도권' ? '비수도권 아동수당 10.5만' : '현재 지역 아동수당 ' + won(regAllow))) + ')×' + preM + '개월 + 7월분 ' + won(iaAllow) + ' = ' + won(O['05:E95']) + ' (수도권이면 80만원, 비수도권이면 77만원).']);
+    } else if (stage.indexOf('개편') === 0) {
+      famItems.push(['warn', '개편 예정', '2027-07-01 이후 출생 — 아이맞이지원금·아동기본수당 개편안(법사위 수정가결·본회의 대기, 2027-01-01 출생아 소급) 기준입니다.']);
+    } else if (stage.indexOf('현행') === 0) {
+      famItems.push(['ok', '현행', '2026-12-31 이전 출생 — 종전 부모급여(0세 100만·1세 50만)·첫만남이용권·아동수당을 2027년에도 유지합니다. 아동기본수당(20만) 대상이 아닙니다.']);
+    }
+    if (P.dc0 === '예' || P.dc1 === '예') famItems.push(['ok', '어린이집', '어린이집 이용 시 부모급여는 보육료를 뺀 차액을 현금으로 지급합니다. 2027년 보육료 단가는 최종 고시 전입니다.']);
+    if (stage.indexOf('전환기') === 0 && P.birthdate && P.birthdate <= '2027-01-20') famItems.push(['warn', '신청 기한', '2027-01-01~20 출생아는 아동수당법 신청 절차 폐지(2027-01-21 시행) 전 출생이라 종전 규정에 따라 출생일 포함 60일 이내 신청이 필요할 수 있습니다.']);
+    renderWarn('famWarn', famItems, '출생일을 입력하면 3구간 판정과 전환기 정산 안내가 여기에 표시됩니다.');
+
+    var famHtml = '';
+    for (var m = 0; m < 24; m++) {
+      var oldM = O['05:E' + (29 + m)], oldC = O['05:F' + (29 + m)];
+      var newM = O['05:F' + (61 + m)], newC = O['05:G' + (61 + m)];
+      var cls = '';
+      famHtml += '<tr' + cls + '><td data-label="개월차">' + (m + 1) + '개월차</td>' +
+        '<td class="num" data-label="현행 월 합계">' + won(oldM) + '</td>' +
+        '<td class="num" data-label="현행 누적">' + won(oldC) + '</td>' +
+        '<td class="num" data-label="개편 월 합계">' + won(newM) + '</td>' +
+        '<td class="num" data-label="개편 누적">' + won(newC) + '</td></tr>';
+    }
+    setHTML('famTbl', famHtml);
+
+    /* ② 육아휴직 */
+    var m1 = numOr0(P.months1), m2 = numOr0(P.months2);
+    var t1 = String(O['01:D43'] || ''), t2 = String(O['01:D44'] || '');
+    var leaveBadgeKind = (t1.indexOf('부모함께') >= 0) ? 'ok' : (t1.indexOf('한부모') >= 0 ? 'warn' : (t1 === '입력 대기' ? 'skip' : 'skip'));
+    setBadge('leaveBadge', t1 === '입력 대기' ? '입력 대기' : t1.replace(/\s*\(.*\)$/, ''), leaveBadgeKind);
+    var lvVerdict;
+    if (m1 === 0 && m2 === 0) lvVerdict = '부모 육아휴직 개월을 입력하면 급여를 계산합니다.';
+    else {
+      lvVerdict = t1 + ' — 부모1 최종 ' + won(O['02:D88']) + ' (선지급 ' + won(O['02:D86']) + ' + 추가 정산 ' + won(O['02:D87']) + ')' +
+        ' · 부모2 ' + won(O['02:D89']) + ' · 가구 ' + won(O['02:D76']) +
+        (Number(O['02:D78']) > 0 ? (' · 특례 이득 ' + won(O['02:D78'])) : '');
+    }
+    setText('leaveVerdict', lvVerdict);
+    setText('lvJointOk', warnText(O['01:D41']));
+    setText('lvCommon', String(O['01:D42']) + '개월');
+    setText('lvType1', t1);
+    setText('lvType2', t2);
+    setText('lvPrepaid1', won(O['02:D86']));
+    setText('lvSettle1', won(O['02:D87']));
+    setText('lvFinal1', won(O['02:D88']));
+    setText('lvFinal2', won(O['02:D89']));
+    setText('lvTotal', won(O['02:D76']));
+    setText('lvGen', won(O['02:D77']));
+    setText('lvGain', won(O['02:D78']));
+    setText('lvAvg', won(O['02:D79']) + ' / ' + won(O['02:D85']));
+    setText('lvExt18', warnText(O['01:D45']));
+    setText('lvCheck', warnText(O['01:D46']));
+    setText('lvReq1', warnText(O['01:D49']));
+    setText('lvReq2', warnText(O['01:D50']));
+    setText('lvAdj1', won(O['02:D90']));
+    setText('lvAdj2', won(O['02:D91']));
+
+    function compStr(base, months) {
+      if (!months) return '휴직 미사용';
+      var pays = [], caps = [];
+      for (var ci = 0; ci < Math.min(18, months); ci++) {
+        pays.push(man(O['02:G' + (base + ci)]));
+        caps.push(man(O['02:E' + (base + ci)]));
+      }
+      return pays.join('·') + '만원 = ' + won(O['02:D' + (base === 8 ? 88 : 89)]) + ' (상한 ' + caps.join('·') + '만원)';
+    }
+    setText('lvComp1', compStr(8, m1));
+    setText('lvComp2', compStr(30, m2));
+
+    var lvItems = [];
+    if (String(O['02:D97']).indexOf('⚠') === 0) lvItems.push(['warn', '감액', '부모1 — 회사 금품 ' + won(P.ben1) + '이 통상임금과 급여를 넘어 초과분을 급여에서 뺐습니다(감액 후 ' + won(O['02:D90']) + ').']);
+    if (String(O['02:D98']).indexOf('⚠') === 0) lvItems.push(['warn', '감액', '부모2 — 회사 금품 ' + won(P.ben2) + '이 통상임금과 급여를 넘어 초과분을 급여에서 뺐습니다(감액 후 ' + won(O['02:D91']) + ').']);
+    if (Number(O['02:D78']) > 0) lvItems.push(['ok', '6+6', '부모함께 특례 이득 ' + won(O['02:D78']) + ' — 공통 사용 ' + String(O['01:D42']) + '개월에만 6+6 상한을 적용했습니다. 첫 번째 부모는 일반급여로 먼저 받고 두 번째 신청 시 차액(' + won(O['02:D87']) + ')을 함께 정산합니다.']);
+    if (m1 > 0 && m2 === 0 && P.single !== '예') lvItems.push(['warn', '6+6', '부모2가 육아휴직을 쓰지 않으면 6+6 부모함께육아휴직제를 받을 수 없습니다(일반 기준으로 계산).']);
+    if (Number(O['01:D42']) > 0 && Number(O['01:D42']) < 6 && (m1 > Number(O['01:D42']) || m2 > Number(O['01:D42']))) {
+      lvItems.push(['warn', '공통 기간', '공통 사용 기간이 ' + String(O['01:D42']) + '개월이라 6+6 상한은 첫 ' + String(O['01:D42']) + '개월에만 적용되고, 나머지 개월은 일반 상한(1~3개월 250만·4~6개월 200만·7개월~ 160만원)이 적용됩니다.']);
+    }
+    if (t1.indexOf('한부모') >= 0) lvItems.push(['ok', '한부모', '한부모 특례 — 1~3개월 상한 300만원, 최대 18개월(3,420만원) 적용.']);
+    renderWarn('leaveWarn', lvItems, '감액·기간 요건에서 주의할 항목이 없습니다.');
+
+    function leaveTable(tbId, base, months) {
+      var h = '';
+      var n = Math.max(1, Math.min(18, months));
+      for (var i = 0; i < n; i++) {
+        var r = base + i;
+        var pay = O['02:G' + r], gain = O['02:I' + r], cap = O['02:E' + r];
+        if (months === 0) {
+          h += '<tr class="dim"><td data-label="개월차">—</td><td data-label="구간">휴직 미사용</td><td class="num" data-label="지급률">—</td><td class="num" data-label="상한">—</td><td class="num" data-label="기준액">—</td><td class="num" data-label="월 급여">0원</td><td class="num" data-label="일반 기준">—</td><td class="num" data-label="특례 이득">—</td><td class="num" data-label="감액 후">—</td></tr>';
+          break;
+        }
+        var cls = gain > 0 ? ' class="hi"' : (pay >= cap && pay > 0 ? ' class="cur"' : '');
+        h += '<tr' + cls + '><td data-label="개월차">' + (i + 1) + '개월차</td>' +
+          '<td data-label="구간">' + String(O['02:C' + r]) + '</td>' +
+          '<td class="num" data-label="지급률">' + pct0(O['02:D' + r]) + '</td>' +
+          '<td class="num" data-label="상한">' + won(O['02:E' + r]) + '</td>' +
+          '<td class="num" data-label="기준액">' + won(O['02:F' + r]) + '</td>' +
+          '<td class="num" data-label="월 급여">' + won(pay) + '</td>' +
+          '<td class="num" data-label="일반 기준">' + won(O['02:H' + r]) + '</td>' +
+          '<td class="num" data-label="특례 이득">' + won(gain) + '</td>' +
+          '<td class="num" data-label="감액 후">' + won(O['02:K' + r]) + '</td></tr>';
+      }
+      setHTML(tbId, h);
+    }
+    leaveTable('lvTbl1', 8, m1);
+    leaveTable('lvTbl2', 30, m2);
+
+    var calHtml = '';
+    var calN = Math.min(60, Math.max(numOr0(P.start1) + m1, numOr0(P.start2) + m2));
+    if (calN <= 0) calHtml = '<tr class="dim"><td data-label="가구 월차">—</td><td class="num" data-label="부모1 월차">—</td><td class="num" data-label="부모1 급여">0원</td><td class="num" data-label="부모2 월차">—</td><td class="num" data-label="부모2 급여">0원</td><td class="num" data-label="가구 합계">0원</td><td data-label="비고">휴직 미사용</td></tr>';
+    for (var k = 1; k <= calN; k++) {
+      var rr = (k <= 18) ? (51 + k) : (52 + k);
+      calHtml += '<tr><td data-label="가구 월차">' + k + '개월차</td>' +
+        '<td class="num" data-label="부모1 월차">' + String(O['02:C' + rr]) + '</td>' +
+        '<td class="num" data-label="부모1 급여">' + won(O['02:D' + rr]) + '</td>' +
+        '<td class="num" data-label="부모2 월차">' + String(O['02:E' + rr]) + '</td>' +
+        '<td class="num" data-label="부모2 급여">' + won(O['02:F' + rr]) + '</td>' +
+        '<td class="num" data-label="가구 합계">' + won(O['02:G' + rr]) + '</td>' +
+        '<td data-label="비고">' + String(O['02:H' + rr]) + '</td></tr>';
+    }
+    setHTML('calTbl', calHtml);
+
+    /* ③ 출산전후·배우자·난임·유산 */
+    var isBig = P.size1 === '대규모기업', isPri = P.size1 === '우선지원대상기업';
+    setBadge('birthBadge', (isPri ? '우선지원' : (isBig ? '대규모' : '규모 미입력')) + ' · ' + (yr27 ? '2027 예고 상한' : '2026 확정 상한'), yr27 ? 'warn' : 'ok');
+    setText('birthDaysTxt', (String(O['03:D8']) || '—') + '일');
+    var bVerdict;
+    if (!(Number(O['03:D8']) > 0)) bVerdict = '출생일과 자녀 유형을 입력하면 출산전후휴가를 계산합니다.';
+    else bVerdict = '출산전후휴가 ' + String(O['03:D8']) + '일 — 공단 ' + won(O['03:D17']) + ' + 회사 ' + won(O['03:D18']) + ' = ' + won(O['03:D19']) +
+      (yr27 ? ' · 2027년 상한은 행정예고(225만원) 기준입니다.' : ' · 2026년 확정 고시 기준입니다.');
+    setText('birthVerdict', bVerdict);
+    setText('brDays', String(O['03:D8']) + '일');
+    setText('brPaid', String(O['03:D9']) + '일');
+    setText('brWage', won(O['03:D10']));
+    setText('brDayWage', won(O['03:D14']));
+    setText('brCap', won(O['03:D13']));
+    setText('brCapDay', won(O['03:D15']));
+    setText('brInsDays', String(O['03:D16']) + '일');
+    setText('brIns', won(O['03:D17']));
+    setText('brCo', won(O['03:D18']));
+    setText('brTotal', won(O['03:D19']));
+    setText('brLoss', won(O['03:D20']));
+
+    setText('spUse', (P.spouse_use === '예' ? '사용' : '미사용') + (O['03:D25'] === null || O['03:D25'] === undefined ? '' : (' · ' + String(O['03:D25']) + '일')));
+    setText('spDayWage', won(O['03:D28']));
+    setText('spBase', won(O['03:D29']));
+    setText('spCap', won(O['03:D30']));
+    setText('spIns', won(O['03:D31']));
+    setText('spCo', won(O['03:D32']));
+    setText('spTotal', won(O['03:D33']));
+
+    setText('infUse', (S.infuser === '' ? '안 씀' : S.infuser) + ' · ' + (O['03:D38'] === null || O['03:D38'] === undefined ? '0일' : String(O['03:D38']) + '일'));
+    setText('infDayWage', won(O['03:D41']));
+    setText('infBase', won(O['03:D42']));
+    setText('infCap', won(O['03:D43']));
+    setText('infIns', won(O['03:D44']));
+    setText('infCo', won(O['03:D45']));
+    setText('infTotal', won(O['03:D46']));
+
+    setText('slDays', String(O['03:D50'] === null || O['03:D50'] === undefined ? 0 : O['03:D50']) + '일');
+    setText('slDayWage', won(O['03:D53']));
+    setText('slBase', won(O['03:D54']));
+    setText('slCap', won(O['03:D55']));
+    setText('slIns', won(O['03:D56']));
+    setText('slCo', won(O['03:D57']));
+    setText('slTotal', won(O['03:D58']));
+
+    setText('btAll', won(O['03:D66']));
+    setText('btIns', won(O['03:D67']));
+    setText('btCo', won(O['03:D68']));
+
+    /* ④ 육아기 근로시간 단축 */
+    var d1chk = String(O['04:D24'] || '');
+    setBadge('redBadge', d1chk.indexOf('OK') === 0 ? 'OK' : (d1chk.indexOf('⚠') === 0 ? '주의' : '입력 대기'),
+      d1chk.indexOf('OK') === 0 ? 'ok' : (d1chk.indexOf('⚠') === 0 ? 'warn' : 'skip'));
+    var redVerdict = (S.red1 === '예')
+      ? ('부모1 단축 ' + String(O['04:D9']) + '→' + String(O['04:D10']) + '시간 — 월 급여 ' + won(O['04:D18']) + ' (감액 후 ' + won(O['04:D22']) + ') · ' + String(O['04:D12']) + '개월 ' + won(O['04:D23']))
+      : '부모1 단축 미사용';
+    if (S.red2 === '예') redVerdict += ' · 부모2 월 급여 ' + won(O['04:D38']) + ' · 합계 ' + won(O['04:D51']);
+    setText('redVerdict', redVerdict);
+
+    function redRows(pre, post, hours) {
+      if (S.red1 !== '예') return '부모1 — 사용 안 함';
+      return '부모1 — ' + String(pre) + '→' + String(post) + '시간 (' + String(hours) + '시간 단축)';
+    }
+    setText('rd1Use', redRows(O['04:D9'], O['04:D10'], O['04:D11']));
+    setText('rd1Chk', warnText(O['04:D24']));
+    setText('rd1Req', warnText(O['04:D25']));
+    setText('rd1BaseA', won(O['04:D14']));
+    setText('rd1PayA', won(O['04:D15']));
+    setText('rd1BaseB', won(O['04:D16']));
+    setText('rd1PayB', won(O['04:D17']));
+    setText('rd1Month', won(O['04:D18']));
+    setText('rd1Co', won(O['04:D19']));
+    setText('rd1Over', warnText(O['04:D21']));
+    setText('rd1Paid', won(O['04:D22']));
+    setText('rd1Total', won(O['04:D23']));
+
+    setText('rd2Use', (S.red2 === '예') ? ('부모2 — ' + String(O['04:D29']) + '→' + String(O['04:D30']) + '시간 (' + String(O['04:D31']) + '시간 단축)') : '부모2 — 사용 안 함');
+    setText('rd2Chk', warnText(O['04:D44']));
+    setText('rd2Req', warnText(O['04:D45']));
+    setText('rd2BaseA', won(O['04:D34']));
+    setText('rd2PayA', won(O['04:D35']));
+    setText('rd2BaseB', won(O['04:D36']));
+    setText('rd2PayB', won(O['04:D37']));
+    setText('rd2Month', won(O['04:D38']));
+    setText('rd2Co', won(O['04:D39']));
+    setText('rd2Over', warnText(O['04:D41']));
+    setText('rd2Paid', won(O['04:D42']));
+    setText('rd2Total', won(O['04:D43']));
+
+    setText('rdAll', won(O['04:D51']));
+    setText('rdMonth', won(O['04:D52']));
+    setText('rdCo', won(O['04:D53']));
+
+    /* 단축 후 시간별 시나리오 (부모1) */
+    var C = window.PLEngine.CONST;
+    var w1v = numOr0(P.w1), preV = numOr0(P.red1_pre) > 0 ? numOr0(P.red1_pre) : 40;
+    var baseA = Math.min(Math.max(w1v, C.red_floor), C.red_cap1);
+    var baseB = Math.min(Math.max(w1v * C.red_rate_rest, C.red_floor), C.red_cap2);
+    var scHtml = '';
+    [35, 30, 25, 20, 15].forEach(function (post) {
+      var hours = Math.max(0, preV - post);
+      var payA = baseA * Math.min(10, hours) / preV;
+      var payB = baseB * Math.max(0, hours - 10) / preV;
+      var month = payA + payB;
+      var cur = (Number(O['04:D10']) === post && S.red1 === '예') ? ' class="cur"' : '';
+      scHtml += '<tr' + cur + '><td data-label="단축 후 주 시간">' + post + '시간</td>' +
+        '<td class="num" data-label="단축 시간">' + hours + '시간</td>' +
+        '<td class="num" data-label="최초 10시간분">' + won(payA) + '</td>' +
+        '<td class="num" data-label="나머지분">' + won(payB) + '</td>' +
+        '<td class="num" data-label="월 급여">' + won(month) + '</td></tr>';
+    });
+    setHTML('redScen', scHtml);
+  }
+
+  function recalc() {
+    var P = buildP();
+    var O = window.PLEngine.compute(P);
+    lastP = P; last = O;
+    render(O, P);
+    return O;
+  }
+
+  /* 첫 계산 */
+  recalc();
+})();
+</script>
+</body>
+</html>
