@@ -30,10 +30,10 @@ LASTMOD_BY_PATH = {
     # 2026-12-19: 양주시 17단계 신설 + 36개 지역 동기화(허브·소개·문의·방침·야간 가이드·가이드)
     "/yangju/": "2026-12-19",
     "/minwon24/": "2026-12-21",
-    "/about/": "2026-12-22",
+    "/about/": "2026-12-23",
     "/contact/": "2026-12-22",
     # 2026-12-22 13라운드: /contact/ 최종 수정일·정정 안내 문구·중복 링크 정리, /about/ 중복 링크 정리
-    "/privacy.html": "2026-12-22",
+    "/privacy.html": "2026-12-23",
     "/guides/minwon24-night-guide.html": "2026-12-21",
     "/guides/juhyu-guide.html": "2026-12-21",
     # 2026-12-21: /welfare-calculator/ 신설 + /severance-calculator/ 신설 + /welfare/·/net-pay-calculator/·/juhyu-calculator/·/refund-calculator/ 연결 + 허브 카드·푸터
@@ -91,22 +91,24 @@ LASTMOD_BY_PATH = {
     "/net-pay-calculator/": "2026-12-22",
     "/health-insurance-calculator/": "2026-12-22",
     # 2026-12-22: /jeonse-wolse-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
-    "/jeonse-wolse-calculator/": "2026-12-22",
+    "/jeonse-wolse-calculator/": "2026-12-23",
     # 2026-12-22: /vat-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
     "/vat-calculator/": "2026-12-22",
     # 2026-12-22: /parental-leave-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
     "/parental-leave-calculator/": "2026-12-22",
     # 2026-12-22: /income-tax-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
     "/income-tax-calculator/": "2026-12-22",
+    # 2026-12-23: /home-loan-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
+    "/home-loan-calculator/": "2026-12-23",
     # 2026-12-22 AdSense P1-1·P1-3·P2-1·P2-2·P2-3 패치: 접힘 기준표 open·워홀 급여 안내 접힘 해소·사건파일 세계관 보강
     "/ja/korea-wh/pay/": "2026-12-22",
     "/welfare/": "2026-12-22",
-    "/": "2026-12-22",
+    "/": "2026-12-23",
     # 2026-12-22 클린 모드 본문 /deals/ 링크 13개(11쪽) 숨김·교체 — 나머지 6쪽 lastmod 갱신
     "/life-roi/": "2026-12-22",
     "/ja/korea-wh/": "2026-12-22",
     "/survey/": "2026-12-22",
-    "/guides/": "2026-12-22",
+    "/guides/": "2026-12-23",
     "/juhyu-calculator/": "2026-12-22",
 }
 
@@ -145,6 +147,7 @@ PAGES = (
        ("/vat-calculator/", "0.8", "weekly"),
        ("/parental-leave-calculator/", "0.8", "weekly"),
        ("/income-tax-calculator/", "0.8", "weekly"),
+       ("/home-loan-calculator/", "0.8", "weekly"),
        ("/guides/", "0.8", "weekly"),
        ("/guides/juhyu-guide.html", "0.8", "monthly"),
        ("/guides/minwon24-night-guide.html", "0.8", "monthly"),

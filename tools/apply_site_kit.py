@@ -65,6 +65,7 @@ CARDS = {
     "vat": ("부가가치세", "부가가치세 계산기", "2026년 2기 예상 납부세액·간이 vs 일반 유불리·손익분기 매입률", "/vat-calculator/"),
     "parental": ("육아휴직·출산", "육아휴직·출산휴가·부모급여 계산기", "6+6 부모육아휴직제·출산전후휴가 90~120일·부모급여·2027 개편", "/parental-leave-calculator/"),
     "incometax": ("종합소득세", "종합소득세 계산기", "2026년 귀속 단순·기준경비율·장부 3방법 비교·3.3%→2.2% 환급·절세", "/income-tax-calculator/"),
+    "homeloan": ("내집마련 대출", "2027 내집마련 대출 계산기", "신생아특례·신혼부부전용·디딤돌·보금자리론·시중은행 한도·금리·스트레스 DSR 3단계", "/home-loan-calculator/"),
     "roi": ("생활도구", "라이프 ROI 계산기", "실질 시급·자취 정산·시간과 돈 비교", "/life-roi/"),
     "refund": ("세금 환급", "월세·3.3% 환급 계산기", "월세 세액공제 17%와 5월 종소세 환급", "/refund-calculator/"),
     "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
@@ -515,14 +516,14 @@ def sitemap_html_paths():
 
 
 def check_main_deals():
-    """클린 모드: 사이트맵 67 URL(과 공개 HTML 전체)의 <a href=.../deals/...> 0건을 검증한다.
+    """클린 모드: 사이트맵 68 URL(과 공개 HTML 전체)의 <a href=.../deals/...> 0건을 검증한다.
 
     --paid: 본문 마커가 모두 풀렸는지, 사이트맵 11쪽에 /deals/ 링크가 되살아났는지 확인한다.
     """
     bad = []
     sm = sitemap_html_paths()
-    if len(sm) != 67:
-        bad.append(f"sitemap URL {len(sm)}개 (67 기대)")
+    if len(sm) != 68:
+        bad.append(f"sitemap URL {len(sm)}개 (68 기대)")
     if CLEAN:
         for u, f in sm:
             if not os.path.exists(os.path.join(ROOT, f)):
@@ -684,7 +685,7 @@ def apply_jeonse_wolse_calculator():
     path = "jeonse-wolse-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["yeartax", "health", "netpay", "vat", "welfarecalc"], medium="jeonse_calc"))
+    html = place_rel(html, rel(["homeloan", "yeartax", "health", "netpay", "vat", "welfarecalc"], medium="jeonse_calc"))
     commit(path, html)
 
 
@@ -727,6 +728,20 @@ def apply_income_tax_calculator():
     html = re.sub(r"<!-- BK-REL:START[^\n]*-->", lambda m: REL_START, html, count=1)
     html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
     html = place_rel(html, rel(["vat", "yeartax", "refund", "netpay"], medium="income_tax_calc"))
+    commit(path, html)
+
+
+def apply_home_loan_calculator():
+    """2027 내집마련 대출·스트레스 DSR 계산기(/home-loan-calculator/): 공통 슬림 네비 + 연관 카드.
+    2026-12-23 신설 — 코랩 완제품. 인계본의 자체 BK-BAR·BK-REL 마커 문구가 표준과 달라 먼저 표준
+    마커로 바꾼 뒤 표준 카드 4장(전세 vs 월세·연말정산·종합소득세·건강보험)으로 다시 깐다.
+    """
+    path = "home-loan-calculator/index.html"
+    html = ensure_css(read(path), path)
+    html = re.sub(r"<!-- BK-BAR:START[^\n]*-->", lambda m: BAR_START, html, count=1)
+    html = re.sub(r"<!-- BK-REL:START[^\n]*-->", lambda m: REL_START, html, count=1)
+    html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
+    html = place_rel(html, rel(["jeonse", "yeartax", "incometax", "health"], medium="home_loan_calc"))
     commit(path, html)
 
 
@@ -964,7 +979,7 @@ def apply_games():
 
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
-    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "health-insurance-calculator/index.html", "jeonse-wolse-calculator/index.html", "vat-calculator/index.html", "parental-leave-calculator/index.html", "income-tax-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "health-insurance-calculator/index.html", "jeonse-wolse-calculator/index.html", "vat-calculator/index.html", "parental-leave-calculator/index.html", "income-tax-calculator/index.html", "home-loan-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
     "guides/minwon24-night-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
@@ -1140,6 +1155,7 @@ def main():
     apply_vat_calculator()
     apply_parental_leave_calculator()
     apply_income_tax_calculator()
+    apply_home_loan_calculator()
     apply_guides()
     apply_docs()
     apply_tools()
