@@ -59,6 +59,12 @@ LASTMOD_BY_PATH = {
     "/osan/": "2026-12-22",
     "/dangjin/": "2026-12-22",
     "/asan/": "2026-12-22",
+    # 2026-12-22 (클린 모드 P3): 시·군 최약 5곳(군포·천안·안양·광명·김포) #local-help(일자리·복지 연락처) 보강
+    "/gunpo/": "2026-12-22",
+    "/cheonan/": "2026-12-22",
+    "/anyang/": "2026-12-22",
+    "/gwangmyeong/": "2026-12-22",
+    "/gimpo/": "2026-12-22",
     # 2026-12-22: /health-insurance-calculator/ 신설 + 허브 카드·연관 카드·본문 상호 링크 동기화
     "/welfare-calculator/": "2026-12-22",
     "/severance-calculator/": "2026-12-22",
