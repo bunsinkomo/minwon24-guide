@@ -31,7 +31,8 @@ LASTMOD_BY_PATH = {
     "/yangju/": "2026-12-19",
     "/minwon24/": "2026-12-21",
     "/about/": "2026-12-22",
-    "/contact/": "2026-12-21",
+    "/contact/": "2026-12-22",
+    # 2026-12-22 13라운드: /contact/ 최종 수정일·정정 안내 문구·중복 링크 정리, /about/ 중복 링크 정리
     "/privacy.html": "2026-12-22",
     "/guides/minwon24-night-guide.html": "2026-12-21",
     "/guides/juhyu-guide.html": "2026-12-21",
