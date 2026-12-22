@@ -752,7 +752,7 @@ footer a{color:var(--brand-d)}
         <div class="rowline sub"><span class="k">기납부 소득세</span><span class="v" id="dPreIncome">0원</span></div>
         <div class="rowline sub"><span class="k">기납부 지방소득세 <small id="nPreLocal"></small></span><span class="v" id="dPreLocal">0원</span></div>
         <div class="rowline sub"><span class="k">기납부세액 합계</span><span class="v" id="dPreTotal">0원</span></div>
-        <div class="rowline sub"><span class="k">예상 환급액 (소득세)</span><span class="v" id="dRefundIncome">0원</span></div>
+        <div class="rowline sub"><span class="k" id="labelRefundIncome">예상 환급액 (소득세)</span><span class="v" id="dRefundIncome">0원</span></div>
         <div class="rowline hi" id="rowRefundTotal"><span class="k" id="labelRefundTotal">예상 환급액 (지방세 포함)</span><span class="v" id="dRefundTotal">0원</span></div>
 
         <h3 class="grp-h"><span class="st">⑧</span>참고 지표</h3>
@@ -1918,8 +1918,9 @@ var KIT_CONFIG = {
     setText('nRentCredit', isB ? 'B안(표준세액공제) 선택 — 월세 세액공제 미적용'
       : (res.rent.base > 0 ? '대상 월세 ' + won(res.rent.base) + ' × ' + ratePct(res.rent.rate) : (gross > 0 ? '대상 아님(0원)' : '총급여 입력 대기')));
     setText('dStdCredit', won(res.credits.std));
-    setText('nStdCredit', isB ? 'B안 적용 — 표준세액공제 130,000원 (특별소득공제·특별세액공제·월세 미적용)'
-      : 'A안 적용 — 특별소득공제+특별세액공제+월세 적용, 표준세액공제 미적용(소득세법 §59의4⑨)');
+    setText('nStdCredit', gross <= 0 ? '총급여를 입력하면 특별소득공제·특별세액공제(A안)와 표준세액공제(B안) 중 유리한 쪽을 적용합니다'
+      : (isB ? 'B안 적용 — 표준세액공제 130,000원 (특별소득공제·특별세액공제·월세 미적용)'
+      : 'A안 적용 — 특별소득공제+특별세액공제+월세 적용, 표준세액공제 미적용(소득세법 §59의4⑨)'));
     setText('dCreditTotal', won(res.creditTotal));
     setText('nCreditTotal', res.tax > 0 ? '산출세액 ' + won(res.tax) + ' 중 ' + won(res.savedByCredit) + ' 절감' : '산출세액 0원');
 
@@ -1940,7 +1941,8 @@ var KIT_CONFIG = {
     }
 
     var rowRI = $('dRefundIncome'), rowRT = $('dRefundTotal');
-    setText('dRefundIncome', signed(res.refundIncome));
+    setText('dRefundIncome', res.refundIncome < 0 ? won(-res.refundIncome) : signed(res.refundIncome));
+    $('labelRefundIncome').textContent = res.refundIncome < 0 ? '추가 납부액 (소득세)' : '예상 환급액 (소득세)';
     rowRI.parentNode.className = 'rowline sub' + (res.refundIncome > 0 ? ' pos' : (res.refundIncome < 0 ? ' neg' : ''));
     setText('dRefundTotal', res.refundTotal < 0 ? won(-res.refundTotal) : signed(res.refundTotal));
     $('labelRefundTotal').textContent = res.refundTotal > 0 ? '예상 환급액 (지방세 포함)'
@@ -2067,10 +2069,10 @@ var KIT_CONFIG = {
       add('카드', '', switchTxt);
     }
     if (c.baseDed < c.baseLimit) {
-      add('카드', '', '신용카드 <b>기본한도 ' + won(c.baseLimit) + '</b> 중 <b>' + won(c.baseLimit - c.baseDed) + '</b> 남았습니다(공제액 기준). 남은 한도를 신용카드(15%)로 채우면 세금이 최대 ' + won(res.limits[0].room) + ' 줄어듭니다' + (m > 0 ? ' — 한계세율 ' + mTxt + '.' : ' — 지금은 산출세액이 0원이라 절세 효과는 없습니다.'));
+      add('카드', '', '신용카드 <b>기본한도 ' + won(c.baseLimit) + '</b> 중 <b>' + won(c.baseLimit - c.baseDed) + '</b> 남았습니다(공제액 기준). ' + (res.limits[0].room <= 0 ? (m > 0 ? '이미 다른 세액공제로 결정세액이 0원에 가까워 지금은 더 줄어들 세금이 없습니다.' : '지금은 산출세액이 0원이라 절세 효과는 없습니다.') : '남은 한도를 신용카드(15%)로 채우면 세금이 최대 ' + won(res.limits[0].room) + ' 줄어듭니다' + (m > 0 ? ' — 한계세율 ' + mTxt + '.' : ' — 지금은 산출세액이 0원이라 절세 효과는 없습니다.')));
     }
     if (c.addDed < c.addLimit) {
-      add('카드', '', '전통시장·대중교통 <b>추가한도 ' + won(c.addLimit) + '</b> 중 <b>' + won(c.addLimit - c.addDed) + '</b> 남았습니다(공제액 기준). 전통시장·대중교통은 사용액의 40%가 공제액으로 쌓여, 남은 한도를 채우면 세금이 최대 ' + won(res.limits[1].room) + ' 줄어듭니다' + (m > 0 ? ' — 한계세율 ' + mTxt + '.' : ' — 지금은 산출세액이 0원이라 절세 효과는 없습니다.'));
+      add('카드', '', '전통시장·대중교통 <b>추가한도 ' + won(c.addLimit) + '</b> 중 <b>' + won(c.addLimit - c.addDed) + '</b> 남았습니다(공제액 기준). ' + (res.limits[1].room <= 0 ? (m > 0 ? '이미 다른 세액공제로 결정세액이 0원에 가까워 지금은 더 줄어들 세금이 없습니다.' : '지금은 산출세액이 0원이라 절세 효과는 없습니다.') : '전통시장·대중교통은 사용액의 40%가 공제액으로 쌓여, 남은 한도를 채우면 세금이 최대 ' + won(res.limits[1].room) + ' 줄어듭니다' + (m > 0 ? ' — 한계세율 ' + mTxt + '.' : ' — 지금은 산출세액이 0원이라 절세 효과는 없습니다.')));
     }
     if (c.baseDed >= c.baseLimit && c.addDed >= c.addLimit && c.baseLimit > 0 && c.addLimit > 0) {
       add('카드', 'ok', '신용카드 기본한도(' + won(c.baseLimit) + ')와 추가한도(' + won(c.addLimit) + ')를 모두 채웠습니다.');
@@ -2082,7 +2084,7 @@ var KIT_CONFIG = {
       add('월세', 'warn', '월세 <b>요건 체크</b>를 켜야 세액공제가 계산됩니다 — 무주택 세대주(요건 맞는 세대원)·전입신고 주소 일치·국민주택규모(85㎡ 이하, 기본공제대상 자녀 3명 이상은 100㎡ 이하) 또는 기준시가 4억원 이하.');
     } else if (r.base > 0 && r.base < r.cap) {
       var rentRoom = Math.min(Math.round((r.cap - r.base) * r.rate), res.roomCap);
-      add('월세', '', '월세 세액공제 한도 1,000만원 중 <b>' + won(r.cap - r.base) + '</b> 여유가 있습니다. 지금 공제율 <b>' + ratePct(r.rate) + '</b>(' + (r.rate === 0.17 ? '총급여 5,500만원 이하' : '총급여 5,500만원 초과') + ')로 한도까지 채우면 최대 <b>' + won(rentRoom) + '</b> 추가 절세입니다.');
+      add('월세', '', '월세 세액공제 한도 1,000만원 중 <b>' + won(r.cap - r.base) + '</b> 여유가 있습니다. 지금 공제율 <b>' + ratePct(r.rate) + '</b>(' + (r.rate === 0.17 ? '총급여 5,500만원 이하' : '총급여 5,500만원 초과') + ')로 ' + (rentRoom > 0 ? '한도까지 채우면 최대 <b>' + won(rentRoom) + '</b> 추가 절세입니다.' : '한도까지 채워도 이미 다른 세액공제로 결정세액이 0원에 가까워 지금은 더 줄어들 세금이 없습니다.'));
       if (r.rate === 0.15) {
         add('월세', '', '총급여가 5,500만원을 넘어 월세 공제율이 17%가 아니라 <b>15%</b>가 적용됐습니다(5,500만원 이하 17%).');
       }
@@ -2094,7 +2096,7 @@ var KIT_CONFIG = {
 
     /* 보장성보험 */
     if (ins.base < ins.cap) {
-      add('보험', '', '보장성보험 한도 100만원 중 <b>' + won(ins.cap - ins.base) + '</b> 남았습니다 — 12% 세액공제로 최대 ' + won(res.limits[4].room) + ' 절세.');
+      add('보험', '', '보장성보험 한도 100만원 중 <b>' + won(ins.cap - ins.base) + '</b> 남았습니다' + (res.limits[4].room > 0 ? ' — 12% 세액공제로 최대 ' + won(res.limits[4].room) + ' 절세.' : ' — 이미 다른 세액공제로 결정세액이 0원에 가까워 지금은 더 줄어들 세금이 없습니다.'));
     }
     if (I.ins > 1000000) {
       add('보험', 'warn', '보장성보험료는 <b>100만원까지만</b> 공제 대상입니다(입력 ' + won(I.ins) + ').');
