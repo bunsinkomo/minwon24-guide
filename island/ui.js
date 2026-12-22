@@ -191,12 +191,12 @@
     box.innerHTML = '';
     box.appendChild(el('p', 'guide-intro', T('guide.intro')));
     (T('guide.sections') || []).forEach((sec) => {
-      const h = el('h3', 'guide-h', sec.h);
+      const h = el('h2', 'guide-h', sec.h);
       const p = el('p', 'guide-p', sec.p);
       box.appendChild(h);
       box.appendChild(p);
     });
-    box.appendChild(el('h3', 'guide-h', T('guide.endingsTitle')));
+    box.appendChild(el('h2', 'guide-h', T('guide.endingsTitle')));
     const list = el('ul', 'guide-ends');
     (T('guide.endings') || []).forEach((e) => {
       const li = el('li', 'guide-end');
@@ -205,11 +205,11 @@
       list.appendChild(li);
     });
     box.appendChild(list);
-    box.appendChild(el('h3', 'guide-h', T('guide.rankTitle')));
+    box.appendChild(el('h2', 'guide-h', T('guide.rankTitle')));
     box.appendChild(el('p', 'guide-p', T('guide.rankBody')));
-    box.appendChild(el('h3', 'guide-h', T('guide.seedTitle')));
+    box.appendChild(el('h2', 'guide-h', T('guide.seedTitle')));
     box.appendChild(el('p', 'guide-p', T('guide.seedBody')));
-    box.appendChild(el('h3', 'guide-h', T('guide.storageTitle')));
+    box.appendChild(el('h2', 'guide-h', T('guide.storageTitle')));
     box.appendChild(el('p', 'guide-p', T('guide.storageBody')));
   }
 
