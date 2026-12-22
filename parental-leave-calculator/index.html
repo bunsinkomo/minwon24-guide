@@ -1595,14 +1595,14 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     else type2 = '일반 육아휴직급여';
 
     var ext18;
-    if (m1 === 0) ext18 = '입력 대기';
+    if (m1 === 0 && m2 === 0) ext18 = '입력 대기';
     else if (single === '예') ext18 = '가능 — 한부모 (최대 18개월)';
     else if (m1 >= C.leave_ext_min && m2 >= C.leave_ext_min) ext18 = '가능 — 부모 모두 각 3개월 이상 사용 (최대 18개월)';
     else ext18 = '불가 — 부모 모두 각 3개월 이상 사용 시 가능 (기본 12개월)';
 
     var leave_check;
     var ext_unmet = (ext18.indexOf('불가') >= 0);
-    if (m1 === 0) leave_check = '입력 대기';
+    if (m1 === 0 && m2 === 0) leave_check = '입력 대기';
     else if (m1 > C.leave_base_months && ext_unmet) leave_check = '⚠ 12개월 초과 — 1년 6개월 요건 미충족';
     else if (m2 > 0 && m2 > C.leave_base_months && ext_unmet) leave_check = '⚠ 부모2 12개월 초과 — 1년 6개월 요건 미충족';
     else leave_check = 'OK — 최대 ' + numstr(Math.max(m1, m2)) + '개월 사용';
