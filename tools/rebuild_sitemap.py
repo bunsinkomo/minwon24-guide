@@ -95,6 +95,8 @@ LASTMOD_BY_PATH = {
     "/vat-calculator/": "2026-12-22",
     # 2026-12-22: /parental-leave-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
     "/parental-leave-calculator/": "2026-12-22",
+    # 2026-12-22: /income-tax-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
+    "/income-tax-calculator/": "2026-12-22",
     # 2026-12-22 AdSense P1-1·P1-3·P2-1·P2-2·P2-3 패치: 접힘 기준표 open·워홀 급여 안내 접힘 해소·사건파일 세계관 보강
     "/ja/korea-wh/pay/": "2026-12-22",
     "/welfare/": "2026-12-22",
@@ -141,6 +143,7 @@ PAGES = (
        ("/jeonse-wolse-calculator/", "0.8", "weekly"),
        ("/vat-calculator/", "0.8", "weekly"),
        ("/parental-leave-calculator/", "0.8", "weekly"),
+       ("/income-tax-calculator/", "0.8", "weekly"),
        ("/guides/", "0.8", "weekly"),
        ("/guides/juhyu-guide.html", "0.8", "monthly"),
        ("/guides/minwon24-night-guide.html", "0.8", "monthly"),
