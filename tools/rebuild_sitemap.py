@@ -69,6 +69,12 @@ LASTMOD_BY_PATH = {
     "/yesan/": "2026-12-22",
     "/paju/": "2026-12-22",
     "/bucheon/": "2026-12-22",
+    # 2026-12-22 (클린 모드 P5): 시·군 잔여 최약 5곳(용인·성남·화성·시흥·하남) #local-help(일자리·복지 연락처) 보강
+    "/yongin/": "2026-12-22",
+    "/seongnam/": "2026-12-22",
+    "/hwaseong/": "2026-12-22",
+    "/siheung/": "2026-12-22",
+    "/hanam/": "2026-12-22",
     # 2026-12-22: /health-insurance-calculator/ 신설 + 허브 카드·연관 카드·본문 상호 링크 동기화
     "/welfare-calculator/": "2026-12-22",
     "/severance-calculator/": "2026-12-22",
