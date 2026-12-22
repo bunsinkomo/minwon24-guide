@@ -42,8 +42,8 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
-.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
-.skip:focus{left:0}
+a.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
+a.skip:focus{left:0}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
 .crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gray);padding:6px 2px 0;flex-wrap:wrap}
 .crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);text-decoration:none;font-weight:700}
@@ -352,6 +352,11 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
 #resDue td:first-child{font-weight:700}
 #resDue .badge{white-space:normal}
 
+/* 카드형 표에서 셀 내용을 span으로 묶은 칸은 한 덩어리로 줄바꿈 */
+@media (max-width:600px){
+  .tbl-cards td>.cellv{min-width:0;max-width:100%;flex:0 1 auto;white-space:normal;overflow-wrap:anywhere}
+}
+
 /* 숫자 입력(날짜 포함) 줄바꿈 방지 */
 .inputbox input[type=date]{text-align:left;font-size:15px;min-width:0}
 @media (max-width:360px){.row3{grid-template-columns:1fr 1fr}}
@@ -406,7 +411,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     <p class="eyebrow">2027-01-01 기준 · 2026-12-23 확인 · 무료 계산</p>
     <h1>2027 부동산 세금<br>취득세 · 양도세 · 증여세</h1>
     <p>집을 <b>살 때(취득세)</b>, <b>팔 때(양도소득세)</b>, <b>물려줄 때(증여세)</b> — 세 가지 세금을 한 화면에서 계산합니다. 취득세 <b>6억 이하 1% · 6~9억 계단 · 9억 초과 3%</b>와 다주택 중과(8%·12%), 생애최초 감면(200만·소형 300만)과 출산·양육 감면(500만), 양도세 <b>1세대 1주택 비과세·고가주택 안분·장기보유특별공제(최대 80%)</b>, <b>2027 다주택 중과 한시 완화(+5/+10%p)</b>와 <b>장기거주 기본공제 2,500만 원</b>, 증여세 <b>10년 합산 공제·혼인·출산 1억·세대생략 할증</b>까지 모두 반영했습니다.</p>
-    <p class="hero-note"><b>기준 안내.</b> 2026-12-23 확인 시점의 법령 원문(국가법령정보센터 조문·개정문, 국회 의안정보, 기획재정부·행정안전부·국세청 자료)과 언론 보도를 대조했습니다. 국세(소득세법 법률 제22151호 등)는 <b>2026-12-22 공포·2027-01-01 시행 확정</b>입니다. <b>지방세 4법 개정안(의안 2224180·2224184)</b>은 12-22 본회의 상정 후 표결이 밀려 <b>미통과·미공포(확인 필요)</b>라, 입력에서 ‘반영(가정)’을 고르지 않으면 현행 기준으로 계산합니다. 2027년 공시가격·조정대상지역, 양도세 완화 대상 시행령도 미정(확인 필요)입니다. 계산 결과는 참고용이며 세무 자문이 아닙니다.</p>
+    <p class="hero-note"><b>기준 안내.</b> 2026-12-23 확인 시점의 법령 원문(국가법령정보센터 조문·개정문, 국회 의안정보, 기획재정부·행정안전부·국세청 자료)과 언론 보도를 대조했습니다. 국세(소득세법 법률 제22151호 등)는 <b>2026-12-22 공포·2027-01-01 시행 확정</b>입니다. <b>지방세 4법 개정안(의안 2224180·2224184)</b>은 12-22 본회의 상정 후 표결이 밀려 <b>미통과·미공포(확인 필요)</b>라, 입력에서 ‘반영(가정 · 확인 필요)’을 고르지 않으면 현행 기준으로 계산합니다. 2027년 공시가격·조정대상지역, 양도세 완화 대상 시행령도 미정(확인 필요)입니다. 계산 결과는 참고용이며 세무 자문이 아닙니다.</p>
     <div class="chips">
       <span>취득세 6억↓ 1% · 6~9억 계단 · 9억↑ 3%</span>
       <span>다주택 중과 8% · 12% (상시)</span>
@@ -639,7 +644,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
             </select></div>
           </div>
         </div>
-        <p class="hint">생애최초 한도 300만 원은 <b>전용 60㎡ 이하 + 3억(수도권 6억) 이하 비아파트 공동주택·도시형·다가구</b> 또는 <b>인구감소지역</b> 주택입니다. 아파트는 60㎡ 이하라도 인구감소지역만 300만 원입니다. 40세 미만 300만 원·주거용 오피스텔 포함은 계류 중인 개정안(의안 2224184)을 ‘반영(가정)’으로 고를 때만 적용됩니다.</p>
+        <p class="hint">생애최초 한도 300만 원은 <b>전용 60㎡ 이하 + 3억(수도권 6억) 이하 비아파트 공동주택·도시형·다가구</b> 또는 <b>인구감소지역</b> 주택입니다. 아파트는 60㎡ 이하라도 인구감소지역만 300만 원입니다. 40세 미만 300만 원·주거용 오피스텔 포함은 계류 중인 개정안(의안 2224184)을 ‘반영(가정 · 확인 필요)’으로 고를 때만 적용됩니다.</p>
       </div>
 
       <div class="field">
@@ -1265,7 +1270,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       </div>
     </div>
 
-    <p class="note"><b>기준 안내.</b> 이 계산기는 2026-12-23 확인 시점의 법령 원문(지방세법·지방세특례제한법·농어촌특별세법·소득세법·상속세 및 증여세법·조세특례제한법, 2026-12-22 공포 국세 개정 포함)과 국회 의안정보·기획재정부·행정안전부·국세청 자료를 기준으로 합니다. <b>지방세 4법 개정안</b>(의안 2224180·2224184)은 계류 중(확인 필요)이라 기본값은 현행이고 ‘반영(가정)’ 선택 시에만 적용합니다. <b>2027년 공시가격·조정대상지역, 양도세 완화 대상 시행령</b>은 미정(확인 필요)입니다. 계산 결과는 참고용 추정이며 세무·법률 자문이 아닙니다. 실제 세액은 관할 지자체·세무서 신고와 세무사 확인으로 확정됩니다.</p>
+    <p class="note"><b>기준 안내.</b> 이 계산기는 2026-12-23 확인 시점의 법령 원문(지방세법·지방세특례제한법·농어촌특별세법·소득세법·상속세 및 증여세법·조세특례제한법, 2026-12-22 공포 국세 개정 포함)과 국회 의안정보·기획재정부·행정안전부·국세청 자료를 기준으로 합니다. <b>지방세 4법 개정안</b>(의안 2224180·2224184)은 계류 중(확인 필요)이라 기본값은 현행이고 ‘반영(가정 · 확인 필요)’ 선택 시에만 적용합니다. <b>2027년 공시가격·조정대상지역, 양도세 완화 대상 시행령</b>은 미정(확인 필요)입니다. 계산 결과는 참고용 추정이며 세무·법률 자문이 아닙니다. 실제 세액은 관할 지자체·세무서 신고와 세무사 확인으로 확정됩니다.</p>
   </section>
 
   <!-- 이 계산기가 하는 것 / 못 하는 것 -->
@@ -1286,7 +1291,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
               <tr><td data-label="항목">양도소득세 — 다주택 중과(2026 +20/+30%p · 2026 양도→2027 신고 +5/+10%p · 2027 +5/+10%p · 2028 +10/+15%p · 2029 원복), 장기거주 1세대 1주택 기본공제 2,500만원, 고령자 지방이주 감면(2027 50%/25%), 지방소득세(10% · 중과 2%/3% 또는 개정안 0.5%/1%)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">완화 대상 시행령 미제정 — 보유 2년 이상 가정. 2028·2029는 시점 비교표에만 반영(본 계산은 2026~2027)</td></tr>
               <tr><td data-label="항목">증여세 — 10년 합산(같은 증여자 · 직계존속은 배우자 포함 · 1천만 이상), 공제(배우자 6억 · 직계존속 5천/미성년 2천 · 직계비속 5천 · 기타 1천), 혼인·출산 1억, 세율 10~50%, 세대생략 할증 30%/40%, 신고세액공제 3%, 50만원 미만 비과세</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">증여세에는 지방소득세 없음 · 부동산 증여 취득세는 참고값</td></tr>
               <tr><td data-label="항목">절세 시나리오 — 양도 시점별(2026~2029) · 취득세 감면 비교 · 증여 1·2·3회 분할, 신고기한 D-day 10종</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">증여 분할은 회차마다 공제 리셋 가정(참고용)</td></tr>
-              <tr><td data-label="항목">지방세 4법 개정안(의안 2224180·2224184) — 생애최초 확대(오피스텔·40세 미만 300만)·지방소득세 중과 완화</td><td data-label="반영"><span class="badge warn">가정 선택</span></td><td data-label="비고">미통과·미공포(확인 필요) — ‘반영(가정)’을 고를 때만 적용</td></tr>
+              <tr><td data-label="항목">지방세 4법 개정안(의안 2224180·2224184) — 생애최초 확대(오피스텔·40세 미만 300만)·지방소득세 중과 완화</td><td data-label="반영"><span class="badge warn">가정 선택</span></td><td data-label="비고">미통과·미공포(확인 필요) — ‘반영(가정 · 확인 필요)’을 고를 때만 적용</td></tr>
               <tr><td data-label="항목">2028년~ 장기거주 소득공제 개편(거주 12~60%·16~80%, 한도 20억/10억)</td><td data-label="반영"><span class="badge warn">안내만</span></td><td data-label="비고">기준표에 요약 — 계산은 2026~2027년 양도만</td></tr>
               <tr><td data-label="항목">가산세(무신고 20%·부정 40%·과소 10%·납부지연), 공동명의 지분별 계산, 부담부증여 양도세, 상속세, 재산세·종합부동산세, 2027년 공시가격·조정대상지역 변경</td><td data-label="반영"><span class="badge skip">범위 밖</span></td><td data-label="비고">참고용 추정 — 관할 지자체·세무서 신고로 확정</td></tr>
             </tbody>
@@ -1351,16 +1356,16 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
             <caption>2027-01-01 전후 부동산 세금 변경·예고 정리 (2026-12-23 기준)</caption>
             <thead><tr><th>항목</th><th>시점</th><th>내용</th><th>상태</th></tr></thead>
             <tbody>
-              <tr><td data-label="항목">장기거주 1세대 1주택 기본공제</td><td data-label="시점">2027-01-01 양도분~</td><td data-label="내용">연 250만 → <b>2,500만원</b> (거주 10년 이상 · 양도가액 30억 이하 · 특수관계인 제외)</td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
-              <tr><td data-label="항목">다주택 양도세 중과 한시 완화</td><td data-label="시점">2027 · 2028 양도분</td><td data-label="내용">2027 <b>+5/+10%p</b> · 2028 <b>+10/+15%p</b> · 2029 원복(+20/+30%p) — 장특공제 배제 유지</td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
-              <tr><td data-label="항목">2026년 양도분 특례</td><td data-label="시점">2027-01-01 이후 신고</td><td data-label="내용">2026-05-10~12-31 양도 후 2027년 신고 → +5/+10%p (2026 예정신고분은 확정신고로 정산)</td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
-              <tr><td data-label="항목">장기보유특별공제 → 장기거주 소득공제</td><td data-label="시점">2028-01-01 양도분~</td><td data-label="내용">2028: 거주 12~60% + 보유 6~20% / 2029~: 거주 16~80% — 한도 2028년 20억 · 2029년~ 10억 원. <b>2027년은 현행 유지</b></td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
-              <tr><td data-label="항목">고령자 지방이주 양도세 감면</td><td data-label="시점">2027~2028 양도</td><td data-label="내용">60세 이상 1세대 1주택 수도권→비수도권 50%(5억)/30%(3억), 60세 미만 비수도권 취득·이주 25%(2억)/15%(1억)</td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
-              <tr><td data-label="항목">취득세 · 증여세</td><td data-label="시점">2027-01-01</td><td data-label="내용">세율·공제 변경 없음 — 직계존속 5,000만 · 혼인·출산 1억 유지</td><td data-label="상태"><span class="badge ok">변경 없음</span></td></tr>
-              <tr><td data-label="항목">지방세 4법 개정안 (2224180·2224184)</td><td data-label="시점">12-22 본회의 상정 · 계류</td><td data-label="내용">생애최초 확대(오피스텔·40세 미만 300만) · 지방소득세 중과 완화(2027 0.5%/1%) · 준공 후 미분양 감면 2027 연장</td><td data-label="상태"><span class="badge warn">계류 (확인 필요)</span></td></tr>
-              <tr><td data-label="항목">지방세법 시행령 개정안</td><td data-label="시점">2026-11-05 입법예고 · 미공포</td><td data-label="내용">비수도권 준공 후 미분양·인구감소지역 임대주택 2027 연장, 고급주택 기준 완화(공시가격 9억→12억)</td><td data-label="상태"><span class="badge warn">미공포 (확인 필요)</span></td></tr>
-              <tr><td data-label="항목">양도세 완화 대상 시행령</td><td data-label="시점">미제정</td><td data-label="내용">'보유기간 등을 고려해 대통령령으로 정하는 주택' — 보유 2년 이상 유력(가정)</td><td data-label="상태"><span class="badge warn">미제정 (확인 필요)</span></td></tr>
-              <tr><td data-label="항목">2027년 공시가격 · 조정대상지역</td><td data-label="시점">2027-01-22 · 04-30 · 반기 재검토</td><td data-label="내용">표준단독·공동주택 공시가격 미공시, 조정대상지역 40곳 유지(2026-12-18)</td><td data-label="상태"><span class="badge warn">미정 (확인 필요)</span></td></tr>
+              <tr><td data-label="항목">장기거주 1세대 1주택 기본공제</td><td data-label="시점">2027-01-01 양도분~</td><td data-label="내용"><span class="cellv">연 250만 → <b>2,500만원</b> (거주 10년 이상 · 양도가액 30억 이하 · 특수관계인 제외)</span></td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
+              <tr><td data-label="항목">다주택 양도세 중과 한시 완화</td><td data-label="시점">2027 · 2028 양도분</td><td data-label="내용"><span class="cellv">2027 <b>+5/+10%p</b> · 2028 <b>+10/+15%p</b> · 2029 원복(+20/+30%p) — 장특공제 배제 유지</span></td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
+              <tr><td data-label="항목">2026년 양도분 특례</td><td data-label="시점">2027-01-01 이후 신고</td><td data-label="내용"><span class="cellv">2026-05-10~12-31 양도 후 2027년 신고 → +5/+10%p (2026 예정신고분은 확정신고로 정산)</span></td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
+              <tr><td data-label="항목">장기보유특별공제 → 장기거주 소득공제</td><td data-label="시점">2028-01-01 양도분~</td><td data-label="내용"><span class="cellv">2028: 거주 12~60% + 보유 6~20% / 2029~: 거주 16~80% — 한도 2028년 20억 · 2029년~ 10억 원. <b>2027년은 현행 유지</b></span></td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
+              <tr><td data-label="항목">고령자 지방이주 양도세 감면</td><td data-label="시점">2027~2028 양도</td><td data-label="내용"><span class="cellv">60세 이상 1세대 1주택 수도권→비수도권 50%(5억)/30%(3억), 60세 미만 비수도권 취득·이주 25%(2억)/15%(1억)</span></td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
+              <tr><td data-label="항목">취득세 · 증여세</td><td data-label="시점">2027-01-01</td><td data-label="내용"><span class="cellv">세율·공제 변경 없음 — 직계존속 5,000만 · 혼인·출산 1억 유지</span></td><td data-label="상태"><span class="badge ok">변경 없음</span></td></tr>
+              <tr><td data-label="항목">지방세 4법 개정안 (2224180·2224184)</td><td data-label="시점">12-22 본회의 상정 · 계류</td><td data-label="내용"><span class="cellv">생애최초 확대(오피스텔·40세 미만 300만) · 지방소득세 중과 완화(2027 0.5%/1%) · 준공 후 미분양 감면 2027 연장</span></td><td data-label="상태"><span class="badge warn">계류 (확인 필요)</span></td></tr>
+              <tr><td data-label="항목">지방세법 시행령 개정안</td><td data-label="시점">2026-11-05 입법예고 · 미공포</td><td data-label="내용"><span class="cellv">비수도권 준공 후 미분양·인구감소지역 임대주택 2027 연장, 고급주택 기준 완화(공시가격 9억→12억)</span></td><td data-label="상태"><span class="badge warn">미공포 (확인 필요)</span></td></tr>
+              <tr><td data-label="항목">양도세 완화 대상 시행령</td><td data-label="시점">미제정</td><td data-label="내용"><span class="cellv">'보유기간 등을 고려해 대통령령으로 정하는 주택' — 보유 2년 이상 유력(가정)</span></td><td data-label="상태"><span class="badge warn">미제정 (확인 필요)</span></td></tr>
+              <tr><td data-label="항목">2027년 공시가격 · 조정대상지역</td><td data-label="시점">2027-01-22 · 04-30 · 반기 재검토</td><td data-label="내용"><span class="cellv">표준단독·공동주택 공시가격 미공시, 조정대상지역 40곳 유지(2026-12-18)</span></td><td data-label="상태"><span class="badge warn">미정 (확인 필요)</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -1601,7 +1606,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     <p class="sub">2027 부동산 취득세 · 양도소득세 · 증여세에서 가장 많이 나오는 질문만 모았습니다.</p>
     <details>
       <summary>2027년 1월 1일부터 부동산 세금에서 무엇이 바뀌나요?</summary>
-      <div class="a">국세는 2026-12-22 공포·2027-01-01 시행으로 확정됐습니다. ① 양도소득세: 1세대 1주택으로 보유기간 중 거주 10년 이상·양도가액 30억 원 이하(특수관계인 양도 제외)이면 양도소득 기본공제가 연 250만 원에서 연 2,500만 원으로 오릅니다. ② 다주택 양도세 중과: 2026-05-09 유예 종료로 재적용된 +20%p(2주택)/+30%p(3주택 이상)가 2027년에는 +5%p/+10%p, 2028년에는 +10%p/+15%p로 한시 완화되고 2029년에 원복됩니다(장기보유특별공제 배제는 그대로). ③ 장기보유특별공제는 2027년 양도분까지 현행 유지이고, 거주 중심의 &#x27;장기거주 소득공제&#x27; 개편은 2028년 양도분부터 적용됩니다(공제한도 2028년 20억·2029년~ 10억 원). ④ 취득세·증여세 세율과 공제(직계존속 5,000만 원, 혼인·출산 1억 원)는 변경이 없습니다. ⑤ 지방세 4법 개정안(생애최초 취득세 감면 확대·지방소득세 중과 완화)은 12-22 본회의 상정 후 계류 중이라 이 계산기에서는 &#x27;현행&#x27;이 기본값이고, 입력에서 &#x27;반영(가정)&#x27;을 골라 가정 계산할 수 있습니다.</div>
+      <div class="a">국세는 2026-12-22 공포·2027-01-01 시행으로 확정됐습니다. ① 양도소득세: 1세대 1주택으로 보유기간 중 거주 10년 이상·양도가액 30억 원 이하(특수관계인 양도 제외)이면 양도소득 기본공제가 연 250만 원에서 연 2,500만 원으로 오릅니다. ② 다주택 양도세 중과: 2026-05-09 유예 종료로 재적용된 +20%p(2주택)/+30%p(3주택 이상)가 2027년에는 +5%p/+10%p, 2028년에는 +10%p/+15%p로 한시 완화되고 2029년에 원복됩니다(장기보유특별공제 배제는 그대로). ③ 장기보유특별공제는 2027년 양도분까지 현행 유지이고, 거주 중심의 &#x27;장기거주 소득공제&#x27; 개편은 2028년 양도분부터 적용됩니다(공제한도 2028년 20억·2029년~ 10억 원). ④ 취득세·증여세 세율과 공제(직계존속 5,000만 원, 혼인·출산 1억 원)는 변경이 없습니다. ⑤ 지방세 4법 개정안(생애최초 취득세 감면 확대·지방소득세 중과 완화)은 12-22 본회의 상정 후 계류 중이라 이 계산기에서는 &#x27;현행&#x27;이 기본값이고, 입력에서 &#x27;반영(가정 · 확인 필요)&#x27;을 골라 가정 계산할 수 있습니다.</div>
     </details>
     <details>
       <summary>취득세 6억~9억 계단세율은 어떻게 계산하나요?</summary>
@@ -1637,7 +1642,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     </details>
     <details>
       <summary>지방세 4법 개정안(생애최초 확대·지방소득세 완화)은 지금 계산에 반영되나요?</summary>
-      <div class="a">아니요. 지방세법·지방세특례제한법 등 지방세 4법 개정안(의안 2224180·2224184)은 2026-12-22 본회의에 상정됐지만 표결이 밀려 2026-12-23 05시 현재 미통과·미공포 상태입니다(다음 본회의 12-29 예고). 그래서 이 계산기는 현행을 기본값으로 계산하고, 취득세 &#x27;지방세 개정안(의안 2224184)&#x27;과 양도세 &#x27;지방세법 개정안(의안 2224180)&#x27; 선택에서 &#x27;반영(가정)&#x27;을 고르면 주거용 오피스텔 생애최초 포함·40세 미만 300만 원, 2027년 지방소득세 중과 +0.5%p/+1%p를 가정으로 계산합니다. 실제 공포 여부와 시행일이 바뀌면 기본값을 갱신해야 합니다.</div>
+      <div class="a">아니요. 지방세법·지방세특례제한법 등 지방세 4법 개정안(의안 2224180·2224184)은 2026-12-22 본회의에 상정됐지만 표결이 밀려 2026-12-23 05시 현재 미통과·미공포 상태입니다(다음 본회의 12-29 예고). 그래서 이 계산기는 현행을 기본값으로 계산하고, 취득세 &#x27;지방세 개정안(의안 2224184)&#x27;과 양도세 &#x27;지방세법 개정안(의안 2224180)&#x27; 선택에서 &#x27;반영(가정 · 확인 필요)&#x27;을 고르면 주거용 오피스텔 생애최초 포함·40세 미만 300만 원, 2027년 지방소득세 중과 +0.5%p/+1%p를 가정으로 계산합니다. 실제 공포 여부와 시행일이 바뀌면 기본값을 갱신해야 합니다.</div>
     </details>
   </section>
 
@@ -1781,7 +1786,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           "name": "2027년 1월 1일부터 부동산 세금에서 무엇이 바뀌나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "국세는 2026-12-22 공포·2027-01-01 시행으로 확정됐습니다. ① 양도소득세: 1세대 1주택으로 보유기간 중 거주 10년 이상·양도가액 30억 원 이하(특수관계인 양도 제외)이면 양도소득 기본공제가 연 250만 원에서 연 2,500만 원으로 오릅니다. ② 다주택 양도세 중과: 2026-05-09 유예 종료로 재적용된 +20%p(2주택)/+30%p(3주택 이상)가 2027년에는 +5%p/+10%p, 2028년에는 +10%p/+15%p로 한시 완화되고 2029년에 원복됩니다(장기보유특별공제 배제는 그대로). ③ 장기보유특별공제는 2027년 양도분까지 현행 유지이고, 거주 중심의 '장기거주 소득공제' 개편은 2028년 양도분부터 적용됩니다(공제한도 2028년 20억·2029년~ 10억 원). ④ 취득세·증여세 세율과 공제(직계존속 5,000만 원, 혼인·출산 1억 원)는 변경이 없습니다. ⑤ 지방세 4법 개정안(생애최초 취득세 감면 확대·지방소득세 중과 완화)은 12-22 본회의 상정 후 계류 중이라 이 계산기에서는 '현행'이 기본값이고, 입력에서 '반영(가정)'을 골라 가정 계산할 수 있습니다."
+            "text": "국세는 2026-12-22 공포·2027-01-01 시행으로 확정됐습니다. ① 양도소득세: 1세대 1주택으로 보유기간 중 거주 10년 이상·양도가액 30억 원 이하(특수관계인 양도 제외)이면 양도소득 기본공제가 연 250만 원에서 연 2,500만 원으로 오릅니다. ② 다주택 양도세 중과: 2026-05-09 유예 종료로 재적용된 +20%p(2주택)/+30%p(3주택 이상)가 2027년에는 +5%p/+10%p, 2028년에는 +10%p/+15%p로 한시 완화되고 2029년에 원복됩니다(장기보유특별공제 배제는 그대로). ③ 장기보유특별공제는 2027년 양도분까지 현행 유지이고, 거주 중심의 '장기거주 소득공제' 개편은 2028년 양도분부터 적용됩니다(공제한도 2028년 20억·2029년~ 10억 원). ④ 취득세·증여세 세율과 공제(직계존속 5,000만 원, 혼인·출산 1억 원)는 변경이 없습니다. ⑤ 지방세 4법 개정안(생애최초 취득세 감면 확대·지방소득세 중과 완화)은 12-22 본회의 상정 후 계류 중이라 이 계산기에서는 '현행'이 기본값이고, 입력에서 '반영(가정 · 확인 필요)'을 골라 가정 계산할 수 있습니다."
           }
         },
         {
@@ -1853,7 +1858,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           "name": "지방세 4법 개정안(생애최초 확대·지방소득세 완화)은 지금 계산에 반영되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. 지방세법·지방세특례제한법 등 지방세 4법 개정안(의안 2224180·2224184)은 2026-12-22 본회의에 상정됐지만 표결이 밀려 2026-12-23 05시 현재 미통과·미공포 상태입니다(다음 본회의 12-29 예고). 그래서 이 계산기는 현행을 기본값으로 계산하고, 취득세 '지방세 개정안(의안 2224184)'과 양도세 '지방세법 개정안(의안 2224180)' 선택에서 '반영(가정)'을 고르면 주거용 오피스텔 생애최초 포함·40세 미만 300만 원, 2027년 지방소득세 중과 +0.5%p/+1%p를 가정으로 계산합니다. 실제 공포 여부와 시행일이 바뀌면 기본값을 갱신해야 합니다."
+            "text": "아니요. 지방세법·지방세특례제한법 등 지방세 4법 개정안(의안 2224180·2224184)은 2026-12-22 본회의에 상정됐지만 표결이 밀려 2026-12-23 05시 현재 미통과·미공포 상태입니다(다음 본회의 12-29 예고). 그래서 이 계산기는 현행을 기본값으로 계산하고, 취득세 '지방세 개정안(의안 2224184)'과 양도세 '지방세법 개정안(의안 2224180)' 선택에서 '반영(가정 · 확인 필요)'을 고르면 주거용 오피스텔 생애최초 포함·40세 미만 300만 원, 2027년 지방소득세 중과 +0.5%p/+1%p를 가정으로 계산합니다. 실제 공포 여부와 시행일이 바뀌면 기본값을 갱신해야 합니다."
           }
         }
       ]
@@ -1887,14 +1892,14 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
    2027 부동산 취득세 · 양도소득세 · 증여세 계산 엔진
-   — 엑셀 키트 독립 계산 모델의 1:1 이식.
+   — 엑셀 키트 독립 Python 모델의 1:1 이식.
    입력 P (키트 01 시트와 동일 키 + due_* 날짜) → 출력 O {"시트:셀": 값}
    (키트 CORE 259셀 포함 모델 출력 269키 + meta:* 표시용).
    ═══════════════════════════════════════════════════════════════════════════ */
 (function (root) {
   'use strict';
 
-  // 선택지 문자열 (키트 기준표와 동일)
+  // 선택지 문자열 (키트 스펙과 동일)
   var C_유상 = '유상취득(매매·분양)', C_무상 = '무상취득(증여)', C_상속 = '상속', C_원시 = '원시취득(신축)';
   var K_주택 = '주택', K_외 = '주택 외(토지·상가 등)';
   var M_수도 = '수도권', M_읍면 = '비수도권 읍·면';
@@ -1910,7 +1915,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
   var G_배우자 = '배우자', G_존속 = '직계존속(부모·조부모)', G_비속 = '직계비속', G_친족 = '기타친족(4촌 혈족·3촌 인척)', G_타인 = '기타(타인)';
   var GM_혼인 = '혼인(혼인신고일 전후 2년)', GM_출산 = '출산·입양(출생·입양일부터 2년)', GM_없음 = '없음';
 
-  // 기준표 상수 (키트 기준표)
+  // 기준표 상수 (키트 스펙)
   var CAP_RATES = [0.06, 0.15, 0.24, 0.35, 0.38, 0.40, 0.42, 0.45];
   var CAP_THRESH = [0, 14000000, 50000000, 88000000, 150000000, 300000000, 500000000, 1000000000];
   var CAP_DED = [0, 1260000, 5760000, 15440000, 19940000, 25940000, 35940000, 65940000];
@@ -1926,7 +1931,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
   ];
   var SERIAL0 = Math.floor(Date.UTC(1899, 11, 30) / 86400000);
 
-  // 셀 주소 (키트 기준표)
+  // 셀 주소 (키트 스펙)
   var AQ = {
     k_rate: 'B7', k_tax: 'D7', k_edu: 'F7', k_farm: 'H7', k_total: 'D9',
     v_cause: 'D12', v_kind: 'D13', v_value: 'D14', v_area: 'D15', v_limit: 'D16', v_metro: 'D17',
@@ -2638,6 +2643,19 @@ var KIT_CONFIG = {
 
   function digitsOf(s) { return String(s || '').replace(/[^0-9]/g, ''); }
 
+  // 숫자 필드 정화 — 음수 부호·문자를 지우고 0 이상만 남김(소수 입력은 점 하나까지 허용)
+  function sanitizeNumInput(el, allowDecimals) {
+    var raw = String(el.value == null ? '' : el.value);
+    var cleaned = raw.replace(allowDecimals ? /[^0-9.]/g : /[^0-9]/g, '');
+    if (allowDecimals) {
+      var dot = cleaned.indexOf('.');
+      if (dot >= 0) cleaned = cleaned.slice(0, dot + 1) + cleaned.slice(dot + 1).replace(/\./g, '');
+    }
+    if (cleaned !== raw) el.value = cleaned;
+  }
+
+  var NUM_DEC = { acq_area: true, cap_hold: true, cap_reside: true };
+
   function formatMoneyInput(el) {
     var raw = digitsOf(el.value);
     if (raw === '') { el.value = ''; return; }
@@ -2813,7 +2831,13 @@ var KIT_CONFIG = {
       var el = $(id); if (!el) return;
       el.addEventListener('input', function () { formatMoneyInput(el); recalc(); });
     });
-    NUM_IDS.concat(DATE_IDS).forEach(function (id) {
+    NUM_IDS.forEach(function (id) {
+      var el = $(id); if (!el) return;
+      var clean = function () { sanitizeNumInput(el, !!NUM_DEC[id]); recalc(); };
+      el.addEventListener('input', clean);
+      el.addEventListener('change', clean);
+    });
+    DATE_IDS.forEach(function (id) {
       var el = $(id); if (!el) return;
       el.addEventListener('input', function () { recalc(); });
       el.addEventListener('change', function () { recalc(); });

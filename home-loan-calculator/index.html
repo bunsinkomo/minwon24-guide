@@ -42,8 +42,8 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
-.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
-.skip:focus{left:0}
+a.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
+a.skip:focus{left:0}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
 .crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gray);padding:6px 2px 0;flex-wrap:wrap}
 .crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);text-decoration:none;font-weight:700}
@@ -347,6 +347,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
 .res-cta-p{font-size:12.5px;font-weight:800;color:var(--brand-d);white-space:nowrap}
 .res-cta.is-pending .res-cta-p{color:var(--gray)}
 .res-cta:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.row-note[hidden]{display:none}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
@@ -409,7 +410,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
             <div class="inputbox"><input id="income_self" type="text" inputmode="numeric" value="48,000,000" autocomplete="off"><span class="unit">원</span></div>
           </div>
         </div>
-        <p class="hint">신생아 특례 맞벌이는 <b>합산 2억 이하 + 부부 각 1인 1.3억 이하</b>입니다. 디딤돌 신혼 1인 특례는 신청인 6,000만, 보금자리론 신혼 1인 특례는 채무자 7,000만 이하일 때 적용됩니다. DTI·DSR은 신청인 소득(본인 소득)을 우선 사용합니다.</p>
+        <p class="hint">신생아 특례 맞벌이는 <b>합산 2억 이하 + 부부 각 1인 1.3억 이하</b>입니다. 디딤돌 신혼 1인 특례는 신청인 6,000만, 보금자리론 신혼 1인 특례는 채무자 7,000만 이하일 때 적용됩니다. DSR은 신청인 소득, DTI는 부부합산(1인 특례는 1인)을 사용합니다.</p>
       </div>
 
       <div class="field">
@@ -612,7 +613,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
             </select></div>
           </div>
         </div>
-        <p class="hint">전용면적은 <b>85㎡ 이하</b>(수도권 외 읍·면 100㎡ 이하)가 국민주택규모입니다. 85㎡를 넘으면 농어촌특별세 0.2%가 붙고, 보금자리론 LTV는 아파트 70% · 기타주택 65%로 달라집니다.</p>
+        <p class="hint">전용면적은 <b>85㎡ 이하</b>(수도권 외 읍·면 100㎡ 이하)가 국민주택규모입니다. 국민주택규모를 넘으면(수도권·도시지역 85㎡ 초과, 수도권 외 읍·면 100㎡ 초과) 농어촌특별세 0.2%가 붙고, 보금자리론 LTV는 아파트 70% · 기타주택 65%로 달라집니다.</p>
       </div>
 
       <div class="field">
@@ -874,7 +875,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="rowline hi"><span class="k">적용 대출한도 (최솟값 · 자격 충족 시)</span><span class="v" id="detLimit">—</span></div>
       </div>
       <p class="row-note" id="detLimitNote">—</p>
-      <p class="row-note" id="detLimitRule">시중은행 주담대 LTV 근거 — 규제지역 무주택(처분조건부 1주택 포함) 40%(2025-10-15 대책, 서민·실수요자 60% 별도) · 수도권 비규제·지방 무주택 70% · 생애최초는 수도권·규제지역 70%(2025-06-27 대책, 6.28 시행·전입 6개월)이고 수도권 밖 비규제는 80%입니다. 수도권·규제지역 주택구입목적 주담대(생애최초 포함) 금액상한은 시가 15억 이하 6억 / 15억 초과~25억 이하 4억 / 25억 초과 2억 원(10·15 대책, 10.16 시행, 대출 신청일 기준 시가)이며 지방(수도권·규제지역 외)은 금액상한이 없습니다.</p>
+      <p class="row-note" id="detLimitRule" hidden>시중은행 주담대 LTV 근거 — 규제지역 무주택(처분조건부 1주택 포함) 40%(2025-10-15 대책, 서민·실수요자 60% 별도) · 수도권 비규제·지방 무주택 70% · 생애최초는 수도권·규제지역 70%(2025-06-27 대책, 6.28 시행·전입 6개월)이고 수도권 밖 비규제는 80%입니다. 수도권·규제지역 주택구입목적 주담대(생애최초 포함) 금액상한은 시가 15억 이하 6억 / 15억 초과~25억 이하 4억 / 25억 초과 2억 원(10·15 대책, 10.16 시행, 대출 신청일 기준 시가)이며 지방(수도권·규제지역 외)은 금액상한이 없습니다.</p>
 
       <h3 class="sub-h">금리 산출 <span class="opt">표 금리 ± 지방 −0.2%p ± 금리방식 가산 − 우대(상한·하한)</span></h3>
       <div class="rows">
@@ -1020,7 +1021,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="rowline sub"><span class="k">취득세 감면 합계 (둘 중 큰 감면 — 중복 불가)</span><span class="v" id="cGrant">—</span></div>
         <div class="rowline hi"><span class="k">취득세 (감면 후)</span><span class="v" id="cAcqAfter">—</span></div>
         <div class="rowline sub"><span class="k">지방교육세 (취득세의 10%)</span><span class="v" id="cEduTax">—</span></div>
-        <div class="rowline sub"><span class="k">농어촌특별세 (85㎡ 초과 0.2%)</span><span class="v" id="cFarmTax">—</span></div>
+        <div class="rowline sub"><span class="k">농어촌특별세 (국민주택규모 초과 0.2% · 85㎡ / 수도권 외 읍·면 100㎡)</span><span class="v" id="cFarmTax">—</span></div>
         <div class="rowline sub"><span class="k">취득 관련 세금 합계</span><span class="v" id="cTaxTotal">—</span></div>
       </div>
 
@@ -1074,8 +1075,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
               <tr><td data-label="항목">신혼부부전용 구입자금(생애최초 신혼 별도표) — 소득 8,500만(1인 6천 특례), 한도 3.2억(경과 4억), 금리 2.55~3.85%, LTV 80%(수도권·규제 70%)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">1인 특례 선택 시 만기별 최고금리 +0.3%p, DTI는 1인 소득</td></tr>
               <tr><td data-label="항목">내집마련 디딤돌 — 소득 6천/7천/8.5천, 한도 2/2.4/3.2억(경과 2.5/3/4억), 금리 2.85~4.15%(4천~7천 30년 3.80%), 우대 상한 0.5%·다자녀 0.7%, 하한 1.5%</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">기본 우대 택 1 + 추가 우대(청약·전자계약·30% 이하·중도상환)</td></tr>
               <tr><td data-label="항목">아낌e 보금자리론 — 소득 7천/8.5천/9천/1억(신혼 1인 7천 특례), 한도 3.6/4/4.2억, 금리 5.00~5.30%, 규제지역 +0.2%p·LTV/DTI −10%p, 우대 1.0%p, DSR 미적용</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">40·50년 만기 연령 요건 반영 · 2027-01 금리 미공시(확인 필요)</td></tr>
-              <tr><td data-label="항목">시중은행 주담대 — 규제지역 무주택 LTV 40%(서민·실수요자 60% 별도) · 생애최초 수도권·규제지역 70% / 수도권 밖 비규제 80% · 수도권·규제지역 금액상한 6/4/2억(지방 금액상한 없음) · 스트레스 DSR 3단계(수도권·규제 3.0% × 100% / 지방 1.5% × 50% × 유형별 비율), 비중 30/50/70% 경계, 5년 미만 100%</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">2027 상반기 금리값 고시 예정(확인 필요) — 현행 값 기준</td></tr>
-              <tr><td data-label="항목">원리금균등 · 원금균등 · 체증식 월 상환액(1년 거치 포함) · 취득세(생애최초 감면 200만 한도) · 부대비용 · 자기자본 필요액</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">취득세 감면은 생애최초·출산 중 큰 금액 하나만(중복 불가)</td></tr>
+              <tr><td data-label="항목">시중은행 주담대 — 규제지역 무주택 LTV 40%(서민·실수요자 60% 별도) · 생애최초 수도권·규제지역 70% / 수도권 밖 비규제 80% · 수도권·규제지역 금액상한 6/4/2억(지방 금액상한 없음) · 스트레스 DSR 3단계(수도권·규제 3.0% × 100% / 지방 1.5% × 50% × 유형별 비율), 비중 30/50/70% 경계, 5년 미만 100%, 총대출(기존 부채 + 신규 주담대) 1억 원 이하 차주는 차주단위 DSR 미적용</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">2027 상반기 금리값 고시 예정(확인 필요) — 현행 값 기준</td></tr>
+              <tr><td data-label="항목">원리금균등 · 원금균등 · 체증식 월 상환액(1년 거치 포함 — 1년 거치 중 첫 달은 월 이자, 증가율 = 금리면 극한 식 적용) · 취득세(생애최초 감면 200만 한도, 농어촌특별세는 국민주택규모 초과 시) · 부대비용 · 자기자본 필요액</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">취득세 감면은 생애최초·출산 중 큰 금액 하나만(중복 불가)</td></tr>
               <tr><td data-label="항목">특례금리 종료 후 금리(A1 +0.75%p · A2 시장금리), 우대금리 적용 기간 후 금리 전환</td><td data-label="반영"><span class="badge warn">안내만</span></td><td data-label="비고">월 상환액은 현재 금리 기준 — 현재 금리가 만기까지 유지된다고 가정</td></tr>
               <tr><td data-label="항목">2027-01-01 DSR 소득산정 합리화(소득상승률 20% 초과 2개년·30% 초과 3개년 평균)</td><td data-label="반영"><span class="badge warn">안내만</span></td><td data-label="비고">자동 계산 미반영</td></tr>
               <tr><td data-label="항목">대환대출 · 다주택자 취득세 중과(8%·12%) · 전세대출(버팀목) · 신용대출 스트레스 가산 · 청약 가점 · 신용점수 심사</td><td data-label="반영"><span class="badge skip">범위 밖</span></td><td data-label="비고">구입자금 기준 계산입니다</td></tr>
@@ -1121,7 +1122,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           · 지방(수도권 밖·비규제): 1.5% × 50% (2단계, 2027-06-30까지 연장 예고) = 변동형 0.75%p<br>
           · 비중 = 고정기간(변동주기) ÷ 대출 만기 → 5년 미만 100% / 30% 미만 / 30~50% / 50~70% / 70% 이상(0%)<br>
           · 3단계 혼합형 80/60/40/0% · 주기형 40/30/20/0% · 2단계(지방) 혼합형 60/40/20/0% · 주기형 30/20/10/0%<br>
-          · DSR 규제비율 은행 40% · 2금융권 50% — 총대출 1억 원 초과 차주 · 정책대출(디딤돌·신생아 특례·보금자리론)은 DSR 미적용
+          · DSR 규제비율 은행 40% · 2금융권 50% — 총대출(기존 부채 + 신규 주담대) 1억 원 초과 차주 · 총대출 1억 원 이하 차주는 차주단위 DSR 미적용(1억 − 기존 부채 한도 내 LTV·금액상한·매매가만 적용) · 정책대출(디딤돌·신생아 특례·보금자리론)은 DSR 미적용
         </div>
         <h3>⑤ 월 상환액 3방식</h3>
         <div class="formula">
@@ -1132,7 +1133,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         </div>
         <h3>⑥ 취득세 · 부대비용 · 자기자본</h3>
         <div class="formula">
-          취득세율: 6억 이하 1% / 6~9억 (취득가액 × 2/3억 − 3)% / 9억 초과 3% · 지방교육세 취득세의 10% · 농어촌특별세 85㎡ 초과 0.2%<br>
+          취득세율: 6억 이하 1% / 6~9억 (취득가액 × 2/3억 − 3)% / 9억 초과 3% · 지방교육세 취득세의 10% · 농어촌특별세 국민주택규모(수도권·도시지역 85㎡, 수도권 외 읍·면 100㎡) 초과 0.2%<br>
           생애최초 감면: 12억 이하·1가구 1주택(본인·배우자 무주택 이력) → 취득세 최대 200만 원(소형 비아파트·인구감소지역·40세 미만 개정안 반영 시 300만)<br>
           출산·양육 감면: 출산 5년 내·1가구 1주택 → 최대 500만 원 (생애최초 감면과 중복 불가 — 큰 금액 하나)<br>
           부대비용: 중개보수 상한요율 · 인지세(각 50%) · 국민주택채권 매입·할인 · 근저당 채권(대출금 110% × 1‰) · 등기수수료 18,000원 · 법무사 보수 상한 + VAT + 실비<br>
@@ -1464,19 +1465,19 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     </details>
     <details>
       <summary>보금자리론은 DSR을 적용하나요? 규제지역은 어떻게 달라지나요?</summary>
-      <div class="a">아낌e 보금자리론은 신청 소득 7,000만 원 이하, 주택가격 6억 원 이하, DSR 적용 제외 상품입니다(HF는 DSR을 참고지표로만 활용). 대신 DTI 최대 60%, LTV 아파트 70%·기타주택 65%로 심사합니다. 규제지역(조정대상지역·투기지역·투기과열지구)이면 일반 가구는 LTV·DTI가 10%p씩 차감(아파트 60%·DTI 50%)되고 가산금리 0.2%p가 붙습니다. 생애최초·실수요자(무주택, 주택가격 6억 이하, 부부합산 소득 7천만 원 이하)는 LTV·DTI 차감이 면제되지만, 규제지역 가산금리 0.2%p는 그대로 붙습니다(전세사기피해자만 예외). 생애최초 보금자리론은 LTV 최대 80%이되 수도권·규제지역은 70%입니다. 우대금리는 합계 1.0%p 한도이며 신혼 0.3%p·신생아 0.2%p(신혼과 택1)·다자녀 2자녀 0.5%p·3자녀 이상 0.7%p·저소득청년 0.1%p·전자약정 0.1%p 등입니다.</div>
+      <div class="a">아낌e 보금자리론은 소득 7,000만 원(신혼 8,500만·자녀 1명 9,000만·2자녀 이상 1억 원, 신혼 1인 특례 7,000만 원) 이하, 주택가격 6억 원(매매가·평가액 중 큰 값) 이하, DSR 적용 제외 상품입니다(HF는 DSR을 참고지표로만 활용). 대신 DTI 최대 60%, LTV 아파트 70%·기타주택 65%로 심사합니다. 규제지역(조정대상지역·투기지역·투기과열지구)이면 일반 가구는 LTV·DTI가 10%p씩 차감(아파트 60%·DTI 50%)되고 가산금리 0.2%p가 붙습니다. 생애최초·실수요자(무주택, 주택가격 6억 이하, 부부합산 소득 7천만 원 이하)는 LTV·DTI 차감이 면제되지만, 규제지역 가산금리 0.2%p는 그대로 붙습니다(전세사기피해자만 예외). 생애최초 보금자리론은 LTV 최대 80%이되 수도권·규제지역은 70%입니다. 우대금리는 합계 1.0%p 한도이며 신혼 0.3%p·신생아 0.2%p(신혼과 택1)·다자녀 2자녀 0.5%p·3자녀 이상 0.7%p·저소득청년 0.1%p·전자약정 0.1%p 등입니다.</div>
     </details>
     <details>
       <summary>스트레스 DSR 3단계는 어떻게 계산되나요?</summary>
-      <div class="a">심사금리 = 실제 약정금리 + (스트레스 금리 × 기본 적용비율 × 대출유형별 적용비율)이고, 이 심사금리로 연 상환액을 구해 ‘연소득 × DSR 규제비율(은행 40%·2금융권 50%) − 기존 부채 연 상환액’ 안에 들어오는 대출금액이 한도가 됩니다. 수도권·규제지역은 스트레스 금리 3.0% × 100%(3단계), 지방(수도권 밖 비규제)은 1.5% × 50%(2단계, 2027-06-30까지 연장 예고)로 변동형 기준 0.75%p입니다. 유형별 적용비율은 비중(고정기간 또는 변동주기 ÷ 대출 만기)으로 정해집니다 — 5년 미만은 변동형과 같은 100%, 3단계 혼합형 80/60/40/0%, 주기형 40/30/20/0%, 2단계(지방) 혼합형 60/40/20/0%, 주기형 30/20/10/0%이고 경계 30%·50%·70%는 각각 30~50%·50~70%·70% 이상 구간으로 처리합니다. 스트레스 금리는 심사에만 쓰이고 실제 부담 이자는 늘지 않습니다. 디딤돌·신생아 특례·보금자리론 정책대출은 DSR을 적용하지 않습니다.</div>
+      <div class="a">심사금리 = 실제 약정금리 + (스트레스 금리 × 기본 적용비율 × 대출유형별 적용비율)이고, 이 심사금리로 연 상환액을 구해 ‘연소득 × DSR 규제비율(은행 40%·2금융권 50%) − 기존 부채 연 상환액’ 안에 들어오는 대출금액이 한도가 됩니다. 수도권·규제지역은 스트레스 금리 3.0% × 100%(3단계), 지방(수도권 밖 비규제)은 1.5% × 50%(2단계, 2027-06-30까지 연장 예고)로 변동형 기준 0.75%p입니다. 유형별 적용비율은 비중(고정기간 또는 변동주기 ÷ 대출 만기)으로 정해집니다 — 5년 미만은 변동형과 같은 100%, 3단계 혼합형 80/60/40/0%, 주기형 40/30/20/0%, 2단계(지방) 혼합형 60/40/20/0%, 주기형 30/20/10/0%이고 경계 30%·50%·70%는 각각 30~50%·50~70%·70% 이상 구간으로 처리합니다. 스트레스 금리는 심사에만 쓰이고 실제 부담 이자는 늘지 않습니다. 다만 차주단위 DSR은 총대출(기존 부채 + 신규 주담대) 1억 원 초과 차주에게 적용하므로, 총대출 1억 원 이하가 되는 한도(1억 원 − 기존 부채)까지는 DSR 한도를 걸지 않고 LTV·금액상한·매매가로만 한도를 정합니다. 디딤돌·신생아 특례·보금자리론 정책대출은 DSR을 적용하지 않습니다.</div>
     </details>
     <details>
       <summary>취득세와 생애최초 감면은 얼마인가요?</summary>
-      <div class="a">주택 취득세율은 6억 원 이하 1%, 6억~9억 원 (취득가액 × 2/3억 − 3)%, 9억 원 초과 3%이고, 지방교육세가 취득세의 10%, 농어촌특별세가 85㎡ 초과 주택에 0.2% 붙습니다. 생애최초 주택구입은 12억 원 이하·1가구 1주택(본인·배우자 무주택 이력)이면 취득세를 최대 200만 원까지 감면받고(소형 비아파트·인구감소지역 또는 40세 미만 개정안 반영 시 300만 원), 출산·양육 가구는 출산일부터 5년 이내 1가구 1주택에 최대 500만 원을 감면받습니다. 두 감면은 중복할 수 없어 큰 금액 하나만 적용됩니다. 부대비용으로는 중개보수 상한요율, 인지세(매도인·매수인 각 50%), 국민주택채권 매입·할인, 근저당권 설정 채권(대출금의 110% 기준 1‰), 등기신청수수료 18,000원, 법무사 보수 상한(보수 + VAT 10% + 실비)이 있습니다.</div>
+      <div class="a">주택 취득세율은 6억 원 이하 1%, 6억~9억 원 (취득가액 × 2/3억 − 3)%, 9억 원 초과 3%이고, 지방교육세가 취득세의 10%, 농어촌특별세가 국민주택규모(수도권·도시지역 85㎡, 수도권 외 읍·면 100㎡)를 넘는 주택에 0.2% 붙습니다. 생애최초 주택구입은 12억 원 이하·1가구 1주택(본인·배우자 무주택 이력)이면 취득세를 최대 200만 원까지 감면받고(소형 비아파트·인구감소지역 또는 40세 미만 개정안 반영 시 300만 원), 출산·양육 가구는 출산일부터 5년 이내 1가구 1주택에 최대 500만 원을 감면받습니다. 두 감면은 중복할 수 없어 큰 금액 하나만 적용됩니다. 부대비용으로는 중개보수 상한요율, 인지세(매도인·매수인 각 50%), 국민주택채권 매입·할인, 근저당권 설정 채권(대출금의 110% 기준 1‰), 등기신청수수료 18,000원, 법무사 보수 상한(보수 + VAT 10% + 실비)이 있습니다.</div>
     </details>
     <details>
       <summary>월 상환액은 어떻게 계산하나요? 특례금리 5년이 끝나면요?</summary>
-      <div class="a">원리금균등은 매월 같은 금액(원금 + 이자), 원금균등은 매월 원금을 같게 갚아 월 상환액이 줄어들고, 체증식은 매년 일정 비율(기본 2%)씩 상환액이 늘어 처음에는 적고 나중에는 많아집니다. 1년 거치를 선택하면 첫 12개월은 이자만 냅니다. 신생아 특례금리는 기본 5년이 적용되고 접수일 기준 2년 내 추가 출산 1명당 5년씩 연장(최장 20년)됩니다. 특례기간이 끝나면 2026-11-26 기준으로 소득 8,500만 원 이하는 A1(특례금리 + 0.75%p), 8,500만 원 초과는 A2(한국은행·은행연합회 고시 금리 연동, 별도 하한) 금리로 바뀝니다. 이 계산기의 월 상환액은 현재 적용금리가 만기까지 유지된다고 가정한 값이며, 특례 종료 후 금리 변동은 ② 카드 안내로만 표시합니다.</div>
+      <div class="a">원리금균등은 매월 같은 금액(원금 + 이자), 원금균등은 매월 원금을 같게 갚아 월 상환액이 줄어들고, 체증식은 매년 일정 비율(기본 2%)씩 상환액이 늘어 처음에는 적고 나중에는 많아집니다. 1년 거치를 선택하면 첫 12개월은 이자만 냅니다(표의 첫 달 = 월 이자). 체증식에서 연 증가율이 대출 금리와 같으면 첫 달 상환액은 대출금 × (1 + 금리) ÷ 기간의 극한값으로 계산합니다. 신생아 특례금리는 기본 5년이 적용되고 접수일 기준 2년 내 추가 출산 1명당 5년씩 연장(최장 20년)됩니다. 특례기간이 끝나면 2026-11-26 기준으로 소득 8,500만 원 이하는 A1(특례금리 + 0.75%p), 8,500만 원 초과는 A2(한국은행·은행연합회 고시 금리 연동, 별도 하한) 금리로 바뀝니다. 이 계산기의 월 상환액은 현재 적용금리가 만기까지 유지된다고 가정한 값이며, 특례 종료 후 금리 변동은 ② 카드 안내로만 표시합니다.</div>
     </details>
   </section>
 
@@ -1668,7 +1669,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           "name": "보금자리론은 DSR을 적용하나요? 규제지역은 어떻게 달라지나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아낌e 보금자리론은 신청 소득 7,000만 원 이하, 주택가격 6억 원 이하, DSR 적용 제외 상품입니다(HF는 DSR을 참고지표로만 활용). 대신 DTI 최대 60%, LTV 아파트 70%·기타주택 65%로 심사합니다. 규제지역(조정대상지역·투기지역·투기과열지구)이면 일반 가구는 LTV·DTI가 10%p씩 차감(아파트 60%·DTI 50%)되고 가산금리 0.2%p가 붙습니다. 생애최초·실수요자(무주택, 주택가격 6억 이하, 부부합산 소득 7천만 원 이하)는 LTV·DTI 차감이 면제되지만, 규제지역 가산금리 0.2%p는 그대로 붙습니다(전세사기피해자만 예외). 생애최초 보금자리론은 LTV 최대 80%이되 수도권·규제지역은 70%입니다. 우대금리는 합계 1.0%p 한도이며 신혼 0.3%p·신생아 0.2%p(신혼과 택1)·다자녀 2자녀 0.5%p·3자녀 이상 0.7%p·저소득청년 0.1%p·전자약정 0.1%p 등입니다."
+            "text": "아낌e 보금자리론은 소득 7,000만 원(신혼 8,500만·자녀 1명 9,000만·2자녀 이상 1억 원, 신혼 1인 특례 7,000만 원) 이하, 주택가격 6억 원(매매가·평가액 중 큰 값) 이하, DSR 적용 제외 상품입니다(HF는 DSR을 참고지표로만 활용). 대신 DTI 최대 60%, LTV 아파트 70%·기타주택 65%로 심사합니다. 규제지역(조정대상지역·투기지역·투기과열지구)이면 일반 가구는 LTV·DTI가 10%p씩 차감(아파트 60%·DTI 50%)되고 가산금리 0.2%p가 붙습니다. 생애최초·실수요자(무주택, 주택가격 6억 이하, 부부합산 소득 7천만 원 이하)는 LTV·DTI 차감이 면제되지만, 규제지역 가산금리 0.2%p는 그대로 붙습니다(전세사기피해자만 예외). 생애최초 보금자리론은 LTV 최대 80%이되 수도권·규제지역은 70%입니다. 우대금리는 합계 1.0%p 한도이며 신혼 0.3%p·신생아 0.2%p(신혼과 택1)·다자녀 2자녀 0.5%p·3자녀 이상 0.7%p·저소득청년 0.1%p·전자약정 0.1%p 등입니다."
           }
         },
         {
@@ -1676,7 +1677,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           "name": "스트레스 DSR 3단계는 어떻게 계산되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "심사금리 = 실제 약정금리 + (스트레스 금리 × 기본 적용비율 × 대출유형별 적용비율)이고, 이 심사금리로 연 상환액을 구해 ‘연소득 × DSR 규제비율(은행 40%·2금융권 50%) − 기존 부채 연 상환액’ 안에 들어오는 대출금액이 한도가 됩니다. 수도권·규제지역은 스트레스 금리 3.0% × 100%(3단계), 지방(수도권 밖 비규제)은 1.5% × 50%(2단계, 2027-06-30까지 연장 예고)로 변동형 기준 0.75%p입니다. 유형별 적용비율은 비중(고정기간 또는 변동주기 ÷ 대출 만기)으로 정해집니다 — 5년 미만은 변동형과 같은 100%, 3단계 혼합형 80/60/40/0%, 주기형 40/30/20/0%, 2단계(지방) 혼합형 60/40/20/0%, 주기형 30/20/10/0%이고 경계 30%·50%·70%는 각각 30~50%·50~70%·70% 이상 구간으로 처리합니다. 스트레스 금리는 심사에만 쓰이고 실제 부담 이자는 늘지 않습니다. 디딤돌·신생아 특례·보금자리론 정책대출은 DSR을 적용하지 않습니다."
+            "text": "심사금리 = 실제 약정금리 + (스트레스 금리 × 기본 적용비율 × 대출유형별 적용비율)이고, 이 심사금리로 연 상환액을 구해 ‘연소득 × DSR 규제비율(은행 40%·2금융권 50%) − 기존 부채 연 상환액’ 안에 들어오는 대출금액이 한도가 됩니다. 수도권·규제지역은 스트레스 금리 3.0% × 100%(3단계), 지방(수도권 밖 비규제)은 1.5% × 50%(2단계, 2027-06-30까지 연장 예고)로 변동형 기준 0.75%p입니다. 유형별 적용비율은 비중(고정기간 또는 변동주기 ÷ 대출 만기)으로 정해집니다 — 5년 미만은 변동형과 같은 100%, 3단계 혼합형 80/60/40/0%, 주기형 40/30/20/0%, 2단계(지방) 혼합형 60/40/20/0%, 주기형 30/20/10/0%이고 경계 30%·50%·70%는 각각 30~50%·50~70%·70% 이상 구간으로 처리합니다. 스트레스 금리는 심사에만 쓰이고 실제 부담 이자는 늘지 않습니다. 다만 차주단위 DSR은 총대출(기존 부채 + 신규 주담대) 1억 원 초과 차주에게 적용하므로, 총대출 1억 원 이하가 되는 한도(1억 원 − 기존 부채)까지는 DSR 한도를 걸지 않고 LTV·금액상한·매매가로만 한도를 정합니다. 디딤돌·신생아 특례·보금자리론 정책대출은 DSR을 적용하지 않습니다."
           }
         },
         {
@@ -1684,7 +1685,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           "name": "취득세와 생애최초 감면은 얼마인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "주택 취득세율은 6억 원 이하 1%, 6억~9억 원 (취득가액 × 2/3억 − 3)%, 9억 원 초과 3%이고, 지방교육세가 취득세의 10%, 농어촌특별세가 85㎡ 초과 주택에 0.2% 붙습니다. 생애최초 주택구입은 12억 원 이하·1가구 1주택(본인·배우자 무주택 이력)이면 취득세를 최대 200만 원까지 감면받고(소형 비아파트·인구감소지역 또는 40세 미만 개정안 반영 시 300만 원), 출산·양육 가구는 출산일부터 5년 이내 1가구 1주택에 최대 500만 원을 감면받습니다. 두 감면은 중복할 수 없어 큰 금액 하나만 적용됩니다. 부대비용으로는 중개보수 상한요율, 인지세(매도인·매수인 각 50%), 국민주택채권 매입·할인, 근저당권 설정 채권(대출금의 110% 기준 1‰), 등기신청수수료 18,000원, 법무사 보수 상한(보수 + VAT 10% + 실비)이 있습니다."
+            "text": "주택 취득세율은 6억 원 이하 1%, 6억~9억 원 (취득가액 × 2/3억 − 3)%, 9억 원 초과 3%이고, 지방교육세가 취득세의 10%, 농어촌특별세가 국민주택규모(수도권·도시지역 85㎡, 수도권 외 읍·면 100㎡)를 넘는 주택에 0.2% 붙습니다. 생애최초 주택구입은 12억 원 이하·1가구 1주택(본인·배우자 무주택 이력)이면 취득세를 최대 200만 원까지 감면받고(소형 비아파트·인구감소지역 또는 40세 미만 개정안 반영 시 300만 원), 출산·양육 가구는 출산일부터 5년 이내 1가구 1주택에 최대 500만 원을 감면받습니다. 두 감면은 중복할 수 없어 큰 금액 하나만 적용됩니다. 부대비용으로는 중개보수 상한요율, 인지세(매도인·매수인 각 50%), 국민주택채권 매입·할인, 근저당권 설정 채권(대출금의 110% 기준 1‰), 등기신청수수료 18,000원, 법무사 보수 상한(보수 + VAT 10% + 실비)이 있습니다."
           }
         },
         {
@@ -1692,7 +1693,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           "name": "월 상환액은 어떻게 계산하나요? 특례금리 5년이 끝나면요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "원리금균등은 매월 같은 금액(원금 + 이자), 원금균등은 매월 원금을 같게 갚아 월 상환액이 줄어들고, 체증식은 매년 일정 비율(기본 2%)씩 상환액이 늘어 처음에는 적고 나중에는 많아집니다. 1년 거치를 선택하면 첫 12개월은 이자만 냅니다. 신생아 특례금리는 기본 5년이 적용되고 접수일 기준 2년 내 추가 출산 1명당 5년씩 연장(최장 20년)됩니다. 특례기간이 끝나면 2026-11-26 기준으로 소득 8,500만 원 이하는 A1(특례금리 + 0.75%p), 8,500만 원 초과는 A2(한국은행·은행연합회 고시 금리 연동, 별도 하한) 금리로 바뀝니다. 이 계산기의 월 상환액은 현재 적용금리가 만기까지 유지된다고 가정한 값이며, 특례 종료 후 금리 변동은 ② 카드 안내로만 표시합니다."
+            "text": "원리금균등은 매월 같은 금액(원금 + 이자), 원금균등은 매월 원금을 같게 갚아 월 상환액이 줄어들고, 체증식은 매년 일정 비율(기본 2%)씩 상환액이 늘어 처음에는 적고 나중에는 많아집니다. 1년 거치를 선택하면 첫 12개월은 이자만 냅니다(표의 첫 달 = 월 이자). 체증식에서 연 증가율이 대출 금리와 같으면 첫 달 상환액은 대출금 × (1 + 금리) ÷ 기간의 극한값으로 계산합니다. 신생아 특례금리는 기본 5년이 적용되고 접수일 기준 2년 내 추가 출산 1명당 5년씩 연장(최장 20년)됩니다. 특례기간이 끝나면 2026-11-26 기준으로 소득 8,500만 원 이하는 A1(특례금리 + 0.75%p), 8,500만 원 초과는 A2(한국은행·은행연합회 고시 금리 연동, 별도 하한) 금리로 바뀝니다. 이 계산기의 월 상환액은 현재 적용금리가 만기까지 유지된다고 가정한 값이며, 특례 종료 후 금리 변동은 ② 카드 안내로만 표시합니다."
           }
         }
       ]
@@ -1803,7 +1804,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     if (N === null || N === undefined || N <= 0) return 0.0;
     if (method === '원금균등') return 1.0 / N + r * (1 - 5.5 / (N * 12.0));
     if (method === '체증식') {
-      if (Math.abs(r - g) < 1e-9) return 1.0 / N;
+      // P2-1: r = g 극한 lim (r−g)/(1−((1+g)/(1+r))^N) = (1+r)/N (테일러: (1+g)/(1+r)=1−δ/(1+r), 1−x^N≈Nδ/(1+r))
+      if (Math.abs(r - g) < 1e-9) return (1 + r) / N;
       return (r - g) / (1 - Math.pow((1 + g) / (1 + r), N));
     }
     return 12 * pmt(r / 12.0, N * 12, 1.0);
@@ -1870,6 +1872,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var area_lim = region === '비수도권 읍·면' ? 100.0 : 85.0;
     var app = (!isN(appraisal) || num(appraisal) === 0) ? price : appraisal;
     if (!isN(app)) app = 0.0;
+    var price_ok = isN(price) && num(price) > 0;  // P1-3: 매매가 공란/0원이면 한도(④ 매매가) 판정 불가 → 입력 대기
     var term_pol = Math.min(num(term), 30);
     var term_bank = metro ? Math.min(num(term), 30) : Math.min(num(term), 40);
 
@@ -1927,7 +1930,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     chk.push((!isN(net) || num(net) <= 0) ? '입력 대기' : (num(net) <= 539e6 ? '충족' : '미충족'));
     chk.push((!isN(app) || num(app) <= 0) ? '입력 대기' : (num(app) <= 900e6 ? '충족' : '미충족'));
     chk.push((!isN(area) || num(area) <= 0) ? '입력 대기' : (num(area) <= area_lim ? '충족' : '미충족'));
-    nb.checks = chk; nb.status = all_eq(chk);
+    nb.checks = chk; nb.status = price_ok ? all_eq(chk) : '입력 대기';
     nb.K = rate_nb(inc, term_pol) + radd - local_cut;
     var nb_rate = Math.max(0.012, nb.K - Math.min(0.005, pref_nb));
     nb.rate = nb_rate;
@@ -1951,7 +1954,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     chk.push((!isN(net) || num(net) <= 0) ? '입력 대기' : (num(net) <= 539e6 ? '충족' : '미충족'));
     chk.push((!isN(app) || num(app) <= 0) ? '입력 대기' : (num(app) <= 600e6 ? '충족' : '미충족'));
     chk.push((!isN(area) || num(area) <= 0) ? '입력 대기' : (num(area) <= area_lim ? '충족' : '미충족'));
-    nw.checks = chk; nw.status = all_eq(chk);
+    nw.checks = chk; nw.status = price_ok ? all_eq(chk) : '입력 대기';
     var base_nw = (inc > 85e6) ? (rate_nw(85e6, term_pol) + 0.003) : rate_nw(inc, term_pol);
     var cap_nw = children >= 3 ? 0.007 : 0.005;
     nw.K = base_nw + radd - local_cut;
@@ -1978,7 +1981,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var p_lim_dd = (newly === '예' || children >= 2) ? 600e6 : 500e6;
     chk.push((!isN(app) || num(app) <= 0) ? '입력 대기' : (num(app) <= p_lim_dd ? '충족' : '미충족'));
     chk.push((!isN(area) || num(area) <= 0) ? '입력 대기' : (num(area) <= area_lim ? '충족' : '미충족'));
-    dd.checks = chk; dd.status = all_eq(chk);
+    dd.checks = chk; dd.status = price_ok ? all_eq(chk) : '입력 대기';
     var base_dd = (inc > 85e6) ? (rate_dd(85e6, term_pol) + 0.003) : rate_dd(inc, term_pol);
     var cap_dd = children >= 3 ? 0.007 : 0.005;
     dd.K = base_dd + radd - local_cut;
@@ -1988,9 +1991,11 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var lim_prod_dd;
     if (oldc === '예') lim_prod_dd = (newly === '예' || children >= 2) ? 400e6 : (first === '예' ? 300e6 : 250e6);
     else lim_prod_dd = (newly === '예' || children >= 2) ? 320e6 : (first === '예' ? 240e6 : 200e6);
+    // M-1: 신혼 1인 소득특례(합산 > 8,500만 & 신청인 <= 6,000만)는 DTI도 신청인 1인 소득 기준
+    var dti_inc_dd = (inc > inc_lim_dd && newly === '예' && isN(income_self) && inc_s <= 60e6) ? inc_s : inc;
     dd.lims = [lim_prod_dd,
       Math.max(0.0, num(app) * ((first === '예' && !metro) ? 0.80 : 0.70) - deduct),
-      (!isN(income) || inc <= 0) ? 0 : Math.max(0, (0.60 * inc - debt_interest) / coef(dd_rate, term_pol, method, growth)),
+      (!isN(income) || inc <= 0) ? 0 : Math.max(0, (0.60 * dti_inc_dd - debt_interest) / coef(dd_rate, term_pol, method, growth)),
       num(price)];
     dd.limit = dd.status === '충족' ? Math.max(0, Math.min.apply(null, dd.lims)) : 0;
     dd.monthly = dd.limit > 0 ? pmt(dd_rate / 12, term_pol * 12, dd.limit) : 0;
@@ -2013,7 +2018,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     else if (term === 50) chk.push((ag < 35 || (newly === '예' && ag < 40)) ? '충족' : '미충족');
     else chk.push('미충족');
     chk.push((age === '' || age === null || age === undefined) ? '입력 대기' : (ag >= 19 ? '충족' : '미충족'));
-    bg.checks = chk; bg.status = all_eq(chk);
+    bg.checks = chk; bg.status = price_ok ? all_eq(chk) : '입력 대기';
     bg.base = BG_R[term] !== undefined ? BG_R[term] : 0.0;
     var exempt_bg = (first === '예') || (own === '예' && Math.max(num(price), num(app)) <= 600e6 && inc <= 70e6);
     var ltv_base_bg = first === '예' ? (metro ? 0.70 : 0.80) : (htype === '아파트' ? 0.70 : 0.65);
@@ -2046,22 +2051,29 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var stress_rate = bk_rate + stress_add;
     chk = [];
     chk.push((isN(app) && num(app) > 0) ? '충족' : '입력 대기');
-    chk.push(isN(price) ? '충족' : '입력 대기');
+    chk.push(price_ok ? '충족' : '입력 대기');
     if (!isN(income) || inc <= 0) chk.push('입력 대기');
     else chk.push((dsr_cap * dsr_income - debt_annual) > 0 ? '충족' : '미충족');
     if (!isN(income) || inc <= 0) chk.push('입력 대기');
     else chk.push('충족');
     chk.push((age === '' || age === null || age === undefined) ? '입력 대기' : (ag >= 19 ? '충족' : '미충족'));
     bk.checks = chk;
-    bk.lims = [isN(app) ? Math.max(0.0, num(app) * ltv_bank - deduct) : 0, cap_bank,
-      (!isN(income) || inc <= 0) ? 0 : Math.max(0, (dsr_cap * dsr_income - debt_annual) / coef(stress_rate, term_bank, method, growth)),
-      num(price)];
-    if (!isN(income) || inc <= 0 || num(app) <= 0) bk.status = '입력 대기';
+    var bank_existing = (isN(credit_bal) ? credit_bal : 0) + (isN(minus_limit) ? minus_limit : 0);
+    var ltv_lim_bank = isN(app) ? Math.max(0.0, num(app) * ltv_bank - deduct) : 0;
+    var dsr_lim_raw = (!isN(income) || inc <= 0) ? 0 : Math.max(0, (dsr_cap * dsr_income - debt_annual) / coef(stress_rate, term_bank, method, growth));
+    // P2-4: 차주단위 DSR은 총대출(기존 부채 + 신규 주담대) 1억 원 초과 차주 대상 —
+    //       총대출이 1억 원 이하가 되는 한도(1억 − 기존 부채)까지는 DSR 캡을 걸지 않는다(LTV·금액상한·매매가만 적용).
+    var lim_dsr_bank = dsr_lim_raw;
+    if (bank_existing < 100e6) lim_dsr_bank = Math.max(dsr_lim_raw, 100e6 - bank_existing);
+    bk.lims = [ltv_lim_bank, cap_bank, lim_dsr_bank, num(price)];
+    if (!isN(income) || inc <= 0 || num(app) <= 0 || !price_ok) bk.status = '입력 대기';
     else bk.status = Math.max(0, Math.min.apply(null, bk.lims)) > 0 ? '충족' : '미충족';
     bk.limit = bk.status === '충족' ? Math.max(0, Math.min.apply(null, bk.lims)) : 0;
+    bk.dsr_raw = dsr_lim_raw; bk.existing = bank_existing; bk.dsr_exempt = 0;
     if (isN(income) && inc > 0) {
-      var tot_debt = (isN(credit_bal) ? credit_bal : 0) + (isN(minus_limit) ? minus_limit : 0) + bk.limit;
+      var tot_debt = bank_existing + bk.limit;
       bk.checks[3] = tot_debt > 100e6 ? '충족' : '해당 없음';
+      if (bk.status !== '입력 대기' && tot_debt <= 100e6) { bk.checks[2] = '해당 없음'; bk.dsr_exempt = 1; }
     }
     bk.ltv_bank = ltv_bank; bk.cap_bank = cap_bank;
     bk.monthly = bk.limit > 0 ? pmt(bk_rate / 12, term_bank * 12, bk.limit) : 0;
@@ -2114,31 +2126,37 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       if (tag === 'nb') dvals = [_dv(mat), _dv(own), _dv(income), _dv(net), app, _dv(area)];
       else if (tag === 'nw') dvals = [_dv(newly), _dv(first), _dv(own), _dv(income), _dv(net), app, _dv(area)];
       else if (tag === 'dd') dvals = [_dv(own), _dv(income), _dv(net), app, _dv(area)];
-      else if (tag === 'bg') dvals = [_dv(htype), _dv(income), app, term, _dv(age)];
+      else if (tag === 'bg') dvals = [_dv(htype), _dv(income), Math.max(num(price), num(app)), term, _dv(age)];
       else dvals = [bk.ltv_bank, bk.cap_bank, dsr_cap * dsr_income - debt_annual,
         (isN(credit_bal) ? credit_bal : 0) + (isN(minus_limit) ? minus_limit : 0) + bk.limit, _dv(age)];
       for (var di = 0; di < dvals.length; di++) put('02', 'D' + b.checks[di], dvals[di]);
     }
     var names = ['신생아 특례 디딤돌', '신혼부부전용 구입자금', '내집마련 디딤돌', '아낌e 보금자리론', '시중은행 주담대'];
-    var scores = [];
+    var scores = []; var any_elig = false;
     for (var si = 0; si < tagList.length; si++) {
       var tg = tagList[si];
       scores.push(blocks[tg].status === '충족' ? (blocks[tg].limit - blocks[tg].rate) : -1);
+      if (blocks[tg].status === '충족') any_elig = true;
     }
     var mx = Math.max.apply(null, scores);
-    var rec = mx < 0 ? '시중은행 주담대' : names[scores.indexOf(mx)];
+    // P1-3: 자격 충족 상품이 하나도 없으면 미충족 시중은행을 추천으로 올리지 않고 '입력 대기' / '충족 상품 없음'
+    var all_wait_rec = true;
+    for (var wi0 = 0; wi0 < tagList.length; wi0++) if (blocks[tagList[wi0]].status !== '입력 대기') all_wait_rec = false;
+    var rec = any_elig ? names[scores.indexOf(mx)] : (all_wait_rec ? '입력 대기' : '충족 상품 없음');
     put('02', 'C' + EL_REC, rec);
     put('02', 'J7', scores[0]); put('02', 'J8', scores[1]); put('02', 'J9', scores[2]);
     put('02', 'J10', scores[3]); put('02', 'J11', scores[4]);
 
     // ── 03 ──
     var P03 = product === '자동 추천' ? rec : product;
+    // P03가 상품명이 아니면(자동 추천 결과 '입력 대기' / '충족 상품 없음') 계산용 내부 선택은 시중은행 주담대로 둔다(한도 0)
+    var SEL = ({ '신생아 특례 디딤돌': 1, '신혼부부전용 구입자금': 1, '내집마련 디딤돌': 1, '아낌e 보금자리론': 1, '시중은행 주담대': 1 })[P03] ? P03 : '시중은행 주담대';
     var lim03 = { '신생아 특례 디딤돌': nb.limit, '신혼부부전용 구입자금': nw.limit, '내집마련 디딤돌': dd.limit,
-      '아낌e 보금자리론': bg.limit, '시중은행 주담대': bk.limit }[P03];
+      '아낌e 보금자리론': bg.limit, '시중은행 주담대': bk.limit }[SEL];
     var rate03 = { '신생아 특례 디딤돌': nb.rate, '신혼부부전용 구입자금': nw.rate, '내집마련 디딤돌': dd.rate,
-      '아낌e 보금자리론': bg.rate, '시중은행 주담대': bk.rate }[P03];
+      '아낌e 보금자리론': bg.rate, '시중은행 주담대': bk.rate }[SEL];
     var L03 = num(loan_wish) > 0 ? Math.min(num(loan_wish), lim03) : lim03;
-    var t03 = P03 === '시중은행 주담대' ? term_bank : (P03 === '아낌e 보금자리론' ? term : term_pol);
+    var t03 = SEL === '시중은행 주담대' ? term_bank : (SEL === '아낌e 보금자리론' ? term : term_pol);
     var d = defer === '1년 거치' ? 1 : 0;
     var g = growth;
     var i = rate03 / 12.0;
@@ -2167,10 +2185,11 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     N2 = t03 - d;
     if (L03 <= 0) { g_first = g_max = g_int = 0.0; g_ann = 0.0; }
     else {
-      if (Math.abs(rate03 - g) < 1e-9) A1 = L03 / N2;
+      // P2-1: 연 증가율 = 대출 금리일 때 극한 A1 = L03 × (1 + 연이율) / N2
+      if (Math.abs(rate03 - g) < 1e-9) A1 = L03 * (1 + rate03) / N2;
       else A1 = L03 * (rate03 - g) / (1 - Math.pow((1 + g) / (1 + rate03), N2));
       if (d === 1) {
-        g_first = L03 * rate03;
+        g_first = L03 * i;  // P1-2: 1년 거치 중 첫 달은 월 이자(L03 × 월이율)
         g_int = L03 * rate03 + (g === 0 ? A1 * N2 : A1 * (Math.pow(1 + g, N2) - 1) / g) - L03;
       } else {
         g_first = A1 / 12;
@@ -2225,17 +2244,17 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         var nw_c = Math.max(0.012, nw.rate + rate_nw(inc, t) - rate_nw(inc, term_pol) + rdd);
         var dd_c = Math.max(0.015, dd.rate + rate_dd(inc, t) - rate_dd(inc, term_pol) + rdd);
         var bank_c = (t > (metro ? 30 : 40)) ? '—' : num(bank_rate);
-        if (P03 === '신생아 특례 디딤돌') C = nb_c;
-        else if (P03 === '신혼부부전용 구입자금') C = nw_c;
-        else if (P03 === '내집마련 디딤돌') C = dd_c;
-        else if (P03 === '아낌e 보금자리론') C = bg.rate + (BG_R[t] || 0) - (BG_R[term] || 0);
+        if (SEL === '신생아 특례 디딤돌') C = nb_c;
+        else if (SEL === '신혼부부전용 구입자금') C = nw_c;
+        else if (SEL === '내집마련 디딤돌') C = dd_c;
+        else if (SEL === '아낌e 보금자리론') C = bg.rate + (BG_R[t] || 0) - (BG_R[term] || 0);
         else C = bank_c;
       } else if (t === 40) {
-        if (P03 === '아낌e 보금자리론') C = bg.rate + BG_R[40] - (BG_R[term] || 0);
-        else if (P03 === '시중은행 주담대') C = metro ? '—' : num(bank_rate);
+        if (SEL === '아낌e 보금자리론') C = bg.rate + BG_R[40] - (BG_R[term] || 0);
+        else if (SEL === '시중은행 주담대') C = metro ? '—' : num(bank_rate);
         else C = '—';
       } else {
-        C = P03 === '아낌e 보금자리론' ? (bg.rate + BG_R[50] - (BG_R[term] || 0)) : '—';
+        C = SEL === '아낌e 보금자리론' ? (bg.rate + BG_R[50] - (BG_R[term] || 0)) : '—';
       }
       put('04', 'C' + rr, C);
       if (isN(C) && L03 > 0) {
@@ -2262,14 +2281,14 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       put('04', 'C' + rm, O['03:C' + sr]); put('04', 'D' + rm, O['03:D' + sr]);
       put('04', 'E' + rm, O['03:E' + sr]); put('04', 'F' + rm, O['03:F' + sr]); put('04', 'G' + rm, O['03:G' + sr]);
     }
-    var no_pol = (P03 === '아낌e 보금자리론' || P03 === '시중은행 주담대');
+    var no_pol = (SEL === '아낌e 보금자리론' || SEL === '시중은행 주담대');
     if (no_pol) {
       for (var x = 31; x <= 33; x++) {
         put('04', 'C' + x, '—'); put('04', 'D' + x, '—'); put('04', 'E' + x, '—'); put('04', 'F' + x, '—');
       }
     } else {
-      var blk04 = { '신생아 특례 디딤돌': nb, '신혼부부전용 구입자금': nw, '내집마련 디딤돌': dd }[P03];
-      var fl = P03 === '내집마련 디딤돌' ? 0.015 : 0.012;
+      var blk04 = { '신생아 특례 디딤돌': nb, '신혼부부전용 구입자금': nw, '내집마련 디딤돌': dd }[SEL];
+      var fl = SEL === '내집마련 디딤돌' ? 0.015 : 0.012;
       var v31 = Math.max(fl, blk04.K); var v32 = rate03; var v33 = Math.max(fl, blk04.K - blk04.M);
       var vals = { 31: v31, 32: v32, 33: v33 }; var ev = {};
       var rr4 = [31, 32, 33];
@@ -2294,7 +2313,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var d13 = (birth_credit === '' || d7 <= 0) ? '입력 대기' : ((birth_credit === '예' && d7 <= 1.2e9 && own === '예' && num(houses) === 0) ? '해당' : '비해당');
     var d14 = d13 === '해당' ? Math.min(d9, 5e6) : 0.0;
     var d15 = Math.max(d12, d14); var d16 = d9 - d15; var d17 = rnd(d16 * 0.10);
-    var d18 = num(area) > 85 ? rnd(d7 * 0.002) : 0.0;
+    var farm_lim = region === '비수도권 읍·면' ? 100 : 85;  // P2-2: 국민주택규모(수도권·도시지역 85㎡ / 수도권 외 읍·면 100㎡)
+    var d18 = num(area) > farm_lim ? rnd(d7 * 0.002) : 0.0;
     var d19 = d16 + d17 + d18;
     var d23, d24;
     if (d7 <= 0) { d23 = 0.0; d24 = 0.0; }
@@ -2392,19 +2412,22 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     put('meta:exemptBg', exempt_bg ? 1 : 0);
     put('meta:dtiBg', dti_bg);
     put('meta:ltvBaseBg', ltv_base_bg);
+    put('meta:dsrExempt', bk.dsr_exempt);
+    put('meta:bankExisting', bank_existing);
+    put('meta:bankDsrCap', dsr_lim_raw);
 
     // P03 상세 분해(화면 표시용)
     var det = { base: 0, K: 0, pref: 0, cap: 0, floor: 0, ltv: 0, dti: 0, lims: [0, 0, 0, 0], kind: '' };
-    if (P03 === '신생아 특례 디딤돌') {
+    if (SEL === '신생아 특례 디딤돌') {
       det.kind = 'nb'; det.base = rate_nb(inc, term_pol); det.K = nb.K; det.pref = Math.min(0.005, pref_nb);
       det.cap = 0.005; det.floor = 0.012; det.ltv = (first === '예' && !metro) ? 0.80 : 0.70; det.dti = 0.60; det.lims = nb.lims;
-    } else if (P03 === '신혼부부전용 구입자금') {
+    } else if (SEL === '신혼부부전용 구입자금') {
       det.kind = 'nw'; det.base = base_nw; det.K = nw.K; det.pref = Math.min(cap_nw, pref_hh + pref_extra);
       det.cap = cap_nw; det.floor = 0.012; det.ltv = metro ? 0.70 : 0.80; det.dti = 0.60; det.lims = nw.lims;
-    } else if (P03 === '내집마련 디딤돌') {
+    } else if (SEL === '내집마련 디딤돌') {
       det.kind = 'dd'; det.base = base_dd; det.K = dd.K; det.pref = Math.min(cap_dd, pref_hh + pref_extra);
       det.cap = cap_dd; det.floor = 0.015; det.ltv = (first === '예' && !metro) ? 0.80 : 0.70; det.dti = 0.60; det.lims = dd.lims;
-    } else if (P03 === '아낌e 보금자리론') {
+    } else if (SEL === '아낌e 보금자리론') {
       det.kind = 'bg'; det.base = bg.base; det.K = bg.K; det.pref = bg.pref;
       det.cap = 0.010; det.floor = 0.01; det.ltv = ltv_bg; det.dti = dti_bg; det.lims = bg.lims;
     } else {
@@ -2417,7 +2440,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     put('meta:detAddMethod', radd); put('meta:policyTerm', term_pol);
     put('meta:nbBase', rate_nb(inc, term_pol)); put('meta:nwBase', base_nw); put('meta:ddBase', base_dd);
     put('meta:bgBase', bg.base); put('meta:bgPref', bg.pref);
-    put('meta:dtiIncNw', dti_inc_nw); put('meta:dtiIncBg', dti_inc_bg);
+    put('meta:dtiIncNw', dti_inc_nw); put('meta:dtiIncBg', dti_inc_bg); put('meta:dtiIncDd', dti_inc_dd);
     put('meta:limitLtvNb', nb.lims[1]); put('meta:limitLtvNw', nw.lims[1]); put('meta:limitLtvDd', dd.lims[1]);
     put('meta:limitLtvBg', bg.lims[1]); put('meta:limitLtvBank', bk.lims[0]);
     put('meta:limitDtiNb', nb.lims[2]); put('meta:limitDtiNw', nw.lims[2]); put('meta:limitDtiDd', dd.lims[2]);
@@ -2484,6 +2507,15 @@ var KIT_CONFIG = {
     s = s.replace(/\.?0+$/, '');
     if (s === '-0' || s === '') s = '0';
     return s + '%p';
+  }
+  /* 소수 셋째 자리까지 표시하되 끝의 0은 떼는 % 표기 (예: 4.725%, 4.75%, 7.3%) */
+  function pctTrim(v, d) {
+    if (v === '' || v === null || v === undefined || typeof v === 'string') return '—';
+    var n = Number(v); if (!isFinite(n)) return '—';
+    var s = (n * 100).toFixed(d === undefined ? 3 : d);
+    if (s.indexOf('.') >= 0) s = s.replace(/\.?0+$/, '');
+    if (s === '-0' || s === '') s = '0';
+    return s + '%';
   }
   function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
   function setHTML(id, h) { var el = $(id); if (el) el.innerHTML = h; }
@@ -2565,7 +2597,7 @@ var KIT_CONFIG = {
   var moneyIds = ['income', 'income_self', 'net_asset', 'price', 'appraisal', 'public_price', 'deduct',
     'other_cost', 'loan_wish', 'credit_bal', 'minus_limit', 'other_annual', 'lawyer_extra'];
   var intIds = ['age', 'children', 'add_birth', 'old_child', 'houses', 'fix_years'];
-  var decIds = ['growth', 'bank_rate', 'bond_discount'];
+  var decIds = ['growth', 'bank_rate', 'bond_discount', 'area', 'credit_rate', 'minus_rate'];  // P1-1: area·credit_rate·minus_rate 추가
   var selIds = ['region', 'bond_area', 'cheongyak', 'htype', 'term', 'dsr_cap', 'product', 'policy_rate_type'];
 
   function formatMoneyInput(el) {
@@ -2727,8 +2759,8 @@ var KIT_CONFIG = {
     bank: [
       '담보주택 평가액 입력 (LTV 기준)',
       '매매가 입력',
-      'DSR 여력 — 소득 × 규제비율 − 기존 부채 > 0',
-      '소득 입력',
+      'DSR 여력 — 소득 × 규제비율 − 기존 부채 > 0 (총대출 1억 초과 차주)',
+      '차주단위 DSR 대상 — 총대출(기존 부채 + 신규 주담대) 1억 원 초과',
       '성년 — 만 19세 이상'
     ]
   };
@@ -2749,18 +2781,31 @@ var KIT_CONFIG = {
       if (rowEl) rowEl.className = (p.name === rec) ? 'hi' : '';
     }
     setText('cmpRec', rec);
+    var blocksC = O['meta:blocks'];
+    var recIsProd = false;
+    for (var j = 0; j < PRODS.length; j++) if (PRODS[j].name === rec) recIsProd = true;
     var chosen = null;
-    for (var j = 0; j < PRODS.length; j++) if (PRODS[j].name === rec) chosen = PRODS[j];
+    for (var j2 = 0; j2 < PRODS.length; j2++) if (PRODS[j2].name === rec) chosen = PRODS[j2];
     if (chosen) {
       var r2 = chosen.idx;
       setText('cmpRecDetail', won(O['02:D' + r2]) + ' · ' + pct(O['02:E' + r2], 2) + ' · 월 ' + won(O['02:F' + r2]));
+    } else {
+      setText('cmpRecDetail', '—');
     }
     var sc = [O['02:J7'], O['02:J8'], O['02:J9'], O['02:J10'], O['02:J11']];
     var scTxt = [];
     for (var s = 0; s < PRODS.length; s++) scTxt.push(PRODS[s].name + ' ' + (sc[s] >= 0 ? fmt(sc[s]) : '—'));
     setText('cmpScores', scTxt.join(' · '));
-    var passCnt = sc.filter(function (x) { return x >= 0; }).length;
-    setText('cmpVerdict', passCnt > 0 ? ('추천: ' + rec + ' — 자격 충족 상품 ' + passCnt + '개 중 종합 1위') : '자격을 충족하는 상품이 없습니다 — 입력값과 체크리스트를 확인하세요');
+    var passCnt = 0;
+    for (var p2 = 0; p2 < PRODS.length; p2++) {
+      var bk2 = blocksC && blocksC[PRODS[p2].k];
+      if (bk2 && bk2.status === '충족') passCnt++;
+    }
+    var verdict;
+    if (passCnt > 0) verdict = '추천: ' + rec + ' — 자격 충족 상품 ' + passCnt + '개 중 종합 1위';
+    else if (!recIsProd && rec === '입력 대기') verdict = '입력 대기 — 비어 있는 입력값을 채우면 5개 상품을 비교해 추천합니다.';
+    else verdict = '충족 상품 없음 — 입력값과 자격 체크리스트를 확인하세요.';
+    setText('cmpVerdict', verdict);
     var cb = $('cmpBadge');
     if (cb) { cb.className = 'badge ' + (passCnt > 0 ? 'ok' : 'warn'); cb.textContent = '자격 충족 ' + passCnt + '개'; }
   }
@@ -2770,7 +2815,14 @@ var KIT_CONFIG = {
     var kind = String(O['meta:detKind']);
     var blocks = O['meta:blocks'];
     var blk = blocks[kind];
-    setText('detTitle', p3 + (p3 === String(O['02:C13']) ? ' — 추천 상품' : ' — 선택 상품'));
+    var rec0 = String(O['02:C13']);
+    var p3IsProd = false;
+    for (var pi = 0; pi < PRODS.length; pi++) if (PRODS[pi].name === p3) p3IsProd = true;
+    if (p3IsProd) setText('detTitle', p3 + (p3 === rec0 ? ' — 추천 상품' : ' — 선택 상품'));
+    else setText('detTitle', (rec0 === '입력 대기' ? '입력 대기' : '충족 상품 없음') + ' — 자동 추천이 상품을 고르지 못해 참고로 시중은행 주담대 기준을 표시합니다');
+    // P2-12: 시중은행 주담대 LTV 근거 문단은 시중은행 상세일 때만 표시
+    var lr = $('detLimitRule');
+    if (lr) lr.hidden = (kind !== 'bank');
     var db = $('detBadge');
     if (db) { db.textContent = blk.status; db.className = 'badge ' + (blk.status === '충족' ? 'ok' : (blk.status === '미충족' ? 'fail' : 'skip')); }
 
@@ -2809,19 +2861,26 @@ var KIT_CONFIG = {
       setText('detCapProd', won(capProd) + ' (' + (kind === 'bg' ? (String(P.first_home) === '예' ? '생애최초 4.2억' : (Number(P.children) >= 2 ? '다자녀 4억' : '일반 3.6억')) : (kind === 'nb' ? (String(P.old_contract) === '예' ? '경과조치 5억' : '4억') : (kind === 'nw' ? (String(P.old_contract) === '예' ? '경과조치 4억' : '3.2억') : '유형별 한도')))) + ')';
     }
     setText('detCapLtv', won(capLtv) + ' = 평가액 ' + won(app) + ' × ' + pct(ltv, 0) + ' − 차감 ' + won(deduct));
+    var dsrExempt = Number(O['meta:dsrExempt']) === 1;
     if (kind === 'bank') {
-      setText('detCapDti', won(capDti) + ' = (연소득 ' + won(O['meta:dsrIncome']) + ' × ' + pct(O['meta:dsrCap'], 0) + ' − 기존 부채 ' + won(O['meta:debtAnnual']) + ') ÷ 환산계수 (심사금리 ' + pct(O['meta:stressRate'], 2) + ')');
+      if (dsrExempt) {
+        setText('detCapDti', won(capDti) + ' = 총대출 1억 원 이하 한도 (기존 부채 ' + won(O['meta:bankExisting']) + ' + 신규 주담대 ' + won(capDti) + ') — 차주단위 DSR 미적용 · DSR 40% 한도(' + won(O['meta:bankDsrCap']) + ')는 적용하지 않음');
+      } else {
+        setText('detCapDti', won(capDti) + ' = (연소득 ' + won(O['meta:dsrIncome']) + ' × ' + pct(O['meta:dsrCap'], 0) + ' − 기존 부채 ' + won(O['meta:debtAnnual']) + ') ÷ 환산계수 (심사금리 ' + pctTrim(O['meta:stressRate'], 3) + ')');
+      }
     } else if (kind === 'bg') {
       setText('detCapDti', won(capDti) + ' = (연소득 ' + won(O['meta:dtiIncBg']) + ' × DTI ' + pct(dti, 0) + ' − 기존 부채 이자 ' + won(O['meta:debtInterest']) + ') ÷ 환산계수');
     } else {
-      setText('detCapDti', won(capDti) + ' = (연소득 ' + won(P.income || 0) + ' × DTI 60% − 기존 부채 이자 ' + won(O['meta:debtInterest']) + ') ÷ 환산계수');
+      var dtiInc = kind === 'nw' ? O['meta:dtiIncNw'] : (kind === 'dd' ? O['meta:dtiIncDd'] : (P.income || 0));
+      setText('detCapDti', won(capDti) + ' = (연소득 ' + won(dtiInc) + ' × DTI ' + pct(dti, 0) + ' − 기존 부채 이자 ' + won(O['meta:debtInterest']) + ') ÷ 환산계수');
     }
     setText('detCapPrice', won(capPrice));
     var limit = O['03:D8'];
     setText('detLimit', blk.status === '충족' ? won(limit) : '— (' + blk.status + ')');
 
     // 최솟값 안내
-    var names = ['① 호당 한도' + (kind === 'bank' ? '·금액상한' : ''), '② 담보평가액 × LTV − 차감', kind === 'bank' ? '③ DSR 한도' : '③ DTI 한도', '④ 매매가격'];
+    var names = ['① 호당 한도' + (kind === 'bank' ? '·금액상한' : ''), '② 담보평가액 × LTV − 차감',
+      kind === 'bank' ? (dsrExempt ? '③ 총대출 1억 원 이하 한도(DSR 미적용)' : '③ DSR 한도') : '③ DTI 한도', '④ 매매가격'];
     var arr = [capProd, capLtv, capDti, capPrice];
     var mi = 0; for (var q = 1; q < 4; q++) if (arr[q] < arr[mi]) mi = q;
     if (blk.status === '충족') {
@@ -2846,7 +2905,8 @@ var KIT_CONFIG = {
     }
     setText('detRateLocal', localCut > 0 ? '−0.20%p (지방 — 서울·인천·경기 외)' : '0%p (수도권)');
     if (kind === 'bank') {
-      setText('detRateStress', '+' + pp(O['meta:stressAdd']) + ' → 심사금리 ' + pct(O['meta:stressRate'], 2) + ' (한도 산정에만 사용)');
+      var sAdd = O['meta:stressAdd'] || 0;
+      setText('detRateStress', (sAdd > 0 ? '+' : '') + pp(sAdd, 3) + ' → 심사금리 ' + pctTrim(O['meta:stressRate'], 3) + ' (한도 산정에만 사용)');
     } else if (kind === 'bg') {
       setText('detRateStress', '해당 없음 — 보금자리론은 DSR 미적용' + (String(P.regulated) === '예' ? ' · 규제지역 가산 +0.20%p 포함' : ''));
     } else {
@@ -2855,44 +2915,60 @@ var KIT_CONFIG = {
     if (kind === 'bank') {
       setText('detRatePref', '해당 없음 (시중은행 금리에 우대 미반영)');
     } else if (kind === 'bg') {
-      setText('detRatePref', '−' + pp(pref) + ' (상한 ' + pp(cap) + ' · 최저 ' + pct(floor, 2) + ')');
+      setText('detRatePref', (pref > 0 ? '−' + pp(pref) : '0%p') + ' (상한 ' + pp(cap) + ' · 최저 ' + pct(floor, 2) + ')');
     } else {
-      setText('detRatePref', '−' + pp(pref) + ' (상한 ' + pp(cap) + ' · 하한 ' + pct(floor, 2) + ')');
+      setText('detRatePref', (pref > 0 ? '−' + pp(pref) : '0%p') + ' (상한 ' + pp(cap) + ' · 하한 ' + pct(floor, 2) + ')');
     }
     setText('detRateFinal', pct(final, 2));
 
     // 우대 구성
     var cheongAmt = ({ '5년·60회 이상': 0.003, '10년·120회 이상': 0.004, '15년·180회 이상': 0.005 })[P.cheongyak] || 0;
     var partsP = [];
-    if (cheongAmt > 0) partsP.push('청약 ' + pp(cheongAmt));
-    if (String(P.econtract) === '예') partsP.push('전자계약 0.1%p');
-    if (String(P.apply30) === '예') partsP.push('30% 이하 신청 0.1%p');
-    if (String(P.prepay40) === '예') partsP.push('중도상환 0.2%p');
+    var extraP = [];
+    if (cheongAmt > 0) extraP.push('청약 ' + pp(cheongAmt));
+    if (String(P.econtract) === '예') extraP.push('전자계약 0.1%p');
+    if (String(P.apply30) === '예') extraP.push('30% 이하 신청 0.1%p');
+    if (String(P.prepay40) === '예') extraP.push('중도상환 0.2%p');
+    var ruleTxt = '';
     if (kind === 'nb') {
       if ((P.add_birth || 0) > 0) partsP.push('추가 출산 ' + pp(P.add_birth * 0.002));
       if ((P.old_child || 0) > 0) partsP.push('기존 자녀 ' + pp(P.old_child * 0.001 + Math.max(0, (P.old_child || 0) - 2) * 0.001));
+      partsP = partsP.concat(extraP);
+      ruleTxt = '신생아 특례는 추가 출산·기존 자녀·청약·전자계약·30% 이하·중도상환 우대를 모두 합산합니다(상한 0.5%p).';
     } else if (kind === 'nw' || kind === 'dd') {
+      // 기본 우대(신혼·생애최초·자녀·한부모)는 택 1 — 실제 적용된 가장 큰 항목 하나만 표시
+      var baseC = [];
+      if (String(P.newlywed) === '예') baseC.push(['신혼 0.2%p', 0.002]);
+      if (String(P.first_home) === '예') baseC.push(['생애최초 0.2%p', 0.002]);
       var ch = P.children || 0;
-      if (ch >= 3) partsP.push('다자녀 ' + pp(0.007, 0));
-      else if (ch === 2) partsP.push('2자녀 ' + pp(0.005, 0));
-      else if (ch === 1) partsP.push('1자녀 ' + pp(0.003, 0));
-      if (String(P.newlywed) === '예') partsP.push('신혼 0.2%p');
-      if (String(P.first_home) === '예') partsP.push('생애최초 0.2%p');
-      if (String(P.single_parent) === '예' && (P.income || 0) <= 60e6) partsP.push('한부모 0.5%p');
+      if (ch >= 3) baseC.push(['다자녀 0.7%p', 0.007]);
+      else if (ch === 2) baseC.push(['2자녀 0.5%p', 0.005]);
+      else if (ch === 1) baseC.push(['1자녀 0.3%p', 0.003]);
+      if (String(P.single_parent) === '예' && (P.income || 0) <= 60e6) baseC.push(['한부모 0.5%p', 0.005]);
+      var bestP = null;
+      for (var bi = 0; bi < baseC.length; bi++) if (bestP === null || baseC[bi][1] > bestP[1]) bestP = baseC[bi];
+      if (bestP) partsP.push(bestP[0]);
+      partsP = partsP.concat(extraP);
+      ruleTxt = '기본 우대(신혼·생애최초·자녀·한부모)는 택 1, 청약·전자계약·30% 이하·중도상환은 추가(중복 가능)입니다.';
     } else if (kind === 'bg') {
-      partsP.push('전자약정 0.1%p');
-      if (String(P.newlywed) === '예' && (P.income || 0) <= 70e6) partsP.push('신혼 0.3%p');
-      if (String(P.maternity) === '예' && (P.income || 0) <= 70e6) partsP.push('신생아 0.2%p');
+      var bgC = [];
+      if (String(P.newlywed) === '예' && (P.income || 0) <= 70e6) bgC.push(['신혼 0.3%p', 0.003]);
+      if (String(P.maternity) === '예' && (P.income || 0) <= 70e6) bgC.push(['신생아 0.2%p', 0.002]);
+      var bestB = null;
+      for (var bj = 0; bj < bgC.length; bj++) if (bestB === null || bgC[bj][1] > bestB[1]) bestB = bgC[bj];
+      if (bestB) partsP.push(bestB[0]);
       if ((P.children || 0) >= 3) partsP.push('다자녀 0.7%p');
       else if ((P.children || 0) === 2) partsP.push('다자녀 0.5%p');
       if (String(P.single_parent) === '예' && (P.income || 0) <= 70e6) partsP.push('한부모 0.7%p');
       if ((P.age || 0) > 0 && (P.age || 0) < 40 && (P.income || 0) <= 70e6) partsP.push('저소득청년 0.1%p');
+      partsP.push('전자약정 0.1%p');
+      ruleTxt = '보금자리론은 신혼·신생아 중 택 1에 다자녀·한부모·저소득청년·전자약정(0.1%p)을 더해 합계 1.0%p 한도로 적용합니다.';
     }
     var pn = partsP.length ? partsP.join(' + ') : '우대 항목 없음';
     if (kind === 'bank') {
       setText('detPrefNote', '시중은행 주담대는 우대금리를 계산하지 않습니다. 실제 금리는 은행 상품·신용점수에 따라 달라집니다.');
     } else {
-      setText('detPrefNote', '우대 구성: ' + pn + ' → 합계(상한 적용 후) ' + pp(pref) + '. 우대 항목 중복 규칙: 디딤돌 기본 우대(신혼·생애최초·자녀·한부모)는 택 1, 청약·전자계약·30% 이하·중도상환은 추가(중복 가능).');
+      setText('detPrefNote', '우대 구성: ' + pn + ' → 합계(상한 적용 후) ' + pp(pref) + '. ' + ruleTxt);
     }
 
     var rateNote;
@@ -2902,11 +2978,11 @@ var KIT_CONFIG = {
       rateNote = '특례금리(A) 기본 5년' + (ab > 0 ? ' + 추가 출산 ' + ab + '명 × 5년 = 최대 ' + yrs + '년' : ' (신생아 자녀가 1명뿐이면 추가출산 우대 없음)') +
         '. 종료 후: 소득 8,500만 이하 A1 = 특례금리 + 0.75%p, 8,500만 초과 A2 = 한국은행·은행연합회 고시 금리 연동(하한 별도). 이 계산기의 월 상환액은 현재 금리가 만기까지 유지된다고 가정합니다.';
     } else if (kind === 'nw' || kind === 'dd') {
-      rateNote = '표 금리(우대 전)에 지방 −0.2%p·금리방식 가산·우대를 반영했습니다. 우대 적용기간(기본 5년, 자녀 우대는 자녀 1명당 5년·최대 15년)이 지나면 u대 없는 금리로 바뀌지만, 이 계산기는 전체 기간 동일 금리로 가정합니다.';
+      rateNote = '표 금리(우대 전)에 지방 −0.2%p·금리방식 가산·우대를 반영했습니다. 우대 적용기간(기본 5년, 자녀 우대는 자녀 1명당 5년·최대 15년)이 지나면 우대 없는 금리로 바뀌지만, 이 계산기는 전체 기간 동일 금리로 가정합니다.';
     } else if (kind === 'bg') {
       rateNote = '아낌e 보금자리론 금리 2026-12 공시 5.00~5.30% 기준 — 2027년 1월 금리는 매월 초 공시 예정 확인 필요. 규제지역이면 +0.2%p가 붙고, 우대금리는 1.0%p 한도(전자약정·전자등기 0.1%p 포함 처리 확인 필요 — 공사 최저금리 예시 4.00% 기준)입니다.';
     } else {
-      rateNote = '시중은행 주담대는 입력한 약정금리(연 ' + pct(base, 2) + ') 기준입니다. 스트레스 가산금리 ' + pp(O['meta:stressAdd']) + '는 한도 산정용 심사금리(' + pct(O['meta:stressRate'], 2) + ')에만 더해지고, 실제 부담 이자는 변하지 않습니다. LTV는 규제지역 무주택 40%(서민·실수요자 60% 별도), 생애최초 수도권·규제지역 70% / 수도권 밖 비규제 80%이고, 금액상한 6/4/2억은 수도권·규제지역에만 적용됩니다(지방 한도 없음).';
+      rateNote = '시중은행 주담대는 입력한 약정금리(연 ' + pct(base, 2) + ') 기준입니다. 스트레스 가산금리 ' + pp(O['meta:stressAdd'], 3) + '는 한도 산정용 심사금리(' + pctTrim(O['meta:stressRate'], 3) + ')에만 더해지고, 실제 부담 이자는 변하지 않습니다. LTV는 규제지역 무주택 40%(서민·실수요자 60% 별도), 생애최초 수도권·규제지역 70% / 수도권 밖 비규제 80%이고, 금액상한 6/4/2억은 수도권·규제지역에만 적용됩니다(지방 한도 없음).';
     }
     setText('detRateNote', rateNote);
   }
@@ -2916,8 +2992,16 @@ var KIT_CONFIG = {
     var L03 = O['meta:L03'], t03 = O['meta:t03'], rate03 = O['03:D9'];
     setText('payBadge', S.method + (S.defer === '1년 거치' ? ' · 1년 거치' : ''));
     var pb = $('payBadge'); if (pb) pb.className = 'badge ok';
-    setText('payVerdict', p3 + ' · 대출 ' + wonShort(L03) + ' · 금리 ' + pct(rate03, 2) + ' · ' + t03 + '년 ' + S.method +
-      (S.defer === '1년 거치' ? ' (1년 거치)' : '') + ' → 최대 월 ' + won(O['03:D14']));
+    var p3ProdPay = false;
+    for (var ppi = 0; ppi < PRODS.length; ppi++) if (PRODS[ppi].name === p3) p3ProdPay = true;
+    if (p3ProdPay) {
+      setText('payVerdict', p3 + ' · 대출 ' + wonShort(L03) + ' · 금리 ' + pct(rate03, 2) + ' · ' + t03 + '년 ' + S.method +
+        (S.defer === '1년 거치' ? ' (1년 거치)' : '') + ' → 최대 월 ' + won(O['03:D14']));
+    } else {
+      setText('payVerdict', p3 === '입력 대기'
+        ? '입력 대기 — 비어 있는 입력값을 채우면 상환액을 계산합니다.'
+        : '충족 상품 없음 — 자격 요건을 확인하면 상환액이 계산됩니다.');
+    }
     var wish = P.loan_wish;
     setText('payLoanNote', '실행액 ' + won(L03) + (wish && wish > 0 ? ' (희망 대출금액 ' + won(wish) + '과 한도 중 작은 금액)' : ' (한도 전액)') +
       ' · 기준 소득 월 ' + won((P.income || 0) / 12) + ' · 월소득 대비 = 최대 월 상환액 ÷ 월소득.');
@@ -2954,7 +3038,8 @@ var KIT_CONFIG = {
     var metro = Number(O['meta:metro']) === 1;
     setText('dsrBadge', metro ? '수도권·규제지역 3.0%' : '지방 1.5% × 50%');
     var db = $('dsrBadge'); if (db) db.className = 'badge ok';
-    setText('dsrVerdict', '스트레스 가산 +' + pp(O['meta:stressAdd']) + ' → 심사금리 ' + pct(O['03:C39'], 2) +
+    var dsrAddV = O['meta:stressAdd'] || 0;
+    setText('dsrVerdict', '스트레스 가산 ' + (dsrAddV > 0 ? '+' : '') + pp(dsrAddV, 3) + ' → 심사금리 ' + pctTrim(O['03:C39'], 3) +
       ' (실제 ' + pct(O['03:C34'], 2) + ') · 시중은행 주담대 한도 ' + won(O['03:C40']));
     setText('dsrIncome', won(O['03:C30']));
     setText('dsrCap', pct(O['03:C31'], 0));
@@ -2964,8 +3049,8 @@ var KIT_CONFIG = {
     setText('dsrBase', pct(O['03:C35'], 2));
     setText('dsrBaseRatio', pct(O['03:C36'], 0));
     setText('dsrTypeRatio', pct(O['03:C37'], 0));
-    setText('dsrAdd', pp(O['03:C38']));
-    setText('dsrStressRate', pct(O['03:C39'], 2));
+    setText('dsrAdd', pp(O['03:C38'], 3));
+    setText('dsrStressRate', pctTrim(O['03:C39'], 3));
     setText('dsrBankLimit', won(O['03:C40']));
     setText('dsrRealDsr', won(O['03:C41']) + ' · DSR ' + pct(O['03:C43'], 1));
     setText('dsrStressDsr', won(O['03:C42']) + ' · DSR ' + pct(O['03:C44'], 1));
@@ -2981,6 +3066,7 @@ var KIT_CONFIG = {
       : '지방(수도권 밖 비규제): 스트레스 금리 1.5% × 50%(2단계) × 유형별 비율 → 변동형 0.75%p. 2027-06-30까지 연장 예고.') +
       ' 비중 = ' + (P.fix_years || 0) + '년 ÷ ' + O['meta:termBank'] + '년 = ' + (frac * 100).toFixed(1) + '% → ' + bandTxt + ' → 적용비율 ' + pct(O['03:C37'], 0) + '.' +
       ' 2027 상반기 스트레스 금리 실제 값은 2026-12 말 은행연합회 고시 예정(확인 필요) — 현행 값 기준 추정. 2027-07-01 이후 지방 단계는 미정(확인 필요).';
+    if (Number(O['meta:dsrExempt']) === 1) note += ' 총대출(기존 부채 ' + won(O['meta:bankExisting']) + ' + 신규 주담대) 1억 원 이하 차주는 차주단위 DSR을 적용하지 않아 시중은행 주담대 한도는 LTV·금액상한·매매가와 1억 원 한도 중 최솟값으로 계산했습니다.';
     setText('dsrNote', note);
   }
 
@@ -3081,8 +3167,11 @@ var KIT_CONFIG = {
     var p3 = String(O['meta:P03']);
     var blocks = O['meta:blocks'];
     var blk = blocks[String(O['meta:detKind'])];
-    if (blk.status === '미충족') items.push(['fail', '자격 미충족', p3 + ' — 체크리스트의 미충족 항목을 확인하세요. 한도가 0원으로 표시됩니다.']);
-    if (blk.status === '입력 대기') items.push(['', '입력 대기', p3 + ' — 비어 있는 입력값이 있어 일부 항목을 판정하지 못했습니다.']);
+    var p3ProdW = false;
+    for (var wj = 0; wj < PRODS.length; wj++) if (PRODS[wj].name === p3) p3ProdW = true;
+    var p3Lbl = p3ProdW ? p3 : '5개 상품';
+    if (blk.status === '미충족') items.push(['fail', '자격 미충족', p3Lbl + ' — 체크리스트의 미충족 항목을 확인하세요. 한도가 0원으로 표시됩니다.']);
+    if (blk.status === '입력 대기') items.push(['', '입력 대기', p3Lbl + ' — 비어 있는 입력값이 있어 일부 항목을 판정하지 못했습니다.']);
     if ((P.loan_wish || 0) > 0 && (P.loan_wish || 0) > O['03:D8']) items.push(['', '희망금액 조정', '희망 대출금액(' + won(P.loan_wish) + ')이 한도보다 커서 한도 전액 ' + won(O['03:D8']) + '으로 계산했습니다.']);
     if (String(P.econtract) === '예') items.push(['', '전자계약 우대', '부동산 전자계약 우대 0.1%p는 2026-12-31 신규 접수분까지입니다 — 2027년 접수분 연장 여부는 확인 필요.']);
     if (String(P.youth_act) === '반영') items.push(['', '개정안 반영', '40세 미만 생애최초 취득세 300만 원은 2026-12-21 국회 행안위 의결 개정안(본회의·공포 전) 기준입니다.']);
@@ -3115,19 +3204,33 @@ var KIT_CONFIG = {
     var L03 = O['meta:L03'], rate03 = O['03:D9'], t03 = O['meta:t03'];
     var rec = String(O['02:C13']);
     var refurse = (L03 > 0 && O['03:D14'] > 0);
+    var recIsProd = false;
+    for (var ri = 0; ri < PRODS.length; ri++) if (PRODS[ri].name === rec) recIsProd = true;
+    var auto = String(P.product) === '자동 추천';
+    var blkRes = O['meta:blocks'][String(O['meta:detKind'])];
 
     /* 결과 요약 */
     setText('resBadge1', '2027-01-01 기준');
-    var stText = L03 > 0 ? '계산 완료' : (p3 === rec ? '자격 확인' : '한도 0원');
+    var stText;
+    if (L03 > 0) stText = '계산 완료';
+    else if (blkRes && blkRes.status === '입력 대기') stText = '입력 대기';
+    else if (auto && !recIsProd) stText = rec;
+    else stText = (p3 === rec ? '자격 확인' : '한도 0원');
     setText('resBadge2', stText);
-    setText('resBadge3', (String(P.product) === '자동 추천' ? '추천 · ' : '선택 · ') + p3);
-    setText('resLabel', (String(P.product) === '자동 추천' ? '추천 상품 · 예상 대출한도' : '선택 상품 · 예상 대출한도'));
+    setText('resBadge3', auto ? (recIsProd ? '추천 · ' + p3 : rec) : ('선택 · ' + p3));
+    setText('resLabel', auto ? (recIsProd ? '추천 상품 · 예상 대출한도' : '예상 대출한도') : '선택 상품 · 예상 대출한도');
     setText('resAmount', fmt(rndA(L03)));
     var outEl = $('resultOut');
     if (outEl) outEl.classList.toggle('zero', !refurse);
-    setText('resSub', p3 + (String(P.product) === '자동 추천' ? ' (추천)' : '') + ' · ' + wonShort(L03) + ' · 금리 ' + pct(rate03, 2) +
-      ' · ' + t03 + '년 ' + S.method + (S.defer === '1년 거치' ? ' (1년 거치)' : '') +
-      ' · 월 ' + won(O['03:D14']) + (String(P.old_contract) === '예' ? ' · 경과조치(2025-06-27 이전 계약) 적용' : ''));
+    if (auto && !recIsProd) {
+      setText('resSub', rec === '입력 대기'
+        ? '입력 대기 — 비어 있는 입력값을 채우면 추천 상품과 한도를 계산합니다.'
+        : '충족 상품 없음 — 입력값과 자격 체크리스트를 확인하세요.');
+    } else {
+      setText('resSub', p3 + (auto ? ' (추천)' : '') + ' · ' + wonShort(L03) + ' · 금리 ' + pct(rate03, 2) +
+        ' · ' + t03 + '년 ' + S.method + (S.defer === '1년 거치' ? ' (1년 거치)' : '') +
+        ' · 월 ' + won(O['03:D14']) + (String(P.old_contract) === '예' ? ' · 경과조치(2025-06-27 이전 계약) 적용' : ''));
+    }
     setText('kpiRate', pct(rate03, 2));
     setText('kpiMonthly', won(O['03:D14']));
     setText('kpiTotalInt', won(O['03:D15']));
@@ -3135,7 +3238,7 @@ var KIT_CONFIG = {
     setText('kpiTax', won(O['05:D19']));
     setText('kpiCost', won(O['05:D40']));
     setText('kpiOwn', won(O['05:D48']));
-    setText('kpiStress', pct(O['03:C39'], 2));
+    setText('kpiStress', pctTrim(O['03:C39'], 3));
 
     renderCmp(O);
     renderDetail(O, P);
