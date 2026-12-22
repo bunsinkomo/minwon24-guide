@@ -472,6 +472,15 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           <p class="hint">한부모는 6+6 대신 1~3개월 상한 300만원·최대 18개월 특례를 적용합니다.</p>
         </div>
       </div>
+
+      <div class="field">
+        <span class="label" id="disabledLabel">중증장애아동 부모 여부 <span class="opt">1년 6개월 특례 · 2025-02-23 시행</span></span>
+        <div class="seg" role="group" aria-labelledby="disabledLabel">
+          <button type="button" data-disabled="아니오" aria-pressed="true">아니오</button>
+          <button type="button" data-disabled="예" aria-pressed="false">예</button>
+        </div>
+        <p class="hint">자녀가 중증장애아동이면 부모 모두 3개월 이상 사용 조건 없이 최대 18개월까지 육아휴직급여를 받습니다(기본 12개월).</p>
+      </div>
     </div>
 
     <!-- 2. 부모 통상임금·사업장 -->
@@ -1538,6 +1547,13 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
   function s(x) { return (x === null || x === undefined) ? '' : String(x); }
   function isnum(x) { return typeof x === 'number' && isFinite(x); }
   function numstr(x) { return String(x); }
+  /* P1-1: 통상임금 공란(빈 문자열·null·0원 이하)은 0원 임금이 아니라 '입력 대기'로 본다 */
+  function blank_wage(x) {
+    if (x === null || x === undefined) return true;
+    if (typeof x === 'string') { var t = x.replace(/[^0-9.]/g, ''); if (t === '') return true; return Number(t) <= 0; }
+    if (typeof x !== 'number' || !isFinite(x)) return true;
+    return x <= 0;
+  }
   function t_num(x) {
     var r = rnd(x);
     return String(r).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
@@ -1558,7 +1574,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var C = CONST;
     P = P || {};
     var O = {};
-    var w1 = num(P.w1), w2 = num(P.w2);
+    var w1_missing = blank_wage(P.w1), w2_missing = blank_wage(P.w2);
+    var w1 = w1_missing ? 0 : num(P.w1), w2 = w2_missing ? 0 : num(P.w2);
     var single = s(P.single), size1 = s(P.size1), size2 = s(P.size2);
     var ins1 = s(P.ins1), ins2 = s(P.ins2);
     var bd = parseDate(P.birthdate);
@@ -1566,7 +1583,11 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var ctype = s(P.child_type);
     var raw_s1 = P.start1, raw_s2 = P.start2;
     var start1 = num(raw_s1), start2 = num(raw_s2);
-    var age_ok = s(P.age_ok), m1 = num(P.months1), m2 = num(P.months2);
+    var age_ok = s(P.age_ok), m1_raw = num(P.months1), m2_raw = num(P.months2);
+    /* P1-3: 육아휴직은 부모당 최대 18개월 — 초과 입력은 18개월로 캡 */
+    var m1 = Math.min(m1_raw, C.leave_ext_months), m2 = Math.min(m2_raw, C.leave_ext_months);
+    /* P1-2: 중증장애아동 부모 특례 (2025-02-23 시행) */
+    var disabled = s(P.disabled_child);
     var region = s(P.region), order = s(P.order);
     var red1 = s(P.red1), r1pre = num(P.red1_pre), r1post = num(P.red1_post), r1m = num(P.red1_months);
     var red2 = s(P.red2), r2pre = num(P.red2_pre), r2post = num(P.red2_post), r2m = num(P.red2_months);
@@ -1597,14 +1618,18 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var ext18;
     if (m1 === 0 && m2 === 0) ext18 = '입력 대기';
     else if (single === '예') ext18 = '가능 — 한부모 (최대 18개월)';
+    else if (disabled === '예') ext18 = '가능 — 중증장애아동 부모 (최대 18개월)';
     else if (m1 >= C.leave_ext_min && m2 >= C.leave_ext_min) ext18 = '가능 — 부모 모두 각 3개월 이상 사용 (최대 18개월)';
     else ext18 = '불가 — 부모 모두 각 3개월 이상 사용 시 가능 (기본 12개월)';
 
     var leave_check;
     var ext_unmet = (ext18.indexOf('불가') >= 0);
-    if (m1 === 0 && m2 === 0) leave_check = '입력 대기';
-    else if (m1 > C.leave_base_months && ext_unmet) leave_check = '⚠ 12개월 초과 — 1년 6개월 요건 미충족';
-    else if (m2 > 0 && m2 > C.leave_base_months && ext_unmet) leave_check = '⚠ 부모2 12개월 초과 — 1년 6개월 요건 미충족';
+    if (m1_raw === 0 && m2_raw === 0) leave_check = '입력 대기';
+    else if (m1_raw > C.leave_base_months && ext_unmet) leave_check = '⚠ 12개월 초과 — 1년 6개월 요건 미충족';
+    else if (m2_raw > 0 && m2_raw > C.leave_base_months && ext_unmet) leave_check = '⚠ 부모2 12개월 초과 — 1년 6개월 요건 미충족';
+    else if (m1_raw > C.leave_ext_months && m2_raw > C.leave_ext_months) leave_check = '⚠ 부모 모두 최대 18개월 초과 — 18개월로 반영';
+    else if (m1_raw > C.leave_ext_months) leave_check = '⚠ 부모1 최대 18개월 초과 — 18개월로 반영';
+    else if (m2_raw > C.leave_ext_months) leave_check = '⚠ 부모2 최대 18개월 초과 — 18개월로 반영';
     else leave_check = 'OK — 최대 ' + numstr(Math.max(m1, m2)) + '개월 사용';
     /* D-1 수정: 1년 6개월 요건 미충족 시 급여는 기본 한도(leave_base_months=12)까지만 반영 */
     var m1_eff = ext_unmet ? Math.min(m1, C.leave_base_months) : m1;
@@ -1643,10 +1668,13 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     else if (ctype === '미숙아') { birth_days = C.birth_days_premature; paid_days = C.birth_paid_single; }
     else { birth_days = C.birth_days_single; paid_days = C.birth_paid_single; }
 
-    O['01:D41'] = joint_ok; O['01:D42'] = common; O['01:D43'] = type1; O['01:D44'] = type2;
+    O['01:D41'] = joint_ok; O['01:D42'] = common; O['01:D43'] = w1_missing ? '입력 대기' : type1; O['01:D44'] = w2_missing ? '입력 대기' : type2;
     O['01:D45'] = ext18; O['01:D46'] = leave_check; O['01:D47'] = redchk1; O['01:D48'] = redchk2;
     O['01:D49'] = req1; O['01:D50'] = req2; O['01:D51'] = minwage;
     O['01:D52'] = birth_days; O['01:D53'] = paid_days;
+    /* P1-1: 통상임금 공란 상태 노출 (D54 부모1 · D55 부모2) */
+    O['01:D54'] = w1_missing ? '입력 대기 — 부모1 통상임금' : 'OK';
+    O['01:D55'] = w2_missing ? '입력 대기 — 부모2 통상임금' : 'OK';
 
     /* ── 02 육아휴직 ── */
     var jcaps = [C.joint_cap1, C.joint_cap2, C.joint_cap3, C.joint_cap4, C.joint_cap5, C.joint_cap6];
@@ -1680,6 +1708,9 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var p1 = leave_rows(w1, m1_eff, type1, common);
     var p2 = leave_rows(w2, m2_eff, type2, common);
     var i, x, r;
+    /* P1-1: 통상임금이 비었으면 0원 임금 하한(70만)으로 계산하지 않고 급여 행을 비운다 */
+    if (w1_missing) { for (i = 0; i < p1.length; i++) { x = p1[i]; x.seg = '입력 대기'; x.rate = '-'; x.cap = 0; x.base = 0; x.pay = 0; x.gen = 0; x.gain = 0; x.note = ''; } }
+    if (w2_missing) { for (i = 0; i < p2.length; i++) { x = p2[i]; x.seg = '입력 대기'; x.rate = '-'; x.cap = 0; x.base = 0; x.pay = 0; x.gen = 0; x.gain = 0; x.note = ''; } }
     for (i = 0; i < p1.length; i++) { x = p1[i]; x.adj = Math.max(0, Math.min(x.pay, w1 - ben1)); }
     for (i = 0; i < p2.length; i++) { x = p2[i]; x.adj = Math.max(0, Math.min(x.pay, w2 - ben2)); }
 
@@ -1710,9 +1741,9 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var ncal = Math.max(18, Math.min(60, Math.max(start1 + m1, start2 + m2)));
     for (var k = 1; k <= ncal; k++) {
       var idx1 = k - start1, cval, dval;
-      if (idx1 >= 1 && idx1 <= m1_eff) { cval = idx1; dval = p1[idx1 - 1].pay; } else { cval = '-'; dval = 0; }
+      if (idx1 >= 1 && idx1 <= m1_eff && idx1 <= p1.length) { cval = idx1; dval = p1[idx1 - 1].pay; } else { cval = '-'; dval = 0; }
       var idx2 = k - start2, eval_, fval;
-      if (idx2 >= 1 && idx2 <= m2_eff) { eval_ = idx2; fval = p2[idx2 - 1].pay; } else { eval_ = '-'; fval = 0; }
+      if (idx2 >= 1 && idx2 <= m2_eff && idx2 <= p2.length) { eval_ = idx2; fval = p2[idx2 - 1].pay; } else { eval_ = '-'; fval = 0; }
       var gval = dval + fval;
       var meme;
       if (dval > 0 && fval > 0) meme = '맞돌봄 — 부모 모두 육아휴직';
@@ -1778,6 +1809,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var D18 = (D8 === 0) ? 0 : ((D11 === '우선지원대상기업') ? Math.max(0, (D14 - D15) * D9) : D14 * D9);
     var D19 = D17 + D18;
     var D20 = Math.max(0, D12 - D19);
+    /* P1-1: 부모1 통상임금 공란 → 최저임금 하한으로 계산하지 않도록 금액 비움 */
+    if (w1_missing) { D10 = 0; D12 = 0; D14 = 0; D17 = 0; D18 = 0; D19 = 0; D20 = 0; }
     O['03:D8'] = D8; O['03:D9'] = D9; O['03:D10'] = D10; O['03:D11'] = D11;
     O['03:D12'] = D12; O['03:D13'] = D13; O['03:D14'] = D14; O['03:D15'] = D15;
     O['03:D16'] = D16; O['03:D17'] = D17; O['03:D18'] = D18; O['03:D19'] = D19; O['03:D20'] = D20;
@@ -1869,6 +1902,9 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     }
     var d1 = red_block(red1, P.red1_pre, P.red1_post, P.red1_months, w1, ins1);
     var d2 = red_block(red2, P.red2_pre, P.red2_post, P.red2_months, w2, ins2);
+    /* P1-1: 통상임금 공란 시 단축급여 하한(50만) 계산 비움 */
+    if (w1_missing) { d1.base_a = 0; d1.pay_a = 0; d1.base_b = 0; d1.pay_b = 0; d1.month = 0; d1.company = 0; d1.sum = 0; d1.paid = 0; d1.total = 0; if (d1.use === '예') d1.over = '입력 대기'; }
+    if (w2_missing) { d2.base_a = 0; d2.pay_a = 0; d2.base_b = 0; d2.pay_b = 0; d2.month = 0; d2.company = 0; d2.sum = 0; d2.paid = 0; d2.total = 0; if (d2.use === '예') d2.over = '입력 대기'; }
     var keys = ['use', 'pre', 'post', 'hours', 'months', 'wage', 'base_a', 'pay_a', 'base_b', 'pay_b',
       'month', 'company', 'sum', 'over', 'paid', 'total', 'chk', 'req'];
     for (i = 0; i < keys.length; i++) {
@@ -1962,10 +1998,15 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     O['05:E94'] = E94; O['05:E95'] = E95;
 
     /* ── 06 대시보드 ── */
-    var total = G70 + (D19 + D33 + D46 + D58) + (d1.total + d2.total) + E92;
+    var wage_wait = w1_missing || w2_missing;
+    var total = wage_wait ? 0 : (G70 + (D19 + D33 + D46 + D58) + (d1.total + d2.total) + E92);
     var zero = ((G70 + G48) === 0);
     var B6, B7, B8;
-    if (zero) {
+    if (wage_wait) {
+      B6 = '입력 대기 — 부모 통상임금을 입력하세요';
+      B7 = '통상임금을 입력하면 육아휴직·출산전후휴가·단축급여를 계산합니다';
+      B8 = '';
+    } else if (zero) {
       B6 = '입력 대기 — 01_가족기본정보를 채우면 자동으로 계산됩니다';
       B7 = '부모 통상임금·휴직 개월·출산일을 01 시트에 넣으세요';
       B8 = '';
@@ -2086,7 +2127,8 @@ var KIT_CONFIG = {
   var S = {
     single: '아니오', size1: '우선지원대상기업', size2: '우선지원대상기업',
     ins1: '예', ins2: '예', age: '예', ct: '단태아', order: '첫째',
-    spouse: '예', infuser: '', red1: '예', red2: '아니오', dc0: '아니오', dc1: '아니오'
+    spouse: '예', infuser: '', red1: '예', red2: '아니오', dc0: '아니오', dc1: '아니오',
+    disabled: '아니오'
   };
   var last = null;
   var lastP = null;
@@ -2118,6 +2160,7 @@ var KIT_CONFIG = {
     return {
       w1: readMoney('w1'), w2: readMoney('w2'),
       single: S.single,
+      disabled_child: S.disabled,
       size1: S.size1, size2: S.size2,
       ins1: S.ins1, ins2: S.ins2,
       birthdate: rawVal('birthdate'),
@@ -2184,6 +2227,7 @@ var KIT_CONFIG = {
   wireSeg('data-ct', function (v) { S.ct = v; });
   wireSeg('data-order', function (v) { S.order = v; });
   wireSeg('data-single', function (v) { S.single = v; });
+  wireSeg('data-disabled', function (v) { S.disabled = v; });
   wireSeg('data-size1', function (v) { S.size1 = v; });
   wireSeg('data-size2', function (v) { S.size2 = v; });
   wireSeg('data-ins1', function (v) { S.ins1 = v; });
@@ -2281,14 +2325,20 @@ var KIT_CONFIG = {
   }
 
   function render(O, P) {
-    var waiting = !P.birthdate || !(Number(O['06:B12']) > 0);
+    var w1Wait = String(O['01:D54'] || '').indexOf('입력 대기') === 0;
+    var w2Wait = String(O['01:D55'] || '').indexOf('입력 대기') === 0;
+    var wageWait = w1Wait || w2Wait;
+    var spouseWait = (P.spouse_use === '예' && (P.spouse_days === null || P.spouse_days === undefined || P.spouse_days === ''));
+    var monthsWait = (P.months1 === null || P.months1 === undefined || P.months1 === '') || (P.months2 === null || P.months2 === undefined || P.months2 === '');
+    var disabledChild = (P.disabled_child === '예');
+    var waiting = !P.birthdate || !(Number(O['06:B12']) > 0) || wageWait || spouseWait || monthsWait;
     var total = Number(O['06:B12']) || 0;
     var stage = String(O['05:E21'] || '');
     var yr27 = P.birthdate && P.birthdate >= '2027-01-01';
 
     /* 요약 카드 */
     setText('resBadge1', stageShort(stage));
-    setText('resBadge2', String(O['01:D43'] || '—'));
+    setText('resBadge2', wageWait ? '통상임금 입력 대기' : String(O['01:D43'] || '—'));
     setText('resBadge3', P.birthdate ? ('자녀 ' + P.birthdate + ' 출생') : '출생일 미입력');
     setText('resLabel', '출산·육아휴직 기간 가구 총 예상 수령액 (자녀 24개월 기준)');
     setText('resAmount', waiting ? '—' : fmt(Math.abs(rndA(total))));
@@ -2297,7 +2347,10 @@ var KIT_CONFIG = {
 
     var sub;
     if (waiting) {
-      sub = '출생일과 부모 통상임금·휴직 개월을 입력하면 결과가 바로 나옵니다.';
+      if (wageWait) sub = '부모 통상임금을 입력하면 육아휴직·출산전후휴가·단축급여를 계산합니다.';
+      else if (monthsWait) sub = '부모 육아휴직 개월을 입력하면 결과가 바로 나옵니다.';
+      else if (spouseWait) sub = '배우자 출산전후휴가 사용 일수를 입력하면 결과가 바로 나옵니다.';
+      else sub = '출생일과 부모 통상임금·휴직 개월을 입력하면 결과가 바로 나옵니다.';
     } else {
       sub = '육아휴직 ' + won(O['06:E12']) + ' (' + ((P.single === '예') ? '한부모 특례 이득 ' : '부모함께 이득 ') + won(O['06:H12']) + ') · 출산전후휴가 ' + won(O['06:K12']) +
         ' · 단축 월 ' + won(O['06:E16']) + ' · 양육지원 24개월 ' + won(O['06:H16']) +
@@ -2319,8 +2372,8 @@ var KIT_CONFIG = {
     var items = [];
     if (String(O['01:D46']).indexOf('⚠') === 0) items.push(['fail', '기간', warnText(O['01:D46'])]);
     if (String(O['01:D46']).indexOf('12개월 초과') >= 0) items.push(['warn', '기간 요건', '1년 6개월 특례는 부모 모두 각 3개월 이상 육아휴직을 사용해야 적용됩니다. 요건을 충족하지 못해 12개월을 넘는 기간은 급여에서 제외했습니다(최대 12개월 반영).']);
-    if (String(O['01:D47']).indexOf('⚠') === 0) items.push(['warn', '단축', '부모1 — ' + warnText(O['01:D47'])]);
-    if (String(O['01:D48']).indexOf('⚠') === 0) items.push(['warn', '단축', '부모2 — ' + warnText(O['01:D48'])]);
+    if (String(O['01:D47']).indexOf('⚠') === 0 && String(O['04:D24']).indexOf('⚠') !== 0) items.push(['warn', '단축', '부모1 — ' + warnText(O['01:D47'])]);
+    if (String(O['01:D48']).indexOf('⚠') === 0 && String(O['04:D44']).indexOf('⚠') !== 0) items.push(['warn', '단축', '부모2 — ' + warnText(O['01:D48'])]);
     if (String(O['01:D49']).indexOf('⚠') === 0) items.push(['warn', '요건', '부모1 — ' + warnText(O['01:D49'])]);
     if (String(O['01:D50']).indexOf('⚠') === 0) items.push(['warn', '요건', '부모2 — ' + warnText(O['01:D50'])]);
     if (String(O['02:D97']).indexOf('⚠') === 0) items.push(['warn', '감액', '부모1 — 회사 금품 + 급여가 통상임금을 넘어 초과분을 급여에서 뺐습니다.']);
@@ -2330,12 +2383,18 @@ var KIT_CONFIG = {
     if (String(O['04:D24']).indexOf('⚠') === 0) items.push(['warn', '단축', '부모1 — ' + warnText(O['04:D24'])]);
     if (String(O['04:D44']).indexOf('⚠') === 0) items.push(['warn', '단축', '부모2 — ' + warnText(O['04:D44'])]);
     if (numOr0(P.ben1) > 0 || numOr0(P.ben2) > 0) items.push(['warn', '감액 전', '가구 총액은 사업주 금품 감액 전 금액입니다. 감액 후 육아휴직 합계는 부모1 ' + won(O['02:D90']) + ' · 부모2 ' + won(O['02:D91']) + '입니다.']);
+    if (numOr0(P.months1) > 0 && numOr0(P.months2) > 0 && (P.start1 === null || P.start1 === undefined || P.start1 === '' || P.start2 === null || P.start2 === undefined || P.start2 === '')) items.push(['warn', '6+6', '휴직 개시 시점(생후 개월)이 비어 있어 부모함께육아휴직제(6+6) 대신 일반 급여로 계산했습니다. 개시 시점을 입력하세요.']);
     if (stage.indexOf('전환기') === 0) items.push(['ok', '전환기', '2027년 1~6월 출생 — 7월까지 현행 부모급여·첫만남이용권을 선지급 받고 개편 기준과의 차액을 정산합니다.']);
     if (yr27) items.push(['warn', '2027 기준', '2027년 출산전후휴가 상한은 행정예고(공고 제2026-614호) 기준이고, 2027년 양육지원 개편은 법사위 수정가결·본회의 대기 상태입니다.']);
     if (P.dc0 === '예') items.push(['ok', '어린이집', '0세 어린이집 이용 — 부모급여 차액(현금 416,000원/월)으로 계산했습니다.']);
     if (waiting) {
       var w0 = $('resWarn');
-      if (w0) { w0.className = 'warnbox ok'; w0.innerHTML = '<div class="wi"><b>안내</b>출생일과 부모 통상임금·휴직 개월을 입력하면 요건·감액 경고가 여기에 표시됩니다.</div>'; }
+      var waitMsg = wageWait
+        ? '부모1·부모2 통상임금을 입력하면 육아휴직·출산전후휴가·단축급여와 요건 경고가 여기에 표시됩니다.'
+        : (monthsWait ? '부모 육아휴직 개월을 입력하면 요건·감액 경고가 여기에 표시됩니다.'
+          : (spouseWait ? '배우자 출산전후휴가 사용 일수를 입력하면 배우자 급여와 요건 경고가 여기에 표시됩니다.'
+            : '출생일과 부모 통상임금·휴직 개월을 입력하면 요건·감액 경고가 여기에 표시됩니다.'));
+      if (w0) { w0.className = 'warnbox ok'; w0.innerHTML = '<div class="wi"><b>안내</b>' + waitMsg + '</div>'; }
     } else {
       renderWarn('resWarn', items, '기간·요건·감액 점검에서 주의할 항목이 없습니다.');
     }
@@ -2343,7 +2402,7 @@ var KIT_CONFIG = {
     /* ① 출생 구간 · 양육지원 */
     var famKind = stage.indexOf('현행') === 0 ? 'ok' : (stage.indexOf('전환기') === 0 ? 'warn' : (stage.indexOf('개편') === 0 ? 'warn' : 'skip'));
     setBadge('famBadge', stage.indexOf('현행') === 0 ? '현행' : (stage.indexOf('전환기') === 0 ? '전환기' : (stage.indexOf('개편') === 0 ? '개편' : '입력 대기')), famKind);
-    setText('famVerdict', waiting ? '출생일과 지역·출생 순위를 입력하면 양육지원을 계산합니다.' :
+    setText('famVerdict', !P.birthdate ? '출생일과 지역·출생 순위를 입력하면 양육지원을 계산합니다.' :
       (stageShort(stage) + ' · 적용 24개월' + (stage.indexOf('전환기') === 0 ? '(개편 기준·가정보육 가산금 1~6월 소급 가정)' : '') + ' ' + won(O['05:E92']) + ' (현행 ' + won(O['05:E90']) + ' / 개편 ' + won(O['05:E91']) +
        ' · 차이 ' + signed(O['05:E93']) + ')'));
     setText('famStage', String(O['05:E21']));
@@ -2396,18 +2455,22 @@ var KIT_CONFIG = {
     setHTML('famTbl', famHtml);
 
     /* ② 육아휴직 */
-    var m1 = numOr0(P.months1), m2 = numOr0(P.months2);
+    var m1 = Math.min(18, numOr0(P.months1)), m2 = Math.min(18, numOr0(P.months2));
     /* D-1: 1년 6개월 요건 미충족으로 12개월 한도가 적용되면 표·구성도 12개월까지만 표시 */
     var cap12 = String(O['01:D46']).indexOf('12개월 초과') >= 0;
     var lbm = window.PLEngine.CONST.leave_base_months;
     var m1e = cap12 ? Math.min(m1, lbm) : m1;
     var m2e = cap12 ? Math.min(m2, lbm) : m2;
+    var lvWait1 = w1Wait && m1 > 0, lvWait2 = w2Wait && m2 > 0;
     var t1 = String(O['01:D43'] || ''), t2 = String(O['01:D44'] || '');
     var leaveBadgeKind = (t1.indexOf('부모함께') >= 0) ? 'ok' : (t1.indexOf('한부모') >= 0 ? 'warn' : (t1 === '입력 대기' ? 'skip' : 'skip'));
     setBadge('leaveBadge', t1 === '입력 대기' ? '입력 대기' : t1.replace(/\s*\(.*\)$/, ''), leaveBadgeKind);
     var lvVerdict;
     if (m1 === 0 && m2 === 0) lvVerdict = '부모 육아휴직 개월을 입력하면 급여를 계산합니다.';
-    else {
+    else if (lvWait1 || lvWait2) {
+      lvVerdict = (lvWait1 && lvWait2) ? '부모1·부모2 통상임금을 입력하면 육아휴직급여를 계산합니다.'
+        : (lvWait1 ? '부모1 통상임금을 입력하면 육아휴직급여를 계산합니다.' : '부모2 통상임금을 입력하면 육아휴직급여를 계산합니다.');
+    } else {
       lvVerdict = t1 + ' — 부모1 최종 ' + won(O['02:D88']) + ' (선지급 ' + won(O['02:D86']) + ' + 추가 정산 ' + won(O['02:D87']) + ')' +
         ' · 부모2 ' + won(O['02:D89']) + ' · 가구 ' + won(O['02:D76']) +
         (Number(O['02:D78']) > 0 ? (' · 특례 이득 ' + won(O['02:D78'])) : '');
@@ -2417,14 +2480,14 @@ var KIT_CONFIG = {
     setText('lvCommon', String(O['01:D42']) + '개월');
     setText('lvType1', t1);
     setText('lvType2', t2);
-    setText('lvPrepaid1', won(O['02:D86']));
-    setText('lvSettle1', won(O['02:D87']));
-    setText('lvFinal1', won(O['02:D88']));
-    setText('lvFinal2', won(O['02:D89']));
-    setText('lvTotal', won(O['02:D76']));
-    setText('lvGen', won(O['02:D77']));
-    setText('lvGain', won(O['02:D78']));
-    setText('lvAvg', won(O['02:D79']) + ' / ' + won(O['02:D85']));
+    setText('lvPrepaid1', w1Wait ? '—' : won(O['02:D86']));
+    setText('lvSettle1', w1Wait ? '—' : won(O['02:D87']));
+    setText('lvFinal1', w1Wait ? '—' : won(O['02:D88']));
+    setText('lvFinal2', w2Wait ? '—' : won(O['02:D89']));
+    setText('lvTotal', wageWait ? '—' : won(O['02:D76']));
+    setText('lvGen', wageWait ? '—' : won(O['02:D77']));
+    setText('lvGain', wageWait ? '—' : won(O['02:D78']));
+    setText('lvAvg', wageWait ? '—' : (won(O['02:D79']) + ' / ' + won(O['02:D85'])));
     setText('lvExt18', warnText(O['01:D45']));
     setText('lvCheck', warnText(O['01:D46']));
     setText('lvReq1', warnText(O['01:D49']));
@@ -2441,8 +2504,8 @@ var KIT_CONFIG = {
       }
       return pays.join('·') + '만원 = ' + won(O['02:D' + (base === 8 ? 88 : 89)]) + ' (상한 ' + caps.join('·') + '만원)';
     }
-    setText('lvComp1', compStr(8, m1e));
-    setText('lvComp2', compStr(30, m2e));
+    setText('lvComp1', lvWait1 ? '입력 대기 — 통상임금' : compStr(8, m1e));
+    setText('lvComp2', lvWait2 ? '입력 대기 — 통상임금' : compStr(30, m2e));
 
     var lvItems = [];
     if (String(O['02:D97']).indexOf('⚠') === 0) lvItems.push(['warn', '감액', '부모1 — 회사 금품 ' + won(P.ben1) + '이 통상임금과 급여를 넘어 초과분을 급여에서 뺐습니다(감액 후 ' + won(O['02:D90']) + ').']);
@@ -2456,11 +2519,17 @@ var KIT_CONFIG = {
       lvItems.push(['warn', '공통 기간', '공통 사용 기간이 ' + String(O['01:D42']) + '개월이라 6+6 상한은 첫 ' + String(O['01:D42']) + '개월에만 적용되고, 나머지 개월은 일반 상한(1~3개월 250만·4~6개월 200만·7개월~ 160만원)이 적용됩니다.']);
     }
     if (t1.indexOf('한부모') >= 0) lvItems.push(['ok', '한부모', '한부모 특례 — 1~3개월 상한 300만원, 최대 18개월(3,420만원) 적용.']);
+    if (disabledChild) lvItems.push(['ok', '중증장애아동', '중증장애아동 부모 특례 — 부모 모두 3개월 이상 사용 조건 없이 최대 18개월(상한 기준 3,270만원)을 적용했습니다.']);
+    if (String(O['01:D46']).indexOf('18개월 초과') >= 0) lvItems.push(['warn', '개월 상한', '육아휴직은 부모당 최대 18개월까지 반영합니다. 18개월을 넘는 입력은 18개월로 계산했습니다.']);
     if (cap12) lvItems.push(['warn', '기간 요건', '1년 6개월 특례는 부모 모두 각 3개월 이상 육아휴직을 사용해야 적용됩니다. 요건 미충족으로 12개월을 넘는 기간은 급여에서 제외해 표에 반영했습니다(최대 12개월).']);
     renderWarn('leaveWarn', lvItems, '감액·기간 요건에서 주의할 항목이 없습니다.');
 
-    function leaveTable(tbId, base, months) {
+    function leaveTable(tbId, base, months, wait) {
       var h = '';
+      if (wait) {
+        setHTML(tbId, '<tr class="dim"><td data-label="개월차">—</td><td data-label="구간">통상임금 입력 대기</td><td class="num" data-label="지급률">—</td><td class="num" data-label="상한">—</td><td class="num" data-label="기준액">—</td><td class="num" data-label="월 급여">—</td><td class="num" data-label="일반 기준">—</td><td class="num" data-label="특례 이득">—</td><td class="num" data-label="감액 후">—</td></tr>');
+        return;
+      }
       var n = Math.max(1, Math.min(18, months));
       for (var i = 0; i < n; i++) {
         var r = base + i;
@@ -2482,21 +2551,24 @@ var KIT_CONFIG = {
       }
       setHTML(tbId, h);
     }
-    leaveTable('lvTbl1', 8, m1e);
-    leaveTable('lvTbl2', 30, m2e);
+    leaveTable('lvTbl1', 8, m1e, lvWait1);
+    leaveTable('lvTbl2', 30, m2e, lvWait2);
 
     var calHtml = '';
     var calN = Math.min(60, Math.max(numOr0(P.start1) + m1, numOr0(P.start2) + m2));
-    if (calN <= 0) calHtml = '<tr class="dim"><td data-label="가구 월차">—</td><td class="num" data-label="부모1 월차">—</td><td class="num" data-label="부모1 급여">0원</td><td class="num" data-label="부모2 월차">—</td><td class="num" data-label="부모2 급여">0원</td><td class="num" data-label="가구 합계">0원</td><td data-label="비고">휴직 미사용</td></tr>';
-    for (var k = 1; k <= calN; k++) {
-      var cell = O['CAL:' + k] || { c: '-', d: 0, e: '-', f: 0, g: 0, h: '-' };
-      calHtml += '<tr><td data-label="가구 월차">' + k + '개월차</td>' +
-        '<td class="num" data-label="부모1 월차">' + String(cell.c) + '</td>' +
-        '<td class="num" data-label="부모1 급여">' + won(cell.d) + '</td>' +
-        '<td class="num" data-label="부모2 월차">' + String(cell.e) + '</td>' +
-        '<td class="num" data-label="부모2 급여">' + won(cell.f) + '</td>' +
-        '<td class="num" data-label="가구 합계">' + won(cell.g) + '</td>' +
-        '<td data-label="비고">' + String(cell.h) + '</td></tr>';
+    if (wageWait) calHtml = '<tr class="dim"><td data-label="가구 월차">—</td><td class="num" data-label="부모1 월차">—</td><td class="num" data-label="부모1 급여">—</td><td class="num" data-label="부모2 월차">—</td><td class="num" data-label="부모2 급여">—</td><td class="num" data-label="가구 합계">—</td><td data-label="비고">통상임금 입력 대기</td></tr>';
+    else {
+      if (calN <= 0) calHtml = '<tr class="dim"><td data-label="가구 월차">—</td><td class="num" data-label="부모1 월차">—</td><td class="num" data-label="부모1 급여">0원</td><td class="num" data-label="부모2 월차">—</td><td class="num" data-label="부모2 급여">0원</td><td class="num" data-label="가구 합계">0원</td><td data-label="비고">휴직 미사용</td></tr>';
+      for (var k = 1; k <= calN; k++) {
+        var cell = O['CAL:' + k] || { c: '-', d: 0, e: '-', f: 0, g: 0, h: '-' };
+        calHtml += '<tr><td data-label="가구 월차">' + k + '개월차</td>' +
+          '<td class="num" data-label="부모1 월차">' + String(cell.c) + '</td>' +
+          '<td class="num" data-label="부모1 급여">' + won(cell.d) + '</td>' +
+          '<td class="num" data-label="부모2 월차">' + String(cell.e) + '</td>' +
+          '<td class="num" data-label="부모2 급여">' + won(cell.f) + '</td>' +
+          '<td class="num" data-label="가구 합계">' + won(cell.g) + '</td>' +
+          '<td data-label="비고">' + String(cell.h) + '</td></tr>';
+      }
     }
     setHTML('calTbl', calHtml);
 
@@ -2505,58 +2577,67 @@ var KIT_CONFIG = {
     setBadge('birthBadge', (isPri ? '우선지원' : (isBig ? '대규모' : '규모 미입력')) + ' · ' + (yr27 ? '2027 예고 상한' : '2026 확정 상한'), yr27 ? 'warn' : 'ok');
     setText('birthDaysTxt', (String(O['03:D8']) || '—') + '일');
     var bVerdict;
-    if (!(Number(O['03:D8']) > 0)) bVerdict = '출생일과 자녀 유형을 입력하면 출산전후휴가를 계산합니다.';
+    if (w1Wait) bVerdict = '부모1 통상임금을 입력하면 출산전후휴가를 계산합니다.';
+    else if (!(Number(O['03:D8']) > 0)) bVerdict = '출생일과 자녀 유형을 입력하면 출산전후휴가를 계산합니다.';
     else bVerdict = '출산전후휴가 ' + String(O['03:D8']) + '일 — 공단 ' + won(O['03:D17']) + ' + 회사 ' + won(O['03:D18']) + ' = ' + won(O['03:D19']) +
       (yr27 ? ' · 2027년 상한은 행정예고(225만원) 기준입니다.' : ' · 2026년 확정 고시 기준입니다.');
     setText('birthVerdict', bVerdict);
     setText('brDays', String(O['03:D8']) + '일');
     setText('brPaid', String(O['03:D9']) + '일');
-    setText('brWage', won(O['03:D10']));
-    setText('brDayWage', won(O['03:D14']));
+    setText('brWage', w1Wait ? '—' : won(O['03:D10']));
+    setText('brDayWage', w1Wait ? '—' : won(O['03:D14']));
     setText('brCap', won(O['03:D13']));
     setText('brCapDay', won(O['03:D15']));
     setText('brInsDays', String(O['03:D16']) + '일');
-    setText('brIns', won(O['03:D17']));
-    setText('brCo', won(O['03:D18']));
-    setText('brTotal', won(O['03:D19']));
-    setText('brLoss', won(O['03:D20']));
+    setText('brIns', w1Wait ? '—' : won(O['03:D17']));
+    setText('brCo', w1Wait ? '—' : won(O['03:D18']));
+    setText('brTotal', w1Wait ? '—' : won(O['03:D19']));
+    setText('brLoss', w1Wait ? '—' : won(O['03:D20']));
 
-    setText('spUse', (P.spouse_use === '예' ? '사용' : '미사용') + (O['03:D25'] === null || O['03:D25'] === undefined ? '' : (' · ' + String(O['03:D25']) + '일')));
-    setText('spDayWage', won(O['03:D28']));
-    setText('spBase', won(O['03:D29']));
-    setText('spCap', won(O['03:D30']));
-    setText('spIns', won(O['03:D31']));
-    setText('spCo', won(O['03:D32']));
-    setText('spTotal', won(O['03:D33']));
+    var spWait = w2Wait || spouseWait;
+    setText('spUse', (P.spouse_use === '예' ? '사용' : '미사용') + (spouseWait ? ' · 일수 입력 대기' : (O['03:D25'] === null || O['03:D25'] === undefined ? '' : (' · ' + String(O['03:D25']) + '일'))));
+    setText('spDayWage', spWait ? '—' : won(O['03:D28']));
+    setText('spBase', spWait ? '—' : won(O['03:D29']));
+    setText('spCap', spWait ? '—' : won(O['03:D30']));
+    setText('spIns', spWait ? '—' : won(O['03:D31']));
+    setText('spCo', spWait ? '—' : won(O['03:D32']));
+    setText('spTotal', spWait ? '—' : won(O['03:D33']));
 
+    var infWait = (P.infertile_user === '부모1' && w1Wait) || (P.infertile_user === '부모2' && w2Wait);
     setText('infUse', (S.infuser === '' ? '안 씀' : S.infuser) + ' · ' + (O['03:D38'] === null || O['03:D38'] === undefined ? '0일' : String(O['03:D38']) + '일'));
-    setText('infDayWage', won(O['03:D41']));
-    setText('infBase', won(O['03:D42']));
-    setText('infCap', won(O['03:D43']));
-    setText('infIns', won(O['03:D44']));
-    setText('infCo', won(O['03:D45']));
-    setText('infTotal', won(O['03:D46']));
+    setText('infDayWage', infWait ? '—' : won(O['03:D41']));
+    setText('infBase', infWait ? '—' : won(O['03:D42']));
+    setText('infCap', infWait ? '—' : won(O['03:D43']));
+    setText('infIns', infWait ? '—' : won(O['03:D44']));
+    setText('infCo', infWait ? '—' : won(O['03:D45']));
+    setText('infTotal', infWait ? '—' : won(O['03:D46']));
 
+    var slWait = w2Wait && Number(O['03:D50']) > 0;
     setText('slDays', String(O['03:D50'] === null || O['03:D50'] === undefined ? 0 : O['03:D50']) + '일');
-    setText('slDayWage', won(O['03:D53']));
-    setText('slBase', won(O['03:D54']));
-    setText('slCap', won(O['03:D55']));
-    setText('slIns', won(O['03:D56']));
-    setText('slCo', won(O['03:D57']));
-    setText('slTotal', won(O['03:D58']));
+    setText('slDayWage', slWait ? '—' : won(O['03:D53']));
+    setText('slBase', slWait ? '—' : won(O['03:D54']));
+    setText('slCap', slWait ? '—' : won(O['03:D55']));
+    setText('slIns', slWait ? '—' : won(O['03:D56']));
+    setText('slCo', slWait ? '—' : won(O['03:D57']));
+    setText('slTotal', slWait ? '—' : won(O['03:D58']));
 
-    setText('btAll', won(O['03:D66']));
-    setText('btIns', won(O['03:D67']));
-    setText('btCo', won(O['03:D68']));
+    setText('btAll', wageWait ? '—' : won(O['03:D66']));
+    setText('btIns', wageWait ? '—' : won(O['03:D67']));
+    setText('btCo', wageWait ? '—' : won(O['03:D68']));
 
     /* ④ 육아기 근로시간 단축 */
     var d1chk = String(O['04:D24'] || '');
     setBadge('redBadge', d1chk.indexOf('OK') === 0 ? 'OK' : (d1chk.indexOf('⚠') === 0 ? '주의' : '입력 대기'),
       d1chk.indexOf('OK') === 0 ? 'ok' : (d1chk.indexOf('⚠') === 0 ? 'warn' : 'skip'));
+    var redWait1 = (S.red1 === '예' && w1Wait), redWait2 = (S.red2 === '예' && w2Wait);
     var redVerdict = (S.red1 === '예')
       ? ('부모1 단축 ' + String(O['04:D9']) + '→' + String(O['04:D10']) + '시간 — 월 급여 ' + won(O['04:D18']) + ' (감액 후 ' + won(O['04:D22']) + ') · ' + String(O['04:D12']) + '개월 ' + won(O['04:D23']))
       : '부모1 단축 미사용';
     if (S.red2 === '예') redVerdict += ' · 부모2 월 급여 ' + won(O['04:D38']) + ' · 합계 ' + won(O['04:D51']);
+    if (redWait1 || redWait2) {
+      redVerdict = (redWait1 && redWait2) ? '부모1·부모2 통상임금을 입력하면 단축급여를 계산합니다.'
+        : (redWait1 ? '부모1 통상임금을 입력하면 단축급여를 계산합니다.' : '부모2 통상임금을 입력하면 단축급여를 계산합니다.');
+    }
     setText('redVerdict', redVerdict);
 
     function redRows(pre, post, hours) {
@@ -2566,32 +2647,32 @@ var KIT_CONFIG = {
     setText('rd1Use', redRows(O['04:D9'], O['04:D10'], O['04:D11']));
     setText('rd1Chk', warnText(O['04:D24']));
     setText('rd1Req', warnText(O['04:D25']));
-    setText('rd1BaseA', won(O['04:D14']));
-    setText('rd1PayA', won(O['04:D15']));
-    setText('rd1BaseB', won(O['04:D16']));
-    setText('rd1PayB', won(O['04:D17']));
-    setText('rd1Month', won(O['04:D18']));
-    setText('rd1Co', won(O['04:D19']));
-    setText('rd1Over', warnText(O['04:D21']));
-    setText('rd1Paid', won(O['04:D22']));
-    setText('rd1Total', won(O['04:D23']));
+    setText('rd1BaseA', w1Wait ? '—' : won(O['04:D14']));
+    setText('rd1PayA', w1Wait ? '—' : won(O['04:D15']));
+    setText('rd1BaseB', w1Wait ? '—' : won(O['04:D16']));
+    setText('rd1PayB', w1Wait ? '—' : won(O['04:D17']));
+    setText('rd1Month', w1Wait ? '—' : won(O['04:D18']));
+    setText('rd1Co', w1Wait ? '—' : won(O['04:D19']));
+    setText('rd1Over', w1Wait ? '—' : warnText(O['04:D21']));
+    setText('rd1Paid', w1Wait ? '—' : won(O['04:D22']));
+    setText('rd1Total', w1Wait ? '—' : won(O['04:D23']));
 
     setText('rd2Use', (S.red2 === '예') ? ('부모2 — ' + String(O['04:D29']) + '→' + String(O['04:D30']) + '시간 (' + String(O['04:D31']) + '시간 단축)') : '부모2 — 사용 안 함');
     setText('rd2Chk', warnText(O['04:D44']));
     setText('rd2Req', warnText(O['04:D45']));
-    setText('rd2BaseA', won(O['04:D34']));
-    setText('rd2PayA', won(O['04:D35']));
-    setText('rd2BaseB', won(O['04:D36']));
-    setText('rd2PayB', won(O['04:D37']));
-    setText('rd2Month', won(O['04:D38']));
-    setText('rd2Co', won(O['04:D39']));
-    setText('rd2Over', warnText(O['04:D41']));
-    setText('rd2Paid', won(O['04:D42']));
-    setText('rd2Total', won(O['04:D43']));
+    setText('rd2BaseA', w2Wait ? '—' : won(O['04:D34']));
+    setText('rd2PayA', w2Wait ? '—' : won(O['04:D35']));
+    setText('rd2BaseB', w2Wait ? '—' : won(O['04:D36']));
+    setText('rd2PayB', w2Wait ? '—' : won(O['04:D37']));
+    setText('rd2Month', w2Wait ? '—' : won(O['04:D38']));
+    setText('rd2Co', w2Wait ? '—' : won(O['04:D39']));
+    setText('rd2Over', w2Wait ? '—' : warnText(O['04:D41']));
+    setText('rd2Paid', w2Wait ? '—' : won(O['04:D42']));
+    setText('rd2Total', w2Wait ? '—' : won(O['04:D43']));
 
-    setText('rdAll', won(O['04:D51']));
-    setText('rdMonth', won(O['04:D52']));
-    setText('rdCo', won(O['04:D53']));
+    setText('rdAll', wageWait ? '—' : won(O['04:D51']));
+    setText('rdMonth', wageWait ? '—' : won(O['04:D52']));
+    setText('rdCo', wageWait ? '—' : won(O['04:D53']));
 
     /* 단축 후 시간별 시나리오 (부모1) */
     var C = window.PLEngine.CONST;
@@ -2599,18 +2680,22 @@ var KIT_CONFIG = {
     var baseA = Math.min(Math.max(w1v, C.red_floor), C.red_cap1);
     var baseB = Math.min(Math.max(w1v * C.red_rate_rest, C.red_floor), C.red_cap2);
     var scHtml = '';
-    [35, 30, 25, 20, 15].forEach(function (post) {
-      var hours = Math.max(0, preV - post);
-      var payA = baseA * Math.min(10, hours) / preV;
-      var payB = baseB * Math.max(0, hours - 10) / preV;
-      var month = payA + payB;
-      var cur = (Number(O['04:D10']) === post && S.red1 === '예') ? ' class="cur"' : '';
-      scHtml += '<tr' + cur + '><td data-label="단축 후 주 시간">' + post + '시간</td>' +
-        '<td class="num" data-label="단축 시간">' + hours + '시간</td>' +
-        '<td class="num" data-label="최초 10시간분">' + won(payA) + '</td>' +
-        '<td class="num" data-label="나머지분">' + won(payB) + '</td>' +
-        '<td class="num" data-label="월 급여">' + won(month) + '</td></tr>';
-    });
+    if (w1Wait) {
+      scHtml = '<tr class="dim"><td data-label="단축 후 주 시간">—</td><td class="num" data-label="단축 시간">—</td><td class="num" data-label="최초 10시간분">—</td><td class="num" data-label="나머지분">—</td><td class="num" data-label="월 급여">—</td></tr>';
+    } else {
+      [35, 30, 25, 20, 15].forEach(function (post) {
+        var hours = Math.max(0, preV - post);
+        var payA = baseA * Math.min(10, hours) / preV;
+        var payB = baseB * Math.max(0, hours - 10) / preV;
+        var month = payA + payB;
+        var cur = (Number(O['04:D10']) === post && S.red1 === '예') ? ' class="cur"' : '';
+        scHtml += '<tr' + cur + '><td data-label="단축 후 주 시간">' + post + '시간</td>' +
+          '<td class="num" data-label="단축 시간">' + hours + '시간</td>' +
+          '<td class="num" data-label="최초 10시간분">' + won(payA) + '</td>' +
+          '<td class="num" data-label="나머지분">' + won(payB) + '</td>' +
+          '<td class="num" data-label="월 급여">' + won(month) + '</td></tr>';
+      });
+    }
     setHTML('redScen', scHtml);
   }
 
