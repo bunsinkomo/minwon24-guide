@@ -599,6 +599,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           <button type="button" data-othertax="분리과세 선택" aria-pressed="false">분리과세 선택 (300만 이하)</button>
         </div>
         <p class="hint">종합합산(기본)은 기타소득금액을 종합소득에 더하고, 이미 원천징수된 8.8%를 기납부세액에 포함해 정산합니다. 기타소득금액(지급액×40%)이 연 300만원 이하면 분리과세를 선택할 수 있으며, 이때는 종합소득에 합산하지 않고 원천징수로 납부를 마친 것으로 봅니다.</p>
+        <div class="warnbox" id="otherTaxWarn" role="status" hidden></div>
       </div>
       <p class="calc-note" style="text-align:left;margin-top:10px">수입은 키트 02 시트의 수입 장부 4개 구분(2026년 지급 사업소득 · 2027년 지급 2026년 용역 · 기타소득 · 2027년 귀속)으로 자동 반영됩니다. 줄별 거래처 장부는 엑셀 키트·세무 프로그램에서 관리하세요.</p>
     </div>
@@ -2646,6 +2647,9 @@ var KIT_CONFIG = {
     if (P.biz_type === 'N잡러(근로+사업)' && (P.earned_prepaid || 0) === 0 && (P.salary || 0) > 0) {
       items.push(['warn', 'N잡러 기납부', '근로소득 기납부세액(회사 연말정산으로 이미 낸 소득세)을 비워 두면 0원으로 계산되어 추납으로 보일 수 있습니다. 근로소득원천징수영수증의 기납부세액을 입력하세요.']);
     }
+    if (P.biz_type !== 'N잡러(근로+사업)' && (P.earned_prepaid || 0) > 0) {
+      items.push(['warn', '근로 기납부', '근로소득 기납부세액 ' + won(P.earned_prepaid) + '은 N잡러(근로+사업)만 입력합니다. 업종 유형이 N잡러가 아닌데도 기납부세액에 더해지고 있어, 사업소득만 있다면 이 칸을 비워야 합니다.']);
+    }
     if (String(O['05:D13'] || '').indexOf('⚠') === 0) {
       items.push(['warn', '노란우산', '노란우산 납입액이 2026-07-01 이후 납입한도(연 1,800만원)를 넘었습니다. 납입한도와 소득공제 한도는 별개입니다.']);
     }
@@ -2715,6 +2719,16 @@ var KIT_CONFIG = {
       if (w0) { w0.className = 'warnbox ok'; w0.innerHTML = '<div class="wi"><b>안내</b>2026년 귀속 수입을 입력하면 경비율 자격·환급/추납·절세 경고가 여기에 표시됩니다.</div>'; }
     } else {
       renderWarning('resWarn', warningItems(O, P), '경비율 자격을 충족하고, 별도로 주의할 경고가 없습니다.');
+    }
+    var otw = $('otherTaxWarn');
+    if (otw) {
+      if (!waiting && String(P.other_taxation) === '분리과세 선택' && O['02:D30'] > 3000000) {
+        otw.hidden = false;
+        otw.innerHTML = '<div class="wi"><b>300만 초과</b>기타소득금액 ' + won(O['02:D30']) + '은(는) 연 300만원을 초과해 분리과세를 선택할 수 없습니다. 지금 결과는 분리과세를 가정한 참고값이니 실제 신고는 ‘종합합산’으로 바꿔 계산하세요.</div>';
+      } else {
+        otw.hidden = true;
+        otw.innerHTML = '';
+      }
     }
 
     /* ① 3방법 비교 */
