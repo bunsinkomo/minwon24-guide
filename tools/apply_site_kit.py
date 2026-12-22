@@ -12,7 +12,7 @@
 전역 푸터의 /deals/ 링크를 숨긴다. /deals/ 페이지 자체와 기존 유입 URL 은 그대로 둔다.
 `--paid` 로 돌리면 네비·푸터의 /deals/ 링크가 복원된다.
 
-2026-12-22 AdSense 클린 모드 P1-2 후속(본문): 사이트맵 63 URL 의 <main> 본문에 남은 /deals/
+2026-12-22 AdSense 클린 모드 P1-2 후속(본문): 사이트맵 64 URL 의 <main> 본문에 남은 /deals/
 링크 13개(11쪽)와 사이트맵 밖 noindex 5쪽(게임 4종·/notevy/)의 /deals/ 링크를 클린 모드에서
 숨기거나 /guides/·/health-insurance-calculator/·/minwon24/ 등 정보 페이지로 바꾼다.
 원문 앵커는 `<!-- BK-MAIN-DEALS-OFF:<key>:<base64> -->` 마커에 넣어 두었다가 `--paid` 에서
@@ -61,12 +61,14 @@ CARDS = {
     "unemployment": ("퇴직·실업", "실업급여(구직급여) 계산기", "상한·하한과 소정급여일수 120~270일, 총 예상 수급액", "/unemployment-calculator/"),
     "yeartax": ("연말정산", "연말정산 환급금 계산기", "2026년 귀속 예상 환급액·추가 납부와 공제 한도 진단", "/year-end-tax-calculator/"),
     "health": ("퇴직·건강보험", "2027 건강보험료 비교 계산기", "피부양자 탈락 판정·지역가입자·임의계속가입 36개월 손익", "/health-insurance-calculator/"),
+    "jeonse": ("전월세 비교", "전세 vs 월세 손익 비교 계산기", "전세대출·월세 세액공제·청년월세·반전세 전환율·전세가율", "/jeonse-wolse-calculator/"),
     "roi": ("생활도구", "라이프 ROI 계산기", "실질 시급·자취 정산·시간과 돈 비교", "/life-roi/"),
     "refund": ("세금 환급", "월세·3.3% 환급 계산기", "월세 세액공제 17%와 5월 종소세 환급", "/refund-calculator/"),
     "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
     "minwon": ("민원24", "무인민원발급기 위치 안내", "충남·경기 36개 시군 설치장소와 운영시간", "/minwon24/"),
     "ai-office": ("AI 오피스", "AI 오피스 구축 키트", "10쪽 무료 미리보기 · AI 비서 3명 팀 만드는 75쪽", "/ai-office/"),
     "welfare": ("복지", "사회복지 프로포절·예산 통합관리 팩", "14규칙 자동 검증 · Deluxe 6종 29,900원", "/welfare/"),
+    "welfarecalc": ("복지 예산", "복지 보조금 비목·단가 검증 계산기", "프로포절 예산 5개 비목 비율·단가 상한 1분 점검", "/welfare-calculator/"),
     "sheet": ("유료 템플릿", "2027 급여·주휴수당 정산 시트", "6,900원 · 결근·교대·야간까지 한 파일로 한 달 정산", "https://www.latpeed.com/products/mdcw2"),
     "guides": ("가이드", "bykosh 가이드 모음", "주휴수당 조건·밤길 공략·무인도 생존", "/guides/"),
     "juhyu-guide": ("가이드", "2026 주휴수당 조건 정리", "주 15시간·개근 조건과 계산 예시", "/guides/juhyu-guide.html"),
@@ -462,7 +464,7 @@ MAIN_DEALS_OFF = {
     ],
 }
 
-# 사이트맵 63 URL 중 본문 /deals/ 링크가 있던 11쪽 — 클린 0건·--paid 복원 확인용
+# 사이트맵 64 URL 중 본문 /deals/ 링크가 있던 11쪽 — 클린 0건·--paid 복원 확인용
 SITEMAP_DEALS_PAGES = [
     "index.html", "life-roi/index.html", "ai-office/index.html",
     "en/korea-wh/index.html", "en/korea-wh/pay/index.html",
@@ -510,14 +512,14 @@ def sitemap_html_paths():
 
 
 def check_main_deals():
-    """클린 모드: 사이트맵 63 URL(과 공개 HTML 전체)의 <a href=.../deals/...> 0건을 검증한다.
+    """클린 모드: 사이트맵 64 URL(과 공개 HTML 전체)의 <a href=.../deals/...> 0건을 검증한다.
 
     --paid: 본문 마커가 모두 풀렸는지, 사이트맵 11쪽에 /deals/ 링크가 되살아났는지 확인한다.
     """
     bad = []
     sm = sitemap_html_paths()
-    if len(sm) != 63:
-        bad.append(f"sitemap URL {len(sm)}개 (63 기대)")
+    if len(sm) != 64:
+        bad.append(f"sitemap URL {len(sm)}개 (64 기대)")
     if CLEAN:
         for u, f in sm:
             if not os.path.exists(os.path.join(ROOT, f)):
@@ -607,11 +609,13 @@ def apply_welfare_calculator():
     """사회복지 보조금 5단 비목·단가 검증 계산기(/welfare-calculator/): 공통 슬림 네비 + 연관 카드.
     2026-12-21 신설 — 코랩 완제품. 2026-12-21: 독자층과 무관한 알바 급여 시트(mdcw2) 카드는 걷어내고
     프로포절 팩(/welfare/)·실수령액 계산기·주휴수당 계산기 무료 동선 3장만 둔다.
-    2026-12-21: 코비 P2 제안 — 연말정산 계산기(/year-end-tax-calculator/) 무료 동선 1장 추가."""
+    2026-12-21: 코비 P2 제안 — 연말정산 계산기(/year-end-tax-calculator/) 무료 동선 1장 추가.
+    2026-12-22: 전세 vs 월세 손익 비교 계산기(/jeonse-wolse-calculator/) 카드 추가(6장).
+    """
     path = "welfare-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["welfare", "netpay", "health", "calc", "yeartax"], medium="welfare_calc"))
+    html = place_rel(html, rel(["welfare", "netpay", "health", "jeonse", "calc", "yeartax"], medium="welfare_calc"))
     commit(path, html)
 
 
@@ -665,6 +669,19 @@ def apply_health_insurance_calculator():
     html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
     if REL_START not in html:
         html = place_rel(html, rel(["netpay", "severance", "unemployment", "yeartax", "health"], medium="health_calc"))
+    commit(path, html)
+
+
+def apply_jeonse_wolse_calculator():
+    """전세 vs 월세 손익 비교 계산기(/jeonse-wolse-calculator/): 공통 슬림 네비 + 연관 카드.
+    2026-12-22 신설 — 코랩 완제품. 연관 카드는 내부 무료 계산기 4장(연말정산·건강보험·실수령액·복지 보조금 검증).
+    페이지 자체 BK-REL 의 복지 카드가 /welfare-calculator/ 의 실제 기능(보조금 비목·단가 검증)과 다른
+    문구라서 표준 카드(rel)로 다시 깐다.
+    """
+    path = "jeonse-wolse-calculator/index.html"
+    html = ensure_css(read(path), path)
+    html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
+    html = place_rel(html, rel(["yeartax", "health", "netpay", "welfarecalc"], medium="jeonse_calc"))
     commit(path, html)
 
 
@@ -766,10 +783,11 @@ def apply_tools():
     # 월세·3.3% 환급 계산기 — 이 페이지의 카드는 다른 도구·상품으로 잇는다
     # 2026-12-21: 같은 연말정산 축인 /year-end-tax-calculator/ 를 첫 카드로 잇는다.
     # 2026-12-21 클린 모드(P0-2): 하단 연관 카드의 유료 시트를 무료 주휴 가이드로 교체(--paid 로 복원).
+    # 2026-12-22: 월세 세액공제와 직접 이어지는 /jeonse-wolse-calculator/ 카드를 2번째로 연결.
     path = "refund-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["yeartax", "calc", "ai-office", "juhyu-guide" if CLEAN else "sheet"], medium="refund"))
+    html = place_rel(html, rel(["yeartax", "jeonse", "calc", "ai-office", "juhyu-guide" if CLEAN else "sheet"], medium="refund"))
     commit(path, html)
 
     # 자취 핫딜 — 12:00 갱신 뒤에도 살아남도록 에디토리얼 마커 바깥에 둔다
@@ -901,7 +919,7 @@ def apply_games():
 
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
-    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "health-insurance-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "health-insurance-calculator/index.html", "jeonse-wolse-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
     "guides/minwon24-night-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
@@ -1073,6 +1091,7 @@ def main():
     apply_unemployment_calculator()
     apply_year_end_tax_calculator()
     apply_health_insurance_calculator()
+    apply_jeonse_wolse_calculator()
     apply_guides()
     apply_docs()
     apply_tools()

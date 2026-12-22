@@ -62,7 +62,8 @@
         {"@type": "ListItem", "position": 19, "name": "실업급여(구직급여) 계산기", "url": "https://bykosh.com/unemployment-calculator/"},
         {"@type": "ListItem", "position": 20, "name": "연말정산 환급금 계산기 · 2026년 귀속 환급액·추가 납부", "url": "https://bykosh.com/year-end-tax-calculator/"},
         {"@type": "ListItem", "position": 21, "name": "2027 건강보험료 비교 계산기 · 피부양자 탈락·지역가입자·임의계속가입 손익", "url": "https://bykosh.com/health-insurance-calculator/"},
-        {"@type": "ListItem", "position": 22, "name": "1998년 동백 사진관의 8번째 필름", "url": "https://bykosh.com/case-01/"}
+        {"@type": "ListItem", "position": 22, "name": "전세 vs 월세 손익 비교 계산기 · 전세대출·월세 세액공제·청년월세·반전세 전환율·전세가율", "url": "https://bykosh.com/jeonse-wolse-calculator/"},
+        {"@type": "ListItem", "position": 23, "name": "1998년 동백 사진관의 8번째 필름", "url": "https://bykosh.com/case-01/"}
       ]
     }
   ]
@@ -944,11 +945,11 @@
     </section>
 
     <div class="filters" id="filters" role="group" aria-label="카테고리 필터">
-      <button type="button" data-filter="all" aria-pressed="true">전체 <span class="fcount">24</span></button>
-      <button type="button" data-filter="tool" aria-pressed="false">생활도구 <span class="fcount">12</span></button>
+      <button type="button" data-filter="all" aria-pressed="true">전체 <span class="fcount">25</span></button>
+      <button type="button" data-filter="tool" aria-pressed="false">생활도구 <span class="fcount">13</span></button>
       <button type="button" data-filter="game" aria-pressed="false">웹게임 <span class="fcount">8</span></button>
       <button type="button" data-filter="guide" aria-pressed="false">가이드 <span class="fcount">4</span></button>
-      <span class="fnow" id="fnow" aria-live="polite">24개</span>
+      <span class="fnow" id="fnow" aria-live="polite">25개</span>
     </div>
 
     <span id="all" class="anchor" aria-hidden="true"></span>
@@ -957,6 +958,12 @@
     <span id="guides" class="anchor" aria-hidden="true"></span>
 
     <section class="grid" id="catalog" aria-label="도구·게임·가이드 목록">
+      <a class="c" href="/jeonse-wolse-calculator/" data-cat="tool">
+        <span class="c-top"><span class="cicon ic-tool ic-small" aria-hidden="true">전월</span><span class="cnew">NEW</span></span>
+        <span class="ctitle">전세 vs 월세 손익 비교 계산기</span>
+        <span class="cdesc">전세대출·월세 세액공제·청년월세·반전세 전환율·전세가율</span>
+        <span class="ctag">전월세 비교</span>
+      </a>
       <a class="c" href="/health-insurance-calculator/" data-cat="tool">
         <span class="c-top"><span class="cicon ic-tool ic-small" aria-hidden="true">건보</span><span class="cnew">NEW</span></span>
         <span class="ctitle">2027 건강보험료 비교 계산기</span>
@@ -1201,7 +1208,7 @@
           <p>
             <strong>생활 도구</strong>는 실제로 급할 때 쓰려고 만든 것입니다. 알바 급여·주휴수당 계산기는 2026년 최저임금을 기준으로 주휴수당, 야간·연장 가산,
             3.3% 원천징수와 4대보험 공제 후 실수령액을 계산합니다. 라이프 ROI 계산기는 왕복 출퇴근 시간과 교통·식비까지 넣어 실질 시급을 뽑고, 자취 고정비와
-            ‘직접 할까, 맡길까’를 같은 페이지에서 비교합니다. 퇴직 후 건강보험료 계산기는 피부양자 자격 유지·탈락을 판정하고 지역가입자와 임의계속가입(50% 경감·36개월)의 월·연·36개월 누적 손익을 2026년 확정 기준과 2027년 기준으로 비교합니다. 자취 살림 20종은 판매가를 확인한 날짜와 함께 첫 달 예산표로 묶었고, 설문 패널 7곳
+            ‘직접 할까, 맡길까’를 같은 페이지에서 비교합니다. 퇴직 후 건강보험료 계산기는 피부양자 자격 유지·탈락을 판정하고 지역가입자와 임의계속가입(50% 경감·36개월)의 월·연·36개월 누적 손익을 2026년 확정 기준과 2027년 기준으로 비교합니다. 전세 vs 월세 계산기는 전세대출 이자·기회비용·반환보증료·월세 세액공제·청년월세 지원·전세대출 소득공제를 넣어 월 실질비용과 24개월 누적 손익을 비교하고, 반전세 전환율·법정 상한(5.25%)과 전세가율·HUG 가입 가능성까지 점검합니다. 자취 살림 20종은 판매가를 확인한 날짜와 함께 첫 달 예산표로 묶었고, 설문 패널 7곳
             가이드는 패널별 출금 조건과 하루 20분 루틴을 정리했습니다. 가격처럼 바뀔 수 있는 값은 페이지마다 확인 날짜와 출처를 적어 두었습니다.
           </p>
           <h3>어떻게 확인하고 쓰나요</h3>
@@ -1275,6 +1282,7 @@
       <a href="/year-end-tax-calculator/">연말정산 환급금 계산기</a>
       <a href="/severance-calculator/">퇴직금·연차수당 계산기</a>
       <a href="/health-insurance-calculator/">건강보험료 비교 계산기</a>
+      <a href="/jeonse-wolse-calculator/">전세 vs 월세 계산기</a>
       <a href="/welfare-calculator/">보조금 비목·단가 검증 계산기</a>
       <a href="/life-roi/">라이프 ROI</a>
       <a href="/guides/night-strategy.html">밤길 공략</a>
