@@ -2146,6 +2146,7 @@ var KIT_CONFIG = {
   /* ── 입력 읽기 ───────────────────────────────────────────── */
   function rawVal(id) { var el = $(id); return el ? String(el.value).trim() : ''; }
   function readMoney(id) {
+    if (rawVal(id).indexOf('-') >= 0) return null;
     var raw = rawVal(id).replace(/[^0-9]/g, '');
     if (raw === '') return null;
     return Number(raw);
@@ -2185,10 +2186,12 @@ var KIT_CONFIG = {
     'spouse_loss_days', 'red1_pre', 'red1_post', 'red1_months', 'red2_pre', 'red2_post', 'red2_months'];
 
   function formatMoneyInput(el) {
+    var neg = String(el.value).indexOf('-') >= 0;
     var digits = String(el.value).replace(/[^0-9]/g, '');
     if (digits.length > 13) digits = digits.slice(0, 13);
     digits = digits.replace(/^0+(?=\d)/, '');
-    el.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+    var body = digits ? Number(digits).toLocaleString('ko-KR') : '';
+    el.value = neg ? ('-' + body) : body;
   }
   function formatIntInput(el) {
     var digits = String(el.value).replace(/[^0-9]/g, '');
@@ -2338,7 +2341,9 @@ var KIT_CONFIG = {
 
     /* 요약 카드 */
     setText('resBadge1', stageShort(stage));
-    setText('resBadge2', wageWait ? '통상임금 입력 대기' : String(O['01:D43'] || '—'));
+    var badge2 = wageWait ? '통상임금 입력 대기' : String(O['01:D43'] || '—');
+    if (!wageWait && numOr0(P.months1) === 0 && numOr0(P.months2) > 0) badge2 = String(O['01:D44'] || '—');
+    setText('resBadge2', badge2);
     setText('resBadge3', P.birthdate ? ('자녀 ' + P.birthdate + ' 출생') : '출생일 미입력');
     setText('resLabel', '출산·육아휴직 기간 가구 총 예상 수령액 (자녀 24개월 기준)');
     setText('resAmount', waiting ? '—' : fmt(Math.abs(rndA(total))));
