@@ -368,6 +368,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
 @media (max-width:400px){
   .rowline .k2,.rowline .v{justify-content:flex-start;text-align:left;max-width:100%}
   .rowline .rv{text-align:left}
+  /* 320px: "36개월 내 역전 없음 — 지역가입자 우위 유지" 같은 긴 문구가 줄을 넘지 않도록 줄바꿈 허용 */
+  #cmpRevers{white-space:normal;word-break:keep-all}
   /* 320px: 금융소득 합산 방식처럼 라벨이 긴 세그먼트 버튼은 두 줄로 접어 가로 넘침을 막는다 */
   .seg button{white-space:normal;word-break:keep-all;line-height:1.35}
 }
@@ -1043,7 +1045,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
               <tr><td data-label="항목">장기요양 비율 (건강보험료 대비)</td><td data-label="2026년 (확정)">13.14%</td><td data-label="2027년">13.90%</td><td data-label="상태">0.9448÷7.19, 0.9994÷7.19 반올림</td></tr>
               <tr><td data-label="항목">지역 월 보험료 하한</td><td data-label="2026년 (확정)">20,160원</td><td data-label="2027년">20,160원 (가정)</td><td data-label="상태">고시 제2025-222호 · 2027년 <b>미고시</b></td></tr>
               <tr><td data-label="항목">지역 월 보험료 상한</td><td data-label="2026년 (확정)">4,591,740원</td><td data-label="2027년">4,591,740원 (가정)</td><td data-label="상태">고시 제2025-222호 · 2027년 <b>미고시</b></td></tr>
-              <tr><td data-label="항목">직장 보수월액보험료 상한 (노사 합산)</td><td data-label="2026년 (확정)">9,183,480원</td><td data-label="2027년">9,183,480원 (가정)</td><td data-label="상태">본인 부담 상한 4,591,740원</td></tr>
+              <tr><td data-label="항목">직장 보수월액보험료 상한 (노사 합산)</td><td data-label="2026년 (확정)">9,183,480원</td><td data-label="2027년">9,183,480원 (가정)</td><td data-label="상태">2027년 <b>미고시</b> · 본인 부담 상한 4,591,740원</td></tr>
               <tr><td data-label="항목">소득월액 최저 기준</td><td data-label="2026년 (확정)">월 28만원 (연 336만원)</td><td data-label="2027년">월 28만원</td><td data-label="상태">이하이면 소득보험료 최저 20,160원</td></tr>
               <tr><td data-label="항목">재산 기본공제</td><td data-label="2026년 (확정)">1억원</td><td data-label="2027년">1억원</td><td data-label="상태">시행령 별표 4 (2024-02-13 개정)</td></tr>
               <tr><td data-label="항목">전월세 평가</td><td data-label="2026년 (확정)">{보증금 + 월세×40} × 30%</td><td data-label="2027년">동일</td><td data-label="상태">시행규칙 별표 8</td></tr>
@@ -1818,6 +1820,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       for (var k = 0; k < cums.length; k++) if (cums[k] < 0) negCnt++;
       revers = negCnt + 1;
     }
+    /* 36개월 누적 차이 — 상단 요약도 ④ 비교표(c91)와 같은 인상률 가정 반영 누적값 사용(인상률 0%면 c43×36과 동일) */
+    c45v = cums[cums.length - 1];
 
     /* 06 대시보드 추천 문장(A7) — 키트와 동일 문구 */
     var a7;
