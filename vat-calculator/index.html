@@ -444,7 +444,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="field">
           <label class="label" for="prevSupply">직전 연도(2025년) 공급대가 <span class="opt">간이 기준 판정</span></label>
           <div class="inputbox"><input id="prevSupply" type="text" inputmode="numeric" value="68,000,000" autocomplete="off"><span class="unit">원</span></div>
-          <div class="chips-fill" aria-label="직전 연도 공급대가 빠른 선택">
+          <div class="chips-fill" role="group" aria-label="직전 연도 공급대가 빠른 선택">
             <button type="button" class="chip" data-prevsupply="40000000">4,000만</button>
             <button type="button" class="chip" data-prevsupply="48000000">4,800만</button>
             <button type="button" class="chip" data-prevsupply="68000000">6,800만</button>
@@ -685,7 +685,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <p class="row-note" id="cmpDesc"></p>
 
       <h3 class="sub-h">부가가치세 비교</h3>
-      <div class="tblwrap tbl-cards">
+      <div class="tblwrap tbl-cards" tabindex="0">
         <table>
           <caption>같은 장부를 일반과세자·간이과세자로 각각 계산 — 차액 = 일반 − 간이 (양수면 간이 유리)</caption>
           <thead><tr><th>항목</th><th class="num">일반과세자</th><th class="num">간이과세자</th></tr></thead>
@@ -701,7 +701,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       </div>
 
       <h3 class="sub-h">종합소득세 연계 실질 순수익 비교</h3>
-      <div class="tblwrap tbl-cards">
+      <div class="tblwrap tbl-cards" tabindex="0">
         <table>
           <caption>부가세 차이와 소득세 차이를 합쳐 실질 순수익으로 비교 (기본공제 가정 · 단순 비교)</caption>
           <thead><tr><th>항목</th><th class="num">일반과세자</th><th class="num">간이과세자</th></tr></thead>
@@ -726,7 +726,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       </div>
 
       <h3 class="sub-h">매입률별 유불리 시나리오 <span class="opt">70% · 80% · 90% · 100% 강조</span></h3>
-      <div class="tblwrap simwrap">
+      <div class="tblwrap simwrap" tabindex="0">
         <table class="sim-tbl">
           <caption>매입률 = 매입 공급대가 ÷ 매출 공급대가 · 일반 부가세·간이 부가세와 각 실질 순수익 비교</caption>
           <thead><tr><th>매입률</th><th class="num">매입액</th><th class="num">일반 부가세</th><th class="num">간이 부가세</th><th class="num">일반 순수익</th><th class="num">간이 순수익</th><th>판정</th></tr></thead>
@@ -771,7 +771,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     <div class="card" id="calCard">
       <h2 class="card-t"><span class="dot"></span><span class="step">④</span>2027 부가가치세 · 종합소득세 신고 일정</h2>
       <p class="cmp-verdict" id="calNext">가장 가까운 신고: 2026년 2기 부가가치세 확정신고 · 2027-01-25(월)</p>
-      <div class="tblwrap tbl-cards">
+      <div class="tblwrap tbl-cards" tabindex="0">
         <table>
           <caption>2026년 귀속 · 2027~2028년 신고·납부 일정 (2026-12-22 확인)</caption>
           <thead><tr><th>일정</th><th>신고 · 납부</th><th>대상</th><th>비고</th></tr></thead>
@@ -799,7 +799,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <summary><h2>이 계산기가 하는 것 · 못 하는 것</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">부가가치세 신고 키트의 엑셀 시트(01~06) 계산 로직을 그대로 옮겨 <b>입력 즉시 자동 계산</b>합니다. 아래 항목은 반영 범위를 확인하세요.</p>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>항목별 계산 범위</caption>
             <thead><tr><th>항목</th><th>반영</th><th>비고</th></tr></thead>
@@ -829,7 +829,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <p class="sub" style="margin-top:0">과세유형에 따라 같은 장부라도 세금이 크게 달라집니다. 아래 계산식은 이 계산기와 같은 날 제작한 부가가치세 신고 키트의 수식과 같습니다.</p>
 
         <h3>① 일반과세자 신고서</h3>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>일반과세자 계산식 (2026년 2기 확정신고)</caption>
             <thead><tr><th>구분</th><th>계산식</th></tr></thead>
@@ -845,7 +845,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         </div>
 
         <h3>② 간이과세자 신고서 — 업종별 부가가치율 15~40%</h3>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>간이과세자 계산식</caption>
             <thead><tr><th>구분</th><th>계산식</th></tr></thead>
@@ -860,7 +860,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           </table>
         </div>
 
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>업종별 부가가치율 — 부가가치세법 시행령 §111②</caption>
             <thead><tr><th>업종</th><th class="num">부가가치율</th><th>근거</th></tr></thead>
@@ -899,7 +899,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <summary><h2>매입세액 공제 12종 · 신고 서류 8종 · 불공제 주의</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <h3 style="margin-top:0">매입세액 공제 가능 · 불공제 한눈에 보기</h3>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>부가가치세법 §39 — 공제되는 매입세액과 불공제 매입세액</caption>
             <thead><tr><th>항목</th><th>구분</th><th>설명</th></tr></thead>
@@ -922,7 +922,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <p class="note">불공제로 분류된 매입세액은 신고서에 반영하지 마세요. 사업 관련이 있다고 판단되면 적격증빙과 용도를 다시 확인하고 세무대리인·국세청(126)에 문의하세요.</p>
 
         <h3>신고 준비 서류 8종</h3>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>홈택스 신고 시 함께 확인할 서류</caption>
             <thead><tr><th>서류</th><th>대상</th><th>비고</th></tr></thead>
@@ -949,7 +949,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <div class="acc-body">
         <h3 style="margin-top:0">적용 기준값 (확인일 2026-12-22 · 법률 제22149호 반영)</h3>
         <p class="sub">2026년 2기 확정신고와 2027년 신고에 적용되는 부가가치세법·시행령 기준값입니다.</p>
-        <div class="tblwrap ratewrap">
+        <div class="tblwrap ratewrap" tabindex="0">
           <table class="rate-tbl">
             <caption>기준표 — 값과 근거·출처</caption>
             <thead><tr><th>항목</th><th>기준값</th><th>단위</th><th>근거 · 출처</th></tr></thead>
@@ -1001,7 +1001,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         </div>
 
         <h3>종합소득세율표 (지방소득세 10% 별도)</h3>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>2026년 귀속 종합소득세 — 유불리 비교에 적용</caption>
             <thead><tr><th>과세표준 구간</th><th class="num">소득세율</th><th class="num">누진공제</th></tr></thead>
@@ -2004,8 +2004,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     setBadge('genBadge', isGen ? '적용' : '참고', isGen ? 'ok' : 'skip');
     setBadge('simBadge', isGen ? '참고' : '적용', isGen ? 'skip' : 'ok');
     var gb = $('genBox'), sb = $('simBox');
-    if (gb) gb.style.opacity = isGen ? '1' : '.72';
-    if (sb) sb.style.opacity = isGen ? '.72' : '1';
+    if (gb) gb.style.opacity = isGen ? '1' : '.95';
+    if (sb) sb.style.opacity = isGen ? '.95' : '1';
 
     setText('genInvoice', won(O['03:C21'])); setText('genCard', won(O['03:C22']));
     setText('genEtc', won(O['03:C23'])); setText('genBase', won(O['03:C24']));

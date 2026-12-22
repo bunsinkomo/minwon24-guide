@@ -422,7 +422,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <div class="field">
         <label class="label" for="birthdate">자녀 출생일 <span class="opt">3구간 자동 판정 · 2027년 상한 자동 선택</span></label>
         <div class="inputbox datebox"><input id="birthdate" type="date" value="2027-01-18" min="2024-01-01" max="2028-12-31" autocomplete="off"><span class="unit">출생일</span></div>
-        <div class="chips-fill" aria-label="출생일 경계 빠른 선택">
+        <div class="chips-fill" role="group" aria-label="출생일 경계 빠른 선택">
           <button type="button" class="chip" data-birthdate="2026-12-31">2026-12-31 (현행 끝)</button>
           <button type="button" class="chip" data-birthdate="2027-01-01">2027-01-01 (전환기 시작)</button>
           <button type="button" class="chip" data-birthdate="2027-06-30">2027-06-30 (전환기 끝)</button>
@@ -491,7 +491,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="field">
           <label class="label" for="w1">부모1 월 통상임금 <span class="opt">출산·육아휴직·단축 공통</span></label>
           <div class="inputbox"><input id="w1" type="text" inputmode="numeric" value="3,200,000" autocomplete="off"><span class="unit">원</span></div>
-          <div class="chips-fill" aria-label="부모1 통상임금 빠른 선택">
+          <div class="chips-fill" role="group" aria-label="부모1 통상임금 빠른 선택">
             <button type="button" class="chip" data-w1="2000000">200만</button>
             <button type="button" class="chip" data-w1="2500000">250만</button>
             <button type="button" class="chip" data-w1="3000000">300만</button>
@@ -503,7 +503,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="field">
           <label class="label" for="w2">부모2 월 통상임금 <span class="opt">배우자 출산휴가·단축 기준</span></label>
           <div class="inputbox"><input id="w2" type="text" inputmode="numeric" value="2,800,000" autocomplete="off"><span class="unit">원</span></div>
-          <div class="chips-fill" aria-label="부모2 통상임금 빠른 선택">
+          <div class="chips-fill" role="group" aria-label="부모2 통상임금 빠른 선택">
             <button type="button" class="chip" data-w2="2000000">200만</button>
             <button type="button" class="chip" data-w2="2500000">250만</button>
             <button type="button" class="chip" data-w2="3000000">300만</button>
@@ -569,7 +569,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="field">
           <label class="label" for="months1">부모1 육아휴직 개월 <span class="opt">0~18개월</span></label>
           <div class="inputbox"><input id="months1" type="text" inputmode="numeric" value="12" autocomplete="off"><span class="unit">개월</span></div>
-          <div class="chips-fill" aria-label="부모1 휴직 개월 빠른 선택">
+          <div class="chips-fill" role="group" aria-label="부모1 휴직 개월 빠른 선택">
             <button type="button" class="chip" data-months1="0">0</button>
             <button type="button" class="chip" data-months1="3">3</button>
             <button type="button" class="chip" data-months1="6">6</button>
@@ -580,7 +580,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="field">
           <label class="label" for="start1">부모1 휴직 개시 시점 <span class="opt">생후 개월</span></label>
           <div class="inputbox"><input id="start1" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">생후 개월</span></div>
-          <div class="chips-fill" aria-label="부모1 개시 시점 빠른 선택">
+          <div class="chips-fill" role="group" aria-label="부모1 개시 시점 빠른 선택">
             <button type="button" class="chip" data-start1="0">출생 직후</button>
             <button type="button" class="chip" data-start1="6">생후 6개월</button>
             <button type="button" class="chip" data-start1="12">생후 12개월</button>
@@ -594,7 +594,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="field">
           <label class="label" for="months2">부모2 육아휴직 개월 <span class="opt">0~18개월</span></label>
           <div class="inputbox"><input id="months2" type="text" inputmode="numeric" value="6" autocomplete="off"><span class="unit">개월</span></div>
-          <div class="chips-fill" aria-label="부모2 휴직 개월 빠른 선택">
+          <div class="chips-fill" role="group" aria-label="부모2 휴직 개월 빠른 선택">
             <button type="button" class="chip" data-months2="0">0</button>
             <button type="button" class="chip" data-months2="3">3</button>
             <button type="button" class="chip" data-months2="6">6</button>
@@ -605,7 +605,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="field">
           <label class="label" for="start2">부모2 휴직 개시 시점 <span class="opt">생후 개월</span></label>
           <div class="inputbox"><input id="start2" type="text" inputmode="numeric" value="6" autocomplete="off"><span class="unit">생후 개월</span></div>
-          <div class="chips-fill" aria-label="부모2 개시 시점 빠른 선택">
+          <div class="chips-fill" role="group" aria-label="부모2 개시 시점 빠른 선택">
             <button type="button" class="chip" data-start2="0">출생 직후</button>
             <button type="button" class="chip" data-start2="6">생후 6개월</button>
             <button type="button" class="chip" data-start2="12">생후 12개월</button>
@@ -803,7 +803,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <div class="warnbox" id="famWarn"></div>
 
       <h3 class="sub-h">24개월 양육지원 시나리오 <span class="opt">현행 vs 2027 개편</span></h3>
-      <div class="tblwrap simwrap">
+      <div class="tblwrap simwrap" tabindex="0">
         <table class="sim-tbl">
           <caption>개월차 1~24 (출생월 = 1개월) · 현행 합계 = 부모급여(어린이집 차액 반영) + 아동수당 / 개편 합계 = 아동기본수당 + 가정보육 가산금 + 아이맞이지원금 분기분(3·6·9·12개월차)</caption>
           <thead><tr><th>개월차</th><th class="num">현행 월 합계</th><th class="num">현행 누적</th><th class="num">개편 월 합계</th><th class="num">개편 누적</th></tr></thead>
@@ -845,7 +845,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <p class="row-note">‘부모1 선지급액·추가 정산액’은 부모1이 먼저 육아휴직을 신청한다고 가정한 표시입니다. 부모2가 먼저 신청하면 선지급·정산 순서가 반대가 되며, 가구 최종 합계는 같습니다.</p>
 
       <h3 class="sub-h">부모1 월별 급여 표 <span class="opt">1~6개월 통상임금 100% · 7개월~ 80% · 하한 70만</span></h3>
-      <div class="tblwrap simwrap">
+      <div class="tblwrap simwrap" tabindex="0">
         <table class="sim-tbl">
           <caption>부모1 — 구간·지급률·상한·월 급여 · 일반 기준 · 특례 이득 · 감액 후</caption>
           <thead><tr><th>개월차</th><th>구간</th><th class="num">지급률</th><th class="num">상한</th><th class="num">기준액</th><th class="num">월 급여</th><th class="num">일반 기준</th><th class="num">특례 이득</th><th class="num">감액 후</th></tr></thead>
@@ -854,7 +854,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       </div>
 
       <h3 class="sub-h">부모2 월별 급여 표</h3>
-      <div class="tblwrap simwrap">
+      <div class="tblwrap simwrap" tabindex="0">
         <table class="sim-tbl">
           <caption>부모2 — 구간·지급률·상한·월 급여 · 일반 기준 · 특례 이득 · 감액 후</caption>
           <thead><tr><th>개월차</th><th>구간</th><th class="num">지급률</th><th class="num">상한</th><th class="num">기준액</th><th class="num">월 급여</th><th class="num">일반 기준</th><th class="num">특례 이득</th><th class="num">감액 후</th></tr></thead>
@@ -863,7 +863,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       </div>
 
       <h3 class="sub-h">가구 월별 캘린더 <span class="opt">개시 시점 반영 · 최대 60개월(18개월 초과 순차 휴직 포함)</span></h3>
-      <div class="tblwrap simwrap">
+      <div class="tblwrap simwrap" tabindex="0">
         <table class="sim-tbl">
           <caption>가구 캘린더 — 부모1·부모2 월차와 지급액, 맞돌봄 여부</caption>
           <thead><tr><th>가구 월차</th><th class="num">부모1 월차</th><th class="num">부모1 급여</th><th class="num">부모2 월차</th><th class="num">부모2 급여</th><th class="num">가구 합계</th><th>비고</th></tr></thead>
@@ -985,7 +985,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       </div>
 
       <h3 class="sub-h">단축 후 주 시간별 월 급여 시나리오 <span class="opt">부모1 통상임금 · 단축 전 주 시간 기준</span></h3>
-      <div class="tblwrap simwrap">
+      <div class="tblwrap simwrap" tabindex="0">
         <table class="sim-tbl">
           <caption>단축 후 주 시간 35·30·25·20·15시간 — ① 최초 10시간분 + ② 나머지분 = 월 급여 (감액 전, 2026년 상향 기준)</caption>
           <thead><tr><th>단축 후 주 시간</th><th class="num">단축 시간</th><th class="num">① 최초 10시간분</th><th class="num">② 나머지분</th><th class="num">월 급여</th></tr></thead>
@@ -1004,7 +1004,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <summary><h2>이 계산기가 하는 것 · 못 하는 것</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">2027 육아휴직·출산·부모급여 정산 키트의 엑셀 시트(01~06) 계산 로직을 그대로 옮겨 <b>입력 즉시 자동 계산</b>합니다. 아래 항목은 반영 범위를 확인하세요.</p>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>항목별 계산 범위</caption>
             <thead><tr><th>항목</th><th>반영</th><th>비고</th></tr></thead>
@@ -1030,7 +1030,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <summary><h2>육아휴직·출산전후휴가·부모급여 계산 구조 — 공식과 함정</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <h3 style="margin-top:0">① 출생일 3구간 — 부모급여에서 2027 개편까지</h3>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>출생일별 제도 — 2026-12-22 기준</caption>
             <thead><tr><th>출생일</th><th>2027년 1~6월</th><th>2027년 7월 이후</th></tr></thead>
@@ -1087,7 +1087,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <div class="acc-body">
         <h3 style="margin-top:0">적용 기준값 (확인일 2026-12-22 · 확정·행정예고·예정 상태 구분)</h3>
         <p class="sub">2026년 확정 기준과 2027년 행정예고·개편 예정값입니다. 2027년 출산전후휴가 상한과 2027년 양육지원 개편은 확정 전입니다.</p>
-        <div class="tblwrap ratewrap">
+        <div class="tblwrap ratewrap" tabindex="0">
           <table class="rate-tbl">
             <caption>기준표 — 값과 근거·출처</caption>
             <thead><tr><th>항목</th><th>기준값</th><th>단위</th><th>근거 · 출처</th></tr></thead>

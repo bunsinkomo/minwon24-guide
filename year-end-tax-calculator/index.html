@@ -461,7 +461,7 @@ footer a{color:var(--brand-d)}
       <div class="field">
         <label class="label" for="gross">총급여액 <span class="opt">세전 · 비과세 제외</span></label>
         <div class="inputbox"><input id="gross" type="text" inputmode="numeric" value="68,000,000" autocomplete="off" aria-describedby="grossHint"><span class="unit">원</span></div>
-        <div class="chips-fill" aria-label="총급여 빠른 선택">
+        <div class="chips-fill" role="group" aria-label="총급여 빠른 선택">
           <button type="button" class="chip" data-gross="30000000">3,000만</button>
           <button type="button" class="chip" data-gross="45000000">4,500만</button>
           <button type="button" class="chip" data-gross="55000000">5,500만</button>
@@ -491,7 +491,7 @@ footer a{color:var(--brand-d)}
       <div class="field">
         <label class="label" for="depCount">기본공제 인원 <span class="opt">본인 포함 · 1명당 150만원</span></label>
         <div class="inputbox"><input id="depCount" type="text" inputmode="numeric" value="4" autocomplete="off" aria-describedby="depHint"><span class="unit">명</span></div>
-        <div class="chips-fill" aria-label="기본공제 인원 빠른 선택">
+        <div class="chips-fill" role="group" aria-label="기본공제 인원 빠른 선택">
           <button type="button" class="chip" data-dep="1">본인만</button>
           <button type="button" class="chip" data-dep="2">2명</button>
           <button type="button" class="chip" data-dep="3">3명</button>
@@ -565,7 +565,7 @@ footer a{color:var(--brand-d)}
       <div class="field">
         <label class="label" for="rent">연간 월세액 <span class="opt">관리비 제외 · 계좌이체로 낸 금액</span></label>
         <div class="inputbox"><input id="rent" type="text" inputmode="numeric" value="8,400,000" autocomplete="off" aria-describedby="rentStatus"><span class="unit">원</span></div>
-        <div class="chips-fill" aria-label="월세 빠른 선택">
+        <div class="chips-fill" role="group" aria-label="월세 빠른 선택">
           <button type="button" class="chip" data-rent="3600000">월 30만</button>
           <button type="button" class="chip" data-rent="4800000">월 40만</button>
           <button type="button" class="chip" data-rent="6000000">월 50만</button>

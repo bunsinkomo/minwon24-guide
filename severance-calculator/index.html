@@ -90,6 +90,7 @@ body{
 .seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .tabsbar{background:#E6E7F5;margin:14px 0 12px}
 .tabsbar button{font-size:14px;min-height:46px}
+.tabsbar button[aria-selected="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(0,0,0,.09)}
 .chips-fill{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .chip{border:0;background:var(--brand-soft);color:var(--brand-d);font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;transition:.15s}
 .chip:hover{background:#E0E3FF}
@@ -306,8 +307,8 @@ footer a{color:var(--brand-d)}
 
   <section class="calcwrap" id="calculators" aria-label="퇴직금·미사용 연차수당 계산기">
     <div class="tabsbar seg" role="tablist" aria-label="계산기 선택">
-      <button type="button" role="tab" data-tab="sev" id="tabSev" aria-controls="panelSev" aria-pressed="true" aria-selected="true">퇴직금</button>
-      <button type="button" role="tab" data-tab="annual" id="tabAnn" aria-controls="panelAnnual" aria-pressed="false" aria-selected="false">미사용 연차수당</button>
+      <button type="button" role="tab" data-tab="sev" id="tabSev" aria-controls="panelSev" aria-selected="true">퇴직금</button>
+      <button type="button" role="tab" data-tab="annual" id="tabAnn" aria-controls="panelAnnual" aria-selected="false">미사용 연차수당</button>
     </div>
 
     <!-- ══════════ 퇴직금 ══════════ -->
@@ -1359,7 +1360,6 @@ footer a{color:var(--brand-d)}
       var tab = b.getAttribute('data-tab');
       Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (o) {
         var on = o === b;
-        o.setAttribute('aria-pressed', on ? 'true' : 'false');
         o.setAttribute('aria-selected', on ? 'true' : 'false');
       });
       panelSev.hidden = tab !== 'sev';

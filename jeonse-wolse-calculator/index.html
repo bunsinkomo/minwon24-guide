@@ -468,7 +468,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="field">
           <label class="label" for="income">연소득 (총급여) <span class="opt">월세 세액공제·청년월세·버팀목 기준</span></label>
           <div class="inputbox"><input id="income" type="text" inputmode="numeric" value="32,000,000" autocomplete="off"><span class="unit">원</span></div>
-          <div class="chips-fill" aria-label="연소득 빠른 선택">
+          <div class="chips-fill" role="group" aria-label="연소득 빠른 선택">
             <button type="button" class="chip" data-income="25000000">2,500만</button>
             <button type="button" class="chip" data-income="32000000">3,200만</button>
             <button type="button" class="chip" data-income="45000000">4,500만</button>
@@ -578,7 +578,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="field">
           <label class="label" for="jDeposit">전세 보증금</label>
           <div class="inputbox"><input id="jDeposit" type="text" inputmode="numeric" value="160,000,000" autocomplete="off"><span class="unit">원</span></div>
-          <div class="chips-fill" aria-label="전세 보증금 빠른 선택">
+          <div class="chips-fill" role="group" aria-label="전세 보증금 빠른 선택">
             <button type="button" class="chip" data-jdep="100000000">1억</button>
             <button type="button" class="chip" data-jdep="160000000">1억 6,000만</button>
             <button type="button" class="chip" data-jdep="200000000">2억</button>
@@ -596,7 +596,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="field">
           <label class="label" for="jRate">전세대출 금리 (연) <span class="opt">%</span></label>
           <div class="inputbox"><input id="jRate" type="text" inputmode="decimal" value="2.2" autocomplete="off"><span class="unit">%</span></div>
-          <div class="chips-fill" aria-label="전세대출 금리 프리셋">
+          <div class="chips-fill" role="group" aria-label="전세대출 금리 프리셋">
             <button type="button" class="chip" data-jrate="2.2">청년 버팀목 2.2%</button>
             <button type="button" class="chip" data-jrate="2.5">버팀목 2.5%</button>
             <button type="button" class="chip" data-jrate="3.3">청년 3.3%</button>
@@ -899,7 +899,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       </div>
       <div class="insight" id="youthInsight"></div>
 
-      <div class="tblwrap tbl-cards">
+      <div class="tblwrap tbl-cards" tabindex="0">
         <table>
           <caption>월 실질비용 항목별 비교 — 차이 = 전세 − 월세 (음수면 전세가 유리)</caption>
           <thead><tr><th>항목</th><th class="num">전세</th><th class="num">월세</th><th class="num">차이</th></tr></thead>
@@ -1020,7 +1020,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <p class="row-note">법정 전환율은 보증금의 전부·일부를 월차임으로 ‘전환’할 때의 상한(주택임대차보호법 §7조의2)입니다. 서로 다른 전세·월세 매물의 단순 비교에서는 참고 지표로만 보세요. 기준금리가 바뀌면 법정 상한(현재 5.25% = 기준금리 3.25% + 2%p)도 함께 바뀝니다.</p>
 
       <h3 class="sub-h">거주기간별 누적 순비용 <span class="opt">12 / 24 / 36 / 48개월</span></h3>
-      <div class="tblwrap tbl-cards">
+      <div class="tblwrap tbl-cards" tabindex="0">
         <table>
           <caption>전세 누적 vs 월세 누적 — 차이 = 전세 − 월세 (음수면 전세 유리)</caption>
           <thead><tr><th>거주기간</th><th class="num">전세 누적</th><th class="num">월세 누적</th><th class="num">차액</th><th>판정</th></tr></thead>
@@ -1041,7 +1041,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       </div>
 
       <h3 class="sub-h">보증금 변동률별 시뮬레이션 — −50% ~ +50% (11구간)</h3>
-      <div class="tblwrap simwrap">
+      <div class="tblwrap simwrap" tabindex="0">
         <table class="sim-tbl">
           <caption>조정 월세와 실질 월 부담 — ‘전세 대비 차액’이 음수면 월세가 유리</caption>
           <thead><tr><th>변동</th><th class="num">조정 보증금</th><th class="num">조정 월세</th><th class="num">실질 월 부담</th><th class="num">전세 대비 차액</th><th>판정</th></tr></thead>
@@ -1051,7 +1051,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <p class="row-note">실질 월 부담 = 조정 월세 + 관리비 차액 + 보증금 이자·기회비용 − 월세 세액공제 절세 − 청년월세 지원 + 중개·이사 월할. 대출금은 그대로 두고 보증금 추가분은 자기자본(기회비용률)으로 계산합니다.</p>
 
       <h3 class="sub-h">보증금 1,000만원 단위 증액 · 감액 — 적정 월세</h3>
-      <div class="tblwrap simwrap">
+      <div class="tblwrap simwrap" tabindex="0">
         <table class="sim-tbl">
           <caption>증감액별 월세 변동 — 제안 전환율 vs 법정 상한</caption>
           <thead><tr><th>증감액</th><th class="num">조정 보증금</th><th class="num">월세 변동(제안)</th><th class="num">월세 변동(법정)</th><th class="num">조정 월세(제안)</th><th class="num">조정 월세(법정)</th></tr></thead>
@@ -1104,7 +1104,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <summary><h2>이 계산기가 하는 것 · 못 하는 것</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">전월세 손익 키트의 엑셀 시트(01~06) 계산 로직을 그대로 옮겨 <b>입력 즉시 자동 계산</b>합니다. 아래 항목은 반영 범위를 확인하세요.</p>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>항목별 계산 범위</caption>
             <thead><tr><th>항목</th><th>반영</th><th>비고</th></tr></thead>
@@ -1135,7 +1135,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <p class="sub" style="margin-top:0">전세와 월세는 한 달에 나가는 돈의 구조가 다릅니다. 이 계산기는 두 주거비를 <b>같은 기준(월 실질비용)</b>으로 맞추고, 세액공제·소득공제·청년월세 지원까지 반영합니다.</p>
 
         <h3>① 월 실질비용 계산식</h3>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>전세·월세 월 실질비용 구성</caption>
             <thead><tr><th>구분</th><th>월 비용 구성</th><th>비고</th></tr></thead>
@@ -1149,7 +1149,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         </div>
 
         <h3>② 세액공제 · 소득공제 · 청년월세 지원 기준 (2026 vs 2027)</h3>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>절세·지원 기준 — 확인일 2026-12-22</caption>
             <thead><tr><th>제도</th><th>2026년</th><th>2027년</th><th>상태</th></tr></thead>
@@ -1197,7 +1197,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <p class="sub" style="margin-top:0">전세를 반전세(보증금 + 월세)로 바꾸거나 보증금을 올리고 월세를 낮출 때 쓰는 비율이 <b>전월세전환율</b>입니다. 보증금의 전부·일부를 월차임으로 <b>전환</b>할 때 임대인이 제시한 전환율이 법정 상한을 넘으면 초과분을 반환청구할 수 있습니다(서로 다른 매물의 전세·월세 단순 비교에서는 참고 지표).</p>
 
         <h3>1. 법정 전월세전환율 상한 — 기준금리 3.25% 가정 시 5.25%</h3>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>주택임대차보호법 §7조의2 · 시행령 §9</caption>
             <thead><tr><th>구분</th><th>내용</th></tr></thead>
@@ -1212,7 +1212,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
 
         <h3>2. 보증금을 바꾸면 월세는 얼마나 달라지나</h3>
         <p class="sub">보증금 증감액 × 전환율 ÷ 12 = 월세 변동액입니다. 예를 들어 보증금을 1,000만원 <b>올리면</b> 월세는 1,000만원 × 전환율 ÷ 12만큼 <b>내려갑니다</b>.</p>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>보증금 1,000만원 증액 시 월세 변동</caption>
             <thead><tr><th>적용 전환율</th><th class="num">월세 변동</th><th>비고</th></tr></thead>
@@ -1241,7 +1241,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <summary><h2>전세사기 예방 체크리스트 10항목 · HUG 보증 가입 조건</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <h3 style="margin-top:0">전세가율 위험등급 — 70% · 80% 기준</h3>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>전세가율 = 보증금 ÷ 매매시세 · 선순위 포함 비율 = (보증금 + 선순위 채권) ÷ 매매시세</caption>
             <thead><tr><th>등급</th><th>기준</th><th>의미</th></tr></thead>
@@ -1287,7 +1287,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <div class="acc-body">
         <h3 style="margin-top:0">적용 기준값 (확인일 2026-12-22 · 적용 연도 전환 가능)</h3>
         <p class="sub">계산기 1단계의 <b>적용 연도</b>를 2027년 / 2026년으로 바꾸면 아래 기준값 중 연도별로 다른 항목이 함께 바뀝니다.</p>
-        <div class="tblwrap ratewrap">
+        <div class="tblwrap ratewrap" tabindex="0">
           <table class="rate-tbl">
             <caption>기준표 — 2026년 / 2027년 값과 근거</caption>
             <thead><tr><th>항목</th><th>2026년</th><th>2027년</th><th>단위</th><th>근거 · 상태</th></tr></thead>
@@ -1369,7 +1369,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         </div>
 
         <h3>소득세 한계세율표 (지방소득세 10% 포함)</h3>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>계산기 1단계 ‘한계세율’ 선택 값</caption>
             <thead><tr><th>과세표준 구간</th><th class="num">소득세율</th><th class="num">지방소득세 포함</th></tr></thead>
@@ -1387,7 +1387,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         </div>
 
         <h3>HUG 전세보증금반환보증 보증료율표 (연 · 2026-12-09 확인)</h3>
-        <div class="tblwrap ratewrap">
+        <div class="tblwrap ratewrap" tabindex="0">
           <table class="rate-tbl">
             <caption>주택 유형 · 보증금 구간 · 부채비율별 연 보증료율 — 할인 미적용</caption>
             <thead><tr><th>주택 유형</th><th>보증금 구간</th><th>부채비율</th><th class="num">보증료율(연)</th></tr></thead>
@@ -1421,7 +1421,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         </div>
 
         <h3>주택 임대차 중개보수 법정 상한요율</h3>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>공인중개사법 시행규칙 §20 [별표 1] — 중개의뢰인 한쪽 기준, 부가세 별도</caption>
             <thead><tr><th>거래금액</th><th class="num">상한요율</th><th class="num">한도액</th><th>비고</th></tr></thead>
