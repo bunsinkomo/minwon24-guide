@@ -227,6 +227,7 @@ a.skip:focus{left:0}
 .sec h2{font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
 .sec .sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
 .sec h3{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:18px 0 8px}
+.localbox h3{margin:0 0 6px;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
 .info{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .list li{position:relative;padding:12px 14px 12px 40px;background:#F7F8FA;border-radius:14px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
@@ -649,7 +650,7 @@ footer a{color:var(--brand-d)}
 
     <!-- 지자체 추가 점검 -->
     <div class="localbox" id="localBox" hidden>
-      <h4>지자체 보조금이면 함께 켜지는 4가지 점검</h4>
+      <h3>지자체 보조금이면 함께 켜지는 4가지 점검</h3>
       <ul>
         <li><b>지1 이자 전액 반납</b> — 통장에서 발생한 이자는 모두 반납 대상입니다(지방보조금 관리기준 제18조).</li>
         <li><b>지2 전용통장 · 전용카드(체크) 증빙</b> — 다른 사업비와 섞인 지출은 정산에서 제외될 수 있습니다(제10조·제11조·제13조).</li>
@@ -678,7 +679,7 @@ footer a{color:var(--brand-d)}
       <summary><h2>검증 14규칙 중 이 계산기가 잡는 것</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">입력만으로 확인되는 <b>9개(1~8, 13번)</b>를 브라우저에서 먼저 걸러냅니다. 나머지 5개(9~12, 14번)는 집행·변경·결과 데이터가 있어야 해서 12시트 워크북의 04_예산검증 시트가 판정합니다.</p>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>14개 규칙 — 이 계산기에서의 점검 범위</caption>
             <thead><tr><th>#</th><th>검증 항목</th><th>이 계산기</th><th>확인하는 것</th></tr></thead>
@@ -711,7 +712,7 @@ footer a{color:var(--brand-d)}
       <summary><h2>2026년 강사비·자문비·식사·다과 단가 상한</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">사회복지공동모금회 배분사업 수행안내자료의 ‘강사비 및 기타 경비 예산편성 기준표’(2026년)를 검증용으로 다시 정리한 <b>참고값</b>입니다. 지회·연도별 기준표가 다르면 해당 자료가 우선합니다. 맨 아래 <b>비품·장비 50% 한도</b>는 이 기준표가 아닌 별도 배분신청 기준에서 가져온 항목임을 표에 함께 적었습니다.</p>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>2026년 예산편성 기준 참고값 — 단가는 최대 사용 한도</caption>
             <thead><tr><th>항목</th><th>기준</th><th>비고</th></tr></thead>
@@ -752,7 +753,7 @@ footer a{color:var(--brand-d)}
       <summary><h2>지원처별로 다른 점 — 공동모금회 vs 지자체 보조금</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">5개 비목 기준 단가(강사비·식사비·다과비·자문비)와 비품·장비 50% 한도는 공동모금회·지자체 보조금에 공통으로 적용됩니다. 지원처에 따라 달라지는 것은 계좌·카드, 이자, 집행 시기, 제출기한, 예산 구조, 증빙이고, 지원처를 바꾸면 결과 배지·예산 항목 안내·추가 점검 4항목이 함께 전환됩니다.</p>
-        <div class="tblwrap tbl-cards">
+        <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>지원처별 차이 — 2026년 기준 참고값</caption>
             <thead><tr><th>구분</th><th>공동모금회</th><th>지자체 보조금</th></tr></thead>
@@ -917,32 +918,32 @@ footer a{color:var(--brand-d)}
         {
           "@type": "Question",
           "name": "이 계산기만으로 프로포절 예산 검증이 끝나나요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 계산기는 5개 비목의 비율·자부담률·단가 상한·비품 50%·식사·다과 내부직원 여부·반올림 잔차처럼 입력만으로 걸리는 항목을 먼저 봅니다. 예산변경, 집행률·반납액, 성과목표 달성도, 제출기한 D-day, 인건비 잔액 3단 판정은 집행·결과 데이터가 있어야 해서 12시트 워크북의 04_예산검증 시트가 14규칙 전체를 판정합니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "아니요. 이 계산기는 5개 비목의 비율·자부담률·단가 상한·비품 50%·식사·다과 내부직원 여부·반올림 잔차처럼 입력만으로 걸리는 항목을 먼저 봅니다. 예산변경 누적액·기한(9번), 집행률·반납액(10번), 성과목표 달성도(11번), 제출기한 D-day(12번), 인건비 잔액 3단 판정(14번)은 집행·결과 데이터가 있어야 해서 12시트 워크북의 04_예산검증 시트가 14규칙 전체를 판정합니다."}
         },
         {
           "@type": "Question",
           "name": "우리 지회 단가가 다른데요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "단가·한도는 2026년 사회복지공동모금회 배분사업 수행안내자료를 참고값으로 넣었습니다. 같은 해에도 지회·지자체별 기준표가 다를 수 있으니 실제 제출 전에는 기관이 받은 기준표와 대조하세요. 워크북은 10_기준표 시트의 상한액만 바꾸면 검증이 즉시 따라옵니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "단가·한도는 2026년 사회복지공동모금회 배분사업 수행안내자료를 참고값으로 넣었습니다. 같은 해에도 지회·지자체별 기준표가 다를 수 있으니 실제 제출 전에는 기관이 받은 기준표와 대조하세요. 워크북은 10_기준표 시트의 상한액만 바꾸면 04의 상한 검증과 03의 상한판정이 즉시 따라옵니다."}
         },
         {
           "@type": "Question",
           "name": "자부담률은 어떻게 계산하나요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "이 계산기의 자부담률은 자부담 ÷ 총 사업비(보조금+자부담)입니다. 워크북 03_예산편성의 신청비율은 신청 총액 대비, 자부담비율은 자부담 총액 대비로 분모가 다르고 각각 합계가 100%가 됩니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "이 계산기의 자부담률은 자부담 ÷ 총 사업비(보조금+자부담)입니다. 워크북 03_예산편성의 ‘신청비율’은 신청 총액 대비, ‘자부담비율’은 자부담 총액 대비로 분모가 다르고 각각 합계가 100%가 됩니다. 자부담비율을 총사업비로 나누면 합계가 100%가 되지 않아 예산표 전체를 다시 쓰게 됩니다."}
         },
         {
           "@type": "Question",
           "name": "강사비 상한은 시간당인가요, 회기당인가요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "1시간 기본 상한(1급 250,000원)에 1회 강의가 1시간을 넘으면 초과 시간마다 초과 상한(1급 150,000원)을 더해 1회 상한을 계산합니다. 예를 들어 1급 강사 2시간이면 400,000원이 1회 상한입니다. 30분 미만은 시간 산출에서 제외하고 30분 이상은 1시간으로 계산합니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "둘 다 아닙니다. 1시간 기본 상한(1급 250,000원)에, 1회 강의가 1시간을 넘으면 초과 시간마다 초과 상한(1급 150,000원)을 더해 1회 상한을 계산합니다. 예를 들어 1급 강사 2시간이면 250,000 + 150,000 = 400,000원이 1회 상한입니다. 30분 미만은 시간 산출에서 제외하고 30분 이상은 1시간으로 계산합니다. 회기 수를 곱한 총액은 회기 수만큼 한도가 늘어납니다."}
         },
         {
           "@type": "Question",
           "name": "지자체 보조금이면 무엇이 다른가요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "5개 비목 공통 기준 단가와 비품·장비 50% 한도는 그대로 적용되고, 결과 배지·예산 항목 안내가 지자체 기준으로 바뀝니다. 지원처를 지자체 보조금으로 고르면 이자 전액 반납, 전용통장·전용카드(체크) 증빙, 교부결정 이전 집행분 보전 불가, 완료 후 2개월 내 실적·정산보고 4항목이 추가됩니다. 근거는 지방보조금 관리기준(행정안전부예규)입니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "5개 비목 공통 기준 단가(강사비·식사·다과·자문비)와 비품·장비 50% 한도는 그대로 적용되고, 결과 배지·예산 항목 안내(보조비목–보조세목)가 지자체 기준으로 바뀝니다. 여기에 추가 점검 4항목이 켜집니다 — ① 이자 전액 반납 ② 전용통장·전용카드(체크) 증빙 ③ 교부결정 이전 집행분 보전 불가 ④ 완료 후 2개월 내 실적·정산보고(기한은 조례·교부결정서 확인). 근거는 지방보조금 관리기준(행정안전부예규)입니다."}
         },
         {
           "@type": "Question",
           "name": "입력한 값이 저장되거나 전송되나요?",
-          "acceptedAnswer": {"@type": "Answer", "text": "아니요. 모든 계산은 브라우저 화면 안에서만 하고 서버로 보내거나 저장하지 않습니다. 페이지를 닫으면 입력값은 사라집니다."}
+          "acceptedAnswer": {"@type": "Answer", "text": "아니요. 모든 계산은 브라우저 화면 안에서만 하고 서버로 보내거나 저장하지 않습니다. 페이지를 닫으면 입력값은 사라집니다. 유료 상품 링크를 눌러 나갈 때는 어느 위치에서 클릭했는지 익명 이벤트만 집계합니다."}
         }
       ]
     },
