@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 기초생활보장·긴급복지·차상위 계산기 | 소득인정액·수급액 무료 계산</title>
+<meta name="description" content="2027년 기준 중위소득(4인 6,929,885원)으로 소득인정액·4대 급여(생계 32%·의료 40%·주거 48%·교육 50%) 선정 판정과 수급액, 2027 기준임대료 임차급여, 교육활동지원비, 긴급복지 3중 기준(소득 75%·재산 합계액·금융재산), 차상위계층 50%, 부양의무자 판정을 한 화면에서 무료로 계산합니다.">
+<meta name="keywords" content="기초생활보장 계산기, 소득인정액 계산기, 생계급여 계산기, 의료급여, 주거급여 임차급여, 기준임대료 2027, 교육급여, 교육활동지원비, 차상위계층, 차상위 본인부담경감, 긴급복지, 긴급복지 3중 기준, 기준 중위소득 2027, 근로소득 공제 30%, 청년 추가공제 60만, 재산의 소득환산액, 기본재산액, 부양의무자 기준, 주거급여 임대료">
+<meta name="author" content="bykosh">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bykosh.com/welfare-basic-calculator/">
+<meta name="theme-color" content="#4338CA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="2027 기초생활보장·긴급복지·차상위 계산기 | 소득인정액·수급액 무료 계산">
+<meta property="og:description" content="2027 기준 중위소득으로 소득인정액·4대 급여·임차급여·긴급복지·차상위·부양의무자를 한 화면에서 무료 계산.">
+<meta property="og:url" content="https://bykosh.com/welfare-basic-calculator/">
+<meta property="og:image" content="https://bykosh.com/assets/og-bykosh.png">
+<meta property="og:image:alt" content="2027 기초생활보장 · 긴급복지 · 차상위 계산기 — bykosh.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 기초생활보장·긴급복지·차상위 계산기 | 소득인정액·수급액 무료 계산">
+<meta name="twitter:description" content="2027 기준 중위소득으로 소득인정액·4대 급여·임차급여·긴급복지·차상위·부양의무자를 한 화면에서 무료 계산.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234338CA'/%3E%3Ctext x='50' y='70' font-size='52' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#4338CA; --brand-d:#3730A3; --brand-deep:#312E81; --brand-soft:#EEF0FF;
+  --bg:#F2F4F6; --card:#FFFFFF;
+  --ink:#191F28; --ink2:#333D4B; --gray:#5C6673; --gray2:#59636F; --line:#E5E8EB;
+  --green:#007A4B; --green-soft:#E5F8F0;
+  --red:#C62F3C; --amber:#B45309; --amber-soft:#FFF6E5;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(23,23,23,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:16px; line-height:1.6; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+a.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
+a.skip:focus{left:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gray);padding:6px 2px 0;flex-wrap:wrap}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);text-decoration:none;font-weight:700}
+.crumb a:hover{color:var(--brand-d)}
+
+/* hero */
+.hero{padding:18px 2px 6px}
+.hero .eyebrow{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.01em;margin:0 0 8px}
+.hero h1{margin:0 0 12px;font-size:clamp(25px,7.4vw,32px);line-height:1.3;letter-spacing:-.045em;font-weight:800}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.68}
+.hero p b{color:var(--ink);font-weight:800}
+.hero .hero-note{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--amber-soft);
+  font-size:12.4px;line-height:1.6;color:#6B3F06;letter-spacing:-.01em}
+.hero .hero-note b{color:#5A3304}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border-radius:999px;padding:7px 11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+
+/* calculator */
+.calcwrap{margin-top:18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:12px}
+.card-t{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:15.5px;font-weight:800;letter-spacing:-.03em;flex-wrap:wrap}
+.card-t .dot{width:5px;height:15px;border-radius:3px;background:var(--brand);flex:none}
+.card-t .step{font-size:11.5px;font-weight:800;color:var(--brand-d);background:var(--brand-soft);border-radius:999px;padding:2px 8px;letter-spacing:0}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:6px;flex-wrap:wrap}
+.label .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+.hint{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.55}
+.inputbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 12px;transition:border-color .15s,background .15s}
+.inputbox:focus-within{border-color:var(--brand);background:#fff}
+.inputbox input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:17px;font-weight:700;color:var(--ink);padding:13px 0;text-align:right;letter-spacing:-.02em}
+.inputbox input::-webkit-outer-spin-button,.inputbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inputbox input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.inputbox .unit{font-size:13.5px;font-weight:700;color:var(--gray);margin-left:6px;flex:none}
+.selbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 6px 0 4px;transition:border-color .15s,background .15s}
+.selbox:focus-within{border-color:var(--brand);background:#fff}
+.selbox select{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);padding:14px 22px 14px 9px;letter-spacing:-.02em;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235C6673' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center;background-size:11px 7px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row>div{min-width:0}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.row3>div{min-width:0}
+.seg{display:flex;background:#F2F4F6;border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;min-height:44px;padding:8px 4px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap;letter-spacing:-.02em}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.chips-fill{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{border:0;background:var(--brand-soft);color:var(--brand-d);font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;transition:.15s}
+.chip:hover{background:#E0E3FF}
+.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.checks{display:grid;gap:8px}
+.check{display:flex;align-items:flex-start;gap:10px;background:#F7F8FA;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--ink2);min-height:44px;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1.5px solid #C6CCD4;border-radius:7px;background:#fff;position:relative;cursor:pointer;margin-top:1px}
+.check input:checked{background:var(--brand);border-color:var(--brand)}
+.check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(43deg)}
+.check input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.check b{color:var(--ink);font-weight:800}
+.btn-calc{width:100%;margin-top:4px;border:0;border-radius:16px;background:var(--brand);color:#fff;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;padding:16px;cursor:pointer;transition:.15s;box-shadow:0 6px 16px rgba(67,56,202,.26);min-height:52px}
+.btn-calc:hover{background:var(--brand-d)}
+.btn-calc:active{transform:translateY(1px)}
+.calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
+.modepanel[hidden]{display:none}
+
+/* unit check blocks */
+.uchk{background:#F7F8FA;border-radius:16px;padding:14px;margin-bottom:10px}
+.uchk:last-child{margin-bottom:0}
+.uchk-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.uchk-h b{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.uchk .field{margin-bottom:10px}
+.uchk .hint{margin-top:8px}
+.uchk .row3 input{font-size:15.5px}
+.uchk .row .inputbox input{font-size:15.5px}
+.uchk .inputbox .unit{font-size:12.5px;margin-left:4px}
+.uchk .selbox select{font-size:13.5px}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 9px;white-space:nowrap;letter-spacing:-.01em}
+.badge.ok{background:var(--green-soft);color:var(--green)}
+.badge.warn{background:var(--amber-soft);color:var(--amber)}
+.badge.fail{background:#FDE8EA;color:var(--red)}
+.badge.skip{background:#E9ECEF;color:var(--gray2)}
+
+/* receipt */
+.receipt{background:linear-gradient(160deg,#4F46E5 0%,#4338CA 58%,#3730A3 100%);color:#fff;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(49,46,129,.24);scroll-margin-top:70px}
+.receipt .rbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.receipt .rb{font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.14);color:#fff}
+.receipt .rt{font-size:13px;font-weight:700;color:#D9D6FF;letter-spacing:-.01em;margin:0}
+.receipt .big{font-size:clamp(30px,9vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.12;margin:4px 0 4px;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.receipt .big .won-unit{font-size:19px;font-weight:700;color:#E4E1FF}
+.receipt .rsub{font-size:12.5px;color:#DCD9FF;font-weight:600;line-height:1.55;margin:0}
+.receipt .rsub b{color:#fff;font-weight:800}
+.receipt .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.22)}
+.receipt .rgrid div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.receipt .rgrid .k{font-size:11px;color:#D3CFFF;font-weight:700}
+.receipt .rgrid .v{font-size:14.5px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.receipt .rgrid .v.good{color:#C7F0D8}
+.receipt .rgrid .v.bad{color:#FFD9DC}
+.receipt.zero{background:linear-gradient(160deg,#475569 0%,#334155 60%,#1E293B 100%);box-shadow:0 10px 30px rgba(30,41,59,.2)}
+.warnbox{margin:12px 0 0;background:var(--amber-soft);border:1px solid #F3D9A6;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.65;color:#7A4B06}
+.warnbox b{color:#6B3F00;font-weight:800}
+.warnbox .wi{padding:3px 0}
+.warnbox .wi b{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:5px;color:#fff;background:var(--amber);vertical-align:1px}
+.warnbox .wi.fail b{background:var(--red)}
+.warnbox.ok{background:var(--green-soft);border-color:#BFE8D5;color:#14532D}
+.warnbox.ok b{color:#0B5A34}
+.warnbox.ok .wi b{background:var(--green)}
+#warnOut:empty{display:none}
+
+/* allocation rows */
+.arow{padding:12px 0;border-bottom:1px solid var(--line)}
+.arow:last-of-type{border-bottom:0;padding-bottom:4px}
+.ahead{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.aname{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.aval{font-size:14.5px;font-weight:800;margin-left:auto}
+.apct{font-size:13px;font-weight:800;color:var(--brand-d);width:50px;text-align:right}
+.abar{height:8px;border-radius:99px;background:#EEF1F4;margin:7px 0 6px;overflow:hidden}
+.abar i{display:block;height:100%;border-radius:99px;background:var(--brand);width:0;transition:width .2s}
+.arow[data-key="project"] .abar i{background:#0F766E}
+.arow[data-key="operate"] .abar i{background:#B45309}
+.arow[data-key="capital"] .abar i{background:#2563EB}
+.arow[data-key="other"] .abar i{background:#64748B}
+.anote{margin:0;font-size:12px;color:var(--gray);line-height:1.55;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.arow .astat{margin-left:0}
+
+/* rows */
+.rows{border-top:1px solid var(--line)}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rowline:last-child{border-bottom:0}
+.rowline .k{font-size:13.5px;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.rowline .v{font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.formula{font-size:12px;color:var(--gray);background:#F7F8FA;border-radius:10px;padding:10px 12px;margin-top:12px;line-height:1.65}
+.formula b{color:var(--ink2);font-weight:700}
+.note-sm{font-size:12px;color:var(--gray);margin:10px 0 0;line-height:1.6}
+
+/* sections */
+.sec{margin:30px 0 0}
+.sec h2{font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.sec .sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.sec h3{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:18px 0 8px}
+.info{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.list li{position:relative;padding:12px 14px 12px 40px;background:#F7F8FA;border-radius:14px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.list li::before{content:attr(data-n);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.list li b{color:var(--ink);font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.grid2 .cell{background:#F7F8FA;border-radius:14px;padding:13px 14px}
+.grid2 .cell h4{margin:0 0 4px;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.grid2 .cell p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.tblwrap{margin:0 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+caption{caption-side:top;padding:12px 14px 2px;text-align:left;font-size:12px;color:var(--gray);font-weight:700}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#F7F8FA;font-size:11.5px;font-weight:800;color:var(--gray2);white-space:nowrap}
+tbody tr:last-child{background:transparent}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr.hi td{background:#F5F4FF;font-weight:800}
+tbody a{color:var(--brand-d);text-decoration:none;font-weight:700}
+.note{font-size:12.5px;color:var(--gray);background:#F7F8FA;border-radius:12px;padding:12px 14px;margin:0 0 10px;line-height:1.65}
+.note b{color:var(--ink2)}
+.note a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.faq h2{font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.faq .sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.faq details{background:#fff;border-radius:14px;box-shadow:var(--shadow);margin:0 0 8px;padding:0 16px}
+.faq summary{display:flex;align-items:center;min-height:52px;padding:12px 0;font-size:14.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;list-style:none;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";flex:none;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.faq details[open] summary{border-bottom:1px solid var(--line)}
+.faq .a{padding:12px 0 14px 28px;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.faq .a b{color:var(--ink);font-weight:800}
+.faq .a a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.src{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;font-size:12.5px}
+.src li{padding-left:14px;position:relative;line-height:1.6;color:var(--ink2)}
+.src li::before{content:"·";position:absolute;left:2px;color:var(--brand)}
+.src a{color:var(--brand-d);font-weight:700;text-decoration:none;word-break:break-all}
+
+/* 4열 이상 표는 좁은 화면에서 카드형으로 편다 */
+@media (max-width:600px){
+  .tbl-cards table,.tbl-cards tbody,.tbl-cards tr,.tbl-cards td{display:block;width:100%}
+  .tbl-cards thead{display:none}
+  .tbl-cards caption{display:block;width:100%;padding:12px 14px 4px}
+  .tbl-cards tbody tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+  .tbl-cards tbody tr:last-child{margin-bottom:0}
+  .tbl-cards td,.tbl-cards td.num{border:0;padding:4px 0;text-align:left;white-space:normal;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+  .tbl-cards td:first-child{display:block;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);padding:0 0 7px;margin-bottom:5px;font-size:14px}
+  .tbl-cards td::before{content:attr(data-label);color:var(--gray);font-weight:700;font-size:11.5px;flex:none}
+  .tbl-cards td:first-child::before{content:none}
+  .tbl-cards tbody tr.hi td{background:transparent}
+  .tbl-cards tbody tr.hi{border-color:#C7C9F5;background:#FAF9FF}
+}
+
+/* footer */
+footer{margin-top:34px;padding:20px 2px 0;border-top:1px solid var(--line);font-size:12px;color:var(--gray);line-height:1.75}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+footer .fl a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none;font-weight:700;font-size:12.5px}
+footer .fl a:hover{color:var(--brand-d)}
+footer p{margin:0 0 8px}
+footer a{color:var(--brand-d)}
+@media (max-width:520px){
+  .row3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:400px){
+  .grid2{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .row3{grid-template-columns:1fr}
+  .uchk .row,.uchk .row3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:330px){
+  .uchk .row,.uchk .row3{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* 하단 가이드는 접어 두고 계산기를 먼저 */
+.sec .acc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.sec .acc>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:14px 18px;cursor:pointer;list-style:none}
+.sec .acc>summary::-webkit-details-marker{display:none}
+.sec .acc>summary:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.sec .acc>summary h2{margin:0;font-size:clamp(15.5px,4.2vw,17px);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.sec .acc>summary .chev{margin-left:auto;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-d);font-size:14px;font-weight:800;line-height:1}
+.sec .acc>summary .chev::before{content:"+"}
+.sec .acc[open]>summary .chev::before{content:"\2212"}
+.sec .acc[open]>summary{border-bottom:1px solid var(--line)}
+.sec .acc .acc-body{padding:14px 18px 18px}
+.sec .acc .info{background:transparent;box-shadow:none;padding:0}
+.sec .acc .tblwrap{box-shadow:none;border:1px solid var(--line)}
+.sec .acc .acc-body>:last-child{margin-bottom:0}
+@media (max-width:600px){
+  .hero{padding:10px 2px 4px}
+  .hero .eyebrow{margin-bottom:5px;font-size:11.5px}
+  .hero h1{font-size:clamp(21px,6vw,25px);line-height:1.28;margin:0 0 8px}
+  .hero p{font-size:12.8px;line-height:1.58}
+  .hero .chips{margin-top:9px;gap:5px}
+  .hero .chips span{font-size:11px;padding:5px 9px}
+  .calcwrap{margin-top:12px}
+  .sec{margin-top:20px}
+  .sec .acc>summary{min-height:50px;padding:12px 15px}
+  .sec .acc .acc-body{padding:12px 15px 15px}
+  .card{padding:18px 15px}
+  .receipt{padding:20px 16px 16px}
+  .uchk{padding:12px}
+}
+/* ══════════ 기초생활보장 · 긴급복지 · 차상위 계산기 추가 스타일 (기본 토큰은 위 공통 CSS 그대로) ══════════ */
+.lead{font-size:13px;color:var(--gray);line-height:1.62;margin:0 0 12px;padding:0 2px}
+.lead b{color:var(--ink2)}
+.receipt.zero{background:linear-gradient(160deg,#475569 0%,#334155 60%,#1E293B 100%);box-shadow:0 10px 30px rgba(30,41,59,.2)}
+.receipt .big{font-size:clamp(25px,7.6vw,36px);letter-spacing:-.04em}
+.receipt .big>span{white-space:normal;overflow-wrap:anywhere}
+.receipt .rt .opt{font-weight:600;color:#D9D6FF;font-size:11px;margin-left:2px}
+.receipt .rgrid.cols4{grid-template-columns:repeat(4,1fr)}
+.receipt .rgrid .v.sm{font-size:12.5px;line-height:1.4}
+.receipt .rsub{margin-top:10px}
+@media (max-width:560px){.receipt .rgrid.cols4{grid-template-columns:1fr 1fr}}
+
+/* 푸터 문단 안 링크도 터치 타깃 44px */
+footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16px;vertical-align:middle}
+
+/* 행·뱃지 공통 */
+.rowline{flex-wrap:wrap}
+.rowline .k{font-weight:700;min-width:0;flex:1 1 170px}
+.rowline .k small{font-size:11.5px;color:var(--gray);font-weight:600}
+.rowline .v{font-variant-numeric:tabular-nums;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:right}
+.rowline.sub{padding:8px 0}
+.rowline.sub .k{padding-left:12px;font-weight:600;color:var(--gray);font-size:13px}
+.rowline.sub .v{font-weight:700;color:var(--ink2);font-size:14px}
+.rowline.hi{background:#F5F4FF;margin:0 -10px;padding:10px;border-radius:10px;border-bottom-color:transparent}
+.rowline.hi .k{color:var(--ink);font-weight:800}
+.rowline.hi .v{color:var(--brand-d);font-size:15.5px}
+.rowline.hi .k small{color:var(--gray);font-weight:600}
+.rowline .v.sm{font-size:13px;font-weight:800}
+@media (max-width:420px){.rowline .v.sm{white-space:normal;text-align:right;overflow-wrap:anywhere}}
+.rowline .v .badge{margin-left:4px;vertical-align:1px}
+.row-note{font-size:12px;color:var(--gray);line-height:1.62;margin:-2px 0 8px;padding:0 2px}
+.row-note b{color:var(--ink2);font-weight:800}
+.row-note:empty{display:none}
+.sub-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:800;letter-spacing:-.02em;margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.sub-h .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+
+/* 결과 요약 */
+.cmp-verdict{margin:0 0 6px;font-size:15px;font-weight:800;letter-spacing:-.025em;line-height:1.45;color:var(--brand-d);overflow-wrap:anywhere}
+@media (max-width:420px){.cmp-verdict{font-size:13.5px}}
+
+/* 카드 제목의 상태 배지 */
+.card-t .badge{margin-left:2px}
+
+/* 표 숫자 */
+.tbl-cards td.num,.tbl-cards th.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl-cards td.num{font-weight:700}
+.tblwrap table td.num{font-variant-numeric:tabular-nums}
+
+/* 근거·기준표 안 표 */
+.sec .acc h3{scroll-margin-top:70px}
+.sec .acc .note{background:#F7F8FA}
+.calc-note b{color:var(--ink2);font-weight:800}
+.sec .acc .list{margin-top:10px}
+
+/* 카드형 표에서 셀 내용을 span으로 묶은 칸은 한 덩어리로 줄바꿈 */
+@media (max-width:600px){
+  .tbl-cards td>.cellv{min-width:0;max-width:100%;flex:0 1 auto;white-space:normal;overflow-wrap:anywhere}
+  .tbl-cards td::before{flex:0 1 auto;min-width:0;max-width:55%;white-space:normal;overflow-wrap:anywhere}
+}
+
+/* 숫자 입력 줄바꿈 방지 */
+.inputbox input{min-width:0}
+@media (max-width:360px){.row3{grid-template-columns:1fr 1fr}}
+@media (max-width:330px){.row{grid-template-columns:1fr}.row3{grid-template-columns:1fr}}
+
+/* 실행 버튼 묶음 */
+.btn-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.btn-sub{min-height:46px;border:1.5px solid #C7C9F5;border-radius:14px;background:#F5F4FF;color:var(--brand-d);font:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;padding:8px 6px;cursor:pointer;transition:.15s}
+.btn-sub:hover{background:#E9E8FF}
+.btn-sub:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media (max-width:420px){.btn-row{grid-template-columns:1fr 1fr}.btn-row .btn-sub:first-child{grid-column:1 / -1}}
+
+/* 키트 CTA (판매 URL 승인 전: 준비 중 안내) */
+.res-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 0;padding:14px 16px;border-radius:16px;background:linear-gradient(150deg,#EEF0FF 0%,#F5F4FF 100%);border:1.5px solid #C7C9F5;text-decoration:none;color:var(--ink)}
+.res-cta-t{font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.5}
+.res-cta-p{font-size:12.5px;font-weight:800;color:var(--brand-d);white-space:nowrap}
+.res-cta.is-pending .res-cta-p{color:var(--gray)}
+.res-cta:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* 데스크톱(601px+) 넓은 비교표를 카드 폭 안에 맞추기 */
+@media (min-width:601px){
+  #resCmp .tbl-cards table{font-size:12px}
+  #resCmp .tbl-cards th,#resCmp .tbl-cards td{padding:8px 6px}
+  #resCmp .tbl-cards thead th{font-size:11px;white-space:normal}
+}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script defer src="/ga.js"></script>
+<link rel="stylesheet" href="../assets/site-kit.css">
+</head>
+<body>
+<a href="#main" class="skip">본문 바로가기</a>
+
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools" aria-current="page">생활도구</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/guides/">가이드</a>
+      <a href="/#games">게임</a>
+      <a href="/about/">소개</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
+
+<main class="wrap" id="main">
+  <nav class="crumb" aria-label="위치">
+    <a href="/">bykosh</a><span aria-hidden="true">›</span><a href="/#tools">생활도구</a><span aria-hidden="true">›</span><span>기초생활·긴급복지·차상위 계산기</span>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">2027-01-01 기준 · 2026-12-23 확인 · 무료 계산</p>
+    <h1>2027 기초생활보장 · 긴급복지 · 차상위<br>소득인정액 · 수급액 계산기</h1>
+    <p>가구원 수와 소득·재산을 넣으면 <b>기준 중위소득 → 소득인정액 → 4대 급여(생계·의료·주거·교육) 선정 판정 → 수급액</b>까지 한 화면에서 계산합니다. <b>근로·사업소득 30% 공제</b>(청년 60만·노인·장애인 20만·직업재활 50%), <b>재산 환산(주거 1.04%·일반 4.17%·금융 6.26%·자동차 100%)</b>, <b>2027 기준임대료</b>, <b>긴급복지 3중 기준(소득 75%·재산 합계액·금융재산)</b>, <b>차상위계층 50%(금융 4.17%·사적이전 제외)</b>, <b>부양의무자 판정</b>까지 반영했습니다.</p>
+    <p class="hero-note"><b>기준 안내.</b> 2026-12-23 확인 시점의 2027-01-01 시행 확정 고시(보건복지부고시 제2026-157호·국토교통부고시 제2026-455호·교육부고시 제2026-21호·긴급복지 고시 제2026-265호)를 대조했습니다. <b>2027년 국민기초생활보장 사업안내·긴급복지지원사업 안내·장애인연금 금액·재산 기준 개편안</b>은 아직 확정되지 않아 계산에 넣지 않고 <b>확인 필요</b>로 표시했습니다. 기본재산액·소득환산율은 2026년 고시(제2025-204호) 값이며, 2028~2030년 상향 계획(생계 35%·주거 50%)은 넣지 않았습니다. 계산 결과는 참고용이며 복지 행정 자문이 아닙니다.</p>
+    <div class="chips">
+      <span>기준 중위소득 4인 6,929,885원 (+6.70%)</span>
+      <span>생계 32% · 의료 40% · 주거 48% · 교육 50%</span>
+      <span>근로·사업 30% 공제 (청년 60만)</span>
+      <span>주거 1.04% · 일반 4.17% · 금융 6.26%</span>
+      <span>임차 보증금 × 0.95 · 자동차 100%</span>
+      <span>2027 기준임대료 (1급지 4인 596,000)</span>
+      <span>긴급복지 75% · 재산 · 금융재산 3중</span>
+      <span>차상위 50% · 금융 4.17%</span>
+      <span>화면 안에서만 계산 — 입력 전송 없음</span>
+    </div>
+  </section>
+
+  <section class="calcwrap" id="calculators" aria-label="2027 기초생활보장 · 긴급복지 · 차상위 계산기">
+
+    <p class="lead">아래 ①~⑥ 입력을 바꾸면 결과(소득인정액 · 4대 급여 · 임차급여 · 교육활동지원비 · 긴급복지 · 차상위 · 부양의무자)가 바로 다시 계산됩니다. 처음 값은 키트 샘플(서울 4인 가구 · 월 근로소득 180만원 · 전세보증금 1억 2,000만원 · 금융재산 800만원 · 2,000cc 미만·노후차 1,000만원 · 월세 45만원·보증금 2,000만원 · 고등학생 1명)로 채워져 있습니다.</p>
+
+    <!-- ① 가구 기본 정보 -->
+    <div class="card" id="cardBase">
+      <h2 class="card-t"><span class="dot"></span><span class="step">①</span>가구 기본 정보 <span class="opt">모든 판정의 기준</span></h2>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="hh_size">가구원 수 <span class="opt">1~10명</span></label>
+            <div class="inputbox"><input id="hh_size" type="text" inputmode="numeric" value="4" autocomplete="off"><span class="unit">명</span></div>
+          </div>
+          <div>
+            <label class="label" for="region_asset">기본재산액 지역 구분 <span class="opt">재산 공제 4구분</span></label>
+            <div class="selbox"><select id="region_asset">
+              <option value="서울" selected>서울</option>
+              <option value="경기">경기</option>
+              <option value="광역·세종·창원">광역·세종·창원</option>
+              <option value="그 외 지역">그 외 지역</option>
+            </select></div>
+          </div>
+        </div>
+        <p class="hint">가구원 수로 기준 중위소득·4대 급여 선정기준·기준임대료·긴급복지 금액을 조회합니다(8인 이상은 7인 + 1,023,464원 × (인원−7)). <b>기본재산액 지역 구분</b>은 서울 9,900만 / 경기 8,000만 / 광역·세종·창원 7,700만 / 그 외 5,300만이며, <b>주거급여 급지와 다른 표</b>입니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="rent_grade">주거급여 급지 <span class="opt">기준임대료 조회</span></label>
+            <div class="selbox"><select id="rent_grade">
+              <option value="1급지" selected>1급지 — 서울</option>
+              <option value="2급지">2급지 — 경기·인천</option>
+              <option value="3급지">3급지 — 광역시·세종·특례시</option>
+              <option value="4급지">4급지 — 그 외</option>
+            </select></div>
+          </div>
+          <div>
+            <label class="label" for="emergency_region">긴급복지 거주 지역</label>
+            <div class="selbox"><select id="emergency_region">
+              <option value="대도시" selected>대도시 (특별시·광역시·특례시)</option>
+              <option value="중소도시">중소도시 (도의 시·세종)</option>
+              <option value="농어촌">농어촌 (도의 군)</option>
+            </select></div>
+          </div>
+        </div>
+        <p class="hint">1급지 서울 / 2급지 경기·인천 / 3급지 광역시·세종·수도권 외 특례시(창원 등) / 4급지 그 외 — 수원·고양·용인·화성은 2급지입니다. 긴급복지 거주 지역은 재산 합계액 기준(대도시 2억 4,100만·중소도시 1억 5,200만·농어촌 1억 3,000만)과 주거지원 금액에 쓰입니다.</p>
+      </div>
+    </div>
+
+    <!-- ② 소득 -->
+    <div class="card" id="cardIncome">
+      <h2 class="card-t"><span class="dot"></span><span class="step">②</span>소득 — 소득평가액 <span class="opt">시행령 제5조 · 제5조의2</span></h2>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="earned_work">근로소득 (월)</label>
+            <div class="inputbox"><input id="earned_work" type="text" inputmode="numeric" value="1,800,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="earned_biz">사업소득 (월)</label>
+            <div class="inputbox"><input id="earned_biz" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <p class="hint">실제소득. <b>근로·사업소득에만 30% 공제</b>가 적용됩니다(둘을 합쳐서 공제).</p>
+      </div>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="other_income">그 밖의 소득 — 재산·공적이전 (월)</label>
+            <div class="inputbox"><input id="other_income" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="private_income">사적이전·부양비·보장기관확인 (월)</label>
+            <div class="inputbox"><input id="private_income" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <p class="hint">재산소득·공적이전소득(연금·수당 등)은 30% 공제가 없습니다. <b>사적이전·부양비·보장기관확인소득</b>은 기초생활보장 소득인정액에는 넣지만, <b>차상위계층 판정(고시 제2023-253호)에서는 제외</b>합니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="household_expense">가구특성별 지출비용 (월)</label>
+            <div class="inputbox"><input id="household_expense" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="age_group">소득공제 유형 <span class="opt">하나만 선택</span></label>
+            <div class="selbox"><select id="age_group">
+              <option value="해당 없음 (기본 30%)" selected>해당 없음 (기본 30%)</option>
+              <option value="청년 (34세 이하·대학생)">청년 (34세 이하·대학생)</option>
+              <option value="노인(65세+)·장애인 등">노인(65세+)·장애인 등</option>
+              <option value="장애인 직업재활 등">장애인 직업재활 등</option>
+            </select></div>
+          </div>
+        </div>
+        <p class="hint">지출비용: 장애인연금 기초·부가급여, 장애수당, 한부모 아동양육비, 6개월 이상 지속되는 의료비 등. <b>청년</b>(34세 이하·대학생) 60만원 공제 후 30% / <b>노인(65세+)·장애인 등</b> 20만원 후 30% / <b>장애인 직업재활</b> 20만원 후 50%. 둘 이상 해당하면 <b>가장 유리한 하나만</b> 고릅니다.</p>
+      </div>
+    </div>
+
+    <!-- ③ 재산 -->
+    <div class="card" id="cardAsset">
+      <h2 class="card-t"><span class="dot"></span><span class="step">③</span>재산 — 재산의 소득환산액 <span class="opt">주거 1.04% · 일반 4.17% · 금융 6.26% · 자동차 100%</span></h2>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="residential_kind">주거용재산 구분</label>
+            <div class="selbox"><select id="residential_kind">
+              <option value="자가">자가 (시가표준액)</option>
+              <option value="임차(전세·월세 보증금)" selected>임차 (전세·월세 보증금)</option>
+            </select></div>
+          </div>
+          <div>
+            <label class="label" for="residential_value">주거용재산 가액 <span class="opt">자가 시가표준액 · 임차 보증금</span></label>
+            <div class="inputbox"><input id="residential_value" type="text" inputmode="numeric" value="120,000,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <p class="hint">자가는 입력값 그대로, <b>임차(전세·월세 보증금)는 계약서 보증금 × 0.95(원 미만 버림)</b>를 재산가액으로 봅니다(사업안내 140쪽). 한도 내 금액은 월 1.04%, <b>한도 초과분은 일반재산으로 보아 4.17%</b>입니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="general_value">일반재산 가액</label>
+            <div class="inputbox"><input id="general_value" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="financial_value">금융재산 가액 <span class="opt">현금·예금·주식 등</span></label>
+            <div class="inputbox"><input id="financial_value" type="text" inputmode="numeric" value="8,000,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <p class="hint">일반재산은 토지·건축물·상가 등 임차보증금·회원권 등 — 월 4.17%. 금융재산은 생활준비금 500만원·장기금융저축 공제 후 월 6.26%. <b>보험 해약환급금·주택청약저축은 금융재산에서 제외</b> — 긴급복지 재산 합계액에는 아래 별도 칸으로 합산합니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="row3">
+          <div>
+            <label class="label" for="long_savings">장기금융저축 <span class="opt">3년 이상</span></label>
+            <div class="inputbox"><input id="long_savings" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="debt">부채</label>
+            <div class="inputbox"><input id="debt" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="car_value">자동차 차량가액</label>
+            <div class="inputbox"><input id="car_value" type="text" inputmode="numeric" value="10,000,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <p class="hint">장기금융저축은 가구당 연 500만·총 1,500만원 한도 공제. 부채는 임대보증금·금융회사 대출·주택연금 누적액·공제회 대출·법원이 확인한 사채 등(다주택 임대보증금은 1채만 인정). <b>기본재산액과 부채는 주거용재산(한도 내) → 일반재산 → 금융재산 순으로 차감</b>하며, 자동차 100% 환산액에는 차감하지 않습니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="car_type">자동차 구분</label>
+        <div class="selbox"><select id="car_type">
+          <option value="해당 없음">해당 없음</option>
+          <option value="일반 승용 (원칙 100%)">일반 승용 (원칙 100%)</option>
+          <option value="2,000cc 미만·노후차 (4.17%)" selected>2,000cc 미만·노후차 (4.17%)</option>
+          <option value="기타 별표2 특례 (4.17%)">기타 별표2 특례 (4.17%) — 7인승·경형·전기차 등</option>
+          <option value="장애인 본인 이동용 (제외)">장애인 본인 이동용 (제외)</option>
+          <option value="생업용 자동차 (제외)">생업용 자동차 (제외)</option>
+        </select></div>
+        <p class="hint">원칙은 차량가액 100%가 월 소득. <b>4.17% 특례(별표2)</b>: 2,000cc 미만 + (차령 10년 이상 또는 차량가액 500만원 미만) · 6인 이상 또는 18세 미만 자녀 2명 이상 가구의 2,500cc 미만 7인승 · 질병·부상 등 불가피 보유 · 경형·소형 승합·화물 · 전기·수소차(중형 이하). 장애인 본인 이동용 2,000cc 미만 1대·생업용 1대는 0원.</p>
+      </div>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="emg_extra_asset">긴급복지 재산 합산 <span class="opt">주택청약저축·보험 해약환급금</span></label>
+            <div class="inputbox"><input id="emg_extra_asset" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="emergency_income">긴급복지 판정 소득 (월) <span class="opt">비우면 소득인정액</span></label>
+            <div class="inputbox"><input id="emergency_income" type="text" inputmode="numeric" value="" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <p class="hint">긴급복지 재산 합계액에는 주택청약저축·주택청약종합저축·보험 해약환급금을 합산합니다(긴급복지지원법 시행규칙 제8조) — 기초생활보장 금융재산(6.26%)에서는 빠지는 자산입니다. 긴급복지 판정 소득을 비워 두면 소득인정액을 그대로 씁니다(긴급복지 소득기준은 기준 중위소득 75% 이하).</p>
+      </div>
+    </div>
+
+    <!-- ④ 주거급여 -->
+    <div class="card" id="cardRent">
+      <h2 class="card-t"><span class="dot"></span><span class="step">④</span>주거급여 — 임차급여 (월세 지원) <span class="opt">주거급여 실시에 관한 고시 제7조</span></h2>
+
+      <div class="field">
+        <div class="row3">
+          <div>
+            <label class="label" for="rent_monthly">월차임</label>
+            <div class="inputbox"><input id="rent_monthly" type="text" inputmode="numeric" value="450,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="rent_deposit">보증금</label>
+            <div class="inputbox"><input id="rent_deposit" type="text" inputmode="numeric" value="20,000,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="rent_contract_ok">임대차계약서 확인 가능 <span class="opt">1촌 직계혈족 계약 아님</span></label>
+            <div class="selbox"><select id="rent_contract_ok">
+              <option value="예" selected>예</option>
+              <option value="아니오">아니오</option>
+            </select></div>
+          </div>
+        </div>
+        <p class="hint">실제임차료 = 월차임 + <b>보증금 × 연 4% ÷ 12(원 미만 버림)</b>. 기준금액 = min(기준임대료, 실제임차료), 자기부담금 = 소득인정액이 생계급여 선정기준을 넘을 때 초과분 × 30%, 지급액은 1원 단위에서 올림해 10원 단위. 산정액 1만원 미만·실제임차료가 기준임대료의 5배 초과 → 1만원. 계약 확인 불가·실제임차료 0원 → 미지급.</p>
+      </div>
+    </div>
+
+    <!-- ⑤ 교육급여 -->
+    <div class="card" id="cardEdu">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑤</span>교육급여 — 교육활동지원비 <span class="opt">교육부고시 제2026-21호</span></h2>
+
+      <div class="field">
+        <div class="row3">
+          <div>
+            <label class="label" for="edu_elem">초등학생 수</label>
+            <div class="inputbox"><input id="edu_elem" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">명</span></div>
+          </div>
+          <div>
+            <label class="label" for="edu_mid">중학생 수</label>
+            <div class="inputbox"><input id="edu_mid" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">명</span></div>
+          </div>
+          <div>
+            <label class="label" for="edu_high">고등학생 수</label>
+            <div class="inputbox"><input id="edu_high" type="text" inputmode="numeric" value="1" autocomplete="off"><span class="unit">명</span></div>
+          </div>
+        </div>
+        <p class="hint">2027학년도 교육활동지원비: 초 513,000 · 중 714,000 · 고 945,000원(연 1회). 고등학생은 교과서비·입학금·수업료 전액이 별도입니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="edu_period">교육활동지원비 시행 구분</label>
+        <div class="selbox"><select id="edu_period">
+          <option value="2027-03-01 이후 (2027학년도)" selected>2027-03-01 이후 (2027학년도 금액)</option>
+          <option value="2027-01~02 (2026학년도 금액)">2027-01~02 (2026학년도 금액 — 502,000·699,000·860,000)</option>
+        </select></div>
+        <p class="hint">선정기준은 2027-01-01 시행이지만 <b>금액은 2027-03-01 시행</b>입니다 — 2027년 1~2월에는 2026학년도 금액(502,000·699,000·860,000)이 적용됩니다.</p>
+      </div>
+    </div>
+
+    <!-- ⑥ 차상위 · 부양의무자 -->
+    <div class="card" id="cardChw">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑥</span>차상위 · 부양의무자 <span class="opt">1촌 직계혈족 및 그 배우자</span></h2>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="dep_has">부양의무자 있음 <span class="opt">부모·자녀 및 며느리·사위</span></label>
+            <div class="selbox"><select id="dep_has">
+              <option value="예" selected>예</option>
+              <option value="아니오">아니오</option>
+            </select></div>
+          </div>
+          <div>
+            <label class="label" for="dep_chahu_size">부양의무자 가구원 수 <span class="opt">차상위 본인부담경감</span></label>
+            <div class="inputbox"><input id="dep_chahu_size" type="text" inputmode="numeric" value="2" autocomplete="off"><span class="unit">명</span></div>
+          </div>
+        </div>
+        <p class="hint">생계·주거를 달리하는 1촌 직계혈족(부모·자녀) 및 그 배우자(며느리·사위). 없으면 차상위 본인부담경감 부양요건 충족·의료급여 부양능력 판정 미적용. 부양의무자 가구의 기준 중위소득 120%와 비교합니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="chahu_count">차상위 본인부담경감 대상자 수</label>
+            <div class="inputbox"><input id="chahu_count" type="text" inputmode="numeric" value="1" autocomplete="off"><span class="unit">명</span></div>
+          </div>
+          <div>
+            <label class="label" for="dep_chahu_income">부양의무자 실제소득 (월) <span class="opt">차상위 본인부담경감</span></label>
+            <div class="inputbox"><input id="dep_chahu_income" type="text" inputmode="numeric" value="2,500,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <p class="hint">1명이면 부양의무자 가구 기준 중위소득 <b>120% 미만</b>, 1명 늘 때마다 +10%p → 부양능력 없음(요건 충족). 재산은 보지 않고 실제소득만 비교합니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="dep_livelihood_income">부양의무자 연소득 <span class="opt">생계급여</span></label>
+            <div class="inputbox"><input id="dep_livelihood_income" type="text" inputmode="numeric" value="40,000,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="dep_livelihood_property">부양의무자 일반재산 <span class="opt">생계급여</span></label>
+            <div class="inputbox"><input id="dep_livelihood_property" type="text" inputmode="numeric" value="300,000,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <p class="hint">생계급여 부양의무자 기준은 원칙 폐지 — <b>연소득 1억 3,000만원 초과 또는 일반재산 12억원 초과</b>일 때만 수급 제외합니다(정확히 1.3억·12억은 제외 아님, 금융재산·자동차 미포함, 부채 미차감).</p>
+      </div>
+
+      <div class="field">
+        <div class="row3">
+          <div>
+            <label class="label" for="dep_medical_size">부양의무자 가구원 수 <span class="opt">의료급여</span></label>
+            <div class="inputbox"><input id="dep_medical_size" type="text" inputmode="numeric" value="2" autocomplete="off"><span class="unit">명</span></div>
+          </div>
+          <div>
+            <label class="label" for="dep_medical_income">부양능력 판정소득액 (월)</label>
+            <div class="inputbox"><input id="dep_medical_income" type="text" inputmode="numeric" value="3,000,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="dep_medical_property">부양의무자 재산의 소득환산액 (월)</label>
+            <div class="inputbox"><input id="dep_medical_property" type="text" inputmode="numeric" value="500,000" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <p class="hint">의료급여 부양능력 판정 — <b>소득 기준</b>: 판정소득액 ≥ A×40% + B×100% / <b>재산 기준</b>: 재산의 소득환산액 ≥ (A+B)×18%. 어느 하나라도 충족하면 부양능력 있음. A = 수급(권)자 가구 기준 중위소득, B = 부양의무자 가구 기준 중위소득.</p>
+      </div>
+
+      <div class="field">
+        <div class="row3">
+          <div>
+            <label class="label" for="dep_vulnerable">취약계층 (수급권자 가구)</label>
+            <div class="selbox"><select id="dep_vulnerable">
+              <option value="아니오" selected>아니오</option>
+              <option value="예">예 — (A+B)×74% 비교</option>
+            </select></div>
+          </div>
+          <div>
+            <label class="label" for="emergency_housing">긴급복지 주거지원 신청</label>
+            <div class="selbox"><select id="emergency_housing">
+              <option value="아니오" selected>아니오</option>
+              <option value="예">예 — 금융재산 기준 +200만원</option>
+            </select></div>
+          </div>
+          <div>
+            <label class="label" for="emergency_reason">긴급복지 위기사유 <span class="opt">자가진단용</span></label>
+            <div class="selbox"><select id="emergency_reason">
+              <option value="해당 없음">해당 없음</option>
+              <option value="주소득자 사망·가출·행방불명·구금">주소득자 사망·가출·행방불명·구금</option>
+              <option value="중한 질병 또는 부상" selected>중한 질병 또는 부상</option>
+              <option value="화재·자연재해 등 주거 곤란">화재·자연재해 등 주거 곤란</option>
+              <option value="휴업·폐업·실직">휴업·폐업·실직</option>
+              <option value="가정폭력·성폭력·방임·유기·학대">가정폭력·성폭력·방임·유기·학대</option>
+              <option value="전기요금 체납으로 공급 중단(예고)">전기요금 체납으로 공급 중단(예고)</option>
+              <option value="이혼 등으로 소득 현저 감소">이혼 등으로 소득 현저 감소</option>
+              <option value="그 밖의 지자체 조례 사유">그 밖의 지자체 조례 사유</option>
+            </select></div>
+          </div>
+        </div>
+        <p class="hint">취약계층이면 의료급여 소득 기준을 (A+B)×74%와 비교해 더 높은 기준을 적용합니다. 긴급복지 주거지원을 신청하면 금융재산 기준이 +200만원 높아집니다. 위기사유는 자가진단용이며 금액에는 영향이 없습니다.</p>
+      </div>
+    </div>
+
+    <!-- 실행 버튼 -->
+    <div class="card" id="cardActions">
+      <button type="button" class="btn-calc" id="calcBtn">결과 보기 — 소득인정액 · 수급액 다시 계산</button>
+      <div class="btn-row">
+        <button type="button" class="btn-sub" id="sampleBtn">예시 값 불러오기</button>
+        <button type="button" class="btn-sub" id="resetBtn">초기화 (빈 양식)</button>
+        <button type="button" class="btn-sub" id="copyBtn">결과 요약 복사</button>
+      </div>
+      <p class="calc-note" id="copyNote" role="status" aria-live="polite">입력할 때마다 자동으로 계산됩니다. 버튼을 누르면 결과 요약으로 이동합니다.</p>
+    </div>
+
+
+    <!-- 결과 요약 (대시보드 07) -->
+    <div class="receipt" id="receipt">
+      <div class="rbadges">
+        <span class="rb">2027-01-01 기준</span>
+        <span class="rb">기준 확인일 2026-12-23</span>
+        <span class="rb" id="rcptDate">가구 —</span>
+      </div>
+      <p class="rt">2027 소득인정액 (월) <span class="opt">소득평가액 + 재산의 소득환산액</span></p>
+      <p class="big"><span data-k="07:B7" data-fmt="money">—</span></p>
+      <p class="rsub">생계급여 <b data-k="07:E7" data-fmt="money">—</b> · 임차급여 <b data-k="07:H7" data-fmt="money">—</b> · 교육활동지원비 <b data-k="07:K7" data-fmt="money">—</b></p>
+      <div class="rgrid cols4">
+        <div><span class="k">긴급복지 3중 기준</span><span class="v sm" data-k="07:B11" data-fmt="text">—</span></div>
+        <div><span class="k">긴급복지 생계지원 3개월</span><span class="v" data-k="07:E11" data-fmt="money">—</span></div>
+        <div><span class="k">차상위계층 해당 여부</span><span class="v sm" data-k="07:H11" data-fmt="text">—</span></div>
+        <div><span class="k">의료급여 부양능력</span><span class="v sm" data-k="07:K11" data-fmt="text">—</span></div>
+      </div>
+      <p class="rsub" id="rcptNote">—</p>
+    </div>
+
+    <!-- ⑧ 소득인정액 계산 (02 시트) -->
+    <div class="card" id="resInc">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑧</span>소득인정액 계산 — 기준 중위소득 · 소득평가액 · 재산의 소득환산액 <span class="badge">2027</span></h2>
+      <p class="cmp-verdict" id="incVerdict">—</p>
+
+      <h3 class="sub-h">결과 요약</h3>
+      <div class="rows">
+        <div class="rowline hi"><span class="k">소득인정액 (월) <small>소득평가액 + 재산의 소득환산액</small></span><span class="v" data-k="02:F7" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">소득평가액 (월) <small>실제소득 − 가구특성별 지출비용 − 근로·사업소득 공제</small></span><span class="v" data-k="02:B7" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">재산의 소득환산액 (월) <small>주거 1.04% · 일반 4.17% · 금융 6.26% · 자동차</small></span><span class="v" data-k="02:D7" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">기준 중위소득 100% (2027) <small>가구원 수 기준 — 8인 이상은 산식</small></span><span class="v" data-k="02:H7" data-fmt="money">—</span></div>
+      </div>
+
+      <h3 class="sub-h">① 기준 조회 — 가구원 수에 맞춘 2027년 고시값 <span class="opt">고시 제2026-157호 · 국토부 제2026-455호 · 교육부 제2026-21호</span></h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">가구원 수 <small>1~10명 — 8인 이상은 7인 + (7인−6인)×(n−7)</small></span><span class="v" data-k="02:D12" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">기준 중위소득 100% (2027) <small>4인 6,929,885원 · 7인 10,152,665원</small></span><span class="v" data-k="02:D13" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">생계급여 선정기준 (32%) <small>고시 제2026-157호 §3 · 1인 875,533</small></span><span class="v" data-k="02:D14" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">의료급여 선정기준 (40%) <small>고시 제2026-157호 §5 · 1인 1,094,417</small></span><span class="v" data-k="02:D15" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">주거급여 선정기준 (48%) <small>국토교통부고시 제2026-455호</small></span><span class="v" data-k="02:D16" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">교육급여 선정기준 (50%) <small>교육부고시 제2026-21호</small></span><span class="v" data-k="02:D17" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">차상위계층 기준 (50%) <small>시행령 제3조 — 교육급여와 같은 금액</small></span><span class="v" data-k="02:D18" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">긴급복지 소득기준 (75%) <small>긴급복지지원법 시행령 — 생계급여(32%)와 다른 제도</small></span><span class="v" data-k="02:D19" data-fmt="money">—</span></div>
+      </div>
+
+      <h3 class="sub-h">② 소득평가액 — 실제소득 − 가구특성별 지출비용 − 근로·사업소득 공제</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">근로소득 (월)</span><span class="v" data-k="02:D22" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">사업소득 (월)</span><span class="v" data-k="02:D23" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">근로·사업소득 합계 (공제대상)</span><span class="v" data-k="02:D24" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">그 밖의 소득 (월) <small>재산·공적이전 + 사적이전·부양비·보장기관확인소득 — 30% 공제 미적용</small></span><span class="v" data-k="02:D25" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">실제소득 합계 (월)</span><span class="v" data-k="02:D26" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">소득공제 유형 <small>둘 이상 해당 시 가장 유리한 하나만</small></span><span class="v sm" data-k="02:D27" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">추가공제액 <small>청년 60만원 · 노인·장애인 등 20만원 · 직업재활 20만원</small></span><span class="v" data-k="02:D28" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">추가공제 후 잔액 <small>MAX(0, 근로·사업소득 − 추가공제액)</small></span><span class="v" data-k="02:D29" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">추가공제율 <small>청년·노인·장애인 등 30% · 장애인 직업재활 등 50%</small></span><span class="v" data-k="02:D30" data-fmt="rate">—</span></div>
+        <div class="rowline sub"><span class="k">근로·사업소득 공제액 <small>MIN(근로·사업소득, 추가공제액) + 추가공제 후 잔액 × 추가공제율</small></span><span class="v" data-k="02:D31" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">가구특성별 지출비용 (월) <small>시행령 제5조의2</small></span><span class="v" data-k="02:D32" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">소득평가액 (월) <small>MAX(0, 실제소득 − 가구특성별 지출비용 − 근로·사업소득 공제액)</small></span><span class="v" data-k="02:D33" data-fmt="money">—</span></div>
+      </div>
+
+      <h3 class="sub-h">③ 재산의 소득환산액 — 환산율 · 기본재산액 · 부채 차감 순서 <span class="opt">주거용 → 일반재산 → 금융재산</span></h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">기본재산액 지역 구분 <small>고시 제2025-204호 별표 3</small></span><span class="v sm" data-k="02:D36" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">기본재산액 <small>서울 9,900만 · 경기 8,000만 · 광역·세종·창원 7,700만 · 그 외 5,300만</small></span><span class="v" data-k="02:D37" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">주거용재산 인정 한도액 <small>서울 1억 7,200만 · 경기 1억 5,100만 · 광역·세종·창원 1억 4,600만 · 그 외 1억 1,200만</small></span><span class="v" data-k="02:D38" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">주거용재산 가액 <small>자가 = 입력값 · 임차 = 보증금 × 0.95 (원 미만 버림)</small></span><span class="v" data-k="02:D39" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">주거용재산 — 한도 내 금액 <small>MIN(주거용재산, 한도액) — 월 1.04%</small></span><span class="v" data-k="02:D40" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">주거용재산 — 한도 초과분 <small>일반재산에 합산 (4.17%)</small></span><span class="v" data-k="02:D41" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">일반재산 가액</span><span class="v" data-k="02:D42" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">일반재산등가액 <small>일반재산 + 주거용재산 한도 초과분 (시행령 제5조의4①1 후단)</small></span><span class="v" data-k="02:D43" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">금융재산 가액 <small>현금·예금·주식 등 — 보험 해약환급금·주택청약저축은 제외</small></span><span class="v" data-k="02:D44" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">생활준비금 <small>금융재산에서 먼저 공제 — 500만원</small></span><span class="v" data-k="02:D45" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">장기금융저축 공제대상 <small>MIN(입력값, 1,500만원)</small></span><span class="v" data-k="02:D46" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">부채 <small>임대보증금·대출금·공제회 대출·법원 확인 사채 등</small></span><span class="v" data-k="02:D47" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">① 주거용 차감액 <small>MIN(주거용 한도 내 금액, 기본재산액 + 부채)</small></span><span class="v" data-k="02:D48" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">주거용재산 과세대상 금액 <small>한도 내 금액 − ① 차감액</small></span><span class="v" data-k="02:D49" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">남은 공제 여력 ① <small>기본재산액 + 부채 − ① 차감액</small></span><span class="v" data-k="02:D50" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">② 일반재산 차감액 <small>MIN(일반재산등가액, 남은 공제 여력 ①)</small></span><span class="v" data-k="02:D51" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">일반재산 과세대상 금액 <small>일반재산등가액 − ② 차감액</small></span><span class="v" data-k="02:D52" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">남은 공제 여력 ② <small>남은 공제 여력 ① − ② 차감액 → ③ 금융재산에서 차감</small></span><span class="v" data-k="02:D53" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">금융재산 — 기본공제 후 <small>MAX(0, 금융재산 − 생활준비금 − 장기금융저축)</small></span><span class="v" data-k="02:D54" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">③ 금융재산 차감액 <small>MIN(금융재산 기본공제 후 금액, 남은 공제 여력 ②) — 시행령 제5조의4①1 후단</small></span><span class="v" data-k="02:D55" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">금융재산 과세대상 금액 <small>MAX(0, 금융재산 기본공제 후 금액 − ③ 차감액)</small></span><span class="v" data-k="02:D56" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">주거용재산 환산액 (월 1.04%)</span><span class="v" data-k="02:D57" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">일반재산 환산액 (월 4.17%)</span><span class="v" data-k="02:D58" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">금융재산 환산액 (월 6.26%)</span><span class="v" data-k="02:D59" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">자동차 구분 <small>원칙 100% · 별표2 예외 4.17% · 제외 0%</small></span><span class="v sm" data-k="02:D60" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">자동차 차량가액 <small>기본재산액·부채 공제 없음</small></span><span class="v" data-k="02:D61" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">자동차 환산액 <small>원칙 차량가액×100% · 예외 4.17% · 제외 0원</small></span><span class="v" data-k="02:D62" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">재산의 소득환산액 합계 <small>주거용 + 일반 + 금융 + 자동차 환산액</small></span><span class="v" data-k="02:D63" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">소득인정액 (월) <small>소득평가액 + 재산의 소득환산액</small></span><span class="v" data-k="02:D64" data-fmt="money">—</span></div>
+      </div>
+      <p class="note">재산의 소득환산액이 음수가 되면 0으로 처리합니다. 기본재산액·부채는 <b>주거용재산(한도 내) → 일반재산등가액 → 금융재산</b> 순으로 차감합니다(시행령 제5조의4①1 후단). 금융재산은 생활준비금 500만원·장기금융저축을 먼저 공제하고, 남은 공제 여력이 있으면 그 금액도 뺀 뒤 6.26%를 적용합니다 — 예: 서울 1인·금융 1,000만원(다른 재산 없음) → 잔여 기본재산액 9,900만원으로 전액 차감 → 과세대상 0 → 소득인정액 0 · 생계급여 875,533원. 자동차 100% 환산액에는 기본재산액·부채를 차감하지 않습니다. 주택 전월세보증금은 계약서 보증금 × 0.95(원 미만 버림)로 반영합니다.</p>
+    </div>
+
+    <!-- ⑨ 4대 급여 선정 판정 (03 시트 상단) -->
+    <div class="card" id="resBen">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑨</span>4대 급여 선정 판정 — 생계 32% · 의료 40% · 주거 48% · 교육 50% <span class="opt">소득인정액과 선정기준 비교</span></h2>
+      <p class="cmp-verdict" id="benVerdict">—</p>
+
+      <h3 class="sub-h">수급액 요약</h3>
+      <div class="rows">
+        <div class="rowline hi"><span class="k">생계급여 지급액 (월) <small>선정기준(32%) − 소득인정액 (최저보장수준)</small></span><span class="v" data-k="03:B7" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">주거급여 임차급여 (월) <small>기준금액 − 자기부담금 (10원 올림)</small></span><span class="v" data-k="03:D7" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">교육활동지원비 (연 1회) <small>초 513,000 · 중 714,000 · 고 945,000</small></span><span class="v" data-k="03:F7" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">긴급복지 소득기준 (75%) <small>긴급복지 자가진단은 ⑫</small></span><span class="v" data-k="03:H7" data-fmt="money">—</span></div>
+      </div>
+
+      <h3 class="sub-h">① 4대 급여 선정 판정 <span class="opt">국민기초생활 보장법 §6 · 고시 제2026-157호</span></h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">생계급여 선정기준 (32%)</span><span class="v" data-k="03:D12" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">생계급여 판정 <small>소득인정액 ≤ 선정기준이면 대상</small></span><span class="v sm" data-k="03:D13" data-fmt="text">—</span></div>
+        <div class="rowline hi"><span class="k">생계급여 지급액 (월) <small>대상일 때 MAX(0, 선정기준 − 소득인정액)</small></span><span class="v" data-k="03:D14" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">의료급여 선정기준 (40%) <small>현물 급여 — 부양의무자 판정은 ⑬</small></span><span class="v" data-k="03:D15" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">의료급여 판정</span><span class="v sm" data-k="03:D16" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">주거급여 선정기준 (48%) <small>부양의무자 기준 없음</small></span><span class="v" data-k="03:D17" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">주거급여 판정</span><span class="v sm" data-k="03:D18" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">교육급여 선정기준 (50%) <small>부양의무자 기준 없음 (법 제12조의2)</small></span><span class="v" data-k="03:D19" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">교육급여 판정 <small>입학금·수업료·교과서비는 별도</small></span><span class="v sm" data-k="03:D20" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">차상위계층 기준 (50%) <small>시행령 제3조 — 수급권자에 해당하지 않는 계층</small></span><span class="v" data-k="03:D21" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">차상위 기준 판정 <small>차상위계층 해당 여부는 ⑬에서 판정</small></span><span class="v sm" data-k="03:D22" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">긴급복지 소득기준 (75%) <small>긴급복지 소득기준은 32%가 아니라 75%</small></span><span class="v" data-k="03:D23" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">긴급복지 소득 판정 <small>재산·금융재산 기준과 함께 3중 판정</small></span><span class="v sm" data-k="03:D24" data-fmt="text">—</span></div>
+      </div>
+      <p class="note"><b>보장시설 수급자는 공식이 다릅니다.</b> 보장시설 생계급여 선정기준은 의료급여 선정기준(40%)과 같은 금액이고, 급여는 시설 규모별 1인당 정액(30인 미만 455,332 / 30~99인 397,143 / 100~299인 374,391 / 300인 이상 374,347원)입니다. 시설 수급자에게 「생계급여 = 선정기준(32%) − 소득인정액」을 그대로 쓰면 틀립니다.</p>
+    </div>
+
+    <!-- ⑩ 주거급여 임차급여 (03 시트) -->
+    <div class="card" id="resRent">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑩</span>주거급여 — 임차급여 계산 <span class="opt">고시 제7조 · 2027 기준임대료 국토교통부고시 제2026-455호</span></h2>
+      <p class="cmp-verdict" id="rentVerdict">—</p>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">주거급여 급지 <small>1급지 서울 / 2급지 경기·인천 / 3급지 광역시·세종·특례시 / 4급지 그 외</small></span><span class="v sm" data-k="03:D28" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">가구원 수</span><span class="v" data-k="03:D29" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">기준임대료 (2027) <small>7인은 6인과 동일 · 8~9인은 6인×1.10 · 10인 이상은 2인 증가 시마다 +10%</small></span><span class="v" data-k="03:D30" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">월차임</span><span class="v" data-k="03:D31" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">보증금</span><span class="v" data-k="03:D32" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">보증금 월 환산액 <small>ROUNDDOWN(보증금 × 연 4% ÷ 12, 0) — 원 미만 버림</small></span><span class="v" data-k="03:D33" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">실제임차료 <small>월차임 + 보증금 월 환산액</small></span><span class="v" data-k="03:D34" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">기준금액 <small>MIN(기준임대료, 실제임차료)</small></span><span class="v" data-k="03:D35" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">생계급여 선정기준 <small>자기부담금 기준 — 02 시트 생계급여 선정기준</small></span><span class="v" data-k="03:D36" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">자기부담금 <small>소득인정액 ≤ 생계급여 선정기준 → 0 / 초과 → (소득인정액 − 선정기준) × 30% (원 단위 미만 표시 반올림)</small></span><span class="v" data-k="03:D37" data-fmt="money1">—</span></div>
+        <div class="rowline sub"><span class="k">지급액 (산정) <small>기준금액 − 자기부담금</small></span><span class="v" data-k="03:D38" data-fmt="money1">—</span></div>
+        <div class="rowline sub"><span class="k">특례 판정 <small>5배 초과 → 1만원 / 1만원 미만 → 1만원</small></span><span class="v sm" data-k="03:D39" data-fmt="text">—</span></div>
+        <div class="rowline hi"><span class="k">임차급여 지급액 (월) <small>1원 단위에서 올림하여 10원 단위 지급 · 계약 확인 불가·1촌 계약·임차료 0원 → 0</small></span><span class="v" data-k="03:D40" data-fmt="money">—</span></div>
+      </div>
+      <p class="note">임대차계약서 미확인·실제임차료 0원이면 미지급, 1촌 직계혈족(및 그 배우자)과의 계약은 인정하지 않습니다. 사용대차·시설 거주는 기준임대료의 60%로 봅니다(고시 제9조). 청년 주거급여 분리지급(30세 미만 미혼 청년, 부모와 별도 거주)은 이 계산기에 넣지 않았습니다.</p>
+    </div>
+
+    <!-- ⑪ 교육급여 (03 시트) -->
+    <div class="card" id="resEdu">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑪</span>교육급여 — 교육활동지원비 <span class="opt">선정기준 2027-01-01 · 금액 2027-03-01 시행</span></h2>
+      <p class="cmp-verdict" id="eduVerdict">—</p>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">초등학생 수</span><span class="v" data-k="03:D44" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">중학생 수</span><span class="v" data-k="03:D45" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">고등학생 수</span><span class="v" data-k="03:D46" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">시행 구분 <small>2027-03-01 시행 / 1~2월은 2026학년도 금액</small></span><span class="v sm" data-k="03:D47" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">초등 1인당 <small>2027: 513,000 / 2026학년도: 502,000</small></span><span class="v" data-k="03:D48" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">중학 1인당 <small>2027: 714,000 / 2026학년도: 699,000</small></span><span class="v" data-k="03:D49" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">고등 1인당 <small>2027: 945,000 / 2026학년도: 860,000</small></span><span class="v" data-k="03:D50" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">교육활동지원비 합계 (연 1회) <small>교육급여 대상일 때만 합산 · 연 1회 바우처(한국장학재단 별도 신청)</small></span><span class="v" data-k="03:D51" data-fmt="money">—</span></div>
+      </div>
+      <p class="note">교과서비·입학금·수업료는 학교 고지 금액 전액이 별도로 지원됩니다. 교육활동지원비 바우처는 선정 후 한국장학재단에 별도로 신청해야 합니다.</p>
+    </div>
+
+    <!-- ⑫ 긴급복지 자가진단 (04 시트) -->
+    <div class="card" id="resEmg">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑫</span>긴급복지 자가진단 — 소득 75% · 재산 합계액 · 금융재산 3중 기준 <span class="opt">고시 제2026-265호 · 제2026-266호 · 제2025-210호</span></h2>
+      <p class="cmp-verdict" id="emgVerdict">—</p>
+
+      <h3 class="sub-h">3중 기준 요약</h3>
+      <div class="rows">
+        <div class="rowline hi"><span class="k">긴급복지 3중 기준 판정 <small>소득·재산·금융재산 모두 충족해야 대상</small></span><span class="v sm" data-k="04:B7" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">생계지원 (월) <small>정액 · 소득인정액 차감 없음 · 냉방비 포함</small></span><span class="v" data-k="04:D7" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">생계지원 3개월 (원칙) <small>심의 연장 시 최대 6개월</small></span><span class="v" data-k="04:F7" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">금융재산 기준 <small>가구원별 · 주거지원 신청 시 +200만원</small></span><span class="v" data-k="04:H7" data-fmt="money">—</span></div>
+      </div>
+
+      <h3 class="sub-h">① 3중 기준 판정 — ① 소득 75% ② 재산 합계액(지역별) ③ 금융재산(가구원별)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">가구원 수</span><span class="v" data-k="04:D12" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">판정 소득 (월) <small>01 입력이 있으면 그 값, 없으면 02 소득인정액</small></span><span class="v" data-k="04:D13" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">소득기준 (75%) <small>1인 2,052,032 · 4인 5,197,414</small></span><span class="v" data-k="04:D14" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">① 소득 판정 <small>판정 소득 ≤ 75% 기준이면 충족</small></span><span class="v sm" data-k="04:D15" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">거주 지역 구분 <small>대도시=특별시·광역시의 구·특례시 / 중소도시=도의 시·세종 / 농어촌=도의 군</small></span><span class="v sm" data-k="04:D16" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">재산 합계액 기준 <small>대도시 2억 4,100만 · 중소도시 1억 5,200만 · 농어촌 1억 3,000만</small></span><span class="v" data-k="04:D17" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">주거용 재산 공제한도 <small>대도시 6,900만 · 중소도시 4,200만 · 농어촌 3,500만 — 실거주 주택 1호</small></span><span class="v" data-k="04:D18" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">재산 합계액 <small>MAX(0, (주거용 − 공제) + 일반 + 금융 + 청약저축·보험 + 자동차 − 부채)</small></span><span class="v" data-k="04:D19" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">② 재산 판정 <small>재산 합계액 ≤ 재산 합계액 기준이면 충족</small></span><span class="v sm" data-k="04:D20" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">주거지원 신청 여부 <small>예이면 금융재산 기준 +200만원</small></span><span class="v sm" data-k="04:D21" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">금융재산 기준 <small>1~6인 표 조회 + 7인 이상 +1,023,000/인 + (주거지원 신청 시 +2,000,000)</small></span><span class="v" data-k="04:D22" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">금융재산 (예금 등) <small>02 시트 금융재산 가액 — 보험 해약환급금·청약저축은 제외</small></span><span class="v" data-k="04:D23" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">③ 금융재산 판정 <small>금융재산 ≤ 금융재산 기준이면 충족</small></span><span class="v sm" data-k="04:D24" data-fmt="text">—</span></div>
+        <div class="rowline hi"><span class="k">종합 판정 <small>소득·재산·금융재산 3중 기준 모두 충족이면 긴급복지 대상 — 위기사유도 함께 확인</small></span><span class="v sm" data-k="04:D25" data-fmt="text">—</span></div>
+      </div>
+
+      <h3 class="sub-h">② 지원 금액 (2027년 — 생계지원 인상, 주거·시설·교육·의료·기타는 2026년 값 유지)</h3>
+      <div class="rows">
+        <div class="rowline hi"><span class="k">생계지원 (월) <small>1인 800,200 · 4인 2,038,500 · 7인 3,002,300 · 7인 이상 +307,600/인</small></span><span class="v" data-k="04:D29" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">생계지원 3개월 (원칙) <small>생계지원 월액 × 3</small></span><span class="v" data-k="04:D30" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">생계지원 6개월 (최대) <small>심의 연장 시 최대</small></span><span class="v" data-k="04:D31" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">주거지원 (월) <small>지역·가구원 수 조회 + 7인 이상 가산(대도시 105,800 · 중소도시 69,300 · 농어촌 39,800)</small></span><span class="v" data-k="04:D32" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">의료지원 (1회) <small>300만원 이내 · 다른 질환은 1회 추가</small></span><span class="v" data-k="04:D33" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">사회복지시설 이용지원 (월) <small>1~6인 표 조회 · 7인 이상 +286,400/인</small></span><span class="v" data-k="04:D34" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">교육지원 (분기 1회) — 참고 금액 <small>초 127,900 · 중 180,000 · 고 214,000 + 수업료·입학금 — 대상 판정과 무관</small></span><span class="v" data-k="04:D35" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">연료비 <small>동절기 10~3월, 월 1회 · 최대 3회</small></span><span class="v" data-k="04:D36" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">해산비 <small>1회 · 출산 시</small></span><span class="v" data-k="04:D37" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">장제비 <small>1회 · 사망 시</small></span><span class="v" data-k="04:D38" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">전기요금 <small>500,000원 이내 · 1회</small></span><span class="v" data-k="04:D39" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">우선드림 (2027-01 예정) <small>30만원 당일 선지급 → 생계지원에서 차감</small></span><span class="v" data-k="04:D40" data-fmt="money">—</span></div>
+      </div>
+      <p class="note">위기사유는 주소득자 사망·가출·행방불명·구금, 중한 질병·부상, 방임·유기·학대, 가정폭력·성폭력, 화재·자연재해, 휴업·폐업·실직, 이혼 등 소득 감소, 전기요금 체납 공급 중단(예고), 지자체 조례 사유 등입니다(긴급복지지원법 제2조). 신청은 주소지 읍·면·동 행정복지센터 또는 보건복지상담센터 129(24시간). 긴급복지 생계지원은 소득인정액을 차감하지 않는 정액 지급입니다. 긴급복지 재산의 자동차는 장애인 본인 이동용·생업용 외 차량가액 전액을 합산합니다(긴급복지지원사업 안내 별도 기준 확인 필요).</p>
+    </div>
+
+    <!-- ⑬ 차상위 · 부양의무자 (05 시트) -->
+    <div class="card" id="resChw">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑬</span>차상위계층 · 부양의무자 <span class="opt">법 §2조제10호 · 시행령 §3 · §5조의6</span></h2>
+      <p class="cmp-verdict" id="chwVerdict">—</p>
+
+      <h3 class="sub-h">차상위 · 부양능력 요약</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">차상위계층 기준 (50%) <small>기준 중위소득 × 50% · 1인 1,368,021 · 4인 3,464,943</small></span><span class="v" data-k="05:B7" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">차상위계층 해당 여부 <small>수급권자면 차상위 제외</small></span><span class="v sm" data-k="05:D7" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">의료급여 부양능력 <small>소득 기준 · 재산 기준 중 하나라도 충족이면 있음</small></span><span class="v sm" data-k="05:F7" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">의료급여 소득 기준 <small>A×40% + B×100%</small></span><span class="v" data-k="05:H7" data-fmt="money">—</span></div>
+      </div>
+
+      <h3 class="sub-h">① 차상위계층 판정 — 기준 중위소득 50% 이하 · 수급권자에 해당하지 않는 계층</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">차상위계층 기준 (50%)</span><span class="v" data-k="05:D12" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">소득인정액 (차상위 판정용, 월) <small>⑤ — 금융 4.17% · 사적이전·부양비·보장기관확인소득 제외 (고시 제2023-253호)</small></span><span class="v" data-k="05:D13" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">차상위 기준 판정 <small>경계: 1인 1,368,021 해당 / 1,368,022 초과</small></span><span class="v sm" data-k="05:D14" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">생계급여 수급권자 여부 <small>기초생활보장 소득인정액(02) ≤ 생계급여 선정기준(32%)이면 수급권자</small></span><span class="v sm" data-k="05:D15" data-fmt="text">—</span></div>
+        <div class="rowline hi"><span class="k">차상위계층 해당 여부 <small>차상위 판정용 소득인정액 ≤ 50%이면서 생계·의료·주거·교육급여 수급권자가 아니면 해당</small></span><span class="v sm" data-k="05:D16" data-fmt="text">—</span></div>
+      </div>
+
+      <h3 class="sub-h">② 차상위 본인부담경감 — 부양요건 (부양의무자 가구 실제소득이 기준 중위소득 120% 미만이면 부양능력 없음)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">부양의무자 있음 여부 <small>1촌 직계혈족 및 그 배우자</small></span><span class="v sm" data-k="05:D20" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">부양의무자 가구원 수</span><span class="v" data-k="05:D21" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">부양의무자 가구 기준 중위소득 (100%)</span><span class="v" data-k="05:D22" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">경감대상자 수 <small>기본 1명 — 1명 늘 때마다 기준 +10%p</small></span><span class="v" data-k="05:D23" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">부양능력 없음 기준 비율 <small>120% + 10%p × (경감대상자 수 − 1)</small></span><span class="v" data-k="05:D24" data-fmt="pct2">—</span></div>
+        <div class="rowline sub"><span class="k">부양능력 없음 기준금액 <small>2027 1인 120% 3,283,250 · 4인 120% 8,315,862</small></span><span class="v" data-k="05:D25" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">부양의무자 실제소득 (월) <small>재산 미적용</small></span><span class="v" data-k="05:D26" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">차상위 본인부담경감 부양요건 판정 <small>실제소득 &lt; 기준금액(120% 등) → 충족 · 미만(&lt;)만 인정</small></span><span class="v sm" data-k="05:D27" data-fmt="text">—</span></div>
+      </div>
+
+      <h3 class="sub-h">③ 생계급여 부양의무자 기준 — 원칙 폐지 · 예외적 제외 (연소득 1.3억 초과 또는 일반재산 12억 초과)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">부양의무자 연소득</span><span class="v" data-k="05:D31" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">부양의무자 일반재산 <small>금융재산·자동차 미포함, 부채 미차감</small></span><span class="v" data-k="05:D32" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">연소득 기준 <small>정확히 1.3억원은 제외 아님(초과만 제외)</small></span><span class="v sm" data-k="05:D33" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">일반재산 기준 <small>정확히 12억원은 제외 아님</small></span><span class="v sm" data-k="05:D34" data-fmt="text">—</span></div>
+        <div class="rowline hi"><span class="k">생계급여 부양의무자 판정 <small>둘 중 하나라도 초과면 수급 제외</small></span><span class="v sm" data-k="05:D35" data-fmt="text">—</span></div>
+      </div>
+
+      <h3 class="sub-h">④ 의료급여 부양의무자 — 부양능력 판정 (소득 기준 · 재산 기준 · 취약계층 74%)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">A — 수급권자 가구 기준 중위소득 <small>의료급여 선정기준(40%)은 A×40%</small></span><span class="v" data-k="05:D39" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">B — 부양의무자 가구 기준 중위소득</span><span class="v" data-k="05:D40" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">소득 기준 <small>A × 40% + B × 100%</small></span><span class="v" data-k="05:D41" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">재산 기준 <small>(A + B) × 18%</small></span><span class="v" data-k="05:D42" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">취약계층 기준 <small>(A + B) × 74%</small></span><span class="v" data-k="05:D43" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">적용 소득 기준 <small>취약계층 예 → MAX(소득 기준, (A+B)×74%) / 아니오 → 소득 기준</small></span><span class="v" data-k="05:D44" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">부양의무자 판정소득액 (월)</span><span class="v" data-k="05:D45" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">부양의무자 재산의 소득환산액 (월) <small>부양의무자 일반재산만 (주거용 1.04%·일반 2.08%)</small></span><span class="v" data-k="05:D46" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">소득 기준 충족 <small>판정소득액 ≥ 적용 소득 기준</small></span><span class="v sm" data-k="05:D47" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">재산 기준 충족 <small>재산의 소득환산액 ≥ 재산 기준</small></span><span class="v sm" data-k="05:D48" data-fmt="text">—</span></div>
+        <div class="rowline hi"><span class="k">의료급여 부양능력 판정 <small>소득·재산 기준 중 하나라도 충족이면 부양능력 있음 · 부양의무자 없으면 기준 미적용</small></span><span class="v sm" data-k="05:D49" data-fmt="text">—</span></div>
+      </div>
+
+      <h3 class="sub-h">⑤ 차상위 판정용 소득인정액 — 금융재산 4.17% · 사적이전·부양비·보장기관확인소득 제외 <span class="opt">복지부고시 제2023-253호</span></h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">소득평가액 (차상위 판정용) <small>MAX(0, 실제소득 − 사적이전·부양비·보장기관확인소득 − 가구특성별 지출비용 − 근로·사업소득 공제)</small></span><span class="v" data-k="05:D56" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">주거용재산 환산액 <small>02 시트와 동일 — 한도 내 1.04% · 초과분 4.17%</small></span><span class="v" data-k="05:D57" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">일반재산 환산액 <small>02 시트와 동일 — 4.17%</small></span><span class="v" data-k="05:D58" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">금융재산 환산액 (차상위 4.17%) <small>수급권자는 6.26% — 차상위계층은 4.17%</small></span><span class="v" data-k="05:D59" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">자동차 환산액 <small>02 시트와 동일 — 원칙 100% · 예외 4.17% · 제외 0원</small></span><span class="v" data-k="05:D60" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">재산의 소득환산액 (차상위 판정용) <small>주거 + 일반 + 금융(4.17%) + 자동차</small></span><span class="v" data-k="05:D61" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">차상위 판정용 소득인정액 (월) <small>⑤ ①의 D13이 이 값을 씁니다 — 02 시트 소득인정액(금융 6.26%)과 다름</small></span><span class="v" data-k="05:D62" data-fmt="money">—</span></div>
+      </div>
+
+      <h3 class="sub-h">⑥ 참고 — 차상위 본인부담경감은 소득인정액 기준이 다릅니다 <span class="opt">기본재산액 서울·경기·광역·세종·창원 1억 3,500만 / 그 외 8,500만 · 금융 6.26%</span></h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">차상위 본인부담경감 기본재산액 (참고) <small>기초생활보장 기본재산액(서울 9,900만 등)과 다름 — 이 계산기는 부양요건 120%만 자동 계산</small></span><span class="v" data-k="05:D66" data-fmt="money">—</span></div>
+      </div>
+      <p class="note">차상위 본인부담경감 — 소득 50% 이하 판정은 기초생활보장 소득인정액(02 시트)이 아니라 <b>기본재산액 1억 3,500만(서울·경기·광역·세종·창원)/8,500만(그 외) · 금융 6.26%</b>로 별도 산정한 소득인정액으로 봅니다. 차상위계층 확인(①)의 판정용 소득인정액은 ⑤(금융 4.17% · 사적이전 등 제외)를 씁니다. 생계·주거를 달리하는 1촌 직계혈족(부모·자녀) 및 그 배우자(며느리·사위)가 부양의무자이고, 형제·자매·손자녀는 해당 없습니다. 2027년 하반기 중증장애인 가구 부양의무자 기준 전면 폐지는 계획(미확정)이라 계산에 넣지 않았습니다.</p>
+    </div>
+
+    <!-- ⑭ 비교 시나리오 (06 시트) -->
+    <div class="card" id="resCmp">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑭</span>비교 시나리오 — 공제 유형 · 가구원 수별 · 급지별 · 자동차 · 2026→2027 <span class="badge">06</span></h2>
+      <p class="row-note">같은 조건에서 한 가지만 바꿨을 때 결과가 얼마나 달라지는지 비교합니다. ① 근로소득 공제 유형(일반·청년·노인·직업재활) ② 가구원 수별 1~7인 선정기준 ③ 급지별 임차급여 ④ 자동차 환산(100% vs 4.17% vs 제외) ⑤ 2026년→2027년 주요 기준 상승.</p>
+
+      <h3 class="sub-h">① 근로소득 공제 유형별 비교 — 같은 소득, 공제 유형만 바꾸면 <span class="opt">입력 ②의 근로·사업소득 기준</span></h3>
+      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="근로소득 공제 유형별 — 추가공제 · 공제액 · 소득평가액 · 소득인정액 · 생계급여(월)">
+        <table>
+          <caption>근로소득 공제 유형별 — 추가공제 · 공제액 · 소득평가액 · 소득인정액 · 생계급여(월)</caption>
+          <thead><tr><th>공제 유형</th><th class="num">추가공제</th><th class="num">공제율</th><th class="num">공제액</th><th class="num">소득평가액</th><th class="num">소득인정액</th><th class="num">생계급여 (월)</th></tr></thead>
+          <tbody>
+            <tr><td data-label="공제 유형">일반 (기본 30%)</td><td class="num" data-label="추가공제">0원</td><td class="num" data-label="공제율">30%</td><td class="num" data-label="공제액" data-k="06:E8" data-fmt="money">—</td><td class="num" data-label="소득평가액" data-k="06:F8" data-fmt="money">—</td><td class="num" data-label="소득인정액" data-k="06:G8" data-fmt="money">—</td><td class="num" data-label="생계급여 (월)" data-k="06:H8" data-fmt="money">—</td></tr>
+            <tr><td data-label="공제 유형">청년 (34세 이하·대학생)</td><td class="num" data-label="추가공제">600,000원</td><td class="num" data-label="공제율">30%</td><td class="num" data-label="공제액" data-k="06:E9" data-fmt="money">—</td><td class="num" data-label="소득평가액" data-k="06:F9" data-fmt="money">—</td><td class="num" data-label="소득인정액" data-k="06:G9" data-fmt="money">—</td><td class="num" data-label="생계급여 (월)" data-k="06:H9" data-fmt="money">—</td></tr>
+            <tr><td data-label="공제 유형">노인(65세+)·장애인 등</td><td class="num" data-label="추가공제">200,000원</td><td class="num" data-label="공제율">30%</td><td class="num" data-label="공제액" data-k="06:E10" data-fmt="money">—</td><td class="num" data-label="소득평가액" data-k="06:F10" data-fmt="money">—</td><td class="num" data-label="소득인정액" data-k="06:G10" data-fmt="money">—</td><td class="num" data-label="생계급여 (월)" data-k="06:H10" data-fmt="money">—</td></tr>
+            <tr><td data-label="공제 유형">장애인 직업재활 등</td><td class="num" data-label="추가공제">200,000원</td><td class="num" data-label="공제율">50%</td><td class="num" data-label="공제액" data-k="06:E11" data-fmt="money">—</td><td class="num" data-label="소득평가액" data-k="06:F11" data-fmt="money">—</td><td class="num" data-label="소득인정액" data-k="06:G11" data-fmt="money">—</td><td class="num" data-label="생계급여 (월)" data-k="06:H11" data-fmt="money">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">둘 이상 해당하면 가장 유리한 하나만 적용합니다. 청년은 34세 이하·대학생 60만원 공제 후 30%, 노인(65세+)·장애인 등은 20만원 후 30%, 장애인 직업재활은 20만원 후 50%입니다. 생계급여는 소득인정액이 생계급여 선정기준 이하일 때 차액입니다.</p>
+
+      <h3 class="sub-h">② 가구원 수별 선정기준 (1~7인 · 2027년) — 기준 중위소득과 4대 급여 + 긴급복지 75%</h3>
+      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="가구원 수별 2027 선정기준 — 기준 중위소득 100% · 생계 32% · 의료 40% · 주거 48% · 교육 50% · 긴급복지 75%">
+        <table>
+          <caption>가구원 수별 2027 선정기준 — 기준 중위소득 100% · 생계 32% · 의료 40% · 주거 48% · 교육 50% · 긴급복지 75%</caption>
+          <thead><tr><th>가구원 수</th><th class="num">기준 중위소득 100%</th><th class="num">생계급여 32%</th><th class="num">의료급여 40%</th><th class="num">주거급여 48%</th><th class="num">교육급여 50%</th><th class="num">긴급복지 75%</th></tr></thead>
+          <tbody>
+            <tr><td data-label="가구원 수">1인</td><td class="num" data-label="기준 중위소득 100%" data-k="06:C15" data-fmt="money">—</td><td class="num" data-label="생계급여 32%" data-k="06:D15" data-fmt="money">—</td><td class="num" data-label="의료급여 40%" data-k="06:E15" data-fmt="money">—</td><td class="num" data-label="주거급여 48%" data-k="06:F15" data-fmt="money">—</td><td class="num" data-label="교육급여 50%" data-k="06:G15" data-fmt="money">—</td><td class="num" data-label="긴급복지 75%" data-k="06:H15" data-fmt="money">—</td></tr>
+            <tr><td data-label="가구원 수">2인</td><td class="num" data-label="기준 중위소득 100%" data-k="06:C16" data-fmt="money">—</td><td class="num" data-label="생계급여 32%" data-k="06:D16" data-fmt="money">—</td><td class="num" data-label="의료급여 40%" data-k="06:E16" data-fmt="money">—</td><td class="num" data-label="주거급여 48%" data-k="06:F16" data-fmt="money">—</td><td class="num" data-label="교육급여 50%" data-k="06:G16" data-fmt="money">—</td><td class="num" data-label="긴급복지 75%" data-k="06:H16" data-fmt="money">—</td></tr>
+            <tr><td data-label="가구원 수">3인</td><td class="num" data-label="기준 중위소득 100%" data-k="06:C17" data-fmt="money">—</td><td class="num" data-label="생계급여 32%" data-k="06:D17" data-fmt="money">—</td><td class="num" data-label="의료급여 40%" data-k="06:E17" data-fmt="money">—</td><td class="num" data-label="주거급여 48%" data-k="06:F17" data-fmt="money">—</td><td class="num" data-label="교육급여 50%" data-k="06:G17" data-fmt="money">—</td><td class="num" data-label="긴급복지 75%" data-k="06:H17" data-fmt="money">—</td></tr>
+            <tr><td data-label="가구원 수">4인</td><td class="num" data-label="기준 중위소득 100%" data-k="06:C18" data-fmt="money">—</td><td class="num" data-label="생계급여 32%" data-k="06:D18" data-fmt="money">—</td><td class="num" data-label="의료급여 40%" data-k="06:E18" data-fmt="money">—</td><td class="num" data-label="주거급여 48%" data-k="06:F18" data-fmt="money">—</td><td class="num" data-label="교육급여 50%" data-k="06:G18" data-fmt="money">—</td><td class="num" data-label="긴급복지 75%" data-k="06:H18" data-fmt="money">—</td></tr>
+            <tr><td data-label="가구원 수">5인</td><td class="num" data-label="기준 중위소득 100%" data-k="06:C19" data-fmt="money">—</td><td class="num" data-label="생계급여 32%" data-k="06:D19" data-fmt="money">—</td><td class="num" data-label="의료급여 40%" data-k="06:E19" data-fmt="money">—</td><td class="num" data-label="주거급여 48%" data-k="06:F19" data-fmt="money">—</td><td class="num" data-label="교육급여 50%" data-k="06:G19" data-fmt="money">—</td><td class="num" data-label="긴급복지 75%" data-k="06:H19" data-fmt="money">—</td></tr>
+            <tr><td data-label="가구원 수">6인</td><td class="num" data-label="기준 중위소득 100%" data-k="06:C20" data-fmt="money">—</td><td class="num" data-label="생계급여 32%" data-k="06:D20" data-fmt="money">—</td><td class="num" data-label="의료급여 40%" data-k="06:E20" data-fmt="money">—</td><td class="num" data-label="주거급여 48%" data-k="06:F20" data-fmt="money">—</td><td class="num" data-label="교육급여 50%" data-k="06:G20" data-fmt="money">—</td><td class="num" data-label="긴급복지 75%" data-k="06:H20" data-fmt="money">—</td></tr>
+            <tr><td data-label="가구원 수">7인</td><td class="num" data-label="기준 중위소득 100%" data-k="06:C21" data-fmt="money">—</td><td class="num" data-label="생계급여 32%" data-k="06:D21" data-fmt="money">—</td><td class="num" data-label="의료급여 40%" data-k="06:E21" data-fmt="money">—</td><td class="num" data-label="주거급여 48%" data-k="06:F21" data-fmt="money">—</td><td class="num" data-label="교육급여 50%" data-k="06:G21" data-fmt="money">—</td><td class="num" data-label="긴급복지 75%" data-k="06:H21" data-fmt="money">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">8인 이상은 7인 값 + (7인−6인)×(가구원 수−7) 산식입니다 — 8인 11,176,129 · 9인 12,199,593 · 10인 13,223,057원. 1~7인은 확정 고시값입니다.</p>
+
+      <h3 class="sub-h">③ 주거급여 — 급지별 임차급여 비교 <span class="opt">현재 가구원 수 · 월세·보증금 기준</span></h3>
+      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="급지별 임차급여 — 기준임대료 · 실제임차료 · 기준금액 · 자기부담금 · 임차급여(월)">
+        <table>
+          <caption>급지별 임차급여 — 기준임대료 · 실제임차료 · 기준금액 · 자기부담금 · 임차급여(월)</caption>
+          <thead><tr><th>급지</th><th class="num">기준임대료</th><th class="num">실제임차료</th><th class="num">기준금액</th><th class="num">자기부담금</th><th class="num">임차급여 (월)</th></tr></thead>
+          <tbody>
+            <tr><td data-label="급지">1급지</td><td class="num" data-label="기준임대료" data-k="06:C25" data-fmt="money">—</td><td class="num" data-label="실제임차료" data-k="06:D25" data-fmt="money">—</td><td class="num" data-label="기준금액" data-k="06:E25" data-fmt="money">—</td><td class="num" data-label="자기부담금" data-k="06:F25" data-fmt="money1">—</td><td class="num" data-label="임차급여 (월)" data-k="06:G25" data-fmt="money">—</td></tr>
+            <tr><td data-label="급지">2급지</td><td class="num" data-label="기준임대료" data-k="06:C26" data-fmt="money">—</td><td class="num" data-label="실제임차료" data-k="06:D26" data-fmt="money">—</td><td class="num" data-label="기준금액" data-k="06:E26" data-fmt="money">—</td><td class="num" data-label="자기부담금" data-k="06:F26" data-fmt="money1">—</td><td class="num" data-label="임차급여 (월)" data-k="06:G26" data-fmt="money">—</td></tr>
+            <tr><td data-label="급지">3급지</td><td class="num" data-label="기준임대료" data-k="06:C27" data-fmt="money">—</td><td class="num" data-label="실제임차료" data-k="06:D27" data-fmt="money">—</td><td class="num" data-label="기준금액" data-k="06:E27" data-fmt="money">—</td><td class="num" data-label="자기부담금" data-k="06:F27" data-fmt="money1">—</td><td class="num" data-label="임차급여 (월)" data-k="06:G27" data-fmt="money">—</td></tr>
+            <tr><td data-label="급지">4급지</td><td class="num" data-label="기준임대료" data-k="06:C28" data-fmt="money">—</td><td class="num" data-label="실제임차료" data-k="06:D28" data-fmt="money">—</td><td class="num" data-label="기준금액" data-k="06:E28" data-fmt="money">—</td><td class="num" data-label="자기부담금" data-k="06:F28" data-fmt="money1">—</td><td class="num" data-label="임차급여 (월)" data-k="06:G28" data-fmt="money">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">④ 자동차 환산 비교 — 같은 차량가액, 환산율만 바꾸면 <span class="opt">차량가액이 없으면 1,500만원 예시</span></h3>
+      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="자동차 환산 비교 — 원칙 100% · 예외 4.17% · 제외 0원">
+        <table>
+          <caption>자동차 환산 비교 — 원칙 100% · 예외 4.17% · 제외 0원</caption>
+          <thead><tr><th>구분</th><th class="num">차량가액 기준</th><th class="num">환산율</th><th class="num">차량 환산액</th><th class="num">소득인정액</th><th class="num">생계급여 (월)</th></tr></thead>
+          <tbody>
+            <tr><td data-label="구분">원칙 100% (일반 승용)</td><td class="num" data-label="차량가액 기준" data-k="06:C32" data-fmt="money">—</td><td class="num" data-label="환산율" data-k="06:D32" data-fmt="rate">—</td><td class="num" data-label="차량 환산액" data-k="06:E32" data-fmt="money">—</td><td class="num" data-label="소득인정액" data-k="06:F32" data-fmt="money">—</td><td class="num" data-label="생계급여 (월)" data-k="06:G32" data-fmt="money">—</td></tr>
+            <tr><td data-label="구분">예외 4.17% (2,000cc 미만·노후차·별표2)</td><td class="num" data-label="차량가액 기준" data-k="06:C33" data-fmt="money">—</td><td class="num" data-label="환산율" data-k="06:D33" data-fmt="rate">—</td><td class="num" data-label="차량 환산액" data-k="06:E33" data-fmt="money">—</td><td class="num" data-label="소득인정액" data-k="06:F33" data-fmt="money">—</td><td class="num" data-label="생계급여 (월)" data-k="06:G33" data-fmt="money">—</td></tr>
+            <tr><td data-label="구분">제외 0원 (장애인 본인·생업용)</td><td class="num" data-label="차량가액 기준" data-k="06:C34" data-fmt="money">—</td><td class="num" data-label="환산율" data-k="06:D34" data-fmt="rate">—</td><td class="num" data-label="차량 환산액" data-k="06:E34" data-fmt="money">—</td><td class="num" data-label="소득인정액" data-k="06:F34" data-fmt="money">—</td><td class="num" data-label="생계급여 (월)" data-k="06:G34" data-fmt="money">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub-h">⑤ 2026년 → 2027년 주요 기준 비교 (4인 가구 기준) <span class="opt">연도를 섞지 않도록 배지로 구분</span></h3>
+      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="2026년 → 2027년 주요 기준 비교 (4인 가구 기준) — 증감액 · 증감률">
+        <table>
+          <caption>2026년 → 2027년 주요 기준 비교 (4인 가구 기준) — 증감액 · 증감률</caption>
+          <thead><tr><th>항목 (4인 기준)</th><th class="num">2026년</th><th class="num">2027년</th><th class="num">증감액</th><th class="num">증감률</th></tr></thead>
+          <tbody>
+            <tr><td data-label="항목">기준 중위소득 (100%)</td><td class="num" data-label="2026년" data-k="06:C38" data-fmt="money">—</td><td class="num" data-label="2027년" data-k="06:D38" data-fmt="money">—</td><td class="num" data-label="증감액" data-k="06:E38" data-fmt="money">—</td><td class="num" data-label="증감률" data-k="06:F38" data-fmt="pct2">—</td></tr>
+            <tr><td data-label="항목">생계급여 선정기준 (32%)</td><td class="num" data-label="2026년" data-k="06:C39" data-fmt="money">—</td><td class="num" data-label="2027년" data-k="06:D39" data-fmt="money">—</td><td class="num" data-label="증감액" data-k="06:E39" data-fmt="money">—</td><td class="num" data-label="증감률" data-k="06:F39" data-fmt="pct2">—</td></tr>
+            <tr><td data-label="항목">의료급여 선정기준 (40%)</td><td class="num" data-label="2026년" data-k="06:C40" data-fmt="money">—</td><td class="num" data-label="2027년" data-k="06:D40" data-fmt="money">—</td><td class="num" data-label="증감액" data-k="06:E40" data-fmt="money">—</td><td class="num" data-label="증감률" data-k="06:F40" data-fmt="pct2">—</td></tr>
+            <tr><td data-label="항목">주거급여 선정기준 (48%)</td><td class="num" data-label="2026년" data-k="06:C41" data-fmt="money">—</td><td class="num" data-label="2027년" data-k="06:D41" data-fmt="money">—</td><td class="num" data-label="증감액" data-k="06:E41" data-fmt="money">—</td><td class="num" data-label="증감률" data-k="06:F41" data-fmt="pct2">—</td></tr>
+            <tr><td data-label="항목">교육급여 선정기준 (50%)</td><td class="num" data-label="2026년" data-k="06:C42" data-fmt="money">—</td><td class="num" data-label="2027년" data-k="06:D42" data-fmt="money">—</td><td class="num" data-label="증감액" data-k="06:E42" data-fmt="money">—</td><td class="num" data-label="증감률" data-k="06:F42" data-fmt="pct2">—</td></tr>
+            <tr><td data-label="항목">긴급복지 소득기준 (75%)</td><td class="num" data-label="2026년" data-k="06:C43" data-fmt="money">—</td><td class="num" data-label="2027년" data-k="06:D43" data-fmt="money">—</td><td class="num" data-label="증감액" data-k="06:E43" data-fmt="money">—</td><td class="num" data-label="증감률" data-k="06:F43" data-fmt="pct2">—</td></tr>
+            <tr><td data-label="항목">긴급복지 생계지원 (4인, 월)</td><td class="num" data-label="2026년" data-k="06:C44" data-fmt="money">—</td><td class="num" data-label="2027년" data-k="06:D44" data-fmt="money">—</td><td class="num" data-label="증감액" data-k="06:E44" data-fmt="money">—</td><td class="num" data-label="증감률" data-k="06:F44" data-fmt="pct2">—</td></tr>
+            <tr><td data-label="항목">교육활동지원비 (고등학생)</td><td class="num" data-label="2026년" data-k="06:C45" data-fmt="money">—</td><td class="num" data-label="2027년" data-k="06:D45" data-fmt="money">—</td><td class="num" data-label="증감액" data-k="06:E45" data-fmt="money">—</td><td class="num" data-label="증감률" data-k="06:F45" data-fmt="pct2">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">2026년 값은 2026년 기준(2026-12-31 이전 신청·지급분), 2027년 값은 2027-01-01 시행 확정 고시입니다. 교육활동지원비 고등학생 2027년 금액(945,000원)은 2027-03-01 시행입니다. 2026년 긴급복지 생계지원 4인 1,994,600원 → 2027년 2,038,500원(+2.2%).</p>
+    </div>
+  </section>
+
+  <!-- 2027 달라지는 점 -->
+  <section class="sec" id="change2027">
+    <details class="acc" open>
+      <summary><h2>2027년 달라지는 점 · 확정 / 계획 / 확인 필요</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="2027-01-01 전후 기초생활보장 · 긴급복지 · 차상위 변경·예고 정리 (2026-12-23 기준)">
+          <table>
+            <caption>2027-01-01 전후 기초생활보장 · 긴급복지 · 차상위 변경·예고 정리 (2026-12-23 기준)</caption>
+            <thead><tr><th>항목</th><th>시점</th><th>내용</th><th>상태</th></tr></thead>
+            <tbody>
+              <tr><td data-label="항목">기준 중위소득</td><td data-label="시점">2027-01-01</td><td data-label="내용"><span class="cellv"><b>6.70% 인상</b> — 1인 2,736,042 · 4인 <b>6,929,885</b> · 7인 10,152,665 (고시 제2026-157호)</span></td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
+              <tr><td data-label="항목">4대 급여 선정기준</td><td data-label="시점">2027-01-01</td><td data-label="내용"><span class="cellv"><b>32% · 40% · 48% · 50% 유지</b> — 2026년과 동일 (생계 4인 2,217,563)</span></td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
+              <tr><td data-label="항목">주거급여 2027 기준임대료</td><td data-label="시점">2027-01-01</td><td data-label="내용"><span class="cellv">급지·가구원별 12,000~50,000원 인상 — 1급지 4인 <b>596,000</b> · 6인 731,000 (국토부 제2026-455호)</span></td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
+              <tr><td data-label="항목">긴급복지 생계지원</td><td data-label="시점">2027-01-01</td><td data-label="내용"><span class="cellv">1인 800,200 · 4인 <b>2,038,500</b> · 7인 이상 +307,600/인 (고시 제2026-265호)</span></td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
+              <tr><td data-label="항목">긴급복지 금융재산 기준</td><td data-label="시점">2027-01-01</td><td data-label="내용"><span class="cellv">4인 12,929,000 · 주거지원 신청 시 14,929,000 — 고시 제2026-266호 <b>원문 확인 필요</b>, 표 값(천원 절사) 사용</span></td><td data-label="상태"><span class="badge warn">확인 필요</span></td></tr>
+              <tr><td data-label="항목">긴급복지 주거·시설·교육·의료·기타</td><td data-label="시점">2027-01-01</td><td data-label="내용"><span class="cellv">2026년 값 유지 — 265호는 생계지원 금액만 개정. 주거지원 대도시 1~2인 398,900 등</span></td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
+              <tr><td data-label="항목">교육활동지원비</td><td data-label="시점"><b>2027-03-01</b></td><td data-label="내용"><span class="cellv">초 <b>513,000</b> · 중 <b>714,000</b> · 고 <b>945,000</b> — 1~2월은 2026학년도 금액(502,000·699,000·860,000)</span></td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
+              <tr><td data-label="항목">차상위계층 · 부양의무자 기준</td><td data-label="시점">2027-01-01</td><td data-label="내용"><span class="cellv">변동 없음 — 차상위 50% · 생계 부양의무자 예외(1.3억/12억 초과) · 의료급여 부양능력 판정 유지</span></td><td data-label="상태"><span class="badge ok">변경 없음</span></td></tr>
+              <tr><td data-label="항목">기본재산액 · 소득환산율</td><td data-label="시점">2027-01-01</td><td data-label="내용"><span class="cellv">2027년 개정 고시 없음(확인 필요) — 2026년 고시 제2025-204호 값(서울 9,900만, 주거 1.04%·일반 4.17%·금융 6.26%) 사용</span></td><td data-label="상태"><span class="badge warn">확인 필요</span></td></tr>
+              <tr><td data-label="항목">선제지원 복지 (직권신청)</td><td data-label="시점">2027-01-21</td><td data-label="내용"><span class="cellv">법률 제22087호 — 위기 징후 시 지자체 직권신청 근거. 시행령 공포 여부 <b>확인 필요</b></span></td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
+              <tr><td data-label="항목">장애인연금 대상 확대 · 기초급여액</td><td data-label="시점">2027-07-01</td><td data-label="내용"><span class="cellv">대상 확대 시행 예정 — 2027년 선정기준액·기초급여액은 <b>확인 필요</b>(예산 단가 358,790원)</span></td><td data-label="상태"><span class="badge warn">확인 필요</span></td></tr>
+              <tr><td data-label="항목">주거급여 관리비 포함</td><td data-label="시점">2028-01-01</td><td data-label="내용"><span class="cellv">법률 제22087호 부칙 — '2027년부터 관리비 포함'으로 쓰면 오류</span></td><td data-label="상태"><span class="badge ok">확정</span></td></tr>
+              <tr><td data-label="항목">생계 35% · 주거 50% 상향</td><td data-label="시점">2028~2030년 계획</td><td data-label="내용"><span class="cellv">제4차 기초생활보장 종합계획(2026-11-23) — <b>계획(미확정)</b>, 계산 로직에 넣지 않음</span></td><td data-label="상태"><span class="badge warn">계획 (확인 필요)</span></td></tr>
+              <tr><td data-label="항목">중증장애인 가구 부양의무자 기준 폐지</td><td data-label="시점">2027년 하반기 계획</td><td data-label="내용"><span class="cellv">시행령 미개정 — <b>계획(미확정)</b>, 계산에 넣지 않음</span></td><td data-label="상태"><span class="badge warn">계획 (확인 필요)</span></td></tr>
+              <tr><td data-label="항목">2027년 사업안내 · 우선드림 세부 지침</td><td data-label="시점">2027-01 예정</td><td data-label="내용"><span class="cellv">2027년 국민기초생활보장 사업안내(통상 1월 초) · 긴급복지지원사업 안내 · 우선드림(30만원 선지급) 세부 기준 미발간</span></td><td data-label="상태"><span class="badge warn">확인 필요</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 기준표 -->
+  <section class="sec" id="rateRules">
+    <details class="acc" open>
+      <summary><h2>2027 적용 기준표 — 기준 중위소득 · 환산율 · 임대료 · 긴급복지 · 차상위 · 법령 출처</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">표기 원칙 — [고] 고시·법령 원문 확인 / [공] 보건복지부·국토교통부·교육부 발표 확인 / '확인 필요' 미고시·미확정(확정값으로 계산하지 않음). 기준 확인일 2026-12-23.</p>
+        <h3>① 2027년 기준 중위소득 — 보건복지부고시 제2026-157호 (2027-01-01 시행) [고]</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="① 2027년 기준 중위소득 — 보건복지부고시 제2026-157호 (2027-01-01 시행) [고]">
+          <table>
+            <caption>① 2027년 기준 중위소득 — 보건복지부고시 제2026-157호 (2027-01-01 시행) [고]</caption>
+            <thead><tr><th>가구원 수</th><th>2027년 기준 중위소득</th><th>2026년 → 증감</th></tr></thead>
+            <tbody>
+              <tr><td data-label="가구원 수"><b>1인</b></td><td data-label="2027년 기준 중위소득"><span class="cellv">2,736,042원</span></td><td data-label="2026년 → 증감"><span class="cellv">2,564,238원 → +171,804원 (+6.70%)</span></td></tr>
+              <tr><td data-label="가구원 수"><b>2인</b></td><td data-label="2027년 기준 중위소득"><span class="cellv">4,480,645원</span></td><td data-label="2026년 → 증감"><span class="cellv">4,199,292원 → +281,353원 (+6.70%)</span></td></tr>
+              <tr><td data-label="가구원 수"><b>3인</b></td><td data-label="2027년 기준 중위소득"><span class="cellv">5,718,091원</span></td><td data-label="2026년 → 증감"><span class="cellv">5,359,036원 → +359,055원 (+6.70%)</span></td></tr>
+              <tr><td data-label="가구원 수"><b>4인</b></td><td data-label="2027년 기준 중위소득"><span class="cellv">6,929,885원</span></td><td data-label="2026년 → 증감"><span class="cellv">6,494,738원 → +435,147원 (+6.70%)</span></td></tr>
+              <tr><td data-label="가구원 수"><b>5인</b></td><td data-label="2027년 기준 중위소득"><span class="cellv">8,063,019원</span></td><td data-label="2026년 → 증감"><span class="cellv">7,556,719원 → +506,300원 (+6.70%)</span></td></tr>
+              <tr><td data-label="가구원 수"><b>6인</b></td><td data-label="2027년 기준 중위소득"><span class="cellv">9,129,201원</span></td><td data-label="2026년 → 증감"><span class="cellv">8,555,952원 → +573,249원 (+6.70%)</span></td></tr>
+              <tr><td data-label="가구원 수"><b>7인</b></td><td data-label="2027년 기준 중위소득"><span class="cellv">10,152,665원</span></td><td data-label="2026년 → 증감"><span class="cellv">9,515,150원 → +637,515원 (+6.70%)</span></td></tr>
+              <tr><td data-label="가구원 수"><b>8인 (계산값)</b></td><td data-label="2027년 기준 중위소득"><span class="cellv">11,176,129원</span></td><td data-label="2026년 → 증감"><span class="cellv">7인 + 1,023,464 × 1</span></td></tr>
+              <tr><td data-label="가구원 수"><b>9인 (계산값)</b></td><td data-label="2027년 기준 중위소득"><span class="cellv">12,199,593원</span></td><td data-label="2026년 → 증감"><span class="cellv">7인 + 1,023,464 × 2</span></td></tr>
+              <tr><td data-label="가구원 수"><b>10인 (계산값)</b></td><td data-label="2027년 기준 중위소득"><span class="cellv">13,223,057원</span></td><td data-label="2026년 → 증감"><span class="cellv">7인 + 1,023,464 × 3</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">8인 이상 산식(고시 제2조②): 8인 이상 기준중위소득 = 7인 값 + (7인 − 6인) × (가구원 수 − 7). 7인 − 6인 = 1,023,464원. 2027년은 1~7인 전 구간 6.70% 동일 인상(역대 최대).</p>
+        <h3>② 2027년 급여별 선정기준 — 생계 32% · 의료 40% · 주거 48% · 교육 50% (2026년과 동일) [고]</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="② 2027년 급여별 선정기준 — 생계 32% · 의료 40% · 주거 48% · 교육 50% (2026년과 동일) [고]">
+          <table>
+            <caption>② 2027년 급여별 선정기준 — 생계 32% · 의료 40% · 주거 48% · 교육 50% (2026년과 동일) [고]</caption>
+            <thead><tr><th>가구원 수</th><th>기준중위소득 100%</th><th>생계 32% · 의료 40% · 주거 48% · 교육 50% · 긴급 75%</th></tr></thead>
+            <tbody>
+              <tr><td data-label="가구원 수"><b>1인</b></td><td data-label="기준중위소득 100%"><span class="cellv">2,736,042원</span></td><td data-label="생계 32% · 의료 40% · 주거 48% · 교육 50% · 긴급 75%"><span class="cellv">생계 875,533 · 의료 1,094,417 · 주거 1,313,300 · 교육 1,368,021 · 긴급 2,052,032</span></td></tr>
+              <tr><td data-label="가구원 수"><b>2인</b></td><td data-label="기준중위소득 100%"><span class="cellv">4,480,645원</span></td><td data-label="생계 32% · 의료 40% · 주거 48% · 교육 50% · 긴급 75%"><span class="cellv">생계 1,433,806 · 의료 1,792,258 · 주거 2,150,710 · 교육 2,240,323 · 긴급 3,360,484</span></td></tr>
+              <tr><td data-label="가구원 수"><b>3인</b></td><td data-label="기준중위소득 100%"><span class="cellv">5,718,091원</span></td><td data-label="생계 32% · 의료 40% · 주거 48% · 교육 50% · 긴급 75%"><span class="cellv">생계 1,829,789 · 의료 2,287,236 · 주거 2,744,684 · 교육 2,859,046 · 긴급 4,288,568</span></td></tr>
+              <tr><td data-label="가구원 수"><b>4인</b></td><td data-label="기준중위소득 100%"><span class="cellv">6,929,885원</span></td><td data-label="생계 32% · 의료 40% · 주거 48% · 교육 50% · 긴급 75%"><span class="cellv">생계 2,217,563 · 의료 2,771,954 · 주거 3,326,345 · 교육 3,464,943 · 긴급 5,197,414</span></td></tr>
+              <tr><td data-label="가구원 수"><b>5인</b></td><td data-label="기준중위소득 100%"><span class="cellv">8,063,019원</span></td><td data-label="생계 32% · 의료 40% · 주거 48% · 교육 50% · 긴급 75%"><span class="cellv">생계 2,580,166 · 의료 3,225,208 · 주거 3,870,249 · 교육 4,031,510 · 긴급 6,047,264</span></td></tr>
+              <tr><td data-label="가구원 수"><b>6인</b></td><td data-label="기준중위소득 100%"><span class="cellv">9,129,201원</span></td><td data-label="생계 32% · 의료 40% · 주거 48% · 교육 50% · 긴급 75%"><span class="cellv">생계 2,921,344 · 의료 3,651,680 · 주거 4,382,016 · 교육 4,564,601 · 긴급 6,846,901</span></td></tr>
+              <tr><td data-label="가구원 수"><b>7인</b></td><td data-label="기준중위소득 100%"><span class="cellv">10,152,665원</span></td><td data-label="생계 32% · 의료 40% · 주거 48% · 교육 50% · 긴급 75%"><span class="cellv">생계 3,248,853 · 의료 4,061,066 · 주거 4,873,279 · 교육 5,076,333 · 긴급 7,614,499</span></td></tr>
+              <tr><td data-label="가구원 수"><b>8인 (계산값)</b></td><td data-label="기준중위소득 100%"><span class="cellv">11,176,129원</span></td><td data-label="생계 32% · 의료 40% · 주거 48% · 교육 50% · 긴급 75%"><span class="cellv">생계 3,576,362 · 의료 4,470,452 · 주거 5,364,542 · 교육 5,588,065 · 긴급 8,382,097</span></td></tr>
+              <tr><td data-label="가구원 수"><b>9인 (계산값)</b></td><td data-label="기준중위소득 100%"><span class="cellv">12,199,593원</span></td><td data-label="생계 32% · 의료 40% · 주거 48% · 교육 50% · 긴급 75%"><span class="cellv">생계 3,903,871 · 의료 4,879,838 · 주거 5,855,805 · 교육 6,099,797 · 긴급 9,149,695</span></td></tr>
+              <tr><td data-label="가구원 수"><b>10인 (계산값)</b></td><td data-label="기준중위소득 100%"><span class="cellv">13,223,057원</span></td><td data-label="생계 32% · 의료 40% · 주거 48% · 교육 50% · 긴급 75%"><span class="cellv">생계 4,231,380 · 의료 5,289,224 · 주거 6,347,068 · 교육 6,611,529 · 긴급 9,917,293</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">1~7인은 확정 고시값(생계·의료 고시 제2026-157호 §3·§5 / 주거 국토교통부고시 제2026-455호 / 교육 교육부고시 제2026-21호). 8인 이상은 같은 산식 적용 계산값(1인 증가 +327,509 / +409,386 / +491,263 / +511,732 / +767,598). 2028~2030년 생계 33·34·35%, 주거 50% 상향은 계획(미확정)이며 2027년 기준은 32%·48% 그대로입니다.</p>
+        <h3>③ 보장시설 생계급여 — 선정기준은 의료급여(40%)와 같고, 급여는 시설 규모별 1인당 정액 [고]</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="③ 보장시설 생계급여 — 선정기준은 의료급여(40%)와 같고, 급여는 시설 규모별 1인당 정액 [고]">
+          <table>
+            <caption>③ 보장시설 생계급여 — 선정기준은 의료급여(40%)와 같고, 급여는 시설 규모별 1인당 정액 [고]</caption>
+            <thead><tr><th>보장시설 규모</th><th>1인당 최저보장수준</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="보장시설 규모"><b>30인 미만</b></td><td data-label="1인당 최저보장수준"><span class="cellv">455,332원</span></td><td data-label="비고"><span class="cellv">시설 수급자는 「생계급여 = 선정기준(32%) − 소득인정액」이 아니라 선정기준 40% + 시설 규모별 정액으로 계산</span></td></tr>
+              <tr><td data-label="보장시설 규모"><b>30인 이상 100인 미만</b></td><td data-label="1인당 최저보장수준"><span class="cellv">397,143원</span></td><td data-label="비고"><span class="cellv">8인 이상 선정기준은 같은 산식 적용</span></td></tr>
+              <tr><td data-label="보장시설 규모"><b>100인 이상 300인 미만</b></td><td data-label="1인당 최저보장수준"><span class="cellv">374,391원</span></td><td data-label="비고"><span class="cellv"></span></td></tr>
+              <tr><td data-label="보장시설 규모"><b>300인 이상</b></td><td data-label="1인당 최저보장수준"><span class="cellv">374,347원</span></td><td data-label="비고"><span class="cellv"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>④ 소득인정액 — 공식과 소득 공제 (2026년 사업안내 기준 · 2027년 사업안내는 미발간 &#x27;확인 필요&#x27;) [공]</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="④ 소득인정액 — 공식과 소득 공제 (2026년 사업안내 기준 · 2027년 사업안내는 미발간 &amp;#x27;확인 필요&amp;#x27;) [공]">
+          <table>
+            <caption>④ 소득인정액 — 공식과 소득 공제 (2026년 사업안내 기준 · 2027년 사업안내는 미발간 &#x27;확인 필요&#x27;) [공]</caption>
+            <thead><tr><th>구분</th><th>내용</th><th>비고 · 함정</th></tr></thead>
+            <tbody>
+              <tr><td data-label="구분"><b>공식</b></td><td data-label="내용"><span class="cellv">소득인정액 = 소득평가액 + 재산의 소득환산액</span></td><td data-label="비고 · 함정"><span class="cellv">음수 항목은 0으로 처리. 소득인정액을 &#x27;월급&#x27;으로만 계산하면 틀립니다</span></td></tr>
+              <tr><td data-label="구분"><b>소득평가액</b></td><td data-label="내용"><span class="cellv">실제소득 − 가구특성별 지출비용 − 근로·사업소득 공제</span></td><td data-label="비고 · 함정"><span class="cellv">실제소득 = 근로·사업·재산·공적이전·사적이전·부양비·보장기관확인소득 (근로장려금·자녀장려금·퇴직금 등은 소득 아님)</span></td></tr>
+              <tr><td data-label="구분"><b>기본 공제</b></td><td data-label="내용"><span class="cellv">근로·사업소득의 30%</span></td><td data-label="비고 · 함정"><span class="cellv">근로·사업소득에만 적용 — 재산·이전·보장기관확인소득에는 미적용</span></td></tr>
+              <tr><td data-label="구분"><b>청년 추가 공제</b></td><td data-label="내용"><span class="cellv">34세 이하(19~34세)·대학생: 60만원 공제 후 나머지의 30%</span></td><td data-label="비고 · 함정"><span class="cellv">2026년부터 29세 이하→34세 이하, 40만→60만원. 예) 월 100만원 → (100만−60만)×70% = 28만원</span></td></tr>
+              <tr><td data-label="구분"><b>노인·장애인 등 추가</b></td><td data-label="내용"><span class="cellv">65세 이상 노인·등록장애인·북한이탈주민·35세 이상 초·중·고 학생: 20만원 공제 후 나머지의 30%</span></td><td data-label="비고 · 함정"><span class="cellv">장애인 직업재활·정신질환자 직업재활 소득은 20만원 공제 후 50%</span></td></tr>
+              <tr><td data-label="구분"><b>자활 소득공제</b></td><td data-label="내용"><span class="cellv">자활기업·자활근로사업 소득의 30%</span></td><td data-label="비고 · 함정"><span class="cellv">자활근로 소득공제와 추가공제가 같으면 자활근로소득공제를 먼저 적용</span></td></tr>
+              <tr><td data-label="구분"><b>공제 적용 원칙</b></td><td data-label="내용"><span class="cellv">둘 이상 해당 시 가장 유리한 하나만 적용</span></td><td data-label="비고 · 함정"><span class="cellv">① 소득공제 유형에서 하나만 고릅니다</span></td></tr>
+              <tr><td data-label="구분"><b>가구특성별 지출비용</b></td><td data-label="내용"><span class="cellv">장애인연금 기초·부가급여, 장애수당, 한부모 아동양육비, 6개월 이상 지속되는 의료비 등</span></td><td data-label="비고 · 함정"><span class="cellv">시행령 제5조의2</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>⑤ 재산의 소득환산액 — 환산율 · 기본재산액 · 공제 (고시 제2025-204호, 2026-01-01 시행 · 2027년 개정 고시 없음 &#x27;확인 필요&#x27;) [고]</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="⑤ 재산의 소득환산액 — 환산율 · 기본재산액 · 공제 (고시 제2025-204호, 2026-01-01 시행 · 2027년 개정 고시 없음 &amp;#x27;확인 필요&amp;#x27;) [고]">
+          <table>
+            <caption>⑤ 재산의 소득환산액 — 환산율 · 기본재산액 · 공제 (고시 제2025-204호, 2026-01-01 시행 · 2027년 개정 고시 없음 &#x27;확인 필요&#x27;) [고]</caption>
+            <thead><tr><th>재산 종류 · 구분</th><th>환산율 · 금액</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="재산 종류 · 구분"><b>주거용재산 (사는 집·전세보증금, 한도 내)</b></td><td data-label="환산율 · 금액"><span class="cellv">월 1.04%</span></td><td data-label="비고"><span class="cellv">한도 초과분은 일반재산으로 보아 4.17%. 주택 전월세보증금은 계약서 보증금 × 0.95(원 미만 버림)를 재산가액으로 봅니다(사업안내 140쪽)</span></td></tr>
+              <tr><td data-label="재산 종류 · 구분"><b>일반재산 (토지·건축물·상가 등 임차보증금·회원권 등)</b></td><td data-label="환산율 · 금액"><span class="cellv">월 4.17%</span></td><td data-label="비고"><span class="cellv"></span></td></tr>
+              <tr><td data-label="재산 종류 · 구분"><b>금융재산 (현금·예금·주식 등)</b></td><td data-label="환산율 · 금액"><span class="cellv">월 6.26%</span></td><td data-label="비고"><span class="cellv">생활준비금 500만원 + 장기금융저축(연 500만·총 1,500만 한도) 공제 후 적용. 보험 해약환급금·주택청약저축은 금융재산에서 제외</span></td></tr>
+              <tr><td data-label="재산 종류 · 구분"><b>자동차 (원칙)</b></td><td data-label="환산율 · 금액"><span class="cellv">100%</span></td><td data-label="비고"><span class="cellv">기본재산액·부채 공제 없이 차량가액 전액이 월 소득</span></td></tr>
+              <tr><td data-label="재산 종류 · 구분"><b>자동차 (예외 4.17% — 별표2)</b></td><td data-label="환산율 · 금액"><span class="cellv">4.17%</span></td><td data-label="비고"><span class="cellv">2,000cc 미만 + (차령 10년 이상 또는 차량가액 500만원 미만) · 6인 이상 또는 18세 미만 자녀 2명 이상 가구의 2,500cc 미만 7인승 이상 · 질병·부상 등 불가피 보유 · 경형·소형 승합·화물 · 전기·수소차(중형 이하) 등</span></td></tr>
+              <tr><td data-label="재산 종류 · 구분"><b>자동차 (재산가액 0원)</b></td><td data-label="환산율 · 금액"><span class="cellv">0%</span></td><td data-label="비고"><span class="cellv">장애의 정도가 심한 등록장애인 본인 이동용 2,000cc 미만 1대 · 생업용 자동차 1대 등</span></td></tr>
+              <tr><td data-label="재산 종류 · 구분"><b>차상위계층 판정용</b></td><td data-label="환산율 · 금액"><span class="cellv">주거 1.04% · 일반 4.17% · 금융 4.17% · 자동차 100%</span></td><td data-label="비고"><span class="cellv">별도 고시(제2023-253호) — 수급자는 금융 6.26%. 사적이전·부양비·보장기관확인소득 제외, ⑬에서 별도 판정</span></td></tr>
+              <tr><td data-label="재산 종류 · 구분"><b>기본재산액</b></td><td data-label="환산율 · 금액"><span class="cellv">서울 9,900만 · 경기 8,000만 · 광역·세종·창원 7,700만 · 그 외 5,300만</span></td><td data-label="비고"><span class="cellv">기본재산액 4구분은 주거급여 급지와 다른 표입니다</span></td></tr>
+              <tr><td data-label="재산 종류 · 구분"><b>주거용재산 인정 한도액</b></td><td data-label="환산율 · 금액"><span class="cellv">서울 1억 7,200만 · 경기 1억 5,100만 · 광역·세종·창원 1억 4,600만 · 그 외 1억 1,200만</span></td><td data-label="비고"><span class="cellv">한도 초과분은 일반재산 4.17%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">차감 순서 — 기본재산액과 부채는 주거용재산(한도 내) → 일반재산등가액(일반재산 + 주거용 한도 초과분) → 금융재산 순으로 차감합니다(시행령 제5조의4①1 후단). 금융재산은 생활준비금 500만원·장기금융저축을 먼저 공제한 뒤, 남은 공제 여력이 있으면 그 금액을 빼고 6.26%를 적용합니다 — 서울 1인·금융재산 1,000만원(다른 재산 없음) 예시: 500만 − 잔여 기본재산액 9,900만 → 과세대상 0 → 소득인정액 0 · 생계급여 875,533원.</p>
+        <h3>⑥ 부양의무자 기준 (2027-01-01 변동 없음) [공]</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="⑥ 부양의무자 기준 (2027-01-01 변동 없음) [공]">
+          <table>
+            <caption>⑥ 부양의무자 기준 (2027-01-01 변동 없음) [공]</caption>
+            <thead><tr><th>급여 · 항목</th><th>기준</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="급여 · 항목"><b>생계급여</b></td><td data-label="기준"><span class="cellv">원칙 폐지(2021-10) · 예외적 제외만</span></td><td data-label="비고"><span class="cellv">부양의무자 연소득 1.3억원 초과 또는 일반재산 12억원 초과 시 수급 제외 — &#x27;초과&#x27;만, 정확히 1.3억·12억은 제외 아님. 금융재산·자동차 미포함, 부채 미차감</span></td></tr>
+              <tr><td data-label="급여 · 항목"><b>의료급여</b></td><td data-label="기준"><span class="cellv">적용(유지)</span></td><td data-label="비고"><span class="cellv">부양능력 판정 통과 필요. 부양비는 2026-01-01 폐지. 2027년 하반기 중증장애인 가구 부양의무자 기준 전면 폐지는 계획(미확정)</span></td></tr>
+              <tr><td data-label="급여 · 항목"><b>주거급여 · 교육급여</b></td><td data-label="기준"><span class="cellv">없음 (2018-10 · 2015 폐지)</span></td><td data-label="비고"><span class="cellv">교육급여는 법 제12조의2</span></td></tr>
+              <tr><td data-label="급여 · 항목"><b>차상위계층 확인</b></td><td data-label="기준"><span class="cellv">없음</span></td><td data-label="비고"><span class="cellv">본인 가구 소득인정액만 봅니다</span></td></tr>
+              <tr><td data-label="급여 · 항목"><b>차상위 본인부담경감</b></td><td data-label="기준"><span class="cellv">있음 (부양요건 별도)</span></td><td data-label="비고"><span class="cellv">부양의무자 가구의 실제소득이 경감대상자 1명이면 기준 중위소득 120% 미만, 1명 늘 때마다 +10%p → 부양능력 없음. 재산 미적용</span></td></tr>
+              <tr><td data-label="급여 · 항목"><b>의료급여 부양능력 — 소득 기준</b></td><td data-label="기준"><span class="cellv">판정소득액 ≥ A × 40% + B × 100%</span></td><td data-label="비고"><span class="cellv">A = 수급(권)자 가구 기준 중위소득, B = 부양의무자 가구 기준 중위소득. A×40%는 의료급여 선정기준과 같은 금액</span></td></tr>
+              <tr><td data-label="급여 · 항목"><b>의료급여 부양능력 — 재산 기준</b></td><td data-label="기준"><span class="cellv">재산의 소득환산액 ≥ (A + B) × 18%</span></td><td data-label="비고"><span class="cellv">부양의무자 재산은 일반재산만(금융재산·자동차 미포함), 부채를 빼지 않음</span></td></tr>
+              <tr><td data-label="급여 · 항목"><b>취약계층</b></td><td data-label="기준"><span class="cellv">소득 기준과 (A + B) × 74% 중 더 높은 기준 적용</span></td><td data-label="비고"><span class="cellv">취약계층 해당 여부를 ⑥에서 고릅니다</span></td></tr>
+              <tr><td data-label="급여 · 항목"><b>부양의무자 범위</b></td><td data-label="기준"><span class="cellv">1촌 직계혈족(부모·자녀) 및 그 배우자(며느리·사위)</span></td><td data-label="비고"><span class="cellv">사망한 1촌 직계혈족의 배우자는 제외. 형제·자매·손자녀는 해당 없음</span></td></tr>
+              <tr><td data-label="급여 · 항목"><b>2027년 검산 예</b></td><td data-label="기준"><span class="cellv">1인 신청 · 부양의무자 4인 → 소득 기준 2,736,042×40% + 6,929,885 = 8,024,301.8원 / 재산 기준 (2,736,042+6,929,885)×18% = 1,739,866.86원</span></td><td data-label="비고"><span class="cellv">이상이면 부양능력 있음</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">차상위 본인부담경감 기준금액(2027): 1인 120% 3,283,250 · 2인 5,376,774 · 4인 8,315,862원. 부양의무자 재산 환산율은 주거용 월 1.04% · 일반재산 월 2.08%이고, 부양의무자 기본재산액은 서울 36,400만 · 경기 29,400만 · 광역·세종·창원 28,300만 · 그 외 19,500만입니다.</p>
+        <h3>⑦ 주거급여 — 2027 기준임대료 (국토교통부고시 제2026-455호) · 임차급여 계산식 [고]</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="⑦ 주거급여 — 2027 기준임대료 (국토교통부고시 제2026-455호) · 임차급여 계산식 [고]">
+          <table>
+            <caption>⑦ 주거급여 — 2027 기준임대료 (국토교통부고시 제2026-455호) · 임차급여 계산식 [고]</caption>
+            <thead><tr><th>가구원 수</th><th>1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="가구원 수"><b>1인</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">381,000 · 313,000 · 259,000 · 234,000</span></td><td data-label="비고"><span class="cellv">임차 기준임대료 (원/월)</span></td></tr>
+              <tr><td data-label="가구원 수"><b>2인</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">431,000 · 352,000 · 291,000 · 265,000</span></td><td data-label="비고"><span class="cellv"></span></td></tr>
+              <tr><td data-label="가구원 수"><b>3인</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">514,000 · 422,000 · 347,000 · 318,000</span></td><td data-label="비고"><span class="cellv"></span></td></tr>
+              <tr><td data-label="가구원 수"><b>4인</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">596,000 · 488,000 · 403,000 · 369,000</span></td><td data-label="비고"><span class="cellv"></span></td></tr>
+              <tr><td data-label="가구원 수"><b>5인</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">618,000 · 505,000 · 418,000 · 382,000</span></td><td data-label="비고"><span class="cellv"></span></td></tr>
+              <tr><td data-label="가구원 수"><b>6인</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">731,000 · 599,000 · 492,000 · 452,000</span></td><td data-label="비고"><span class="cellv"></span></td></tr>
+              <tr><td data-label="가구원 수"><b>7인</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">6인과 동일</span></td><td data-label="비고"><span class="cellv"></span></td></tr>
+              <tr><td data-label="가구원 수"><b>8~9인</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">804,100 · 658,900 · 541,200 · 497,200</span></td><td data-label="비고"><span class="cellv">6인 기준임대료 × 1.10</span></td></tr>
+              <tr><td data-label="가구원 수"><b>10~11인</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">877,200 · 718,800 · 590,400 · 542,400</span></td><td data-label="비고"><span class="cellv">10인 이상은 2인 증가 시마다 10% 인상 (6인 × 1.2)</span></td></tr>
+              <tr><td data-label="가구원 수"><b>실제임차료</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">월차임 + (보증금 × 연 4% ÷ 12)</span></td><td data-label="비고"><span class="cellv">원 미만 버림 — 보증금 1,000만원 → 33,333원</span></td></tr>
+              <tr><td data-label="가구원 수"><b>기준금액</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">min(기준임대료, 실제임차료)</span></td><td data-label="비고"><span class="cellv"></span></td></tr>
+              <tr><td data-label="가구원 수"><b>자기부담금</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">소득인정액 ≤ 생계급여 선정기준 → 0 / 초과 → (소득인정액 − 생계급여 선정기준) × 30%</span></td><td data-label="비고"><span class="cellv">원 단위로 반올림하지 않고 그대로 뺍니다</span></td></tr>
+              <tr><td data-label="가구원 수"><b>지급액</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">기준금액 − 자기부담금 → 1원 단위에서 올림하여 10원 단위 지급</span></td><td data-label="비고"><span class="cellv">산정액이 1만원 미만이면 1만원 · 실제임차료 &gt; 기준임대료×5 → 1만원</span></td></tr>
+              <tr><td data-label="가구원 수"><b>예외</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">임대차계약서 미확인·실제 임차료 0원 → 미지급 · 1촌 직계혈족(및 배우자)과의 계약은 불인정 · 사용대차·시설 거주는 기준임대료 60% 간주</span></td><td data-label="비고"><span class="cellv">주거급여 실시에 관한 고시 제7조·제9조</span></td></tr>
+              <tr><td data-label="가구원 수"><b>수선유지급여</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">경보수 590만원(3년) · 중보수 1,095만원(5년) · 대보수 1,601만원(7년)</span></td><td data-label="비고"><span class="cellv">소득인정액 생계 이하 100% / 중위 40% 이하 90% / 48% 이하 80%</span></td></tr>
+              <tr><td data-label="가구원 수"><b>관리비 포함</b></td><td data-label="1급지 서울 · 2급지 경기·인천 · 3급지 광역시·세종·특례시 · 4급지 그 외"><span class="cellv">2028-01-01 시행 (법률 제22087호 부칙)</span></td><td data-label="비고"><span class="cellv">&#x27;2027년부터 관리비 포함&#x27;으로 쓰면 오류</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">3급지는 &#x27;광역시·세종시·수도권 외 특례시&#x27; — 경기도 특례시(수원·고양·용인·화성)는 2급지입니다. 2027년 기준임대료는 급지·가구원별 12,000~50,000원 인상(4급지 인상 폭 최대)입니다.</p>
+        <h3>⑧ 교육급여 — 2027 교육활동지원비 (교육부고시 제2026-21호) [고]</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="⑧ 교육급여 — 2027 교육활동지원비 (교육부고시 제2026-21호) [고]">
+          <table>
+            <caption>⑧ 교육급여 — 2027 교육활동지원비 (교육부고시 제2026-21호) [고]</caption>
+            <thead><tr><th>구분</th><th>2026년 → 2027년</th><th>증감 · 비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="구분"><b>초등학생 교육활동지원비</b></td><td data-label="2026년 → 2027년"><span class="cellv">502,000 → 513,000원</span></td><td data-label="증감 · 비고"><span class="cellv">+11,000 (+2.2%)</span></td></tr>
+              <tr><td data-label="구분"><b>중학생 교육활동지원비</b></td><td data-label="2026년 → 2027년"><span class="cellv">699,000 → 714,000원</span></td><td data-label="증감 · 비고"><span class="cellv">+15,000 (+2.1%)</span></td></tr>
+              <tr><td data-label="구분"><b>고등학생 교육활동지원비</b></td><td data-label="2026년 → 2027년"><span class="cellv">860,000 → 945,000원</span></td><td data-label="증감 · 비고"><span class="cellv">+85,000 (+9.9%)</span></td></tr>
+              <tr><td data-label="구분"><b>고등학생 교과서비</b></td><td data-label="2026년 → 2027년"><span class="cellv">해당 학년 교과서 전액</span></td><td data-label="증감 · 비고"><span class="cellv">별도 지원</span></td></tr>
+              <tr><td data-label="구분"><b>고등학생 입학금·수업료</b></td><td data-label="2026년 → 2027년"><span class="cellv">학교장 고지 금액 전액</span></td><td data-label="증감 · 비고"><span class="cellv">별도 지원</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">시행일 함정 — 선정기준은 2027-01-01 시행, 교육활동지원비 금액은 2027-03-01 시행. 2027년 1~2월에는 2026학년도 금액(502,000·699,000·860,000)이 적용됩니다. 지급은 연 1회 바우처(한국장학재단 별도 신청). 선정기준(50%)은 차상위계층 기준 금액과 같습니다(차상위는 수급권자가 아닌 자).</p>
+        <h3>⑨ 긴급복지지원 — 소득 75% · 재산 합계액 · 금융재산 3중 기준 (2027 고시 제2026-265호·266호) [고]</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="⑨ 긴급복지지원 — 소득 75% · 재산 합계액 · 금융재산 3중 기준 (2027 고시 제2026-265호·266호) [고]">
+          <table>
+            <caption>⑨ 긴급복지지원 — 소득 75% · 재산 합계액 · 금융재산 3중 기준 (2027 고시 제2026-265호·266호) [고]</caption>
+            <thead><tr><th>구분</th><th>1인 · 2인 · 3인 · 4인 · 5인 · 6인</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="구분"><b>소득기준 75%</b></td><td data-label="1인 · 2인 · 3인 · 4인 · 5인 · 6인"><span class="cellv">2,052,032 · 3,360,484 · 4,288,568 · 5,197,414 · 6,047,264 · 6,846,901</span></td><td data-label="비고"><span class="cellv">7인 7,614,499 — 기준 중위소득 75% 이하</span></td></tr>
+              <tr><td data-label="구분"><b>생계지원 (월)</b></td><td data-label="1인 · 2인 · 3인 · 4인 · 5인 · 6인"><span class="cellv">800,200 · 1,314,900 · 1,680,200 · 2,038,500 · 2,375,500 · 2,694,700</span></td><td data-label="비고"><span class="cellv">7인 이상 +307,600/인 (7인 3,002,300) · 냉방비 포함 정액, 소득인정액 차감 없음</span></td></tr>
+              <tr><td data-label="구분"><b>금융재산 기준</b></td><td data-label="1인 · 2인 · 3인 · 4인 · 5인 · 6인"><span class="cellv">8,736,000 · 10,480,000 · 11,718,000 · 12,929,000 · 14,063,000 · 15,129,000</span></td><td data-label="비고"><span class="cellv">7인 이상 +1,023,000/인 (7인 16,152,000) · 주거지원 신청 시 +200만원 (4인 14,929,000)</span></td></tr>
+              <tr><td data-label="구분"><b>재산 합계액 기준</b></td><td data-label="1인 · 2인 · 3인 · 4인 · 5인 · 6인"><span class="cellv">대도시 2억 4,100만 · 중소도시 1억 5,200만 · 농어촌 1억 3,000만</span></td><td data-label="비고"><span class="cellv">주거용 재산 공제한도: 대도시 6,900만 · 중소도시 4,200만 · 농어촌 3,500만</span></td></tr>
+              <tr><td data-label="구분"><b>주거지원 (월)</b></td><td data-label="1인 · 2인 · 3인 · 4인 · 5인 · 6인"><span class="cellv">대도시 398,900 · 662,500 · 874,100 / 중소도시 299,100 · 435,600 · 574,200 / 농어촌 189,000 · 250,500 · 330,000</span></td><td data-label="비고"><span class="cellv">1~2인 · 3~4인 · 5~6인 / 7인 이상 가산: 대도시 105,800 · 중소도시 69,300 · 농어촌 39,800. 2026년 값 유지</span></td></tr>
+              <tr><td data-label="구분"><b>사회복지시설 이용지원 (월)</b></td><td data-label="1인 · 2인 · 3인 · 4인 · 5인 · 6인"><span class="cellv">552,000 · 941,700 · 1,218,400 · 1,494,100 · 1,770,800 · 2,047,400</span></td><td data-label="비고"><span class="cellv">7인 이상 +286,400/인 · 원칙 1개월</span></td></tr>
+              <tr><td data-label="구분"><b>의료지원</b></td><td data-label="1인 · 2인 · 3인 · 4인 · 5인 · 6인"><span class="cellv">300만원 이내 (1회)</span></td><td data-label="비고"><span class="cellv">다른 질환은 1회 추가</span></td></tr>
+              <tr><td data-label="구분"><b>교육지원</b></td><td data-label="1인 · 2인 · 3인 · 4인 · 5인 · 6인"><span class="cellv">초 127,900 · 중 180,000 · 고 214,000</span></td><td data-label="비고"><span class="cellv">분기 1회 · 수업료·입학금 별도 · 참고 금액(대상 여부와 별개)</span></td></tr>
+              <tr><td data-label="구분"><b>그 밖의 지원</b></td><td data-label="1인 · 2인 · 3인 · 4인 · 5인 · 6인"><span class="cellv">연료비 150,000 · 해산비 700,000 · 장제비 800,000 · 전기요금 500,000 이내</span></td><td data-label="비고"><span class="cellv">연료비는 동절기 10~3월 월 1회·최대 3회, 나머지 각 1회</span></td></tr>
+              <tr><td data-label="구분"><b>우선드림 (2027-01 예정)</b></td><td data-label="1인 · 2인 · 3인 · 4인 · 5인 · 6인"><span class="cellv">30만원 당일 선지급 → 생계지원에서 차감</span></td><td data-label="비고"><span class="cellv">총액은 같음. 세부 기준·개시일 확인 필요</span></td></tr>
+              <tr><td data-label="구분"><b>3중 기준</b></td><td data-label="1인 · 2인 · 3인 · 4인 · 5인 · 6인"><span class="cellv">① 소득 75% 이하 ② 재산 합계액 기준 이하 ③ 금융재산 기준 이하 — 모두 통과해야 함</span></td><td data-label="비고"><span class="cellv">재산 합계액 = 재산 총액 − 주거용 공제 + 주택청약저축·보험 − 부채. 부양의무자 기준 없음</span></td></tr>
+              <tr><td data-label="구분"><b>위기사유</b></td><td data-label="1인 · 2인 · 3인 · 4인 · 5인 · 6인"><span class="cellv">주소득자 사망·가출·행방불명·구금, 중한 질병·부상, 방임·유기·학대, 가정폭력·성폭력, 화재·자연재해, 휴업·폐업·실직, 이혼·전기요금 체납 공급 중단(예고)·노숙인·자살 시도자 등</span></td><td data-label="비고"><span class="cellv">긴급복지지원법 제2조·시행령·고시 · 신청: 읍·면·동 행정복지센터 또는 129</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">긴급복지 생계지원은 소득인정액을 차감하지 않는 정액 지급입니다. 금융재산 기준은 고시 문구와 달리 표 값이 천원 단위 절사(2,564,238→2,564,000+6,000,000)되어 있어 표 값을 씁니다. 재산 합계액에는 주택청약저축·보험 해약환급금도 합산합니다(긴급복지지원법 시행규칙 제8조 — 금융재산 기준에서만 제외). 2027년 고시 제2026-265호는 생계지원 금액만 개정했습니다.</p>
+        <h3>⑩ 차상위계층 — 국민기초생활 보장법 제2조제10호 · 시행령 제3조 (기준 중위소득 50% 이하) [법]</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="⑩ 차상위계층 — 국민기초생활 보장법 제2조제10호 · 시행령 제3조 (기준 중위소득 50% 이하) [법]">
+          <table>
+            <caption>⑩ 차상위계층 — 국민기초생활 보장법 제2조제10호 · 시행령 제3조 (기준 중위소득 50% 이하) [법]</caption>
+            <thead><tr><th>제도</th><th>기준 · 내용</th><th>부양의무자</th></tr></thead>
+            <tbody>
+              <tr><td data-label="제도"><b>차상위계층 확인</b></td><td data-label="기준 · 내용"><span class="cellv">소득인정액 50% 이하 (1인 1,368,021 · 4인 3,464,943) — 수급권자에 해당하지 않는 계층</span></td><td data-label="부양의무자"><span class="cellv">없음</span></td></tr>
+              <tr><td data-label="제도"><b>차상위 판정용 소득인정액</b></td><td data-label="기준 · 내용"><span class="cellv">금융재산 4.17% · 사적이전·부양비·보장기관확인소득 제외 (고시 제2023-253호) — 주거 1.04%·일반 4.17%·자동차 100%·기본재산액은 수급권자와 동일</span></td><td data-label="부양의무자"><span class="cellv">없음</span></td></tr>
+              <tr><td data-label="제도"><b>차상위 본인부담경감</b></td><td data-label="기준 · 내용"><span class="cellv">기준세대 소득인정액 50% 이하 — 기본재산액 서울·경기·광역·세종·창원 1억 3,500만 / 그 외 8,500만 · 금융 6.26%</span></td><td data-label="부양의무자"><span class="cellv">있음 (별도 판정)</span></td></tr>
+              <tr><td data-label="제도"><b>차상위 본인부담경감 대상</b></td><td data-label="기준 · 내용"><span class="cellv">1종 희귀·중증난치·중증질환 / 2종 6개월 이상 만성질환·18세 미만</span></td><td data-label="부양의무자"><span class="cellv">부양의무자 실제소득 120% 미만 → 부양능력 없음 (+10%p/명)</span></td></tr>
+              <tr><td data-label="제도"><b>차상위 자활</b></td><td data-label="기준 · 내용"><span class="cellv">50% 이하 비수급권자, 근로능력 있음</span></td><td data-label="부양의무자"><span class="cellv">—</span></td></tr>
+              <tr><td data-label="제도"><b>장애수당</b></td><td data-label="기준 · 내용"><span class="cellv">수급자 또는 차상위(50% 이하), 18세 이상 경증 — 월 6만원 (보장시설 3만원)</span></td><td data-label="부양의무자"><span class="cellv">—</span></td></tr>
+              <tr><td data-label="제도"><b>장애아동수당</b></td><td data-label="기준 · 내용"><span class="cellv">수급자 또는 차상위, 18세 미만(재학 중 20세 이하) — 중증 22만(생계·의료)/17만(주거·교육·차상위)/9만(시설), 경증 11만/3만</span></td><td data-label="부양의무자"><span class="cellv">—</span></td></tr>
+              <tr><td data-label="제도"><b>장애인연금</b></td><td data-label="기준 · 내용"><span class="cellv">본인·배우자 소득인정액 ≤ 별도 선정기준액 — 2026년 기초급여 349,700원, 2027년 금액 확인 필요</span></td><td data-label="부양의무자"><span class="cellv">—</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">차상위 본인부담경감은 소득 50% 이하 판정도 기본재산액 1억 3,500만(서울·경기·광역·세종·창원)/8,500만(그 외)·금융 6.26%로 별도 산정한 소득인정액으로 봅니다. 이 계산기는 부양요건(120% + 10%p×(대상자 수−1))만 자동 계산합니다.</p>
+        <h3>⑪ 자주 틀리는 함정 10선</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="⑪ 자주 틀리는 함정 10선">
+          <table>
+            <caption>⑪ 자주 틀리는 함정 10선</caption>
+            <thead><tr><th>구분</th><th>함정</th><th>바른 계산</th></tr></thead>
+            <tbody>
+              <tr><td data-label="구분"><b>소득공제</b></td><td data-label="함정"><span class="cellv">재산소득·공적이전소득에도 30% 공제를 적용</span></td><td data-label="바른 계산"><span class="cellv">30% 공제는 근로·사업소득에만. 추가공제(청년 60만·노인·장애인 20만)는 하나만</span></td></tr>
+              <tr><td data-label="구분"><b>재산 차감</b></td><td data-label="함정"><span class="cellv">기본재산액·부채를 주거용재산에서만 차감하고 끝</span></td><td data-label="바른 계산"><span class="cellv">주거용(한도 내) → 일반재산 → 금융재산 순으로 남은 여력까지 차감(시행령 제5조의4①1 후단)</span></td></tr>
+              <tr><td data-label="구분"><b>임차 보증금</b></td><td data-label="함정"><span class="cellv">전세보증금을 그대로 재산가액으로</span></td><td data-label="바른 계산"><span class="cellv">계약서 보증금 × 0.95(원 미만 버림)가 재산가액</span></td></tr>
+              <tr><td data-label="구분"><b>주거용 한도</b></td><td data-label="함정"><span class="cellv">주거용재산 전액에 1.04%</span></td><td data-label="바른 계산"><span class="cellv">한도 초과분은 일반재산 4.17%</span></td></tr>
+              <tr><td data-label="구분"><b>자동차</b></td><td data-label="함정"><span class="cellv">자동차에도 기본재산액·부채 공제</span></td><td data-label="바른 계산"><span class="cellv">자동차 100% 환산액에는 기본재산액·부채 차감 없음</span></td></tr>
+              <tr><td data-label="구분"><b>긴급복지 소득</b></td><td data-label="함정"><span class="cellv">긴급복지 소득기준을 32%로 계산</span></td><td data-label="바른 계산"><span class="cellv">긴급복지 소득기준은 75% — 재산 합계액·금융재산 기준과 3중 판정</span></td></tr>
+              <tr><td data-label="구분"><b>긴급복지 재산</b></td><td data-label="함정"><span class="cellv">금융재산에서 제외되는 청약저축·보험 해약환급금을 재산 합계액에서도 빼기</span></td><td data-label="바른 계산"><span class="cellv">재산 합계액에는 합산(시행규칙 제8조) — 금융재산 기준에서만 제외</span></td></tr>
+              <tr><td data-label="구분"><b>차상위 소득인정액</b></td><td data-label="함정"><span class="cellv">수급권자 소득인정액(금융 6.26%)을 그대로 차상위 판정에 사용</span></td><td data-label="바른 계산"><span class="cellv">차상위 판정은 금융 4.17% · 사적이전·부양비·보장기관확인소득 제외한 별도 소득인정액</span></td></tr>
+              <tr><td data-label="구분"><b>교육활동지원비</b></td><td data-label="함정"><span class="cellv">2027년 1~2월에도 2027학년도 금액 적용</span></td><td data-label="바른 계산"><span class="cellv">금액은 2027-03-01 시행 — 1~2월은 2026학년도 금액(502,000·699,000·860,000)</span></td></tr>
+              <tr><td data-label="구분"><b>부양의무자</b></td><td data-label="함정"><span class="cellv">생계급여 부양의무자 기준이 폐지라고 전부 무시 / 1.3억·12억 &#x27;이상&#x27;으로 제외</span></td><td data-label="바른 계산"><span class="cellv">폐지가 아니라 예외적 제외만 — &#x27;초과&#x27;만 제외, 정확히 1.3억·12억은 제외 아님</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq">
+    <h2>자주 묻는 질문</h2>
+    <p class="sub">2027 기초생활보장 · 긴급복지 · 차상위에서 가장 많이 나오는 질문만 모았습니다.</p>
+    <details>
+      <summary>2027년 기준 중위소득과 급여별 선정기준은 얼마인가요?</summary>
+      <div class="a">2027년 기준 중위소득은 1인 2,736,042원, 2인 4,480,645원, 3인 5,718,091원, 4인 6,929,885원, 5인 8,063,019원, 6인 9,129,201원, 7인 10,152,665원입니다(고시 제2026-157호, 2026년 대비 6.70% 인상). 8인 이상은 7인 값 + (7인−6인)×(가구원 수−7) 산식으로 8인 11,176,129원, 9인 12,199,593원, 10인 13,223,057원입니다. 급여별 선정기준은 기준 중위소득의 생계급여 32%(4인 2,217,563원), 의료급여 40%(2,771,954원), 주거급여 48%(3,326,345원), 교육급여 50%(3,464,943원)이고, 차상위계층 기준은 50%, 긴급복지 소득기준은 75%(4인 5,197,414원)입니다. 2026년과 같은 비율이며 2028~2030년 상향(생계 35%·주거 50%)은 계획일 뿐 2027년에는 적용되지 않습니다.</div>
+    </details>
+    <details>
+      <summary>소득인정액은 어떻게 계산하나요?</summary>
+      <div class="a">소득인정액 = 소득평가액 + 재산의 소득환산액입니다. 소득평가액 = 실제소득 − 가구특성별 지출비용 − 근로·사업소득 공제이고, 공제는 근로·사업소득의 30%가 기본이며 청년(34세 이하·대학생)은 60만원을 먼저 뺀 뒤 30%, 노인(65세+)·장애인 등은 20만원을 먼저 뺀 뒤 30%, 장애인 직업재활은 20만원을 먼저 뺀 뒤 50%입니다(둘 이상 해당하면 가장 유리한 하나만). 재산의 소득환산액은 주거용재산 1.04%(한도 초과분은 일반재산 4.17%), 일반재산 4.17%, 금융재산 6.26%(생활준비금 500만원·장기금융저축 1,500만원 한도 공제 후), 자동차 100%(별표2 예외 4.17%, 장애인 본인 이동용·생업용 제외)를 합한 금액입니다. 기본재산액(서울 9,900만원 등)과 부채는 주거용재산(한도 내) → 일반재산 → 금융재산 순으로 차감하고, 주택 전월세보증금은 계약서 보증금 × 0.95(원 미만 버림)를 재산가액으로 봅니다.</div>
+    </details>
+    <details>
+      <summary>생계급여는 얼마나 받을 수 있나요?</summary>
+      <div class="a">생계급여는 소득인정액이 생계급여 선정기준(기준 중위소득 32%) 이하일 때 &#x27;선정기준 − 소득인정액&#x27;을 지급합니다. 소득인정액이 0이면 1인 875,533원, 4인 2,217,563원 전액입니다. 부양의무자 기준은 원칙 폐지되어 부양의무자 연소득 1.3억원 초과 또는 일반재산 12억원 초과일 때만 예외적으로 수급을 제외합니다(정확히 1.3억·12억은 제외 아님). 다만 보장시설 수급자는 공식이 다릅니다 — 보장시설 생계급여 선정기준은 의료급여와 같은 40%이고 급여는 시설 규모별 1인당 정액(30인 미만 455,332원 등)입니다.</div>
+    </details>
+    <details>
+      <summary>주거급여 임차급여는 어떻게 계산하나요?</summary>
+      <div class="a">실제임차료 = 월차임 + (보증금 × 연 4% ÷ 12, 원 미만 버림), 기준금액 = min(기준임대료, 실제임차료)입니다. 자기부담금은 소득인정액이 생계급여 선정기준 이하이면 0원, 초과하면 (소득인정액 − 생계급여 선정기준) × 30%이고, 지급액은 기준금액 − 자기부담금을 1원 단위에서 올림해 10원 단위로 지급합니다. 산정액이 1만원 미만이거나 실제임차료가 기준임대료의 5배를 초과하면 1만원입니다. 2027년 기준임대료는 1급지 서울 1인 381,000원·4인 596,000원·6인 731,000원이고, 7인은 6인과 같으며 8~9인은 6인×1.10(1급지 804,100원), 10인 이상은 2인 증가 시마다 10% 인상(1급지 877,200원)입니다. 임대차계약서를 확인할 수 없거나 실제 임차료가 0원이면 미지급, 1촌 직계혈족(및 배우자)과의 계약은 인정되지 않습니다.</div>
+    </details>
+    <details>
+      <summary>교육급여 교육활동지원비는 얼마인가요?</summary>
+      <div class="a">선정기준(기준 중위소득 50%)은 2027-01-01 시행이지만 교육활동지원비 금액은 2027-03-01 시행으로 초등 513,000원, 중등 714,000원, 고등 945,000원(연 1회)입니다. 2027년 1~2월에는 2026학년도 금액(초 502,000원·중 699,000원·고 860,000원)이 적용됩니다. 고등학생은 교과서비·입학금·수업료가 별도로 지원되고, 바우처는 선정 후 한국장학재단에 별도 신청해야 합니다. 교육급여에는 부양의무자 기준이 없습니다.</div>
+    </details>
+    <details>
+      <summary>긴급복지 3중 기준은 어떻게 판정하나요?</summary>
+      <div class="a">① 소득기준 75% 이하(4인 5,197,414원) ② 재산 합계액 기준 이하(대도시 2억 4,100만원·중소도시 1억 5,200만원·농어촌 1억 3,000만원) ③ 금융재산 기준 이하(4인 12,929,000원, 주거지원 신청 시 +200만원)를 모두 충족해야 긴급복지 대상입니다. 재산 합계액 = (주거용재산 − 공제한도) + 일반재산 + 금융재산 + 주택청약저축·보험 해약환급금 + 자동차 − 부채이고, 주거용 공제한도는 대도시 6,900만원·중소도시 4,200만원·농어촌 3,500만원입니다. 생계지원은 소득인정액을 차감하지 않는 정액으로 2027년 1인 800,200원, 4인 2,038,500원이며 원칙 3개월(심의 연장 시 최대 6개월)입니다. 위기사유도 함께 확인해야 합니다.</div>
+    </details>
+    <details>
+      <summary>차상위계층은 어떻게 판정하나요?</summary>
+      <div class="a">차상위계층은 생계·의료·주거·교육급여 수급권자에 해당하지 않으면서 차상위 판정용 소득인정액이 기준 중위소득 50% 이하(1인 1,368,021원·4인 3,464,943원)인 계층입니다(부양의무자 기준 없음). 차상위 판정은 수급권자 소득인정액과 달리 금융재산을 6.26%가 아니라 4.17%로 환산하고 사적이전·부양비·보장기관확인소득을 소득에서 제외합니다(고시 제2023-253호). 차상위 본인부담경감은 기본재산액(서울·경기·광역·세종·창원 1억 3,500만원, 그 외 8,500만원)·금융 6.26%로 따로 산정하며, 부양요건(부양의무자 가구 실제소득이 기준 중위소득 120% 미만 — 경감대상자 1명 늘 때마다 +10%p)이 있습니다.</div>
+    </details>
+    <details>
+      <summary>생계·의료급여 부양의무자 기준은 어떻게 되나요?</summary>
+      <div class="a">생계급여는 부양의무자 기준이 2021-10 원칙 폐지되어 부양의무자 연소득 1억 3,000만원 초과 또는 일반재산 12억원 초과일 때만 예외적으로 수급을 제외합니다(금융재산·자동차 미포함, 부채 미차감). 의료급여는 부양능력 판정을 적용합니다 — 소득 기준은 부양의무자 가구의 부양능력 판정소득액이 A×40% + B×100% 이상, 재산 기준은 재산의 소득환산액이 (A+B)×18% 이상이면 부양능력 있음입니다(A=수급권자 가구 기준 중위소득, B=부양의무자 가구 기준 중위소득). 취약계층이면 소득 기준을 (A+B)×74%와 비교해 더 높은 기준을 적용합니다. 부양비는 2026-01-01 폐지되었고, 주거·교육급여와 차상위계층 확인에는 부양의무자 기준이 없습니다.</div>
+    </details>
+    <details>
+      <summary>2027년에 바뀌는 점과 아직 확인되지 않은 것은 무엇인가요?</summary>
+      <div class="a">2027-01-01 시행 확정 — 기준 중위소득 6.70% 인상(4인 6,929,885원), 4대 급여 선정기준 32/40/48/50% 유지, 2027 기준임대료 인상(1급지 4인 596,000원), 긴급복지 생계지원 인상(4인 2,038,500원). 2027-03-01 시행 — 교육활동지원비 초 513,000원·중 714,000원·고 945,000원. 2027-01-21 시행 — 선제지원 복지(직권신청) 법률 제22087호. 아직 확인이 필요한 것 — 2027년 국민기초생활보장 사업안내(통상 1월 초), 긴급복지지원사업 안내, 긴급복지 금융재산 기준 고시 제2026-266호 원문, 2027년 기본재산액·소득환산율 개정 고시(없으면 2026년 고시 제2025-204호 값 사용), 장애인연금 선정기준액·기초급여액, 우선드림 세부 지침. 2028~2030년 생계 35%·주거 50% 상향과 중증장애인 가구 부양의무자 기준 폐지는 계획(미확정)이므로 계산에 넣지 않았습니다.</div>
+    </details>
+    <details>
+      <summary>이 계산 결과로 수급 자격이 확정되나요?</summary>
+      <div class="a">아니요. 이 페이지는 2026-12-23 확인 기준의 확정 고시값으로 계산하는 참고용 자가진단 도구이며 법률·복지 행정 자문이 아닙니다. 실제 수급 자격과 급여액은 관할 읍·면·동 행정복지센터의 소득·재산 조사, 부양의무자 확인, 가구특성별 지출비용(장애인연금·장애수당·한부모 아동양육비·6개월 이상 의료비 등)과 자활소득공제 등 개별 사실관계에 따라 달라질 수 있습니다. 신청·상담은 주소지 읍·면·동 행정복지센터 또는 보건복지상담센터 129에서 받을 수 있습니다.</div>
+    </details>
+  </section>
+
+  <!-- sources -->
+  <section class="sec">
+    <details class="acc" open>
+      <summary><h2>이 페이지가 숫자를 확인한 방법 · 법령 출처</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">2026-12-23 확인 시점의 국가법령정보센터 고시·법령 원문, 보건복지부·국토교통부·교육부 발표와 공식 안내를 대조했습니다. 같은 계산 모델을 담은 엑셀 키트의 독립 Python 모델과 웹 계산 엔진을 시나리오 492개 · 키 295개씩 대조해 차이 0을 확인했습니다.</p>
+        <ul class="src">
+          <li><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000283464" target="_blank" rel="noopener">보건복지부고시 제2026-157호 — 기준 중위소득, 생계급여·의료급여의 수급자 선정기준 및 최저보장수준 (2027-01-01 시행)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000284670" target="_blank" rel="noopener">국토교통부고시 제2026-455호 — 2027년 주거급여 선정기준 및 최저보장수준 (기준임대료)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000282666" target="_blank" rel="noopener">국토교통부고시 제2026-379호 — 주거급여 실시에 관한 고시 — 임차급여 계산식 제7조·제9조</a></li>
+          <li><a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=141&amp;boardSeq=107233&amp;lev=0" target="_blank" rel="noopener">교육부고시 제2026-21호 — 2027년 교육급여의 선정기준 및 최저보장수준 (교육활동지원비)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/admRulInfoP.do?admRulSeq=2100000269244&amp;chrClsCd=010201" target="_blank" rel="noopener">보건복지부고시 제2025-204호 — 자동차의 재산가액 산정기준, 기본재산액 및 부채 (2026-01-01 시행)</a></li>
+          <li><a href="https://www.law.go.kr/행정규칙/긴급지원지원금액및재산의합계액기준" target="_blank" rel="noopener">보건복지부고시 제2026-265호 — 긴급지원 지원금액 및 재산의 합계액 기준 (2026-12-22, 2027년 생계지원 금액)</a></li>
+          <li><a href="https://www.law.go.kr/행정규칙/긴급복지지원금융재산기준" target="_blank" rel="noopener">보건복지부고시 제2026-266호 — 긴급복지지원 금융재산 기준 (2026-12-22, 2027년 금융재산 기준)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000269954" target="_blank" rel="noopener">보건복지부고시 제2025-210호 — 긴급지원 지원금액 및 재산의 합계액 기준 (2026년 값 — 주거·시설·교육·기타 유지)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/admRulInfoR.do?admRulSeq=2100000269956" target="_blank" rel="noopener">보건복지부고시 제2025-211호 — 긴급복지지원 금융재산 기준 (2026년 값)</a></li>
+          <li><a href="https://www.law.go.kr/법령/국민기초생활보장법/(22087,20261020)" target="_blank" rel="noopener">국민기초생활 보장법 — 법률 제22087호 (2026-10-20 공포, 2027-01-21 시행 / 제11조 2028-01-01)</a></li>
+          <li><a href="https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&amp;chrClsCd=010202&amp;efYd=20260102&amp;lsiSeq=281585" target="_blank" rel="noopener">국민기초생활 보장법 시행령 — 대통령령 제35948호 (2026-01-02 시행) — 제3조·제5조·제5조의4</a></li>
+          <li><a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1491453" target="_blank" rel="noopener">보건복지부 보도자료 (2026-07-28) — 2027년 기준 중위소득 6.70% 인상 — 급여별 선정기준 32/40/48/50%</a></li>
+          <li><a href="https://www.mohw.go.kr/menu.es?mid=a10708010400" target="_blank" rel="noopener">보건복지부 — 기준 중위소득 / 수급자선정기준 / 조사내용 (소득인정액·환산율·부양의무자)</a></li>
+          <li><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1488477&amp;mid=a10503000000" target="_blank" rel="noopener">보건복지부 보도자료 (2026-01-01) — 2026년 제도개선 — 청년 공제 60만원·자동차·토지·국가배상금 특례</a></li>
+          <li><a href="https://www.mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=380673&amp;mid=a10505000000" target="_blank" rel="noopener">보건복지부 보도자료 (2026-11-23) — 제4차 기초생활보장 종합계획(2027~2029) — 부양의무자·재산 기준 개편 계획</a></li>
+          <li><a href="https://www.korea.kr/common/download.do?fileId=198604850&amp;tblKey=PMN" target="_blank" rel="noopener">보건복지부 설명자료 (2026-12-08) — 2027년 긴급복지 예산 4,325억원 · 4인 생계지원 204만원 · 우선드림</a></li>
+          <li><a href="https://www.mohw.go.kr/menu.es?mid=a10708010100" target="_blank" rel="noopener">보건복지부 — 긴급복지지원 안내 (소득 75% · 재산·금융재산 기준)</a></li>
+          <li><a href="https://www.gov.kr/portal/service/serviceInfo/WLU000000020" target="_blank" rel="noopener">정부24 — 차상위 본인부담 경감대상자 지원 (대상·부양요건·본인부담)</a></li>
+          <li><a href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1492776" target="_blank" rel="noopener">보건복지부 (2026-12-03) — 2027년 예산 153조 3,397억원 — 기초생활보장 24조 8,229억원</a></li>
+        </ul>
+        <p class="note" style="margin:10px 0 0">계산 결과는 참고용 추정치이며 법률·복지 행정 자문이 아닙니다. 실제 수급 자격·급여액은 관할 읍·면·동 행정복지센터의 조사와 개별 사실관계에 따라 달라질 수 있습니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 엑셀 키트 미리보기 (판매 URL 승인 후 KIT_CONFIG.url 한 곳만 바꾸면 연결) -->
+  <section class="sec" id="kit-preview">
+    <details class="acc">
+      <summary><h2>기초생활보장 · 긴급복지 · 차상위 올인원 엑셀 키트 구성 — 9시트 · 수식 346개 · 차트 8종</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">이 페이지와 같은 계산 모델을 담은 엑셀 키트(2027 기준중위소득 · 기초생활보장 · 긴급복지 · 차상위 자가진단·수급액 키트)의 구성입니다. 내 조건을 입력해 소득인정액·4대 급여·임차급여·긴급복지 3중 기준·차상위·부양의무자를 한 파일에서 계산합니다.</p>
+        <ul class="list">
+          <li data-n="1"><b>01_기본입력</b> — 가구 기본 정보(4) · 소득(6) · 재산(10) · 주거급여(3) · 교육급여(4) · 차상위·부양의무자(12) 39항목 (숫자 입력 · 드롭다운 12개)</li>
+          <li data-n="2"><b>02_소득인정액_계산</b> — 기준 중위소득 조회, 소득평가액(근로 30%·청년 60만·노인·장애인 20만·직업재활 50%), 재산의 소득환산액(한도·기본재산액·부채 차감 순서), 소득인정액</li>
+          <li data-n="3"><b>03_기초생활보장_수급액</b> — 생계·의료·주거·교육·차상위·긴급 선정 판정, 생계급여 지급액, 임차급여 계산(2027 기준임대료), 교육활동지원비, 보장시설 참고</li>
+          <li data-n="4"><b>04_긴급복지_자가진단</b> — 소득 75% · 재산 합계액 · 금융재산 3중 판정, 생계지원 월액·3개월·6개월, 주거·시설·교육·의료·기타 지원, 위기사유</li>
+          <li data-n="5"><b>05_차상위_부양의무자</b> — 차상위 50%(금융 4.17%·사적이전 제외), 차상위 본인부담경감 부양요건(120%), 생계급여 부양의무자(1.3억/12억), 의료급여 부양능력 판정식</li>
+          <li data-n="6"><b>06_비교_시나리오</b> — 근로소득 공제 유형별, 가구원 수별 1~7인 선정기준, 급지별 임차급여, 자동차 환산, 2026→2027 비교 (차트 2종)</li>
+          <li data-n="7"><b>07_대시보드</b> — 핵심 KPI 8개 + 네이티브 차트 6종 (선정기준 단계 vs 소득인정액·가구원 수별·재산 구성·공제 유형별·급지별·2026 vs 2027)</li>
+          <li data-n="8"><b>08_기준표_법령요약</b> — 기준 중위소득·4대 급여 선정기준·재산 환산표·부양의무자·주거급여·교육급여·긴급복지·차상위·2027 확정/계획/확인 필요·출처 19건</li>
+          <li data-n="9"><b>00_사용설명서</b> — 시작 순서 3분 안내·키트 구성·색상 규칙·2027 기준 요약</li>
+        </ul>
+        <a class="res-cta is-pending" href="#kit-preview" data-kit-cta data-kit-pending-href="#kit-preview">
+          <span class="res-cta-t">2027 기준중위소득 · 기초생활보장 · 긴급복지 · 차상위 올인원 엑셀 키트 (9시트 · 수식 346개 · 차트 8종)</span>
+          <span class="res-cta-p" data-kit-cta-label>준비 중 · 구성 보기 →</span>
+        </a>
+        <p class="note" id="kitNote" style="margin:10px 0 0"><b>준비 중.</b> 판매 링크가 승인되면 이 안내와 버튼이 판매 페이지로 연결됩니다. 이 페이지는 제휴·상품 판매 링크를 싣지 않으며, 계산 결과는 참고용 추정치입니다.</p>
+      </div>
+    </details>
+  </section>
+
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid bk-rel-grid--four">
+    <a class="bk-rel-card" href="/welfare-calculator/">
+      <span class="bk-rel-tag">복지 예산</span>
+      <b>복지 보조금 비목·단가 검증 계산기</b>
+      <span class="bk-rel-sub">프로포절 예산 5개 비목 비율·단가 상한 1분 점검</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/health-insurance-calculator/">
+      <span class="bk-rel-tag">퇴직·건강보험</span>
+      <b>2027 건강보험료 비교 계산기</b>
+      <span class="bk-rel-sub">피부양자 탈락 판정·지역가입자·임의계속가입 36개월 손익</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/income-tax-calculator/">
+      <span class="bk-rel-tag">종합소득세</span>
+      <b>종합소득세 계산기</b>
+      <span class="bk-rel-sub">2026년 귀속 단순·기준경비율·장부 3방법 비교·3.3%→2.2% 환급·절세</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/year-end-tax-calculator/">
+      <span class="bk-rel-tag">연말정산</span>
+      <b>연말정산 환급금 계산기</b>
+      <span class="bk-rel-sub">2026년 귀속 예상 환급액·추가 납부와 공제 한도 진단</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+  <footer>
+    <div class="fl">
+      <a href="/">bykosh 허브</a>
+      <a href="/welfare-calculator/">사회복지 보조금 계산기</a>
+      <a href="/health-insurance-calculator/">건강보험료 계산기</a>
+      <a href="/income-tax-calculator/">종합소득세 계산기</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p>2027 기초생활보장 · 긴급복지 · 차상위 계산기 (2027-01-01 기준) · 기준 확인일 2026-12-23 · 최종 업데이트 2026-12-23</p>
+    <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 기초생활보장 · 긴급복지 · 차상위 계산기",
+      "url": "https://bykosh.com/welfare-basic-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "description": "2027년 기준 중위소득으로 소득인정액(근로·사업소득 공제·재산 환산)과 4대 급여(생계 32%·의료 40%·주거 48%·교육 50%) 선정 판정·수급액, 주거급여 임차급여, 교육활동지원비, 긴급복지 3중 기준, 차상위계층 50%, 부양의무자 판정을 계산합니다.",
+      "featureList": [
+        "2027 기준 중위소득 조회(1~7인 고시값 · 8인 이상 산식 7인 + (7인−6인)×(n−7)) · 급여별 선정기준 32/40/48/50% · 긴급복지 75%",
+        "소득평가액: 근로·사업소득 30% 공제 · 청년(34세 이하·대학생) 60만원 · 노인·장애인 등 20만원 · 장애인 직업재활 20만원 후 50% · 가구특성별 지출비용",
+        "재산의 소득환산액: 주거용 1.04%(한도 초과분 4.17%) · 일반 4.17% · 금융 6.26%(생활준비금 500만·장기금융저축 1,500만 한도) · 자동차 100%/별표2 4.17%/제외 0%",
+        "기본재산액(서울 9,900만·경기 8,000만·광역·세종·창원 7,700만·그 외 5,300만)과 부채를 주거용(한도 내) → 일반재산 → 금융재산 순 차감 · 임차 보증금 × 0.95",
+        "4대 급여 선정 판정과 수급액: 생계급여 = 선정기준 − 소득인정액 · 의료급여 · 주거급여 · 교육급여",
+        "주거급여 임차급여: 2027 기준임대료(1~6인·7인·8~9인·10인 이상) · 보증금 × 4% ÷ 12 · 자기부담금 30% · 10원 올림 · 5배/1만원 특례",
+        "교육급여 교육활동지원비: 2027학년도 초 513,000·중 714,000·고 945,000원 / 1~2월은 2026학년도 금액",
+        "긴급복지 3중 기준: 소득 75% · 재산 합계액(대도시 2억 4,100만·중소도시 1억 5,200만·농어촌 1억 3,000만, 주거용 공제한도) · 금융재산(가구원별·주거지원 +200만원) · 2027 생계지원 금액 · 주거·시설·교육·의료·기타 지원",
+        "차상위계층 50%(판정용 소득인정액 금융 4.17%·사적이전 등 제외) · 차상위 본인부담경감 부양요건(120%+10%p) · 생계급여 부양의무자(1.3억/12억 초과) · 의료급여 부양능력 판정(A×40%+B×100% · (A+B)×18% · 취약계층 74%)",
+        "비교 시나리오: 근로소득 공제 유형별 · 가구원 수별 1~7인 · 급지별 임차급여 · 자동차 환산 · 2026→2027 비교"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 기준 중위소득과 급여별 선정기준은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 기준 중위소득은 1인 2,736,042원, 2인 4,480,645원, 3인 5,718,091원, 4인 6,929,885원, 5인 8,063,019원, 6인 9,129,201원, 7인 10,152,665원입니다(고시 제2026-157호, 2026년 대비 6.70% 인상). 8인 이상은 7인 값 + (7인−6인)×(가구원 수−7) 산식으로 8인 11,176,129원, 9인 12,199,593원, 10인 13,223,057원입니다. 급여별 선정기준은 기준 중위소득의 생계급여 32%(4인 2,217,563원), 의료급여 40%(2,771,954원), 주거급여 48%(3,326,345원), 교육급여 50%(3,464,943원)이고, 차상위계층 기준은 50%, 긴급복지 소득기준은 75%(4인 5,197,414원)입니다. 2026년과 같은 비율이며 2028~2030년 상향(생계 35%·주거 50%)은 계획일 뿐 2027년에는 적용되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "소득인정액은 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "소득인정액 = 소득평가액 + 재산의 소득환산액입니다. 소득평가액 = 실제소득 − 가구특성별 지출비용 − 근로·사업소득 공제이고, 공제는 근로·사업소득의 30%가 기본이며 청년(34세 이하·대학생)은 60만원을 먼저 뺀 뒤 30%, 노인(65세+)·장애인 등은 20만원을 먼저 뺀 뒤 30%, 장애인 직업재활은 20만원을 먼저 뺀 뒤 50%입니다(둘 이상 해당하면 가장 유리한 하나만). 재산의 소득환산액은 주거용재산 1.04%(한도 초과분은 일반재산 4.17%), 일반재산 4.17%, 금융재산 6.26%(생활준비금 500만원·장기금융저축 1,500만원 한도 공제 후), 자동차 100%(별표2 예외 4.17%, 장애인 본인 이동용·생업용 제외)를 합한 금액입니다. 기본재산액(서울 9,900만원 등)과 부채는 주거용재산(한도 내) → 일반재산 → 금융재산 순으로 차감하고, 주택 전월세보증금은 계약서 보증금 × 0.95(원 미만 버림)를 재산가액으로 봅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "생계급여는 얼마나 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "생계급여는 소득인정액이 생계급여 선정기준(기준 중위소득 32%) 이하일 때 '선정기준 − 소득인정액'을 지급합니다. 소득인정액이 0이면 1인 875,533원, 4인 2,217,563원 전액입니다. 부양의무자 기준은 원칙 폐지되어 부양의무자 연소득 1.3억원 초과 또는 일반재산 12억원 초과일 때만 예외적으로 수급을 제외합니다(정확히 1.3억·12억은 제외 아님). 다만 보장시설 수급자는 공식이 다릅니다 — 보장시설 생계급여 선정기준은 의료급여와 같은 40%이고 급여는 시설 규모별 1인당 정액(30인 미만 455,332원 등)입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "주거급여 임차급여는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "실제임차료 = 월차임 + (보증금 × 연 4% ÷ 12, 원 미만 버림), 기준금액 = min(기준임대료, 실제임차료)입니다. 자기부담금은 소득인정액이 생계급여 선정기준 이하이면 0원, 초과하면 (소득인정액 − 생계급여 선정기준) × 30%이고, 지급액은 기준금액 − 자기부담금을 1원 단위에서 올림해 10원 단위로 지급합니다. 산정액이 1만원 미만이거나 실제임차료가 기준임대료의 5배를 초과하면 1만원입니다. 2027년 기준임대료는 1급지 서울 1인 381,000원·4인 596,000원·6인 731,000원이고, 7인은 6인과 같으며 8~9인은 6인×1.10(1급지 804,100원), 10인 이상은 2인 증가 시마다 10% 인상(1급지 877,200원)입니다. 임대차계약서를 확인할 수 없거나 실제 임차료가 0원이면 미지급, 1촌 직계혈족(및 배우자)과의 계약은 인정되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "교육급여 교육활동지원비는 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "선정기준(기준 중위소득 50%)은 2027-01-01 시행이지만 교육활동지원비 금액은 2027-03-01 시행으로 초등 513,000원, 중등 714,000원, 고등 945,000원(연 1회)입니다. 2027년 1~2월에는 2026학년도 금액(초 502,000원·중 699,000원·고 860,000원)이 적용됩니다. 고등학생은 교과서비·입학금·수업료가 별도로 지원되고, 바우처는 선정 후 한국장학재단에 별도 신청해야 합니다. 교육급여에는 부양의무자 기준이 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "긴급복지 3중 기준은 어떻게 판정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "① 소득기준 75% 이하(4인 5,197,414원) ② 재산 합계액 기준 이하(대도시 2억 4,100만원·중소도시 1억 5,200만원·농어촌 1억 3,000만원) ③ 금융재산 기준 이하(4인 12,929,000원, 주거지원 신청 시 +200만원)를 모두 충족해야 긴급복지 대상입니다. 재산 합계액 = (주거용재산 − 공제한도) + 일반재산 + 금융재산 + 주택청약저축·보험 해약환급금 + 자동차 − 부채이고, 주거용 공제한도는 대도시 6,900만원·중소도시 4,200만원·농어촌 3,500만원입니다. 생계지원은 소득인정액을 차감하지 않는 정액으로 2027년 1인 800,200원, 4인 2,038,500원이며 원칙 3개월(심의 연장 시 최대 6개월)입니다. 위기사유도 함께 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "차상위계층은 어떻게 판정하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "차상위계층은 생계·의료·주거·교육급여 수급권자에 해당하지 않으면서 차상위 판정용 소득인정액이 기준 중위소득 50% 이하(1인 1,368,021원·4인 3,464,943원)인 계층입니다(부양의무자 기준 없음). 차상위 판정은 수급권자 소득인정액과 달리 금융재산을 6.26%가 아니라 4.17%로 환산하고 사적이전·부양비·보장기관확인소득을 소득에서 제외합니다(고시 제2023-253호). 차상위 본인부담경감은 기본재산액(서울·경기·광역·세종·창원 1억 3,500만원, 그 외 8,500만원)·금융 6.26%로 따로 산정하며, 부양요건(부양의무자 가구 실제소득이 기준 중위소득 120% 미만 — 경감대상자 1명 늘 때마다 +10%p)이 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "생계·의료급여 부양의무자 기준은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "생계급여는 부양의무자 기준이 2021-10 원칙 폐지되어 부양의무자 연소득 1억 3,000만원 초과 또는 일반재산 12억원 초과일 때만 예외적으로 수급을 제외합니다(금융재산·자동차 미포함, 부채 미차감). 의료급여는 부양능력 판정을 적용합니다 — 소득 기준은 부양의무자 가구의 부양능력 판정소득액이 A×40% + B×100% 이상, 재산 기준은 재산의 소득환산액이 (A+B)×18% 이상이면 부양능력 있음입니다(A=수급권자 가구 기준 중위소득, B=부양의무자 가구 기준 중위소득). 취약계층이면 소득 기준을 (A+B)×74%와 비교해 더 높은 기준을 적용합니다. 부양비는 2026-01-01 폐지되었고, 주거·교육급여와 차상위계층 확인에는 부양의무자 기준이 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년에 바뀌는 점과 아직 확인되지 않은 것은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027-01-01 시행 확정 — 기준 중위소득 6.70% 인상(4인 6,929,885원), 4대 급여 선정기준 32/40/48/50% 유지, 2027 기준임대료 인상(1급지 4인 596,000원), 긴급복지 생계지원 인상(4인 2,038,500원). 2027-03-01 시행 — 교육활동지원비 초 513,000원·중 714,000원·고 945,000원. 2027-01-21 시행 — 선제지원 복지(직권신청) 법률 제22087호. 아직 확인이 필요한 것 — 2027년 국민기초생활보장 사업안내(통상 1월 초), 긴급복지지원사업 안내, 긴급복지 금융재산 기준 고시 제2026-266호 원문, 2027년 기본재산액·소득환산율 개정 고시(없으면 2026년 고시 제2025-204호 값 사용), 장애인연금 선정기준액·기초급여액, 우선드림 세부 지침. 2028~2030년 생계 35%·주거 50% 상향과 중증장애인 가구 부양의무자 기준 폐지는 계획(미확정)이므로 계산에 넣지 않았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 계산 결과로 수급 자격이 확정되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 페이지는 2026-12-23 확인 기준의 확정 고시값으로 계산하는 참고용 자가진단 도구이며 법률·복지 행정 자문이 아닙니다. 실제 수급 자격과 급여액은 관할 읍·면·동 행정복지센터의 소득·재산 조사, 부양의무자 확인, 가구특성별 지출비용(장애인연금·장애수당·한부모 아동양육비·6개월 이상 의료비 등)과 자활소득공제 등 개별 사실관계에 따라 달라질 수 있습니다. 신청·상담은 주소지 읍·면·동 행정복지센터 또는 보건복지상담센터 129에서 받을 수 있습니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "bykosh",
+          "item": "https://bykosh.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "생활도구",
+          "item": "https://bykosh.com/#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "기초생활보장 · 긴급복지 · 차상위 계산기",
+          "item": "https://bykosh.com/welfare-basic-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   2027 기준중위소득 · 기초생활보장 · 긴급복지 · 차상위 계산 엔진 (키트 v1.0.1)
+   — 엑셀 키트의 독립 계산 모델(Python oracle)을 그대로 옮긴 1:1 이식.
+   입력 P (키트 01_기본입력 39항목) → 출력 O {"시트:셀": 값}
+   (02 소득인정액 · 03 기초생활보장 수급액 · 04 긴급복지 · 05 차상위·부양의무자 ·
+    06 비교 시나리오 · 07 대시보드 — 295키)
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+
+  // ── 2027 확정 고시값 (기준 확인일 2026-12-23) ────────────────────────────
+  var MED27 = { 1: 2736042, 2: 4480645, 3: 5718091, 4: 6929885, 5: 8063019, 6: 9129201, 7: 10152665 };
+  var BASE_ASSET = { '서울': 99000000, '경기': 80000000, '광역·세종·창원': 77000000, '그 외 지역': 53000000 };
+  var RES_CAP = { '서울': 172000000, '경기': 151000000, '광역·세종·창원': 146000000, '그 외 지역': 112000000 };
+  // 주거급여 2027 임차 기준임대료 (국토교통부고시 제2026-455호) — 1~6인
+  var RENT_CAP27 = {
+    '1급지': [381000, 431000, 514000, 596000, 618000, 731000],
+    '2급지': [313000, 352000, 422000, 488000, 505000, 599000],
+    '3급지': [259000, 291000, 347000, 403000, 418000, 492000],
+    '4급지': [234000, 265000, 318000, 369000, 382000, 452000]
+  };
+  var RENT_GRADES = ['1급지', '2급지', '3급지', '4급지'];
+  // 긴급복지 2027 (고시 제2026-265호 · 제2026-266호 · 제2025-210호)
+  var EM_PROP_LIMIT = { '대도시': 241000000, '중소도시': 152000000, '농어촌': 130000000 };
+  var EM_HOUSE_DED = { '대도시': 69000000, '중소도시': 42000000, '농어촌': 35000000 };
+  var EM_LIVE27 = { 1: 800200, 2: 1314900, 3: 1680200, 4: 2038500, 5: 2375500, 6: 2694700 };
+  var EM_LIVE_STEP = 307600;
+  var EM_FIN27 = { 1: 8736000, 2: 10480000, 3: 11718000, 4: 12929000, 5: 14063000, 6: 15129000 };
+  var EM_FIN_STEP = 1023000;
+  var EM_FIN_HOUSING_EXTRA = 2000000;
+  var EM_RENT = {
+    '대도시': [[398900, 662500, 874100], 105800],
+    '중소도시': [[299100, 435600, 574200], 69300],
+    '농어촌': [[189000, 250500, 330000], 39800]
+  };
+  var EM_FACILITY = { 1: 552000, 2: 941700, 3: 1218400, 4: 1494100, 5: 1770800, 6: 2047400 };
+  var EM_FAC_STEP = 286400;
+  var EM_MEDICAL_CAP = 3000000;
+  var EM_EDU = { '초': 127900, '중': 180000, '고': 214000 };
+  var EM_FUEL = 150000, EM_DISSOLVE = 700000, EM_FUNERAL = 800000, EM_ELEC = 500000, EM_PRIORITY = 300000;
+  var EDU27 = { '초': 513000, '중': 714000, '고': 945000 };
+  var EDU26 = { '초': 502000, '중': 699000, '고': 860000 };
+
+  // ── 선택지 문자열 (엑셀 키트 드롭다운 선택지와 동일) ───────────────────────
+  var AGE_NONE = '해당 없음 (기본 30%)';
+  var AGE_YOUTH = '청년 (34세 이하·대학생)';
+  var AGE_SENIOR = '노인(65세+)·장애인 등';
+  var AGE_REHAB = '장애인 직업재활 등';
+  var CAR_NONE = '해당 없음';
+  var CAR_FULL = '일반 승용 (원칙 100%)';
+  var CAR_LOW = '2,000cc 미만·노후차 (4.17%)';
+  var CAR_SPECIAL = '기타 별표2 특례 (4.17%)';
+  var CAR_EXCL1 = '장애인 본인 이동용 (제외)';
+  var CAR_EXCL2 = '생업용 자동차 (제외)';
+  var EDU_2027 = '2027-03-01 이후 (2027학년도)';
+  var EDU_2026 = '2027-01~02 (2026학년도 금액)';
+  var RES_KIND_LEASE = '임차(전세·월세 보증금)';
+
+  // ── 숫자·문자 유틸 (Python 모델과 동일 규칙) ──────────────────────────────
+  function isN(x) { return typeof x === 'number' && isFinite(x); }
+  function num(x) { return isN(x) ? x : 0.0; }
+  function txt(x) { return (x === null || x === undefined) ? '' : String(x); }
+  function rnd(x) {
+    // Python rnd(x, 0): 0.5 는 올림 (x ≥ 0 이므로 floor(x+0.5))
+    return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5);
+  }
+  function floor0(x) { return Math.floor(x + 1e-9); }
+  function ceil10(x) {
+    var q = x / 10.0;
+    if (Math.abs(q - Math.round(q)) < 1e-7) q = Math.round(q);
+    else q = Math.ceil(q);
+    return Math.round(q * 10);
+  }
+  function pyRound(x) {
+    // Python round() — 0.5 는 짝수로 (banker's rounding)
+    var f = Math.floor(x), d = x - f;
+    if (d < 0.5) return f;
+    if (d > 0.5) return f + 1;
+    return (f % 2 === 0) ? f : f + 1;
+  }
+
+  function median_by(n) {
+    n = (n && n > 0) ? pyRound(n) : 0;
+    if (n <= 0) return 0;
+    if (n <= 7) return MED27[n];
+    return MED27[7] + (MED27[7] - MED27[6]) * (n - 7);
+  }
+
+  function rent_cap_for(grade, n) {
+    n = (n && n > 0) ? pyRound(n) : 0;
+    if (n <= 0) return 0;
+    var row = RENT_CAP27[grade];
+    if (n <= 6) return row[n - 1];
+    if (n === 7) return row[5];
+    return rnd(row[5] * (1.1 + 0.1 * Math.floor((n - 8) / 2)));
+  }
+
+  function compute(P) {
+    P = P || {};
+    var O = {};
+
+    // ════════════════════════════════════════════════════════════════════
+    // 02 소득인정액 계산
+    // ════════════════════════════════════════════════════════════════════
+    var hh_raw = num(P.hh_size);
+    var hh = hh_raw >= 1 ? pyRound(hh_raw) : 0;
+    var hhv = hh_raw > 0 ? hh_raw : 0.0;
+
+    O['02:D12'] = hhv;
+    var med = median_by(hh);
+    O['02:D13'] = med;
+    function std_of(ratio) {
+      if (hh <= 0) return 0;
+      if (hh <= 7) return rnd(MED27[hh] * ratio);
+      var s7 = rnd(MED27[7] * ratio);
+      var s6 = rnd(MED27[6] * ratio);
+      return s7 + (s7 - s6) * (hh - 7);
+    }
+    var std_live = std_of(0.32);
+    var std_med = std_of(0.40);
+    var std_house = std_of(0.48);
+    var std_edu = std_of(0.50);
+    var std_chahu = std_of(0.50);
+    var std_emerg = std_of(0.75);
+    O['02:D14'] = std_live;
+    O['02:D15'] = std_med;
+    O['02:D16'] = std_house;
+    O['02:D17'] = std_edu;
+    O['02:D18'] = std_chahu;
+    O['02:D19'] = std_emerg;
+
+    var work = num(P.earned_work);
+    var biz = num(P.earned_biz);
+    var wsum = work + biz;
+    var private_inc = num(P.private_income);
+    var other = num(P.other_income) + private_inc;
+    var total_income = wsum + other;
+    var age = txt(P.age_group).trim() || AGE_NONE;
+    var extra = age === AGE_YOUTH ? 600000 : ((age === AGE_SENIOR || age === AGE_REHAB) ? 200000 : 0);
+    var w_after = Math.max(0.0, wsum - extra);
+    var rate = age === AGE_REHAB ? 0.5 : 0.3;
+    var wded = wsum <= 0 ? 0.0 : Math.min(wsum, extra) + w_after * rate;
+    var exp = num(P.household_expense);
+    var income_eval = Math.max(0.0, total_income - exp - wded);
+
+    O['02:D22'] = work;
+    O['02:D23'] = biz;
+    O['02:D24'] = wsum;
+    O['02:D25'] = other;
+    O['02:D26'] = total_income;
+    O['02:D27'] = age;
+    O['02:D28'] = extra;
+    O['02:D29'] = w_after;
+    O['02:D30'] = rate;
+    O['02:D31'] = wded;
+    O['02:D32'] = exp;
+    O['02:D33'] = income_eval;
+
+    var region = txt(P.region_asset).trim() || '서울';
+    if (BASE_ASSET[region] === undefined) region = '그 외 지역';
+    var base_asset = BASE_ASSET[region];
+    var res_cap = RES_CAP[region];
+    var res_kind = txt(P.residential_kind).trim() || '자가';
+    var res_input = num(P.residential_value);
+    var res_val = res_kind === RES_KIND_LEASE ? floor0(res_input * 0.95) : res_input;
+    var res_in = Math.min(res_val, res_cap);
+    var res_over = Math.max(0.0, res_val - res_cap);
+    var gen_val = num(P.general_value);
+    var gen_eq = gen_val + res_over;
+    var fin_val = num(P.financial_value);
+    var living = 5000000;
+    var long_save = Math.min(Math.max(0.0, num(P.long_savings)), 15000000);
+    var debt = num(P.debt);
+    var d1 = Math.min(res_in, base_asset + debt);
+    var res_tax = res_in - d1;
+    var rem1 = base_asset + debt - d1;
+    var d2 = Math.min(gen_eq, rem1);
+    var gen_tax = gen_eq - d2;
+    var rem2 = rem1 - d2;
+    var fin_after = Math.max(0.0, fin_val - living - long_save);
+    var d3 = Math.min(fin_after, rem2);
+    var fin_tax = Math.max(0.0, fin_after - d3);
+    var conv_res = rnd(res_tax * 0.0104);
+    var conv_gen = rnd(gen_tax * 0.0417);
+    var conv_fin = rnd(fin_tax * 0.0626);
+    var car_type = txt(P.car_type).trim() || CAR_NONE;
+    var car_val = num(P.car_value);
+    var conv_car = car_type === CAR_FULL ? car_val
+      : ((car_type === CAR_LOW || car_type === CAR_SPECIAL) ? rnd(car_val * 0.0417) : 0);
+    var asset_conv = conv_res + conv_gen + conv_fin + conv_car;
+    var recognized = income_eval + asset_conv;
+
+    O['02:D36'] = region;
+    O['02:D37'] = base_asset;
+    O['02:D38'] = res_cap;
+    O['02:D39'] = res_val;
+    O['02:D40'] = res_in;
+    O['02:D41'] = res_over;
+    O['02:D42'] = gen_val;
+    O['02:D43'] = gen_eq;
+    O['02:D44'] = fin_val;
+    O['02:D45'] = living;
+    O['02:D46'] = long_save;
+    O['02:D47'] = debt;
+    O['02:D48'] = d1;
+    O['02:D49'] = res_tax;
+    O['02:D50'] = rem1;
+    O['02:D51'] = d2;
+    O['02:D52'] = gen_tax;
+    O['02:D53'] = rem2;
+    O['02:D54'] = fin_after;
+    O['02:D55'] = d3;
+    O['02:D56'] = fin_tax;
+    O['02:D57'] = conv_res;
+    O['02:D58'] = conv_gen;
+    O['02:D59'] = conv_fin;
+    O['02:D60'] = car_type;
+    O['02:D61'] = car_val;
+    O['02:D62'] = conv_car;
+    O['02:D63'] = asset_conv;
+    O['02:D64'] = recognized;
+    O['02:B7'] = income_eval;
+    O['02:D7'] = asset_conv;
+    O['02:F7'] = recognized;
+    O['02:H7'] = med;
+
+    // ════════════════════════════════════════════════════════════════════
+    // 03 기초생활보장 수급액
+    // ════════════════════════════════════════════════════════════════════
+    var live_judge = hh < 1 ? '입력 대기' : (recognized <= std_live ? '대상' : '초과');
+    var live_amt = live_judge === '대상' ? rnd(std_live - recognized) : 0;
+    if (live_judge === '대상') live_amt = Math.max(0, live_amt); else live_amt = 0;
+    var med_judge = hh < 1 ? '입력 대기' : (recognized <= std_med ? '대상' : '초과');
+    var house_judge = hh < 1 ? '입력 대기' : (recognized <= std_house ? '대상' : '초과');
+    var edu_judge = hh < 1 ? '입력 대기' : (recognized <= std_edu ? '대상' : '초과');
+    var chahu_judge = hh < 1 ? '입력 대기' : (recognized <= std_chahu ? '기준 이하' : '초과');
+    var emerg_judge = hh < 1 ? '입력 대기' : (recognized <= std_emerg ? '충족' : '초과');
+
+    O['03:D12'] = std_live;
+    O['03:D13'] = live_judge;
+    O['03:D14'] = live_amt;
+    O['03:D15'] = std_med;
+    O['03:D16'] = med_judge;
+    O['03:D17'] = std_house;
+    O['03:D18'] = house_judge;
+    O['03:D19'] = std_edu;
+    O['03:D20'] = edu_judge;
+    O['03:D21'] = std_chahu;
+    O['03:D22'] = chahu_judge;
+    O['03:D23'] = std_emerg;
+    O['03:D24'] = emerg_judge;
+
+    var grade = txt(P.rent_grade).trim() || '1급지';
+    if (RENT_GRADES.indexOf(grade) < 0) grade = '1급지';
+    var rent_cap = rent_cap_for(grade, hh);
+    var rent_month = num(P.rent_monthly);
+    var rent_dep = num(P.rent_deposit);
+    var dep_monthly = floor0(rent_dep * 0.04 / 12.0);
+    var actual_rent = rent_month + dep_monthly;
+    var base_amount = Math.min(rent_cap, actual_rent);
+    var self_pay = hh < 1 ? 0.0 : (recognized <= std_live ? 0.0 : (recognized - std_live) * 0.3);
+    var pay_calc = base_amount - self_pay;
+    var contract_ok = txt(P.rent_contract_ok).trim();
+    var special;
+    if (actual_rent <= 0) special = '미지급(임차료 없음)';
+    else if (rent_cap > 0 && actual_rent > rent_cap * 5) special = '5배 초과 → 1만원';
+    else if (pay_calc < 10000) special = '1만원 미만 → 1만원';
+    else special = '일반';
+    var rent_pay;
+    if (hh < 1) rent_pay = 0;
+    else if (contract_ok !== '예') rent_pay = 0;
+    else if (actual_rent <= 0) rent_pay = 0;
+    else if (actual_rent > rent_cap * 5) rent_pay = 10000;
+    else if (pay_calc < 10000) rent_pay = 10000;
+    else rent_pay = ceil10(pay_calc);
+
+    O['03:D28'] = grade;
+    O['03:D29'] = hhv;
+    O['03:D30'] = rent_cap;
+    O['03:D31'] = rent_month;
+    O['03:D32'] = rent_dep;
+    O['03:D33'] = dep_monthly;
+    O['03:D34'] = actual_rent;
+    O['03:D35'] = base_amount;
+    O['03:D36'] = std_live;
+    O['03:D37'] = self_pay;
+    O['03:D38'] = pay_calc;
+    O['03:D39'] = special;
+    O['03:D40'] = rent_pay;
+
+    var n_elem = num(P.edu_elem);
+    var n_mid = num(P.edu_mid);
+    var n_high = num(P.edu_high);
+    var edu_period = txt(P.edu_period).trim() || EDU_2027;
+    var u_e = edu_period === EDU_2026 ? EDU26['초'] : EDU27['초'];
+    var u_m = edu_period === EDU_2026 ? EDU26['중'] : EDU27['중'];
+    var u_h = edu_period === EDU_2026 ? EDU26['고'] : EDU27['고'];
+    var edu_total = edu_judge === '대상' ? (n_elem * u_e + n_mid * u_m + n_high * u_h) : 0;
+
+    O['03:D44'] = n_elem;
+    O['03:D45'] = n_mid;
+    O['03:D46'] = n_high;
+    O['03:D47'] = edu_period;
+    O['03:D48'] = u_e;
+    O['03:D49'] = u_m;
+    O['03:D50'] = u_h;
+    O['03:D51'] = edu_total;
+    O['03:B7'] = live_amt;
+    O['03:D7'] = rent_pay;
+    O['03:F7'] = edu_total;
+    O['03:H7'] = std_emerg;
+
+    // ════════════════════════════════════════════════════════════════════
+    // 04 긴급복지 자가진단
+    // ════════════════════════════════════════════════════════════════════
+    var em_income_in = num(P.emergency_income);
+    var em_income = em_income_in > 0 ? em_income_in : recognized;
+    var em_region = txt(P.emergency_region).trim() || '대도시';
+    if (EM_PROP_LIMIT[em_region] === undefined) em_region = '대도시';
+    var em_prop_limit = EM_PROP_LIMIT[em_region];
+    var em_house_ded = EM_HOUSE_DED[em_region];
+    var car_incl = (car_type === CAR_EXCL1 || car_type === CAR_EXCL2) ? 0 : car_val;
+    var em_prop_total = hh < 1 ? 0 : Math.max(0.0,
+      (res_val - Math.min(res_val, em_house_ded)) + gen_val + fin_val
+      + num(P.emg_extra_asset) + car_incl - debt);
+    var hous = txt(P.emergency_housing).trim() || '아니오';
+    var em_fin_limit = hh < 1 ? 0 :
+      ((hh <= 6 ? EM_FIN27[hh] : EM_FIN27[6] + EM_FIN_STEP * (hh - 6))
+        + (hous === '예' ? EM_FIN_HOUSING_EXTRA : 0));
+
+    O['04:D12'] = hhv;
+    O['04:D13'] = em_income;
+    O['04:D14'] = std_emerg;
+    var em_inc_judge = hh < 1 ? '입력 대기' : (em_income <= std_emerg ? '충족' : '초과');
+    O['04:D15'] = em_inc_judge;
+    O['04:D16'] = em_region;
+    O['04:D17'] = em_prop_limit;
+    O['04:D18'] = em_house_ded;
+    O['04:D19'] = em_prop_total;
+    var em_prop_judge = hh < 1 ? '입력 대기' : (em_prop_total <= em_prop_limit ? '충족' : '초과');
+    O['04:D20'] = em_prop_judge;
+    O['04:D21'] = hous;
+    O['04:D22'] = em_fin_limit;
+    O['04:D23'] = fin_val;
+    var em_fin_judge = hh < 1 ? '입력 대기' : (fin_val <= em_fin_limit ? '충족' : '초과');
+    O['04:D24'] = em_fin_judge;
+    var em_total_judge;
+    if (hh < 1) em_total_judge = '입력 대기';
+    else if (em_inc_judge === '충족' && em_prop_judge === '충족' && em_fin_judge === '충족') em_total_judge = '긴급복지 대상';
+    else em_total_judge = '대상 아님';
+    O['04:D25'] = em_total_judge;
+
+    var em_live = hh < 1 ? 0 : (hh <= 6 ? EM_LIVE27[hh] : EM_LIVE27[6] + EM_LIVE_STEP * (hh - 6));
+    var em_rent;
+    if (hh < 1) em_rent = 0;
+    else {
+      var bands = EM_RENT[em_region][0], step = EM_RENT[em_region][1];
+      var b = hh <= 2 ? bands[0] : (hh <= 4 ? bands[1] : bands[2]);
+      em_rent = b + (hh > 6 ? step * (hh - 6) : 0);
+    }
+    var em_fac = hh < 1 ? 0 : (hh <= 6 ? EM_FACILITY[hh] : EM_FACILITY[6] + EM_FAC_STEP * (hh - 6));
+    var em_edu = n_elem * EM_EDU['초'] + n_mid * EM_EDU['중'] + n_high * EM_EDU['고'];
+
+    O['04:D29'] = em_live;
+    O['04:D30'] = em_live * 3;
+    O['04:D31'] = em_live * 6;
+    O['04:D32'] = em_rent;
+    O['04:D33'] = EM_MEDICAL_CAP;
+    O['04:D34'] = em_fac;
+    O['04:D35'] = em_edu;
+    O['04:D36'] = EM_FUEL;
+    O['04:D37'] = EM_DISSOLVE;
+    O['04:D38'] = EM_FUNERAL;
+    O['04:D39'] = EM_ELEC;
+    O['04:D40'] = EM_PRIORITY;
+    O['04:B7'] = em_total_judge;
+    O['04:D7'] = em_live;
+    O['04:F7'] = em_live * 3;
+    O['04:H7'] = em_fin_limit;
+
+    // ════════════════════════════════════════════════════════════════════
+    // 05 차상위 · 부양의무자
+    // ════════════════════════════════════════════════════════════════════
+    var dep_has = txt(P.dep_has).trim() || '예';
+    var dep_size = num(P.dep_chahu_size);
+    var ch_dep_median = dep_size >= 1 ? median_by(pyRound(dep_size)) : 0;
+    var cnt_in = num(P.chahu_count);
+    var ch_count = cnt_in >= 1 ? cnt_in : 1;
+    var ch_rate = dep_has === '아니오' ? 0 : 1.2 + 0.1 * (ch_count - 1);
+    var ch_limit = dep_has === '아니오' ? 0 : rnd(ch_dep_median * ch_rate);
+    var ch_income = num(P.dep_chahu_income);
+    var ch_dep_judge;
+    if (dep_has === '아니오') ch_dep_judge = '부양의무자 없음 → 요건 충족';
+    else if (dep_size < 1) ch_dep_judge = '입력 대기';
+    else if (ch_income < ch_limit) ch_dep_judge = '부양능력 없음 → 요건 충족';
+    else ch_dep_judge = '부양능력 있음 → 요건 미충족';
+
+    var ch_income_eval = Math.max(0.0, total_income - private_inc - exp - wded);
+    var conv_fin_ch = rnd(fin_tax * 0.0417);
+    var asset_conv_ch = conv_res + conv_gen + conv_fin_ch + conv_car;
+    var recognized_ch = ch_income_eval + asset_conv_ch;
+
+    var ch_judge, ch_survivor, ch_class;
+    if (hh < 1) {
+      ch_judge = '입력 대기';
+      ch_survivor = '입력 대기';
+      ch_class = '입력 대기';
+    } else {
+      ch_judge = recognized_ch <= std_chahu ? '기준 이하(차상위·수급 검토)' : '초과';
+      ch_survivor = recognized <= std_live ? '생계급여 수급권자 해당' : '수급권자 아님';
+      if (recognized_ch > std_chahu) ch_class = '초과';
+      else if (recognized <= std_live) ch_class = '수급권자 해당(차상위 제외)';
+      else if (recognized <= std_med) ch_class = '차상위 확인 대상 아님(의료급여 수급권자)';
+      else if (recognized <= std_house) ch_class = '차상위 확인 대상 아님(주거급여 수급권자)';
+      else if (recognized <= std_edu && (n_elem + n_mid + n_high) > 0) ch_class = '차상위 확인 대상 아님(교육급여 수급권자)';
+      else ch_class = '차상위계층 해당';
+    }
+
+    O['05:D12'] = std_chahu;
+    O['05:D13'] = recognized_ch;
+    O['05:D14'] = ch_judge;
+    O['05:D15'] = ch_survivor;
+    O['05:D16'] = ch_class;
+    O['05:D56'] = ch_income_eval;
+    O['05:D57'] = conv_res;
+    O['05:D58'] = conv_gen;
+    O['05:D59'] = conv_fin_ch;
+    O['05:D60'] = conv_car;
+    O['05:D61'] = asset_conv_ch;
+    O['05:D62'] = recognized_ch;
+    O['05:D66'] = (region === '서울' || region === '경기' || region === '광역·세종·창원') ? 135000000 : 85000000;
+    O['05:D20'] = dep_has;
+    O['05:D21'] = dep_size;
+    O['05:D22'] = ch_dep_median;
+    O['05:D23'] = ch_count;
+    O['05:D24'] = ch_rate;
+    O['05:D25'] = ch_limit;
+    O['05:D26'] = ch_income;
+    O['05:D27'] = ch_dep_judge;
+
+    var ld_inc = num(P.dep_livelihood_income);
+    var ld_prop = num(P.dep_livelihood_property);
+    O['05:D31'] = ld_inc;
+    O['05:D32'] = ld_prop;
+    O['05:D33'] = ld_inc > 130000000 ? '초과' : '이하';
+    O['05:D34'] = ld_prop > 1200000000 ? '초과' : '이하';
+    O['05:D35'] = (ld_inc > 130000000 || ld_prop > 1200000000) ? '수급 제외(부양의무자 기준 초과)' : '제외 대상 아님';
+
+    var m_A = med;
+    var m_size = num(P.dep_medical_size);
+    var m_B = m_size >= 1 ? median_by(pyRound(m_size)) : 0;
+    var m_inc_std = m_A * 0.4 + m_B * 1.0;
+    var m_prop_std = (m_A + m_B) * 0.18;
+    var m_vuln_std = (m_A + m_B) * 0.74;
+    var m_vuln_in = txt(P.dep_vulnerable).trim();
+    var m_inc_applied = m_vuln_in === '예' ? Math.max(m_inc_std, m_vuln_std) : m_inc_std;
+    var m_income = num(P.dep_medical_income);
+    var m_property = num(P.dep_medical_property);
+    var m_inc_ok, m_prop_ok, m_judge;
+    if (hh < 1) {
+      m_inc_ok = '입력 대기';
+      m_prop_ok = '입력 대기';
+    } else {
+      m_inc_ok = m_income >= m_inc_applied ? '충족' : '미충족';
+      m_prop_ok = m_property >= m_prop_std ? '충족' : '미충족';
+    }
+    if (dep_has === '아니오') m_judge = '부양의무자 없음 → 기준 미적용';
+    else if (hh < 1) m_judge = '입력 대기';
+    else if (m_inc_ok === '충족' || m_prop_ok === '충족') m_judge = '부양능력 있음';
+    else m_judge = '부양능력 없음';
+
+    O['05:D39'] = m_A;
+    O['05:D40'] = m_B;
+    O['05:D41'] = m_inc_std;
+    O['05:D42'] = m_prop_std;
+    O['05:D43'] = m_vuln_std;
+    O['05:D44'] = m_inc_applied;
+    O['05:D45'] = m_income;
+    O['05:D46'] = m_property;
+    O['05:D47'] = m_inc_ok;
+    O['05:D48'] = m_prop_ok;
+    O['05:D49'] = m_judge;
+    O['05:B7'] = std_chahu;
+    O['05:D7'] = ch_class;
+    O['05:F7'] = m_judge;
+    O['05:H7'] = m_inc_std;
+
+    // ════════════════════════════════════════════════════════════════════
+    // 06 비교 시나리오
+    // ════════════════════════════════════════════════════════════════════
+    var kinds = [[0, 0.3], [600000, 0.3], [200000, 0.3], [200000, 0.5]];
+    var i, rr;
+    for (i = 0; i < 4; i++) {
+      rr = 8 + i;
+      var ex = kinds[i][0], rt = kinds[i][1];
+      var E = wsum <= 0 ? 0.0 : Math.min(wsum, ex) + Math.max(0.0, wsum - ex) * rt;
+      var F = Math.max(0.0, wsum + other - exp - E);
+      var G = F + asset_conv;
+      var H = hh < 1 ? 0 : (G <= std_live ? std_live - G : 0);
+      O['06:E' + rr] = E;
+      O['06:F' + rr] = F;
+      O['06:G' + rr] = G;
+      O['06:H' + rr] = H;
+    }
+    for (i = 1; i <= 7; i++) {
+      rr = 14 + i;
+      var c = MED27[i];
+      O['06:C' + rr] = c;
+      O['06:D' + rr] = rnd(c * 0.32);
+      O['06:E' + rr] = rnd(c * 0.4);
+      O['06:F' + rr] = rnd(c * 0.48);
+      O['06:G' + rr] = rnd(c * 0.5);
+      O['06:H' + rr] = rnd(c * 0.75);
+    }
+    for (i = 0; i < 4; i++) {
+      rr = 25 + i;
+      var g = RENT_GRADES[i];
+      var gc = rent_cap_for(g, hh);
+      var gd = actual_rent;
+      var ge = Math.min(gc, gd);
+      var gf = self_pay;
+      var gp;
+      if (hh < 1) gp = 0;
+      else if (contract_ok !== '예') gp = 0;
+      else if (gd <= 0) gp = 0;
+      else if (gd > gc * 5) gp = 10000;
+      else if (ge - gf < 10000) gp = 10000;
+      else gp = ceil10(ge - gf);
+      O['06:C' + rr] = gc;
+      O['06:D' + rr] = gd;
+      O['06:E' + rr] = ge;
+      O['06:F' + rr] = gf;
+      O['06:G' + rr] = gp;
+    }
+    var ref_car = car_val > 0 ? car_val : 15000000;
+    var car_rates = [1, 0.0417, 0];
+    for (i = 0; i < 3; i++) {
+      rr = 32 + i;
+      var crt = car_rates[i];
+      var cc = ref_car;
+      var ce = crt !== 1 ? rnd(cc * crt) : rnd(cc * 1);
+      var cf = income_eval + (asset_conv - conv_car) + ce;
+      var cg = hh < 1 ? 0 : (cf <= std_live ? std_live - cf : 0);
+      O['06:C' + rr] = cc;
+      O['06:D' + rr] = crt;
+      O['06:E' + rr] = ce;
+      O['06:F' + rr] = cf;
+      O['06:G' + rr] = cg;
+    }
+    var m4 = MED27[4];
+    var yr = [
+      [6494738, m4],
+      [2078316, rnd(m4 * 0.32)],
+      [2597895, rnd(m4 * 0.4)],
+      [3117474, rnd(m4 * 0.48)],
+      [3247369, rnd(m4 * 0.5)],
+      [4871054, rnd(m4 * 0.75)],
+      [1994600, EM_LIVE27[4]],
+      [860000, 945000]
+    ];
+    for (i = 0; i < 8; i++) {
+      rr = 38 + i;
+      var c26 = yr[i][0], d27 = yr[i][1];
+      O['06:C' + rr] = c26;
+      O['06:D' + rr] = d27;
+      O['06:E' + rr] = d27 - c26;
+      O['06:F' + rr] = c26 === 0 ? 0 : (d27 - c26) / c26;
+    }
+
+    // ════════════════════════════════════════════════════════════════════
+    // 07 대시보드 KPI
+    // ════════════════════════════════════════════════════════════════════
+    O['07:B7'] = recognized;
+    O['07:E7'] = live_amt;
+    O['07:H7'] = rent_pay;
+    O['07:K7'] = edu_total;
+    O['07:B11'] = em_total_judge;
+    O['07:E11'] = em_live * 3;
+    O['07:H11'] = ch_class;
+    O['07:K11'] = m_judge;
+
+    return O;
+  }
+
+  root.WelfareBasicEngine = {
+    compute: compute,
+    constants: {
+      MED27: MED27, BASE_ASSET: BASE_ASSET, RES_CAP: RES_CAP, RENT_CAP27: RENT_CAP27,
+      EM_PROP_LIMIT: EM_PROP_LIMIT, EM_HOUSE_DED: EM_HOUSE_DED, EM_LIVE27: EM_LIVE27,
+      EM_FIN27: EM_FIN27, EM_RENT: EM_RENT, EM_FACILITY: EM_FACILITY, EM_EDU: EM_EDU,
+      EDU27: EDU27, EDU26: EDU26
+    }
+  };
+})(typeof window !== 'undefined' ? window : this);
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   2027 기초생활보장 · 긴급복지 · 차상위 계산기 UI — 입력 처리 · 렌더 · 초기화 · 복사 · KIT_CONFIG
+   ═══════════════════════════════════════════════════════════════════════════ */
+var KIT_CONFIG = {
+  url: '',
+  price: '',
+  priceShort: ''
+};
+
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+  function fmtNum(n) { return Number(n).toLocaleString('ko-KR'); }
+  function rtrim(s) { return s.replace(/\.?0+$/, ''); }
+
+  var FMT = {
+    money: function (v) {
+      if (v === '' || v === null || v === undefined) return '—';
+      var n = Number(v); if (!isFinite(n)) return '—';
+      return fmtNum(Math.round(n)) + '원';
+    },
+    money1: function (v) {
+      if (v === '' || v === null || v === undefined) return '—';
+      var n = Number(v); if (!isFinite(n)) return '—';
+      var r = Math.round(n * 10) / 10;
+      try {
+        return new Intl.NumberFormat('ko-KR', { maximumFractionDigits: 1 }).format(r) + '원';
+      } catch (e) {
+        return (r % 1 === 0 ? fmtNum(r) : r.toFixed(1)) + '원';
+      }
+    },
+    num: function (v) {
+      if (v === '' || v === null || v === undefined) return '—';
+      var n = Number(v); if (!isFinite(n)) return '—';
+      return (Math.round(n * 100) / 100).toString();
+    },
+    rate: function (v) {
+      var n = Number(v); if (!isFinite(n)) return '—';
+      return rtrim((n * 100).toFixed(4)) + '%';
+    },
+    pct2: function (v) {
+      var n = Number(v); if (!isFinite(n)) return '—';
+      return rtrim((n * 100).toFixed(2)) + '%';
+    },
+    text: function (v) { return (v === null || v === undefined) ? '—' : String(v); }
+  };
+
+  var MONEY_IDS = ['earned_work', 'earned_biz', 'other_income', 'private_income', 'household_expense',
+    'residential_value', 'general_value', 'financial_value', 'long_savings', 'debt', 'car_value',
+    'emg_extra_asset', 'emergency_income', 'rent_monthly', 'rent_deposit', 'dep_chahu_income',
+    'dep_livelihood_income', 'dep_livelihood_property', 'dep_medical_income', 'dep_medical_property'];
+  var NUM_IDS = ['hh_size', 'edu_elem', 'edu_mid', 'edu_high', 'dep_chahu_size', 'chahu_count', 'dep_medical_size'];
+  var SEL_IDS = ['region_asset', 'rent_grade', 'emergency_region', 'age_group', 'residential_kind', 'car_type',
+    'rent_contract_ok', 'edu_period', 'dep_has', 'dep_vulnerable', 'emergency_housing', 'emergency_reason'];
+
+  // 키트 샘플 (서울 4인 가구) — '예시 값 불러오기' 버튼의 기본값
+  var SAMPLE = {
+    hh_size: 4, region_asset: '서울', rent_grade: '1급지', emergency_region: '대도시',
+    earned_work: 1800000, earned_biz: 0, other_income: 0, private_income: 0, household_expense: 0,
+    age_group: '해당 없음 (기본 30%)',
+    residential_kind: '임차(전세·월세 보증금)', residential_value: 120000000,
+    general_value: 0, financial_value: 8000000, long_savings: 0, debt: 0,
+    car_value: 10000000, car_type: '2,000cc 미만·노후차 (4.17%)',
+    emg_extra_asset: 0, emergency_income: '',
+    rent_monthly: 450000, rent_deposit: 20000000, rent_contract_ok: '예',
+    edu_elem: 0, edu_mid: 0, edu_high: 1, edu_period: '2027-03-01 이후 (2027학년도)',
+    dep_has: '예', dep_chahu_size: 2, chahu_count: 1, dep_chahu_income: 2500000,
+    dep_livelihood_income: 40000000, dep_livelihood_property: 300000000,
+    dep_medical_size: 2, dep_medical_income: 3000000, dep_medical_property: 500000,
+    dep_vulnerable: '아니오', emergency_housing: '아니오', emergency_reason: '중한 질병 또는 부상'
+  };
+
+  function digitsOf(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+
+  function sanitizeNumInput(el) {
+    var raw = String(el.value == null ? '' : el.value);
+    var cleaned = raw.replace(/[^0-9]/g, '');
+    if (cleaned !== raw) el.value = cleaned;
+  }
+
+  function formatMoneyInput(el) {
+    var raw = digitsOf(el.value);
+    if (raw === '') { el.value = ''; return; }
+    raw = raw.replace(/^0+(?=\d)/, '');
+    el.value = Number(raw).toLocaleString('ko-KR');
+  }
+
+  function readMoney(id) {
+    var el = $(id); if (!el) return 0;
+    var d = digitsOf(el.value);
+    return d === '' ? 0 : Number(d);
+  }
+  function readNum(id) {
+    var el = $(id); if (!el) return 0;
+    var s = String(el.value).replace(/,/g, '').trim();
+    if (s === '') return 0;
+    var n = Number(s.replace(/[^0-9.]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  function selVal(id) { var el = $(id); return el ? el.value : ''; }
+
+  function buildP() {
+    var P = {};
+    SEL_IDS.forEach(function (id) { P[id] = selVal(id); });
+    MONEY_IDS.forEach(function (id) { P[id] = readMoney(id); });
+    NUM_IDS.forEach(function (id) { P[id] = readNum(id); });
+    P.edu_elem = Math.round(Number(P.edu_elem) || 0);
+    P.edu_mid = Math.round(Number(P.edu_mid) || 0);
+    P.edu_high = Math.round(Number(P.edu_high) || 0);
+    P.dep_chahu_size = Math.round(Number(P.dep_chahu_size) || 0);
+    P.chahu_count = Math.round(Number(P.chahu_count) || 0);
+    P.dep_medical_size = Math.round(Number(P.dep_medical_size) || 0);
+    return P;
+  }
+
+  // ── data-k 요소 채우기 ───────────────────────────────────────────────────
+  var bindCache = null;
+  function binds() {
+    if (bindCache) return bindCache;
+    bindCache = Array.prototype.slice.call(document.querySelectorAll('[data-k]'));
+    return bindCache;
+  }
+
+  function setBound(O) {
+    binds().forEach(function (el) {
+      var k = el.getAttribute('data-k');
+      var f = el.getAttribute('data-fmt') || 'text';
+      var v = O[k];
+      if (v === undefined) v = '';
+      el.setAttribute('data-raw', String(v));
+      el.textContent = (FMT[f] || FMT.text)(v);
+    });
+  }
+
+  function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
+  function money(v) { return FMT.money(v); }
+
+  function render(O, P) {
+    setBound(O);
+
+    var hh = Number(P.hh_size) || 0;
+    if (hh < 1) {
+      setText('incVerdict', '가구원 수(①)를 입력하면 기준 중위소득과 소득인정액을 계산합니다.');
+      setText('benVerdict', '가구원 수를 입력하면 4대 급여 선정 판정이 표시됩니다.');
+      setText('rentVerdict', '가구원 수와 월세·보증금을 입력하면 임차급여를 계산합니다.');
+      setText('eduVerdict', '가구원 수를 입력하면 교육급여 판정과 교육활동지원비가 표시됩니다.');
+      setText('emgVerdict', '가구원 수를 입력하면 긴급복지 3중 기준을 판정합니다.');
+      setText('chwVerdict', '가구원 수를 입력하면 차상위계층과 부양의무자를 판정합니다.');
+    } else {
+      setText('incVerdict', '소득인정액 ' + money(O['02:D64']) + ' = 소득평가액 ' + money(O['02:D33']) +
+        ' + 재산의 소득환산액 ' + money(O['02:D63']) + ' · 기준 중위소득 100% ' + money(O['02:D13']));
+      setText('benVerdict', '생계 ' + O['03:D13'] + ' · 의료 ' + O['03:D16'] + ' · 주거 ' + O['03:D18'] +
+        ' · 교육 ' + O['03:D20'] + ' → 생계급여 ' + money(O['03:D14']));
+      setText('rentVerdict', '기준임대료 ' + money(O['03:D30']) + ' · 실제임차료 ' + money(O['03:D34']) +
+        ' → 임차급여 ' + money(O['03:D40']) + ' (' + O['03:D39'] + ')');
+      setText('eduVerdict', '교육급여 ' + O['03:D20'] + ' · 교육활동지원비 ' + money(O['03:D51']));
+      setText('emgVerdict', O['04:D25'] + ' — 소득 ' + O['04:D15'] + ' · 재산 ' + O['04:D20'] +
+        ' · 금융재산 ' + O['04:D24']);
+      setText('chwVerdict', O['05:D16'] + ' · 의료급여 부양능력 ' + O['05:D49']);
+    }
+
+    setText('rcptDate', '가구 ' + (hh >= 1 ? hh + '인' : '—') + ' · ' + (P.region_asset || '서울') + ' · ' + (P.rent_grade || '1급지'));
+    setText('rcptNote', '소득평가액 ' + money(O['02:D33']) + ' + 재산 환산 ' + money(O['02:D63']) +
+      ' · 생계급여 판정 ' + O['03:D13'] + ' · 긴급복지 ' + O['04:D25'] + ' · 차상위 ' + O['05:D16']);
+
+    var rc = $('receipt');
+    if (rc) {
+      if (Number(O['07:B7']) === 0) rc.classList.add('zero');
+      else rc.classList.remove('zero');
+    }
+  }
+
+  // ── CTA: KIT_CONFIG.url 한 곳으로 키트 링크 교체 ───────────────────────────
+  function applyKitConfig() {
+    var url = String(KIT_CONFIG.url || '').trim();
+    var nodes = document.querySelectorAll('[data-kit-cta]');
+    Array.prototype.forEach.call(nodes, function (a) {
+      var label = a.querySelector('[data-kit-cta-label]');
+      var isBtn = a.tagName === 'BUTTON' || a.getAttribute('role') === 'button';
+      if (url) {
+        a.setAttribute('href', url);
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener');
+        a.classList.remove('is-pending');
+        if (isBtn) a.textContent = KIT_CONFIG.price + ' · 기초생활·긴급복지 엑셀 키트 받기';
+        else if (label) label.textContent = '키트 받기 →' + (KIT_CONFIG.priceShort ? ' ' + KIT_CONFIG.priceShort : '');
+      } else {
+        var back = a.getAttribute('data-kit-pending-href') || '#kit-preview';
+        a.setAttribute('href', back);
+        a.removeAttribute('target');
+        a.removeAttribute('rel');
+        a.classList.add('is-pending');
+        if (isBtn) a.textContent = '준비 중';
+        else if (label) label.textContent = '준비 중 · 구성 보기 →';
+      }
+    });
+  }
+
+  var last = null;
+
+  function recalc() {
+    var P = buildP();
+    var O = window.WelfareBasicEngine.compute(P);
+    render(O, P);
+    last = { P: P, O: O };
+    return O;
+  }
+
+  // ── 초기화 · 예시 · 복사 ─────────────────────────────────────────────────
+  function setMoneyEl(id, v) {
+    var el = $(id); if (!el) return;
+    if (v === '' || v === null || v === undefined) { el.value = ''; return; }
+    el.value = Number(v).toLocaleString('ko-KR');
+  }
+  function setNumEl(id, v) {
+    var el = $(id); if (!el) return;
+    el.value = (v === '' || v === null || v === undefined) ? '' : String(v);
+  }
+  function setSelEl(id, v) {
+    var el = $(id); if (!el) return;
+    el.value = v;
+    if (el.selectedIndex < 0) el.selectedIndex = 0;
+  }
+
+  function loadValues(vals) {
+    MONEY_IDS.forEach(function (id) { setMoneyEl(id, vals[id]); });
+    NUM_IDS.forEach(function (id) { setNumEl(id, vals[id]); });
+    SEL_IDS.forEach(function (id) { setSelEl(id, vals[id]); });
+    recalc();
+  }
+
+  function loadSample() {
+    loadValues(SAMPLE);
+    setCopyNote('예시 값(서울 4인 가구)을 불러왔습니다.', false);
+  }
+
+  function resetAll() {
+    MONEY_IDS.forEach(function (id) { setMoneyEl(id, ''); });
+    NUM_IDS.forEach(function (id) { setNumEl(id, ''); });
+    SEL_IDS.forEach(function (id) {
+      var el = $(id); if (el) el.selectedIndex = 0;
+    });
+    recalc();
+    setCopyNote('모든 입력을 비웠습니다 — 숫자를 새로 입력하세요.', false);
+  }
+
+  var copyTimer = null;
+  var defaultNote = '입력할 때마다 자동으로 계산됩니다. 버튼을 누르면 결과 요약으로 이동합니다.';
+  function setCopyNote(t, keep) {
+    var el = $('copyNote'); if (!el) return;
+    el.textContent = t;
+    if (copyTimer) { clearTimeout(copyTimer); copyTimer = null; }
+    if (!keep) copyTimer = setTimeout(function () { var e = $('copyNote'); if (e) e.textContent = defaultNote; }, 5000);
+  }
+
+  function summaryText() {
+    var L = last; if (!L) { recalc(); L = last; }
+    var O = L.O, P = L.P;
+    var hh = Number(P.hh_size) || 0;
+    var lines = [];
+    lines.push('[2027 기초생활보장·긴급복지·차상위 계산 결과] (기준 확인일 2026-12-23)');
+    lines.push('가구: ' + (hh >= 1 ? hh + '인' : '—') + ' · ' + (P.region_asset || '서울') + ' · 주거급여 ' + (P.rent_grade || '1급지') + ' · 긴급복지 ' + (P.emergency_region || '대도시'));
+    lines.push('기준 중위소득(2027): ' + money(O['02:D13']));
+    lines.push('소득인정액(월): ' + money(O['02:D64']) + ' (소득평가액 ' + money(O['02:D33']) + ' + 재산의 소득환산액 ' + money(O['02:D63']) + ')');
+    lines.push('생계급여: ' + money(O['03:D14']) + ' (' + O['03:D13'] + ') · 의료급여 ' + O['03:D16'] + ' · 주거급여 ' + O['03:D18'] + ' · 교육급여 ' + O['03:D20']);
+    lines.push('주거급여 임차급여: ' + money(O['03:D40']) + ' (기준임대료 ' + money(O['03:D30']) + ' · 실제임차료 ' + money(O['03:D34']) + ')');
+    lines.push('교육활동지원비: ' + money(O['03:D51']));
+    lines.push('긴급복지 3중 기준: ' + O['04:D25'] + ' · 생계지원 ' + money(O['04:D29']) + ' (3개월 ' + money(O['04:D30']) + ')');
+    lines.push('차상위계층: ' + O['05:D16'] + ' · 의료급여 부양능력: ' + O['05:D49']);
+    lines.push('※ 확정 고시값 기준 참고용 자가진단 — 실제 수급 자격은 읍·면·동 행정복지센터 조사로 정해집니다.');
+    return lines.join('\n');
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', 'readonly');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    ta.style.top = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copySummary() {
+    var text = summaryText();
+    window.WelfareBasicWeb.lastCopyText = text;
+    var done = function (ok) {
+      setCopyNote(ok ? '결과 요약을 복사했습니다.' : '복사에 실패했습니다 — 화면의 요약을 직접 선택해 복사해 주세요.', true);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+
+  function wire() {
+    MONEY_IDS.forEach(function (id) {
+      var el = $(id); if (!el) return;
+      el.addEventListener('input', function () { formatMoneyInput(el); recalc(); });
+    });
+    NUM_IDS.forEach(function (id) {
+      var el = $(id); if (!el) return;
+      var clean = function () { sanitizeNumInput(el); recalc(); };
+      el.addEventListener('input', clean);
+      el.addEventListener('change', clean);
+    });
+    SEL_IDS.forEach(function (id) {
+      var el = $(id); if (!el) return;
+      el.addEventListener('change', function () { recalc(); });
+    });
+    var calcBtn = $('calcBtn');
+    if (calcBtn) calcBtn.addEventListener('click', function () {
+      recalc();
+      var r = $('receipt'); if (r && r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    var sampleBtn = $('sampleBtn');
+    if (sampleBtn) sampleBtn.addEventListener('click', loadSample);
+    var resetBtn = $('resetBtn');
+    if (resetBtn) resetBtn.addEventListener('click', resetAll);
+    var copyBtn = $('copyBtn');
+    if (copyBtn) copyBtn.addEventListener('click', copySummary);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { wire(); applyKitConfig(); recalc(); });
+  } else {
+    wire(); applyKitConfig(); recalc();
+  }
+
+  window.KIT_CONFIG = KIT_CONFIG;
+  window.WelfareBasicWeb = {
+    recalc: recalc, readInputs: buildP, last: function () { return last; },
+    applyKitConfig: applyKitConfig, loadSample: loadSample, resetAll: resetAll,
+    copySummary: copySummary, summaryText: summaryText, FMT: FMT, SAMPLE: SAMPLE
+  };
+})();
+</script>
+</body>
+</html>
