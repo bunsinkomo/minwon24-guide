@@ -617,7 +617,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
             <label class="label" for="spouse_split">분할기한 내 상속재산 분할·신고 완료 <span class="opt">신고기한 속한 달 + 9개월 말일</span></label>
             <div class="selbox"><select id="spouse_split">
               <option value="예" selected>예</option>
-              <option value="아니오">아니오 (5억원 하한만 공제)</option>
+              <option value="아니오">아니오 (미이행 → 5억원 하한)</option>
             </select></div>
           </div>
         </div>
@@ -884,7 +884,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     <!-- ⑦ 유류분 특별수익 -->
     <div class="card" id="cardWl">
       <h2 class="card-t"><span class="dot"></span><span class="step">⑦</span>유류분 특별수익 — 배우자 · 자녀 · 부모 <span class="opt">민법 §1113~§1118</span></h2>
-      <p class="row-note">유류분은 <b>배우자 · 직계비속이 법정상속분의 1/2</b>, <b>직계존속이 1/3</b>이고 <b>형제자매는 없습니다</b>(2024-04-25부터). 유류분액 = 유류분 기초재산(상속개시시 재산 + 상속개시 전 1년 내 증여·해의 증여 + <b>공동상속인 증여 — 기간 불문</b> − 채무 전액) × 비율. 부족액 = 유류분액 − (증여 + 유증 + 순상속분). 가족 구성에 맞는 사람만 입력하세요(나머지는 0) — 대습이면 대습 자녀 가지를 자녀 1~3 중 하나에 넣습니다.</p>
+      <p class="row-note">유류분은 <b>배우자 · 직계비속이 법정상속분의 1/2</b>, <b>직계존속이 1/3</b>이고 <b>형제자매는 없습니다</b>(2024-04-25부터). 유류분액 = 유류분 기초재산(상속개시시 재산 + 상속개시 전 1년 내 증여·해의 증여 + <b>공동상속인 증여 — 기간 불문</b> − 채무 전액) × 비율. 부족액 = 유류분액 − (증여 + 유증 + 순상속분). 가족 구성에 맞는 사람만 입력하세요(나머지는 0) — 대습이면 <b>대습 손자</b> 칸에 입력하고, 대습 자녀 가지 수는 입력 ②에 넣습니다(대습 손자 비율 = 대습 자녀 가지 수 × 자녀 1가지 몫).</p>
 
       <div class="wl-grid">
         <div class="uchk">
@@ -912,16 +912,22 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           <div class="field"><label class="label" for="wl4_net">순상속분</label><div class="inputbox"><input id="wl4_net" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div></div>
         </div>
         <div class="uchk">
-          <div class="uchk-h"><b>부모 1</b></div>
+          <div class="uchk-h"><b>대습 손자</b></div>
           <div class="field"><label class="label" for="wl5_gift">증여</label><div class="inputbox"><input id="wl5_gift" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div></div>
           <div class="field"><label class="label" for="wl5_will">유증</label><div class="inputbox"><input id="wl5_will" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div></div>
           <div class="field"><label class="label" for="wl5_net">순상속분</label><div class="inputbox"><input id="wl5_net" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div></div>
         </div>
         <div class="uchk">
-          <div class="uchk-h"><b>부모 2</b></div>
+          <div class="uchk-h"><b>부모 1</b></div>
           <div class="field"><label class="label" for="wl6_gift">증여</label><div class="inputbox"><input id="wl6_gift" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div></div>
           <div class="field"><label class="label" for="wl6_will">유증</label><div class="inputbox"><input id="wl6_will" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div></div>
           <div class="field"><label class="label" for="wl6_net">순상속분</label><div class="inputbox"><input id="wl6_net" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div></div>
+        </div>
+        <div class="uchk">
+          <div class="uchk-h"><b>부모 2</b></div>
+          <div class="field"><label class="label" for="wl7_gift">증여</label><div class="inputbox"><input id="wl7_gift" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div></div>
+          <div class="field"><label class="label" for="wl7_will">유증</label><div class="inputbox"><input id="wl7_will" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div></div>
+          <div class="field"><label class="label" for="wl7_net">순상속분</label><div class="inputbox"><input id="wl7_net" type="text" inputmode="numeric" value="0" autocomplete="off"><span class="unit">원</span></div></div>
         </div>
       </div>
     </div>
@@ -942,7 +948,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           </div>
         </div>
       </div>
-      <p class="calc-note">날짜는 화면에서만 계산됩니다. 상속세 신고기한은 상속개시일이 속한 달 말일부터 6개월(외국 주소 9개월), 증여세는 증여일이 속한 달 말일부터 3개월, 배우자 상속재산 분할기한은 신고기한 다음날부터 9개월입니다.</p>
+      <p class="calc-note">날짜는 화면에서만 계산됩니다. 상속세 신고기한은 상속개시일이 속한 달 말일부터 6개월(외국 주소 9개월), 증여세는 증여일이 속한 달 말일부터 3개월, 배우자 상속재산 분할기한은 신고기한이 속한 달부터 9개월 되는 달의 말일입니다.</p>
       <button type="button" class="btn-calc" id="calcBtn">결과 보기 — 상속세 · 공제 · 유류분 다시 계산</button>
       <p class="calc-note">입력할 때마다 자동으로 계산됩니다. 버튼을 누르면 결과 요약으로 이동합니다.</p>
     </div>
@@ -1059,7 +1065,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         <div class="rowline sub"><span class="k">E — 배우자 사전증여분 증여세 과세표준</span><span class="v" data-k="03:D27" data-fmt="money">—</span></div>
         <div class="rowline sub"><span class="k">배우자 공제 한도 <small>MIN(MAX(0,(A−B+C)×D−E), 30억원)</small></span><span class="v" data-k="03:D28" data-fmt="money">—</span></div>
         <div class="rowline sub"><span class="k">배우자 실제 상속액</span><span class="v" data-k="03:D29" data-fmt="money">—</span></div>
-        <div class="rowline sub"><span class="k">배우자 상속공제 <small>실제 5억 미만·없음 → 5억 · 분할 미이행 → 5억 하한</small></span><span class="v" data-k="03:D30" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">배우자 상속공제 <small>실제 5억 미만·없음 → 5억 · 분할 미이행 → 5억원 하한만 공제</small></span><span class="v" data-k="03:D30" data-fmt="money">—</span></div>
         <div class="rowline sub"><span class="k">금융재산 상속공제 <small>§22 — 2천만 이하 전액 / 초과 max(20%, 2천만) / 2억 한도</small></span><span class="v" data-k="03:D31" data-fmt="money">—</span></div>
         <div class="rowline sub"><span class="k">재해손실공제 <small>§23</small></span><span class="v" data-k="03:D32" data-fmt="money">—</span></div>
         <div class="rowline sub"><span class="k">동거주택 상속공제 <small>§23의2 — 100% · 6억 한도</small></span><span class="v" data-k="03:D33" data-fmt="money">—</span></div>
@@ -1181,26 +1187,27 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       </div>
 
       <h3 class="sub-h">유류분 권리자별 산정 <span class="opt">유류분액 = 기초재산 × 비율 · 부족액 = 유류분액 − (증여 + 유증 + 순상속)</span></h3>
-      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="유류분 권리자별 산정 — 배우자 · 자녀1~3 · 부모1~2 (비율 · 유류분액 · 증여 · 유증 · 순상속 · 특별수익 · 부족액)">
+      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="유류분 권리자별 산정 — 배우자 · 자녀1~3 · 대습 손자 · 부모1~2 (비율 · 유류분액 · 증여 · 유증 · 순상속 · 특별수익 · 부족액)">
         <table>
-          <caption>유류분 권리자별 산정 — 배우자 · 자녀1~3 · 부모1~2 (비율 · 유류분액 · 증여 · 유증 · 순상속 · 특별수익 · 부족액)</caption>
+          <caption>유류분 권리자별 산정 — 배우자 · 자녀1~3 · 대습 손자 · 부모1~2 (비율 · 유류분액 · 증여 · 유증 · 순상속 · 특별수익 · 부족액)</caption>
           <thead><tr><th>권리자</th><th class="num">유류분 비율</th><th class="num">유류분액</th><th class="num">증여</th><th class="num">유증</th><th class="num">순상속</th><th class="num">특별수익 계</th><th class="num">부족액</th></tr></thead>
           <tbody>
             <tr><td data-label="권리자">배우자</td><td class="num" data-label="유류분 비율" data-k="04:C39" data-fmt="pct4">—</td><td class="num" data-label="유류분액" data-k="04:D39" data-fmt="money">—</td><td class="num" data-label="증여" data-k="04:E39" data-fmt="money">—</td><td class="num" data-label="유증" data-k="04:F39" data-fmt="money">—</td><td class="num" data-label="순상속" data-k="04:G39" data-fmt="money">—</td><td class="num" data-label="특별수익 계" data-k="04:H39" data-fmt="money">—</td><td class="num" data-label="부족액" data-k="04:I39" data-fmt="money">—</td></tr>
             <tr><td data-label="권리자">자녀 1</td><td class="num" data-label="유류분 비율" data-k="04:C40" data-fmt="pct4">—</td><td class="num" data-label="유류분액" data-k="04:D40" data-fmt="money">—</td><td class="num" data-label="증여" data-k="04:E40" data-fmt="money">—</td><td class="num" data-label="유증" data-k="04:F40" data-fmt="money">—</td><td class="num" data-label="순상속" data-k="04:G40" data-fmt="money">—</td><td class="num" data-label="특별수익 계" data-k="04:H40" data-fmt="money">—</td><td class="num" data-label="부족액" data-k="04:I40" data-fmt="money">—</td></tr>
             <tr><td data-label="권리자">자녀 2</td><td class="num" data-label="유류분 비율" data-k="04:C41" data-fmt="pct4">—</td><td class="num" data-label="유류분액" data-k="04:D41" data-fmt="money">—</td><td class="num" data-label="증여" data-k="04:E41" data-fmt="money">—</td><td class="num" data-label="유증" data-k="04:F41" data-fmt="money">—</td><td class="num" data-label="순상속" data-k="04:G41" data-fmt="money">—</td><td class="num" data-label="특별수익 계" data-k="04:H41" data-fmt="money">—</td><td class="num" data-label="부족액" data-k="04:I41" data-fmt="money">—</td></tr>
             <tr><td data-label="권리자">자녀 3</td><td class="num" data-label="유류분 비율" data-k="04:C42" data-fmt="pct4">—</td><td class="num" data-label="유류분액" data-k="04:D42" data-fmt="money">—</td><td class="num" data-label="증여" data-k="04:E42" data-fmt="money">—</td><td class="num" data-label="유증" data-k="04:F42" data-fmt="money">—</td><td class="num" data-label="순상속" data-k="04:G42" data-fmt="money">—</td><td class="num" data-label="특별수익 계" data-k="04:H42" data-fmt="money">—</td><td class="num" data-label="부족액" data-k="04:I42" data-fmt="money">—</td></tr>
-            <tr><td data-label="권리자">부모 1</td><td class="num" data-label="유류분 비율" data-k="04:C43" data-fmt="pct4">—</td><td class="num" data-label="유류분액" data-k="04:D43" data-fmt="money">—</td><td class="num" data-label="증여" data-k="04:E43" data-fmt="money">—</td><td class="num" data-label="유증" data-k="04:F43" data-fmt="money">—</td><td class="num" data-label="순상속" data-k="04:G43" data-fmt="money">—</td><td class="num" data-label="특별수익 계" data-k="04:H43" data-fmt="money">—</td><td class="num" data-label="부족액" data-k="04:I43" data-fmt="money">—</td></tr>
-            <tr><td data-label="권리자">부모 2</td><td class="num" data-label="유류분 비율" data-k="04:C44" data-fmt="pct4">—</td><td class="num" data-label="유류분액" data-k="04:D44" data-fmt="money">—</td><td class="num" data-label="증여" data-k="04:E44" data-fmt="money">—</td><td class="num" data-label="유증" data-k="04:F44" data-fmt="money">—</td><td class="num" data-label="순상속" data-k="04:G44" data-fmt="money">—</td><td class="num" data-label="특별수익 계" data-k="04:H44" data-fmt="money">—</td><td class="num" data-label="부족액" data-k="04:I44" data-fmt="money">—</td></tr>
-            <tr><td data-label="권리자"><b>합계</b></td><td class="num" data-label="유류분 비율" data-k="04:C45" data-fmt="pct4">—</td><td class="num" data-label="유류분액" data-k="04:D45" data-fmt="money">—</td><td class="num" data-label="증여" data-k="04:E45" data-fmt="money">—</td><td class="num" data-label="유증" data-k="04:F45" data-fmt="money">—</td><td class="num" data-label="순상속" data-k="04:G45" data-fmt="money">—</td><td class="num" data-label="특별수익 계" data-k="04:H45" data-fmt="money">—</td><td class="num" data-label="부족액" data-k="04:I45" data-fmt="money">—</td></tr>
+            <tr><td data-label="권리자">대습 손자</td><td class="num" data-label="유류분 비율" data-k="04:C43" data-fmt="pct4">—</td><td class="num" data-label="유류분액" data-k="04:D43" data-fmt="money">—</td><td class="num" data-label="증여" data-k="04:E43" data-fmt="money">—</td><td class="num" data-label="유증" data-k="04:F43" data-fmt="money">—</td><td class="num" data-label="순상속" data-k="04:G43" data-fmt="money">—</td><td class="num" data-label="특별수익 계" data-k="04:H43" data-fmt="money">—</td><td class="num" data-label="부족액" data-k="04:I43" data-fmt="money">—</td></tr>
+            <tr><td data-label="권리자">부모 1</td><td class="num" data-label="유류분 비율" data-k="04:C44" data-fmt="pct4">—</td><td class="num" data-label="유류분액" data-k="04:D44" data-fmt="money">—</td><td class="num" data-label="증여" data-k="04:E44" data-fmt="money">—</td><td class="num" data-label="유증" data-k="04:F44" data-fmt="money">—</td><td class="num" data-label="순상속" data-k="04:G44" data-fmt="money">—</td><td class="num" data-label="특별수익 계" data-k="04:H44" data-fmt="money">—</td><td class="num" data-label="부족액" data-k="04:I44" data-fmt="money">—</td></tr>
+            <tr><td data-label="권리자">부모 2</td><td class="num" data-label="유류분 비율" data-k="04:C45" data-fmt="pct4">—</td><td class="num" data-label="유류분액" data-k="04:D45" data-fmt="money">—</td><td class="num" data-label="증여" data-k="04:E45" data-fmt="money">—</td><td class="num" data-label="유증" data-k="04:F45" data-fmt="money">—</td><td class="num" data-label="순상속" data-k="04:G45" data-fmt="money">—</td><td class="num" data-label="특별수익 계" data-k="04:H45" data-fmt="money">—</td><td class="num" data-label="부족액" data-k="04:I45" data-fmt="money">—</td></tr>
+            <tr><td data-label="권리자"><b>합계</b></td><td class="num" data-label="유류분 비율" data-k="04:C46" data-fmt="pct4">—</td><td class="num" data-label="유류분액" data-k="04:D46" data-fmt="money">—</td><td class="num" data-label="증여" data-k="04:E46" data-fmt="money">—</td><td class="num" data-label="유증" data-k="04:F46" data-fmt="money">—</td><td class="num" data-label="순상속" data-k="04:G46" data-fmt="money">—</td><td class="num" data-label="특별수익 계" data-k="04:H46" data-fmt="money">—</td><td class="num" data-label="부족액" data-k="04:I46" data-fmt="money">—</td></tr>
           </tbody>
         </table>
       </div>
       <div class="rows">
-        <div class="rowline sub"><span class="k">유류분 부족액 합계</span><span class="v" data-k="04:D49" data-fmt="money">—</span></div>
-        <div class="rowline sub"><span class="k">유증 합계</span><span class="v" data-k="04:D50" data-fmt="money">—</span></div>
-        <div class="rowline sub"><span class="k">유증부터 반환 <small>§1116 — 유증을 반환받은 후가 아니면 증여 청구 불가</small></span><span class="v" data-k="04:D51" data-fmt="money">—</span></div>
-        <div class="rowline hi"><span class="k">유증 후에도 부족한 금액 (증여로 반환)</span><span class="v" data-k="04:D52" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">유류분 부족액 합계</span><span class="v" data-k="04:D50" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">유증 합계</span><span class="v" data-k="04:D51" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">유증부터 반환 <small>§1116 — 유증을 반환받은 후가 아니면 증여 청구 불가</small></span><span class="v" data-k="04:D52" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">유증 후에도 부족한 금액 (증여로 반환)</span><span class="v" data-k="04:D53" data-fmt="money">—</span></div>
       </div>
       <p class="row-note">유류분은 상속세 사전증여 합산(10년/5년)과 기준이 전혀 다릅니다 — <b>상속개시 전 1년 내 증여</b>(당사자 쌍방이 손해를 알았으면 1년 전이라도)와 상속개시시 재산에서 채무를 뺀 기초재산으로 계산합니다(민법 §1114). 다만 <b>공동상속인(배우자·자녀·기타 상속인)에 대한 증여는 기간을 불문하고</b> 유류분 산정의 기초재산에 산입합니다(대법원 95다17885) — 상속인이 아닌 자에 대한 증여만 1년·해의 증여 기준을 적용합니다. 형제자매 유류분은 2024-04-25 헌법재판소 위헌 결정 이후 없습니다(비율 0).</p>
     </div>
@@ -2005,10 +2012,10 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
 </script>
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
-   2027 상속세 · 유류분 · 사전증여 계산 엔진 (법령 정정 v1.0.1 반영)
+   2027 상속세 · 유류분 · 사전증여 계산 엔진 (법령 정정 v1.0.2 — 키트 v1.0.1 동기화)
    — 엑셀 키트의 독립 계산 모델을 그대로 옮긴 1:1 이식.
-   입력 P (키트 입력 키 + 사전증여 6건 + 유류분 특별수익) → 출력 O {"시트:셀": 값}
-   (02·03·04·05·06·07 시트 329키).
+   입력 P (키트 입력 키 + 사전증여 6건 + 유류분 특별수익 7인) → 출력 O {"시트:셀": 값}
+   (02·03·04·05·06·07 시트 336키).
    ═══════════════════════════════════════════════════════════════════════════ */
 (function (root) {
   'use strict';
@@ -2116,12 +2123,13 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       // P1-1 (대법원 95다17885): 공동상속인(배우자·자녀(상속인)·기타 상속인)에 대한 증여는
       // 기간을 불문하고 유류분 산정의 기초재산에 산입한다. 상속인이 아닌 자만 1년 내·해의 증여.
       var sharedHeir = (who === '배우자' || who === '자녀(상속인)' || who === '기타 상속인');
-      if (gd !== null && (sharedHeir || bad === '예' || (inhDay !== null && gd >= xdate(iy - 1, im, id)))) wla = val;
+      var wlIn = gd !== null && (sharedHeir || bad === '예' || (inhDay !== null && gd >= xdate(iy - 1, im, id)));
+      if (wlIn) wla = val;
       O['02:H' + (25 + gi)] = inc ? '포함' : (gd !== null ? '제외' : '');
       O['02:I' + (25 + gi)] = gain;
       O['02:J' + (25 + gi)] = tb;
       O['02:K' + (25 + gi)] = gx;
-      O['02:L' + (25 + gi)] = gd !== null ? (wla > 0 ? '산입' : '제외') : '';
+      O['02:L' + (25 + gi)] = gd !== null ? (wlIn ? '산입' : '제외') : '';
       gift_in += gain;
       gift_tb += tb;
       gift_tax += gx;
@@ -2163,7 +2171,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var spouse = txt(P.spouse) === '예';
     var ch = num(P.children);
     // P1-5: 자녀공제는 생존 자녀 수(ch), 법정상속분 D·유류분 비율은 대습 자녀 가지를 더한 가지 수(chL)
-    var chL = ch + num(P.daeseup_children);
+    var ds = num(P.daeseup_children);
+    var chL = ch + ds;
     var pa = num(P.parents);
     var filed = txt(P.filed);
     var basic = 200000000.0;
@@ -2222,6 +2231,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
 
     var fq = txt(P.farm_qual) === '예';
     var fval = num(P.farm_value);
+    // P1-신규: 영농상속공제 한도 = 30억원 (§18의3①)
     var fded = fq ? Math.min(fval, 3000000000.0) : 0.0;
     // P1-4: §18의4(가업·영농 동시 적용 배제)는 2023-01-01부터 현행 시행 — 연도 가드 없음
     var both = (bded > 0 && fded > 0) ? 1 : 0;
@@ -2432,16 +2442,20 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     } else r_sp = 0.0;
     var ratios = [r_sp];
     for (var q1 = 1; q1 < 4; q1++) {
-      if (chL >= q1) ratios.push((spouse ? 1 / (1.5 + chL) : 1 / chL) * 0.5);
+      // 40~42행 = 생존 자녀 (자녀공제 대상)
+      if (ch >= q1) ratios.push((spouse ? 1 / (1.5 + chL) : 1 / chL) * 0.5);
       else ratios.push(0.0);
     }
+    // 43행 = 대습 손자 (대습 자녀 가지 수 × 자녀 1가지 몫)
+    ratios.push(ds >= 1 ? ds * (spouse ? 1 / (1.5 + chL) : 1 / chL) * 0.5 : 0.0);
     for (var q2 = 1; q2 < 3; q2++) {
+      // 44~45행 = 부모 1, 2 (자녀 가지가 없을 때만)
       if (chL === 0 && pa >= q2) ratios.push((spouse ? 1 / (1.5 + pa) : 1 / pa) * (1 / 3));
       else ratios.push(0.0);
     }
     var tot_short = 0.0, tot_will = 0.0;
     var W = P.wl || [];
-    for (var wi = 0; wi < 6; wi++) {
+    for (var wi = 0; wi < 7; wi++) {
       var wr = W[wi] || [0, 0, 0];
       var wrow = 39 + wi;
       var rt = ratios[wi];
@@ -2462,16 +2476,16 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     var cols45 = ['C', 'D', 'E', 'F', 'G', 'H', 'I'];
     for (var c45 = 0; c45 < cols45.length; c45++) {
       var s45 = 0.0;
-      for (var z45 = 0; z45 < 6; z45++) s45 += O['04:' + cols45[c45] + (39 + z45)];
-      O['04:' + cols45[c45] + '45'] = s45;
+      for (var z45 = 0; z45 < 7; z45++) s45 += O['04:' + cols45[c45] + (39 + z45)];
+      O['04:' + cols45[c45] + '46'] = s45;
     }
     O['04:D7'] = O['04:D39'];
     O['04:F7'] = tot_short;
     O['04:H7'] = O['04:C39'];
-    O['04:D49'] = tot_short;
-    O['04:D50'] = tot_will;
-    O['04:D51'] = Math.min(tot_short, tot_will);
-    O['04:D52'] = Math.max(0.0, tot_short - tot_will);
+    O['04:D50'] = tot_short;
+    O['04:D51'] = tot_will;
+    O['04:D52'] = Math.min(tot_short, tot_will);
+    O['04:D53'] = Math.max(0.0, tot_short - tot_will);
 
     // ── 06 신고기한 · 납부 ───────────────────────────────────
     var baseDay = toDay(P.due_base);
@@ -2609,6 +2623,7 @@ var KIT_CONFIG = {
   };
 
   var GIFTN = 6;
+  var WLN = 7;
   var MONEY_IDS = ['estate', 'nontax', 'debt', 'bequest_nonheir', 'renounce_chain', 'appraisal',
     'skip_amount', 'spouse_actual', 'fin_assets', 'fin_debt', 'disaster',
     'coh_value', 'coh_debt', 'biz_value', 'farm_value'];
@@ -2623,7 +2638,9 @@ var KIT_CONFIG = {
     MONEY_IDS.push('gift' + gi + '_val', 'gift' + gi + '_ded');
     DATE_IDS.push('gift' + gi + '_date');
     SEL_IDS.push('gift' + gi + '_who', 'gift' + gi + '_spec', 'gift' + gi + '_bad');
-    MONEY_IDS.push('wl' + gi + '_gift', 'wl' + gi + '_will', 'wl' + gi + '_net');
+  }
+  for (wi = 1; wi <= WLN; wi++) {
+    MONEY_IDS.push('wl' + wi + '_gift', 'wl' + wi + '_will', 'wl' + wi + '_net');
   }
 
   function digitsOf(s) { return String(s || '').replace(/[^0-9]/g, ''); }
@@ -2678,6 +2695,8 @@ var KIT_CONFIG = {
     for (gi = 1; gi <= GIFTN; gi++) {
       P.gifts.push([P['gift' + gi + '_date'], P['gift' + gi + '_who'], P['gift' + gi + '_val'],
         P['gift' + gi + '_ded'], P['gift' + gi + '_spec'], P['gift' + gi + '_bad']]);
+    }
+    for (gi = 1; gi <= WLN; gi++) {
       P.wl.push([P['wl' + gi + '_gift'], P['wl' + gi + '_will'], P['wl' + gi + '_net']]);
     }
     return P;
@@ -2751,8 +2770,8 @@ var KIT_CONFIG = {
     } else {
       setText('inhVerdict', '상속재산을 입력하면 상속세를 계산합니다.');
     }
-    setText('wlVerdict', '유류분 기초재산 ' + money(O['04:D34']) + ' · 부족액 합계 ' + money(O['04:D49']) +
-      ' · 유증 반환 ' + money(O['04:D51']) + (Number(O['04:D52']) > 0 ? ' · 증여 반환 ' + money(O['04:D52']) : ''));
+    setText('wlVerdict', '유류분 기초재산 ' + money(O['04:D34']) + ' · 부족액 합계 ' + money(O['04:D50']) +
+      ' · 유증 반환 ' + money(O['04:D52']) + (Number(O['04:D53']) > 0 ? ' · 증여 반환 ' + money(O['04:D53']) : ''));
     if (Number(O['05:D15']) > 0 || Number(O['05:D22']) > 0 || Number(O['05:D38']) > 0) {
       setText('bizVerdict', '가업 ' + money(O['05:D15']) + ' · 영농 ' + money(O['05:D22']) +
         ' · 동거주택 ' + money(O['05:D38']) + ' — 특례 공제 합계 ' + money(O['05:D52']));
