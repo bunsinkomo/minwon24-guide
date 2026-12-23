@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 연금저축 · IRP · ISA 절세 계산기 | 세액공제·만기전환·연금수령 한 번에</title>
+<meta name="description" content="2027년 기준 연금저축·IRP 세액공제(연금저축 600만·합산 900만, 12%/15%·지방 포함 13.2%/16.5%, 청년 퇴직연금 15%), ISA 만기전환 추가 세액공제(10%·최대 300만), ISA 비과세 200/400만·9.9% 분리과세, 연금수령한도와 연금소득세(5.5/4.4/3.3%), 1,500만 원 초과 종합과세 vs 16.5% 비교, 부득이한 인출, 생산적금융 ISA까지 한 화면에서 무료로 계산합니다.">
+<meta name="keywords" content="연금저축 세액공제 계산기, IRP 세액공제, ISA 계산기, ISA 만기 전환 추가 세액공제, 청년 퇴직연금 15%, 연금수령한도, 연금소득세, 1,500만원 종합과세, 16.5% 분리과세, 부득이한 인출, 생산적금융 ISA, ISA 서민형 400만, ISA 비과세 200만, 9.9% 분리과세, 연금저축 600만, IRP 900만, 2027 연금저축">
+<meta name="author" content="bykosh">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bykosh.com/pension-isa-calculator/">
+<meta name="theme-color" content="#4338CA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="2027 연금저축 · IRP · ISA 절세 계산기 | 세액공제·만기전환·연금수령 한 번에">
+<meta property="og:description" content="2027 연금저축·IRP·ISA 절세 — 세액공제·ISA 만기전환·연금수령한도·1,500만원 비교·생산적금융 ISA까지 무료 계산.">
+<meta property="og:url" content="https://bykosh.com/pension-isa-calculator/">
+<meta property="og:image" content="https://bykosh.com/assets/og-bykosh.png">
+<meta property="og:image:alt" content="2027 연금저축 · IRP · ISA 절세 계산기 — bykosh.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 연금저축 · IRP · ISA 절세 계산기 | 세액공제·만기전환·연금수령 한 번에">
+<meta name="twitter:description" content="2027 연금저축·IRP·ISA 절세 — 세액공제·ISA 만기전환·연금수령한도·1,500만원 비교·생산적금융 ISA까지 무료 계산.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234338CA'/%3E%3Ctext x='50' y='68' font-size='44' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%EC%97%B0%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#4338CA; --brand-d:#3730A3; --brand-deep:#312E81; --brand-soft:#EEF0FF;
+  --bg:#F2F4F6; --card:#FFFFFF;
+  --ink:#191F28; --ink2:#333D4B; --gray:#5C6673; --gray2:#59636F; --line:#E5E8EB;
+  --green:#007A4B; --green-soft:#E5F8F0;
+  --red:#C62F3C; --amber:#B45309; --amber-soft:#FFF6E5;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(23,23,23,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:16px; line-height:1.6; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+a.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
+a.skip:focus{left:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gray);padding:6px 2px 0;flex-wrap:wrap}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);text-decoration:none;font-weight:700}
+.crumb a:hover{color:var(--brand-d)}
+
+/* hero */
+.hero{padding:18px 2px 6px}
+.hero .eyebrow{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.01em;margin:0 0 8px}
+.hero h1{margin:0 0 12px;font-size:clamp(25px,7.4vw,32px);line-height:1.3;letter-spacing:-.045em;font-weight:800}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.68}
+.hero p b{color:var(--ink);font-weight:800}
+.hero .hero-note{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--amber-soft);
+  font-size:12.4px;line-height:1.6;color:#6B3F06;letter-spacing:-.01em}
+.hero .hero-note b{color:#5A3304}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border-radius:999px;padding:7px 11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+
+/* calculator */
+.calcwrap{margin-top:18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:12px}
+.card-t{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:15.5px;font-weight:800;letter-spacing:-.03em;flex-wrap:wrap}
+.card-t .dot{width:5px;height:15px;border-radius:3px;background:var(--brand);flex:none}
+.card-t .step{font-size:11.5px;font-weight:800;color:var(--brand-d);background:var(--brand-soft);border-radius:999px;padding:2px 8px;letter-spacing:0}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:6px;flex-wrap:wrap}
+.label .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+.hint{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.55}
+.inputbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 12px;transition:border-color .15s,background .15s}
+.inputbox:focus-within{border-color:var(--brand);background:#fff}
+.inputbox input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:17px;font-weight:700;color:var(--ink);padding:13px 0;text-align:right;letter-spacing:-.02em}
+.inputbox input::-webkit-outer-spin-button,.inputbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inputbox input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.inputbox .unit{font-size:13.5px;font-weight:700;color:var(--gray);margin-left:6px;flex:none}
+.selbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 6px 0 4px;transition:border-color .15s,background .15s}
+.selbox:focus-within{border-color:var(--brand);background:#fff}
+.selbox select{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);padding:14px 22px 14px 9px;letter-spacing:-.02em;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235C6673' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center;background-size:11px 7px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row>div{min-width:0}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.row3>div{min-width:0}
+.seg{display:flex;background:#F2F4F6;border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;min-height:44px;padding:8px 4px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap;letter-spacing:-.02em}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.chips-fill{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{border:0;background:var(--brand-soft);color:var(--brand-d);font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;transition:.15s}
+.chip:hover{background:#E0E3FF}
+.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.checks{display:grid;gap:8px}
+.check{display:flex;align-items:flex-start;gap:10px;background:#F7F8FA;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--ink2);min-height:44px;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1.5px solid #C6CCD4;border-radius:7px;background:#fff;position:relative;cursor:pointer;margin-top:1px}
+.check input:checked{background:var(--brand);border-color:var(--brand)}
+.check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(43deg)}
+.check input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.check b{color:var(--ink);font-weight:800}
+.btn-calc{width:100%;margin-top:4px;border:0;border-radius:16px;background:var(--brand);color:#fff;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;padding:16px;cursor:pointer;transition:.15s;box-shadow:0 6px 16px rgba(67,56,202,.26);min-height:52px}
+.btn-calc:hover{background:var(--brand-d)}
+.btn-calc:active{transform:translateY(1px)}
+.calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
+.modepanel[hidden]{display:none}
+
+/* unit check blocks */
+.uchk{background:#F7F8FA;border-radius:16px;padding:14px;margin-bottom:10px}
+.uchk:last-child{margin-bottom:0}
+.uchk-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.uchk-h b{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.uchk .field{margin-bottom:10px}
+.uchk .hint{margin-top:8px}
+.uchk .row3 input{font-size:15.5px}
+.uchk .row .inputbox input{font-size:15.5px}
+.uchk .inputbox .unit{font-size:12.5px;margin-left:4px}
+.uchk .selbox select{font-size:13.5px}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 9px;white-space:nowrap;letter-spacing:-.01em}
+.badge.ok{background:var(--green-soft);color:var(--green)}
+.badge.warn{background:var(--amber-soft);color:var(--amber)}
+.badge.fail{background:#FDE8EA;color:var(--red)}
+.badge.skip{background:#E9ECEF;color:var(--gray2)}
+
+/* receipt */
+.receipt{background:linear-gradient(160deg,#4F46E5 0%,#4338CA 58%,#3730A3 100%);color:#fff;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(49,46,129,.24);scroll-margin-top:70px}
+.receipt .rbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.receipt .rb{font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.14);color:#fff}
+.receipt .rt{font-size:13px;font-weight:700;color:#D9D6FF;letter-spacing:-.01em;margin:0}
+.receipt .big{font-size:clamp(30px,9vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.12;margin:4px 0 4px;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.receipt .big .won-unit{font-size:19px;font-weight:700;color:#E4E1FF}
+.receipt .rsub{font-size:12.5px;color:#DCD9FF;font-weight:600;line-height:1.55;margin:0}
+.receipt .rsub b{color:#fff;font-weight:800}
+.receipt .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.22)}
+.receipt .rgrid div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.receipt .rgrid .k{font-size:11px;color:#D3CFFF;font-weight:700}
+.receipt .rgrid .v{font-size:14.5px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.receipt .rgrid .v.good{color:#C7F0D8}
+.receipt .rgrid .v.bad{color:#FFD9DC}
+.receipt.zero{background:linear-gradient(160deg,#475569 0%,#334155 60%,#1E293B 100%);box-shadow:0 10px 30px rgba(30,41,59,.2)}
+.warnbox{margin:12px 0 0;background:var(--amber-soft);border:1px solid #F3D9A6;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.65;color:#7A4B06}
+.warnbox b{color:#6B3F00;font-weight:800}
+.warnbox .wi{padding:3px 0}
+.warnbox .wi b{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:5px;color:#fff;background:var(--amber);vertical-align:1px}
+.warnbox .wi.fail b{background:var(--red)}
+.warnbox.ok{background:var(--green-soft);border-color:#BFE8D5;color:#14532D}
+.warnbox.ok b{color:#0B5A34}
+.warnbox.ok .wi b{background:var(--green)}
+#warnOut:empty{display:none}
+
+/* allocation rows */
+.arow{padding:12px 0;border-bottom:1px solid var(--line)}
+.arow:last-of-type{border-bottom:0;padding-bottom:4px}
+.ahead{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.aname{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.aval{font-size:14.5px;font-weight:800;margin-left:auto}
+.apct{font-size:13px;font-weight:800;color:var(--brand-d);width:50px;text-align:right}
+.abar{height:8px;border-radius:99px;background:#EEF1F4;margin:7px 0 6px;overflow:hidden}
+.abar i{display:block;height:100%;border-radius:99px;background:var(--brand);width:0;transition:width .2s}
+.arow[data-key="project"] .abar i{background:#0F766E}
+.arow[data-key="operate"] .abar i{background:#B45309}
+.arow[data-key="capital"] .abar i{background:#2563EB}
+.arow[data-key="other"] .abar i{background:#64748B}
+.anote{margin:0;font-size:12px;color:var(--gray);line-height:1.55;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.arow .astat{margin-left:0}
+
+/* rows */
+.rows{border-top:1px solid var(--line)}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rowline:last-child{border-bottom:0}
+.rowline .k{font-size:13.5px;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.rowline .v{font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.formula{font-size:12px;color:var(--gray);background:#F7F8FA;border-radius:10px;padding:10px 12px;margin-top:12px;line-height:1.65}
+.formula b{color:var(--ink2);font-weight:700}
+.note-sm{font-size:12px;color:var(--gray);margin:10px 0 0;line-height:1.6}
+
+/* sections */
+.sec{margin:30px 0 0}
+.sec h2{font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.sec .sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.sec h3{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:18px 0 8px}
+.info{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.list li{position:relative;padding:12px 14px 12px 40px;background:#F7F8FA;border-radius:14px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.list li::before{content:attr(data-n);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.list li b{color:var(--ink);font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.grid2 .cell{background:#F7F8FA;border-radius:14px;padding:13px 14px}
+.grid2 .cell h4{margin:0 0 4px;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.grid2 .cell p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.tblwrap{margin:0 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+caption{caption-side:top;padding:12px 14px 2px;text-align:left;font-size:12px;color:var(--gray);font-weight:700}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#F7F8FA;font-size:11.5px;font-weight:800;color:var(--gray2);white-space:nowrap}
+tbody tr:last-child{background:transparent}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr.hi td{background:#F5F4FF;font-weight:800}
+tbody a{color:var(--brand-d);text-decoration:none;font-weight:700}
+.note{font-size:12.5px;color:var(--gray);background:#F7F8FA;border-radius:12px;padding:12px 14px;margin:0 0 10px;line-height:1.65}
+.note b{color:var(--ink2)}
+.note a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.faq h2{font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.faq .sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.faq details{background:#fff;border-radius:14px;box-shadow:var(--shadow);margin:0 0 8px;padding:0 16px}
+.faq summary{display:flex;align-items:center;min-height:52px;padding:12px 0;font-size:14.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;list-style:none;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";flex:none;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.faq details[open] summary{border-bottom:1px solid var(--line)}
+.faq .a{padding:12px 0 14px 28px;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.faq .a b{color:var(--ink);font-weight:800}
+.faq .a a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.src{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;font-size:12.5px}
+.src li{padding-left:14px;position:relative;line-height:1.6;color:var(--ink2)}
+.src li::before{content:"·";position:absolute;left:2px;color:var(--brand)}
+.src a{color:var(--brand-d);font-weight:700;text-decoration:none;word-break:break-all}
+
+/* 4열 이상 표는 좁은 화면에서 카드형으로 편다 */
+@media (max-width:600px){
+  .tbl-cards table,.tbl-cards tbody,.tbl-cards tr,.tbl-cards td{display:block;width:100%}
+  .tbl-cards thead{display:none}
+  .tbl-cards caption{display:block;width:100%;padding:12px 14px 4px}
+  .tbl-cards tbody tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+  .tbl-cards tbody tr:last-child{margin-bottom:0}
+  .tbl-cards td,.tbl-cards td.num{border:0;padding:4px 0;text-align:left;white-space:normal;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+  .tbl-cards td:first-child{display:block;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);padding:0 0 7px;margin-bottom:5px;font-size:14px}
+  .tbl-cards td::before{content:attr(data-label);color:var(--gray);font-weight:700;font-size:11.5px;flex:none}
+  .tbl-cards td:first-child::before{content:none}
+  .tbl-cards tbody tr.hi td{background:transparent}
+  .tbl-cards tbody tr.hi{border-color:#C7C9F5;background:#FAF9FF}
+}
+
+/* footer */
+footer{margin-top:34px;padding:20px 2px 0;border-top:1px solid var(--line);font-size:12px;color:var(--gray);line-height:1.75}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+footer .fl a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none;font-weight:700;font-size:12.5px}
+footer .fl a:hover{color:var(--brand-d)}
+footer p{margin:0 0 8px}
+footer a{color:var(--brand-d)}
+@media (max-width:520px){
+  .row3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:400px){
+  .grid2{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .row3{grid-template-columns:1fr}
+  .uchk .row,.uchk .row3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:330px){
+  .uchk .row,.uchk .row3{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* 하단 가이드는 접어 두고 계산기를 먼저 */
+.sec .acc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.sec .acc>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:14px 18px;cursor:pointer;list-style:none}
+.sec .acc>summary::-webkit-details-marker{display:none}
+.sec .acc>summary:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.sec .acc>summary h2{margin:0;font-size:clamp(15.5px,4.2vw,17px);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.sec .acc>summary .chev{margin-left:auto;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-d);font-size:14px;font-weight:800;line-height:1}
+.sec .acc>summary .chev::before{content:"+"}
+.sec .acc[open]>summary .chev::before{content:"\2212"}
+.sec .acc[open]>summary{border-bottom:1px solid var(--line)}
+.sec .acc .acc-body{padding:14px 18px 18px}
+.sec .acc .info{background:transparent;box-shadow:none;padding:0}
+.sec .acc .tblwrap{box-shadow:none;border:1px solid var(--line)}
+.sec .acc .acc-body>:last-child{margin-bottom:0}
+@media (max-width:600px){
+  .hero{padding:10px 2px 4px}
+  .hero .eyebrow{margin-bottom:5px;font-size:11.5px}
+  .hero h1{font-size:clamp(21px,6vw,25px);line-height:1.28;margin:0 0 8px}
+  .hero p{font-size:12.8px;line-height:1.58}
+  .hero .chips{margin-top:9px;gap:5px}
+  .hero .chips span{font-size:11px;padding:5px 9px}
+  .calcwrap{margin-top:12px}
+  .sec{margin-top:20px}
+  .sec .acc>summary{min-height:50px;padding:12px 15px}
+  .sec .acc .acc-body{padding:12px 15px 15px}
+  .card{padding:18px 15px}
+  .receipt{padding:20px 16px 16px}
+  .uchk{padding:12px}
+}
+/* ══════════ 연금저축 · IRP · ISA 절세 계산기 추가 스타일 (기본 토큰은 위 공통 CSS 그대로) ══════════ */
+.lead{font-size:13px;color:var(--gray);line-height:1.62;margin:0 0 12px;padding:0 2px}
+.lead b{color:var(--ink2)}
+.receipt.zero{background:linear-gradient(160deg,#475569 0%,#334155 60%,#1E293B 100%);box-shadow:0 10px 30px rgba(30,41,59,.2)}
+.receipt .big{font-size:clamp(25px,7.6vw,36px);letter-spacing:-.04em}
+.receipt .big>span{white-space:normal;overflow-wrap:anywhere}
+.receipt .rt .opt{font-weight:600;color:#D9D6FF;font-size:11px;margin-left:2px}
+.receipt .rgrid.cols4{grid-template-columns:repeat(4,1fr)}
+.receipt .rgrid .v.sm{font-size:13px}
+.receipt .rsub{margin-top:10px}
+@media (max-width:560px){.receipt .rgrid.cols4{grid-template-columns:1fr 1fr}}
+
+/* 푸터 문단 안 링크도 터치 타깃 44px */
+footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16px;vertical-align:middle}
+
+/* 행·뱃지 공통 */
+.rowline{flex-wrap:wrap}
+.rowline .k{font-weight:700;min-width:0;flex:1 1 170px}
+.rowline .k small{font-size:11.5px;color:var(--gray);font-weight:600}
+.rowline .v{font-variant-numeric:tabular-nums;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:right}
+.rowline.sub{padding:8px 0}
+.rowline.sub .k{padding-left:12px;font-weight:600;color:var(--gray);font-size:13px}
+.rowline.sub .v{font-weight:700;color:var(--ink2);font-size:14px}
+.rowline.hi{background:#F5F4FF;margin:0 -10px;padding:10px;border-radius:10px;border-bottom-color:transparent}
+.rowline.hi .k{color:var(--ink);font-weight:800}
+.rowline.hi .v{color:var(--brand-d);font-size:15.5px}
+.rowline.hi .k small{color:var(--gray);font-weight:600}
+.rowline .v.sm{font-size:13px;font-weight:800}
+@media (max-width:420px){.rowline .v.sm{white-space:normal;text-align:right;overflow-wrap:anywhere}}
+.rowline .v .badge{margin-left:4px;vertical-align:1px}
+.row-note{font-size:12px;color:var(--gray);line-height:1.62;margin:-2px 0 8px;padding:0 2px}
+.row-note b{color:var(--ink2);font-weight:800}
+.row-note:empty{display:none}
+.sub-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:800;letter-spacing:-.02em;margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.sub-h .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+.card-t .badge{margin-left:2px}
+.rowline .v .badge{white-space:normal}
+
+/* 결과 요약 */
+.cmp-verdict{margin:0 0 6px;font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.45;color:var(--brand-d)}
+@media (max-width:420px){.cmp-verdict{font-size:14px}}
+
+/* 비교표 숫자 */
+.tblwrap th.num.is-on{background:#EEF0FF;color:var(--brand-d)}
+.tbl-cards td.num,.tbl-cards th.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl-cards td.num{font-weight:700}
+.tblwrap table td.num{font-variant-numeric:tabular-nums}
+.tblwrap table td.wrap{white-space:normal}
+.tblwrap table th.wrap{white-space:normal}
+
+/* 카드 안 안내·메모 */
+.calc-note b{color:var(--ink2);font-weight:800}
+.sec .acc h3{scroll-margin-top:70px}
+.sec .acc .note{background:#F7F8FA}
+.sec .acc .list{margin-top:10px}
+.sec .acc td.note-col{color:var(--gray);font-size:11.5px;line-height:1.5}
+.sec .acc .tblwrap{margin-bottom:10px}
+
+/* 카드형 표에서 셀 내용을 span으로 묶은 칸은 한 덩어리로 줄바꿈 */
+@media (max-width:600px){
+  .tbl-cards td>.cellv{min-width:0;max-width:100%;flex:0 1 auto;white-space:normal;overflow-wrap:anywhere}
+  .tbl-cards td{white-space:normal}
+}
+
+/* 숫자 입력 줄바꿈 방지 */
+.inputbox input[type=date]{text-align:left;font-size:15px;min-width:0}
+@media (max-width:360px){.row3{grid-template-columns:1fr 1fr}}
+@media (max-width:330px){.row{grid-template-columns:1fr}.row3{grid-template-columns:1fr}}
+
+/* 입력 카드 — 두 칸을 한 줄로 묶은 필드 */
+.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fieldrow>div{min-width:0}
+.fieldrow.three{grid-template-columns:1fr 1fr 1fr}
+.fieldrow .field{margin-bottom:14px}
+@media (max-width:560px){.fieldrow.three{grid-template-columns:1fr 1fr}}
+@media (max-width:400px){.fieldrow,.fieldrow.three{grid-template-columns:1fr}}
+.field .hint{font-size:12px;color:var(--gray);margin-top:6px;line-height:1.5}
+.card .field:last-child{margin-bottom:0}
+
+/* 요약 카드 · 버튼 */
+.summary-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:12px;scroll-margin-top:70px}
+.summary-card h2{font-size:15.5px;font-weight:800;letter-spacing:-.03em;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.summary-pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;margin:0;background:#F7F8FA;border-radius:14px;padding:14px 16px;font-size:12.8px;line-height:1.75;color:var(--ink2);font-family:inherit;letter-spacing:-.01em}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.actions .btn-ghost{min-height:46px;border-radius:14px;border:1.5px solid #C7C9F5;background:#fff;color:var(--brand-d);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;padding:10px 8px;letter-spacing:-.02em;transition:.15s}
+.actions .btn-ghost:hover{background:var(--brand-soft)}
+.actions .btn-ghost:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.actions .btn-ghost.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.actions .btn-ghost.primary:hover{background:var(--brand-d)}
+@media (max-width:420px){.actions{grid-template-columns:1fr 1fr}.actions .btn-ghost.primary{grid-column:1/-1}}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);background:#1F2937;color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:80;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 키트 CTA (판매 URL 승인 전: 준비 중 안내) */
+.res-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 0;padding:14px 16px;border-radius:16px;background:linear-gradient(150deg,#EEF0FF 0%,#F5F4FF 100%);border:1.5px solid #C7C9F5;text-decoration:none;color:var(--ink)}
+.res-cta-t{font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.5}
+.res-cta-p{font-size:12.5px;font-weight:800;color:var(--brand-d);white-space:nowrap}
+.res-cta.is-pending .res-cta-p{color:var(--gray)}
+.res-cta:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* 데스크톱(601px+) 넓은 비교표를 카드 폭 안에 맞추기 */
+@media (min-width:601px){
+  #resCmp .tbl-cards table,#resCredit .tbl-cards table,#resIsa .tbl-cards table,#resRet .tbl-cards table,#resProd .tbl-cards table{font-size:12px}
+  #resCmp .tbl-cards th,#resCmp .tbl-cards td{padding:8px 6px}
+  #resCmp .tbl-cards thead th{font-size:11px;white-space:normal}
+  #resCmp .tbl-cards td:first-child{min-width:78px}
+}
+
+/* 인쇄 */
+@media print{
+  .bk-bar,.bk-rel,.actions,.toast,.crumb,footer .fl{display:none!important}
+  body{background:#fff}
+  .card,.receipt,.summary-card,.sec .acc{box-shadow:none;border:1px solid #CBD2D9}
+  details.acc>.acc-body{display:block!important}
+  a[href]:after{content:""}
+}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script defer src="/ga.js"></script>
+<link rel="stylesheet" href="../assets/site-kit.css">
+</head>
+<body>
+<a href="#main" class="skip">본문 바로가기</a>
+
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools" aria-current="page">생활도구</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/guides/">가이드</a>
+      <a href="/#games">게임</a>
+      <a href="/about/">소개</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
+
+<main class="wrap" id="main">
+  <nav class="crumb" aria-label="위치">
+    <a href="/">bykosh</a><span aria-hidden="true">›</span><a href="/#tools">생활도구</a><span aria-hidden="true">›</span><span>연금저축 · IRP · ISA 절세 계산기</span>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">2027-01-01 기준 · 2026-12-23 확인 · 무료 계산</p>
+    <h1>2027 연금저축 · IRP · ISA<br>세액공제 · 만기전환 · 연금수령</h1>
+    <p>연금저축·IRP 납입과 ISA 만기 전환, 연금 수령액을 넣으면 <b>세액공제 → ISA 만기 세금 → 연금수령한도·연금소득세 → 1,500만원 초과 비교 → 생산적금융 ISA</b>까지 한 화면에서 계산합니다. <b>연금저축 600만·합산 900만 한도</b>, <b>총급여 5,500만 / 종합소득금액 4,500만 기준 15%·12%</b>, <b>2027년 신설 청년 퇴직연금 15%</b>, <b>ISA 만기전환 추가 세액공제(10%·최대 300만)</b>, <b>ISA 일반형 200만·서민형 400만 비과세와 9.9% 분리과세</b>, <b>연금수령한도 평가액÷(11−연차)×120%</b>, <b>1,500만원 초과 시 종합과세 vs 16.5% 비교</b>, <b>부득이한 인출</b>을 반영했습니다.</p>
+    <p class="hero-note"><b>기준 안내.</b> 2026-12-23 확인 시점의 법령 원문(소득세법·조세특례제한법·농어촌특별세법 개정문, 소득세법 시행령·시행규칙, 국세청 안내)을 대조했습니다. 2026-12-22 공포된 소득세법(법률 제22151호)·조세특례제한법(법률 제22152호)으로 <b>2027-01-01부터 청년 퇴직연금 15%·생산적금융 ISA 신설·전환금 추가한도 합산</b>이 시행됩니다. 2027년 시행령(청년 연령·생산적금융 ISA 세부·전환금 60일 기한)은 미공포라 <b>확인 필요</b>로 표시했고, '연 4,000만·총 2억·비과세 500/1,000만' ISA 확대안은 국회에 반영되지 않아 시행된 적이 없습니다. 계산 결과는 참고용이며 세무 자문이 아닙니다.</p>
+    <div class="chips">
+      <span>연금저축 600만 · 합산 900만</span>
+      <span>공제율 12% / 15% (지방 포함 13.2% / 16.5%)</span>
+      <span>청년 퇴직연금 15% — 2027-01-01~</span>
+      <span>ISA 만기전환 추가 10% · 최대 300만</span>
+      <span>ISA 비과세 200만 / 400만 · 초과 9.9%</span>
+      <span>연금수령한도 평가액÷(11−연차)×120%</span>
+      <span>연금소득세 5.5% / 4.4% / 3.3%</span>
+      <span>1,500만 초과 — 종합과세 vs 16.5%</span>
+      <span>생산적금융 ISA — 전액 비과세 · 청년 소득공제</span>
+      <span>화면 안에서만 계산 — 입력 전송 없음</span>
+    </div>
+  </section>
+
+  <section class="calcwrap" id="calculators" aria-label="2027 연금저축 · IRP · ISA 절세 계산기">
+
+    <p class="lead">아래 <b>①~⑦ 입력</b>을 바꾸면 결과(세액공제 · ISA · 연금수령 · 생산적금융 ISA · 절세 비교)가 바로 다시 계산됩니다. 처음 값은 키트 샘플(<b>30세 · 총급여 6,000만 · 2027 귀속 · 연금저축 500만 + IRP 400만 · ISA 만기 전환 3,000만 · 생산적금융 ISA 납입 2,000만</b>)로 채워져 있습니다.</p>
+
+    <!-- ① 소득 · 연령 · 귀속연도 -->
+    <div class="card" id="cardIncome">
+      <h2 class="card-t"><span class="dot"></span><span class="step">①</span>소득 · 연령 · 귀속연도 <span class="opt">소득세법 §59조의3①</span></h2>
+      <p class="row-note">공제율(12%/15%)과 청년 퇴직연금 15% 적용 여부의 기준입니다. <b>2027 귀속</b> = 2027-01-01 이후 퇴직연금계좌 납입분부터 청년 15%.</p>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="year_type">납입 귀속 (2027-01-01 시행)</label>
+            <div class="selbox"><select id="year_type" data-kind="choice" data-default="2027 귀속">
+            <option value="2026 귀속">2026 귀속</option>
+            <option value="2027 귀속" selected>2027 귀속</option>
+          </select></div>
+            <p class="hint">2027 귀속 = 2027-01-01 이후 납입분부터 청년 퇴직연금 15% · 직전 2개 과세기간 차감 적용(2026 귀속 = 2026-12-31까지 납입)</p>
+          </div>
+          <div class="field">
+            <label class="label" for="age">만 나이</label>
+            <div class="inputbox"><input id="age" data-kind="num" type="text" inputmode="decimal" value="30" data-default="30" autocomplete="off"><span class="unit">세</span></div>
+            <p class="hint">청년 판정(만 15~34세 · 시행령 미공포 확인 필요)에 사용. 연금 수령 나이는 ⑤에서 따로 입력</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="youth_flag">청년 여부</label>
+            <div class="selbox"><select id="youth_flag" data-kind="choice" data-default="나이로 자동 판정">
+            <option value="나이로 자동 판정" selected>나이로 자동 판정</option>
+            <option value="예">예</option>
+            <option value="아니오">아니오</option>
+          </select></div>
+            <p class="hint">나이로 자동 판정 = 만 15~34세(정부안 · 시행령 확인 필요, 병역 가산 미반영). 소득 무관 · 퇴직연금계좌 납입분만 15%</p>
+          </div>
+          <div class="field">
+            <label class="label" for="income_type">소득 구분</label>
+            <div class="selbox"><select id="income_type" data-kind="choice" data-default="근로소득만">
+            <option value="근로소득만" selected>근로소득만</option>
+            <option value="근로 외 종합소득">근로 외 종합소득</option>
+          </select></div>
+            <p class="hint">근로소득만 있으면 총급여 5,500만 이하 15% / 그 외 종합소득금액 4,500만 이하 15% — 1원이라도 넘으면 12%</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="salary">총급여액 (근로소득)</label>
+            <div class="inputbox"><input id="salary" data-kind="money" type="text" inputmode="numeric" value="60,000,000" data-default="60,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">근로소득만 있는 경우 공제율 판정 기준 — 5,500만원 이하 15%</p>
+          </div>
+          <div class="field">
+            <label class="label" for="total_income">종합소득금액 (근로 외 소득)</label>
+            <div class="inputbox"><input id="total_income" data-kind="money" type="text" inputmode="numeric" value="0" data-default="0" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">근로 외 종합소득이 있을 때만 사용 — 4,500만원 이하 15%. 근로소득만 있으면 0</p>
+          </div>
+        </div>
+    </div>
+
+    <!-- ② 연금저축 · IRP 납입 -->
+    <div class="card" id="cardPension">
+      <h2 class="card-t"><span class="dot"></span><span class="step">②</span>연금저축 · IRP 납입 <span class="opt">연금저축 600만 · 합산 900만</span></h2>
+      <p class="row-note">연금저축은 600만 한도, 연금저축+IRP·DC 합산 900만 한도입니다. 900만을 채우려면 IRP·DC에 최소 300만을 넣습니다.</p>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="pension_paid">연금저축 납입액 (세액공제 대상)</label>
+            <div class="inputbox"><input id="pension_paid" data-kind="money" type="text" inputmode="numeric" value="5,000,000" data-default="5,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">연금저축계좌 본인 납입액 — 공제 대상은 연 600만원 한도. 청년이어도 연금저축은 12%/15% 그대로</p>
+          </div>
+          <div class="field">
+            <label class="label" for="irp_paid">IRP · DC 퇴직연금 납입액</label>
+            <div class="inputbox"><input id="irp_paid" data-kind="money" type="text" inputmode="numeric" value="4,000,000" data-default="4,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">본인이 넣는 퇴직연금계좌 납입액(회사 부담금 · 이연퇴직소득 제외) — 합산 900만원 한도, 청년은 15%</p>
+          </div>
+        </div>
+    </div>
+
+    <!-- ③ ISA(일반) — 세제 유형 · 납입한도 · 만기 과세 · 중도 인출 -->
+    <div class="card" id="cardIsa">
+      <h2 class="card-t"><span class="dot"></span><span class="step">③</span>ISA(일반) — 세제 유형 · 납입한도 · 만기 과세 · 중도 인출 <span class="opt">조특법 §91조의18</span></h2>
+      <p class="row-note">서민형은 <b>직전 과세기간</b> 총급여 5,000만 이하 + 종합소득 3,800만 이하. 원금 초과 인출은 그날 계좌 전체 중도해지로 봅니다.</p>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="isa_farmer">농어민형 해당</label>
+            <div class="selbox"><select id="isa_farmer" data-kind="choice" data-default="아니오">
+            <option value="예">예</option>
+            <option value="아니오" selected>아니오</option>
+          </select></div>
+            <p class="hint">예이면 비과세 400만원(농어민형). 아니오면 직전 소득으로 서민형(400만)/일반형(200만) 판정</p>
+          </div>
+          <div class="field">
+            <label class="label" for="isa_special">부득이한 사유 해당</label>
+            <div class="selbox"><select id="isa_special" data-kind="choice" data-default="해당 없음">
+            <option value="해당 없음" selected>해당 없음</option>
+            <option value="해당(사망·해외이주·6개월 내 퇴직·폐업·3개월 이상 요양·천재지변 등)">해당(사망·해외이주·6개월 내 퇴직·폐업·3개월 이상 요양·천재지변 등)</option>
+          </select></div>
+            <p class="hint">사망·해외이주, 6개월 내 퇴직·폐업·3개월 이상 요양·천재지변 등 — 특례 유지 · 추징 없음(신고서 제출)</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="isa_prev_salary">직전 과세기간 총급여액 (ISA 유형 판정)</label>
+            <div class="inputbox"><input id="isa_prev_salary" data-kind="money" type="text" inputmode="numeric" value="60,000,000" data-default="60,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">가입·연장일 기준 직전 과세기간 — 5,000만원 이하이고 종합소득 3,800만원 이하이면 서민형(400만)</p>
+          </div>
+          <div class="field">
+            <label class="label" for="isa_prev_income">직전 과세기간 종합소득금액</label>
+            <div class="inputbox"><input id="isa_prev_income" data-kind="money" type="text" inputmode="numeric" value="0" data-default="0" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">서민형 판정 — 3,800만원 이하. 총급여 5,000만 1원이면 일반형(200만)</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="isa_profit">만기 시 순이익 (손익통산 · 수수료 차감 후)</label>
+            <div class="inputbox"><input id="isa_profit" data-kind="money" type="text" inputmode="numeric" value="2,500,000" data-default="2,500,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">이자+배당−손실−보수. 200만(일반형)/400만(서민·농어민형) 비과세 후 초과분 9%(지방 포함 9.9%)</p>
+          </div>
+          <div class="field">
+            <label class="label" for="isa_years">가입 후 경과연수 (1년차=0)</label>
+            <div class="inputbox"><input id="isa_years" data-kind="num" type="text" inputmode="decimal" value="2" data-default="2" autocomplete="off"><span class="unit">년</span></div>
+            <p class="hint">납입한도 이월: 연 2,000만×[1+경과연수(최대 4)] − 누적. 3년 미만 해지 판정에도 사용</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="isa_cum">누적 납입금액</label>
+            <div class="inputbox"><input id="isa_cum" data-kind="money" type="text" inputmode="numeric" value="20,000,000" data-default="20,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">이자·배당·재투자금은 납입한도에 포함하지 않음. 총납입한도 1억원</p>
+          </div>
+          <div class="field">
+            <label class="label" for="isa_principal">납입 원금 (중도 인출 판정)</label>
+            <div class="inputbox"><input id="isa_principal" data-kind="money" type="text" inputmode="numeric" value="20,000,000" data-default="20,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">원금 이내 인출은 해지 아님 · 추징 없음</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="isa_value">계좌 평가액 (중도 인출 판정)</label>
+            <div class="inputbox"><input id="isa_value" data-kind="money" type="text" inputmode="numeric" value="23,000,000" data-default="23,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">인출일 현재 평가액</p>
+          </div>
+          <div class="field">
+            <label class="label" for="isa_withdraw">인출액 (0 = 인출 없음)</label>
+            <div class="inputbox"><input id="isa_withdraw" data-kind="money" type="text" inputmode="numeric" value="0" data-default="0" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">원금 초과 인출은 그날 계좌 전체 중도해지로 의제 → 과세특례 상실 · 추징(0이면 인출 없음)</p>
+          </div>
+        </div>
+    </div>
+
+    <!-- ④ ISA 만기 → 연금계좌 전환 — 추가 세액공제 -->
+    <div class="card" id="cardConv">
+      <h2 class="card-t"><span class="dot"></span><span class="step">④</span>ISA 만기 → 연금계좌 전환 — 추가 세액공제 <span class="opt">10% · 최대 300만 · 기본 900만과 별도</span></h2>
+      <p class="row-note">만료일부터 <b>60일 이내</b> 연금계좌에 납입한 금액만 전환금입니다. 2027년부터 생산적금융 ISA 전환금도 같은 300만 한도에 합산됩니다.</p>
+        <div class="fieldrow three">
+          <div class="field">
+            <label class="label" for="conv_amount">일반 ISA 만기 전환금액</label>
+            <div class="inputbox"><input id="conv_amount" data-kind="money" type="text" inputmode="numeric" value="30,000,000" data-default="30,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">만료일부터 60일 이내 연금계좌에 납입한 금액 — 기본 900만 한도에 포함 + 추가 10%(최대 300만)</p>
+          </div>
+          <div class="field">
+            <label class="label" for="conv_days">만기일부터 전환까지 경과일수</label>
+            <div class="inputbox"><input id="conv_days" data-kind="num" type="text" inputmode="decimal" value="30" data-default="30" autocomplete="off"><span class="unit">일</span></div>
+            <p class="hint">60일 이내만 전환금액 — 65일째는 전환금 아님(추가한도 0)</p>
+          </div>
+          <div class="field">
+            <label class="label" for="prod_conv_amount">생산적금융 ISA 전환금액</label>
+            <div class="inputbox"><input id="prod_conv_amount" data-kind="money" type="text" inputmode="numeric" value="0" data-default="0" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">3년 경과 후 잔액을 연금계좌로 전환 — 일반 ISA와 300만원 공동 한도. 60일 기한·추가납입은 시행령 확인 필요</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="prior_add_1">직전 과세기간 추가 세액공제액</label>
+            <div class="inputbox"><input id="prior_add_1" data-kind="money" type="text" inputmode="numeric" value="0" data-default="0" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">300만원 한도에서 차감 — 2026 귀속은 직전 1개, 2027 귀속은 직전 2개 과세기간 합산</p>
+          </div>
+          <div class="field">
+            <label class="label" for="prior_add_2">전전 과세기간 추가 세액공제액</label>
+            <div class="inputbox"><input id="prior_add_2" data-kind="money" type="text" inputmode="numeric" value="0" data-default="0" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">2027 귀속부터 차감(직전 2개 과세기간). 2026년 공제분 포함 여부는 해석 여지 — 보수적으로 차감(확인 필요)</p>
+          </div>
+        </div>
+    </div>
+
+    <!-- ⑤ 연금 수령 — 연금수령한도 · 연금소득세 · 1,500만원 -->
+    <div class="card" id="cardRet">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑤</span>연금 수령 — 연금수령한도 · 연금소득세 · 1,500만원 <span class="opt">소득령 §40조의2③④</span></h2>
+      <p class="row-note">연금수령한도 = 평가액 ÷ (11 − 연차) × 120%(11년차 이상 한도 없음). 1,500만원 초과 시 전액이 종합과세 또는 16.5% 분리과세 대상입니다.</p>
+        <div class="fieldrow three">
+          <div class="field">
+            <label class="label" for="ret_age">연금 수령 나이</label>
+            <div class="inputbox"><input id="ret_age" data-kind="num" type="text" inputmode="decimal" value="65" data-default="65" autocomplete="off"><span class="unit">세</span></div>
+            <p class="hint">수령일 현재 나이 — 70세 미만 5.5% / 70~79세 4.4% / 80세 이상·종신형 3.3%</p>
+          </div>
+          <div class="field">
+            <label class="label" for="ret_year">연금수령연차</label>
+            <div class="inputbox"><input id="ret_year" data-kind="num" type="text" inputmode="decimal" value="1" data-default="1" autocomplete="off"><span class="unit">년차</span></div>
+            <p class="hint">1년차 = 최초로 연금수령할 수 있는 날(55세·5년 중 늦은 날)이 속한 과세기간. 11년차 이상은 한도 없음</p>
+          </div>
+          <div class="field">
+            <label class="label" for="ret_enrolled">가입 후 경과연수</label>
+            <div class="inputbox"><input id="ret_enrolled" data-kind="num" type="text" inputmode="decimal" value="10" data-default="10" autocomplete="off"><span class="unit">년</span></div>
+            <p class="hint">5년 경과 필요 — 이연퇴직소득이 있는 계좌는 5년 요건 배제</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="ret_life">종신형 연금계약</label>
+            <div class="selbox"><select id="ret_life" data-kind="choice" data-default="아니오">
+            <option value="예">예</option>
+            <option value="아니오" selected>아니오</option>
+          </select></div>
+            <p class="hint">예이면 나이와 무관 3%(지방 포함 3.3%) — 2026-01-01 수령분부터</p>
+          </div>
+          <div class="field">
+            <label class="label" for="ret_started">연금수령 개시 신청</label>
+            <div class="selbox"><select id="ret_started" data-kind="choice" data-default="예">
+            <option value="예" selected>예</option>
+            <option value="아니오">아니오</option>
+          </select></div>
+            <p class="hint">신청 후 인출해야 연금소득 — 신청 전 인출은 연금외수령(16.5%)</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="ret_eval">과세기간 개시일(1.1) 현재 평가액</label>
+            <div class="inputbox"><input id="ret_eval" data-kind="money" type="text" inputmode="numeric" value="300,000,000" data-default="300,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">연금수령 개시를 신청한 과세기간에는 신청일 현재 평가액</p>
+          </div>
+          <div class="field">
+            <label class="label" for="ret_amount">연간 사적연금 수령액 (세액공제 재원)</label>
+            <div class="inputbox"><input id="ret_amount" data-kind="money" type="text" inputmode="numeric" value="12,000,000" data-default="12,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">연금저축+IRP 사람별 합산 — 공적연금·이연퇴직소득·과세제외금액·부득이한 인출은 1,500만 합산에서 제외</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="other_income">다른 종합소득금액 (비교용)</label>
+            <div class="inputbox"><input id="other_income" data-kind="money" type="text" inputmode="numeric" value="0" data-default="0" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">1,500만원 초과 시 종합과세 비교 — 없으면 0</p>
+          </div>
+          <div class="field">
+            <label class="label" for="other_deduction">기본공제 외 추가 공제 (부양가족 등)</label>
+            <div class="inputbox"><input id="other_deduction" data-kind="money" type="text" inputmode="numeric" value="0" data-default="0" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">본인 150만 · 경로우대(70세 이상) 100만은 자동 반영. 그 외 부양가족·장애인 등만 입력</p>
+          </div>
+        </div>
+    </div>
+
+    <!-- ⑥ 부득이한 인출 — 사유 · 6개월 기한 · 금액 한도 -->
+    <div class="card" id="cardEarly">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑥</span>부득이한 인출 — 사유 · 6개월 기한 · 금액 한도 <span class="opt">소득령 §20조의2</span></h2>
+      <p class="row-note">사유 확인일(의료비는 의료비 지급일)부터 6개월(180일 가정) 이내여야 합니다. 적격 금액은 연금소득세율(3.3~5.5%), 초과·기한 경과분은 16.5%입니다.</p>
+          <div class="field">
+            <label class="label" for="early_reason">부득이한 인출 사유</label>
+            <div class="selbox"><select id="early_reason" data-kind="choice" data-default="해당 없음">
+            <option value="해당 없음" selected>해당 없음</option>
+            <option value="천재지변">천재지변</option>
+            <option value="사망·해외이주">사망·해외이주</option>
+            <option value="3개월 이상 요양">3개월 이상 요양</option>
+            <option value="재난 15일 이상 입원">재난 15일 이상 입원</option>
+            <option value="파산·개인회생">파산·개인회생</option>
+            <option value="금융회사 영업정지 등">금융회사 영업정지 등</option>
+            <option value="의료비">의료비</option>
+          </select></div>
+            <p class="hint">사유 확인일(의료비는 의료비 지급일)부터 6개월 이내(180일 가정) 서류 제출 — 부득이한 인출은 연금소득세율(3.3~5.5%), 1,500만 합산 제외. 3개월 이상 요양은 본인·부양가족, 의료비는 본인 의료비 한도</p>
+          </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="early_days">사유 확인일(의료비는 지급일)부터 경과일수</label>
+            <div class="inputbox"><input id="early_days" data-kind="num" type="text" inputmode="decimal" value="0" data-default="0" autocomplete="off"><span class="unit">일</span></div>
+            <p class="hint">180일 초과 → 부득이한 인출 아님(연금외수령 16.5%)</p>
+          </div>
+          <div class="field">
+            <label class="label" for="early_amount">부득이한 인출액</label>
+            <div class="inputbox"><input id="early_amount" data-kind="money" type="text" inputmode="numeric" value="0" data-default="0" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">요양·재난 사유는 금액 한도 있음 — 초과분은 연금외수령 16.5%</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="early_medical">의료비 + 간병비</label>
+            <div class="inputbox"><input id="early_medical" data-kind="money" type="text" inputmode="numeric" value="0" data-default="0" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">요양·재난 사유 한도 = 의료비+간병비 + 휴직월수×150만 + 200만 · 의료비 사유 한도 = 의료비+간병비</p>
+          </div>
+          <div class="field">
+            <label class="label" for="early_leave">휴직 · 휴업 월수 (1개월 미만 = 1개월)</label>
+            <div class="inputbox"><input id="early_leave" data-kind="num" type="text" inputmode="decimal" value="0" data-default="0" autocomplete="off"><span class="unit">월</span></div>
+            <p class="hint">가입자 본인 휴직·휴업 월수 × 150만원</p>
+          </div>
+        </div>
+    </div>
+
+    <!-- ⑦ 생산적금융 ISA (2027 신설) -->
+    <div class="card" id="cardProd">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑦</span>생산적금융 ISA (2027 신설) <span class="opt">조특법 §91조의29</span></h2>
+      <p class="row-note">2027-01-01 시행이지만 계좌 출시는 2027년 하반기 예고입니다. 이자·배당 전액 비과세, 청년 소득공제 10%·연 200만(소득공제), 3년 전 해지 추징 2.4%.</p>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="prod_contrib">연 납입액 (청년 소득공제 계산)</label>
+            <div class="inputbox"><input id="prod_contrib" data-kind="money" type="text" inputmode="numeric" value="20,000,000" data-default="20,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">납입금의 10%, 연 200만원 한도 소득공제(세액공제 아님) — 2027-01-01 시행, 계좌 출시 2027년 하반기 예고</p>
+          </div>
+          <div class="field">
+            <label class="label" for="prod_profit">연간 이자 · 배당 (비과세 비교)</label>
+            <div class="inputbox"><input id="prod_profit" data-kind="money" type="text" inputmode="numeric" value="5,000,000" data-default="5,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">생산적금융 ISA는 이자·배당 전액 비과세(한도 없음) — 일반 ISA와 세금 차이 비교</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="prod_salary">직전 과세기간 총급여액 (가입 요건)</label>
+            <div class="inputbox"><input id="prod_salary" data-kind="money" type="text" inputmode="numeric" value="70,000,000" data-default="70,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">청년 소득공제 가입 요건 — 7,500만 이하(종합소득금액 6,300만 이하)</p>
+          </div>
+          <div class="field">
+            <label class="label" for="prod_income">직전 과세기간 종합소득금액</label>
+            <div class="inputbox"><input id="prod_income" data-kind="money" type="text" inputmode="numeric" value="0" data-default="0" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">가입 요건 — 6,300만 이하</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="prod_cur_salary">해당 과세기간 총급여액 (배제 판정)</label>
+            <div class="inputbox"><input id="prod_cur_salary" data-kind="money" type="text" inputmode="numeric" value="70,000,000" data-default="70,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">8,500만 초과 → 그 해 소득공제 배제(계좌·비과세는 유지)</p>
+          </div>
+          <div class="field">
+            <label class="label" for="prod_cur_income">해당 과세기간 종합소득금액</label>
+            <div class="inputbox"><input id="prod_cur_income" data-kind="money" type="text" inputmode="numeric" value="0" data-default="0" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">7,000만 초과 → 그 해 소득공제 배제</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="prod_tax_base">과세표준 (한계세율 판정용)</label>
+            <div class="inputbox"><input id="prod_tax_base" data-kind="money" type="text" inputmode="numeric" value="30,000,000" data-default="30,000,000" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">소득공제 절감액 = 공제액 × 한계세율(지방 포함). 예: 과세표준 1,400만~5,000만 → 16.5%</p>
+          </div>
+          <div class="field">
+            <label class="label" for="prod_years">생산적금융 ISA 가입 후 경과연수</label>
+            <div class="inputbox"><input id="prod_years" data-kind="num" type="text" inputmode="decimal" value="3" data-default="3" autocomplete="off"><span class="unit">년</span></div>
+            <p class="hint">3년 경과 후 잔액을 연금계좌로 전환하면 만기로 봄</p>
+          </div>
+        </div>
+        <div class="fieldrow">
+          <div class="field">
+            <label class="label" for="prod_early_amount">중도해지 시 납입액 (소득공제 받은 누계)</label>
+            <div class="inputbox"><input id="prod_early_amount" data-kind="money" type="text" inputmode="numeric" value="0" data-default="0" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">3년 전 인출·중도해지 → 납입액×2.4% 추징(실제 감면세액보다 크면 실제 감면세액만)</p>
+          </div>
+          <div class="field">
+            <label class="label" for="prod_early_saved">그간 실제 감면받은 세액</label>
+            <div class="inputbox"><input id="prod_early_saved" data-kind="money" type="text" inputmode="numeric" value="0" data-default="0" autocomplete="off"><span class="unit">원</span></div>
+            <p class="hint">예: 소득공제 100만 × 16.5% = 16.5만</p>
+          </div>
+        </div>
+          <div class="field">
+            <label class="label" for="prod_early_flag">중도해지(3년 전 인출) 여부</label>
+            <div class="selbox"><select id="prod_early_flag" data-kind="choice" data-default="아니오">
+            <option value="아니오" selected>아니오</option>
+            <option value="예">예</option>
+          </select></div>
+            <p class="hint">아니오면 추징 0</p>
+          </div>
+    </div>
+
+    <!-- 결과 보기 버튼 -->
+    <div class="card" id="cardGo">
+      <button type="button" class="btn-calc" id="calcBtn">결과 보기 — 세액공제 · ISA · 연금수령 다시 계산</button>
+      <p class="calc-note">입력할 때마다 자동으로 계산됩니다. 버튼을 누르면 요약으로 이동합니다.</p>
+    </div>
+
+    <!-- 결과 요약 (대시보드) -->
+    <div class="receipt" id="receipt">
+      <div class="rbadges">
+        <span class="rb">2027-01-01 기준</span>
+        <span class="rb">기준 확인일 2026-12-23</span>
+        <span class="rb" id="rcptYear">—</span>
+        <span class="rb">입력 전송 없음</span>
+      </div>
+      <p class="rt">올해 세금 절감 합계 <span class="opt">세액공제(지방 포함) + 생산적금융 ISA 절감 + 청년 소득공제 절감</span></p>
+      <p class="big"><span data-k="06:D55" data-fmt="money">—</span></p>
+      <p class="rsub">총 공제 대상 납입액 <b data-k="02:D45" data-fmt="money">—</b> · 연금 수령 세금 <b data-k="04:D52" data-fmt="money">—</b> · 연금수령한도 <b data-k="04:D22" data-fmt="money">—</b></p>
+      <div class="rgrid cols4">
+        <div><span class="k">연금 세액공제 (지방 포함)</span><span class="v" data-k="02:D54" data-fmt="money">—</span></div>
+        <div><span class="k">ISA 만기 세금</span><span class="v" data-k="03:D25" data-fmt="money">—</span></div>
+        <div><span class="k">생산적금융 ISA 절감</span><span class="v" data-k="05:D16" data-fmt="money">—</span></div>
+        <div><span class="k">청년 소득공제 절감</span><span class="v" data-k="05:D32" data-fmt="money">—</span></div>
+      </div>
+      <div class="rgrid cols4">
+        <div><span class="k">총 공제 대상 납입액</span><span class="v" data-k="02:D45" data-fmt="money">—</span></div>
+        <div><span class="k">적용 기본 공제율</span><span class="v" data-k="02:D20" data-fmt="pct2">—</span></div>
+        <div><span class="k">ISA 세제 유형</span><span class="v" data-k="03:D15" data-fmt="text">—</span></div>
+        <div><span class="k">올해 연금 세금 (지방 포함)</span><span class="v" data-k="04:D52" data-fmt="money">—</span></div>
+      </div>
+      <p class="rsub" id="rcptNote">—</p>
+    </div>
+
+    <!-- 한눈에 보는 요약 (복사 · 인쇄) -->
+    <div class="summary-card" id="summary">
+      <h2><span class="dot"></span>한눈에 보는 요약 <span class="opt">복사 · 인쇄용</span></h2>
+      <pre class="summary-pre" id="summaryText">—</pre>
+      <div class="actions">
+        <button type="button" class="btn-ghost primary" id="copyBtn">요약 복사</button>
+        <button type="button" class="btn-ghost" id="printBtn">인쇄 / PDF 저장</button>
+        <button type="button" class="btn-ghost" id="resetBtn">샘플 값으로 되돌리기</button>
+      </div>
+      <p class="calc-note">요약은 화면의 입력값으로 다시 계산되며, 서버로 전송되지 않습니다.</p>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div class="card" id="resCredit">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑧</span>세액공제 계산 — 연금저축 600만 · 합산 900만 · 청년 IRP 15% · 전환 추가 300만 <span class="badge skip" id="creditStatus">—</span></h2>
+      <p class="cmp-verdict" id="creditVerdict">—</p>
+      <h3 class="sub-h">② 판정 — 귀속연도 · 청년 · 소득 기준 (소득세법 §59조의3①)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">납입 귀속 (2027-01-01 시행) <small>2027 귀속 = 2027-01-01 이후 퇴직연금계좌 납입분부터</small></span><span class="v sm" data-k="02:D12" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">만 나이 <small>청년 판정(만 15~34세 · 시행령 미공포 확인 필요)</small></span><span class="v" data-k="02:D13" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">청년 판정 <small>나이로 자동 판정 = 만 15~34세(정부안) / 수동 지정</small></span><span class="v sm" data-k="02:D14" data-fmt="text">—</span></div>
+        <div class="rowline hi"><span class="k">청년 15% 적용 (퇴직연금 납입분) <small>청년 + 2027-01-01 이후 퇴직연금계좌 납입분</small></span><span class="v sm" data-k="02:D15" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">소득 구분 <small>01 시트</small></span><span class="v sm" data-k="02:D16" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">공제율 판정 기준금액 <small>근로소득만 → 총급여 / 그 외 → 종합소득금액</small></span><span class="v" data-k="02:D17" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">15% 기준선 <small>총급여 5,500만 / 종합소득금액 4,500만</small></span><span class="v" data-k="02:D18" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">종합소득 있음 <small>소득이 없으면 세액공제 불가</small></span><span class="v sm" data-k="02:D19" data-fmt="text">—</span></div>
+        <div class="rowline hi"><span class="k">기본 공제율 <small>12% / 15%</small></span><span class="v" data-k="02:D20" data-fmt="pct2">—</span></div>
+        <div class="rowline hi"><span class="k">IRP·DC 공제율 <small>청년 15% / 그 외 기본 공제율</small></span><span class="v" data-k="02:D21" data-fmt="pct2">—</span></div>
+      </div>
+      <h3 class="sub-h">③ 한도 — 연금저축 600만 · 합산 900만 (연금계좌 납입한도 1,800만은 별도)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">연금저축 납입액 (세액공제 대상) <small>연금저축계좌 본인 납입액</small></span><span class="v" data-k="02:D24" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">IRP·DC 퇴직연금 납입액 <small>회사 부담금 · 이연퇴직소득 · 계좌 간 이전금액은 제외</small></span><span class="v" data-k="02:D25" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">연금저축 공제 대상 (600만 한도) <small>MIN(연금저축, 600만)</small></span><span class="v" data-k="02:D26" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">합산 한도 잔액 (900만 − 연금저축) <small>900만 − 연금저축 공제 대상</small></span><span class="v" data-k="02:D27" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">IRP 공제 대상 (기본 · 잔여 한도) <small>MIN(IRP, 잔여 한도)</small></span><span class="v" data-k="02:D28" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">일반 납입 기본 공제 대상 합계 <small>연금저축 + IRP (최대 900만)</small></span><span class="v" data-k="02:D29" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">ISA 만기 전환금액 (일반) <small>만료일부터 60일 이내 납입</small></span><span class="v" data-k="02:D30" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">만기일부터 경과일수 <small>60일 이내만 전환금액 — 65일째는 추가한도 0</small></span><span class="v" data-k="02:D31" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">생산적금융 ISA 전환금액 <small>2027년부터 일반 ISA와 300만 공동 한도</small></span><span class="v" data-k="02:D32" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">생산적금융 ISA 경과연수 <small>3년 경과 후 전환만 반영</small></span><span class="v" data-k="02:D33" data-fmt="num">—</span></div>
+        <div class="rowline hi"><span class="k">일반 ISA 전환금 적격액 <small>60일 이내</small></span><span class="v" data-k="02:D34" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">생산적금융 ISA 전환금 적격액 <small>3년 경과 후 전환(보수적 기준)</small></span><span class="v" data-k="02:D35" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">적격 전환금액 합계 <small>일반 + 생산적금융 ISA</small></span><span class="v" data-k="02:D36" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">전환금의 기본 한도 반영분 <small>900만 − 일반 납입 (전환금 전액이 기본 한도에 포함)</small></span><span class="v" data-k="02:D37" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">기본 공제 대상 합계 (최대 900만) <small>일반 납입 + 전환금 기본분</small></span><span class="v" data-k="02:D38" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">직전 과세기간 추가 세액공제액 <small>01 시트</small></span><span class="v" data-k="02:D39" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">전전 과세기간 추가 세액공제액 <small>2027 귀속만 차감</small></span><span class="v" data-k="02:D40" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">차감할 과거 사용액 <small>2026 귀속 = 직전 1개 / 2027 귀속 = 직전 2개 과세기간</small></span><span class="v" data-k="02:D41" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">추가 공제 잔여 한도 (300만 − 과거 사용액) <small>300만 한도</small></span><span class="v" data-k="02:D42" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">전환금액의 10% <small>전환금액 × 10%</small></span><span class="v" data-k="02:D43" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">추가 공제 대상액 (10% · 최대 300만) <small>MIN(전환금×10%, 잔여 한도)</small></span><span class="v" data-k="02:D44" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">총 공제 대상 납입액 (기본 + 추가) <small>최대 1,200만 (= 900 + 300)</small></span><span class="v" data-k="02:D45" data-fmt="money">—</span></div>
+      </div>
+      <h3 class="sub-h">④ 세액공제 — 납입 종류별 (공제율이 다름)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">연금저축 세액공제 <small>연금저축 공제 대상 × 기본 공제율</small></span><span class="v" data-k="02:D48" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">IRP·DC 세액공제 <small>IRP 공제 대상 × (청년 15% / 기본)</small></span><span class="v" data-k="02:D49" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">전환금 기본분 세액공제 <small>전환금 기본 반영분 × 기본 공제율</small></span><span class="v" data-k="02:D50" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">전환금 추가분 세액공제 <small>추가 공제 대상액 × 기본 공제율</small></span><span class="v" data-k="02:D51" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">소득세 세액공제 합계 <small>연금저축 + IRP + 전환 기본분 + 전환 추가분</small></span><span class="v" data-k="02:D52" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">지방소득세 (10%) <small>소득세 세액공제 × 10%</small></span><span class="v" data-k="02:D53" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">지방소득세 포함 절감액 <small>소득세 + 지방소득세</small></span><span class="v" data-k="02:D54" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">납입 대비 실효 절감률 <small>지방 포함 절감액 ÷ 총 공제 대상 납입액</small></span><span class="v" data-k="02:D55" data-fmt="pct2">—</span></div>
+        <div class="rowline hi"><span class="k">청년 IRP 15% 추가 절감 (미적용 대비) <small>IRP 공제 대상 × (15% − 기본 공제율) × 1.1</small></span><span class="v" data-k="02:D56" data-fmt="money">—</span></div>
+      </div>
+      <h3 class="sub-h">⑤ 납입한도 점검 — 연 1,800만 ≠ 세액공제 900만</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">연금계좌 총 납입액 (연금저축 + IRP) <small>01 시트</small></span><span class="v" data-k="02:D59" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">연금계좌 납입한도 (연) <small>소득령 §40조의2②</small></span><span class="v" data-k="02:D60" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">납입한도 초과액 <small>총 납입액 − 1,800만</small></span><span class="v" data-k="02:D61" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">세액공제 못 받는 납입액 (과세제외금액) <small>1,800만 이내 납입액 − 공제 대상</small></span><span class="v" data-k="02:D62" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">납입한도 판정 <small>1,800만 이내 / 초과</small></span><span class="v sm" data-k="02:D63" data-fmt="text">—</span></div>
+      </div>
+      <p class="note">※ 전환금 전액이 그 해 연금계좌 납입액에 포함되어 기본 900만 한도를 채우고, 추가 300만은 별도입니다. 생산적금융 ISA 전환금의 60일 기한·추가납입은 2027년 시행령 대기 — 확인 필요. 세액공제는 산출세액 한도 내에서만 받을 수 있습니다.</p>
+    </div>
+
+    <div class="card" id="resIsa">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑨</span>ISA(일반) 계산 — 세제 유형 · 만기 과세 · 납입한도 이월 · 중도해지 · 만기 전환 <span class="badge skip" id="isaStatus">—</span></h2>
+      <p class="cmp-verdict" id="isaVerdict">—</p>
+      <h3 class="sub-h">② ISA 세제 유형 판정 — 직전 과세기간 소득 기준 (조특법 §91조의18②)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">농어민형 해당 <small>01 시트</small></span><span class="v sm" data-k="03:D12" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">직전 과세기간 총급여액 <small>01 시트</small></span><span class="v" data-k="03:D13" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">직전 과세기간 종합소득금액 <small>01 시트</small></span><span class="v" data-k="03:D14" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">ISA 세제 유형 <small>농어민형 / 서민형(400만) / 일반형(200만)</small></span><span class="v sm" data-k="03:D15" data-fmt="text">—</span></div>
+        <div class="rowline hi"><span class="k">비과세 한도 <small>일반형 200만 / 서민형·농어민형 400만</small></span><span class="v" data-k="03:D16" data-fmt="money">—</span></div>
+      </div>
+      <h3 class="sub-h">③ 만기 과세 — 손익통산·수수료 차감 후 순이익 기준 (9% + 지방 0.9% = 9.9%)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">만기 시 순이익 <small>이자+배당−손실−보수</small></span><span class="v" data-k="03:D19" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">과세 기준 순이익 <small>MAX(0, 순이익)</small></span><span class="v" data-k="03:D20" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">비과세 적용액 <small>MIN(순이익, 비과세 한도)</small></span><span class="v" data-k="03:D21" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">과세 대상 (한도 초과분) <small>MAX(0, 순이익 − 비과세 한도)</small></span><span class="v" data-k="03:D22" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">소득세 9% <small>과세 대상 × 9%</small></span><span class="v" data-k="03:D23" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">지방소득세 0.9% <small>소득세 × 10%</small></span><span class="v" data-k="03:D24" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">만기 세금 합계 <small>소득세 + 지방소득세</small></span><span class="v" data-k="03:D25" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">세후 순이익 <small>순이익 − 세금</small></span><span class="v" data-k="03:D26" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">실효세율 (순이익 대비) <small>세금 ÷ 순이익</small></span><span class="v" data-k="03:D27" data-fmt="pct2">—</span></div>
+        <div class="rowline hi"><span class="k">생산적금융 ISA라면 절감 <small>같은 순이익을 생산적금융 ISA(전액 비과세)로 운용 시</small></span><span class="v" data-k="03:D28" data-fmt="money">—</span></div>
+      </div>
+      <h3 class="sub-h">④ 납입한도 · 이월 — 연 2,000만×[1+경과연수(최대 4)] − 누적, 총 1억 (조특법 §91조의18③5)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">가입 후 경과연수 (1년차=0) <small>3년 미만 해지 판정에도 사용</small></span><span class="v" data-k="03:D31" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">누적 납입금액 <small>이자·배당·재투자금은 불포함</small></span><span class="v" data-k="03:D32" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">이월 적용 연수 <small>MIN(경과연수, 4) · 5년차 이상은 4로 고정</small></span><span class="v" data-k="03:D33" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">산식 한도 (누적 차감 후) <small>2,000만×(1+이월 연수) − 누적</small></span><span class="v" data-k="03:D34" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">총한도 잔여 (1억 − 누적) <small>총납입한도 1억원</small></span><span class="v" data-k="03:D35" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">올해 납입한도 <small>MIN(산식 한도, 총한도 잔여)</small></span><span class="v" data-k="03:D36" data-fmt="money">—</span></div>
+      </div>
+      <h3 class="sub-h">⑤ 중도 인출 · 중도해지 — 원금 이내는 해지 아님, 원금 초과 인출은 계좌 전체 해지 의제 (조특법 §91조의18⑦⑧)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">납입 원금 <small>01 시트</small></span><span class="v" data-k="03:D39" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">계좌 평가액 <small>01 시트</small></span><span class="v" data-k="03:D40" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">인출액 <small>0이면 인출 없음</small></span><span class="v" data-k="03:D41" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">부득이한 사유 해당 <small>사망·해외이주, 6개월 내 퇴직·폐업, 3개월 이상 요양, 천재지변 등</small></span><span class="v sm" data-k="03:D42" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">평가손익 (평가액 − 원금) <small>MAX(0, 평가액 − 원금)</small></span><span class="v" data-k="03:D43" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">원금 초과 인출액 <small>MAX(0, 인출액 − 원금) · 초과분만이 아니라 그날 계좌 전체 중도해지로 의제</small></span><span class="v" data-k="03:D44" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">전액 인출 여부 <small>인출액 ≥ 평가액</small></span><span class="v sm" data-k="03:D45" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">인출 판정 <small>인출액·원금·평가액 비교</small></span><span class="v sm" data-k="03:D46" data-fmt="text">—</span></div>
+        <div class="rowline hi"><span class="k">중도해지(의제 포함) 여부 <small>부득이 사유 → 아니오 · 원금 초과 인출 → 예 · 3년 미만 전액 인출 → 예</small></span><span class="v sm" data-k="03:D47" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">일반과세 전환 소득세 14% <small>평가손익 × 14%</small></span><span class="v" data-k="03:D48" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">지방소득세 1.4% <small>소득세 × 10%</small></span><span class="v" data-k="03:D49" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">일반과세 합계 (15.4%) <small>소득세 + 지방소득세</small></span><span class="v" data-k="03:D50" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">만기 유지 시 세금 (같은 이익) <small>MAX(0, 평가손익 − 비과세 한도) × 9.9%</small></span><span class="v" data-k="03:D51" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">중도해지 추징 (차액) <small>중도해지 시 일반과세 − 만기 유지 세금</small></span><span class="v" data-k="03:D52" data-fmt="money">—</span></div>
+      </div>
+      <h3 class="sub-h">⑥ ISA 만기 → 연금계좌 전환 (추가 세액공제는 02 시트에서 합산 계산)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">일반 ISA 전환금액 <small>01 시트</small></span><span class="v" data-k="03:D55" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">만기일부터 경과일수 <small>01 시트</small></span><span class="v" data-k="03:D56" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">60일 이내 여부 <small>경과일수 ≤ 60</small></span><span class="v sm" data-k="03:D57" data-fmt="text">—</span></div>
+        <div class="rowline hi"><span class="k">적격 전환금액 <small>60일 이내 전환분 · 중도해지 자금은 전환금액 아님</small></span><span class="v" data-k="03:D58" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">기본 한도 반영분 (02 시트) <small>900만 − 일반 납입</small></span><span class="v" data-k="03:D59" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">추가 공제 대상액 (02 시트) <small>MIN(전환금×10%, 300만 잔여 한도) · 생산적금융 ISA와 공동 300만 한도</small></span><span class="v" data-k="03:D60" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">추가분 절감액 (지방 포함) <small>추가 공제 대상액 × 기본 공제율 × 1.1</small></span><span class="v" data-k="03:D61" data-fmt="money">—</span></div>
+      </div>
+      <p class="note">※ 중도해지 추징액은 법 문언이 '과세특례를 적용받은 소득세에 상당하는 세액'뿐이고, 실무는 일반과세(14%+지방) 전환과의 차액으로 안내합니다 — 금융회사 산출근거 확인 필요. 일반 ISA 확대안(연 4,000만·총 2억·비과세 500/1,000만)은 시행된 적이 없습니다.</p>
+    </div>
+
+    <div class="card" id="resRet">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑩</span>연금수령 계산 — 요건 · 연금수령한도 · 연금소득세 · 1,500만원 분리과세 · 부득이한 인출 <span class="badge skip" id="retStatus">—</span></h2>
+      <p class="cmp-verdict" id="retVerdict">—</p>
+      <h3 class="sub-h">② 연금수령 요건 3가지 판정 (소득령 §40조의2③)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">연금 수령 나이 <small>수령일 현재 나이</small></span><span class="v" data-k="04:D12" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">종신형 연금계약 <small>종신형은 나이와 무관 3%(지방 포함 3.3%)</small></span><span class="v sm" data-k="04:D13" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">가입 후 경과연수 <small>이연퇴직소득이 있는 계좌는 5년 요건 배제</small></span><span class="v" data-k="04:D14" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">연금수령 개시 신청 <small>개시 신청 후 인출해야 연금소득</small></span><span class="v sm" data-k="04:D15" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">요건 충족 판정 <small>만 55세 이상 + 가입 5년 경과 + 개시 신청</small></span><span class="v sm" data-k="04:D16" data-fmt="text">—</span></div>
+        <div class="rowline hi"><span class="k">수령 구분 <small>충족 → 연금수령 / 미충족 → 연금외수령(기타소득 16.5%)</small></span><span class="v sm" data-k="04:D17" data-fmt="text">—</span></div>
+      </div>
+      <h3 class="sub-h">③ 연금수령한도 — 평가액 ÷ (11 − 연차) × 120% (11년차 이상 한도 없음)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">과세기간 개시일(1.1) 현재 평가액 <small>개시 신청 과세기간은 신청일 평가액</small></span><span class="v" data-k="04:D20" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">연금수령연차 <small>최초 수령 가능일이 속한 과세기간이 1년차</small></span><span class="v" data-k="04:D21" data-fmt="num">—</span></div>
+        <div class="rowline hi"><span class="k">연금수령한도 (올해) <small>평가액 ÷ (11 − 연차) × 120% · 11년차 이상은 평가액(= 한도 없음)</small></span><span class="v" data-k="04:D22" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">한도 안내 <small>면제 여부</small></span><span class="v sm" data-k="04:D23" data-fmt="text">—</span></div>
+      </div>
+      <h3 class="sub-h">④ 수령액 분해 — 한도 이내 / 한도 초과(연금외수령 16.5%)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">연간 사적연금 수령액 <small>연금저축+IRP 사람별 합산</small></span><span class="v" data-k="04:D26" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">한도 이내 금액 <small>연금수령 가능 시 MIN(수령액, 한도) · 미충족이면 0 → 전액 연금외수령</small></span><span class="v" data-k="04:D27" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">한도 초과분 (연금외수령) <small>수령액 − 한도 (미충족이면 전액)</small></span><span class="v" data-k="04:D28" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">한도 초과분 세액 (16.5%) <small>연금외수령 × 15%(지방 포함 16.5%)</small></span><span class="v" data-k="04:D29" data-fmt="money">—</span></div>
+      </div>
+      <h3 class="sub-h">⑤ 연금소득세율 — 수령일 현재 나이 (소득세법 §129①5의2)</h3>
+      <div class="rows">
+        <div class="rowline hi"><span class="k">적용 소득세율 <small>70세 미만 5% · 70~79세 4% · 80세 이상 3% · 종신형 3%</small></span><span class="v" data-k="04:D32" data-fmt="pct2">—</span></div>
+        <div class="rowline hi"><span class="k">지방소득세 포함 세율 <small>소득세율 × 1.1 (5.5% / 4.4% / 3.3%)</small></span><span class="v" data-k="04:D33" data-fmt="pct2">—</span></div>
+        <div class="rowline sub"><span class="k">분리과세 세액 (1,500만 이하) <small>한도 이내 금액 × 나이별 세율</small></span><span class="v" data-k="04:D34" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">1,500만원 초과 여부 <small>한도 이내 금액 > 1,500만 — 1원이라도 넘으면 전액이 대상</small></span><span class="v sm" data-k="04:D35" data-fmt="text">—</span></div>
+      </div>
+      <h3 class="sub-h">⑥ 1,500만원 초과 시 — 16.5% 분리과세 vs 종합과세 비교 (다른 종합소득금액 포함)</h3>
+      <div class="rows">
+        <div class="rowline hi"><span class="k">16.5% 분리과세 세액 <small>한도 이내 금액 × 15%(지방 포함 16.5%)</small></span><span class="v" data-k="04:D38" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">다른 종합소득금액 <small>01 시트</small></span><span class="v" data-k="04:D39" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">기본공제 외 추가 공제 <small>부양가족 등 — 본인 150만·경로우대 100만은 자동</small></span><span class="v" data-k="04:D40" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">연금소득공제 <small>350만↓ 전액 / 700만까지 40% / 1,400만까지 20% / 초과 10% (한도 900만)</small></span><span class="v" data-k="04:D41" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">연금소득금액 <small>수령액 − 연금소득공제</small></span><span class="v" data-k="04:D42" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">경로우대(노인) 추가공제 (70세 이상) <small>소득세법 §51①1 — 70세 이상 1명당 100만원 · 65~69세는 대상 아님</small></span><span class="v" data-k="04:D43" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">공제 합계 <small>기본공제 150만 + 노인 + 추가 공제</small></span><span class="v" data-k="04:D44" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">종합과세 과세표준 <small>연금소득금액 + 다른 소득금액 − 공제 합계</small></span><span class="v" data-k="04:D45" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">종합소득 산출세액 <small>기본세율 8단계 (누진공제)</small></span><span class="v" data-k="04:D46" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">종합과세 세액 (지방 포함) <small>산출세액 × 1.1</small></span><span class="v" data-k="04:D47" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">기납부 원천징수 (나이별 세율) <small>한도 이내 금액 × 나이별 세율</small></span><span class="v" data-k="04:D48" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">종합과세 추가 납부(+) / 환급(−) <small>종합과세 세액 − 기납부</small></span><span class="v" data-k="04:D49" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">유리한 과세 방식 <small>1,500만 이하 → 분리과세 / 초과 → 종합과세 vs (16.5% + 다른 소득 세액) 비교</small></span><span class="v sm" data-k="04:D50" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">한도 이내 금액 세액 (유리한 방식) <small>분리과세 / 종합과세 / 16.5%+다른 소득 세액 중 규칙 적용</small></span><span class="v" data-k="04:D51" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">이번 해 연금 관련 총 세액 (지방 포함) <small>한도 이내 세액 + 한도 초과분 세액 16.5%</small></span><span class="v" data-k="04:D52" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">16.5% 선택 시 총 세액 <small>16.5% + 다른 소득 결정세액 + 한도 초과분</small></span><span class="v" data-k="04:D53" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">종합과세 선택 시 총 세액 <small>종합과세(다른 소득 포함) + 한도 초과분</small></span><span class="v" data-k="04:D54" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">다른 소득만 과세표준 <small>MAX(0, 다른 종합소득금액 − 공제 합계)</small></span><span class="v" data-k="04:D55" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">다른 소득만 산출세액 <small>기본세율 8단계 (다른 소득만)</small></span><span class="v" data-k="04:D56" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">다른 소득만 결정세액 (지방 포함) <small>산출세액 × 1.1</small></span><span class="v" data-k="04:D57" data-fmt="money">—</span></div>
+      </div>
+      <h3 class="sub-h">⑦ 부득이한 인출 — 연금수령으로 보아 연금소득세율(3.3~5.5%) · 1,500만 합산 제외 (소득령 §20조의2)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">부득이한 인출 사유 <small>천재지변·사망·해외이주·3개월 이상 요양·재난 입원·파산·개인회생·금융회사 영업정지·의료비</small></span><span class="v sm" data-k="04:D60" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">사유 확인일(의료비는 지급일)부터 경과일수 <small>6개월 = 180일 가정</small></span><span class="v" data-k="04:D61" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">부득이한 인출액 <small>01 시트</small></span><span class="v" data-k="04:D62" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">의료비 + 간병비 <small>01 시트</small></span><span class="v" data-k="04:D63" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">휴직 · 휴업 월수 <small>1개월 미만 = 1개월</small></span><span class="v" data-k="04:D64" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">6개월 이내 여부 <small>경과일수 ≤ 180 — 6개월이 지나면 부득이한 인출 아님 → 16.5%</small></span><span class="v sm" data-k="04:D65" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">금액 한도 적용 여부 <small>3개월 이상 요양 · 재난 15일 이상 입원 · 의료비만 금액 한도</small></span><span class="v sm" data-k="04:D66" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">부득이 인출 금액 한도 <small>요양·재난: 의료비+간병비 + 휴직월수×150만 + 200만 · 의료비: 의료비+간병비</small></span><span class="v" data-k="04:D67" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">부득이 인출 적격 여부 <small>사유 있음 + 6개월 이내</small></span><span class="v sm" data-k="04:D68" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">적격 금액 <small>한도 있으면 MIN(인출액, 한도) / 없으면 전액</small></span><span class="v" data-k="04:D69" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">부적격 · 초과 금액 <small>인출액 − 적격 금액 · 연금외수령 16.5%</small></span><span class="v" data-k="04:D70" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">적격 금액 세액 (나이별 세율) <small>적격 금액 × 나이별 세율(지방 포함)</small></span><span class="v" data-k="04:D71" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">부적격 · 초과 금액 세액 (16.5%) <small>부적격 금액 × 16.5%</small></span><span class="v" data-k="04:D72" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">부득이한 인출 세액 합계 <small>적격 세액 + 부적격 세액</small></span><span class="v" data-k="04:D73" data-fmt="money">—</span></div>
+      </div>
+      <p class="note">※ 부득이한 인출은 연금수령으로 보아 연금소득세율(3.3~5.5%)로 분리과세되고 1,500만원 합산에서 제외됩니다(16.5% 아님). 사유 확인일부터 6개월(180일 가정) 이내 확인서류를 금융회사에 제출해야 합니다.</p>
+    </div>
+
+    <div class="card" id="resProd">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑪</span>생산적금융 ISA (2027 신설) — 전액 비과세 · 청년 소득공제 · 추징 · 만기 전환 <span class="badge skip" id="prodStatus">—</span></h2>
+      <p class="cmp-verdict" id="prodVerdict">—</p>
+      <h3 class="sub-h">② 전액 비과세 효과 — 같은 이자·배당을 일반 ISA로 운용했다면 (03 시트 ISA 세제 유형 기준)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">연간 이자 · 배당 <small>생산적금융 ISA는 금액 한도 없이 전액 비과세</small></span><span class="v" data-k="05:D12" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">일반 ISA 비과세 한도 (03 시트 연동) <small>일반형 200만 / 서민·농어민형 400만</small></span><span class="v" data-k="05:D13" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">일반 ISA 세금 (같은 수익) <small>MAX(0, 이익 − 03 비과세 한도) × 9.9%</small></span><span class="v" data-k="05:D14" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">생산적금융 ISA 세금 <small>이자·배당 전액 비과세 · 농어촌특별세도 비과세</small></span><span class="v" data-k="05:D15" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">생산적금융 ISA 절감액 <small>일반 ISA 세금 − 0</small></span><span class="v" data-k="05:D16" data-fmt="money">—</span></div>
+      </div>
+      <h3 class="sub-h">③ 청년 소득공제 — 납입금의 10% · 연 200만원 한도 (소득공제 · 조특법 §91조의29③④)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">만 나이 <small>02 시트 청년 판정에 입력된 나이</small></span><span class="v" data-k="05:D19" data-fmt="num">—</span></div>
+        <div class="rowline hi"><span class="k">청년 여부 (02 세액공제 시트 판정 연동) <small>02 시트와 같은 판정 기준 — 수동 예/아니오도 그대로 반영 · 시행령 확인 필요</small></span><span class="v sm" data-k="05:D20" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">직전 과세기간 총급여액 <small>01 시트</small></span><span class="v" data-k="05:D21" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">직전 과세기간 종합소득금액 <small>01 시트</small></span><span class="v" data-k="05:D22" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">가입 요건 (청년 소득공제) <small>총급여 7,500만 이하 또는 종합소득금액 6,300만 이하</small></span><span class="v sm" data-k="05:D23" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">해당 과세기간 총급여액 <small>01 시트</small></span><span class="v" data-k="05:D24" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">해당 과세기간 종합소득금액 <small>01 시트</small></span><span class="v" data-k="05:D25" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">그 해 소득공제 배제 여부 <small>총급여 8,500만 초과 · 종합소득금액 7,000만 초과 · 소득 없음</small></span><span class="v sm" data-k="05:D26" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">연 납입액 <small>연 납입한도 2,000만(이월 가능)·총 2억</small></span><span class="v" data-k="05:D27" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">청년 소득공제액 <small>MIN(납입액×10%, 200만) — 청년·가입 요건 충족·배제 아님</small></span><span class="v" data-k="05:D28" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">과세표준 (한계세율 판정) <small>01 시트</small></span><span class="v" data-k="05:D29" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">한계 소득세율 <small>과세표준 구간 세율 (6~45%)</small></span><span class="v" data-k="05:D30" data-fmt="pct2">—</span></div>
+        <div class="rowline sub"><span class="k">지방 포함 한계세율 <small>한계세율 × 1.1 — 1,400만~5,000만 구간 16.5%</small></span><span class="v" data-k="05:D31" data-fmt="pct2">—</span></div>
+        <div class="rowline hi"><span class="k">소득공제 세금 절감액 (지방 포함) <small>소득공제액 × 지방 포함 한계세율 — 200만 공제 ≠ 200만 환급</small></span><span class="v" data-k="05:D32" data-fmt="money">—</span></div>
+      </div>
+      <h3 class="sub-h">④ 중도해지 · 3년 전 인출 추징 — 납입액×2.4%, 실제 감면세액이 더 적으면 실제 감면세액만</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">중도해지(3년 전 인출) 여부 <small>01 시트</small></span><span class="v sm" data-k="05:D35" data-fmt="text">—</span></div>
+        <div class="rowline sub"><span class="k">중도해지 시 납입액 (소득공제 받은 누계) <small>01 시트</small></span><span class="v" data-k="05:D36" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">그간 실제 감면받은 세액 <small>예: 소득공제 100만 × 16.5% = 16.5만</small></span><span class="v" data-k="05:D37" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">산식 추징액 (납입액 × 2.4%) <small>납입액 × 1,000분의 24</small></span><span class="v" data-k="05:D38" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">추징 세액 <small>MIN(산식 추징액, 실제 감면세액) — 중도해지 시에만 · 비과세 감면분은 별도 추징</small></span><span class="v" data-k="05:D39" data-fmt="money">—</span></div>
+      </div>
+      <h3 class="sub-h">⑤ 만기 전환 — 3년 경과 후 잔액을 연금계좌로 전환 (추가한도 10%·300만, 일반 ISA와 공동)</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">가입 후 경과연수 <small>최초 계약일부터 3년이 지난 뒤 전환</small></span><span class="v" data-k="05:D42" data-fmt="num">—</span></div>
+        <div class="rowline sub"><span class="k">생산적금융 ISA 전환금액 <small>01 시트</small></span><span class="v" data-k="05:D43" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">전환 인정 여부 <small>경과연수 ≥ 3 · 60일 기한 적용 여부는 시행령 확인 필요</small></span><span class="v sm" data-k="05:D44" data-fmt="text">—</span></div>
+        <div class="rowline hi"><span class="k">전환금 자체 추가한도 (10% · 최대 300만) <small>일반 ISA 전환금과 300만원 공동 한도</small></span><span class="v" data-k="05:D45" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">02 시트 합산 추가 공제 대상액 <small>일반 ISA + 생산적금융 ISA · 300만 공동 한도 · 직전 2개 과세기간 차감 후</small></span><span class="v" data-k="05:D46" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">02 시트 전환 추가 절감액 (지방 포함) <small>합산 추가 공제 대상액 × 기본 공제율 × 1.1</small></span><span class="v" data-k="05:D47" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">생산적금융 ISA 기여분 (추정) <small>MIN(전환금 자체 한도, 02 합산 추가 공제 대상액)</small></span><span class="v" data-k="05:D48" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">생산적금융 ISA 전환 절감액 (지방 포함) <small>기여분 × 기본 공제율 × 1.1</small></span><span class="v" data-k="05:D49" data-fmt="money">—</span></div>
+      </div>
+      <p class="note">※ 2027-01-01 시행이지만 계좌 출시는 2027년 하반기 예고 — 2026-12-23 현재 가입할 수 없습니다. 청년 연령·투자대상 세부 비율·전환금 60일 기한·연금계좌 추가납입은 2027년 시행령 대기 — 확인 필요.</p>
+    </div>
+
+    <div class="card" id="resCmp">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑫</span>절세비교 시나리오 — ISA 수익 · 소득 구간 · 전환금 · 1,500만 경계 · 2026 vs 2027</h2>
+      <p class="cmp-verdict" id="cmpVerdict">—</p>
+      <p class="row-note">아래 ①~⑤ 비교표는 01 시트 입력과 무관한 <b>표준 가정</b>(근로소득만, 다른 종합소득 없음, 60세, 지방소득세 포함)으로 계산합니다. ⑥만 현재 입력을 그대로 가져옵니다.</p>
+      <h3 class="sub-h">① ISA 만기 — 수익 구간별 세금 비교 <span class="opt">일반형 200만 / 서민형 400만 비과세 · 초과분 9.9% · 생산적금융 ISA는 전액 비과세</span></h3>
+      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="ISA 만기 수익 구간별 세금 — 만기 순이익 · 일반형 세금 · 서민형 세금 · 생산적금융 ISA · 생산적금융 절감 · 실효세율(일반형)">
+        <table>
+          <caption>ISA 만기 수익 구간별 세금 — 만기 순이익 · 일반형 세금 · 서민형 세금 · 생산적금융 ISA · 생산적금융 절감 · 실효세율(일반형)</caption>
+          <thead><tr><th>만기 순이익</th><th class="num">일반형 세금</th><th class="num">서민형 세금</th><th class="num">생산적금융 ISA</th><th class="num">생산적금융 절감</th><th class="num">실효세율(일반형)</th></tr></thead>
+          <tbody>
+            <tr><td data-label="만기 순이익" class="num" data-k="06:B8" data-fmt="money">—</td><td data-label="일반형 세금" class="num" data-k="06:C8" data-fmt="money">—</td><td data-label="서민형 세금" class="num" data-k="06:D8" data-fmt="money">—</td><td data-label="생산적금융 ISA" class="num" data-k="06:E8" data-fmt="money">—</td><td data-label="생산적금융 절감" class="num" data-k="06:F8" data-fmt="money">—</td><td data-label="실효세율(일반형)" class="num" data-k="06:G8" data-fmt="pct2">—</td></tr>
+            <tr><td data-label="만기 순이익" class="num" data-k="06:B9" data-fmt="money">—</td><td data-label="일반형 세금" class="num" data-k="06:C9" data-fmt="money">—</td><td data-label="서민형 세금" class="num" data-k="06:D9" data-fmt="money">—</td><td data-label="생산적금융 ISA" class="num" data-k="06:E9" data-fmt="money">—</td><td data-label="생산적금융 절감" class="num" data-k="06:F9" data-fmt="money">—</td><td data-label="실효세율(일반형)" class="num" data-k="06:G9" data-fmt="pct2">—</td></tr>
+            <tr><td data-label="만기 순이익" class="num" data-k="06:B10" data-fmt="money">—</td><td data-label="일반형 세금" class="num" data-k="06:C10" data-fmt="money">—</td><td data-label="서민형 세금" class="num" data-k="06:D10" data-fmt="money">—</td><td data-label="생산적금융 ISA" class="num" data-k="06:E10" data-fmt="money">—</td><td data-label="생산적금융 절감" class="num" data-k="06:F10" data-fmt="money">—</td><td data-label="실효세율(일반형)" class="num" data-k="06:G10" data-fmt="pct2">—</td></tr>
+            <tr><td data-label="만기 순이익" class="num" data-k="06:B11" data-fmt="money">—</td><td data-label="일반형 세금" class="num" data-k="06:C11" data-fmt="money">—</td><td data-label="서민형 세금" class="num" data-k="06:D11" data-fmt="money">—</td><td data-label="생산적금융 ISA" class="num" data-k="06:E11" data-fmt="money">—</td><td data-label="생산적금융 절감" class="num" data-k="06:F11" data-fmt="money">—</td><td data-label="실효세율(일반형)" class="num" data-k="06:G11" data-fmt="pct2">—</td></tr>
+            <tr><td data-label="만기 순이익" class="num" data-k="06:B12" data-fmt="money">—</td><td data-label="일반형 세금" class="num" data-k="06:C12" data-fmt="money">—</td><td data-label="서민형 세금" class="num" data-k="06:D12" data-fmt="money">—</td><td data-label="생산적금융 ISA" class="num" data-k="06:E12" data-fmt="money">—</td><td data-label="생산적금융 절감" class="num" data-k="06:F12" data-fmt="money">—</td><td data-label="실효세율(일반형)" class="num" data-k="06:G12" data-fmt="pct2">—</td></tr>
+            <tr><td data-label="만기 순이익" class="num" data-k="06:B13" data-fmt="money">—</td><td data-label="일반형 세금" class="num" data-k="06:C13" data-fmt="money">—</td><td data-label="서민형 세금" class="num" data-k="06:D13" data-fmt="money">—</td><td data-label="생산적금융 ISA" class="num" data-k="06:E13" data-fmt="money">—</td><td data-label="생산적금융 절감" class="num" data-k="06:F13" data-fmt="money">—</td><td data-label="실효세율(일반형)" class="num" data-k="06:G13" data-fmt="pct2">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub-h">② 연금저축 · IRP 세액공제 — 총급여 구간별 절감액 <span class="opt">근로소득만 · 2027 귀속 · 청년 만 15~34세 가정</span></h3>
+      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="총급여 구간별 세액공제 절감액 — 총급여 · 적용 공제율 · 연금저축 600만 · IRP 900만(비청년·청년 2027) · 청년 추가 절감">
+        <table>
+          <caption>총급여 구간별 세액공제 절감액 — 총급여 · 적용 공제율 · 연금저축 600만 · IRP 900만(비청년·청년 2027) · 청년 추가 절감</caption>
+          <thead><tr><th>총급여 (근로소득만)</th><th class="num">적용 공제율</th><th class="num">연금저축 600만</th><th class="num">IRP 900만 (비청년)</th><th class="num">IRP 900만 (청년 2027)</th><th class="num">청년 추가 절감</th></tr></thead>
+          <tbody>
+            <tr><td data-label="총급여 (근로소득만)" class="num" data-k="06:B17" data-fmt="money">—</td><td data-label="적용 공제율" class="num" data-k="06:C17" data-fmt="pct2">—</td><td data-label="연금저축 600만" class="num" data-k="06:D17" data-fmt="money">—</td><td data-label="IRP 900만 (비청년)" class="num" data-k="06:E17" data-fmt="money">—</td><td data-label="IRP 900만 (청년 2027)" class="num" data-k="06:F17" data-fmt="money">—</td><td data-label="청년 추가 절감" class="num" data-k="06:G17" data-fmt="money">—</td></tr>
+            <tr><td data-label="총급여 (근로소득만)" class="num" data-k="06:B18" data-fmt="money">—</td><td data-label="적용 공제율" class="num" data-k="06:C18" data-fmt="pct2">—</td><td data-label="연금저축 600만" class="num" data-k="06:D18" data-fmt="money">—</td><td data-label="IRP 900만 (비청년)" class="num" data-k="06:E18" data-fmt="money">—</td><td data-label="IRP 900만 (청년 2027)" class="num" data-k="06:F18" data-fmt="money">—</td><td data-label="청년 추가 절감" class="num" data-k="06:G18" data-fmt="money">—</td></tr>
+            <tr><td data-label="총급여 (근로소득만)" class="num" data-k="06:B19" data-fmt="money">—</td><td data-label="적용 공제율" class="num" data-k="06:C19" data-fmt="pct2">—</td><td data-label="연금저축 600만" class="num" data-k="06:D19" data-fmt="money">—</td><td data-label="IRP 900만 (비청년)" class="num" data-k="06:E19" data-fmt="money">—</td><td data-label="IRP 900만 (청년 2027)" class="num" data-k="06:F19" data-fmt="money">—</td><td data-label="청년 추가 절감" class="num" data-k="06:G19" data-fmt="money">—</td></tr>
+            <tr><td data-label="총급여 (근로소득만)" class="num" data-k="06:B20" data-fmt="money">—</td><td data-label="적용 공제율" class="num" data-k="06:C20" data-fmt="pct2">—</td><td data-label="연금저축 600만" class="num" data-k="06:D20" data-fmt="money">—</td><td data-label="IRP 900만 (비청년)" class="num" data-k="06:E20" data-fmt="money">—</td><td data-label="IRP 900만 (청년 2027)" class="num" data-k="06:F20" data-fmt="money">—</td><td data-label="청년 추가 절감" class="num" data-k="06:G20" data-fmt="money">—</td></tr>
+            <tr><td data-label="총급여 (근로소득만)" class="num" data-k="06:B21" data-fmt="money">—</td><td data-label="적용 공제율" class="num" data-k="06:C21" data-fmt="pct2">—</td><td data-label="연금저축 600만" class="num" data-k="06:D21" data-fmt="money">—</td><td data-label="IRP 900만 (비청년)" class="num" data-k="06:E21" data-fmt="money">—</td><td data-label="IRP 900만 (청년 2027)" class="num" data-k="06:F21" data-fmt="money">—</td><td data-label="청년 추가 절감" class="num" data-k="06:G21" data-fmt="money">—</td></tr>
+            <tr><td data-label="총급여 (근로소득만)" class="num" data-k="06:B22" data-fmt="money">—</td><td data-label="적용 공제율" class="num" data-k="06:C22" data-fmt="pct2">—</td><td data-label="연금저축 600만" class="num" data-k="06:D22" data-fmt="money">—</td><td data-label="IRP 900만 (비청년)" class="num" data-k="06:E22" data-fmt="money">—</td><td data-label="IRP 900만 (청년 2027)" class="num" data-k="06:F22" data-fmt="money">—</td><td data-label="청년 추가 절감" class="num" data-k="06:G22" data-fmt="money">—</td></tr>
+            <tr><td data-label="총급여 (근로소득만)" class="num" data-k="06:B23" data-fmt="money">—</td><td data-label="적용 공제율" class="num" data-k="06:C23" data-fmt="pct2">—</td><td data-label="연금저축 600만" class="num" data-k="06:D23" data-fmt="money">—</td><td data-label="IRP 900만 (비청년)" class="num" data-k="06:E23" data-fmt="money">—</td><td data-label="IRP 900만 (청년 2027)" class="num" data-k="06:F23" data-fmt="money">—</td><td data-label="청년 추가 절감" class="num" data-k="06:G23" data-fmt="money">—</td></tr>
+            <tr><td data-label="총급여 (근로소득만)" class="num" data-k="06:B24" data-fmt="money">—</td><td data-label="적용 공제율" class="num" data-k="06:C24" data-fmt="pct2">—</td><td data-label="연금저축 600만" class="num" data-k="06:D24" data-fmt="money">—</td><td data-label="IRP 900만 (비청년)" class="num" data-k="06:E24" data-fmt="money">—</td><td data-label="IRP 900만 (청년 2027)" class="num" data-k="06:F24" data-fmt="money">—</td><td data-label="청년 추가 절감" class="num" data-k="06:G24" data-fmt="money">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub-h">③ ISA 만기 전환 추가 세액공제 — 전환금액 구간별 <span class="opt">10% · 최대 300만, 기본 900만과 별도</span></h3>
+      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="ISA 만기 전환금액 구간별 추가 세액공제 — 전환금액 · 추가 공제 대상액 · 절감액(15%·12%) · 총 공제 대상(900+추가)">
+        <table>
+          <caption>ISA 만기 전환금액 구간별 추가 세액공제 — 전환금액 · 추가 공제 대상액 · 절감액(15%·12%) · 총 공제 대상(900+추가)</caption>
+          <thead><tr><th>전환금액</th><th class="num">추가 공제 대상액</th><th class="num">절감액 (15%+지방)</th><th class="num">절감액 (12%+지방)</th><th class="num">총 공제 대상 (900+추가)</th></tr></thead>
+          <tbody>
+            <tr><td data-label="전환금액" class="num" data-k="06:B28" data-fmt="money">—</td><td data-label="추가 공제 대상액" class="num" data-k="06:C28" data-fmt="money">—</td><td data-label="절감액 (15%+지방)" class="num" data-k="06:D28" data-fmt="money">—</td><td data-label="절감액 (12%+지방)" class="num" data-k="06:E28" data-fmt="money">—</td><td data-label="총 공제 대상 (900+추가)" class="num" data-k="06:F28" data-fmt="money">—</td></tr>
+            <tr><td data-label="전환금액" class="num" data-k="06:B29" data-fmt="money">—</td><td data-label="추가 공제 대상액" class="num" data-k="06:C29" data-fmt="money">—</td><td data-label="절감액 (15%+지방)" class="num" data-k="06:D29" data-fmt="money">—</td><td data-label="절감액 (12%+지방)" class="num" data-k="06:E29" data-fmt="money">—</td><td data-label="총 공제 대상 (900+추가)" class="num" data-k="06:F29" data-fmt="money">—</td></tr>
+            <tr><td data-label="전환금액" class="num" data-k="06:B30" data-fmt="money">—</td><td data-label="추가 공제 대상액" class="num" data-k="06:C30" data-fmt="money">—</td><td data-label="절감액 (15%+지방)" class="num" data-k="06:D30" data-fmt="money">—</td><td data-label="절감액 (12%+지방)" class="num" data-k="06:E30" data-fmt="money">—</td><td data-label="총 공제 대상 (900+추가)" class="num" data-k="06:F30" data-fmt="money">—</td></tr>
+            <tr><td data-label="전환금액" class="num" data-k="06:B31" data-fmt="money">—</td><td data-label="추가 공제 대상액" class="num" data-k="06:C31" data-fmt="money">—</td><td data-label="절감액 (15%+지방)" class="num" data-k="06:D31" data-fmt="money">—</td><td data-label="절감액 (12%+지방)" class="num" data-k="06:E31" data-fmt="money">—</td><td data-label="총 공제 대상 (900+추가)" class="num" data-k="06:F31" data-fmt="money">—</td></tr>
+            <tr><td data-label="전환금액" class="num" data-k="06:B32" data-fmt="money">—</td><td data-label="추가 공제 대상액" class="num" data-k="06:C32" data-fmt="money">—</td><td data-label="절감액 (15%+지방)" class="num" data-k="06:D32" data-fmt="money">—</td><td data-label="절감액 (12%+지방)" class="num" data-k="06:E32" data-fmt="money">—</td><td data-label="총 공제 대상 (900+추가)" class="num" data-k="06:F32" data-fmt="money">—</td></tr>
+            <tr><td data-label="전환금액" class="num" data-k="06:B33" data-fmt="money">—</td><td data-label="추가 공제 대상액" class="num" data-k="06:C33" data-fmt="money">—</td><td data-label="절감액 (15%+지방)" class="num" data-k="06:D33" data-fmt="money">—</td><td data-label="절감액 (12%+지방)" class="num" data-k="06:E33" data-fmt="money">—</td><td data-label="총 공제 대상 (900+추가)" class="num" data-k="06:F33" data-fmt="money">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub-h">④ 연금수령 1,500만원 경계 <span class="opt">60세 · 종신형 아님 · 다른 소득 없음 · 한도 이내</span></h3>
+      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="연금수령 1,500만원 경계 — 연금 수령액 · 분리과세 5.5% · 16.5% 분리과세 · 종합과세 · 유리한 방식 · 최소 세액">
+        <table>
+          <caption>연금수령 1,500만원 경계 — 연금 수령액 · 분리과세 5.5% · 16.5% 분리과세 · 종합과세 · 유리한 방식 · 최소 세액</caption>
+          <thead><tr><th>연금 수령액</th><th class="num">분리과세 5.5%</th><th class="num">16.5% 분리과세</th><th class="num">종합과세 (지방 포함)</th><th class="num">유리한 방식</th><th class="num">최소 세액</th></tr></thead>
+          <tbody>
+            <tr><td data-label="연금 수령액" class="num" data-k="06:B37" data-fmt="money">—</td><td data-label="분리과세 5.5%" class="num" data-k="06:C37" data-fmt="moneyText">—</td><td data-label="16.5% 분리과세" class="num" data-k="06:D37" data-fmt="money">—</td><td data-label="종합과세 (지방 포함)" class="num" data-k="06:E37" data-fmt="money">—</td><td data-label="유리한 방식" data-k="06:F37" data-fmt="text">—</td><td data-label="최소 세액" class="num" data-k="06:G37" data-fmt="moneyText">—</td></tr>
+            <tr><td data-label="연금 수령액" class="num" data-k="06:B38" data-fmt="money">—</td><td data-label="분리과세 5.5%" class="num" data-k="06:C38" data-fmt="moneyText">—</td><td data-label="16.5% 분리과세" class="num" data-k="06:D38" data-fmt="money">—</td><td data-label="종합과세 (지방 포함)" class="num" data-k="06:E38" data-fmt="money">—</td><td data-label="유리한 방식" data-k="06:F38" data-fmt="text">—</td><td data-label="최소 세액" class="num" data-k="06:G38" data-fmt="moneyText">—</td></tr>
+            <tr><td data-label="연금 수령액" class="num" data-k="06:B39" data-fmt="money">—</td><td data-label="분리과세 5.5%" class="num" data-k="06:C39" data-fmt="moneyText">—</td><td data-label="16.5% 분리과세" class="num" data-k="06:D39" data-fmt="money">—</td><td data-label="종합과세 (지방 포함)" class="num" data-k="06:E39" data-fmt="money">—</td><td data-label="유리한 방식" data-k="06:F39" data-fmt="text">—</td><td data-label="최소 세액" class="num" data-k="06:G39" data-fmt="moneyText">—</td></tr>
+            <tr><td data-label="연금 수령액" class="num" data-k="06:B40" data-fmt="money">—</td><td data-label="분리과세 5.5%" class="num" data-k="06:C40" data-fmt="moneyText">—</td><td data-label="16.5% 분리과세" class="num" data-k="06:D40" data-fmt="money">—</td><td data-label="종합과세 (지방 포함)" class="num" data-k="06:E40" data-fmt="money">—</td><td data-label="유리한 방식" data-k="06:F40" data-fmt="text">—</td><td data-label="최소 세액" class="num" data-k="06:G40" data-fmt="moneyText">—</td></tr>
+            <tr><td data-label="연금 수령액" class="num" data-k="06:B41" data-fmt="money">—</td><td data-label="분리과세 5.5%" class="num" data-k="06:C41" data-fmt="moneyText">—</td><td data-label="16.5% 분리과세" class="num" data-k="06:D41" data-fmt="money">—</td><td data-label="종합과세 (지방 포함)" class="num" data-k="06:E41" data-fmt="money">—</td><td data-label="유리한 방식" data-k="06:F41" data-fmt="text">—</td><td data-label="최소 세액" class="num" data-k="06:G41" data-fmt="moneyText">—</td></tr>
+            <tr><td data-label="연금 수령액" class="num" data-k="06:B42" data-fmt="money">—</td><td data-label="분리과세 5.5%" class="num" data-k="06:C42" data-fmt="moneyText">—</td><td data-label="16.5% 분리과세" class="num" data-k="06:D42" data-fmt="money">—</td><td data-label="종합과세 (지방 포함)" class="num" data-k="06:E42" data-fmt="money">—</td><td data-label="유리한 방식" data-k="06:F42" data-fmt="text">—</td><td data-label="최소 세액" class="num" data-k="06:G42" data-fmt="moneyText">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub-h">⑤ 2026 vs 2027 — 청년 퇴직연금 15% <span class="opt">총급여 6,000만 · IRP 900만 · 2027-01-01 이후 납입분</span></h3>
+      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="2026 귀속 vs 2027 귀속 청년 퇴직연금 15% — 구분 · 공제율 · 소득세 · 지방 포함">
+        <table>
+          <caption>2026 귀속 vs 2027 귀속 청년 퇴직연금 15% — 구분 · 공제율 · 소득세 · 지방 포함</caption>
+          <thead><tr><th>구분</th><th class="num">공제율</th><th class="num">소득세</th><th class="num">지방 포함</th></tr></thead>
+          <tbody>
+            <tr><td data-label="구분" data-k="06:B46" data-fmt="text">—</td><td data-label="공제율" class="num" data-k="06:C46" data-fmt="pct2">—</td><td data-label="소득세" class="num" data-k="06:D46" data-fmt="money">—</td><td data-label="지방 포함" class="num" data-k="06:E46" data-fmt="money">—</td></tr>
+            <tr><td data-label="구분" data-k="06:B47" data-fmt="text">—</td><td data-label="공제율" class="num" data-k="06:C47" data-fmt="pct2">—</td><td data-label="소득세" class="num" data-k="06:D47" data-fmt="money">—</td><td data-label="지방 포함" class="num" data-k="06:E47" data-fmt="money">—</td></tr>
+            <tr><td data-label="구분" data-k="06:B48" data-fmt="text">—</td><td data-label="공제율" class="num" data-k="06:C48" data-fmt="pct2">—</td><td data-label="소득세" class="num" data-k="06:D48" data-fmt="money">—</td><td data-label="지방 포함" class="num" data-k="06:E48" data-fmt="money">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub-h">⑥ 내 조건 — 올해 절세 합계 <span class="opt">01~05 시트 현재 입력 기준</span></h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">연금저축·IRP·전환 세액공제 (지방 포함) <small>공제 대상 납입액 = 02 시트</small></span><span class="v" data-k="06:D51" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">ISA 만기 세금 (지출) <small>03 시트 — 비과세 한도 초과분 9.9%</small></span><span class="v" data-k="06:D52" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">생산적금융 ISA 절감 (일반 ISA 대비) <small>05 시트 — 전액 비과세 효과</small></span><span class="v" data-k="06:D53" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">청년 소득공제 절감 (생산적금융 ISA) <small>05 시트 — 소득공제 10%·200만</small></span><span class="v" data-k="06:D54" data-fmt="money">—</span></div>
+        <div class="rowline hi"><span class="k">올해 세금 절감 합계 (세액공제 + 생산적금융) <small>세액공제 + ISA 대비 절감 + 청년 소득공제 절감</small></span><span class="v" data-k="06:D55" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">연금 수령 시 세금 (올해 · 지방 포함) <small>04 시트 — 수령 단계</small></span><span class="v" data-k="06:D56" data-fmt="money">—</span></div>
+        <div class="rowline sub"><span class="k">실효 절감률 (공제 대상 납입액 대비) <small>02 시트</small></span><span class="v" data-k="06:D57" data-fmt="pct2">—</span></div>
+      </div>
+      <p class="note">※ ①~⑤는 표준 가정으로 계산한 비교표입니다 — 실제 세액은 01 시트 입력(02~05)을 따릅니다. 종합과세 비교(④)는 기본공제 150만원만 반영했고, 다른 소득·부양가족·경로우대(70세 이상) 공제는 04 시트에서 따로 계산합니다. 생산적금융 ISA는 2027년 신설·하반기 출시 예고 제도입니다.</p>
+    </div>
+
+    <p class="note"><b>기준 안내.</b> 이 계산기는 2026-12-23 확인 시점의 법령 원문(소득세법·조세특례제한법·농어촌특별세법, 소득세법 시행령·시행규칙)과 국세청 안내를 기준으로 합니다. <b>청년 연령 기준(2027년 시행령), 생산적금융 ISA 세부 요건·투자대상 비율, 전환금 60일 기한 적용, 전환금 연금계좌 추가납입, 2026년 추가 공제분의 2027년 차감 여부, 의료목적 의료비 세부 한도, ISA 중도해지 추징 산식</b> 등은 미확정(확인 필요)입니다. 계산 결과는 참고용 추정이며 세무·법률 자문이 아닙니다. 실제 세액은 금융회사·국세청 확인과 연말정산 결과로 확정됩니다.</p>
+  </section>
+
+  <!-- 이 계산기가 하는 것 / 못 하는 것 -->
+  <section class="sec">
+    <details class="acc" open>
+      <summary><h2>이 계산기가 하는 것 · 못 하는 것</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">엑셀 키트의 시트(02~06) 계산 로직을 그대로 옮겨 <b>입력 즉시 자동 계산</b>합니다. 아래 항목은 반영 범위를 확인하세요.</p>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="항목별 계산 범위">
+          <table>
+            <caption>항목별 계산 범위</caption>
+            <thead><tr><th>항목</th><th>반영</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="항목">연금저축·IRP 세액공제 — 연금저축 600만·합산 900만 한도, 총급여 5,500만 / 종합소득금액 4,500만 기준 15%·12%, 지방소득세 10% 포함 절감액, 납입한도 1,800만 점검</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">소득이 0이면 공제 0 · 산출세액 한도 내 공제</td></tr>
+              <tr><td data-label="항목">청년 퇴직연금 15% — 2027-01-01 이후 퇴직연금계좌(IRP·DC) 납입분, 나이 자동 판정(만 15~34세 가정) 또는 수동 지정, 연금저축은 제외</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">청년 연령은 2027년 시행령 미공포 — 확인 필요</td></tr>
+              <tr><td data-label="항목">ISA 만기 → 연금계좌 전환 추가 세액공제 — 전환금 10%·최대 300만(기본 900만과 별도), 60일 이내, 생산적금융 ISA 전환금 합산(300만 공동 한도), 직전 2개 과세기간 차감</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">생산적금융 ISA 전환금 60일 기한·추가납입은 시행령 대기 — 확인 필요</td></tr>
+              <tr><td data-label="항목">ISA(일반) — 일반형 200만 / 서민형·농어민형 400만 비과세, 초과분 9%+지방 0.9%=9.9%, 납입한도 2,000만×[1+경과연수(최대 4)]−누적·총 1억, 원금 초과 인출 중도해지 의제, 3년 전 해지 추징</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">추징액은 일반과세(15.4%)와의 차액으로 안내 — 금융사 산출근거 확인 필요</td></tr>
+              <tr><td data-label="항목">연금수령 — 요건 3가지, 연금수령한도 평가액÷(11−연차)×120%(11년차 이상 한도 없음), 연금소득세 5.5/4.4/3.3%(종신형 3.3%), 한도 초과분 16.5%</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">이연퇴직소득 과세(70/60/50%)는 계산 범위 밖</td></tr>
+              <tr><td data-label="항목">1,500만원 초과 비교 — 전액 종합과세 vs 16.5% 분리과세, 양쪽 모두 다른 종합소득금액의 결정세액 포함 비교, 연금소득공제(한도 900만), 기본공제 150만, 70세 이상 경로우대 100만</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">65~69세는 경로우대 대상 아님</td></tr>
+              <tr><td data-label="항목">부득이한 인출 — 사유별 적격 판정, 사유 확인일부터 6개월(180일 가정), 요양·재난 한도(의료비+간병비+휴직월×150만+200만), 의료비 사유 한도(의료비+간병비), 적격분은 연금소득세율, 초과·기한 경과분은 16.5%</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">의료목적 의료비 세부 한도·요건은 확인 필요</td></tr>
+              <tr><td data-label="항목">생산적금융 ISA — 전액 비과세 효과(일반 ISA 대비), 청년 소득공제 10%·연 200만(소득공제), 가입 요건·배제 판정, 한계세율 기준 절감액, 중도해지 추징 MIN(납입액×2.4%, 실제 감면세액), 3년 후 전환 추가한도</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">2027년 하반기 출시 예고 — 2026년 가입 불가</td></tr>
+              <tr><td data-label="항목">ISA 확대안(연 4,000만·총 2억·비과세 500/1,000만), 국내주식 장기투자 세제 인센티브(401(k)식 소득공제), 과세표준 연동 ISA 한도 확대, 2027년 시행령 수치</td><td data-label="반영"><span class="badge warn">확인 필요</span></td><td data-label="비고">법령·시행령 미확정 — 계산에 넣지 않음</td></tr>
+              <tr><td data-label="항목">이연퇴직소득 연금수령 70/60/50% · 연금외수령 시 퇴직소득세, 공적연금·기초연금·건강보험 피부양자 반영, IRP 근로자퇴직급여보장법상 중도 인출 제한, 연금계좌 간 이전, 주택차액·연금부동산 추가납입, 2013-03-01 전 가입 6년차 기산, 상속 승계</td><td data-label="반영"><span class="badge skip">범위 밖</span></td><td data-label="비고">참고용 추정 — 개별 사실관계에 따라 달라짐</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-bottom:0">이 계산기는 <b>참고용</b>이며 세무·법률 자문이 아닙니다. 실제 세액은 금융회사·국세청 확인과 연말정산 결과로 확정됩니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 계산 구조 -->
+  <section class="sec" id="calcRules">
+    <details class="acc" open>
+      <summary><h2>계산 구조 — 연금저축 · IRP · ISA · 생산적금융 ISA 공식</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <h3>① 연금저축 · IRP 세액공제 (소득세법 §59조의3①)</h3>
+        <div class="formula">
+          <b>공제율</b> = 근로소득만 있으면 총급여 5,500만 이하 15% / 그 외 종합소득금액 4,500만 이하 15%, 넘으면 12% (지방 포함 16.5% / 13.2%)<br>
+          <b>연금저축 공제 대상</b> = MIN(연금저축 납입액, 600만) · <b>IRP·DC 공제 대상</b> = MIN(IRP 납입액, 900만 − 연금저축 공제 대상)<br>
+          <b>청년 퇴직연금 15%</b> = 청년 + 2027-01-01 이후 납입분이면 IRP·DC 공제 대상에 15% (연금저축은 기본 공제율 그대로)<br>
+          <b>세액공제</b> = ROUND(연금저축 공제 대상×기본 공제율) + ROUND(IRP 공제 대상×IRP 공제율) + ROUND(전환금 기본분×기본 공제율) + ROUND(추가 공제 대상액×기본 공제율)<br>
+          <b>지방 포함 절감액</b> = 소득세 세액공제 × 1.1 · <b>납입한도</b> = 연금저축 + IRP 1,800만(초과분은 과세제외금액)
+        </div>
+        <h3>② ISA 만기 → 연금계좌 전환 추가 세액공제 (소득세법 §59조의3③④)</h3>
+        <div class="formula">
+          <b>적격 전환금</b> = 일반 ISA는 만료일부터 60일 이내 전환분 + 생산적금융 ISA는 3년 경과 후 전환분<br>
+          <b>기본 한도 반영분</b> = MIN(적격 전환금, 900만 − 일반 납입 기본 공제 대상)<br>
+          <b>추가 공제 대상액</b> = MIN(ROUND(적격 전환금×10%), 300만 − 차감할 과거 사용액) — 2026 귀속은 직전 1개, 2027 귀속은 직전 2개 과세기간 차감<br>
+          <b>추가분 세액공제</b> = ROUND(추가 공제 대상액 × 기본 공제율) · <b>총 공제 대상 납입액</b> = 기본 공제 대상(최대 900만) + 추가 공제 대상(최대 300만)
+        </div>
+        <h3>③ ISA(일반) — 세제 유형 · 만기 과세 · 납입한도 · 중도해지 (조특법 §91조의18)</h3>
+        <div class="formula">
+          <b>유형</b> = 농어민형 → 400만 / 직전 총급여 0·종합소득 0 → 일반형 / 총급여 5,000만 이하 + 종합소득 3,800만 이하 → 서민형(400만) / 그 외 일반형(200만)<br>
+          <b>만기 세금</b> = ROUND(MAX(0, 순이익 − 비과세 한도) × 9%) + 지방 10% = 초과분 × 9.9%<br>
+          <b>올해 납입한도</b> = MAX(0, MIN(2,000만×[1+MIN(경과연수,4)] − 누적, 1억 − 누적))<br>
+          <b>중도해지</b> = 원금 초과 인출 또는 3년 미만 전액 인출 → 일반과세(평가손익×14%+지방 1.4%) − 만기 유지 세금(MAX(0, 평가손익−비과세 한도)×9.9%) = 추징 (부득이 사유는 제외)
+        </div>
+        <h3>④ 연금수령 — 한도 · 연금소득세 · 1,500만원 비교 (소득령 §40조의2③④ · 소득세법 §129①5의2 · §64조의4)</h3>
+        <div class="formula">
+          <b>요건</b> = 만 55세 이상 + 가입 5년 경과 + 연금수령 개시 신청(미충족 → 전액 연금외수령 16.5%)<br>
+          <b>연금수령한도</b> = 평가액 ÷ (11 − 연차) × 120% · 11년차 이상은 한도 없음(= 평가액) · 한도 초과분만 16.5%<br>
+          <b>연금소득세율</b> = 종신형 3% / 80세 이상 3% / 70~79세 4% / 70세 미만 5% (지방 포함 3.3%·4.4%·5.5%)<br>
+          <b>1,500만원 이하</b> = 한도 이내 금액 × 나이별 세율 · <b>초과</b> = 한도 이내 금액 전액에 대해 ① 종합과세 ② 16.5% 분리과세 중 유리한 쪽(양쪽 모두 다른 종합소득금액의 결정세액 포함)<br>
+          <b>종합과세</b> = (연금소득금액 + 다른 종합소득금액 − 공제 합계)에 기본세율 8단계 → ×1.1 · 공제 = 기본공제 150만 + 경로우대(70세 이상) 100만 + 추가 공제 · 연금소득공제 = 350만↓ 전액 / 700만까지 40% / 1,400만까지 20% / 초과 10%(한도 900만)
+        </div>
+        <h3>⑤ 부득이한 인출 · 생산적금융 ISA</h3>
+        <div class="formula">
+          <b>부득이한 인출</b> = 사유 + 6개월(180일 가정) 이내 → 적격 금액은 나이별 연금소득세율(1,500만 합산 제외), 초과·기한 경과분은 16.5%<br>
+          요양·재난 한도 = 의료비+간병비 + 휴직월수×150만 + 200만 · 의료비 사유 한도 = 의료비+간병비 · 천재지변·사망·해외이주·파산 등은 금액 한도 없음<br>
+          <b>생산적금융 ISA</b> = 이자·배당 전액 비과세(일반 ISA 세금 MAX(0, 이익 − 03 비과세 한도)×9.9%와 비교)<br>
+          <b>청년 소득공제</b> = 청년 + 가입 요건(직전 총급여 7,500만 이하 또는 종합소득 6,300만 이하) + 배제 아님(총급여 8,500만·종합소득 7,000만 이하) → MIN(ROUND(납입액×10%), 200만) × 지방 포함 한계세율<br>
+          <b>추징</b> = 중도해지 시 MIN(ROUND(납입액×2.4%), 실제 감면세액) · <b>전환</b> = 3년 경과 후 전환금×10%(최대 300만, 일반 ISA와 공동 한도)
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 2027 달라지는 점 -->
+  <section class="sec" id="change2027">
+    <details class="acc" open>
+      <summary><h2>2027년 달라지는 점 · 확정 / 시행령 대기 / 미확정</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="2027-01-01 전후 연금저축·IRP·ISA 변경·예고 정리 (2026-12-23 기준)">
+          <table>
+            <caption>2027-01-01 전후 연금저축·IRP·ISA 변경·예고 정리 (2026-12-23 기준)</caption>
+            <thead><tr><th>항목</th><th>시점</th><th>내용</th><th>상태</th></tr></thead>
+            <tbody>
+              <tr><td data-label="항목">연금저축 · IRP 세액공제 한도·공제율</td><td data-label="시점">2027-01-01</td><td data-label="내용"><span class="cellv">변경 없음 — 연금저축 600만·합산 900만, 12%/15%(지방 포함 13.2%/16.5%)</span></td><td data-label="상태"><span class="badge ok">변경 없음</span></td></tr>
+              <tr><td data-label="항목">청년 퇴직연금계좌(IRP·DC) 15%</td><td data-label="시점">2027-01-01 이후 납입분</td><td data-label="내용"><span class="cellv">소득 수준 무관 15%(16.5%) — 연금저축 납입분은 제외, 한도는 600/900 그대로</span></td><td data-label="상태"><span class="badge ok">확정 · 시행</span></td></tr>
+              <tr><td data-label="항목">생산적금융 ISA 신설</td><td data-label="시점">2027-01-01 시행</td><td data-label="내용"><span class="cellv">이자·배당 전액 비과세 · 청년 소득공제 10%·200만 · 계좌 출시 2027년 하반기 예고</span></td><td data-label="상태"><span class="badge ok">확정 · 시행</span></td></tr>
+              <tr><td data-label="항목">ISA 만기 전환 추가한도</td><td data-label="시점">2027-01-01</td><td data-label="내용"><span class="cellv">생산적금융 ISA 전환금 합산(300만 공동 한도) · 직전 2개 과세기간 차감</span></td><td data-label="상태"><span class="badge ok">확정 · 시행</span></td></tr>
+              <tr><td data-label="항목">일반 ISA (비과세 200/400만·9.9%·연 2,000만·총 1억)</td><td data-label="시점">2027-01-01</td><td data-label="내용"><span class="cellv">변경 없음 — &#x27;연 4,000만·총 2억·비과세 500/1,000만&#x27; 확대안은 국회 미반영(미시행)</span></td><td data-label="상태"><span class="badge ok">변경 없음</span></td></tr>
+              <tr><td data-label="항목">종신형 연금소득세 3% · 이연퇴직소득 20년 초과 50%</td><td data-label="시점">2026-01-01 시행 중</td><td data-label="내용"><span class="cellv">소득세법 §129①5의2·5의3 (법률 21221호) — 2026년 수령분부터 적용 중</span></td><td data-label="상태"><span class="badge ok">시행 중</span></td></tr>
+              <tr><td data-label="항목">청년 연령 정의(만 15~34세) · 생산적금융 ISA 세부 요건</td><td data-label="시점">2027년 시행령 대기</td><td data-label="내용"><span class="cellv">청년 연령(소득령) · 투자대상 비율(조특령) · 전환금 60일 기한 · 전환금 연금계좌 추가납입 — 미공포</span></td><td data-label="상태"><span class="badge warn">확인 필요</span></td></tr>
+              <tr><td data-label="항목">2027년 기초연금 선정기준액 · 건강보험료율</td><td data-label="시점">2027년 고시 대기</td><td data-label="내용"><span class="cellv">2027년 값 미고시 — 계산에 넣지 않음</span></td><td data-label="상태"><span class="badge warn">확인 필요</span></td></tr>
+              <tr><td data-label="항목">국내주식 장기투자 세제 인센티브(401(k)식 소득공제)</td><td data-label="시점">검토 단계</td><td data-label="내용"><span class="cellv">2027 경제정책방향 발표 — 법·시행령 없음, 계산·안내에 넣지 않음</span></td><td data-label="상태"><span class="badge skip">미확정</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 기준표 -->
+  <section class="sec" id="rateRules">
+    <details class="acc" open>
+      <summary><h2>2027 적용 기준표 — 세액공제 · ISA · 연금수령 · 생산적금융 ISA · 법령 출처</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">표기 원칙 — [공] 법령·기관 원문 확인 / [지] 실무·전문가 정리 / [보] 언론 보도 / ‘확인 필요’ 미확인(확정값 아님). 기준 확인일 2026-12-23.</p>
+        <h3>① 한눈에 보는 핵심 수치 — 2026년 현행 → 2027-01-01~</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="① 한눈에 보는 핵심 수치 — 2026년 현행 → 2027-01-01~">
+          <table>
+            <caption>① 한눈에 보는 핵심 수치 — 2026년 현행 → 2027-01-01~</caption>
+            <thead><tr><th>항목</th><th>2026년 (현행)</th><th>2027-01-01~</th><th>상태 · 근거</th></tr></thead>
+            <tbody>
+              <tr><td data-label="항목">연금저축 세액공제 한도</td><td data-label="2026년 (현행)">연 600만원</td><td data-label="2027-01-01~">동일</td><td data-label="상태 · 근거">[공] 소득세법 §59조의3①</td></tr>
+              <tr><td data-label="항목">연금저축 + IRP 합산 한도</td><td data-label="2026년 (현행)">연 900만원</td><td data-label="2027-01-01~">동일</td><td data-label="상태 · 근거">[공] §59조의3① 단서</td></tr>
+              <tr><td data-label="항목">세액공제율</td><td data-label="2026년 (현행)">12% · 15% (지방 포함 13.2% · 16.5%)</td><td data-label="2027-01-01~">동일 + 청년 퇴직연금계좌 15%</td><td data-label="상태 · 근거">[공] §59조의3① (법률 22151호)</td></tr>
+              <tr><td data-label="항목">15% 소득 기준</td><td data-label="2026년 (현행)">종합소득금액 4,500만 이하 (근로소득만 있으면 총급여 5,500만 이하)</td><td data-label="2027-01-01~">동일</td><td data-label="상태 · 근거">[공] §59조의3①</td></tr>
+              <tr><td data-label="항목">연금계좌 납입한도</td><td data-label="2026년 (현행)">연 1,800만원</td><td data-label="2027-01-01~">동일 + 생산적금융 ISA 전환금 추가납입은 시행령 대기</td><td data-label="상태 · 근거">[공] 소득령 §40조의2② · 추가납입 &#x27;확인 필요&#x27;</td></tr>
+              <tr><td data-label="항목">ISA(일반) 요건</td><td data-label="2026년 (현행)">1인 1계좌 · 3년 이상 · 연 2,000만·총 1억 · 비과세 200만(서민·농어민 400만) · 초과분 9%(9.9%)</td><td data-label="2027-01-01~">변경 없음</td><td data-label="상태 · 근거">[공] 조특법 §91조의18</td></tr>
+              <tr><td data-label="항목">ISA 확대안(연 4,000만·총 2억·비과세 500/1,000만)</td><td data-label="2026년 (현행)">시행된 적 없음 (2024년 정부안, 국회 미반영)</td><td data-label="2027-01-01~">미시행</td><td data-label="상태 · 근거">[공]·[지] 국회예산정책처 — 계산에 넣지 않음</td></tr>
+              <tr><td data-label="항목">생산적금융 ISA</td><td data-label="2026년 (현행)">없음</td><td data-label="2027-01-01~">신설 (2027-01-01 시행 · 계좌 출시 2027년 하반기 예고)</td><td data-label="상태 · 근거">[공] 조특법 §91조의29 (법률 22152호)</td></tr>
+              <tr><td data-label="항목">ISA 만기 → 연금계좌 전환 추가 세액공제</td><td data-label="2026년 (현행)">전환금 10% · 최대 300만 (기본 900만과 별도)</td><td data-label="2027-01-01~">동일 + 생산적금융 ISA 전환금 합산(300만 공동 한도) · 직전 2개 과세기간 차감</td><td data-label="상태 · 근거">[공] 소득세법 §59조의3③④</td></tr>
+              <tr><td data-label="항목">연금수령한도</td><td data-label="2026년 (현행)">평가액 ÷ (11 − 연차) × 120% (11년차 이상 적용 없음)</td><td data-label="2027-01-01~">동일</td><td data-label="상태 · 근거">[공] 소득령 §40조의2③④</td></tr>
+              <tr><td data-label="항목">연금소득세 원천세율</td><td data-label="2026년 (현행)">70세 미만 5%(5.5%) · 70~79세 4%(4.4%) · 80세+·종신형 3%(3.3%)</td><td data-label="2027-01-01~">동일(종신형 3%는 2026-01-01부터)</td><td data-label="상태 · 근거">[공] 소득세법 §129①5의2</td></tr>
+              <tr><td data-label="항목">사적연금 분리과세 기준</td><td data-label="2026년 (현행)">연 1,500만원 이하</td><td data-label="2027-01-01~">동일</td><td data-label="상태 · 근거">[공] 소득세법 §14③9다</td></tr>
+              <tr><td data-label="항목">1,500만원 초과 시</td><td data-label="2026년 (현행)">전액을 종합과세 또는 15% 분리과세(16.5%) 중 선택</td><td data-label="2027-01-01~">동일</td><td data-label="상태 · 근거">[공] §64조의4 · §47조의2</td></tr>
+              <tr><td data-label="항목">연금외수령(중도해지)</td><td data-label="2026년 (현행)">기타소득 15%(지방 포함 16.5%) 분리과세</td><td data-label="2027-01-01~">동일</td><td data-label="상태 · 근거">[공] §21①21 · §129①6나목</td></tr>
+              <tr><td data-label="항목">부득이한 인출</td><td data-label="2026년 (현행)">연금소득으로 보아 연금소득세 3.3~5.5%</td><td data-label="2027-01-01~">동일</td><td data-label="상태 · 근거">[공] 소득령 §20조의2</td></tr>
+              <tr><td data-label="항목">이연퇴직소득 연금수령</td><td data-label="2026년 (현행)">수령연차 10년 이하 70% · 10~20년 60% · 20년 초과 50%</td><td data-label="2027-01-01~">동일(20년 초과 50%는 2026-01-01부터)</td><td data-label="상태 · 근거">[공] §129①5의3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>② 연금저축 · IRP 세액공제 (소득세법 §59조의3①)</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="② 연금저축 · IRP 세액공제 (소득세법 §59조의3①)">
+          <table>
+            <caption>② 연금저축 · IRP 세액공제 (소득세법 §59조의3①)</caption>
+            <thead><tr><th>구분</th><th>기준</th><th>내용 · 함정</th></tr></thead>
+            <tbody>
+              <tr><td data-label="구분">대상</td><td data-label="기준">종합소득이 있는 거주자</td><td data-label="내용 · 함정">근로·사업소득 등이 없으면 세액공제 불가</td></tr>
+              <tr><td data-label="구분">한도</td><td data-label="기준">연금저축 600만 · 합산 900만</td><td data-label="내용 · 함정">연금저축에 900만을 넣어도 공제 대상은 600만. 900만을 채우려면 IRP·DC에 최소 300만</td></tr>
+              <tr><td data-label="구분">공제율</td><td data-label="기준">12% / 15%</td><td data-label="내용 · 함정">종합소득금액 4,500만 이하(근로소득만 있으면 총급여 5,500만 이하) 15% — 1원이라도 넘으면 12%. 지방소득세 포함 13.2% / 16.5%</td></tr>
+              <tr><td data-label="구분">공제 대상 제외</td><td data-label="기준">이연퇴직소득 · 연금계좌 간 이전금액 · 회사 부담금</td><td data-label="내용 · 함정">퇴직연금계좌에 회사가 넣는 부담금과 다른 계좌에서 옮긴 퇴직금은 세액공제 대상이 아님</td></tr>
+              <tr><td data-label="구분">공제 방식</td><td data-label="기준">종합소득산출세액에서 공제</td><td data-label="내용 · 함정">산출세액 한도 — 다른 세액공제로 산출세액이 소진되면 연금계좌 세액공제가 줄 수 있음</td></tr>
+              <tr><td data-label="구분">납입한도(별도)</td><td data-label="기준">연 1,800만원 (연금저축 + 퇴직연금 합산)</td><td data-label="내용 · 함정">세액공제 900만과 다른 숫자. 초과분·공제 못 받은 납입액은 과세제외금액(나중에 인출 시 비과세)</td></tr>
+              <tr><td data-label="구분">추가납입(1,800만과 별도)</td><td data-label="기준">ISA 만기 전환금 · 주택차액 · 연금부동산 양도차액 등</td><td data-label="내용 · 함정">생산적금융 ISA 전환금 추가납입은 2027년 시행령 대기 — 확인 필요</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>③ 2027년 신설 — 청년 퇴직연금계좌 15% (소득세법 §59조의3① · 법률 22151호, 2027-01-01 시행)</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="③ 2027년 신설 — 청년 퇴직연금계좌 15% (소득세법 §59조의3① · 법률 22151호, 2027-01-01 시행)">
+          <table>
+            <caption>③ 2027년 신설 — 청년 퇴직연금계좌 15% (소득세법 §59조의3① · 법률 22151호, 2027-01-01 시행)</caption>
+            <thead><tr><th>구분</th><th>기준</th><th>내용 · 함정</th></tr></thead>
+            <tbody>
+              <tr><td data-label="구분">대상</td><td data-label="기준">종합소득이 있는 &#x27;청년&#x27;의 퇴직연금계좌 납입액</td><td data-label="내용 · 함정">퇴직연금계좌(IRP·DC) 납입분만 — 연금저축계좌 납입액은 청년이어도 12%/15% 그대로</td></tr>
+              <tr><td data-label="구분">공제율</td><td data-label="기준">15% (지방 포함 16.5%)</td><td data-label="내용 · 함정">소득 수준 무관 — 총급여 5,500만을 넘는 청년도 15%. 소득이 없으면 세액공제 자체 불가</td></tr>
+              <tr><td data-label="구분">시기</td><td data-label="기준">2027-01-01 이후 퇴직연금계좌 납입분부터</td><td data-label="내용 · 함정">부칙 §10① — 2026-12-31까지 납입분은 2026년 귀속(종전 12%/15%). 2027년 2월 연말정산(2026년 귀속)에는 적용 안 됨</td></tr>
+              <tr><td data-label="구분">한도</td><td data-label="기준">그대로 600만 / 900만</td><td data-label="내용 · 함정">공제율 상향이지 한도 확대가 아님</td></tr>
+              <tr><td data-label="구분">청년 정의</td><td data-label="기준">대통령령 위임 — 시행령 미공포</td><td data-label="내용 · 함정">정부안·문답자료상 만 15~34세(병역 이행기간 최대 6년 가산) — 확인 필요. 이 계산기는 &#x27;나이로 자동 판정&#x27; 시 만 15~34세 가정</td></tr>
+              <tr><td data-label="구분">혼합 납입</td><td data-label="기준">연금저축 600(12%) + IRP 300(청년 15%)</td><td data-label="내용 · 함정">72만 + 45만 = 117만원(지방 포함 128.7만원) — 연금저축 600만에도 15%를 적용하면 틀림</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>④ ISA(일반) — 2026~2027 현행 유지 (조특법 §91조의18)</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="④ ISA(일반) — 2026~2027 현행 유지 (조특법 §91조의18)">
+          <table>
+            <caption>④ ISA(일반) — 2026~2027 현행 유지 (조특법 §91조의18)</caption>
+            <thead><tr><th>구분</th><th>기준</th><th>내용 · 함정</th></tr></thead>
+            <tbody>
+              <tr><td data-label="구분">가입 대상</td><td data-label="기준">만 19세 이상 거주자 / 만 15세 이상 직전 과세기간 근로소득자</td><td data-label="내용 · 함정">직전 3개 과세기간 중 1회 이상 금융소득종합과세자(이자+배당 2,000만 초과)는 가입 불가·과세특례 미적용</td></tr>
+              <tr><td data-label="구분">계좌 수</td><td data-label="기준">1인 1계좌</td><td data-label="내용 · 함정">&#x27;중개형&#x27;은 계좌 형태, &#x27;서민형·농어민형&#x27;은 세제 유형 — 같은 층위가 아님</td></tr>
+              <tr><td data-label="구분">비과세 한도</td><td data-label="기준">일반형 200만 · 서민형·농어민형 400만</td><td data-label="내용 · 함정">서민형: 직전 과세기간 총급여 5,000만 이하(근로소득만) 또는 종합소득금액 3,800만 이하 — 5,000만 1원이면 일반형. 가입·연장일마다 재판정</td></tr>
+              <tr><td data-label="구분">초과분 과세</td><td data-label="기준">9% 분리과세 (지방 포함 9.9%)</td><td data-label="내용 · 함정">손익통산·수수료 차감 후 순이익 기준. 비과세 한도 적용 순서는 이자소득 → 배당소득. 농어촌특별세 없음</td></tr>
+              <tr><td data-label="구분">납입한도</td><td data-label="기준">연 2,000만×[1+경과연수(최대 4)] − 누적 · 총 1억</td><td data-label="내용 · 함정">1년차 1,200만만 넣으면 2년차 한도 2,800만. 5년차 이상은 1억 − 누적. 이자·배당·재투자금은 납입한도에 불포함</td></tr>
+              <tr><td data-label="구분">의무기간</td><td data-label="기준">계약기간 3년 이상 (최초 계약일 기준)</td><td data-label="내용 · 함정">3년 전 중도해지 → 과세특례 적용 소득세 추징. 원금 초과 인출은 그날 계좌 전체 중도해지로 의제</td></tr>
+              <tr><td data-label="구분">원금 이내 인출</td><td data-label="기준">해지 아님 · 추징 없음</td><td data-label="내용 · 함정">납입원금부터 인출된 것으로 봄(조특령 §93조의4⑬)</td></tr>
+              <tr><td data-label="구분">부득이한 사유</td><td data-label="기준">사망·해외이주, 6개월 내 퇴직·폐업, 3개월 이상 입원·요양, 천재지변, 금융회사 영업정지 등</td><td data-label="내용 · 함정">3년 전 해지여도 과세특례 유지·추징 없음(특별해지사유신고서 제출)</td></tr>
+              <tr><td data-label="구분">추징액 산식</td><td data-label="기준">일반과세 14%+지방(15.4%) 전환과의 차액으로 안내</td><td data-label="내용 · 함정">예: 이익 300만 → 만기 9.9만 vs 중도해지 46.2만 → 차액 36.3만. 산출 방식은 금융사 산출근거 확인 필요</td></tr>
+              <tr><td data-label="구분">ISA 확대안</td><td data-label="기준">연 4,000만·총 2억 · 비과세 500/1,000만</td><td data-label="내용 · 함정">2024년 정부안이 국회에서 반영되지 않음 — 시행된 적 없음. 2027년에도 일반 ISA는 연 2,000만·총 1억·200/400만</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>⑤ ISA 만기 → 연금계좌 전환 · 추가 세액공제 (소득세법 §59조의3③④ · 조특법 §91조의18⑪)</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="⑤ ISA 만기 → 연금계좌 전환 · 추가 세액공제 (소득세법 §59조의3③④ · 조특법 §91조의18⑪)">
+          <table>
+            <caption>⑤ ISA 만기 → 연금계좌 전환 · 추가 세액공제 (소득세법 §59조의3③④ · 조특법 §91조의18⑪)</caption>
+            <thead><tr><th>구분</th><th>기준</th><th>내용 · 함정</th></tr></thead>
+            <tbody>
+              <tr><td data-label="구분">전환 요건</td><td data-label="기준">계약기간 만료 잔액을 만료일부터 60일 이내 연금계좌에 납입</td><td data-label="내용 · 함정">60일을 넘기면 전환금액 아님 → 추가한도 0. 중도해지 자금은 전환금액이 아님</td></tr>
+              <tr><td data-label="구분">추가한도</td><td data-label="기준">전환금액의 10% · 최대 300만원</td><td data-label="내용 · 함정">기본 한도(600/900만)와 별도 → 한 해 최대 공제 대상 1,200만원. 300만원은 공제 대상액 한도(절감액 아님) — 16.5%면 49.5만, 13.2%면 39.6만</td></tr>
+              <tr><td data-label="구분">기본 한도 포함</td><td data-label="기준">전환금액 전액이 납입한 해 연금계좌 납입액에 포함</td><td data-label="내용 · 함정">기본 900만 한도를 채우면 그만큼 기본 공제가 늘고, 추가 300만은 별도</td></tr>
+              <tr><td data-label="구분">귀속</td><td data-label="기준">납입한 날이 속하는 과세기간</td><td data-label="내용 · 함정">12월 말 만기 → 1월 전환은 다음 해 귀속</td></tr>
+              <tr><td data-label="구분">2027년 변경</td><td data-label="기준">생산적금융 ISA 전환금도 합산 · 차감대상 &#x27;직전 2개 과세기간&#x27;</td><td data-label="내용 · 함정">300만원 공동 한도. 2026년에 공제받은 추가한도를 2027년에 차감하는지 해석 여지 — 보수적으로 차감(확인 필요)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>⑥ 생산적금융 ISA (신설 — 조특법 §91조의29 · 법률 22152호, 2027-01-01 시행)</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="⑥ 생산적금융 ISA (신설 — 조특법 §91조의29 · 법률 22152호, 2027-01-01 시행)">
+          <table>
+            <caption>⑥ 생산적금융 ISA (신설 — 조특법 §91조의29 · 법률 22152호, 2027-01-01 시행)</caption>
+            <thead><tr><th>구분</th><th>기준</th><th>내용 · 함정</th></tr></thead>
+            <tbody>
+              <tr><td data-label="구분">시행·가입</td><td data-label="기준">2027-01-01 시행 · 계좌 출시 2027년 하반기 예고</td><td data-label="내용 · 함정">2026-12-23 현재 가입 불가. 2027-01-01 바로 개설된다고 단정하지 말 것</td></tr>
+              <tr><td data-label="구분">가입 대상</td><td data-label="기준">만 19세 이상 / 만 15세 이상 직전 과세기간 근로소득자</td><td data-label="내용 · 함정">직전 3개 과세기간 금융소득종합과세자 제외. 복수 계좌 허용(1인 1계좌 제한 없음)</td></tr>
+              <tr><td data-label="구분">계약·한도</td><td data-label="기준">계약 3년 이상 · 총 2억 · 연 2,000만×[1+경과연수(최대 9)] − 누적</td><td data-label="내용 · 함정">일반 ISA·청년도약계좌·청년미래적금 만기 잔액은 다음 달 말일까지 일시납 가능</td></tr>
+              <tr><td data-label="구분">세제 혜택</td><td data-label="기준">이자·배당 전액 비과세 (한도 없음)</td><td data-label="내용 · 함정">농어촌특별세 비과세(법률 22147호). 일반 ISA 같은 200/400만 한도·9.9% 없음</td></tr>
+              <tr><td data-label="구분">투자 대상</td><td data-label="기준">국내 상장주식 · 국내주식 60% 이상 집합투자기구 · 국민성장펀드 · BDC · 예탁금</td><td data-label="내용 · 함정">해외 상장주식, 해외지수 추종 국내 ETF(S&amp;P500·나스닥100 등), 외국 집합투자증권 투자 불가</td></tr>
+              <tr><td data-label="구분">청년 소득공제</td><td data-label="기준">납입금의 10% · 연 200만원 한도 — 종합소득금액에서 공제(소득공제)</td><td data-label="내용 · 함정">가입 요건: 직전 총급여 7,500만 이하 또는 종합소득금액 6,300만 이하. 배제: 해당 과세기간 총급여 8,500만 초과 또는 종합소득금액 7,000만 초과. &#x27;200만원 환급&#x27; 아님 — 16.5% 구간이면 33만원</td></tr>
+              <tr><td data-label="구분">추징</td><td data-label="기준">3년 전 인출·중도해지 → 납입액×2.4% (실제 감면세액이 더 적으면 실제 감면세액만)</td><td data-label="내용 · 함정">비과세 감면 소득세 상당액도 별도 추징 — 사망 등 부득이한 사유는 제외</td></tr>
+              <tr><td data-label="구분">만기 전환</td><td data-label="기준">3년 경과 후 잔액을 연금계좌로 전환 → 추가한도 10%·300만(일반 ISA와 공동)</td><td data-label="내용 · 함정">60일 기한 적용 여부·연금계좌 추가납입(소득령 §40조의2②)은 시행령 대기 — 확인 필요</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>⑦ 연금 수령 — 요건 · 한도 · 연금소득세 · 1,500만원 (소득령 §40조의2③④ · 소득세법 §129①5의2 · §14③9)</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="⑦ 연금 수령 — 요건 · 한도 · 연금소득세 · 1,500만원 (소득령 §40조의2③④ · 소득세법 §129①5의2 · §14③9)">
+          <table>
+            <caption>⑦ 연금 수령 — 요건 · 한도 · 연금소득세 · 1,500만원 (소득령 §40조의2③④ · 소득세법 §129①5의2 · §14③9)</caption>
+            <thead><tr><th>구분</th><th>기준</th><th>내용 · 함정</th></tr></thead>
+            <tbody>
+              <tr><td data-label="구분">연금수령 요건 3가지</td><td data-label="기준">① 만 55세 이후 개시 신청 ② 가입 5년 경과 ③ 연금수령한도 이내</td><td data-label="내용 · 함정">하나라도 못 맞추면 연금외수령 → 기타소득 15%(16.5%). 이연퇴직소득이 있는 계좌는 5년 요건 배제</td></tr>
+              <tr><td data-label="구분">연금수령한도</td><td data-label="기준">계좌평가액 ÷ (11 − 연금수령연차) × 120%</td><td data-label="내용 · 함정">평가액은 과세기간 개시일(1.1) 현재 — 개시 신청 과세기간은 신청일 평가액. 11년차 이상은 한도 없음. 1년차 1.2억 → 1,440만 · 3년차 1억 → 1,500만 · 10년차 5,000만 → 6,000만</td></tr>
+              <tr><td data-label="구분">연금수령연차</td><td data-label="기준">최초로 연금수령할 수 있는 날(55세·5년 중 늦은 날)이 속한 과세기간이 1년차</td><td data-label="내용 · 함정">개시 신청일이 아니라 최초 수령 가능일 기준. 2013-03-01 전 가입은 6년차 기산, 상속 승계 시 피상속인 연차 승계</td></tr>
+              <tr><td data-label="구분">연금소득세율</td><td data-label="기준">70세 미만 5%(5.5%) · 70~79세 4%(4.4%) · 80세 이상 3%(3.3%) · 종신형 3%(3.3%)</td><td data-label="내용 · 함정">수령일 현재 나이. 두 요건 동시 충족 시 낮은 세율. 공적연금은 기본세율로 별도</td></tr>
+              <tr><td data-label="구분">분리과세 기준</td><td data-label="기준">연 1,500만원 이하 (사람별 합산)</td><td data-label="내용 · 함정">연금저축·IRP에서 세액공제 받은 납입액 + 운용수익만. 공적연금·이연퇴직소득·과세제외금액·부득이한 인출은 제외</td></tr>
+              <tr><td data-label="구분">1,500만원 초과</td><td data-label="기준">그 해 사적연금소득 전액을 ① 종합과세 ② 15% 분리과세(16.5%) 중 선택</td><td data-label="내용 · 함정">초과분에만 16.5%가 아님 — 전액이 대상. 다른 종합소득금액이 있으면 양쪽 모두 그 소득의 결정세액을 포함해 비교(§64조의4②) — 다른 소득이 적으면 종합과세가 유리</td></tr>
+              <tr><td data-label="구분">연금소득공제</td><td data-label="기준">350만↓ 전액 · 700만까지 40% · 1,400만까지 20% · 초과 10% (한도 900만)</td><td data-label="내용 · 함정">종합과세를 선택한 경우에만. 700만 → 490만 · 1,400만 → 630만 · 2,000만 → 690만</td></tr>
+              <tr><td data-label="구분">경로우대(노인) 추가공제</td><td data-label="기준">70세 이상 1명당 연 100만원</td><td data-label="내용 · 함정">소득세법 §51①1 — 65~69세는 대상 아님. 기본공제 150만원과 별도 · 종합과세를 선택한 경우에만 적용(종합과세 비교 시 자동 반영)</td></tr>
+              <tr><td data-label="구분">인출 순서</td><td data-label="기준">과세제외금액 → 이연퇴직소득 → 세액공제 받은 납입액+운용소득</td><td data-label="내용 · 함정">한도 초과 인출은 연금수령분이 먼저. 일부 인출 시 투자원금부터 인출된 것으로 봄</td></tr>
+              <tr><td data-label="구분">이연퇴직소득</td><td data-label="기준">연금수령 시 실제 수령연차 10년 이하 70% · 10~20년 60% · 20년 초과 50%</td><td data-label="내용 · 함정">연금외수령 시 100%(퇴직소득세). 1,500만원 분리과세 기준에 포함되지 않음</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>⑧ 중도해지 · 연금외수령 · 부득이한 인출 (소득세법 §21①21 · 소득령 §20조의2 · 시행규칙 §11조의2)</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="⑧ 중도해지 · 연금외수령 · 부득이한 인출 (소득세법 §21①21 · 소득령 §20조의2 · 시행규칙 §11조의2)">
+          <table>
+            <caption>⑧ 중도해지 · 연금외수령 · 부득이한 인출 (소득세법 §21①21 · 소득령 §20조의2 · 시행규칙 §11조의2)</caption>
+            <thead><tr><th>구분</th><th>기준</th><th>내용 · 함정</th></tr></thead>
+            <tbody>
+              <tr><td data-label="구분">연금외수령</td><td data-label="기준">기타소득 15% (지방 포함 16.5%) 분리과세</td><td data-label="내용 · 함정">55세 전, 가입 5년 미경과, 개시 신청 전, 한도 초과 인출. 과세제외금액은 세금 없음, 이연퇴직소득은 퇴직소득세 별도</td></tr>
+              <tr><td data-label="구분">한도 초과 인출</td><td data-label="기준">초과분만 연금외수령 16.5%</td><td data-label="내용 · 함정">예: 1년차 한도 1,440만, 2,000만 인출 → 1,440만×5.5% + 560만×16.5% = 171.6만원</td></tr>
+              <tr><td data-label="구분">부득이한 인출</td><td data-label="기준">연금수령으로 보아 연금소득세율(3.3~5.5%) · 분리과세 · 1,500만 합산 제외</td><td data-label="내용 · 함정">16.5% 아님. 사유 확인일(의료비는 의료비 지급일)부터 6개월(180일 가정) 이내 서류 제출</td></tr>
+              <tr><td data-label="구분">부득이한 사유</td><td data-label="기준">천재지변 · 사망·해외이주 · 3개월 이상 요양(본인·부양가족) · 재난 15일 이상 입원 · 파산·개인회생 · 금융회사 영업정지 · 의료비</td><td data-label="내용 · 함정">3개월 이상 요양·재난 한도 = 의료비+간병비 + 휴직월수×150만 + 200만원 · 의료비 한도 = 의료비+간병비 — 초과분은 연금외수령 16.5%. 의료목적 의료비 세부 한도·요건은 확인 필요</td></tr>
+              <tr><td data-label="구분">기한 경과</td><td data-label="기준">사유 확인일부터 6개월 경과 → 부득이한 인출 아님</td><td data-label="내용 · 함정">전액 연금외수령 16.5%</td></tr>
+              <tr><td data-label="구분">연금저축 vs IRP</td><td data-label="기준">연금저축: 세금 부담 시 인출 가능 / IRP·퇴직연금: 근로자퇴직급여보장법상 사유 외 중도 인출 자체가 제한</td><td data-label="내용 · 함정">세금 문제와 인출 가능 여부는 별개</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>⑨ 자주 틀리는 함정 15선</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="⑨ 자주 틀리는 함정 15선">
+          <table>
+            <caption>⑨ 자주 틀리는 함정 15선</caption>
+            <thead><tr><th>#</th><th>함정</th><th>올바른 계산 · 근거</th></tr></thead>
+            <tbody>
+              <tr><td data-label="#">1</td><td data-label="함정">ISA 한도를 4,000만·2억으로 안다</td><td data-label="올바른 계산 · 근거">일반 ISA는 연 2,000만·총 1억·비과세 200/400만·9.9% — 확대안은 법이 된 적 없음</td></tr>
+              <tr><td data-label="#">2</td><td data-label="함정">연금저축 900만 넣으면 900만 공제</td><td data-label="올바른 계산 · 근거">연금저축은 600만 한도 — 900만은 IRP·DC에 최소 300만을 넣어야 채워짐</td></tr>
+              <tr><td data-label="#">3</td><td data-label="함정">납입한도 1,800만 = 세액공제 한도 900만</td><td data-label="올바른 계산 · 근거">1,800만은 납입한도, 900만은 세액공제 한도 — 초과분은 과세제외금액</td></tr>
+              <tr><td data-label="#">4</td><td data-label="함정">ISA 한도를 매년 2,000만으로 계산</td><td data-label="올바른 계산 · 근거">연 2,000만×[1+경과연수(최대 4)] − 누적 · 총 1억. 미사용 한도 이월</td></tr>
+              <tr><td data-label="#">5</td><td data-label="함정">ISA 이자·배당·재투자금을 납입한도에 포함</td><td data-label="올바른 계산 · 근거">포함하지 않음(조특령 §93조의4⑫)</td></tr>
+              <tr><td data-label="#">6</td><td data-label="함정">ISA 서민형 요건을 현재 소득으로 판정</td><td data-label="올바른 계산 · 근거">가입·연장일 기준 직전 과세기간 소득 — 유지 중 소득이 늘어도 다음 연장 시 재판정</td></tr>
+              <tr><td data-label="#">7</td><td data-label="함정">9%와 9.9%, 12%/15%와 13.2%/16.5% 혼동</td><td data-label="올바른 계산 · 근거">법 문언은 본세 — 지방소득세 10% 가산 포함 수치로 병기</td></tr>
+              <tr><td data-label="#">8</td><td data-label="함정">청년 15%를 연금저축에도 적용</td><td data-label="올바른 계산 · 근거">청년 15%는 퇴직연금계좌(IRP·DC) 납입분만 — 연금저축은 12%/15% 그대로</td></tr>
+              <tr><td data-label="#">9</td><td data-label="함정">청년 15%를 2026년 귀속 연말정산에 적용</td><td data-label="올바른 계산 · 근거">2027-01-01 이후 납입분부터 — 2027년 2월 연말정산(2026년 귀속)은 종전 12%/15%</td></tr>
+              <tr><td data-label="#">10</td><td data-label="함정">생산적금융 ISA를 2027년 1월부터 가입 가능하다고 봄</td><td data-label="올바른 계산 · 근거">2027-01-01 시행이지만 계좌 출시는 2027년 하반기 예고 — 2026년 가입 불가</td></tr>
+              <tr><td data-label="#">11</td><td data-label="함정">생산적금융 ISA 청년 소득공제 200만을 환급으로 안다</td><td data-label="올바른 계산 · 근거">소득공제 — 과세표준 1,400~5,000만 구간(16.5%)이면 33만원 절감</td></tr>
+              <tr><td data-label="#">12</td><td data-label="함정">생산적금융 ISA 추징을 납입액×2.4%로만 계산</td><td data-label="올바른 계산 · 근거">실제 감면세액이 더 적으면 실제 감면세액만 추징 — 예: 24만 vs 16.5만 → 16.5만</td></tr>
+              <tr><td data-label="#">13</td><td data-label="함정">ISA 만기 전환 60일을 넘겨도 전환금으로 봄</td><td data-label="올바른 계산 · 근거">만료일부터 60일 이내만 — 65일째는 추가한도 0</td></tr>
+              <tr><td data-label="#">14</td><td data-label="함정">1,500만원을 넘으면 초과분에만 16.5%</td><td data-label="올바른 계산 · 근거">전액이 종합과세 또는 16.5% 중 선택 대상 — 다른 소득 적으면 종합과세가 유리</td></tr>
+              <tr><td data-label="#">15</td><td data-label="함정">부득이한 인출도 16.5%</td><td data-label="올바른 계산 · 근거">연금수령으로 보아 연금소득세율(3.3~5.5%) — 1,500만 합산 제외. 6개월 지나면 16.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq">
+    <h2>자주 묻는 질문</h2>
+    <p class="sub">2027 연금저축 · IRP · ISA 절세에서 가장 많이 나오는 질문만 모았습니다.</p>
+    <details>
+      <summary>연금저축·IRP 세액공제는 최대 얼마이고 공제율은 어떻게 되나요?</summary>
+      <div class="a">세액공제 대상은 연금저축 연 600만 원, 연금저축과 IRP·DC퇴직연금을 합쳐 연 900만 원입니다. 공제율은 종합소득금액 4,500만 원 이하(근로소득만 있으면 총급여 5,500만 원 이하)이면 15%, 넘으면 12%이고, 지방소득세까지 더하면 16.5%·13.2%입니다. 15% 기준은 &#x27;이하&#x27;라서 5,500만 원 1원이라도 넘으면 12%로 떨어집니다. 900만 원을 다 채우려면 연금저축만으로는 안 되고 연금저축 600만 원 + IRP·DC 최소 300만 원이 필요합니다. 연금저축·IRP·DC 납입한도는 별도로 연 1,800만 원이며, 공제 대상 900만 원을 초과한 납입액은 과세제외금액으로 나중에 인출할 때 세금이 없습니다.</div>
+    </details>
+    <details>
+      <summary>2027년 신설된 &#x27;청년 퇴직연금 15%&#x27;는 누가 받나요?</summary>
+      <div class="a">2027-01-01 이후 퇴직연금계좌(IRP·DC)에 납입한 금액부터, &#x27;청년&#x27;의 퇴직연금계좌 납입분에 소득 수준과 무관하게 15%(지방 포함 16.5%)를 적용합니다. 연금저축계좌 납입액은 청년이어도 종전 12%/15% 그대로이고, 한도도 연금저축 600만·합산 900만 그대로입니다(공제율 상향이지 한도 확대가 아님). &#x27;청년&#x27;의 연령 정의는 대통령령에 위임되어 2026-12-23 현재 시행령이 공포되지 않았습니다 — 정부안·문답자료상 만 15~34세(병역 이행기간 최대 6년 가산) 기준이라 이 계산기는 &#x27;나이로 자동 판정&#x27; 시 만 15~34세를 가정하며, 시행령 확인이 필요합니다. 2026년 귀속(2027년 2월 연말정산)에는 적용되지 않습니다.</div>
+    </details>
+    <details>
+      <summary>ISA 만기 잔액을 연금계좌로 옮기면 세액공제를 얼마나 더 받나요?</summary>
+      <div class="a">ISA(일반)는 계약기간이 만료되면 만료일부터 60일 이내에 잔액을 연금계좌에 납입할 수 있고, 그 전환금액의 10%(최대 300만 원)를 기본 한도(600/900만 원)와 별도로 추가 세액공제 대상에 넣습니다. 전환금 전액은 그 해 연금계좌 납입액에 포함되어 기본 900만 원 한도를 채우고, 추가 300만 원은 별도입니다(한 해 최대 공제 대상 1,200만 원). 300만 원은 공제 대상액 한도이지 환급액이 아니어서 16.5% 구간이면 49.5만 원, 13.2% 구간이면 39.6만 원을 절감합니다. 2027년부터는 생산적금융 ISA 전환금도 같은 300만 원 한도에 합산되고, 직전 2개 과세기간에 이 항목으로 공제받은 금액을 차감합니다. 만료일부터 60일을 넘기면 전환금이 아니어서 추가한도가 0입니다.</div>
+    </details>
+    <details>
+      <summary>ISA 계좌의 세금은 어떻게 계산되나요?</summary>
+      <div class="a">ISA는 1인 1계좌·계약기간 3년 이상으로, 만기 시 손익통산·수수료 차감 후 순이익에서 비과세 한도를 뺀 금액에 9% 소득세(지방소득세 포함 9.9%)를 분리과세합니다. 비과세 한도는 일반형 200만 원, 서민형·농어민형 400만 원입니다. 서민형은 가입·연장일 기준 직전 과세기간 총급여 5,000만 원 이하이면서 종합소득금액 3,800만 원 이하일 때 해당하며, 5,000만 원 1원이라도 넘으면 일반형입니다. 납입한도는 연 2,000만 원×[1+경과연수(최대 4)]−누적 납입액, 총 1억 원입니다(이자·배당·재투자금은 납입한도에 포함하지 않음). 계약기간 3년 전 중도해지하면 과세특례가 상실되어 일반과세(14%+지방 1.4%=15.4%)와의 차액을 추징합니다. 원금 이내 인출은 해지가 아니지만, 원금을 넘는 인출은 그날 계좌 전체를 중도해지한 것으로 봅니다.</div>
+    </details>
+    <details>
+      <summary>연금수령한도와 연금소득세는 어떻게 되나요?</summary>
+      <div class="a">연금수령 요건은 ① 만 55세 이후 연금수령 개시 신청 ② 가입 후 5년 경과 ③ 연금수령한도 이내 세 가지입니다. 연금수령한도는 &#x27;과세기간 개시일 현재 평가액 ÷ (11 − 연금수령연차) × 120%&#x27;이고 11년차 이상은 한도가 없습니다(1년차 1.2억 원 → 1,440만 원, 3년차 1억 원 → 1,500만 원). 연금소득세율은 수령일 현재 나이 기준으로 70세 미만 5%(지방 포함 5.5%), 70~79세 4%(4.4%), 80세 이상 3%(3.3%)이며, 종신형 연금계약은 나이와 무관하게 3%(3.3%)입니다. 연금수령연차는 개시 신청일이 아니라 최초로 연금수령할 수 있는 날(만 55세와 가입 5년 중 늦은 날)이 속한 과세기간이 1년차입니다. 한도를 넘겨 인출한 금액은 연금외수령으로 보아 16.5%가 적용됩니다.</div>
+    </details>
+    <details>
+      <summary>사적연금 1,500만 원을 넘으면 세금이 어떻게 달라지나요?</summary>
+      <div class="a">연금저축·IRP에서 세액공제를 받은 재원으로 받는 사적연금소득이 사람별 합산 연 1,500만 원을 넘으면, 그 해 사적연금소득 전액이 ① 종합과세 ② 15% 분리과세(지방 포함 16.5%) 중 선택 대상이 됩니다. 초과분에만 16.5%가 붙는 것이 아닙니다. 다른 종합소득금액이 있다면 양쪽 모두 그 소득의 결정세액을 포함해 비교해야 정확합니다(다른 소득이 적으면 종합과세가 유리할 수 있음). 종합과세를 고르면 연금소득공제(350만 원 이하 전액, 700만 원까지 40%, 1,400만 원까지 20%, 초과 10%·한도 900만 원), 기본공제 150만 원, 70세 이상 경로우대 100만 원이 반영됩니다. 공적연금·이연퇴직소득·과세제외금액·부득이한 인출은 1,500만 원 합산에서 빠집니다.</div>
+    </details>
+    <details>
+      <summary>부득이한 인출은 세금이 어떻게 되나요?</summary>
+      <div class="a">천재지변, 사망·해외이주, 3개월 이상 요양, 재난 15일 이상 입원, 파산·개인회생, 금융회사 영업정지, 의료비 같은 부득이한 사유로 인출하면 연금외수령(16.5%)이 아니라 연금수령으로 보아 연금소득세율(3.3~5.5%)로 분리과세하고 1,500만 원 합산에서 제외합니다. 사유 확인일(의료비는 의료비 지급일)부터 6개월(이 계산기는 180일로 가정) 이내에 확인서류를 금융회사에 내야 하고, 기간을 넘기면 전액 연금외수령 16.5%입니다. 3개월 이상 요양·재난 사유는 한도가 &#x27;의료비+간병비+휴직·휴업월수×150만 원+200만 원&#x27;, 의료비 사유는 &#x27;의료비+간병비&#x27;이고 초과분은 16.5%입니다. 사망·해외이주·천재지변·파산 등은 금액 한도가 없습니다.</div>
+    </details>
+    <details>
+      <summary>생산적금융 ISA는 무엇이고 언제 가입할 수 있나요?</summary>
+      <div class="a">2027-01-01 시행되는 신설 제도(조특법 §91조의29, 법률 22152호)로 이자·배당 전액이 비과세(한도 없음, 농어촌특별세도 비과세)입니다. 다만 계좌 출시는 2027년 하반기 예고라 2026-12-23 현재 가입할 수 없습니다. 청년이 가입 요건(직전 과세기간 총급여 7,500만 원 이하 또는 종합소득금액 6,300만 원 이하)을 충족하면 납입금의 10%·연 200만 원 한도로 소득공제를 받습니다 — 세액공제가 아니라 소득공제이므로 16.5% 구간이면 33만 원 절감입니다. 해당 과세기간 총급여 8,500만 원 초과 또는 종합소득금액 7,000만 원 초과면 그 해 소득공제는 배제됩니다(계좌·비과세는 유지). 3년 전 인출·중도해지 시 납입액×2.4%를 추징하되 실제 감면받은 세액이 더 적으면 그만큼만 추징합니다. 3년 경과 후 잔액을 연금계좌로 전환하면 일반 ISA와 공동 300만 원 한도로 추가 세액공제 대상이 됩니다. 청년 연령·투자 대상 비율 등 세부는 2027년 시행령 대기(확인 필요)입니다.</div>
+    </details>
+    <details>
+      <summary>2026년과 2027년은 무엇이 달라지나요?</summary>
+      <div class="a">2026-12-22 공포된 소득세법(법률 22151호)·조세특례제한법(법률 22152호)으로 2027-01-01부터 ① 청년 퇴직연금계좌(IRP·DC) 납입액 15% ② 생산적금융 ISA 신설 ③ ISA 만기 전환 추가한도에 생산적금융 ISA 전환금 합산·직전 2개 과세기간 차감이 적용됩니다. 반면 일반 ISA(연 2,000만·총 1억·비과세 200/400만·9.9%)와 연금저축·IRP 한도·공제율(600/900만·12%/15%)은 그대로입니다. &#x27;연 4,000만·총 2억·비과세 500/1,000만&#x27; ISA 확대안은 2024년 정부안이 국회에서 반영되지 않아 시행된 적이 없고, 국내주식 장기투자 세제 인센티브(401(k)식 소득공제)도 검토 단계로 법·시행령이 없습니다. 2026년 귀속은 종전 12%/15%가 적용됩니다.</div>
+    </details>
+    <details>
+      <summary>이 계산기의 결과를 실제 세액으로 봐도 되나요?</summary>
+      <div class="a">이 계산기는 2026-12-23 확인 기준의 일반 계산 도구이며 법률·세무 자문이 아닙니다. 세액공제는 산출세액 한도 내에서만 받을 수 있어 다른 세액공제로 산출세액이 사라지면 연금계좌 세액공제가 줄 수 있고, 실제 환급액은 연말정산 결과에 따릅니다. ISA 중도해지 추징액 산식, 생산적금융 ISA 세부 요건, 청년 연령 기준(시행령), 전환금 60일 기한 등 &#x27;확인 필요&#x27; 항목은 확정값처럼 안내하지 않았습니다. 실제 가입 가능 여부·세액은 금융회사·국세청·공단 확인과 개별 사실관계에 따라 달라집니다.</div>
+    </details>
+  </section>
+
+  <!-- sources -->
+  <section class="sec">
+    <details class="acc" open>
+      <summary><h2>이 페이지가 숫자를 확인한 방법 · 법령 출처</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">2026-12-23 확인 시점의 국가법령정보센터 조문·개정문, 국세청 안내, 금융감독원·금융위원회·기획재정부·국회예산정책처·보건복지부 자료를 대조했습니다. 계산기는 키트의 QA 시나리오와 계산 결과가 원 단위까지 일치하는지 자동 검증했습니다.</p>
+        <ul class="src">
+          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 소득세법 §59조의3 · §20조의3 · §14③9 · §47조의2 · §64조의4 · §129①5의2·5의3 — 소득세법 [시행 2027-01-01, 법률 제22151호] 개정문 · 부칙 §10①</a></li>
+          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 소득세법 시행령 §40조의2②③④ · §40조의3 · §20조의2 · §118조의2③ · 시행규칙 §11조의2</a></li>
+          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 조세특례제한법 §91조의18(ISA) · §91조의29(생산적금융 ISA, 법률 제22152호) · 조특령 §93조의4 · 농어촌특별세법 §4 (법률 제22147호)</a></li>
+          <li><a href="https://www.law.go.kr/" target="_blank" rel="noopener">국가법령정보센터 — 국민건강보험법 시행령 §41 · 시행규칙 §44 · 근로자퇴직급여보장법 §24</a></li>
+          <li><a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청 — 연금소득(원천징수세율·연금계좌 과세) · 세율(연금계좌) · 연금소득금액 계산·연금소득공제</a></li>
+          <li><a href="https://100lifeplan.fss.or.kr/" target="_blank" rel="noopener">금융감독원 통합연금포털 — 연금수령 안내 · 유지·해지 유의사항</a></li>
+          <li><a href="https://www.fsc.go.kr/" target="_blank" rel="noopener">금융위원회 — 코리아 프리미엄 위크 2026 (2026-09-28) — 생산적금융 ISA 2027년 하반기 출시 예고</a></li>
+          <li><a href="https://www.moef.go.kr/" target="_blank" rel="noopener">기획재정부 · 국회예산정책처 — 2026년 세제개편안(2026-08-03) · 정부안 확정(2026-09-01) · 2026년 개정세법 심의 결과(2026-12-18)</a></li>
+          <li><a href="https://www.nhis.or.kr/" target="_blank" rel="noopener">보건복지부 · 국민건강보험공단 — 기초연금 지급대상자 선정기준액·기준연금액 고시(제2026-156호) · 2026년 기초연금 사업안내 · 피부양자 소득·재산요건</a></li>
+        </ul>
+        <p class="note" style="margin:10px 0 0">계산 결과는 참고용 추정치이며 세무·법률 자문이 아닙니다. 실제 세액은 금융회사·국세청 확인과 연말정산 결과로 확정됩니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 엑셀 키트 미리보기 (판매 URL 승인 후 KIT_CONFIG.url 한 곳만 바꾸면 연결) -->
+  <section class="sec" id="kit-preview">
+    <details class="acc">
+      <summary><h2>연금저축 · IRP · ISA 절세 올인원 엑셀 키트 구성 — 9시트 · 입력 48항목 · 비교표 6종</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">이 페이지와 같은 계산 모델을 담은 엑셀 키트의 구성입니다. 내 조건을 입력해 세액공제·ISA·연금수령·생산적금융 ISA·절세 비교를 한 파일에서 계산합니다.</p>
+        <ul class="list">
+          <li data-n="1"><b>00_사용설명서</b> — 시작 순서 · 색상 규칙 · 2027 기준 요약 · 면책</li>
+          <li data-n="2"><b>01_기본입력</b> — 소득·연령·귀속(6), 연금저축·IRP(2), ISA(10), 만기 전환(5), 연금 수령(9), 부득이한 인출(5), 생산적금융 ISA(11) — 48항목</li>
+          <li data-n="3"><b>02_세액공제_계산</b> — 공제율 판정, 600/900 한도, 청년 IRP 15%, 전환 추가 300만, 직전 2개 과세기간 차감, 납입한도 1,800만 점검, 절감액</li>
+          <li data-n="4"><b>03_ISA_계산</b> — 세제 유형 판정(200/400만), 9.9% 과세, 납입한도 이월·총 1억, 원금 초과 인출 의제, 중도해지 추징, 만기 전환</li>
+          <li data-n="5"><b>04_연금수령_계산</b> — 요건 3가지, 연금수령한도, 연금소득세율(70/80세), 1,500만원 분리과세/16.5%/종합과세 비교, 한도 초과 인출, 부득이한 인출</li>
+          <li data-n="6"><b>05_생산적금융ISA</b> — 전액 비과세 효과, 청년 소득공제(10%·200만), 배제 요건, 추징 2.4%, 만기 전환, 투자 제한</li>
+          <li data-n="7"><b>06_절세비교_시나리오</b> — ISA 수익 구간별 세금, 소득 구간별 세액공제, 전환금 구간별 추가 절감, 1,500만원 경계, 2026 vs 2027 청년 IRP, 내 조건 절세 합계</li>
+          <li data-n="8"><b>07_대시보드</b> — 핵심 KPI 8개 + 네이티브 차트 5종</li>
+          <li data-n="9"><b>08_기준표_법령요약</b> — 한도·세율·요건 표, 2027-01-01 시행·시행령 대기·미확정, 함정 24선, 출처</li>
+        </ul>
+        <a class="res-cta is-pending" href="#kit-preview" data-kit-cta data-kit-pending-href="#kit-preview">
+          <span class="res-cta-t">2027 연금저축 · IRP · ISA 절세 · 세액공제 · 만기 수령 올인원 시뮬레이터 엑셀 키트 (9시트 · 입력 48항목 · 비교표 6종)</span>
+          <span class="res-cta-p" data-kit-cta-label>준비 중 · 구성 보기 →</span>
+        </a>
+        <p class="note" id="kitNote" style="margin:10px 0 0"><b>준비 중.</b> 판매 링크가 승인되면 이 안내와 버튼이 판매 페이지로 연결됩니다. 이 페이지는 제휴·상품 판매 링크를 싣지 않으며, 계산 결과는 참고용 추정치입니다.</p>
+      </div>
+    </details>
+  </section>
+
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid bk-rel-grid--four">
+    <a class="bk-rel-card" href="/income-tax-calculator/">
+      <span class="bk-rel-tag">종합소득세</span>
+      <b>종합소득세 계산기</b>
+      <span class="bk-rel-sub">2026년 귀속 단순·기준경비율·장부 3방법 비교·3.3%→2.2% 환급·절세</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/year-end-tax-calculator/">
+      <span class="bk-rel-tag">연말정산</span>
+      <b>연말정산 환급금 계산기</b>
+      <span class="bk-rel-sub">2026년 귀속 예상 환급액·추가 납부와 공제 한도 진단</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/health-insurance-calculator/">
+      <span class="bk-rel-tag">퇴직·건강보험</span>
+      <b>2027 건강보험료 비교 계산기</b>
+      <span class="bk-rel-sub">피부양자 탈락 판정·지역가입자·임의계속가입 36개월 손익</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/property-tax-calculator/">
+      <span class="bk-rel-tag">부동산 세금</span>
+      <b>2027 부동산 세금 계산기</b>
+      <span class="bk-rel-sub">취득세·양도소득세·증여세 한 화면 — 생애최초·다주택 중과·장기거주 공제</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+  <footer>
+    <div class="fl">
+      <a href="/">bykosh 허브</a>
+      <a href="/year-end-tax-calculator/">연말정산 계산기</a>
+      <a href="/income-tax-calculator/">종합소득세 계산기</a>
+      <a href="/health-insurance-calculator/">건강보험료 계산기</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p>2027 연금저축 · IRP · ISA 절세 계산기 (2027-01-01 기준) · 기준 확인일 2026-12-23 · 최종 업데이트 2026-12-23</p>
+    <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 연금저축 · IRP · ISA 절세 계산기",
+      "url": "https://bykosh.com/pension-isa-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "description": "연금저축·IRP 세액공제(600/900만·12%/15%·청년 퇴직연금 15%), ISA 만기전환 추가 세액공제(10%·300만), ISA 비과세 200/400만·9.9% 분리과세, 연금수령한도·연금소득세(5.5/4.4/3.3%), 1,500만원 초과 종합과세 vs 16.5% 비교, 부득이한 인출, 생산적금융 ISA를 계산합니다.",
+      "featureList": [
+        "연금저축 600만·IRP 포함 900만 한도, 총급여 5,500만 / 종합소득금액 4,500만 기준 15%·12%(지방 포함 16.5%·13.2%)",
+        "청년 퇴직연금계좌(IRP·DC) 15% — 2027-01-01 이후 납입분·소득 무관·연금저축은 제외, 나이 자동 판정(만 15~34세 가정·시행령 확인 필요)",
+        "ISA 만기 → 연금계좌 전환 추가 세액공제 — 전환금 10%·최대 300만(기본 한도와 별도), 만료일부터 60일 이내, 생산적금융 ISA 전환금 합산·직전 2개 과세기간 차감",
+        "ISA 일반형 200만 / 서민형·농어민형 400만 비과세, 초과분 9%+지방 0.9%=9.9%, 납입한도 2,000만×[1+경과연수(최대 4)]−누적·총 1억",
+        "ISA 원금 초과 인출 중도해지 의제·부득이 사유·3년 미만 해지 추징(일반과세 15.4%와의 차액)",
+        "연금수령 요건 3가지(55세·5년·한도), 연금수령한도 평가액÷(11−연차)×120%(11년차 이상 한도 없음), 연금소득세 5.5/4.4/3.3%(종신형 3.3%)",
+        "1,500만원 초과 시 전액 종합과세 vs 16.5% 분리과세 비교 — 다른 종합소득금액의 결정세액 포함, 연금소득공제·기본공제 150만·70세 이상 경로우대 100만",
+        "부득이한 인출 — 사유별 적격 판정·6개월(180일 가정)·금액 한도(의료비+간병비+휴직월×150만+200만), 적격분 연금소득세율·초과분 16.5%",
+        "생산적금융 ISA — 이자·배당 전액 비과세, 청년 소득공제 10%·연 200만(소득공제), 한계세율 절감액, 중도해지 추징 MIN(납입액×2.4%, 실제 감면세액), 3년 후 전환 추가한도",
+        "비교표 — ISA 수익 구간별 세금, 총급여 구간별 세액공제, 전환금 구간별 추가 절감, 1,500만원 경계, 2026 vs 2027 청년 퇴직연금"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "연금저축·IRP 세액공제는 최대 얼마이고 공제율은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "세액공제 대상은 연금저축 연 600만 원, 연금저축과 IRP·DC퇴직연금을 합쳐 연 900만 원입니다. 공제율은 종합소득금액 4,500만 원 이하(근로소득만 있으면 총급여 5,500만 원 이하)이면 15%, 넘으면 12%이고, 지방소득세까지 더하면 16.5%·13.2%입니다. 15% 기준은 '이하'라서 5,500만 원 1원이라도 넘으면 12%로 떨어집니다. 900만 원을 다 채우려면 연금저축만으로는 안 되고 연금저축 600만 원 + IRP·DC 최소 300만 원이 필요합니다. 연금저축·IRP·DC 납입한도는 별도로 연 1,800만 원이며, 공제 대상 900만 원을 초과한 납입액은 과세제외금액으로 나중에 인출할 때 세금이 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 신설된 '청년 퇴직연금 15%'는 누가 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027-01-01 이후 퇴직연금계좌(IRP·DC)에 납입한 금액부터, '청년'의 퇴직연금계좌 납입분에 소득 수준과 무관하게 15%(지방 포함 16.5%)를 적용합니다. 연금저축계좌 납입액은 청년이어도 종전 12%/15% 그대로이고, 한도도 연금저축 600만·합산 900만 그대로입니다(공제율 상향이지 한도 확대가 아님). '청년'의 연령 정의는 대통령령에 위임되어 2026-12-23 현재 시행령이 공포되지 않았습니다 — 정부안·문답자료상 만 15~34세(병역 이행기간 최대 6년 가산) 기준이라 이 계산기는 '나이로 자동 판정' 시 만 15~34세를 가정하며, 시행령 확인이 필요합니다. 2026년 귀속(2027년 2월 연말정산)에는 적용되지 않습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ISA 만기 잔액을 연금계좌로 옮기면 세액공제를 얼마나 더 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ISA(일반)는 계약기간이 만료되면 만료일부터 60일 이내에 잔액을 연금계좌에 납입할 수 있고, 그 전환금액의 10%(최대 300만 원)를 기본 한도(600/900만 원)와 별도로 추가 세액공제 대상에 넣습니다. 전환금 전액은 그 해 연금계좌 납입액에 포함되어 기본 900만 원 한도를 채우고, 추가 300만 원은 별도입니다(한 해 최대 공제 대상 1,200만 원). 300만 원은 공제 대상액 한도이지 환급액이 아니어서 16.5% 구간이면 49.5만 원, 13.2% 구간이면 39.6만 원을 절감합니다. 2027년부터는 생산적금융 ISA 전환금도 같은 300만 원 한도에 합산되고, 직전 2개 과세기간에 이 항목으로 공제받은 금액을 차감합니다. 만료일부터 60일을 넘기면 전환금이 아니어서 추가한도가 0입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ISA 계좌의 세금은 어떻게 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ISA는 1인 1계좌·계약기간 3년 이상으로, 만기 시 손익통산·수수료 차감 후 순이익에서 비과세 한도를 뺀 금액에 9% 소득세(지방소득세 포함 9.9%)를 분리과세합니다. 비과세 한도는 일반형 200만 원, 서민형·농어민형 400만 원입니다. 서민형은 가입·연장일 기준 직전 과세기간 총급여 5,000만 원 이하이면서 종합소득금액 3,800만 원 이하일 때 해당하며, 5,000만 원 1원이라도 넘으면 일반형입니다. 납입한도는 연 2,000만 원×[1+경과연수(최대 4)]−누적 납입액, 총 1억 원입니다(이자·배당·재투자금은 납입한도에 포함하지 않음). 계약기간 3년 전 중도해지하면 과세특례가 상실되어 일반과세(14%+지방 1.4%=15.4%)와의 차액을 추징합니다. 원금 이내 인출은 해지가 아니지만, 원금을 넘는 인출은 그날 계좌 전체를 중도해지한 것으로 봅니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연금수령한도와 연금소득세는 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연금수령 요건은 ① 만 55세 이후 연금수령 개시 신청 ② 가입 후 5년 경과 ③ 연금수령한도 이내 세 가지입니다. 연금수령한도는 '과세기간 개시일 현재 평가액 ÷ (11 − 연금수령연차) × 120%'이고 11년차 이상은 한도가 없습니다(1년차 1.2억 원 → 1,440만 원, 3년차 1억 원 → 1,500만 원). 연금소득세율은 수령일 현재 나이 기준으로 70세 미만 5%(지방 포함 5.5%), 70~79세 4%(4.4%), 80세 이상 3%(3.3%)이며, 종신형 연금계약은 나이와 무관하게 3%(3.3%)입니다. 연금수령연차는 개시 신청일이 아니라 최초로 연금수령할 수 있는 날(만 55세와 가입 5년 중 늦은 날)이 속한 과세기간이 1년차입니다. 한도를 넘겨 인출한 금액은 연금외수령으로 보아 16.5%가 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "사적연금 1,500만 원을 넘으면 세금이 어떻게 달라지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연금저축·IRP에서 세액공제를 받은 재원으로 받는 사적연금소득이 사람별 합산 연 1,500만 원을 넘으면, 그 해 사적연금소득 전액이 ① 종합과세 ② 15% 분리과세(지방 포함 16.5%) 중 선택 대상이 됩니다. 초과분에만 16.5%가 붙는 것이 아닙니다. 다른 종합소득금액이 있다면 양쪽 모두 그 소득의 결정세액을 포함해 비교해야 정확합니다(다른 소득이 적으면 종합과세가 유리할 수 있음). 종합과세를 고르면 연금소득공제(350만 원 이하 전액, 700만 원까지 40%, 1,400만 원까지 20%, 초과 10%·한도 900만 원), 기본공제 150만 원, 70세 이상 경로우대 100만 원이 반영됩니다. 공적연금·이연퇴직소득·과세제외금액·부득이한 인출은 1,500만 원 합산에서 빠집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "부득이한 인출은 세금이 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "천재지변, 사망·해외이주, 3개월 이상 요양, 재난 15일 이상 입원, 파산·개인회생, 금융회사 영업정지, 의료비 같은 부득이한 사유로 인출하면 연금외수령(16.5%)이 아니라 연금수령으로 보아 연금소득세율(3.3~5.5%)로 분리과세하고 1,500만 원 합산에서 제외합니다. 사유 확인일(의료비는 의료비 지급일)부터 6개월(이 계산기는 180일로 가정) 이내에 확인서류를 금융회사에 내야 하고, 기간을 넘기면 전액 연금외수령 16.5%입니다. 3개월 이상 요양·재난 사유는 한도가 '의료비+간병비+휴직·휴업월수×150만 원+200만 원', 의료비 사유는 '의료비+간병비'이고 초과분은 16.5%입니다. 사망·해외이주·천재지변·파산 등은 금액 한도가 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "생산적금융 ISA는 무엇이고 언제 가입할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027-01-01 시행되는 신설 제도(조특법 §91조의29, 법률 22152호)로 이자·배당 전액이 비과세(한도 없음, 농어촌특별세도 비과세)입니다. 다만 계좌 출시는 2027년 하반기 예고라 2026-12-23 현재 가입할 수 없습니다. 청년이 가입 요건(직전 과세기간 총급여 7,500만 원 이하 또는 종합소득금액 6,300만 원 이하)을 충족하면 납입금의 10%·연 200만 원 한도로 소득공제를 받습니다 — 세액공제가 아니라 소득공제이므로 16.5% 구간이면 33만 원 절감입니다. 해당 과세기간 총급여 8,500만 원 초과 또는 종합소득금액 7,000만 원 초과면 그 해 소득공제는 배제됩니다(계좌·비과세는 유지). 3년 전 인출·중도해지 시 납입액×2.4%를 추징하되 실제 감면받은 세액이 더 적으면 그만큼만 추징합니다. 3년 경과 후 잔액을 연금계좌로 전환하면 일반 ISA와 공동 300만 원 한도로 추가 세액공제 대상이 됩니다. 청년 연령·투자 대상 비율 등 세부는 2027년 시행령 대기(확인 필요)입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년과 2027년은 무엇이 달라지나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026-12-22 공포된 소득세법(법률 22151호)·조세특례제한법(법률 22152호)으로 2027-01-01부터 ① 청년 퇴직연금계좌(IRP·DC) 납입액 15% ② 생산적금융 ISA 신설 ③ ISA 만기 전환 추가한도에 생산적금융 ISA 전환금 합산·직전 2개 과세기간 차감이 적용됩니다. 반면 일반 ISA(연 2,000만·총 1억·비과세 200/400만·9.9%)와 연금저축·IRP 한도·공제율(600/900만·12%/15%)은 그대로입니다. '연 4,000만·총 2억·비과세 500/1,000만' ISA 확대안은 2024년 정부안이 국회에서 반영되지 않아 시행된 적이 없고, 국내주식 장기투자 세제 인센티브(401(k)식 소득공제)도 검토 단계로 법·시행령이 없습니다. 2026년 귀속은 종전 12%/15%가 적용됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "이 계산기의 결과를 실제 세액으로 봐도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 2026-12-23 확인 기준의 일반 계산 도구이며 법률·세무 자문이 아닙니다. 세액공제는 산출세액 한도 내에서만 받을 수 있어 다른 세액공제로 산출세액이 사라지면 연금계좌 세액공제가 줄 수 있고, 실제 환급액은 연말정산 결과에 따릅니다. ISA 중도해지 추징액 산식, 생산적금융 ISA 세부 요건, 청년 연령 기준(시행령), 전환금 60일 기한 등 '확인 필요' 항목은 확정값처럼 안내하지 않았습니다. 실제 가입 가능 여부·세액은 금융회사·국세청·공단 확인과 개별 사실관계에 따라 달라집니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "bykosh",
+          "item": "https://bykosh.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "생활도구",
+          "item": "https://bykosh.com/#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "연금저축 · IRP · ISA 절세 계산기",
+          "item": "https://bykosh.com/pension-isa-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   2027 연금저축 · IRP · ISA 절세 · 세액공제 · 만기 수령 계산 엔진 (키트 v1.0.1 동기화)
+   — 엑셀 키트 01_기본입력 48항목 → 02~06 시트 계산 모델을 1:1 이식.
+   입력 P (01 시트 입력 키 48개) → 출력 O {"시트:셀": 값} (341키).
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+
+  var ROWS = {
+    '02': { year: 12, age: 13, youth: 14, youth_elig: 15, income_type: 16, base_income: 17, thresh: 18, has_income: 19,
+      rate_basic: 20, rate_irp: 21, p: 24, r: 25, p_limit: 26, remain: 27, r_limit: 28, basic_regular: 29, conv: 30,
+      conv_days: 31, prod_conv: 32, prod_years: 33, conv_g: 34, conv_p: 35, conv_elig: 36, conv_basic: 37,
+      base_cap: 38, prior1: 39, prior2: 40, prior_used: 41, add_cap: 42, add_10: 43, add_base: 44, total_base: 45,
+      cred_p: 48, cred_r: 49, cred_conv: 50, cred_add: 51, credit_income: 52, credit_local: 53, credit_total: 54,
+      eff_rate: 55, youth_extra: 56, total_paid: 59, limit_1800: 60, over_1800: 61, tax_free_excess: 62, limit_check: 63 },
+    '03': { farmer: 12, prev_salary: 13, prev_income: 14, isa_type: 15, exempt: 16, profit: 19, profit_pos: 20,
+      exempt_used: 21, taxable: 22, tax9: 23, local09: 24, isa_tax_total: 25, isa_after_tax: 26, isa_eff: 27,
+      alt_saving: 28, years: 31, cum: 32, carry: 33, formula_limit: 34, total_remain: 35, isa_limit_year: 36,
+      principal: 39, value: 40, withdraw: 41, special: 42, gain_early: 43, excess_wd: 44, full_close: 45,
+      wd_note: 46, early_deemed: 47, gen_tax: 48, gen_local: 49, gen_total: 50, maturity_same: 51, recapture: 52,
+      conv_amt: 55, conv_days: 56, within60: 57, conv_elig: 58, conv_basic: 59, conv_add: 60, conv_saving: 61 },
+    '04': { age: 12, life: 13, enrolled: 14, started: 15, age_ok: 16, elig: 17, eval: 20, year: 21, limit: 22,
+      limit_text: 23, amount: 26, within: 27, excess: 28, excess_tax: 29, rate_income: 32, rate_incl: 33,
+      sep_tax: 34, over_1500: 35, tax165: 38, other: 39, other_ded: 40, pension_ded: 41, pension_income: 42,
+      senior_ded: 43, ded_total: 44, tax_base: 45, income_tax: 46, comp_tax: 47, prepaid: 48, settle: 49,
+      best_mode: 50, within_tax: 51, ret_tax_total: 52, total_165: 53, total_comp: 54, other_base: 55,
+      other_inc_tax: 56, other_comp_tax: 57, reason: 60, days: 61, early_amt: 62, medical: 63, leave: 64,
+      window_ok: 65, capped: 66, limit_early: 67, early_qual: 68, early_ok_amt: 69, early_bad_amt: 70,
+      early_tax_ok: 71, early_tax_bad: 72, early_tax_total: 73 },
+    '05': { profit: 12, gen_exempt: 13, gen_tax: 14, p_tax: 15, p_saving: 16, age: 19, youth: 20, salary: 21,
+      income: 22, join_ok: 23, cur_salary: 24, cur_income: 25, excluded: 26, contrib: 27, p_ded: 28, tax_base: 29,
+      marginal: 30, marginal_incl: 31, p_ded_save: 32, early_flag: 35, early_amt: 36, early_saved: 37,
+      calc_penalty: 38, penalty: 39, p_years: 42, p_conv: 43, p_conv_ok: 44, p_conv_cap: 45, add_base: 46,
+      add_saving: 47, p_share: 48, p_share_saving: 49 },
+    '06': { a0: 8, a1: 13, b0: 17, b1: 24, c0: 28, c1: 33, d0: 37, d1: 42, e0: 46, e1: 48, f0: 51, f1: 57 }
+  };
+
+  var TAX_BRACKETS = [
+    [0, 0.06, 0], [14000000, 0.15, 1260000], [50000000, 0.24, 5760000], [88000000, 0.35, 15440000],
+    [150000000, 0.38, 19940000], [300000000, 0.40, 25940000], [500000000, 0.42, 35940000], [1000000000, 0.45, 65940000]
+  ];
+
+  var Y_2026 = '2026 귀속', Y_2027 = '2027 귀속';
+  var IN_GEUNRO = '근로소득만', IN_기타 = '근로 외 종합소득';
+  var ER_NONE = '해당 없음', ER_YOYANG = '3개월 이상 요양', ER_JAE = '재난 15일 이상 입원',
+      ER_CHEONJAE = '천재지변', ER_UIRYO = '의료비';
+
+  function num(x) { return (typeof x === 'number' && isFinite(x)) ? x : 0.0; }
+  function txt(x) { return (x === null || x === undefined) ? '' : String(x); }
+  function rnd(x, nd) {
+    nd = nd || 0;
+    var m = Math.pow(10, nd);
+    var v = x * m;
+    var r = v >= 0 ? Math.floor(v + 0.5) : -Math.floor(-v + 0.5);
+    r = r / m;
+    return nd === 0 ? Math.trunc(r) : r;
+  }
+  function bracket_tax(base) {
+    if (base <= 0) return 0;
+    for (var i = 0; i < TAX_BRACKETS.length; i++) {
+      var rate = TAX_BRACKETS[i][1], ded = TAX_BRACKETS[i][2];
+      var hi = (i + 1 < TAX_BRACKETS.length) ? TAX_BRACKETS[i + 1][0] : Infinity;
+      if (base <= hi) return rnd(base * rate - ded);
+    }
+    return rnd(base * 0.45 - 65940000);
+  }
+  function marginal_rate(base) {
+    if (base <= 14000000) return 0.06;
+    if (base <= 50000000) return 0.15;
+    if (base <= 88000000) return 0.24;
+    if (base <= 150000000) return 0.35;
+    if (base <= 300000000) return 0.38;
+    if (base <= 500000000) return 0.40;
+    if (base <= 1000000000) return 0.42;
+    return 0.45;
+  }
+  function pension_ded(x) {
+    if (x <= 0) return 0.0;
+    if (x <= 3500000) return x;
+    if (x <= 7000000) return 3500000 + (x - 3500000) * 0.4;
+    if (x <= 14000000) return 4900000 + (x - 7000000) * 0.2;
+    return Math.min(9000000, 6300000 + (x - 14000000) * 0.1);
+  }
+
+  function compute(P) {
+    P = P || {};
+    var O = {};
+
+    function put(sh, key, val) { O[sh + ':D' + ROWS[sh][key]] = val; }
+
+    // ════════════════════ 02 세액공제 ════════════════════
+    var year = txt(P.year_type);
+    var age = num(P.age);
+    var yf = txt(P.youth_flag);
+    var youth;
+    if (yf === '예') youth = '청년';
+    else if (yf === '아니오') youth = '청년 아님';
+    else youth = (age >= 15 && age <= 34) ? '청년' : '청년 아님';
+    var youth_elig = (youth === '청년' && year === Y_2027) ? '적용' : '미적용';
+    var income_type = txt(P.income_type) || IN_GEUNRO;
+    var base_income = (income_type === IN_GEUNRO) ? num(P.salary) : num(P.total_income);
+    var thresh = (income_type === IN_GEUNRO) ? 55000000 : 45000000;
+    var has_income = base_income > 0 ? '예' : '아니오';
+    var rate_basic = has_income === '아니오' ? 0.0 : (base_income <= thresh ? 0.15 : 0.12);
+    var rate_irp = youth_elig === '적용' ? 0.15 : rate_basic;
+    var p = num(P.pension_paid);
+    var r = num(P.irp_paid);
+    var p_limit = has_income === '아니오' ? 0 : Math.min(p, 6000000);
+    var remain = Math.max(0, 9000000 - p_limit);
+    var r_limit = has_income === '아니오' ? 0 : Math.min(r, remain);
+    var basic_regular = p_limit + r_limit;
+    var conv = num(P.conv_amount);
+    var conv_days = num(P.conv_days);
+    var prod_conv = num(P.prod_conv_amount);
+    var prod_years = num(P.prod_years);
+    var conv_g = (conv > 0 && conv_days <= 60) ? conv : 0;
+    var conv_p = (prod_conv > 0 && prod_years >= 3) ? prod_conv : 0;
+    var conv_elig = conv_g + conv_p;
+    var conv_basic = Math.min(conv_elig, Math.max(0, 9000000 - basic_regular));
+    var base_cap = has_income === '아니오' ? 0 : Math.min(9000000, basic_regular + conv_basic);
+    var prior1 = num(P.prior_add_1);
+    var prior2 = num(P.prior_add_2);
+    var prior_used = year === Y_2027 ? prior1 + prior2 : prior1;
+    var add_cap = Math.max(0, 3000000 - prior_used);
+    var add_10 = rnd(conv_elig * 0.1);
+    var add_base = has_income === '아니오' ? 0 : Math.min(add_10, add_cap);
+    var total_base = base_cap + add_base;
+    var cred_p = rnd(p_limit * rate_basic);
+    var cred_r = rnd(r_limit * rate_irp);
+    var cred_conv = rnd(conv_basic * rate_basic);
+    var cred_add = rnd(add_base * rate_basic);
+    var credit_income = cred_p + cred_r + cred_conv + cred_add;
+    var credit_local = rnd(credit_income * 0.1);
+    var credit_total = credit_income + credit_local;
+    var eff_rate = total_base <= 0 ? 0 : credit_total / total_base;
+    var youth_extra = youth_elig === '적용' ? rnd(r_limit * (0.15 - rate_basic) * 1.1) : 0;
+    var total_paid = p + r;
+    var limit_1800 = 18000000;
+    var over_1800 = Math.max(0, total_paid - limit_1800);
+    var tax_free_excess = Math.max(0, Math.min(total_paid, limit_1800) - total_base);
+    var limit_check = over_1800 > 0 ? '한도 초과' : '한도 이내';
+
+    put('02', 'year', year ? year : '입력 대기');
+    put('02', 'age', age);
+    put('02', 'youth', youth);
+    put('02', 'youth_elig', youth_elig);
+    put('02', 'income_type', income_type);
+    put('02', 'base_income', base_income);
+    put('02', 'thresh', thresh);
+    put('02', 'has_income', has_income);
+    put('02', 'rate_basic', rate_basic);
+    put('02', 'rate_irp', rate_irp);
+    put('02', 'p', p);
+    put('02', 'r', r);
+    put('02', 'p_limit', p_limit);
+    put('02', 'remain', remain);
+    put('02', 'r_limit', r_limit);
+    put('02', 'basic_regular', basic_regular);
+    put('02', 'conv', conv);
+    put('02', 'conv_days', conv_days);
+    put('02', 'prod_conv', prod_conv);
+    put('02', 'prod_years', prod_years);
+    put('02', 'conv_g', conv_g);
+    put('02', 'conv_p', conv_p);
+    put('02', 'conv_elig', conv_elig);
+    put('02', 'conv_basic', conv_basic);
+    put('02', 'base_cap', base_cap);
+    put('02', 'prior1', prior1);
+    put('02', 'prior2', prior2);
+    put('02', 'prior_used', prior_used);
+    put('02', 'add_cap', add_cap);
+    put('02', 'add_10', add_10);
+    put('02', 'add_base', add_base);
+    put('02', 'total_base', total_base);
+    put('02', 'cred_p', cred_p);
+    put('02', 'cred_r', cred_r);
+    put('02', 'cred_conv', cred_conv);
+    put('02', 'cred_add', cred_add);
+    put('02', 'credit_income', credit_income);
+    put('02', 'credit_local', credit_local);
+    put('02', 'credit_total', credit_total);
+    put('02', 'eff_rate', eff_rate);
+    put('02', 'youth_extra', youth_extra);
+    put('02', 'total_paid', total_paid);
+    put('02', 'limit_1800', limit_1800);
+    put('02', 'over_1800', over_1800);
+    put('02', 'tax_free_excess', tax_free_excess);
+    put('02', 'limit_check', limit_check);
+
+    // ════════════════════ 03 ISA ════════════════════
+    var farmer = txt(P.isa_farmer) || '아니오';
+    var prev_salary = num(P.isa_prev_salary);
+    var prev_income = num(P.isa_prev_income);
+    var isa_type;
+    if (farmer === '예') isa_type = '농어민형';
+    else if (prev_salary === 0 && prev_income === 0) isa_type = '일반형';
+    else if (prev_salary <= 50000000 && prev_income <= 38000000) isa_type = '서민형';
+    else isa_type = '일반형';
+    var exempt = isa_type === '일반형' ? 2000000 : 4000000;
+    var profit = num(P.isa_profit);
+    var profit_pos = Math.max(0, profit);
+    var exempt_used = Math.min(profit_pos, exempt);
+    var taxable = Math.max(0, profit_pos - exempt_used);
+    var tax9 = rnd(taxable * 0.09);
+    var local09 = rnd(tax9 * 0.1);
+    var isa_tax_total = tax9 + local09;
+    var isa_after_tax = profit_pos - isa_tax_total;
+    var isa_eff = profit_pos <= 0 ? 0 : isa_tax_total / profit_pos;
+    var alt_saving = isa_tax_total;
+    var years = num(P.isa_years);
+    var cum = num(P.isa_cum);
+    var carry = Math.min(years, 4);
+    var formula_limit = rnd(20000000 * (1 + carry) - cum);
+    var total_remain = Math.max(0, 100000000 - cum);
+    var isa_limit_year = Math.max(0, Math.min(formula_limit, total_remain));
+    var principal = num(P.isa_principal);
+    var value = num(P.isa_value);
+    var withdraw = num(P.isa_withdraw);
+    var special = txt(P.isa_special) || '해당 없음';
+    var gain_early = Math.max(0, value - principal);
+    var excess_wd = Math.max(0, withdraw - principal);
+    var full_close = (withdraw > 0 && value > 0 && withdraw >= value) ? '예' : '아니오';
+    var early_deemed, special_disp;
+    if (special !== '해당 없음') {
+      early_deemed = '아니오(부득이)';
+      special_disp = '해당(부득이 사유)';
+    } else if (excess_wd > 0 || (years < 3 && full_close === '예')) {
+      early_deemed = '예';
+      special_disp = special;
+    } else {
+      early_deemed = '아니오';
+      special_disp = special;
+    }
+    var wd_note;
+    if (withdraw <= 0) wd_note = '인출 없음';
+    else if (excess_wd > 0) wd_note = '원금 초과 인출 → 중도해지 의제';
+    else if (full_close === '예') wd_note = '전액 인출 → 중도해지';
+    else wd_note = '원금 이내 → 해지 아님';
+    var gen_tax = rnd(gain_early * 0.14);
+    var gen_local = rnd(gen_tax * 0.1);
+    var gen_total = gen_tax + gen_local;
+    var maturity_same = rnd(Math.max(0, gain_early - exempt) * 0.099);
+    var recapture = early_deemed === '예' ? gen_total - maturity_same : 0;
+    var conv_amt = conv;
+    var within60 = (conv_amt > 0 && conv_days <= 60) ? '예' : '아니오';
+    var conv_isa_elig = within60 === '예' ? conv_amt : 0;
+    var conv_saving = add_base <= 0 ? 0 : rnd(cred_add * 1.1);
+
+    put('03', 'farmer', farmer);
+    put('03', 'prev_salary', prev_salary);
+    put('03', 'prev_income', prev_income);
+    put('03', 'isa_type', isa_type);
+    put('03', 'exempt', exempt);
+    put('03', 'profit', profit);
+    put('03', 'profit_pos', profit_pos);
+    put('03', 'exempt_used', exempt_used);
+    put('03', 'taxable', taxable);
+    put('03', 'tax9', tax9);
+    put('03', 'local09', local09);
+    put('03', 'isa_tax_total', isa_tax_total);
+    put('03', 'isa_after_tax', isa_after_tax);
+    put('03', 'isa_eff', isa_eff);
+    put('03', 'alt_saving', alt_saving);
+    put('03', 'years', years);
+    put('03', 'cum', cum);
+    put('03', 'carry', carry);
+    put('03', 'formula_limit', formula_limit);
+    put('03', 'total_remain', total_remain);
+    put('03', 'isa_limit_year', isa_limit_year);
+    put('03', 'principal', principal);
+    put('03', 'value', value);
+    put('03', 'withdraw', withdraw);
+    put('03', 'special', special_disp);
+    put('03', 'gain_early', gain_early);
+    put('03', 'excess_wd', excess_wd);
+    put('03', 'full_close', full_close);
+    put('03', 'wd_note', wd_note);
+    put('03', 'early_deemed', early_deemed);
+    put('03', 'gen_tax', gen_tax);
+    put('03', 'gen_local', gen_local);
+    put('03', 'gen_total', gen_total);
+    put('03', 'maturity_same', maturity_same);
+    put('03', 'recapture', recapture);
+    put('03', 'conv_amt', conv_amt);
+    put('03', 'conv_days', conv_days);
+    put('03', 'within60', within60);
+    put('03', 'conv_elig', conv_isa_elig);
+    put('03', 'conv_basic', conv_basic);
+    put('03', 'conv_add', add_base);
+    put('03', 'conv_saving', conv_saving);
+
+    // ════════════════════ 04 연금수령 ════════════════════
+    var r_age = num(P.ret_age);
+    var life = txt(P.ret_life) || '아니오';
+    var enrolled = num(P.ret_enrolled);
+    var started = txt(P.ret_started) || '아니오';
+    var age_ok = (r_age >= 55 && enrolled >= 5 && started === '예') ? '충족' : '미충족';
+    var elig = age_ok === '충족' ? '연금수령 가능' : '연금외수령(16.5%)';
+    var ev = num(P.ret_eval);
+    var yr = num(P.ret_year);
+    var limit;
+    if (ev <= 0) limit = 0;
+    else if (yr >= 11) limit = ev;
+    else limit = rnd(ev / (11 - Math.max(1, yr)) * 1.2);
+    var limit_text;
+    if (yr >= 11) limit_text = '한도 없음 (11년차 이상)';
+    else if (ev <= 0) limit_text = '평가액 입력 대기';
+    else limit_text = '평가액 ÷ (11 - 연차) × 120%';
+    var amount = num(P.ret_amount);
+    var within = elig === '연금수령 가능' ? Math.min(amount, limit) : 0;
+    var excess = elig === '연금수령 가능' ? Math.max(0, amount - limit) : amount;
+    var excess_tax = rnd(excess * 0.165);
+    var rate_income;
+    if (life === '예') rate_income = 0.03;
+    else if (r_age >= 80) rate_income = 0.03;
+    else if (r_age >= 70) rate_income = 0.04;
+    else rate_income = 0.05;
+    var rate_incl = rate_income * 1.1;
+    var sep_tax = rnd(within * rate_incl);
+    var over_1500 = within > 15000000 ? '초과' : '이하';
+    var tax165 = rnd(within * 0.165);
+    var other = num(P.other_income);
+    var other_ded = num(P.other_deduction);
+    var pded = pension_ded(within);
+    var p_income = Math.max(0, within - pded);
+    var senior = r_age >= 70 ? 1000000 : 0;
+    var ded_total = 1500000 + senior + other_ded;
+    var tbase = Math.max(0, p_income + other - ded_total);
+    var income_tax = bracket_tax(tbase);
+    var comp_tax = rnd(income_tax * 1.1);
+    var other_base = Math.max(0, other - ded_total);
+    var other_inc_tax = bracket_tax(other_base);
+    var other_comp_tax = rnd(other_inc_tax * 1.1);
+    var prepaid = rnd(within * rate_incl);
+    var settle = comp_tax - prepaid;
+    var best_mode;
+    if (within <= 15000000) best_mode = '분리과세(나이별 세율)';
+    else if (comp_tax <= tax165 + other_comp_tax) best_mode = '종합과세';
+    else best_mode = '16.5% 분리과세';
+    var within_tax;
+    if (within <= 15000000) within_tax = sep_tax;
+    else if (comp_tax <= tax165 + other_comp_tax) within_tax = comp_tax;
+    else within_tax = tax165 + other_comp_tax;
+    var ret_tax_total = within_tax + excess_tax;
+    var total_165 = tax165 + other_comp_tax + excess_tax;
+    var total_comp = comp_tax + excess_tax;
+    var reason = txt(P.early_reason) || ER_NONE;
+    var days = num(P.early_days);
+    var early_amt = num(P.early_amount);
+    var medical = num(P.early_medical);
+    var leave = num(P.early_leave);
+    var window_ok = days <= 180 ? '예' : '아니오';
+    var capped, limit_early;
+    if (reason === ER_UIRYO) {
+      capped = '한도 있음';
+      limit_early = medical;
+    } else if (reason === ER_YOYANG || reason === ER_JAE) {
+      capped = '한도 있음';
+      limit_early = medical + leave * 1500000 + 2000000;
+    } else {
+      capped = '한도 없음';
+      limit_early = 0;
+    }
+    var early_qual;
+    if (reason === ER_NONE) early_qual = '해당 없음';
+    else if (window_ok === '예') early_qual = '적격';
+    else early_qual = '기간 경과(16.5%)';
+    var early_ok_amt;
+    if (early_qual === '적격') early_ok_amt = (capped === '한도 있음') ? Math.min(early_amt, limit_early) : early_amt;
+    else early_ok_amt = 0;
+    var early_bad_amt = early_amt - early_ok_amt;
+    var early_tax_ok = rnd(early_ok_amt * rate_incl);
+    var early_tax_bad = rnd(early_bad_amt * 0.165);
+    var early_tax_total = early_tax_ok + early_tax_bad;
+
+    put('04', 'age', r_age);
+    put('04', 'life', life);
+    put('04', 'enrolled', enrolled);
+    put('04', 'started', started);
+    put('04', 'age_ok', age_ok);
+    put('04', 'elig', elig);
+    put('04', 'eval', ev);
+    put('04', 'year', yr);
+    put('04', 'limit', limit);
+    put('04', 'limit_text', limit_text);
+    put('04', 'amount', amount);
+    put('04', 'within', within);
+    put('04', 'excess', excess);
+    put('04', 'excess_tax', excess_tax);
+    put('04', 'rate_income', rate_income);
+    put('04', 'rate_incl', rate_incl);
+    put('04', 'sep_tax', sep_tax);
+    put('04', 'over_1500', over_1500);
+    put('04', 'tax165', tax165);
+    put('04', 'other', other);
+    put('04', 'other_ded', other_ded);
+    put('04', 'pension_ded', pded);
+    put('04', 'pension_income', p_income);
+    put('04', 'senior_ded', senior);
+    put('04', 'ded_total', ded_total);
+    put('04', 'tax_base', tbase);
+    put('04', 'income_tax', income_tax);
+    put('04', 'comp_tax', comp_tax);
+    put('04', 'prepaid', prepaid);
+    put('04', 'settle', settle);
+    put('04', 'best_mode', best_mode);
+    put('04', 'within_tax', within_tax);
+    put('04', 'ret_tax_total', ret_tax_total);
+    put('04', 'total_165', total_165);
+    put('04', 'total_comp', total_comp);
+    put('04', 'other_base', other_base);
+    put('04', 'other_inc_tax', other_inc_tax);
+    put('04', 'other_comp_tax', other_comp_tax);
+    put('04', 'reason', reason);
+    put('04', 'days', days);
+    put('04', 'early_amt', early_amt);
+    put('04', 'medical', medical);
+    put('04', 'leave', leave);
+    put('04', 'window_ok', window_ok);
+    put('04', 'capped', capped);
+    put('04', 'limit_early', limit_early);
+    put('04', 'early_qual', early_qual);
+    put('04', 'early_ok_amt', early_ok_amt);
+    put('04', 'early_bad_amt', early_bad_amt);
+    put('04', 'early_tax_ok', early_tax_ok);
+    put('04', 'early_tax_bad', early_tax_bad);
+    put('04', 'early_tax_total', early_tax_total);
+
+    // ════════════════════ 05 생산적금융 ISA ════════════════════
+    var p_profit = num(P.prod_profit);
+    var gen_exempt = exempt;
+    var gen_tax_p = rnd(Math.max(0, p_profit - gen_exempt) * 0.099);
+    var p_tax = 0;
+    var p_saving = gen_tax_p - p_tax;
+    var youth_p = youth === '청년' ? '예' : '아니오';
+    var sal = num(P.prod_salary);
+    var inc = num(P.prod_income);
+    var join_ok;
+    if (sal > 0 && sal <= 75000000 && inc <= 63000000) join_ok = '충족';
+    else if (sal === 0 && inc > 0 && inc <= 63000000) join_ok = '충족';
+    else join_ok = '미충족';
+    var cs = num(P.prod_cur_salary);
+    var ci = num(P.prod_cur_income);
+    var excluded = (cs > 85000000 || ci > 70000000 || (cs === 0 && ci === 0)) ? '배제' : '유지';
+    var contrib = num(P.prod_contrib);
+    var p_ded;
+    if (youth_p === '예' && join_ok === '충족' && excluded === '유지' && contrib > 0) p_ded = Math.min(rnd(contrib * 0.1), 2000000);
+    else p_ded = 0;
+    var ptb = num(P.prod_tax_base);
+    var marg = marginal_rate(ptb);
+    var marg_incl = marg * 1.1;
+    var p_ded_save = rnd(p_ded * marg_incl);
+    var eflag = txt(P.prod_early_flag) || '아니오';
+    var eamt = num(P.prod_early_amount);
+    var esaved = num(P.prod_early_saved);
+    var calc_penalty = rnd(eamt * 0.024);
+    var penalty = eflag === '예' ? Math.min(calc_penalty, esaved) : 0;
+    var p_conv = num(P.prod_conv_amount);
+    var p_conv_ok = (p_conv > 0 && prod_years >= 3) ? '전환 가능' : '—';
+    var p_conv_cap = p_conv_ok === '전환 가능' ? Math.min(rnd(p_conv * 0.1), 3000000) : 0;
+    var add_saving = add_base <= 0 ? 0 : rnd(cred_add * 1.1);
+    var p_share = p_conv_cap > 0 ? Math.min(p_conv_cap, add_base) : 0;
+    var p_share_saving = p_share > 0 ? rnd(p_share * rate_basic * 1.1) : 0;
+
+    put('05', 'profit', p_profit);
+    put('05', 'gen_exempt', gen_exempt);
+    put('05', 'gen_tax', gen_tax_p);
+    put('05', 'p_tax', p_tax);
+    put('05', 'p_saving', p_saving);
+    put('05', 'age', age);
+    put('05', 'youth', youth_p);
+    put('05', 'salary', sal);
+    put('05', 'income', inc);
+    put('05', 'join_ok', join_ok);
+    put('05', 'cur_salary', cs);
+    put('05', 'cur_income', ci);
+    put('05', 'excluded', excluded);
+    put('05', 'contrib', contrib);
+    put('05', 'p_ded', p_ded);
+    put('05', 'tax_base', ptb);
+    put('05', 'marginal', marg);
+    put('05', 'marginal_incl', marg_incl);
+    put('05', 'p_ded_save', p_ded_save);
+    put('05', 'early_flag', eflag);
+    put('05', 'early_amt', eamt);
+    put('05', 'early_saved', esaved);
+    put('05', 'calc_penalty', calc_penalty);
+    put('05', 'penalty', penalty);
+    put('05', 'p_years', prod_years);
+    put('05', 'p_conv', p_conv);
+    put('05', 'p_conv_ok', p_conv_ok);
+    put('05', 'p_conv_cap', p_conv_cap);
+    put('05', 'add_base', add_base);
+    put('05', 'add_saving', add_saving);
+    put('05', 'p_share', p_share);
+    put('05', 'p_share_saving', p_share_saving);
+
+    // ════════════════════ 06 비교표 (표준 가정) ════════════════════
+    var CM = ROWS['06'];
+    var profits = [1000000, 2500000, 4500000, 5000000, 10000000, 18000000];
+    var i, rr, pr, gen, low, s, rt, cv, add, a, ded, inc2, tb, comp;
+    for (i = 0; i < profits.length; i++) {
+      rr = CM.a0 + i;
+      pr = profits[i];
+      gen = rnd(Math.max(0, pr - 2000000) * 0.099);
+      low = rnd(Math.max(0, pr - 4000000) * 0.099);
+      O['06:B' + rr] = pr;
+      O['06:C' + rr] = gen;
+      O['06:D' + rr] = low;
+      O['06:E' + rr] = 0;
+      O['06:F' + rr] = gen - 0;
+      O['06:G' + rr] = pr <= 0 ? 0 : gen / pr;
+    }
+    var incomes = [30000000, 45000000, 50000000, 55000000, 55000010, 60000000, 80000000, 100000000];
+    for (i = 0; i < incomes.length; i++) {
+      rr = CM.b0 + i;
+      s = incomes[i];
+      rt = s <= 55000000 ? 0.15 : 0.12;
+      O['06:B' + rr] = s;
+      O['06:C' + rr] = rt;
+      O['06:D' + rr] = rnd(6000000 * rt * 1.1);
+      O['06:E' + rr] = rnd(9000000 * rt * 1.1);
+      O['06:F' + rr] = rnd(9000000 * 0.15 * 1.1);
+      O['06:G' + rr] = O['06:F' + rr] - O['06:E' + rr];
+    }
+    var convs = [5000000, 10000000, 15000000, 20000000, 30000000, 50000000];
+    for (i = 0; i < convs.length; i++) {
+      rr = CM.c0 + i;
+      cv = convs[i];
+      add = rnd(Math.min(cv * 0.1, 3000000));
+      O['06:B' + rr] = cv;
+      O['06:C' + rr] = add;
+      O['06:D' + rr] = rnd(add * 0.15 * 1.1);
+      O['06:E' + rr] = rnd(add * 0.12 * 1.1);
+      O['06:F' + rr] = Math.min(cv, 9000000) + add;
+    }
+    var amounts = [10000000, 14000000, 15000000, 15000001, 20000000, 30000000];
+    for (i = 0; i < amounts.length; i++) {
+      rr = CM.d0 + i;
+      a = amounts[i];
+      O['06:B' + rr] = a;
+      O['06:C' + rr] = a <= 15000000 ? rnd(a * 0.055) : '대상 아님';
+      O['06:D' + rr] = rnd(a * 0.165);
+      ded = pension_ded(a);
+      inc2 = Math.max(0, a - ded);
+      tb = Math.max(0, inc2 - 1500000);
+      comp = rnd(bracket_tax(tb) * 1.1);
+      O['06:E' + rr] = comp;
+      O['06:F' + rr] = a <= 15000000 ? '분리과세 5.5%' : (comp <= O['06:D' + rr] ? '종합과세' : '16.5% 분리과세');
+      O['06:G' + rr] = a <= 15000000 ? O['06:C' + rr] : Math.min(O['06:D' + rr], comp);
+    }
+    rr = CM.e0;
+    O['06:B' + rr] = '2026 귀속 (종전 · 청년 아님)';
+    O['06:C' + rr] = 0.12;
+    O['06:D' + rr] = rnd(9000000 * 0.12);
+    O['06:E' + rr] = rnd(O['06:D' + rr] * 1.1);
+    rr = CM.e0 + 1;
+    O['06:B' + rr] = '2027 귀속 (청년 퇴직연금 15%)';
+    O['06:C' + rr] = 0.15;
+    O['06:D' + rr] = rnd(9000000 * 0.15);
+    O['06:E' + rr] = rnd(O['06:D' + rr] * 1.1);
+    rr = CM.e0 + 2;
+    O['06:B' + rr] = '차이 (2027 - 2026)';
+    O['06:C' + rr] = 0.03;
+    O['06:D' + rr] = O['06:D' + (CM.e0 + 1)] - O['06:D' + CM.e0];
+    O['06:E' + rr] = O['06:E' + (CM.e0 + 1)] - O['06:E' + CM.e0];
+    var f0 = CM.f0;
+    O['06:D' + f0] = credit_total;
+    O['06:D' + (f0 + 1)] = isa_tax_total;
+    O['06:D' + (f0 + 2)] = p_saving;
+    O['06:D' + (f0 + 3)] = p_ded_save;
+    O['06:D' + (f0 + 4)] = credit_total + p_saving + p_ded_save;
+    O['06:D' + (f0 + 5)] = ret_tax_total;
+    O['06:D' + (f0 + 6)] = eff_rate;
+    return O;
+  }
+
+  root.PensionIsaEngine = { compute: compute, ROWS: ROWS, TAX_BRACKETS: TAX_BRACKETS };
+})(typeof window !== 'undefined' ? window : this);
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   2027 연금저축 · IRP · ISA 절세 계산기 UI — 입력 처리 · 렌더 · 요약 · KIT_CONFIG
+   ═══════════════════════════════════════════════════════════════════════════ */
+var KIT_CONFIG = {
+  url: '',
+  price: '',
+  priceShort: ''
+};
+
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+  function fmtNum(n) { return Number(n).toLocaleString('ko-KR'); }
+  function rtrim(s) { return s.replace(/\.?0+$/, ''); }
+  function won(v) { return FMT.money(v); }
+
+  var FMT = {
+    money: function (v) {
+      if (v === '' || v === null || v === undefined) return '—';
+      var n = Number(v); if (!isFinite(n)) return '—';
+      return fmtNum(Math.round(n)) + '원';
+    },
+    moneyText: function (v) {
+      if (typeof v === 'string' && v !== '' && !isFinite(Number(v))) return v;
+      return FMT.money(v);
+    },
+    num: function (v) {
+      if (v === '' || v === null || v === undefined) return '—';
+      var n = Number(v); if (!isFinite(n)) return '—';
+      return (Math.round(n * 100) / 100).toString();
+    },
+    rate: function (v) {
+      var n = Number(v); if (!isFinite(n)) return '—';
+      return rtrim((n * 100).toFixed(4)) + '%';
+    },
+    pct2: function (v) {
+      var n = Number(v); if (!isFinite(n)) return '—';
+      return rtrim((n * 100).toFixed(2)) + '%';
+    },
+    text: function (v) { return (v === null || v === undefined) ? '—' : String(v); }
+  };
+
+  function digitsOf(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+
+  function sanitizeNumInput(el) {
+    var raw = String(el.value == null ? '' : el.value);
+    var cleaned = raw.replace(/[^0-9.]/g, '');
+    var dot = cleaned.indexOf('.');
+    if (dot >= 0) cleaned = cleaned.slice(0, dot + 1) + cleaned.slice(dot + 1).replace(/\./g, '');
+    if (cleaned !== raw) el.value = cleaned;
+  }
+
+  function formatMoneyInput(el) {
+    var raw = digitsOf(el.value);
+    if (raw === '') { el.value = ''; return; }
+    raw = raw.replace(/^0+(?=\d)/, '');
+    el.value = Number(raw).toLocaleString('ko-KR');
+  }
+
+  function controls() {
+    return Array.prototype.slice.call(document.querySelectorAll('[data-kind]'));
+  }
+
+  function readVal(el) {
+    var kind = el.getAttribute('data-kind');
+    if (kind === 'choice') return el.value;
+    if (kind === 'money') {
+      var d = digitsOf(el.value);
+      return d === '' ? 0 : Number(d);
+    }
+    var s = String(el.value).replace(/,/g, '').trim();
+    if (s === '') return 0;
+    var n = Number(s.replace(/[^0-9.]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+
+  function buildP() {
+    var P = {};
+    controls().forEach(function (el) { P[el.id] = readVal(el); });
+    return P;
+  }
+
+  // ── data-k 요소 채우기 ───────────────────────────────────────────────────
+  var bindCache = null;
+  function binds() {
+    if (bindCache) return bindCache;
+    bindCache = Array.prototype.slice.call(document.querySelectorAll('[data-k]'));
+    return bindCache;
+  }
+
+  function setBound(O) {
+    binds().forEach(function (el) {
+      var k = el.getAttribute('data-k');
+      var f = el.getAttribute('data-fmt') || 'text';
+      var v = O[k];
+      if (v === undefined) v = '';
+      el.setAttribute('data-raw', String(v));
+      el.textContent = (FMT[f] || FMT.text)(v);
+    });
+  }
+
+  function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
+  function money(v) { return FMT.money(v); }
+  function pct2(v) { return FMT.pct2(v); }
+  function pct(v) { return FMT.rate(v); }
+
+  function badgeClass(el, on) {
+    el.classList.remove('ok', 'warn', 'fail', 'skip');
+    el.classList.add(on);
+  }
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+  function summaryText(O) {
+    var rateTxt = function (r) { return r === 0.15 ? '15%' : (r === 0.12 ? '12%' : '0% (소득 없음)'); };
+    var lines = [];
+    lines.push('[2027 연금저축 · IRP · ISA 절세 요약]');
+    lines.push('· 납입 귀속: ' + O['02:D12'] + ' · 만 ' + O['02:D13'] + '세 · 청년 판정: ' + O['02:D14'] + ' · 청년 15%: ' + O['02:D15']);
+    lines.push('· 공제율 판정: ' + O['02:D16'] + ' · 기준소득 ' + won(O['02:D17']) + ' (15% 기준선 ' + won(O['02:D18']) + ')');
+    lines.push('· 적용 공제율: 기본 ' + rateTxt(Number(O['02:D20'])) + ' · IRP·DC ' + rateTxt(Number(O['02:D21'])));
+    lines.push('· 세액공제: ' + won(O['02:D54']) + ' (총 공제 대상 ' + won(O['02:D45']) + ' · 소득세 ' + won(O['02:D52']) + ' + 지방 ' + won(O['02:D53']) + ')');
+    lines.push('· ISA: ' + O['03:D15'] + ' · 비과세 한도 ' + won(O['03:D16']) + ' · 만기 세금 ' + won(O['03:D25']) + ' · 올해 납입한도 ' + won(O['03:D36']));
+    lines.push('· 연금수령: ' + O['04:D17'] + ' · 올해 한도 ' + won(O['04:D22']) + ' · 올해 연금 세금 ' + won(O['04:D52']) + ' · 유리한 과세: ' + O['04:D50']);
+    lines.push('· 생산적금융 ISA: 일반 ISA 대비 절감 ' + won(O['05:D16']) + ' · 청년 소득공제 ' + won(O['05:D28']) + ' → 절감 ' + won(O['05:D32']));
+    lines.push('· 올해 세금 절감 합계: ' + won(O['06:D55']));
+    lines.push('· 기준 확인일 2026-12-23 · 참고용 추정 (세무 자문 아님)');
+    return lines.join('\n');
+  }
+
+  function render(O, P) {
+    setBound(O);
+
+    // 카드별 판정 문장 (키트 각 시트 9행 요약과 같은 내용)
+    setText('creditVerdict', '판정: ' + O['02:D14'] + ' · 청년 15% ' + O['02:D15'] + ' · 기본 공제율 ' +
+      (Number(O['02:D20']) === 0.15 ? '15%' : (Number(O['02:D20']) === 0.12 ? '12%' : '0% (소득 없음)')) +
+      ' · 납입 순서 — 연금저축 먼저 600만, IRP·DC로 900만 채우기');
+    setText('isaVerdict', '판정: ' + O['03:D15'] + ' · 비과세 ' + (Number(O['03:D16']) === 2000000 ? '200만원' : '400만원') +
+      ' · ' + O['03:D46'] + ' · 중도해지 추징 ' +
+      (O['03:D47'] === '예' ? ('해당' + (Number(O['03:D52']) > 0 ? ' (' + won(O['03:D52']) + ')' : '')) : '없음'));
+    setText('retVerdict', '판정: ' + O['04:D17'] + ' · ' + O['04:D23'] + ' · 연금소득세율 ' +
+      (Number(O['04:D32']) === 0.03 ? '3.3%' : (Number(O['04:D32']) === 0.04 ? '4.4%' : '5.5%')) +
+      ' · 1,500만 ' + O['04:D35'] + ' · ' + O['04:D50']);
+    setText('prodVerdict', '판정: 생산적금융 ISA 세금 0원(전액 비과세) · 일반 ISA 세금 ' +
+      (Number(O['05:D14']) > 0 ? '있음' : '없음') + ' · 청년 소득공제 ' +
+      (Number(O['05:D28']) > 0 ? '적용' : '미적용(청년·요건 확인)') + ' · 2027년 하반기 출시 예고(2026년 가입 불가)');
+    setText('cmpVerdict', '올해 세금 절감 합계 ' + won(O['06:D55']) + ' · 연금 수령 세금 ' + won(O['06:D56']) +
+      ' · 실효 절감률 ' + pct2(O['06:D57']));
+
+    // 상태 배지
+    var b1 = $('creditStatus');
+    if (b1) {
+      b1.textContent = O['02:D15'];
+      badgeClass(b1, O['02:D15'] === '적용' ? 'ok' : 'skip');
+    }
+    var b2 = $('isaStatus');
+    if (b2) {
+      b2.textContent = O['03:D15'];
+      badgeClass(b2, O['03:D15'] === '일반형' ? 'skip' : 'ok');
+    }
+    var b3 = $('retStatus');
+    if (b3) {
+      b3.textContent = O['04:D17'] === '연금수령 가능' ? '연금수령 가능' : '연금외수령 16.5%';
+      badgeClass(b3, O['04:D17'] === '연금수령 가능' ? 'ok' : 'warn');
+    }
+    var b4 = $('prodStatus');
+    if (b4) {
+      b4.textContent = Number(O['05:D28']) > 0 ? '청년 소득공제 적용' : '소득공제 미적용';
+      badgeClass(b4, Number(O['05:D28']) > 0 ? 'ok' : 'skip');
+    }
+
+    // 요약 본문
+    var st = summaryText(O);
+    setText('summaryText', st);
+
+    // 영수증 강조
+    var rc = $('receipt');
+    if (rc) {
+      if (Number(O['06:D55']) === 0 && Number(O['02:D54']) === 0) rc.classList.add('zero');
+      else rc.classList.remove('zero');
+    }
+    setText('rcptYear', O['02:D12'] + ' · 만 ' + O['02:D13'] + '세');
+    setText('rcptNote', '판정 — ' + O['02:D14'] + ' · 청년 15% ' + O['02:D15'] + ' · 기본 공제율 ' +
+      (Number(O['02:D20']) === 0.15 ? '15%' : (Number(O['02:D20']) === 0.12 ? '12%' : '0%')) +
+      ' · ISA ' + O['03:D15'] + ' · 유리한 과세 ' + O['04:D50']);
+  }
+
+  // ── CTA: KIT_CONFIG.url 한 곳으로 키트 링크 교체 ───────────────────────────
+  function applyKitConfig() {
+    var url = String(KIT_CONFIG.url || '').trim();
+    var nodes = document.querySelectorAll('[data-kit-cta]');
+    Array.prototype.forEach.call(nodes, function (a) {
+      var label = a.querySelector('[data-kit-cta-label]');
+      var isBtn = a.tagName === 'BUTTON' || a.getAttribute('role') === 'button';
+      if (url) {
+        a.setAttribute('href', url);
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener');
+        a.classList.remove('is-pending');
+        if (isBtn) a.textContent = KIT_CONFIG.price + ' · 연금·IRP·ISA 엑셀 키트 받기';
+        else if (label) label.textContent = '키트 받기 →' + (KIT_CONFIG.priceShort ? ' ' + KIT_CONFIG.priceShort : '');
+      } else {
+        var back = a.getAttribute('data-kit-pending-href') || '#kit-preview';
+        a.setAttribute('href', back);
+        a.removeAttribute('target');
+        a.removeAttribute('rel');
+        a.classList.add('is-pending');
+        if (isBtn) a.textContent = '준비 중';
+        else if (label) label.textContent = '준비 중 · 구성 보기 →';
+      }
+    });
+  }
+
+  // ── 토스트 ───────────────────────────────────────────────────────────────
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  var last = null;
+
+  function recalc() {
+    var P = buildP();
+    var O = window.PensionIsaEngine.compute(P);
+    render(O, P);
+    last = { P: P, O: O };
+    return O;
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function copySummary() {
+    var text = last ? summaryText(last.O) : '';
+    function done() { toast('요약을 복사했습니다'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () {
+        if (fallbackCopy(text)) done(); else toast('복사가 차단되었습니다 — 요약을 길게 눌러 복사하세요');
+      });
+    } else if (fallbackCopy(text)) done();
+    else toast('복사가 차단되었습니다 — 요약을 길게 눌러 복사하세요');
+  }
+
+  function resetInputs() {
+    controls().forEach(function (el) {
+      var d = el.getAttribute('data-default');
+      el.value = d === null ? '' : d;
+    });
+    recalc();
+    toast('샘플 값으로 되돌렸습니다');
+  }
+
+  function wire() {
+    controls().forEach(function (el) {
+      var kind = el.getAttribute('data-kind');
+      if (kind === 'money') {
+        el.addEventListener('input', function () { formatMoneyInput(el); recalc(); });
+      } else if (kind === 'num') {
+        var clean = function () { sanitizeNumInput(el); recalc(); };
+        el.addEventListener('input', clean);
+        el.addEventListener('change', clean);
+      } else {
+        el.addEventListener('change', function () { recalc(); });
+      }
+    });
+    var calcBtn = $('calcBtn');
+    if (calcBtn) calcBtn.addEventListener('click', function () {
+      recalc();
+      var r = $('summary'); if (r && r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    var resetBtn = $('resetBtn');
+    if (resetBtn) resetBtn.addEventListener('click', resetInputs);
+    var copyBtn = $('copyBtn');
+    if (copyBtn) copyBtn.addEventListener('click', copySummary);
+    var printBtn = $('printBtn');
+    if (printBtn) printBtn.addEventListener('click', function () { recalc(); window.print(); });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { wire(); applyKitConfig(); recalc(); });
+  } else {
+    wire(); applyKitConfig(); recalc();
+  }
+
+  window.KIT_CONFIG = KIT_CONFIG;
+  window.PensionIsaWeb = {
+    recalc: recalc, readInputs: buildP, last: function () { return last; },
+    applyKitConfig: applyKitConfig, FMT: FMT, summaryText: summaryText,
+    resetInputs: resetInputs, copySummary: copySummary
+  };
+})();
+</script>
+</body>
+</html>
