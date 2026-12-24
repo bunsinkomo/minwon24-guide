@@ -26,93 +26,93 @@ LASTMOD_BY_PATH = {
     "/en/korea-wh/pay/": "2026-12-22",
     "/ai-office/": "2026-12-24",
     "/refund-calculator/": "2026-12-24",
-    "/case-01/": "2026-12-22",
+    "/case-01/": "2026-12-24",
     # 2026-12-19: 양주시 17단계 신설 + 36개 지역 동기화(허브·소개·문의·방침·야간 가이드·가이드)
-    "/yangju/": "2026-12-19",
+    "/yangju/": "2026-12-24",
     "/minwon24/": "2026-12-24",
     "/about/": "2026-12-24",
     "/contact/": "2026-12-24",
     # 2026-12-22 13라운드: /contact/ 최종 수정일·정정 안내 문구·중복 링크 정리, /about/ 중복 링크 정리
     "/privacy.html": "2026-12-24",
-    "/guides/minwon24-night-guide.html": "2026-12-21",
+    "/guides/minwon24-night-guide.html": "2026-12-24",
     "/guides/juhyu-guide.html": "2026-12-24",
     # 2026-12-24 8시간 자율가동 1라운드: BreadcrumbList JSON-LD 보강(계산기 3·허브·가이드 3) + juhyu WebApplication url
     "/guides/night-strategy.html": "2026-12-24",
     "/guides/island-survival-guide.html": "2026-12-24",
     # 2026-12-21: /welfare-calculator/ 신설 + /severance-calculator/ 신설 + /welfare/·/net-pay-calculator/·/juhyu-calculator/·/refund-calculator/ 연결 + 허브 카드·푸터
     # 2026-12-21 (자율 가동 2차): 미색인 시군 5곳 본문 보강(#route·#p24·FAQ)
-    "/uiwang/": "2026-12-21",
-    "/gwacheon/": "2026-12-21",
-    "/guri/": "2026-12-21",
+    "/uiwang/": "2026-12-24",
+    "/gwacheon/": "2026-12-24",
+    "/guri/": "2026-12-24",
     # 2026-12-21 (클린 모드 P1): 시·군 최약 10곳 #local-help(일자리·복지 연락처) 보강 + life-tools 무료 카드 교체
-    "/gyeryong/": "2026-12-21",
-    "/taean/": "2026-12-21",
-    "/gongju/": "2026-12-21",
-    "/hongseong/": "2026-12-21",
-    "/geumsan/": "2026-12-21",
-    "/buyeo/": "2026-12-21",
-    "/anseong/": "2026-12-21",
-    "/seosan/": "2026-12-21",
-    "/boryeong/": "2026-12-21",
-    "/seocheon/": "2026-12-21",
+    "/gyeryong/": "2026-12-24",
+    "/taean/": "2026-12-24",
+    "/gongju/": "2026-12-24",
+    "/hongseong/": "2026-12-24",
+    "/geumsan/": "2026-12-24",
+    "/buyeo/": "2026-12-24",
+    "/anseong/": "2026-12-24",
+    "/seosan/": "2026-12-24",
+    "/boryeong/": "2026-12-24",
+    "/seocheon/": "2026-12-24",
     # 2026-12-22 (클린 모드 P2): 시·군 잔여 최약 5곳 #local-help(일자리·복지 연락처) 보강
-    "/pyeongtaek/": "2026-12-22",
-    "/cheongyang/": "2026-12-22",
-    "/osan/": "2026-12-22",
-    "/dangjin/": "2026-12-22",
-    "/asan/": "2026-12-22",
+    "/pyeongtaek/": "2026-12-24",
+    "/cheongyang/": "2026-12-24",
+    "/osan/": "2026-12-24",
+    "/dangjin/": "2026-12-24",
+    "/asan/": "2026-12-24",
     # 2026-12-22 (클린 모드 P3): 시·군 최약 5곳(군포·천안·안양·광명·김포) #local-help(일자리·복지 연락처) 보강
-    "/gunpo/": "2026-12-22",
-    "/cheonan/": "2026-12-22",
-    "/anyang/": "2026-12-22",
-    "/gwangmyeong/": "2026-12-22",
-    "/gimpo/": "2026-12-22",
+    "/gunpo/": "2026-12-24",
+    "/cheonan/": "2026-12-24",
+    "/anyang/": "2026-12-24",
+    "/gwangmyeong/": "2026-12-24",
+    "/gimpo/": "2026-12-24",
     # 2026-12-22 (클린 모드 P4): 시·군 잔여 최약 5곳(의정부·논산·예산·파주·부천) #local-help(일자리·복지 연락처) 보강
-    "/uijeongbu/": "2026-12-22",
-    "/nonsan/": "2026-12-22",
-    "/yesan/": "2026-12-22",
-    "/paju/": "2026-12-22",
-    "/bucheon/": "2026-12-22",
+    "/uijeongbu/": "2026-12-24",
+    "/nonsan/": "2026-12-24",
+    "/yesan/": "2026-12-24",
+    "/paju/": "2026-12-24",
+    "/bucheon/": "2026-12-24",
     # 2026-12-22 (클린 모드 P5): 시·군 잔여 최약 5곳(용인·성남·화성·시흥·하남) #local-help(일자리·복지 연락처) 보강
-    "/yongin/": "2026-12-22",
-    "/seongnam/": "2026-12-22",
-    "/hwaseong/": "2026-12-22",
-    "/siheung/": "2026-12-22",
-    "/hanam/": "2026-12-22",
+    "/yongin/": "2026-12-24",
+    "/seongnam/": "2026-12-24",
+    "/hwaseong/": "2026-12-24",
+    "/siheung/": "2026-12-24",
+    "/hanam/": "2026-12-24",
     # 2026-12-22 (클린 모드 P6): 시·군 마지막 잔여 6곳(수원·의왕·과천·구리·남양주·양주) #local-help(일자리·복지 연락처) 보강 — 36개 시·군 100% 완주
-    "/suwon/": "2026-12-22",
+    "/suwon/": "2026-12-24",
     "/uiwang/": "2026-12-22",
     "/gwacheon/": "2026-12-22",
     "/guri/": "2026-12-22",
-    "/namyangju/": "2026-12-22",
+    "/namyangju/": "2026-12-24",
     "/yangju/": "2026-12-22",
     # 2026-12-22: /health-insurance-calculator/ 신설 + 허브 카드·연관 카드·본문 상호 링크 동기화
     "/welfare-calculator/": "2026-12-24",
     "/severance-calculator/": "2026-12-24",
     "/unemployment-calculator/": "2026-12-24",
-    "/year-end-tax-calculator/": "2026-12-22",
+    "/year-end-tax-calculator/": "2026-12-24",
     "/net-pay-calculator/": "2026-12-24",
-    "/health-insurance-calculator/": "2026-12-23",
+    "/health-insurance-calculator/": "2026-12-24",
     # 2026-12-22: /jeonse-wolse-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
-    "/jeonse-wolse-calculator/": "2026-12-23",
+    "/jeonse-wolse-calculator/": "2026-12-24",
     # 2026-12-22: /vat-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
-    "/vat-calculator/": "2026-12-22",
+    "/vat-calculator/": "2026-12-24",
     # 2026-12-22: /parental-leave-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
-    "/parental-leave-calculator/": "2026-12-22",
+    "/parental-leave-calculator/": "2026-12-24",
     # 2026-12-22: /income-tax-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
-    "/income-tax-calculator/": "2026-12-23",
+    "/income-tax-calculator/": "2026-12-24",
     # 2026-12-23: /home-loan-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
-    "/home-loan-calculator/": "2026-12-23",
+    "/home-loan-calculator/": "2026-12-24",
     # 2026-12-23: /property-tax-calculator/ 신설 + 허브·연관 카드·상호 링크 동기화
-    "/property-tax-calculator/": "2026-12-23",
+    "/property-tax-calculator/": "2026-12-24",
     # 2026-12-23: /housing-subscription-calculator/ 신설 + 허브·연관 카드·상호 링크 동기화
-    "/housing-subscription-calculator/": "2026-12-23",
+    "/housing-subscription-calculator/": "2026-12-24",
     # 2026-12-23: /inheritance-tax-calculator/ 신설 + 허브·연관 카드·상호 링크 동기화
-    "/inheritance-tax-calculator/": "2026-12-23",
+    "/inheritance-tax-calculator/": "2026-12-24",
     # 2026-12-23: /welfare-basic-calculator/ 신설 + 허브·연관 카드·상호 링크 동기화
-    "/welfare-basic-calculator/": "2026-12-23",
+    "/welfare-basic-calculator/": "2026-12-24",
     # 2026-12-23: /pension-isa-calculator/ 신설 + 허브·연관 카드·상호 링크 동기화
-    "/pension-isa-calculator/": "2026-12-23",
+    "/pension-isa-calculator/": "2026-12-24",
     # 2026-12-22 AdSense P1-1·P1-3·P2-1·P2-2·P2-3 패치: 접힘 기준표 open·워홀 급여 안내 접힘 해소·사건파일 세계관 보강
     "/ja/korea-wh/pay/": "2026-12-22",
     "/welfare/": "2026-12-24",
@@ -141,6 +141,10 @@ CITIES = [
 # 시군 페이지 36곳 모두 2026-12-21 로 올린다.
 for _c in CITIES:
     LASTMOD_BY_PATH.setdefault(f"/{_c}/", "2026-12-21")
+
+# 2026-12-24 8시간 자율가동 4라운드: 36개 시·군 OG·twitter 메타 완결성 보강
+for _c in CITIES:
+    LASTMOD_BY_PATH[f"/{_c}/"] = "2026-12-24"
 
 # (경로, priority, changefreq) — 정보·도구·가이드 먼저, 게임·실험은 뒤
 PAGES = (
