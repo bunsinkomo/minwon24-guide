@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 뉴질랜드 워홀 초기 정착 예산·급여 실수령 계산기 | 잔고·본드·PAYE</title>
+<meta name="description" content="2027 뉴질랜드 워킹홀리데이 초기 정착 예산 12항목(항공 620·비자 770·보험 600·숙소 2주 700·주세 220·본드 440·WHE 800)과 환율 원화 환산, 잔고 NZ$4,200 생존 주수, 주급 실수령(페이슬립 7줄)을 무료로 계산합니다. PAYE 누진세율 5구간(10.5/17.5/30/33/39%), ACC earners' levy 1.75%(2027-04-01 1.83%), KiwiSaver, Holiday pay 8%, IR330 M 코드 vs 미제출 45%, 최저임금 NZ$23.95/h, 플랫 본드 사기 신호 4·23영업일, D-day 내림차순, WOF 2026-11-01 개정까지 한 화면에서 확인하세요.">
+<meta name="keywords" content="뉴질랜드 워홀 계산기, 2027 뉴질랜드 워킹홀리데이, 뉴질랜드 워홀 초기 정착 비용, 뉴질랜드 워홀 예산, 뉴질랜드 워홀 잔고증명 4200, 뉴질랜드 워홀 비자 비용 770, 뉴질랜드 최저임금 23.95, 뉴질랜드 워홀 실수령액, PAYE 계산기, IR330 M 코드, 45% 원천징수, ACC earners levy 1.75, KiwiSaver 워홀러, Holiday pay 8%, 뉴질랜드 본드 23영업일, 플랫 본드 사기, WOF 2026 개정, 국제운전면허 12개월, WHE 800, 뉴질랜드 시즌잡, 워홀 환율 830, 뉴질랜드 워홀 노션 템플릿">
+<meta name="author" content="bykosh">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bykosh.com/nz-wh-calculator/">
+<meta name="theme-color" content="#4338CA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="2027 뉴질랜드 워홀 초기 정착 예산·급여 실수령 계산기 | 잔고·본드·PAYE">
+<meta property="og:description" content="초기 정착 예산 12항목·원화 환산, 잔고 NZ$4,200 생존 주수, 주급 실수령(PAYE 10.5~39%·ACC 1.75%·Holiday pay 8%·IR330 M vs 45%)까지 무료로 계산합니다.">
+<meta property="og:url" content="https://bykosh.com/nz-wh-calculator/">
+<meta property="og:image" content="https://bykosh.com/assets/og-bykosh.png">
+<meta property="og:image:alt" content="2027 뉴질랜드 워홀 초기 정착 예산·급여 실수령 계산기 — bykosh.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 뉴질랜드 워홀 초기 정착 예산·급여 실수령 계산기 | 잔고·본드·PAYE">
+<meta name="twitter:description" content="초기 정착 예산 12항목·원화 환산, 잔고 NZ$4,200 생존 주수, 주급 실수령(PAYE 10.5~39%·ACC 1.75%·Holiday pay 8%·IR330 M vs 45%)까지 무료로 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234338CA'/%3E%3Ctext x='50' y='70' font-size='46' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#4338CA; --brand-d:#3730A3; --brand-deep:#312E81; --brand-soft:#EEF0FF;
+  --bg:#F2F4F6; --card:#FFFFFF;
+  --ink:#191F28; --ink2:#333D4B; --gray:#5C6673; --gray2:#59636F; --line:#E5E8EB;
+  --green:#007A4B; --green-soft:#E5F8F0;
+  --red:#C62F3C; --amber:#B45309; --amber-soft:#FFF6E5;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(23,23,23,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:16px; line-height:1.6; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+a.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
+a.skip:focus{left:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gray);padding:6px 2px 0;flex-wrap:wrap}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);text-decoration:none;font-weight:700}
+.crumb a:hover{color:var(--brand-d)}
+
+/* hero */
+.hero{padding:18px 2px 6px}
+.hero .eyebrow{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.01em;margin:0 0 8px}
+.hero h1{margin:0 0 12px;font-size:clamp(25px,7.4vw,32px);line-height:1.3;letter-spacing:-.045em;font-weight:800}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.68}
+.hero p b{color:var(--ink);font-weight:800}
+.hero .hero-note{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--amber-soft);
+  font-size:12.4px;line-height:1.6;color:#6B3F06;letter-spacing:-.01em}
+.hero .hero-note b{color:#5A3304}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border-radius:999px;padding:7px 11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+
+/* calculator */
+.calcwrap{margin-top:18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:12px}
+.card-t{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:15.5px;font-weight:800;letter-spacing:-.03em;flex-wrap:wrap}
+.card-t .dot{width:5px;height:15px;border-radius:3px;background:var(--brand);flex:none}
+.card-t .step{font-size:11.5px;font-weight:800;color:var(--brand-d);background:var(--brand-soft);border-radius:999px;padding:2px 8px;letter-spacing:0}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:6px;flex-wrap:wrap}
+.label .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+.hint{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.55}
+.inputbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 12px;transition:border-color .15s,background .15s}
+.inputbox:focus-within{border-color:var(--brand);background:#fff}
+.inputbox input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:17px;font-weight:700;color:var(--ink);padding:13px 0;text-align:right;letter-spacing:-.02em}
+.inputbox input::-webkit-outer-spin-button,.inputbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inputbox input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.inputbox .unit{font-size:13.5px;font-weight:700;color:var(--gray);margin-left:6px;flex:none}
+.selbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 6px 0 4px;transition:border-color .15s,background .15s}
+.selbox:focus-within{border-color:var(--brand);background:#fff}
+.selbox select{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);padding:14px 22px 14px 9px;letter-spacing:-.02em;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235C6673' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 8px center;background-size:11px 7px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row>div{min-width:0}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.row3>div{min-width:0}
+.seg{display:flex;background:#F2F4F6;border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;min-height:44px;padding:8px 4px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap;letter-spacing:-.02em}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.chips-fill{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{border:0;background:var(--brand-soft);color:var(--brand-d);font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;transition:.15s}
+.chip:hover{background:#E0E3FF}
+.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.checks{display:grid;gap:8px}
+.check{display:flex;align-items:flex-start;gap:10px;background:#F7F8FA;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55;color:var(--ink2);min-height:44px;cursor:pointer}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1.5px solid #C6CCD4;border-radius:7px;background:#fff;position:relative;cursor:pointer;margin-top:1px}
+.check input:checked{background:var(--brand);border-color:var(--brand)}
+.check input:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(43deg)}
+.check input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.check b{color:var(--ink);font-weight:800}
+.btn-calc{width:100%;margin-top:4px;border:0;border-radius:16px;background:var(--brand);color:#fff;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;padding:16px;cursor:pointer;transition:.15s;box-shadow:0 6px 16px rgba(67,56,202,.26);min-height:52px}
+.btn-calc:hover{background:var(--brand-d)}
+.btn-calc:active{transform:translateY(1px)}
+.calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
+.modepanel[hidden]{display:none}
+
+/* unit check blocks */
+.uchk{background:#F7F8FA;border-radius:16px;padding:14px;margin-bottom:10px}
+.uchk:last-child{margin-bottom:0}
+.uchk-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.uchk-h b{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.uchk .field{margin-bottom:10px}
+.uchk .hint{margin-top:8px}
+.uchk .row3 input{font-size:15.5px}
+.uchk .row .inputbox input{font-size:15.5px}
+.uchk .inputbox .unit{font-size:12.5px;margin-left:4px}
+.uchk .selbox select{font-size:13.5px}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 9px;white-space:nowrap;letter-spacing:-.01em}
+.badge.ok{background:var(--green-soft);color:var(--green)}
+.badge.warn{background:var(--amber-soft);color:var(--amber)}
+.badge.fail{background:#FDE8EA;color:var(--red)}
+.badge.skip{background:#E9ECEF;color:var(--gray2)}
+
+/* receipt */
+.receipt{background:linear-gradient(160deg,#4F46E5 0%,#4338CA 58%,#3730A3 100%);color:#fff;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(49,46,129,.24);scroll-margin-top:70px}
+.receipt .rbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.receipt .rb{font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.14);color:#fff}
+.receipt .rt{font-size:13px;font-weight:700;color:#D9D6FF;letter-spacing:-.01em;margin:0}
+.receipt .big{font-size:clamp(30px,9vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.12;margin:4px 0 4px;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.receipt .big .won-unit{font-size:19px;font-weight:700;color:#E4E1FF}
+.receipt .rsub{font-size:12.5px;color:#DCD9FF;font-weight:600;line-height:1.55;margin:0}
+.receipt .rsub b{color:#fff;font-weight:800}
+.receipt .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.22)}
+.receipt .rgrid div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.receipt .rgrid .k{font-size:11px;color:#D3CFFF;font-weight:700}
+.receipt .rgrid .v{font-size:14.5px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.receipt .rgrid .v.good{color:#C7F0D8}
+.receipt .rgrid .v.bad{color:#FFD9DC}
+.receipt.zero{background:linear-gradient(160deg,#475569 0%,#334155 60%,#1E293B 100%);box-shadow:0 10px 30px rgba(30,41,59,.2)}
+.warnbox{margin:12px 0 0;background:var(--amber-soft);border:1px solid #F3D9A6;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.65;color:#7A4B06}
+.warnbox b{color:#6B3F00;font-weight:800}
+.warnbox .wi{padding:3px 0}
+.warnbox .wi b{display:inline-block;font-size:10.5px;font-weight:800;border-radius:6px;padding:1px 6px;margin-right:5px;color:#fff;background:var(--amber);vertical-align:1px}
+.warnbox .wi.fail b{background:var(--red)}
+.warnbox.ok{background:var(--green-soft);border-color:#BFE8D5;color:#14532D}
+.warnbox.ok b{color:#0B5A34}
+.warnbox.ok .wi b{background:var(--green)}
+#warnOut:empty{display:none}
+
+/* allocation rows */
+.arow{padding:12px 0;border-bottom:1px solid var(--line)}
+.arow:last-of-type{border-bottom:0;padding-bottom:4px}
+.ahead{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.aname{font-size:14px;font-weight:800;letter-spacing:-.02em}
+.aval{font-size:14.5px;font-weight:800;margin-left:auto}
+.apct{font-size:13px;font-weight:800;color:var(--brand-d);width:50px;text-align:right}
+.abar{height:8px;border-radius:99px;background:#EEF1F4;margin:7px 0 6px;overflow:hidden}
+.abar i{display:block;height:100%;border-radius:99px;background:var(--brand);width:0;transition:width .2s}
+.arow[data-key="project"] .abar i{background:#0F766E}
+.arow[data-key="operate"] .abar i{background:#B45309}
+.arow[data-key="capital"] .abar i{background:#2563EB}
+.arow[data-key="other"] .abar i{background:#64748B}
+.anote{margin:0;font-size:12px;color:var(--gray);line-height:1.55;display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}
+.arow .astat{margin-left:0}
+
+/* rows */
+.rows{border-top:1px solid var(--line)}
+.rowline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rowline:last-child{border-bottom:0}
+.rowline .k{font-size:13.5px;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.rowline .v{font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.formula{font-size:12px;color:var(--gray);background:#F7F8FA;border-radius:10px;padding:10px 12px;margin-top:12px;line-height:1.65}
+.formula b{color:var(--ink2);font-weight:700}
+.note-sm{font-size:12px;color:var(--gray);margin:10px 0 0;line-height:1.6}
+
+/* sections */
+.sec{margin:30px 0 0}
+.sec h2{font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.sec .sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.sec h3{font-size:16px;font-weight:800;letter-spacing:-.03em;margin:18px 0 8px}
+.info{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.list li{position:relative;padding:12px 14px 12px 40px;background:#F7F8FA;border-radius:14px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.list li::before{content:attr(data-n);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.list li b{color:var(--ink);font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.grid2 .cell{background:#F7F8FA;border-radius:14px;padding:13px 14px}
+.grid2 .cell h4{margin:0 0 4px;font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.grid2 .cell p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.tblwrap{margin:0 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+caption{caption-side:top;padding:12px 14px 2px;text-align:left;font-size:12px;color:var(--gray);font-weight:700}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#F7F8FA;font-size:11.5px;font-weight:800;color:var(--gray2);white-space:nowrap}
+tbody tr:last-child{background:transparent}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr.hi td{background:#F5F4FF;font-weight:800}
+tbody a{color:var(--brand-d);text-decoration:none;font-weight:700}
+.note{font-size:12.5px;color:var(--gray);background:#F7F8FA;border-radius:12px;padding:12px 14px;margin:0 0 10px;line-height:1.65}
+.note b{color:var(--ink2)}
+.note a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.faq h2{font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.faq .sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.faq details{background:#fff;border-radius:14px;box-shadow:var(--shadow);margin:0 0 8px;padding:0 16px}
+.faq summary{display:flex;align-items:center;min-height:52px;padding:12px 0;font-size:14.5px;font-weight:800;letter-spacing:-.02em;cursor:pointer;list-style:none;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"Q";flex:none;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.faq details[open] summary{border-bottom:1px solid var(--line)}
+.faq .a{padding:12px 0 14px 28px;font-size:13.5px;line-height:1.75;color:var(--ink2)}
+.faq .a b{color:var(--ink);font-weight:800}
+.faq .a a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.src{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;font-size:12.5px}
+.src li{padding-left:14px;position:relative;line-height:1.6;color:var(--ink2)}
+.src li::before{content:"·";position:absolute;left:2px;color:var(--brand)}
+.src a{color:var(--brand-d);font-weight:700;text-decoration:none;word-break:break-all}
+
+/* 4열 이상 표는 좁은 화면에서 카드형으로 편다 */
+@media (max-width:600px){
+  .tbl-cards table,.tbl-cards tbody,.tbl-cards tr,.tbl-cards td{display:block;width:100%}
+  .tbl-cards thead{display:none}
+  .tbl-cards caption{display:block;width:100%;padding:12px 14px 4px}
+  .tbl-cards tbody tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+  .tbl-cards tbody tr:last-child{margin-bottom:0}
+  .tbl-cards td,.tbl-cards td.num{border:0;padding:4px 0;text-align:left;white-space:normal;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+  .tbl-cards td:first-child{display:block;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);padding:0 0 7px;margin-bottom:5px;font-size:14px}
+  .tbl-cards td::before{content:attr(data-label);color:var(--gray);font-weight:700;font-size:11.5px;flex:none}
+  .tbl-cards td:first-child::before{content:none}
+  .tbl-cards tbody tr.hi td{background:transparent}
+  .tbl-cards tbody tr.hi{border-color:#C7C9F5;background:#FAF9FF}
+}
+
+/* footer */
+footer{margin-top:34px;padding:20px 2px 0;border-top:1px solid var(--line);font-size:12px;color:var(--gray);line-height:1.75}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+footer .fl a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none;font-weight:700;font-size:12.5px}
+footer .fl a:hover{color:var(--brand-d)}
+footer p{margin:0 0 8px}
+footer a{color:var(--brand-d)}
+@media (max-width:520px){
+  .row3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:400px){
+  .grid2{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .row3{grid-template-columns:1fr}
+  .uchk .row,.uchk .row3{grid-template-columns:1fr 1fr}
+}
+@media (max-width:330px){
+  .uchk .row,.uchk .row3{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* 하단 가이드는 접어 두고 계산기를 먼저 */
+.sec .acc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.sec .acc>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:14px 18px;cursor:pointer;list-style:none}
+.sec .acc>summary::-webkit-details-marker{display:none}
+.sec .acc>summary:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.sec .acc>summary h2{margin:0;font-size:clamp(15.5px,4.2vw,17px);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.sec .acc>summary .chev{margin-left:auto;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-d);font-size:14px;font-weight:800;line-height:1}
+.sec .acc>summary .chev::before{content:"+"}
+.sec .acc[open]>summary .chev::before{content:"\2212"}
+.sec .acc[open]>summary{border-bottom:1px solid var(--line)}
+.sec .acc .acc-body{padding:14px 18px 18px}
+.sec .acc .info{background:transparent;box-shadow:none;padding:0}
+.sec .acc .tblwrap{box-shadow:none;border:1px solid var(--line)}
+.sec .acc .acc-body>:last-child{margin-bottom:0}
+@media (max-width:600px){
+  .hero{padding:10px 2px 4px}
+  .hero .eyebrow{margin-bottom:5px;font-size:11.5px}
+  .hero h1{font-size:clamp(21px,6vw,25px);line-height:1.28;margin:0 0 8px}
+  .hero p{font-size:12.8px;line-height:1.58}
+  .hero .chips{margin-top:9px;gap:5px}
+  .hero .chips span{font-size:11px;padding:5px 9px}
+  .calcwrap{margin-top:12px}
+  .sec{margin-top:20px}
+  .sec .acc>summary{min-height:50px;padding:12px 15px}
+  .sec .acc .acc-body{padding:12px 15px 15px}
+  .card{padding:18px 15px}
+  .receipt{padding:20px 16px 16px}
+  .uchk{padding:12px}
+}
+/* ══════════ 연금저축 · IRP · ISA 절세 계산기 추가 스타일 (기본 토큰은 위 공통 CSS 그대로) ══════════ */
+.lead{font-size:13px;color:var(--gray);line-height:1.62;margin:0 0 12px;padding:0 2px}
+.lead b{color:var(--ink2)}
+.receipt.zero{background:linear-gradient(160deg,#475569 0%,#334155 60%,#1E293B 100%);box-shadow:0 10px 30px rgba(30,41,59,.2)}
+.receipt .big{font-size:clamp(25px,7.6vw,36px);letter-spacing:-.04em}
+.receipt .big>span{white-space:normal;overflow-wrap:anywhere}
+.receipt .rt .opt{font-weight:600;color:#D9D6FF;font-size:11px;margin-left:2px}
+.receipt .rgrid.cols4{grid-template-columns:repeat(4,1fr)}
+.receipt .rgrid .v.sm{font-size:13px}
+.receipt .rsub{margin-top:10px}
+@media (max-width:560px){.receipt .rgrid.cols4{grid-template-columns:1fr 1fr}}
+
+/* 푸터 문단 안 링크도 터치 타깃 44px */
+footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16px;vertical-align:middle}
+
+/* 행·뱃지 공통 */
+.rowline{flex-wrap:wrap}
+.rowline .k{font-weight:700;min-width:0;flex:1 1 170px}
+.rowline .k small{font-size:11.5px;color:var(--gray);font-weight:600}
+.rowline .v{font-variant-numeric:tabular-nums;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:right}
+.rowline.sub{padding:8px 0}
+.rowline.sub .k{padding-left:12px;font-weight:600;color:var(--gray);font-size:13px}
+.rowline.sub .v{font-weight:700;color:var(--ink2);font-size:14px}
+.rowline.hi{background:#F5F4FF;margin:0 -10px;padding:10px;border-radius:10px;border-bottom-color:transparent}
+.rowline.hi .k{color:var(--ink);font-weight:800}
+.rowline.hi .v{color:var(--brand-d);font-size:15.5px}
+.rowline.hi .k small{color:var(--gray);font-weight:600}
+.rowline .v.sm{font-size:13px;font-weight:800}
+@media (max-width:420px){.rowline .v.sm{white-space:normal;text-align:right;overflow-wrap:anywhere}}
+.rowline .v .badge{margin-left:4px;vertical-align:1px}
+.row-note{font-size:12px;color:var(--gray);line-height:1.62;margin:-2px 0 8px;padding:0 2px}
+.row-note b{color:var(--ink2);font-weight:800}
+.row-note:empty{display:none}
+.sub-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:800;letter-spacing:-.02em;margin:18px 0 8px;padding-top:14px;border-top:1px solid var(--line)}
+.sub-h .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+.card-t .badge{margin-left:2px}
+.rowline .v .badge{white-space:normal}
+
+/* 결과 요약 */
+.cmp-verdict{margin:0 0 6px;font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.45;color:var(--brand-d)}
+@media (max-width:420px){.cmp-verdict{font-size:14px}}
+
+/* 비교표 숫자 */
+.tblwrap th.num.is-on{background:#EEF0FF;color:var(--brand-d)}
+.tbl-cards td.num,.tbl-cards th.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tbl-cards td.num{font-weight:700}
+.tblwrap table td.num{font-variant-numeric:tabular-nums}
+.tblwrap table td.wrap{white-space:normal}
+.tblwrap table th.wrap{white-space:normal}
+
+/* 카드 안 안내·메모 */
+.calc-note b{color:var(--ink2);font-weight:800}
+.sec .acc h3{scroll-margin-top:70px}
+.sec .acc .note{background:#F7F8FA}
+.sec .acc .list{margin-top:10px}
+.sec .acc td.note-col{color:var(--gray);font-size:11.5px;line-height:1.5}
+.sec .acc .tblwrap{margin-bottom:10px}
+
+/* 카드형 표에서 셀 내용을 span으로 묶은 칸은 한 덩어리로 줄바꿈 */
+@media (max-width:600px){
+  .tbl-cards td>.cellv{min-width:0;max-width:100%;flex:0 1 auto;white-space:normal;overflow-wrap:anywhere}
+  .tbl-cards td{white-space:normal}
+}
+
+/* 숫자 입력 줄바꿈 방지 */
+.inputbox input[type=date]{text-align:left;font-size:15px;min-width:0}
+@media (max-width:360px){.row3{grid-template-columns:1fr 1fr}}
+@media (max-width:330px){.row{grid-template-columns:1fr}.row3{grid-template-columns:1fr}}
+
+/* 입력 카드 — 두 칸을 한 줄로 묶은 필드 */
+.fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fieldrow>div{min-width:0}
+.fieldrow.three{grid-template-columns:1fr 1fr 1fr}
+.fieldrow .field{margin-bottom:14px}
+@media (max-width:560px){.fieldrow.three{grid-template-columns:1fr 1fr}}
+@media (max-width:400px){.fieldrow,.fieldrow.three{grid-template-columns:1fr}}
+.field .hint{font-size:12px;color:var(--gray);margin-top:6px;line-height:1.5}
+.card .field:last-child{margin-bottom:0}
+
+/* 요약 카드 · 버튼 */
+.summary-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:12px;scroll-margin-top:70px}
+.summary-card h2{font-size:15.5px;font-weight:800;letter-spacing:-.03em;margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.summary-pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;margin:0;background:#F7F8FA;border-radius:14px;padding:14px 16px;font-size:12.8px;line-height:1.75;color:var(--ink2);font-family:inherit;letter-spacing:-.01em}
+.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.actions .btn-ghost{min-height:46px;border-radius:14px;border:1.5px solid #C7C9F5;background:#fff;color:var(--brand-d);font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;padding:10px 8px;letter-spacing:-.02em;transition:.15s}
+.actions .btn-ghost:hover{background:var(--brand-soft)}
+.actions .btn-ghost:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.actions .btn-ghost.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.actions .btn-ghost.primary:hover{background:var(--brand-d)}
+@media (max-width:420px){.actions{grid-template-columns:1fr 1fr}.actions .btn-ghost.primary{grid-column:1/-1}}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);background:#1F2937;color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:80;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 키트 CTA (판매 URL 승인 전: 준비 중 안내) */
+.res-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 0;padding:14px 16px;border-radius:16px;background:linear-gradient(150deg,#EEF0FF 0%,#F5F4FF 100%);border:1.5px solid #C7C9F5;text-decoration:none;color:var(--ink)}
+.res-cta-t{font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.5}
+.res-cta-p{font-size:12.5px;font-weight:800;color:var(--brand-d);white-space:nowrap}
+.res-cta.is-pending .res-cta-p{color:var(--gray)}
+.res-cta:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* 데스크톱(601px+) 넓은 비교표를 카드 폭 안에 맞추기 */
+@media (min-width:601px){
+  #resCmp .tbl-cards table,#resCredit .tbl-cards table,#resIsa .tbl-cards table,#resRet .tbl-cards table,#resProd .tbl-cards table{font-size:12px}
+  #resCmp .tbl-cards th,#resCmp .tbl-cards td{padding:8px 6px}
+  #resCmp .tbl-cards thead th{font-size:11px;white-space:normal}
+  #resCmp .tbl-cards td:first-child{min-width:78px}
+}
+
+/* 인쇄 */
+@media print{
+  .bk-bar,.bk-rel,.actions,.toast,.crumb,footer .fl{display:none!important}
+  body{background:#fff}
+  .card,.receipt,.summary-card,.sec .acc{box-shadow:none;border:1px solid #CBD2D9}
+  details.acc>.acc-body{display:block!important}
+  a[href]:after{content:""}
+}
+
+/* ══════════ 뉴질랜드 워홀 계산기 추가 스타일 ══════════ */
+.receipt .big{font-size:clamp(26px,7.8vw,38px);letter-spacing:-.045em;flex-wrap:wrap}
+.receipt .big .won-unit{font-size:16px;font-weight:700;color:#E4E1FF;white-space:nowrap}
+.receipt .rgrid.cols4{grid-template-columns:repeat(4,1fr)}
+.receipt .rgrid .v.sm{font-size:13px}
+@media (max-width:560px){.receipt .rgrid.cols4{grid-template-columns:1fr 1fr}}
+.chips-fill .chip{line-height:1.2}
+.fieldrow .field .inputbox input[data-kind="dec2"]{font-size:16px}
+.sub-h .opt{white-space:normal}
+.tbl-cards td .badge{white-space:normal}
+@media (max-width:600px){
+  .tbl-cards td:first-child{line-height:1.45}
+  .tbl-cards td .num,.tbl-cards td.num{text-align:right}
+}
+.summary-pre{max-height:340px;overflow:auto}
+
+/* 경고 상자 OK 배지 — .warnbox.ok b 색상이 배지 글자까지 덮지 않게 */
+.warnbox.ok .wi b{color:#fff;background:var(--green)}
+
+/* 예산 12항목 입력 — 좁은 화면에서도 2열 유지(360px 이하 1열) */
+@media (max-width:400px){
+  #budgetGrid{grid-template-columns:1fr 1fr;gap:8px}
+  #budgetGrid .field .label{font-size:12.5px;line-height:1.4}
+  #budgetGrid .field .hint{font-size:11.5px;line-height:1.45}
+  #budgetGrid .inputbox{padding:0 9px}
+  #budgetGrid .inputbox input{font-size:15px;padding:11px 0}
+  #budgetGrid .inputbox .unit{font-size:12px;margin-left:3px}
+}
+@media (max-width:330px){#budgetGrid{grid-template-columns:1fr}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script defer src="/ga.js"></script>
+<link rel="stylesheet" href="../assets/site-kit.css">
+</head>
+<body>
+<a href="#main" class="skip">본문 바로가기</a>
+
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools" aria-current="page">생활도구</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/guides/">가이드</a>
+      <a href="/#games">게임</a>
+      <a href="/about/">소개</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
+
+<main class="wrap" id="main">
+  <nav class="crumb" aria-label="위치">
+    <a href="/">bykosh</a><span aria-hidden="true">›</span><a href="/#tools">생활도구</a><span aria-hidden="true">›</span><span>뉴질랜드 워홀 계산기</span>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">2027 뉴질랜드 워킹홀리데이 · 2026-12-24 확인 · 무료 계산</p>
+    <h1>2027 뉴질랜드 워홀<br>초기 정착 예산 · 주급 실수령</h1>
+    <p>시급과 주당 시간, 환율만 넣으면 <b>초기 정착 예산 12항목(원화 환산)</b>, <b>잔고 NZ$4,200 생존 주수</b>, <b>주급 실수령(페이슬립 7줄)</b>, <b>PAYE 누진세율 5구간</b>, <b>ACC earners' levy 1.75%</b>, <b>KiwiSaver</b>, <b>Holiday pay 8%</b>, <b>IR330 M 코드 vs 미제출 45%</b>를 한 화면에서 계산합니다. <b>비자비 NZ$770(215+455+100)</b>·<b>잔고증명 NZ$4,200</b>·<b>최저임금 NZ$23.95/h</b>·<b>WHE from NZ$800</b>는 2026-12-01 템플릿 v2 실물과 2026-12-24 공식 기준을 대조한 값입니다.</p>
+    <p class="hero-note"><b>기준 안내.</b> 2026-12-24 확인 시점의 <b>2027 뉴질랜드 워홀러의 생존 노션 템플릿 v2(2026-12-01 개정)</b> 실물 수치와 공식 기준(이민성·IRD·Employment NZ·Tenancy Services·NZTA·ACC)을 반영했습니다. <b>최저임금 성인 NZ$23.95/h(2026-04-01부터)</b>, <b>WOF 2026-11-01 개정</b>, <b>국제운전면허 입국일부터 12개월</b>, <b>본드 23영업일 내 예치</b>가 적용됩니다. 워홀러는 <b>KiwiSaver 가입 대상이 아니라</b> 기본 0%로 계산하며, <b>2027-04-01 최저임금 인상분</b>과 2027년 WHE 수수료 변동은 반영 전이라 신청·계약 직전에 공식 페이지를 다시 확인하세요. 계산 결과는 참고용 추정치입니다.</p>
+    <div class="chips">
+      <span>비자 만 18~30세 · 연 3,000명 선착순</span>
+      <span>잔고증명 NZ$4,200 · 여권 15개월</span>
+      <span>비자비 NZ$770 (215+455+100)</span>
+      <span>최저임금 NZ$23.95/h</span>
+      <span>초기 정착 예산 12항목</span>
+      <span>PAYE 10.5~39% · ACC 1.75%</span>
+      <span>IR330 M vs 45%</span>
+      <span>본드 23영업일 · 사기 신호 4</span>
+      <span>화면 안에서만 계산 — 입력 전송 없음</span>
+    </div>
+  </section>
+
+  <section class="calcwrap" id="calculators" aria-label="2027 뉴질랜드 워홀 초기 정착 예산·실수령 계산기">
+
+    <p class="lead">아래 <b>①~④ 입력</b>을 바꾸면 결과(비자 요건 · 초기 정착 예산 · 생존 주수 · 주급 실수령 · IR330 비교)가 바로 다시 계산됩니다. 처음 값은 템플릿 v2 예시(<b>항공 NZ$620 · 비자 NZ$770 · 보험 NZ$600 · 숙소 2주 NZ$700 · 주세 NZ$220 · 본드 2주 NZ$440 · 시급 NZ$23.95 × 주 30시간 · 환율 830원</b>)로 채워져 있습니다.</p>
+
+    <!-- ① 비자 요건 자가 점검 -->
+    <div class="card" id="cardVisa">
+      <h2 class="card-t"><span class="dot"></span><span class="step">①</span>비자 요건 자가 점검 <span class="badge ok" id="visaBadge">—</span></h2>
+      <div class="fieldrow three">
+        <div class="field">
+          <label class="label" for="age">만 나이 <span class="opt">신청 시점</span></label>
+          <div class="inputbox"><input id="age" type="text" inputmode="numeric" value="22" autocomplete="off" data-kind="int" data-default="22"><span class="unit">세</span></div>
+          <p class="hint">만 18~30세만 신청할 수 있습니다.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="passportMonths">여권 잔여 유효기간 <span class="opt">입국일 기준</span></label>
+          <div class="inputbox"><input id="passportMonths" type="text" inputmode="numeric" value="18" autocomplete="off" data-kind="int" data-default="18"><span class="unit">개월</span></div>
+          <p class="hint">입국일 기준 <b>15개월 이상</b>.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="funds">잔고 <span class="opt">본인 명의 계좌</span></label>
+          <div class="inputbox"><input id="funds" type="text" inputmode="numeric" value="4,200" autocomplete="off" data-kind="int-comma" data-default="4200"><span class="unit">NZ$</span></div>
+          <p class="hint">잔고증명 <b>NZ$4,200 이상</b> · 귀국 항공권 자금은 별도.</p>
+        </div>
+      </div>
+      <div class="rows" style="margin-top:4px">
+        <div class="rowline"><span class="k">나이 — 만 18~30세</span><span class="v sm" id="visaAge">—</span></div>
+        <div class="rowline"><span class="k">여권 잔여 유효기간 — 15개월 이상</span><span class="v sm" id="visaPassport">—</span></div>
+        <div class="rowline"><span class="k">잔고증명 — NZ$4,200 이상</span><span class="v sm" id="visaFunds">—</span></div>
+        <div class="rowline sub"><span class="k">인원 · 접수</span><span class="v sm">연 3,000명 선착순 · 매년 5월경 오픈</span></div>
+        <div class="rowline sub"><span class="k">비자 발급비</span><span class="v sm">NZ$770 (신청 215 + 이민세 455 + IVL 100) · 불합격 환불 없음</span></div>
+        <div class="rowline sub"><span class="k">최저임금 (성인)</span><span class="v sm">NZ$23.95/h (2026-04-01부터) · 시작형·훈련생 NZ$19.16 제외</span></div>
+        <div class="rowline sub"><span class="k">WHE 3개월 연장</span><span class="v sm">from NZ$800 (245+455+100) · 평생 1회 · 만료 4주 전 신청</span></div>
+      </div>
+      <p class="row-note">잔고증명은 <b>본인 명의 계좌</b> 기준이고 <b>귀국 항공권(또는 구매 자금)은 이 금액과 별도</b>입니다. 체류는 입국일부터 12개월, 학업 6개월이며 2026-04-20부터는 고용주를 위한 근로만 가능합니다.</p>
+    </div>
+
+    <!-- ② 초기 정착 예산 12항목 -->
+    <div class="card" id="cardBudget">
+      <h2 class="card-t"><span class="dot"></span><span class="step">②</span>초기 정착 예산 12항목 <span class="opt">템플릿 5번 보드 실물 행</span></h2>
+      <div class="field">
+        <label class="label" for="rate">환율 (KRW/NZD) <span class="opt">1 NZD = ? 원</span></label>
+        <div class="inputbox"><input id="rate" type="text" inputmode="numeric" value="830" autocomplete="off" data-kind="int-comma" data-default="830"><span class="unit">원</span></div>
+        <div class="chips-fill" aria-label="환율 빠른 선택">
+          <button type="button" class="chip" data-rate="800">800원</button>
+          <button type="button" class="chip" data-rate="830">830원 (예시)</button>
+          <button type="button" class="chip" data-rate="900">900원</button>
+        </div>
+        <p class="hint">오늘 환율을 직접 넣으면 원화 환산이 바로 다시 계산됩니다. 예시는 1 NZD = 830원.</p>
+      </div>
+      <div class="fieldrow" id="budgetGrid">
+        <div class="field">
+          <label class="label" for="bFlight">항공권 (인천→오클랜드 편도)</label>
+          <div class="inputbox"><input id="bFlight" type="text" inputmode="numeric" value="620" autocomplete="off" data-kind="int-comma" data-default="620"><span class="unit">NZ$</span></div>
+          <p class="hint">귀국편 값은 별도 예산으로 확보</p>
+        </div>
+        <div class="field">
+          <label class="label" for="bVisa">비자 신청비</label>
+          <div class="inputbox"><input id="bVisa" type="text" inputmode="numeric" value="770" autocomplete="off" data-kind="int-comma" data-default="770"><span class="unit">NZ$</span></div>
+          <p class="hint">215 + 455 + 100 · 불합격 환불 없음</p>
+        </div>
+        <div class="field">
+          <label class="label" for="bPassport">여권 재발급</label>
+          <div class="inputbox"><input id="bPassport" type="text" inputmode="numeric" value="64" autocomplete="off" data-kind="int-comma" data-default="64"><span class="unit">NZ$</span></div>
+          <p class="hint">잔여 15개월 미달 시</p>
+        </div>
+        <div class="field">
+          <label class="label" for="bLicense">국제운전면허증</label>
+          <div class="inputbox"><input id="bLicense" type="text" inputmode="numeric" value="10" autocomplete="off" data-kind="int-comma" data-default="10"><span class="unit">NZ$</span></div>
+          <p class="hint">운전 계획 시</p>
+        </div>
+        <div class="field">
+          <label class="label" for="bInsurance">12개월 의료보험 (예시)</label>
+          <div class="inputbox"><input id="bInsurance" type="text" inputmode="numeric" value="600" autocomplete="off" data-kind="int-comma" data-default="600"><span class="unit">NZ$</span></div>
+          <p class="hint">견적 후 내 금액으로</p>
+        </div>
+        <div class="field">
+          <label class="label" for="bHostel">초기 숙소 2주 (호스텔)</label>
+          <div class="inputbox"><input id="bHostel" type="text" inputmode="numeric" value="700" autocomplete="off" data-kind="int-comma" data-default="700"><span class="unit">NZ$</span></div>
+          <p class="hint">주 $350 × 2주</p>
+        </div>
+        <div class="field">
+          <label class="label" for="bRent">첫 주세</label>
+          <div class="inputbox"><input id="bRent" type="text" inputmode="numeric" value="220" autocomplete="off" data-kind="int-comma" data-default="220"><span class="unit">NZ$</span></div>
+          <p class="hint">공과금 포함 여부 확인</p>
+        </div>
+        <div class="field">
+          <label class="label" for="bBond">플랫 본드 2주</label>
+          <div class="inputbox"><input id="bBond" type="text" inputmode="numeric" value="440" autocomplete="off" data-kind="int-comma" data-default="440"><span class="unit">NZ$</span></div>
+          <p class="hint">계좌이체로만 · 이체 메모에 주소</p>
+        </div>
+        <div class="field">
+          <label class="label" for="bFood">첫 주 식비 (Pak&#x27;nSave)</label>
+          <div class="inputbox"><input id="bFood" type="text" inputmode="numeric" value="120" autocomplete="off" data-kind="int-comma" data-default="120"><span class="unit">NZ$</span></div>
+          <p class="hint">자취 첫 장보기 기준</p>
+        </div>
+        <div class="field">
+          <label class="label" for="bAthop">AT HOP 카드 + 충전</label>
+          <div class="inputbox"><input id="bAthop" type="text" inputmode="numeric" value="30" autocomplete="off" data-kind="int-comma" data-default="30"><span class="unit">NZ$</span></div>
+          <p class="hint">카드 $5 + 충전 $25</p>
+        </div>
+        <div class="field">
+          <label class="label" for="bSim">유심 1개월</label>
+          <div class="inputbox"><input id="bSim" type="text" inputmode="numeric" value="30" autocomplete="off" data-kind="int-comma" data-default="30"><span class="unit">NZ$</span></div>
+          <p class="hint">Skinny · One NZ 선불</p>
+        </div>
+        <div class="field">
+          <label class="label" for="bWhe">워홀 3개월 연장(WHE) 수수료</label>
+          <div class="inputbox"><input id="bWhe" type="text" inputmode="numeric" value="800" autocomplete="off" data-kind="int-comma" data-default="800"><span class="unit">NZ$</span></div>
+          <p class="hint">연장 신청할 때만 · from NZ$800</p>
+        </div>
+      </div>
+      <div class="chips-fill" aria-label="예산 예시값">
+        <button type="button" class="chip" data-budget="full">12항목 예시값 (NZ$4,404)</button>
+        <button type="button" class="chip" data-budget="basic9">기본 9항목 (WHE·여권·국제면허 0)</button>
+      </div>
+      <div class="rows" style="margin-top:12px">
+        <div class="rowline hi"><span class="k">초기 정착 예산 합계 (12항목)</span><span class="v" data-out="budgetTotal" data-fmt="nzd">—</span></div>
+        <div class="rowline"><span class="k">원화 환산</span><span class="v" data-out="budgetTotalKrw" data-fmt="krw">—</span></div>
+        <div class="rowline sub"><span class="k">잔고 − 예산 <small>(양수 = 여유, 음수 = 예산이 잔고보다 큼)</small></span><span class="v" data-out="budgetVsFunds" data-fmt="nzdSigned">—</span></div>
+      </div>
+      <h3 class="sub-h">카테고리별 합계</h3>
+      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="초기 정착 예산 카테고리별 합계">
+        <table>
+          <caption>템플릿 5번 보드 카테고리 — 12항목 합계와 원화 환산 (환율 입력값 적용)</caption>
+          <thead><tr><th>카테고리</th><th class="num">NZ$</th><th class="num">원화 환산</th><th class="num">비중</th></tr></thead>
+          <tbody>
+            <tr><td data-label="카테고리">항공</td><td class="num" data-label="NZ$" data-out="catFlight" data-fmt="nzd">—</td><td class="num" data-label="원화 환산" data-out="catFlightKrw" data-fmt="krw">—</td><td class="num" data-label="비중" data-out="catFlightPct" data-fmt="pct1">—</td></tr>
+            <tr><td data-label="카테고리">비자·서류 (비자·여권·국제면허·WHE)</td><td class="num" data-label="NZ$" data-out="catVisa" data-fmt="nzd">—</td><td class="num" data-label="원화 환산" data-out="catVisaKrw" data-fmt="krw">—</td><td class="num" data-label="비중" data-out="catVisaPct" data-fmt="pct1">—</td></tr>
+            <tr><td data-label="카테고리">보험·의료</td><td class="num" data-label="NZ$" data-out="catInsurance" data-fmt="nzd">—</td><td class="num" data-label="원화 환산" data-out="catInsuranceKrw" data-fmt="krw">—</td><td class="num" data-label="비중" data-out="catInsurancePct" data-fmt="pct1">—</td></tr>
+            <tr><td data-label="카테고리">숙소·주거 (초기 숙소·첫 주세·본드)</td><td class="num" data-label="NZ$" data-out="catStay" data-fmt="nzd">—</td><td class="num" data-label="원화 환산" data-out="catStayKrw" data-fmt="krw">—</td><td class="num" data-label="비중" data-out="catStayPct" data-fmt="pct1">—</td></tr>
+            <tr><td data-label="카테고리">식비·교통·통신 (첫 주 식비·교통카드·유심)</td><td class="num" data-label="NZ$" data-out="catLiving" data-fmt="nzd">—</td><td class="num" data-label="원화 환산" data-out="catLivingKrw" data-fmt="krw">—</td><td class="num" data-label="비중" data-out="catLivingPct" data-fmt="pct1">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="row-note">12항목 합계 <b>NZ$4,404</b>(830원 기준 <b>3,655,320원</b>)는 템플릿 예시값입니다. <b>WHE NZ$800</b>은 3개월 연장을 신청할 때만, <b>여권 재발급 NZ$64</b>는 잔여 15개월 미달 시, <b>국제운전면허 NZ$10</b>은 운전할 때만 넣으세요. 잔고증명 <b>NZ$4,200</b>은 비자 요건 최소선이고, 귀국 항공권 값은 별도입니다.</p>
+    </div>
+
+    <!-- ③ 잔고 생존 주수 -->
+    <div class="card" id="cardLiving">
+      <h2 class="card-t"><span class="dot"></span><span class="step">③</span>잔고 NZ$4,200 생존 주수 <span class="badge ok" id="livingBadge">—</span></h2>
+      <div class="field">
+        <label class="label" for="weeklyLiving">주당 생활비 <span class="opt">주세 + 식비 + 교통 + 통신</span></label>
+        <div class="inputbox"><input id="weeklyLiving" type="text" inputmode="numeric" value="450" autocomplete="off" data-kind="int-comma" data-default="450"><span class="unit">NZ$</span></div>
+        <div class="chips-fill" aria-label="주당 생활비 빠른 선택">
+          <button type="button" class="chip" data-living="350">NZ$350 (아껴 쓰기)</button>
+          <button type="button" class="chip" data-living="450">NZ$450 (예시)</button>
+          <button type="button" class="chip" data-living="600">NZ$600 (여유)</button>
+        </div>
+        <p class="hint">뉴질랜드 1인 생활비는 지역·생활 방식에 따라 주 <b>NZ$350~600</b> 수준입니다.</p>
+      </div>
+      <div class="rows">
+        <div class="rowline hi"><span class="k">잔고 ÷ 주당 생활비 = 생존 주수</span><span class="v"><span data-out="livingWeeks" data-fmt="num1">—</span>주</span></div>
+        <div class="rowline sub"><span class="k">일수 환산</span><span class="v"><span data-out="livingDays" data-fmt="num1">—</span>일</span></div>
+        <div class="rowline sub"><span class="k">4주 버티기 목표 생활비</span><span class="v" data-out="livingTarget4" data-fmt="nzd">—</span></div>
+        <div class="rowline sub"><span class="k">6주 버티기 목표 생활비</span><span class="v" data-out="livingTarget6" data-fmt="nzd">—</span></div>
+        <div class="rowline"><span class="k">판정 <small>일자리를 구하기 전 4~6주를 버틸 수 있으면 안전</small></span><span class="v sm" id="livingVerdict">—</span></div>
+      </div>
+      <p class="row-note">잔고 <b>NZ$4,200 ÷ 주 NZ$450 ≈ 9.3주</b>가 템플릿 기준 예시입니다. <b>6주 이상 = 안전, 4~6주 = 주의, 4주 미만 = 위험</b>으로 표시합니다. 잔고증명은 비자 요건상 최소선이니, 첫 급여까지 버티는 기간과 <b>귀국 항공권 자금</b>을 따로 확인하세요.</p>
+    </div>
+
+    <!-- ④ 주급·실수령 입력 -->
+    <div class="card" id="cardPay">
+      <h2 class="card-t"><span class="dot"></span><span class="step">④</span>주급 · 실수령 입력 <span class="opt">페이슬립 7줄 · IR330 M 코드 기준</span></h2>
+      <div class="fieldrow">
+        <div class="field">
+          <label class="label" for="hourly">시급 <span class="opt">성인 최저 NZ$23.95/h</span></label>
+          <div class="inputbox"><input id="hourly" type="text" inputmode="decimal" value="23.95" autocomplete="off" data-kind="dec2" data-default="23.95"><span class="unit">NZ$</span></div>
+          <div class="chips-fill" aria-label="시급 빠른 선택">
+            <button type="button" class="chip" data-hourly="23.95">23.95 최저</button>
+            <button type="button" class="chip" data-hourly="24">24 포도·요양</button>
+            <button type="button" class="chip" data-hourly="25">25 체리</button>
+            <button type="button" class="chip" data-hourly="28">28 요양 상한</button>
+          </div>
+          <p class="hint">시작형·훈련생 요율 NZ$19.16은 워홀러(18세 이상)에게 적용되지 않습니다.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="hours">주당 근무시간 <span class="opt">Ordinary hours</span></label>
+          <div class="inputbox"><input id="hours" type="text" inputmode="numeric" value="30" autocomplete="off" data-kind="dec1" data-default="30"><span class="unit">시간</span></div>
+          <div class="chips-fill" aria-label="주당 시간 빠른 선택">
+            <button type="button" class="chip" data-hours="20">20시간</button>
+            <button type="button" class="chip" data-hours="30">30시간</button>
+            <button type="button" class="chip" data-hours="40">40시간</button>
+            <button type="button" class="chip" data-hours="50">50시간</button>
+          </div>
+          <p class="hint">주 30시간 × NZ$23.95 = <b>NZ$718.50</b> (템플릿 예시).</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="holidayLabel">고용 형태 — Holiday pay 8%</span>
+        <div class="seg" role="group" aria-labelledby="holidayLabel">
+          <button type="button" data-holiday="casual" aria-pressed="true">캐주얼 · 8% 가산</button>
+          <button type="button" data-holiday="fixed" aria-pressed="false">정규·고정 · 포함</button>
+        </div>
+        <p class="hint"><b>캐주얼</b>은 시급 급여에 홀리데이페이 8%가 매 급여 가산됩니다. <b>정규·고정</b>은 8%가 급여에 포함된 형태로 보고 별도 가산하지 않습니다. 계약서에 홀리데이페이 8%·퇴직 정산 조항이 있는지 확인하세요.</p>
+      </div>
+
+      <div class="fieldrow">
+        <div class="field">
+          <label class="label" for="kiwiSaver">KiwiSaver <span class="opt">워홀러는 0%</span></label>
+          <div class="selbox"><select id="kiwiSaver" data-kind="select" data-default="0">
+            <option value="0" selected>0% — 워홀러 가입 대상 아님 (기본)</option>
+            <option value="0.03">3% — 오가입 시</option>
+            <option value="0.035">3.5% — 2026-04-01 기본 요율</option>
+            <option value="0.04">4% — 오가입 시</option>
+          </select></div>
+          <p class="hint">페이슬립에 KiwiSaver 줄이 보이면 오가입 — IRD(0800 775 247)에 취소·환급 요청.</p>
+        </div>
+        <div class="field">
+          <label class="label" for="deductions">서면 공제 <span class="opt">주당 · 숙소비·유니폼·차량</span></label>
+          <div class="inputbox"><input id="deductions" type="text" inputmode="numeric" value="0" autocomplete="off" data-kind="int-comma" data-default="0"><span class="unit">NZ$</span></div>
+          <p class="hint">숙소비·유니폼·차량 공제는 <b>서면 동의</b>가 있어야 합니다. 말로만 통보한 공제는 돌려받을 수 있어요.</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="accLabel">ACC earners' levy <span class="opt">소득세 아님 · 환급 대상 아님</span></span>
+        <div class="seg" role="group" aria-labelledby="accLabel">
+          <button type="button" data-acc="0.0175" aria-pressed="true">1.75% · 2026-27</button>
+          <button type="button" data-acc="0.0183" aria-pressed="false">1.83% · 2027-04-01~</button>
+        </div>
+        <p class="hint">약 <b>1.75%</b>(2026-27 과세연도 기준), <b>2027-04-01부터 1.83%</b>. 세금이 아니라 사고보험이라 <b>세금 환급 대상이 아닙니다</b>.</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="weeks">YTD 누적 주수 <span class="opt">같은 주급이 반복된다고 가정</span></label>
+        <div class="inputbox"><input id="weeks" type="text" inputmode="numeric" value="4" autocomplete="off" data-kind="int" data-default="4"><span class="unit">주</span></div>
+        <div class="chips-fill" aria-label="누적 주수 빠른 선택">
+          <button type="button" class="chip" data-weeks="1">1주</button>
+          <button type="button" class="chip" data-weeks="4">4주</button>
+          <button type="button" class="chip" data-weeks="13">13주</button>
+          <button type="button" class="chip" data-weeks="26">26주</button>
+          <button type="button" class="chip" data-weeks="52">52주</button>
+        </div>
+        <p class="hint">YTD(연누적)는 myIR의 Income summary와 대조하는 줄입니다. 52주가 지나면 한 해 세금연도가 끝나고 IR3 정산 대상이 됩니다.</p>
+      </div>
+
+      <p class="calc-note">입력하는 즉시 계산합니다 · 화면 안에서만 처리하고 아무것도 저장하지 않습니다</p>
+    </div>
+
+    <button type="button" class="btn-calc" id="calcBtn">결과 확인하기</button>
+
+    <!-- 결과 요약 -->
+    <div class="receipt" id="resultOut" aria-live="polite" style="margin-top:12px">
+      <div class="rbadges">
+        <span class="rb" id="resBadge1">—</span>
+        <span class="rb" id="resBadge2">IR330 M 코드</span>
+        <span class="rb" id="resBadge3">—</span>
+      </div>
+      <p class="rt" id="resLabel">이번 주 예상 실수령액 (PAYE M 코드 기준)</p>
+      <p class="big"><span id="resAmount">—</span><span class="won-unit" id="resKrw">—</span></p>
+      <p class="rsub" id="resSub">—</p>
+      <div class="rgrid cols4">
+        <div><span class="k">Gross pay</span><span class="v sm" data-out="grossPay" data-fmt="nzd">—</span></div>
+        <div><span class="k">PAYE</span><span class="v sm" data-out="paye" data-fmt="nzd">—</span></div>
+        <div><span class="k">ACC levy</span><span class="v sm" data-out="acc" data-fmt="nzd">—</span></div>
+        <div><span class="k">Holiday pay 8%</span><span class="v sm" data-out="holidayPay" data-fmt="nzd">—</span></div>
+        <div><span class="k">초기 정착 예산</span><span class="v sm" data-out="budgetTotal" data-fmt="nzd">—</span></div>
+        <div><span class="k">예산 원화 환산</span><span class="v sm" data-out="budgetTotalKrw" data-fmt="krw">—</span></div>
+        <div><span class="k">잔고 생존 주수</span><span class="v sm"><span data-out="livingWeeks" data-fmt="num1">—</span>주</span></div>
+        <div><span class="k">비자 요건</span><span class="v sm" id="kpiVisa">—</span></div>
+      </div>
+      <div class="warnbox" id="resWarn"></div>
+    </div>
+
+    <!-- ④ 페이슬립 7줄 -->
+    <div class="card" id="payslipCard">
+      <h2 class="card-t"><span class="dot"></span><span class="step">④</span>페이슬립 7줄 — Gross pay → YTD <span class="badge ok" id="payBadge">—</span></h2>
+      <p class="cmp-verdict" id="payVerdict">—</p>
+      <div class="rows">
+        <div class="rowline"><span class="k">① Gross pay / Ordinary hours <small><span data-out="hours" data-fmt="numtrim">—</span>시간 · 시급 <span data-out="hourly" data-fmt="nzd">—</span> (<span data-out="baseGross" data-fmt="nzd">—</span> + 홀리데이페이 <span data-out="holidayPay" data-fmt="nzd">—</span>)</small></span><span class="v" data-out="grossPay" data-fmt="nzd">—</span></div>
+        <div class="rowline"><span class="k">② PAYE — 소득세 <small>누진 5구간 · 주 52주 환산</small></span><span class="v" data-out="paye" data-fmt="nzd">—</span></div>
+        <div class="rowline"><span class="k">③ ACC earners' levy <small><span data-out="accRate" data-fmt="pct2">—</span> · 사고보험 · 환급 대상 아님</small></span><span class="v" data-out="acc" data-fmt="nzd">—</span></div>
+        <div class="rowline"><span class="k">④ KiwiSaver employee <small><span data-out="kiwiSaverRate" data-fmt="pct1">—</span> · 워홀러 가입 대상 아님(기본 0%)</small></span><span class="v" data-out="kiwi" data-fmt="nzd">—</span></div>
+        <div class="rowline"><span class="k">⑤ Holiday pay 8% <small>캐주얼 가산 · 퇴직 정산 확인</small></span><span class="v" data-out="holidayPay" data-fmt="nzd">—</span></div>
+        <div class="rowline"><span class="k">⑥ Deductions <small>서면 동의 공제</small></span><span class="v" data-out="deductions" data-fmt="nzd">—</span></div>
+        <div class="rowline"><span class="k">⑦ YTD (연누적) <small><span data-out="weeks" data-fmt="num0">—</span>주 · Gross / PAYE / Net</small></span><span class="v sm"><span data-out="ytdGross" data-fmt="nzd">—</span> / <span data-out="ytdPaye" data-fmt="nzd">—</span> / <span data-out="ytdNet" data-fmt="nzd">—</span></span></div>
+      </div>
+
+      <h3 class="sub-h">공제 합계와 이번 주 실수령</h3>
+      <div class="rows">
+        <div class="rowline sub"><span class="k">총 공제 (PAYE + ACC + KiwiSaver + 서면 공제)</span><span class="v" data-out="totalDeduct" data-fmt="nzd">—</span></div>
+        <div class="rowline hi"><span class="k">이번 주 실수령액 (Net pay)</span><span class="v" data-out="netPay" data-fmt="nzd">—</span></div>
+        <div class="rowline sub"><span class="k">실수령 시급</span><span class="v" data-out="netHourly" data-fmt="nzd">—</span></div>
+        <div class="rowline sub"><span class="k">실효 공제율 <small>(PAYE + ACC + KiwiSaver + 서면 공제) ÷ Gross</small></span><span class="v" data-out="effRate" data-fmt="pct2">—</span></div>
+        <div class="rowline sub"><span class="k">YTD Holiday pay · ACC · KiwiSaver · 공제</span><span class="v sm"><span data-out="ytdHoliday" data-fmt="nzd">—</span> · <span data-out="ytdAcc" data-fmt="nzd">—</span> · <span data-out="ytdKiwi" data-fmt="nzd">—</span> · <span data-out="ytdDeductions" data-fmt="nzd">—</span></span></div>
+      </div>
+
+      <h3 class="sub-h">연간 환산 <span class="opt">같은 주급이 52주 반복 가정</span></h3>
+      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="연간 환산 급여·세금">
+        <table>
+          <caption>주급 × 52주 — 연간 PAYE 누진세와 실효 세율</caption>
+          <thead><tr><th>항목</th><th class="num">금액 (NZ$)</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td data-label="항목">연간 Gross</td><td class="num" data-label="금액 (NZ$)"><span data-out="annualGross" data-fmt="nzd">—</span></td><td data-label="비고">주급 × 52주</td></tr>
+            <tr><td data-label="항목">연간 PAYE (소득세)</td><td class="num" data-label="금액 (NZ$)"><span data-out="annualPaye" data-fmt="nzd">—</span></td><td data-label="비고">누진 5구간 · 15,600까지 10.5%</td></tr>
+            <tr><td data-label="항목">연간 ACC earners' levy</td><td class="num" data-label="금액 (NZ$)"><span data-out="annualAcc" data-fmt="nzd">—</span></td><td data-label="비고">환급 대상 아님</td></tr>
+            <tr><td data-label="항목">연간 KiwiSaver</td><td class="num" data-label="금액 (NZ$)"><span data-out="annualKiwi" data-fmt="nzd">—</span></td><td data-label="비고">워홀러 기본 0%</td></tr>
+            <tr><td data-label="항목">연간 서면 공제</td><td class="num" data-label="금액 (NZ$)"><span data-out="annualDeductions" data-fmt="nzd">—</span></td><td data-label="비고">서면 동의분</td></tr>
+            <tr class="hi"><td data-label="항목">연간 실수령</td><td class="num" data-label="금액 (NZ$)"><span data-out="annualNet" data-fmt="nzd">—</span></td><td data-label="비고">세후</td></tr>
+            <tr><td data-label="항목">실효 세율 (PAYE만)</td><td class="num" data-label="금액 (NZ$)"><span data-out="annualEffPaye" data-fmt="pct2">—</span></td><td data-label="비고">연소득 NZ$30,000 → 13.9% (4,158)</td></tr>
+            <tr><td data-label="항목">실효 공제율 (PAYE+ACC+Kiwi+공제)</td><td class="num" data-label="금액 (NZ$)"><span data-out="annualEffAll" data-fmt="pct2">—</span></td><td data-label="비고">주급 기준과 같은 비율</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="row-note"><b>연소득 NZ$30,000 예시</b> — 15,600 × 10.5% = 1,638, (30,000 − 15,600) × 17.5% = 2,520, 실제 부담 ≈ <b>4,158</b>(실효 13.9%). 뉴질랜드에는 <b>워홀러 전용 세율이 없어요</b>. 모두 같은 누진세율이고, 연말에 실제 소득으로 정산해 과다 원천징수분을 환급(IR3)받습니다. ACC earners' levy는 세금이 아니라 사고보험이라 환급 대상이 아닙니다.</p>
+    </div>
+
+    <!-- ⑤ IR330 M vs 미제출 45% -->
+    <div class="card" id="cmpCard">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑤</span>IR330 M 코드 vs 미제출 45% <span class="badge ok" id="cmpBadge">—</span></h2>
+      <p class="cmp-verdict" id="cmpVerdict">—</p>
+      <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="IR330 M 코드와 미제출 45% 비교">
+        <table>
+          <caption>같은 주급 — IR330에 M 코드를 낸 경우 vs 내지 않은 경우(45% 원천징수)</caption>
+          <thead><tr><th>항목</th><th class="num">IR330 M 코드</th><th class="num">미제출 · 45%</th></tr></thead>
+          <tbody>
+            <tr><td data-label="항목">Gross pay</td><td class="num" data-label="IR330 M 코드"><span data-out="grossPay" data-fmt="nzd">—</span></td><td class="num" data-label="미제출 · 45%"><span data-out="grossPay" data-fmt="nzd">—</span></td></tr>
+            <tr><td data-label="항목">PAYE</td><td class="num" data-label="IR330 M 코드"><span data-out="paye" data-fmt="nzd">—</span></td><td class="num" data-label="미제출 · 45%"><span data-out="paye45" data-fmt="nzd">—</span></td></tr>
+            <tr><td data-label="항목">ACC earners' levy</td><td class="num" data-label="IR330 M 코드"><span data-out="acc" data-fmt="nzd">—</span></td><td class="num" data-label="미제출 · 45%"><span data-out="acc" data-fmt="nzd">—</span></td></tr>
+            <tr><td data-label="항목">KiwiSaver</td><td class="num" data-label="IR330 M 코드"><span data-out="kiwi" data-fmt="nzd">—</span></td><td class="num" data-label="미제출 · 45%"><span data-out="kiwi" data-fmt="nzd">—</span></td></tr>
+            <tr><td data-label="항목">서면 공제</td><td class="num" data-label="IR330 M 코드"><span data-out="deductions" data-fmt="nzd">—</span></td><td class="num" data-label="미제출 · 45%"><span data-out="deductions" data-fmt="nzd">—</span></td></tr>
+            <tr class="hi"><td data-label="항목">이번 주 실수령액</td><td class="num" data-label="IR330 M 코드"><span data-out="netPay" data-fmt="nzd">—</span></td><td class="num" data-label="미제출 · 45%"><span data-out="net45" data-fmt="nzd">—</span></td></tr>
+            <tr class="hi"><td data-label="항목">M 코드가 더 받는 금액 (주)</td><td class="num" colspan="2" data-label="차이"><span data-out="diff45Week" data-fmt="nzdSigned">—</span> · 연 <span data-out="diff45Year" data-fmt="nzdSigned">—</span></td></tr>
+            <tr><td data-label="항목">실효 공제율 (45% 기준)</td><td class="num" data-label="IR330 M 코드"><span data-out="effRate" data-fmt="pct2">—</span></td><td class="num" data-label="미제출 · 45%"><span data-out="eff45" data-fmt="pct2">—</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="row-note">첫 직장에서 내는 <b>IR330 세금코드는 M</b>입니다. 코드를 내지 않으면 첫 급여부터 <b>45%</b>가 원천징수됩니다. 두 번째 일부터는 총 연소득 구간에 따라 <b>SB·S·SH·ST·SA</b> 중에서 골라요. <b>NSW는 RSE(계절근로자) 전용</b>이라 워홀러는 쓰면 안 됩니다. M 코드인데 45%가 빠졌다면 IR330이 처리되지 않은 것이니 고용주에게 다시 내세요. 연말 IR3 정산으로 돌려받을 수는 있지만, 첫날 IR330(M)을 내는 편이 확실합니다.</p>
+    </div>
+
+    <!-- ⑥ 핵심 체크리스트 요약 -->
+    <div class="card" id="checkCard">
+      <h2 class="card-t"><span class="dot"></span><span class="step">⑥</span>핵심 체크리스트 요약 <span class="opt">템플릿 v2 · 2026-12-24 감사</span></h2>
+      <div class="grid2">
+        <div class="cell">
+          <h4>플랫 본드 사기 신호 4</h4>
+          <p>① 본드가 주세 4주 초과 ② 계약서 없이 현금 요구 ③ 해외 계좌·송금앱으로 보내라는 요구 ④ 보지도 않은 방의 '선입금 할인'. 하나라도 해당하면 안 함으로 두고 넘어가세요. 본드는 <b>계좌이체</b>로 보내고 이체 메모에 <b>Bond + 방 주소</b>를 적으세요.</p>
+        </div>
+        <div class="cell">
+          <h4>본드 23영업일 예치</h4>
+          <p>집주인은 본드를 받은 날부터 <b>23영업일</b> 안에 Tenancy Services에 예치해야 하고, 세입자는 <b>영수증과 Bond Lodgement Number</b>를 받아야 합니다. 4주가 지나도 번호가 없으면 Tenancy Services(0800 836 262)로 확인하세요.</p>
+        </div>
+        <div class="cell">
+          <h4>D-day는 내림차순 (-1 → -120)</h4>
+          <p>출국일을 0, D-120을 <b>-120</b>처럼 음수로 넣습니다. 임박한 일이 위로 오게 하려면 <b>내림차순(-1 → -120)</b>으로 정렬하세요. 오름차순이면 -120(가장 먼 일)이 맨 위로 옵니다.</p>
+        </div>
+        <div class="cell">
+          <h4>WOF 2026-11-01 개정</h4>
+          <p>4~14년 된 차(2019.11 이후 등록)는 2년마다, 15년 이상은 매년 검사입니다. 다만 <b>2013.11~2019.10 등록 차량은 2027-11-01까지 매년</b> 검사라, 워홀러가 많이 사는 2013~2018년식은 아직 매년 WOF를 잡아야 해요. 국제운전면허는 <b>입국일부터 12개월</b>.</p>
+        </div>
+      </div>
+      <p class="row-note">D-day 미리보기(내림차순): <b>-1</b> NZTD 제출 · <b>-7</b> IR330(M) 숙지·카드 2장 · <b>-30</b> 영문 잔고증명·의료보험·영문 CV · <b>-45</b> 항공권·초기 숙소·이민성 계정 · <b>-60</b> 잔고 NZ$4,200 분리 · <b>-120</b> 여권 갱신. 전체 17단계는 아래 '출국 전 타임라인 17단계'에서 확인하세요.</p>
+    </div>
+
+    <p class="note"><b>기준 안내.</b> 이 계산기는 2026-12-24 확인 시점의 템플릿 v2(2026-12-01 개정) 실물 수치와 공식 기준으로 계산합니다. 최저임금 <b>NZ$23.95/h(2026-04-01~)</b>, ACC earners' levy <b>1.75%(2026-27) → 1.83%(2027-04-01~)</b>, PAYE 누진 5구간(10.5/17.5/30/33/39%), 비자비 <b>NZ$770</b>, 잔고증명 <b>NZ$4,200</b>, WHE <b>from NZ$800</b>, 본드 <b>23영업일</b>, WOF <b>2026-11-01 개정</b>을 반영했습니다. 주급 PAYE는 주급을 52주로 환산해 연간 누진세액을 구한 뒤 다시 주 단위로 나눈 <b>단순 추정</b>이라, 실제 PAYE는 IRD PAYE 표·세금코드·보조소득·IR330 처리에 따라 소수점 단위로 달라질 수 있습니다. 2027-04-01 최저임금 인상분과 2027년 WHE 수수료 변동은 반영 전입니다. 계산 결과는 참고용이며 세무·법률 자문이 아닙니다.</p>
+  </section>
+
+  <!-- 이 계산기가 하는 것 / 못 하는 것 -->
+  <section class="sec">
+    <details class="acc" open>
+      <summary><h2>이 계산기가 하는 것 · 못 하는 것</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">템플릿 v2 실물 수치와 2026-12-24 공식 기준을 옮겨 <b>입력 즉시 자동 계산</b>합니다. 아래 항목으로 반영 범위를 확인하세요.</p>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="계산 범위">
+          <table>
+            <caption>항목별 계산 범위</caption>
+            <thead><tr><th>항목</th><th>반영</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="항목">비자 요건 자가 점검 (만 18~30세 · 여권 15개월 · 잔고 NZ$4,200)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">연 3,000명 선착순·비자비 NZ$770은 안내만 표시합니다.</td></tr>
+              <tr><td data-label="항목">초기 정착 예산 12항목 (템플릿 DB5 실물 행) + 환율 원화 환산 + 카테고리 합계</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">항목 금액은 자유롭게 바꿀 수 있고, 환율 입력값으로 원화를 환산합니다.</td></tr>
+              <tr><td data-label="항목">잔고 NZ$4,200 생존 주수 (잔고 ÷ 주당 생활비, 4·6주 판정)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">잔고는 ①의 입력값을 그대로 씁니다.</td></tr>
+              <tr><td data-label="항목">주급·실수령 — Gross pay · PAYE 누진 5구간 · ACC 1.75%/1.83% · KiwiSaver 0/3/3.5/4% · Holiday pay 8% · 서면 공제 · YTD</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">PAYE는 주급 × 52주 연환산 후 누진세액 ÷ 52주로 계산하는 단순 추정입니다.</td></tr>
+              <tr><td data-label="항목">IR330 M 코드 vs 미제출 45% 비교 (주·연 차이)</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">미제출 45%는 소득세만 45%로 보고 ACC·KiwiSaver는 같게 두었습니다.</td></tr>
+              <tr><td data-label="항목">최저임금 미달·KiwiSaver 오가입·서면 공제·45% 주의 경고</td><td data-label="반영"><span class="badge ok">계산</span></td><td data-label="비고">성인 최저임금 NZ$23.95/h · 시작형·훈련생 NZ$19.16은 워홀러 대상 아님.</td></tr>
+              <tr><td data-label="항목">실제 PAYE 원천징수표(IRD PAYE tables)·세금코드별(M·SB·S·SH·ST·SA) 정밀 계산·초과근무 수당</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">M 코드·주급 52주 환산 단순 모델입니다. 실제 급여명세서·myIR와 대조하세요.</td></tr>
+              <tr><td data-label="항목">환급액 확정 계산 (IR3)·실제 환율·수수료</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">환급은 myIR의 Income summary와 IR3 신청 결과로 확정됩니다.</td></tr>
+              <tr><td data-label="항목">차량 구입·WOF·Rego·RUC 비용, 여행·캠핑 경비, 세부 계약 조건</td><td data-label="반영"><span class="badge skip">미반영</span></td><td data-label="비고">기준표와 체크리스트에서 확인하세요.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-bottom:0">이 계산기는 <b>참고용</b>이며 세무·법률 자문이 아닙니다. 실제 비자·급여·세금·본드 반환은 공식 기관 확인을 거치세요. (이민성 immigration.govt.nz · IRD 0800 775 247 · Employment NZ 0800 20 90 20 · Tenancy Services 0800 836 262)</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 계산 구조 -->
+  <section class="sec" id="calcRules">
+    <details class="acc">
+      <summary><h2>계산 구조 — 비자 요건 · 예산 12항목 · 생존 주수 · 주급 PAYE</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <h3 style="margin-top:0">① 비자 요건 자가 점검</h3>
+        <div class="formula">
+          만 18~30세(신청 시점) · 입국일 기준 여권 잔여 <b>15개월 이상</b> · 잔고증명 <b>NZ$4,200 이상</b>(본인 명의 계좌, 귀국 항공권 자금 별도)<br>
+          비자 발급비 <b>NZ$770 = 신청 215 + 이민세 455 + IVL 100</b> · 불합격 환불 없음 · 연 3,000명 선착순
+        </div>
+
+        <h3>② 초기 정착 예산 12항목</h3>
+        <div class="formula">
+          합계(NZ$) = 항공 620 + 비자 770 + 여권 64 + 국제면허 10 + 보험 600 + 숙소 2주 700 + 첫 주세 220 + 본드 2주 440 + 첫 주 식비 120 + 교통카드 30 + 유심 30 + WHE 800 = <b>NZ$4,404</b><br>
+          원화 환산 = 합계 × 환율(KRW/NZD) · 예: 4,404 × 830 = <b>3,655,320원</b><br>
+          카테고리: 항공(620) · 비자·서류(1,644) · 보험·의료(600) · 숙소·주거(1,360) · 식비·교통·통신(180)
+        </div>
+
+        <h3>③ 잔고 생존 주수</h3>
+        <div class="formula">
+          생존 주수 = 잔고 ÷ 주당 생활비 · 예: NZ$4,200 ÷ NZ$450 ≈ <b>9.3주</b><br>
+          판정: <b>6주 이상 = 안전</b> · 4~6주 = 주의 · 4주 미만 = 위험 (일자리를 구하기 전 4~6주를 버틸 수 있으면 안전)
+        </div>
+
+        <h3>④ 주급·실수령 (페이슬립 7줄)</h3>
+        <div class="formula">
+          기본 급여 = 시급 × 주당 시간 · 캐주얼이면 Holiday pay = 기본 급여 × 8%, Gross pay = 기본 급여 + Holiday pay<br>
+          연간 Gross = Gross pay × 52주 · 연간 PAYE = 누진 5구간 세액(아래 표) · 주 PAYE = 연간 PAYE ÷ 52주<br>
+          ACC earners' levy = Gross pay × 1.75% (2027-04-01부터 1.83%) · KiwiSaver = Gross pay × 선택 요율(워홀러 기본 0%)<br>
+          실수령액 = Gross pay − PAYE − ACC − KiwiSaver − 서면 공제 · 실효 공제율 = 총 공제 ÷ Gross pay<br>
+          YTD = 주급·공제 × 누적 주수(같은 주급이 반복된다고 가정)
+        </div>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="PAYE 누진세율표">
+          <table>
+            <caption>뉴질랜드 PAYE 누진세율 5구간 — 워홀러 전용 세율 없음 (연간 과세 소득)</caption>
+            <thead><tr><th>과세 소득 (NZ$)</th><th class="num">세율</th><th>예시</th></tr></thead>
+            <tbody>
+              <tr><td data-label="과세 소득 (NZ$)">0 ~ 15,600</td><td class="num" data-label="세율">10.5%</td><td data-label="예시">15,600 × 10.5% = 1,638</td></tr>
+              <tr><td data-label="과세 소득 (NZ$)">15,601 ~ 53,500</td><td class="num" data-label="세율">17.5%</td><td data-label="예시">(30,000 − 15,600) × 17.5% = 2,520</td></tr>
+              <tr><td data-label="과세 소득 (NZ$)">53,501 ~ 78,100</td><td class="num" data-label="세율">30%</td><td data-label="예시">—</td></tr>
+              <tr><td data-label="과세 소득 (NZ$)">78,101 ~ 180,000</td><td class="num" data-label="세율">33%</td><td data-label="예시">—</td></tr>
+              <tr><td data-label="과세 소득 (NZ$)">180,001 이상</td><td class="num" data-label="세율">39%</td><td data-label="예시">—</td></tr>
+              <tr class="hi"><td data-label="과세 소득 (NZ$)">연소득 NZ$30,000 합계</td><td class="num" data-label="세율">실효 13.9%</td><td data-label="예시">1,638 + 2,520 = <b>4,158</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>⑤ IR330 M 코드 vs 미제출 45%</h3>
+        <div class="formula">
+          미제출 PAYE = Gross pay × 45% · M 코드 PAYE = 연환산 누진세액 ÷ 52주<br>
+          차이(주) = PAYE(45%) − PAYE(M) · 차이(연) = 차이(주) × 52주<br>
+          예시(시급 23.95 × 30시간 · 캐주얼): Gross pay NZ$775.98 → M PAYE NZ$114.80 vs 45% NZ$349.19 · 주 <b>NZ$234.39</b> 차이
+        </div>
+        <p class="note">PAYE는 주급을 52주로 환산해 연간 누진세액을 구한 뒤 다시 52로 나눈 <b>단순 추정</b>입니다. 실제 PAYE는 IRD의 PAYE 원천징수표와 세금코드(M·SB·S·SH·ST·SA), 보조소득, IR330 처리에 따라 달라질 수 있습니다. ACC earners' levy는 세금이 아니라 사고보험이라 환급 대상이 아니고, 질병은 보장하지 않습니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 기준표 -->
+  <section class="sec" id="rateRules">
+    <details class="acc">
+      <summary><h2>2027 기준표 — 비자·비용 · 세금·급여 · 주거·차량·생활</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <h3 style="margin-top:0">비자 · 비용 · 임금</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="비자·비용·임금 기준표">
+          <table>
+            <caption>2027 뉴질랜드 워킹홀리데이 — 기준 확인일 2026-12-24 · 템플릿 v2(2026-12-01)</caption>
+            <thead><tr><th>항목</th><th>기준값</th><th>근거 · 비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="항목">나이</td><td data-label="기준값"><b>만 18~30세</b></td><td data-label="근거·비고">비자 신청 시점 기준</td></tr>
+              <tr><td data-label="항목">인원 · 접수</td><td data-label="기준값"><b>연 3,000명 선착순</b></td><td data-label="근거·비고">매년 5월경 오픈 · 정원 차면 그해 마감</td></tr>
+              <tr><td data-label="항목">여권</td><td data-label="기준값"><b>잔여 15개월 이상</b></td><td data-label="근거·비고">입국일 기준 · 10년 복수여권</td></tr>
+              <tr><td data-label="항목">잔고증명</td><td data-label="기준값"><b>NZ$4,200 이상</b></td><td data-label="근거·비고">본인 명의 계좌 · 귀국 항공권 자금은 별도</td></tr>
+              <tr><td data-label="항목">비자 발급비</td><td data-label="기준값"><b>NZ$770</b></td><td data-label="근거·비고">신청 215 + 이민세 455 + IVL 100 · 불합격 환불 없음</td></tr>
+              <tr><td data-label="항목">체류 · 근로</td><td data-label="기준값"><b>12개월 · 학업 6개월</b></td><td data-label="근거·비고">입국일부터 · 2026-04-20부터 고용주를 위한 근로만 가능</td></tr>
+              <tr><td data-label="항목">최저임금 (성인)</td><td data-label="기준값"><b>NZ$23.95/h</b></td><td data-label="근거·비고">2026-04-01부터 · 시작형·훈련생 NZ$19.16은 대상 아님</td></tr>
+              <tr><td data-label="항목">의료보험</td><td data-label="기준값"><b>체류 전 기간 필수</b></td><td data-label="근거·비고">종합 의료보험 · 영문 증권 보관</td></tr>
+              <tr><td data-label="항목">WHE 3개월 연장</td><td data-label="기준값"><b>from NZ$800</b></td><td data-label="근거·비고">245+455+100 · 원예·포도 계절근로 3개월 이상 · 평생 1회 · 만료 4주 전 신청</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>세금 · 급여 · 환급</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="세금·급여·환급 기준표">
+          <table>
+            <caption>PAYE · ACC · KiwiSaver · Holiday pay · IR330</caption>
+            <thead><tr><th>항목</th><th>기준값</th><th>근거 · 비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="항목">PAYE 누진세율</td><td data-label="기준값"><b>10.5 / 17.5 / 30 / 33 / 39%</b></td><td data-label="근거·비고">15,600 / 53,500 / 78,100 / 180,000 구간 · 워홀러 전용 세율 없음</td></tr>
+              <tr><td data-label="항목">연소득 NZ$30,000 예시</td><td data-label="기준값"><b>NZ$4,158</b></td><td data-label="근거·비고">실효 13.9% · 15,600×10.5%(1,638) + 14,400×17.5%(2,520)</td></tr>
+              <tr><td data-label="항목">ACC earners&#x27; levy</td><td data-label="기준값"><b>1.75%</b></td><td data-label="근거·비고">2026-27 과세연도 · 2027-04-01부터 1.83%</td></tr>
+              <tr><td data-label="항목">ACC 보장 범위</td><td data-label="기준값"><b>사고·상해만</b></td><td data-label="근거·비고">질병은 100% 자부담 · 세금이 아니라 환급 대상 아님</td></tr>
+              <tr><td data-label="항목">KiwiSaver</td><td data-label="기준값"><b>워홀러 가입 대상 아님</b></td><td data-label="근거·비고">임시 비자 · 오가입 시 3.5~10%(2026-04-01부터 기본 3.5%) · IRD 0800 775 247</td></tr>
+              <tr><td data-label="항목">Holiday pay</td><td data-label="기준값"><b>8%</b></td><td data-label="근거·비고">캐주얼·단기 근로 · 매 급여 가산 또는 퇴직 시 정산 · 과세 대상</td></tr>
+              <tr><td data-label="항목">IR330 세금코드</td><td data-label="기준값"><b>M (첫 직장)</b></td><td data-label="근거·비고">두 번째 일부터 SB·S·SH·ST·SA · NSW는 RSE 전용이라 사용 금지</td></tr>
+              <tr><td data-label="항목">미제출 원천징수</td><td data-label="기준값"><b>45%</b></td><td data-label="근거·비고">IR330을 내지 않으면 첫 급여부터 45%</td></tr>
+              <tr><td data-label="항목">IR3 환급</td><td data-label="기준값"><b>세금연도 3/31 종료</b></td><td data-label="근거·비고">myIR → Income tax → Return(IR3) · 환급 입금 확인 후 계좌 해지</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>주거 · 본드 · 차량 · 생활</h3>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="주거·본드·차량·생활 기준표">
+          <table>
+            <caption>플랫 · 본드 · WOF · 국제운전면허 · 시즌잡</caption>
+            <thead><tr><th>항목</th><th>기준값</th><th>근거 · 비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="항목">플랫 본드</td><td data-label="기준값"><b>주세 4주 이하</b></td><td data-label="근거·비고">4주 초과 = 사기 신호 ① · 계좌이체 메모에 Bond + 방 주소</td></tr>
+              <tr><td data-label="항목">본드 예치</td><td data-label="기준값"><b>23영업일</b></td><td data-label="근거·비고">집주인이 Tenancy Services에 예치 · 영수증·Bond Lodgement Number 확인 · 0800 836 262</td></tr>
+              <tr><td data-label="항목">본드 사기 신호</td><td data-label="기준값"><b>4가지</b></td><td data-label="근거·비고">주세 4주 초과 · 계약서 없는 현금 · 해외 계좌·송금앱 · 보지도 않은 방 &#x27;선입금 할인&#x27;</td></tr>
+              <tr><td data-label="항목">1인 생활비</td><td data-label="기준값"><b>주 NZ$350~600</b></td><td data-label="근거·비고">잔고 NZ$4,200 ÷ 주 450 ≈ 9.3주 · 일자리 전 4~6주 버티면 안전</td></tr>
+              <tr><td data-label="항목">WOF 주기</td><td data-label="기준값"><b>2026-11-01 개정</b></td><td data-label="근거·비고">2013.11~2019.10 등록 차 2027-11-01까지 매년 · 2019.11 이후 4~14년 2년마다 · 15년 이상 매년</td></tr>
+              <tr><td data-label="항목">국제운전면허</td><td data-label="기준값"><b>입국일부터 12개월</b></td><td data-label="근거·비고">한국 면허 원본 동반 · 12개월이 지나면 무면허 운전</td></tr>
+              <tr><td data-label="항목">명의이전</td><td data-label="기준값"><b>MR13A · MR13B</b></td><td data-label="근거·비고">매도자 무료 · AA·NZ Post·VTNZ 종이 처리 · 매도자는 7일 안에 제출</td></tr>
+              <tr><td data-label="항목">Kiwi Access Card</td><td data-label="기준값"><b>NZ$75</b></td><td data-label="근거·비고">18+ 신분증 · NZ Post·AA 방문 · 약 20영업일</td></tr>
+              <tr><td data-label="항목">시즌잡 8종</td><td data-label="기준값"><b>체리 12~1월 · 포도 3~4월</b></td><td data-label="근거·비고">사과 2~4월 · 키위 4~6월 · 딸기 11~2월 · 요양·낙농 연중 · 시급 하한 NZ$23.95~</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-bottom:0">수수료·요건·임금은 바뀌므로 신청·계약 직전에 공식 안내를 다시 확인하세요. 2027-04-01 최저임금 인상분과 2027년 WHE 수수료 변동은 템플릿 v2에 반영되기 전입니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 출국 전 타임라인 17단계 -->
+  <section class="sec" id="timeline">
+    <details class="acc">
+      <summary><h2>출국 전 타임라인 17단계 — D-day 내림차순(-1 → -120)</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">템플릿 1번 보드 실물 17행을 <b>내림차순(-1 → -120)</b>으로 정렬했습니다. D-day는 출국일을 0, D-120을 -120으로 넣는 숫자 칸이라 내림차순이어야 임박한 일이 위로 옵니다.</p>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="출국 전 타임라인 17단계">
+          <table>
+            <caption>출국 전 17단계 — D-day 내림차순 (2026-12-01 v2)</caption>
+            <thead><tr><th>D-day</th><th>할 일</th><th>단계</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td data-label="D-day"><b>-1</b></td><td data-label="할 일">비자 오픈 당일 접수 대기 (5월 중, 선착순 3,000명)</td><td data-label="단계">2. 비자</td><td data-label="비고">오픈 시각은 이민성 공지 확인 · 정원 차면 그해 마감</td></tr>
+              <tr><td data-label="D-day"><b>-1</b></td><td data-label="할 일">NZTD(뉴질랜드 입국신고서) 제출 — 출발 24시간 전</td><td data-label="단계">7. 마무리</td><td data-label="비고">무료 · 종이 입국카드 폐지 · travellerdeclaration.govt.nz</td></tr>
+              <tr><td data-label="D-day"><b>-3</b></td><td data-label="할 일">한국 계좌·휴대폰·구독 정리, 가족에게 일정 공유</td><td data-label="단계">7. 마무리</td><td data-label="비고">자동결제 정리 · 로밍 또는 eSIM 준비</td></tr>
+              <tr><td data-label="D-day"><b>-7</b></td><td data-label="할 일">페이슬립 보관 폴더 만들기 + IR330(M 코드) 숙지</td><td data-label="단계">6. 장비</td><td data-label="비고">클라우드 폴더 하나에 고용주별로 · 코드 없으면 45%</td></tr>
+              <tr><td data-label="D-day"><b>-7</b></td><td data-label="할 일">환전·해외결제 카드 2장, 첫 2주 현금 NZ$300 내외</td><td data-label="단계">6. 장비</td><td data-label="비고">카드 1장이 막혀도 쓸 수 있게 2장 준비</td></tr>
+              <tr><td data-label="D-day"><b>-10</b></td><td data-label="할 일">비자 승인서·eVisa 출력·저장, 입국 유효기간(발급 후 1년) 메모</td><td data-label="단계">2. 비자</td><td data-label="비고">승인 후 1년 안에 입국 · eVisa PDF 오프라인 저장</td></tr>
+              <tr><td data-label="D-day"><b>-10</b></td><td data-label="할 일">입국 심사 대비 서류 한 묶음(숙소 주소·보험·귀국 자금)</td><td data-label="단계">7. 마무리</td><td data-label="비고">숙소 주소와 체류 계획을 물을 수 있음 · 인쇄본+오프라인</td></tr>
+              <tr><td data-label="D-day"><b>-14</b></td><td data-label="할 일">국제운전면허증, 영문 잔고증명, 서류 사본 스캔</td><td data-label="단계">6. 장비</td><td data-label="비고">운전 계획이면 원본 지참 · 사본은 클라우드에도</td></tr>
+              <tr><td data-label="D-day"><b>-30</b></td><td data-label="할 일">잔고증명서(영문) 발급</td><td data-label="단계">3. 자금</td><td data-label="비고">발급일 기준 최근 잔고 · 은행 앱 영문 발급 가능 여부 확인</td></tr>
+              <tr><td data-label="D-day"><b>-30</b></td><td data-label="할 일">체류 12개월 종합 의료보험 가입</td><td data-label="단계">5. 보험</td><td data-label="비고">입원·응급 포함 여부 확인 · 영문 증권 PDF 보관</td></tr>
+              <tr><td data-label="D-day"><b>-30</b></td><td data-label="할 일">영문 CV 1부 완성 (사진·나이 없이, 비자 만료일·IRD·운전 표기)</td><td data-label="단계">6. 장비</td><td data-label="비고">레퍼런스 2명 확보 · 2장 이내</td></tr>
+              <tr><td data-label="D-day"><b>-45</b></td><td data-label="할 일">이민성 계정 생성 + 해외결제 카드 한도 확인</td><td data-label="단계">2. 비자</td><td data-label="비고">NZ$770 일시 결제 · 해외결제 차단 해제 요청</td></tr>
+              <tr><td data-label="D-day"><b>-45</b></td><td data-label="할 일">출국 항공권 + 초기 숙소 1~2주 예약</td><td data-label="단계">4. 항공·숙소</td><td data-label="비고">입국 심사에서 숙소 주소를 물을 수 있음</td></tr>
+              <tr><td data-label="D-day"><b>-45</b></td><td data-label="할 일">차량 필요 여부 결정 + 보험 견적(차를 살 지역이면)</td><td data-label="단계">6. 장비</td><td data-label="비고">숙소 제공·셔틀 있는 일자리를 먼저 확인</td></tr>
+              <tr><td data-label="D-day"><b>-60</b></td><td data-label="할 일">잔고 NZ$4,200 + 귀국 항공권 자금 분리 보관</td><td data-label="단계">3. 자금</td><td data-label="비고">잔고증명은 본인 명의 계좌 · 가족 계좌 돈은 미리 옮기기</td></tr>
+              <tr><td data-label="D-day"><b>-90</b></td><td data-label="할 일">건강·품행 요건 확인, 신체검사 요구 여부 체크</td><td data-label="단계">1. 서류</td><td data-label="비고">요청받은 경우에만 검사(비용 별도)</td></tr>
+              <tr><td data-label="D-day"><b>-120</b></td><td data-label="할 일">여권 발급·갱신 (입국일 기준 잔여 15개월 이상)</td><td data-label="단계">1. 서류</td><td data-label="비고">10년 복수여권 · 영문 이름을 항공권과 똑같이</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-bottom:0">비자 오픈 당일 접수는 5월 중 1회이고, 정원 3,000명이 차면 그해 접수는 끝납니다. 비자 승인 후 1년 안에 입국해야 하며, NZTD(입국신고서)는 출발 24시간 전에 무료로 제출합니다(종이 입국카드 폐지).</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 입국 첫 주 9개 미션 -->
+  <section class="sec" id="missions">
+    <details class="acc">
+      <summary><h2>입국 첫 주 9개 미션 — 유심 → 계좌 → IRD</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">템플릿 2번 보드 실물 9행입니다. 순서가 중요해요 — <b>유심 → 계좌 → IRD</b>가 되어야 구직이 굴러갑니다.</p>
+        <div class="tblwrap tbl-cards" tabindex="0" role="group" aria-label="입국 첫 주 9개 미션">
+          <table>
+            <caption>입국 직후 7일 정착 미션 9개 (Day 0 ~ Day 8+)</caption>
+            <thead><tr><th>Day</th><th>미션</th><th>핵심 팁</th></tr></thead>
+            <tbody>
+              <tr><td data-label="Day"><b>Day 0 입국일</b></td><td data-label="미션">여권·eVisa 제시, NZTD 제출 확인, 공항에서 시내 이동</td><td data-label="핵심 팁">NZTD는 출발 24시간 전 제출(여권에 자동 연결). eGate 이용. SkyBus·Airport Express가 택시보다 훨씬 저렴</td></tr>
+              <tr><td data-label="Day"><b>Day 1</b></td><td data-label="미션">유심 개통 (공항 또는 시내 통신사 매장)</td><td data-label="핵심 팁">여권 필요. 공항보다 시내 매장·온라인 주문이 저렴. 선불 $20~40/월이면 충분</td></tr>
+              <tr><td data-label="Day"><b>Day 2</b></td><td data-label="미션">은행 계좌 개설 (ANZ·ASB·BNZ·Kiwibank·Westpac)</td><td data-label="핵심 팁">여권 + 주소 증명(숙소 확인서·레터·플랫 계약서) 필요. 온라인 개설은 주소 증명이 없어 활성화가 막히기 쉬워요. 계좌 유지비 없는 타입으로</td></tr>
+              <tr><td data-label="Day"><b>Day 3</b></td><td data-label="미션">IRD 번호 신청 (myIR 온라인)</td><td data-label="핵심 팁">여권+비자만 있으면 온라인 신청 가능, 보통 8~10 영업일. 일 시작 전 필수. 첫 직장에는 IR330에 M 코드를 적어 제출(없으면 45% 원천징수)</td></tr>
+              <tr><td data-label="Day"><b>Day 4</b></td><td data-label="미션">현지 교통카드 구입 (오클랜드 AT HOP, 웰링턴 Snapper)</td><td data-label="핵심 팁">카드값 $5 내외 + 충전. 공항 판매처보다 시내가 저렴. 버스·기차·페리 공용</td></tr>
+              <tr><td data-label="Day"><b>Day 5</b></td><td data-label="미션">Kiwi Access Card 신청 (18+ 신분증)</td><td data-label="핵심 팁">한국 여권 소지자는 온라인 신청 불가(NZ 운전면허·NZ 여권·출생증명서 필요) → NZ Post·AA 매장 방문만, $75. 여권 + 사진 2매 + 주소 증명, 약 20 영업일</td></tr>
+              <tr><td data-label="Day"><b>Day 6</b></td><td data-label="미션">플랫 뷰잉 3곳 (TradeMe·페이스북 그룹·한인 오픈채팅)</td><td data-label="핵심 팁">3번 보드에 비교 기록. 현금 본드 금지, 계좌이체로만. 사기 신호 4 확인</td></tr>
+              <tr><td data-label="Day"><b>Day 7</b></td><td data-label="미션">NZ식 CV 작성 + 시즌잡 3곳 지원</td><td data-label="핵심 팁">CV는 2장 이내, 사진·나이 없이. 비자 만료일·IRD·운전 가능 여부를 맨 위에. 레퍼런스 2명</td></tr>
+              <tr><td data-label="Day"><b>Day 8+ 첫 급여</b></td><td data-label="미션">첫 페이슬립 점검 (KiwiSaver 줄·홀리데이페이 8%·세율)</td><td data-label="핵심 팁">KiwiSaver 공제 줄이 있으면 오가입 — IRD에 취소·환급 요청. M 코드인데 45%가 빠졌으면 IR330 재제출</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec faq">
+    <h2>자주 묻는 질문</h2>
+    <p class="sub">2027 뉴질랜드 워홀 준비·정착·급여에서 가장 많이 나오는 질문만 모았습니다.</p>
+    <details>
+      <summary>2027 뉴질랜드 워킹홀리데이 비자 조건과 비용은 어떻게 되나요?</summary>
+      <div class="a">만 18~30세(비자 신청 시점) · 연 3,000명 선착순(매년 5월경 오픈) · 입국일 기준 여권 잔여 유효기간 15개월 이상이 기본 조건입니다. 잔고증명은 NZ$4,200 이상(본인 명의 계좌)이고, 귀국 항공권 자금은 이 금액과 별도입니다. 비자 발급비는 총 NZ$770(신청 215 + 이민세 455 + IVL 100)이며 불합격해도 환불되지 않습니다. 체류는 입국일부터 12개월, 학업 6개월이며 체류 전 기간 종합 의료보험에 가입해야 합니다. 이 계산기 ① 카드에서 나이·여권 잔여 개월·잔고를 넣으면 요건 충족 여부를 바로 확인할 수 있습니다.</div>
+    </details>
+    <details>
+      <summary>잔고증명 NZ$4,200은 몇 주를 버틸 수 있나요?</summary>
+      <div class="a">뉴질랜드 1인 생활비가 주 NZ$350~600 수준이면 NZ$4,200 ÷ 주 NZ$450 ≈ 9.3주입니다. 일자리를 구하기 전 4~6주를 버틸 수 있으면 안전하다고 보고, 이 계산기는 6주 이상은 안전, 4~6주는 주의, 4주 미만은 위험으로 표시합니다. 잔고증명 NZ$4,200은 비자 요건상 최소선이므로, 귀국 항공권 자금과 초기 정착비(숙소·본드·식비)는 따로 준비해야 합니다. 이 계산기 ③ 카드에서 주당 생활비를 바꿔가며 확인하세요.</div>
+    </details>
+    <details>
+      <summary>초기 정착 예산 12항목은 얼마인가요?</summary>
+      <div class="a">템플릿 5번 보드 실물 기준 항공권 620 · 비자 신청비 770 · 여권 재발급 64 · 국제운전면허증 10 · 12개월 의료보험 600 · 초기 숙소 2주 700 · 첫 주세 220 · 플랫 본드 2주 440 · 첫 주 식비 120 · AT HOP 카드+충전 30 · 유심 1개월 30 · 워홀 3개월 연장(WHE) 800으로 합계 NZ$4,404(1 NZD = 830원 기준 3,655,320원)입니다. WHE는 3개월 연장을 신청할 때만, 여권 재발급은 잔여 15개월 미달 시, 국제운전면허증은 운전할 때만 넣으면 됩니다. 이 계산기 ② 카드에서 항목 금액과 환율을 내 조건으로 바꿀 수 있습니다.</div>
+    </details>
+    <details>
+      <summary>뉴질랜드 워홀 세율은 어떻게 되나요?</summary>
+      <div class="a">뉴질랜드에는 워홀러 전용 세율이 없습니다. 모두 같은 PAYE 누진세율 5구간으로, 15,600까지 10.5%, 53,500까지 17.5%, 78,100까지 30%, 180,000까지 33%, 그 이상 39%입니다. 연소득 NZ$30,000이면 15,600 × 10.5% = 1,638, (30,000 − 15,600) × 17.5% = 2,520으로 실제 부담은 약 NZ$4,158(실효세율 13.9%)입니다. 세금연도는 3월 31일에 끝나고, 연말에 실제 소득으로 정산해 과다 원천징수분을 myIR에서 IR3로 환급받습니다. 3월 31일 전에 귀국해도 조기 정산할 수 있으니 환급금이 입금된 뒤에 은행 계좌를 해지하세요.</div>
+    </details>
+    <details>
+      <summary>IR330 M 코드와 45% 원천징수는 무엇인가요?</summary>
+      <div class="a">첫 직장에서 고용주에게 내는 IR330 세금코드는 M입니다. 코드를 내지 않으면 첫 급여부터 45%가 원천징수됩니다. 두 번째 일부터는 총 연소득 구간에 따라 SB·S·SH·ST·SA 중에서 골라요. NSW는 RSE(계절근로자) 전용이라 워홀러는 쓰면 안 됩니다. M 코드인데 45%가 빠졌다면 IR330이 처리되지 않은 것이니 고용주에게 다시 내세요. 이 계산기 ⑤ 카드에서 IR330 M 코드와 미제출 45%의 주·연 차이를 나란히 비교합니다. 연말 IR3로 돌려받을 수는 있지만 첫날 IR330(M)을 내는 편이 확실합니다.</div>
+    </details>
+    <details>
+      <summary>ACC earners&#x27; levy는 얼마이고 환급받을 수 있나요?</summary>
+      <div class="a">ACC earners&#x27; levy는 약 1.75%(2026-27 과세연도 기준)이고 2027-04-01부터 1.83%가 적용됩니다. 이건 소득세가 아니라 사고·상해를 보상하는 사고보험이라 세금 환급 대상이 아니니 환급 계산에서 빼야 합니다. ACC는 사고·상해만 보상하고 감기·맹장염 같은 질병은 100% 자부담이므로, 여행자·유학생 보험을 따로 설계하세요. 이 계산기 ④ 카드의 페이슬립 ③번째 줄이 ACC earners&#x27; levy입니다.</div>
+    </details>
+    <details>
+      <summary>워홀러도 KiwiSaver에 가입되나요?</summary>
+      <div class="a">아니요. 워홀(임시) 비자 소지자는 KiwiSaver 가입 대상이 아닙니다. 고용주가 실수로 자동 등록하면 급여에서 3.5~10%(2026-04-01부터 기본 3.5%)가 빠집니다. 페이슬립에 KiwiSaver employee/employer 줄이 보이면 오가입이니 IRD(0800 775 247)에 취소·환급을 요청하세요. 이 계산기는 워홀러 기본값을 0%로 두고, KiwiSaver를 3·3.5·4%로 고르면 오가입 경고와 함께 공제액을 보여 줍니다.</div>
+    </details>
+    <details>
+      <summary>Holiday pay 8%는 어떻게 계산되나요?</summary>
+      <div class="a">정규직이 아닌 시즌·단기·캐주얼 근로는 급여에 홀리데이페이 8%가 붙습니다. 계약서에 8%가 매 급여에 가산되는지, 퇴직 시 정산되는지 적혀 있는지 확인하세요. 홀리데이페이도 과세 대상 gross earnings라서 PAYE·ACC·KiwiSaver 계산에 포함됩니다. 이 계산기 ④ 카드에서 고용 형태를 &#x27;캐주얼 · 8% 가산&#x27;으로 고르면 기본 급여의 8%를 더해 Gross pay를 계산하고, &#x27;정규·고정 · 포함&#x27;은 별도 가산 없이 계산합니다. 안 주면 Employment NZ(0800 20 90 20)에 문의·신고하세요.</div>
+    </details>
+    <details>
+      <summary>플랫 본드 사기 신호 4가지와 23영업일은 무엇인가요?</summary>
+      <div class="a">본드 사기 신호는 ① 본드가 주세 4주 초과 ② 계약서 없이 현금 요구 ③ 해외 계좌·송금앱으로 보내라는 요구 ④ 보지도 않은 방의 &#x27;선입금 할인&#x27; 네 가지입니다. 하나라도 해당하면 안 함으로 두고 넘어가세요. 본드는 계좌이체로 보내고 이체 메모에 &#x27;Bond + 방 주소&#x27;를 적으세요. 집주인은 본드를 받은 날부터 23영업일 안에 Tenancy Services에 예치해야 하고, 세입자는 영수증과 Bond Lodgement Number를 받아야 합니다. 4주가 지나도 번호가 없으면 Tenancy Services(0800 836 262)로 확인하세요. 집주인과 같은 집에 사는 플랫메이트는 RTA 보호 밖이라 계약서·사진·문자 기록이 유일한 증거입니다.</div>
+    </details>
+    <details>
+      <summary>WOF 개정과 최저임금·국제운전면허는 어떻게 되나요?</summary>
+      <div class="a">WOF 주기는 2026-11-01부터 바뀌었습니다. 4~14년 된 차(2019.11 이후 등록)는 2년마다, 15년 이상은 매년 검사입니다. 다만 2013.11~2019.10 등록 차량은 2027-11-01까지 매년 검사라, 워홀러가 많이 사는 2013~2018년식은 아직 매년 WOF를 잡아야 합니다. 최저임금은 성인 NZ$23.95/h(2026-04-01부터)가 전액 적용되고 시작형·훈련생 요율 NZ$19.16은 대상이 아닙니다. 국제운전면허증은 입국일부터 12개월만 운전할 수 있고 한국 면허 원본을 함께 들고 다녀야 합니다. 명의이전은 MR13A(매도자)·MR13B(매수자)이며, 사기 전 서류 4장(WOF·Rego·RUC·저당)과 carjam.co.nz 리포트를 확인하세요.</div>
+    </details>
+    <details>
+      <summary>3개월 연장(WHE)은 어떻게 신청하고 비용은 얼마인가요?</summary>
+      <div class="a">원예·포도 계절근로를 3개월 이상 하면 워홀 비자가 끝나는 날에 3개월을 한 번 더 붙일 수 있습니다. 식재·관리·수확·포장(planting, maintaining, harvesting, packing)이 인정되고 묘목장·식품가공·양조장은 불인정입니다. 비용은 from NZ$800(신청 245 + 이민세 455 + IVL 100)이고 불합격해도 환불되지 않습니다. INZ 1153, 여권(출국 예정일 +3개월 유효), 사진 2매, 고용주 레터·페이슬립·IRD 세금기록을 준비해 만료 4주 전에 신청하세요. 만료 후 신청은 불가하고 평생 1회입니다. NZ$800은 3개월 동안 주당 약 NZ$62 꼴이고, 주 30시간 × NZ$23.95 = NZ$718.50이면 남습니다.</div>
+    </details>
+  </section>
+
+  <!-- sources -->
+  <section class="sec">
+    <details class="acc">
+      <summary><h2>이 페이지가 숫자를 확인한 방법 · 공식 출처</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">2026-12-24 확인 시점의 템플릿 v2(2026-12-01 개정) 실물 수치(노션 보드 7개 · 예시 77줄 · 부록 3종)와 공식 기관 안내를 대조했습니다. 계산 엔진(JavaScript)은 같은 기준값을 옮긴 독립 Python 모델과 450개 시나리오 × 95키를 대조해 불일치 0을 확인했습니다.</p>
+        <ul class="src">
+          <li><a href="https://www.immigration.govt.nz/" target="_blank" rel="noopener">Immigration New Zealand — Working Holiday Visa·WHE(INZ 1153) — 나이·인원·여권 15개월·잔고 NZ$4,200·비자비 NZ$770·WHE from NZ$800</a></li>
+          <li><a href="https://www.ird.govt.nz/" target="_blank" rel="noopener">Inland Revenue (IRD) — PAYE 누진 5구간·IR330 세금코드(M·45%)·ACC earners&#x27; levy·IR3 환급·KiwiSaver</a></li>
+          <li><a href="https://www.employment.govt.nz/" target="_blank" rel="noopener">Employment New Zealand — 최저임금 NZ$23.95/h(2026-04-01부터)·시작형 요율 제외·Holiday pay 8%·임금 체불 상담 0800 20 90 20</a></li>
+          <li><a href="https://www.tenancy.govt.nz/" target="_blank" rel="noopener">Tenancy Services — 본드 23영업일 내 예치·Bond Lodgement Number·0800 836 262</a></li>
+          <li><a href="https://www.acc.co.nz/" target="_blank" rel="noopener">ACC — ACC earners&#x27; levy 1.75%(2027-04-01 1.83%)·사고·상해 보상 범위·0800 101 996</a></li>
+          <li><a href="https://www.nzta.govt.nz/" target="_blank" rel="noopener">NZ Transport Agency (NZTA) — WOF 2026-11-01 개정·국제운전면허 입국일부터 12개월·MR13A/MR13B</a></li>
+          <li><a href="https://www.travellerdeclaration.govt.nz/" target="_blank" rel="noopener">New Zealand Traveller Declaration — NZTD 입국신고서 — 출발 24시간 전 무료 제출</a></li>
+        </ul>
+        <p class="note" style="margin:10px 0 0">계산 결과는 참고용 추정치이며 세무·법률 자문이 아닙니다. 실제 비자·급여·세금·본드 반환은 공식 기관 확인을 따릅니다. 수수료·요건·임금은 바뀌므로 신청 직전에 공식 페이지를 다시 확인하세요.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- 요약 · 복사 · 인쇄 -->
+  <section class="sec" id="summarySec">
+    <details class="acc">
+      <summary><h2>내 조건 요약 — 복사 · 인쇄 · 처음 값으로</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <pre class="summary-pre" id="summaryText" tabindex="0" aria-label="내 조건 요약">—</pre>
+        <div class="actions">
+          <button type="button" class="btn-ghost primary" id="copyBtn">요약 복사</button>
+          <button type="button" class="btn-ghost" id="printBtn">인쇄</button>
+          <button type="button" class="btn-ghost" id="resetBtn">처음 값으로</button>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 키트 미리보기 (판매 URL 승인 후 KIT_CONFIG.url 한 곳만 바꾸면 연결) -->
+  <section class="sec" id="kit-preview">
+    <details class="acc">
+      <summary><h2>2027 뉴질랜드 워홀 노션 템플릿 구성 — 노션 DB 7개 · 예시 77줄 · 영문 템플릿 10종</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">이 페이지의 숫자를 검증한 「2027 뉴질랜드 워홀러의 생존 노션 템플릿」(v2 · 2026-12-01 개정)의 구성입니다. 노션 무료 플랜에서 Duplicate(복제)로 내 워크스페이스에 복사하고, 예시 줄은 지우지 말고 값만 바꾸면 됩니다.</p>
+        <ul class="list">
+          <li data-n="1"><b>1번 보드 — 출국 전 타임라인·준비물</b> · 17단계(D-120~D-1) · 예시 17줄</li>
+          <li data-n="2"><b>2번 보드 — 입국 직후 7일 정착 미션</b> · 9개 미션(Day 0~Day 8+ 첫 급여) · 예시 9줄</li>
+          <li data-n="3"><b>3번 보드 — 플랫 뷰잉·본드 사기 예방</b> · 사기 신호 4 · 뷰잉 질문 12가지 · 예시 4줄</li>
+          <li data-n="4"><b>4번 보드 — 구직·시즌잡 캘린더</b> · 시즌 8종(체리 12~1월 · 포도 3~4월 · 키위 4~6월 등) · 예시 8줄</li>
+          <li data-n="5"><b>5번 보드 — 초기 정착 예산·환율 가계부</b> · 12항목 · 잔고 ÷ 주당 생활비 = 생존 주수 · 예시 12줄</li>
+          <li data-n="6"><b>6번 보드 — 귀국·IRD 환급</b> · 13항목 · IR3 신청 → 환급 → 계좌 해지 순서 · 예시 13줄</li>
+          <li data-n="7"><b>7번 보드 — 여행지·캠핑장</b> · 여행지 14곳 · 캠핑장 17곳 · 예시 14줄</li>
+          <li data-n="8"><b>실전 부록 3종</b> — 중고차(MR13A·MR13B·WOF 2026-11-01 개정) · 3개월 연장(WHE from NZ$800) · 영문 CV·복붙 템플릿 10종</li>
+          <li data-n="9"><b>정착·비상 실무 10</b> · 중고차 트래커 · 증빙 보관함 — 예시 데이터 합계 <b>77줄</b></li>
+        </ul>
+        <a class="res-cta is-pending" href="#kit-preview" data-kit-cta data-cta-pos="result" data-kit-pending-href="#kit-preview">
+          <span class="res-cta-t">2027 뉴질랜드 워홀 노션 템플릿 — 노션 DB 7개 · 예시 77줄 · 영문 템플릿 10종 (얼리버드 9,900원 · ~12/31 · 정가 14,900원)</span>
+          <span class="res-cta-p" data-kit-cta-label>준비 중 · 구성 보기 →</span>
+        </a>
+        <p class="note" id="kitNote" style="margin:10px 0 0"><b>준비 중.</b> 판매 링크가 승인되면 이 안내와 버튼이 판매 페이지로 연결됩니다(얼리버드 9,900원 · 2026-12-31까지 · 정가 14,900원). 이 페이지는 제휴·상품 판매 링크를 싣지 않으며, 계산 결과는 참고용 추정치입니다.</p>
+      </div>
+    </details>
+  </section>
+
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid bk-rel-grid--four">
+    <a class="bk-rel-card" href="/net-pay-calculator/">
+      <span class="bk-rel-tag">급여 비교</span>
+      <b>4대보험 vs 3.3% 실수령액</b>
+      <span class="bk-rel-sub">같은 월급, 4대보험과 3.3% 한 달 차이와 유리한 조건</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/income-tax-calculator/">
+      <span class="bk-rel-tag">종합소득세</span>
+      <b>종합소득세 계산기</b>
+      <span class="bk-rel-sub">2026년 귀속 단순·기준경비율·장부 3방법 비교·3.3%→2.2% 환급·절세</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/health-insurance-calculator/">
+      <span class="bk-rel-tag">퇴직·건강보험</span>
+      <b>2027 건강보험료 비교 계산기</b>
+      <span class="bk-rel-sub">피부양자 탈락 판정·지역가입자·임의계속가입 36개월 손익</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/year-end-tax-calculator/">
+      <span class="bk-rel-tag">연말정산</span>
+      <b>연말정산 환급금 계산기</b>
+      <span class="bk-rel-sub">2026년 귀속 예상 환급액·추가 납부와 공제 한도 진단</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+  <footer>
+    <div class="fl">
+      <a href="/">bykosh 허브</a>
+      <a href="/net-pay-calculator/">실수령액 계산기</a>
+      <a href="/income-tax-calculator/">종합소득세 계산기</a>
+      <a href="/health-insurance-calculator/">건강보험료 계산기</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p>2027 뉴질랜드 워홀 초기 정착·예산·실수령 계산기 · 기준 확인일 2026-12-24 · 최종 업데이트 2026-12-24</p>
+    <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 이 페이지는 제휴·상품 판매 링크를 싣지 않으며, 계산 결과는 참고용 추정치입니다. 실제 비자·급여·세금·본드 반환은 공식 기관 확인을 따릅니다.</p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "2027 뉴질랜드 워홀 초기 정착 예산·급여 실수령 계산기",
+      "url": "https://bykosh.com/nz-wh-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "description": "2027 뉴질랜드 워킹홀리데이 초기 정착 예산 12항목(원화 환산), 잔고 NZ$4,200 생존 주수, 주급 실수령(PAYE 5구간·ACC 1.75%·KiwiSaver·Holiday pay 8%·YTD)과 IR330 M 코드 vs 미제출 45%를 계산합니다.",
+      "featureList": [
+        "비자 요건 자가 점검 — 만 18~30세 · 입국일 기준 여권 15개월 · 잔고증명 NZ$4,200 · 비자비 NZ$770(215+455+100)",
+        "초기 정착 예산 12항목(템플릿 DB5 실물 행) — 항공 620 · 비자 770 · 여권 64 · 국제면허 10 · 보험 600 · 숙소 2주 700 · 첫 주세 220 · 본드 2주 440 · 첫 주 식비 120 · AT HOP 30 · 유심 30 · WHE 800 · 환율 원화 환산 · 카테고리 합계",
+        "잔고 NZ$4,200 생존 주수 — 잔고 ÷ 주당 생활비 (예: 4,200 ÷ 450 ≈ 9.3주) · 6주 이상 안전 / 4~6주 주의 / 4주 미만 위험",
+        "주급·실수령 페이슬립 7줄 — Gross pay · PAYE 누진 5구간(10.5/17.5/30/33/39%) · ACC earners' levy 1.75%(2027-04-01 1.83%) · KiwiSaver 0/3/3.5/4% · Holiday pay 8%(캐주얼·고정) · 서면 공제 · YTD",
+        "IR330 M 코드 vs 미제출 45% 비교 — 주·연 실수령 차이와 실효 공제율",
+        "최저임금 NZ$23.95/h 미달 경고 · KiwiSaver 오가입 경고 · 서면 공제 경고",
+        "핵심 체크리스트 — 플랫 본드 사기 신호 4 · 본드 23영업일 예치 · D-day 내림차순(-1 → -120) · WOF 2026-11-01 개정",
+        "출국 전 타임라인 17단계 · 입국 첫 주 9개 미션 · 2027 기준표 · FAQ 11문항"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027 뉴질랜드 워킹홀리데이 비자 조건과 비용은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "만 18~30세(비자 신청 시점) · 연 3,000명 선착순(매년 5월경 오픈) · 입국일 기준 여권 잔여 유효기간 15개월 이상이 기본 조건입니다. 잔고증명은 NZ$4,200 이상(본인 명의 계좌)이고, 귀국 항공권 자금은 이 금액과 별도입니다. 비자 발급비는 총 NZ$770(신청 215 + 이민세 455 + IVL 100)이며 불합격해도 환불되지 않습니다. 체류는 입국일부터 12개월, 학업 6개월이며 체류 전 기간 종합 의료보험에 가입해야 합니다. 이 계산기 ① 카드에서 나이·여권 잔여 개월·잔고를 넣으면 요건 충족 여부를 바로 확인할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "잔고증명 NZ$4,200은 몇 주를 버틸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "뉴질랜드 1인 생활비가 주 NZ$350~600 수준이면 NZ$4,200 ÷ 주 NZ$450 ≈ 9.3주입니다. 일자리를 구하기 전 4~6주를 버틸 수 있으면 안전하다고 보고, 이 계산기는 6주 이상은 안전, 4~6주는 주의, 4주 미만은 위험으로 표시합니다. 잔고증명 NZ$4,200은 비자 요건상 최소선이므로, 귀국 항공권 자금과 초기 정착비(숙소·본드·식비)는 따로 준비해야 합니다. 이 계산기 ③ 카드에서 주당 생활비를 바꿔가며 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "초기 정착 예산 12항목은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "템플릿 5번 보드 실물 기준 항공권 620 · 비자 신청비 770 · 여권 재발급 64 · 국제운전면허증 10 · 12개월 의료보험 600 · 초기 숙소 2주 700 · 첫 주세 220 · 플랫 본드 2주 440 · 첫 주 식비 120 · AT HOP 카드+충전 30 · 유심 1개월 30 · 워홀 3개월 연장(WHE) 800으로 합계 NZ$4,404(1 NZD = 830원 기준 3,655,320원)입니다. WHE는 3개월 연장을 신청할 때만, 여권 재발급은 잔여 15개월 미달 시, 국제운전면허증은 운전할 때만 넣으면 됩니다. 이 계산기 ② 카드에서 항목 금액과 환율을 내 조건으로 바꿀 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "뉴질랜드 워홀 세율은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "뉴질랜드에는 워홀러 전용 세율이 없습니다. 모두 같은 PAYE 누진세율 5구간으로, 15,600까지 10.5%, 53,500까지 17.5%, 78,100까지 30%, 180,000까지 33%, 그 이상 39%입니다. 연소득 NZ$30,000이면 15,600 × 10.5% = 1,638, (30,000 − 15,600) × 17.5% = 2,520으로 실제 부담은 약 NZ$4,158(실효세율 13.9%)입니다. 세금연도는 3월 31일에 끝나고, 연말에 실제 소득으로 정산해 과다 원천징수분을 myIR에서 IR3로 환급받습니다. 3월 31일 전에 귀국해도 조기 정산할 수 있으니 환급금이 입금된 뒤에 은행 계좌를 해지하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "IR330 M 코드와 45% 원천징수는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "첫 직장에서 고용주에게 내는 IR330 세금코드는 M입니다. 코드를 내지 않으면 첫 급여부터 45%가 원천징수됩니다. 두 번째 일부터는 총 연소득 구간에 따라 SB·S·SH·ST·SA 중에서 골라요. NSW는 RSE(계절근로자) 전용이라 워홀러는 쓰면 안 됩니다. M 코드인데 45%가 빠졌다면 IR330이 처리되지 않은 것이니 고용주에게 다시 내세요. 이 계산기 ⑤ 카드에서 IR330 M 코드와 미제출 45%의 주·연 차이를 나란히 비교합니다. 연말 IR3로 돌려받을 수는 있지만 첫날 IR330(M)을 내는 편이 확실합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ACC earners' levy는 얼마이고 환급받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ACC earners' levy는 약 1.75%(2026-27 과세연도 기준)이고 2027-04-01부터 1.83%가 적용됩니다. 이건 소득세가 아니라 사고·상해를 보상하는 사고보험이라 세금 환급 대상이 아니니 환급 계산에서 빼야 합니다. ACC는 사고·상해만 보상하고 감기·맹장염 같은 질병은 100% 자부담이므로, 여행자·유학생 보험을 따로 설계하세요. 이 계산기 ④ 카드의 페이슬립 ③번째 줄이 ACC earners' levy입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "워홀러도 KiwiSaver에 가입되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 워홀(임시) 비자 소지자는 KiwiSaver 가입 대상이 아닙니다. 고용주가 실수로 자동 등록하면 급여에서 3.5~10%(2026-04-01부터 기본 3.5%)가 빠집니다. 페이슬립에 KiwiSaver employee/employer 줄이 보이면 오가입이니 IRD(0800 775 247)에 취소·환급을 요청하세요. 이 계산기는 워홀러 기본값을 0%로 두고, KiwiSaver를 3·3.5·4%로 고르면 오가입 경고와 함께 공제액을 보여 줍니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Holiday pay 8%는 어떻게 계산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "정규직이 아닌 시즌·단기·캐주얼 근로는 급여에 홀리데이페이 8%가 붙습니다. 계약서에 8%가 매 급여에 가산되는지, 퇴직 시 정산되는지 적혀 있는지 확인하세요. 홀리데이페이도 과세 대상 gross earnings라서 PAYE·ACC·KiwiSaver 계산에 포함됩니다. 이 계산기 ④ 카드에서 고용 형태를 '캐주얼 · 8% 가산'으로 고르면 기본 급여의 8%를 더해 Gross pay를 계산하고, '정규·고정 · 포함'은 별도 가산 없이 계산합니다. 안 주면 Employment NZ(0800 20 90 20)에 문의·신고하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "플랫 본드 사기 신호 4가지와 23영업일은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "본드 사기 신호는 ① 본드가 주세 4주 초과 ② 계약서 없이 현금 요구 ③ 해외 계좌·송금앱으로 보내라는 요구 ④ 보지도 않은 방의 '선입금 할인' 네 가지입니다. 하나라도 해당하면 안 함으로 두고 넘어가세요. 본드는 계좌이체로 보내고 이체 메모에 'Bond + 방 주소'를 적으세요. 집주인은 본드를 받은 날부터 23영업일 안에 Tenancy Services에 예치해야 하고, 세입자는 영수증과 Bond Lodgement Number를 받아야 합니다. 4주가 지나도 번호가 없으면 Tenancy Services(0800 836 262)로 확인하세요. 집주인과 같은 집에 사는 플랫메이트는 RTA 보호 밖이라 계약서·사진·문자 기록이 유일한 증거입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "WOF 개정과 최저임금·국제운전면허는 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WOF 주기는 2026-11-01부터 바뀌었습니다. 4~14년 된 차(2019.11 이후 등록)는 2년마다, 15년 이상은 매년 검사입니다. 다만 2013.11~2019.10 등록 차량은 2027-11-01까지 매년 검사라, 워홀러가 많이 사는 2013~2018년식은 아직 매년 WOF를 잡아야 합니다. 최저임금은 성인 NZ$23.95/h(2026-04-01부터)가 전액 적용되고 시작형·훈련생 요율 NZ$19.16은 대상이 아닙니다. 국제운전면허증은 입국일부터 12개월만 운전할 수 있고 한국 면허 원본을 함께 들고 다녀야 합니다. 명의이전은 MR13A(매도자)·MR13B(매수자)이며, 사기 전 서류 4장(WOF·Rego·RUC·저당)과 carjam.co.nz 리포트를 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3개월 연장(WHE)은 어떻게 신청하고 비용은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원예·포도 계절근로를 3개월 이상 하면 워홀 비자가 끝나는 날에 3개월을 한 번 더 붙일 수 있습니다. 식재·관리·수확·포장(planting, maintaining, harvesting, packing)이 인정되고 묘목장·식품가공·양조장은 불인정입니다. 비용은 from NZ$800(신청 245 + 이민세 455 + IVL 100)이고 불합격해도 환불되지 않습니다. INZ 1153, 여권(출국 예정일 +3개월 유효), 사진 2매, 고용주 레터·페이슬립·IRD 세금기록을 준비해 만료 4주 전에 신청하세요. 만료 후 신청은 불가하고 평생 1회입니다. NZ$800은 3개월 동안 주당 약 NZ$62 꼴이고, 주 30시간 × NZ$23.95 = NZ$718.50이면 남습니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "bykosh",
+          "item": "https://bykosh.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "생활도구",
+          "item": "https://bykosh.com/#tools"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "뉴질랜드 워홀 계산기",
+          "item": "https://bykosh.com/nz-wh-calculator/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   2027 뉴질랜드 워홀 초기 정착·예산·실수령 계산 엔진 (순수 함수)
+   - ① 비자 요건 자가 점검  ② 초기 정착 예산 12항목  ③ 잔고 생존 주수
+   - ④ 주급·실수령 (PAYE 누진 5구간 · ACC earners' levy · KiwiSaver ·
+        Holiday pay 8% · 서면 공제 · YTD)  ⑤ IR330 M vs 미제출 45% 비교
+   기준 확인일 2026-12-24 · 템플릿 v2(2026-12-01) 검증 수치 그대로
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+
+  var CONST = {
+    AGE_MIN: 18,
+    AGE_MAX: 30,
+    QUOTA: 3000,
+    PASSPORT_MONTHS: 15,
+    FUNDS_REQUIRED: 4200,
+    VISA_FEE: 770,
+    VISA_FEE_APPLY: 215,
+    VISA_FEE_LEVY: 455,
+    VISA_FEE_IVL: 100,
+    WHE_FEE: 800,
+    MIN_WAGE: 23.95,
+    TRAINEE_WAGE: 19.16,
+    TAX_BRACKETS: [
+      [15600, 0.105],
+      [53500, 0.175],
+      [78100, 0.30],
+      [180000, 0.33],
+      [Infinity, 0.39]
+    ],
+    ACC_RATE_2026: 0.0175,
+    ACC_RATE_2027: 0.0183,
+    HOLIDAY_RATE: 0.08,
+    NO_CODE_RATE: 0.45,
+    KIWISAVER_RATES: [0, 0.03, 0.035, 0.04],
+    LIVING_DEFAULT: 450,
+    LIVING_MIN: 350,
+    LIVING_MAX: 600,
+    EX_RATE_DEFAULT: 830,
+    DEFAULT_HOURLY: 23.95,
+    DEFAULT_HOURS: 30,
+    WEEKS_PER_YEAR: 52
+  };
+
+  /* 초기 정착 예산 12항목 — 템플릿 5번 보드(DB5) 실물 행 그대로 (2026-12-01 v2) */
+  var BUDGET_ITEMS = [
+    { key: 'bFlight',    label: '항공권 (인천→오클랜드 편도)', hint: '귀국편 값은 별도 예산으로 확보',        def: 620,  cat: 'flight' },
+    { key: 'bVisa',      label: '비자 신청비',                 hint: '215 + 455 + 100 · 불합격 환불 없음',     def: 770,  cat: 'visa' },
+    { key: 'bPassport',  label: '여권 재발급',                 hint: '잔여 15개월 미달 시',                     def: 64,   cat: 'visa' },
+    { key: 'bLicense',   label: '국제운전면허증',               hint: '운전 계획 시',                            def: 10,   cat: 'visa' },
+    { key: 'bInsurance', label: '12개월 의료보험 (예시)',       hint: '견적 후 내 금액으로',                     def: 600,  cat: 'insurance' },
+    { key: 'bHostel',    label: '초기 숙소 2주 (호스텔)',       hint: '주 $350 × 2주',                           def: 700,  cat: 'stay' },
+    { key: 'bRent',      label: '첫 주세',                     hint: '공과금 포함 여부 확인',                   def: 220,  cat: 'stay' },
+    { key: 'bBond',      label: '플랫 본드 2주',                hint: '계좌이체로만 · 이체 메모에 주소',          def: 440,  cat: 'stay' },
+    { key: 'bFood',      label: '첫 주 식비 (Pak\'nSave)',      hint: '자취 첫 장보기 기준',                     def: 120,  cat: 'living' },
+    { key: 'bAthop',     label: 'AT HOP 카드 + 충전',          hint: '카드 $5 + 충전 $25',                      def: 30,   cat: 'living' },
+    { key: 'bSim',       label: '유심 1개월',                   hint: 'Skinny · One NZ 선불',                    def: 30,   cat: 'living' },
+    { key: 'bWhe',       label: '워홀 3개월 연장(WHE) 수수료',  hint: '연장 신청할 때만 · from NZ$800',          def: 800,  cat: 'visa' }
+  ];
+
+  var CATS = [
+    { key: 'flight',    label: '항공',             out: 'catFlight' },
+    { key: 'visa',      label: '비자·서류',         out: 'catVisa' },
+    { key: 'insurance', label: '보험·의료',         out: 'catInsurance' },
+    { key: 'stay',      label: '숙소·주거',         out: 'catStay' },
+    { key: 'living',    label: '식비·교통·통신',     out: 'catLiving' }
+  ];
+
+  function num(v, lo, hi) {
+    if (v === '' || v === null || v === undefined) return 0;
+    var n = Number(v);
+    if (!isFinite(n)) return 0;
+    if (lo !== undefined && n < lo) n = lo;
+    if (hi !== undefined && n > hi) n = hi;
+    return n;
+  }
+  function round2(x) { return Math.floor(x * 100 + 0.5) / 100; }
+  function round4(x) { return Math.floor(x * 10000 + 0.5) / 10000; }
+  function round6(x) { return Math.floor(x * 1000000 + 0.5) / 1000000; }
+
+  /* 연간 소득세 — 누진 5구간 (2026-27 NZ, 워홀러 전용 세율 없음) */
+  function annualTax(income) {
+    if (!(income > 0)) return 0;
+    var tax = 0, prev = 0;
+    for (var i = 0; i < CONST.TAX_BRACKETS.length; i++) {
+      var cap = CONST.TAX_BRACKETS[i][0], rate = CONST.TAX_BRACKETS[i][1];
+      if (income > prev) {
+        var slice = Math.min(income, cap) - prev;
+        if (slice > 0) tax += slice * rate;
+      }
+      prev = cap;
+    }
+    return tax;
+  }
+
+  function sanitize(P) {
+    P = P || {};
+    var S = {};
+    S.age = Math.round(num(P.age, 0, 120));
+    S.passportMonths = num(P.passportMonths, 0, 240);
+    S.funds = round2(num(P.funds, 0, 1e9));
+    S.rate = num(P.rate, 0, 5000);
+    S.weeklyLiving = round2(num(P.weeklyLiving, 0, 100000));
+    S.hourly = round2(num(P.hourly, 0, 10000));
+    S.hours = round2(num(P.hours, 0, 168));
+    S.holidayMode = (P.holidayMode === 'fixed') ? 'fixed' : 'casual';
+    var ks = num(P.kiwiSaver, 0, 1);
+    S.kiwiSaver = (Math.abs(ks - 0.03) < 1e-9 || Math.abs(ks - 0.035) < 1e-9 || Math.abs(ks - 0.04) < 1e-9) ? ks : 0;
+    S.accRate = (Math.abs(num(P.accRate, 0, 1) - 0.0183) < 1e-9) ? 0.0183 : 0.0175;
+    S.deductions = round2(num(P.deductions, 0, 100000));
+    S.weeks = Math.round(num(P.weeks, 0, 520));
+    S.b = {};
+    for (var i = 0; i < BUDGET_ITEMS.length; i++) {
+      var it = BUDGET_ITEMS[i];
+      S.b[it.key] = round2(num(P[it.key], 0, 1e6));
+    }
+    return S;
+  }
+
+  function compute(P) {
+    var S = sanitize(P);
+    var C = CONST;
+    var O = {};
+
+    /* ── ① 비자 요건 ─────────────────────────────────────────── */
+    O.age = S.age;
+    O.ageOk = (S.age >= C.AGE_MIN && S.age <= C.AGE_MAX) ? 1 : 0;
+    O.ageGap = S.age < C.AGE_MIN ? (C.AGE_MIN - S.age) : (S.age > C.AGE_MAX ? (S.age - C.AGE_MAX) : 0);
+    O.passportMonths = S.passportMonths;
+    O.passportOk = (S.passportMonths >= C.PASSPORT_MONTHS) ? 1 : 0;
+    O.passportGap = Math.max(0, C.PASSPORT_MONTHS - S.passportMonths);
+    O.funds = S.funds;
+    O.fundsOk = (S.funds >= C.FUNDS_REQUIRED) ? 1 : 0;
+    O.fundsGap = round2(Math.max(0, C.FUNDS_REQUIRED - S.funds));
+    O.visaReady = (O.ageOk && O.passportOk && O.fundsOk) ? 1 : 0;
+    O.visaCount = O.ageOk + O.passportOk + O.fundsOk;
+    O.minWage = C.MIN_WAGE;
+
+    /* ── ② 초기 정착 예산 12항목 ──────────────────────────────── */
+    var total = 0, cats = {};
+    for (var k in S.b) { if (Object.prototype.hasOwnProperty.call(S.b, k)) { O[k] = S.b[k]; total += S.b[k]; } }
+    total = round2(total);
+    O.budgetTotal = total;
+    O.rate = S.rate;
+    O.budgetTotalKrw = Math.round(total * S.rate);
+    O.budgetVsFunds = round2(S.funds - total);
+    for (var c = 0; c < CATS.length; c++) {
+      var cat = CATS[c], sum = 0;
+      for (var j = 0; j < BUDGET_ITEMS.length; j++) {
+        if (BUDGET_ITEMS[j].cat === cat.key) sum += S.b[BUDGET_ITEMS[j].key];
+      }
+      cats[cat.key] = round2(sum);
+      O[cat.out] = round2(sum);
+      O[cat.out + 'Krw'] = Math.round(round2(sum) * S.rate);
+      O[cat.out + 'Pct'] = total > 0 ? round6(sum / total) : 0;
+    }
+    O.catSum = round2(cats.flight + cats.visa + cats.insurance + cats.stay + cats.living);
+
+    /* ── ③ 잔고 생존 주수 ────────────────────────────────────── */
+    O.weeklyLiving = S.weeklyLiving;
+    O.livingWeeks = S.weeklyLiving > 0 ? round4(S.funds / S.weeklyLiving) : 0;
+    O.livingDays = S.weeklyLiving > 0 ? round4(S.funds / S.weeklyLiving * 7) : 0;
+    O.livingStatus = O.livingWeeks >= 6 ? '안전' : (O.livingWeeks >= 4 ? '주의' : '위험');
+    O.livingTarget4 = round2(S.weeklyLiving * 4);
+    O.livingTarget6 = round2(S.weeklyLiving * 6);
+
+    /* ── ④ 주급·실수령 (IR330 M 코드 기준) ────────────────────── */
+    var hourly = S.hourly, hours = S.hours;
+    O.hourly = hourly;
+    O.hours = hours;
+    O.holidayMode = S.holidayMode;
+    O.holidayRate = C.HOLIDAY_RATE;
+    O.baseGross = round2(hourly * hours);
+    O.holidayPay = S.holidayMode === 'casual' ? round2(O.baseGross * C.HOLIDAY_RATE) : 0;
+    O.grossPay = round2(O.baseGross + O.holidayPay);
+    O.annualGross = round2(O.grossPay * C.WEEKS_PER_YEAR);
+    O.annualPaye = round2(annualTax(O.annualGross));
+    O.paye = round2(O.annualPaye / C.WEEKS_PER_YEAR);
+    O.accRate = S.accRate;
+    O.acc = round2(O.grossPay * S.accRate);
+    O.kiwiSaverRate = S.kiwiSaver;
+    O.kiwi = round2(O.grossPay * S.kiwiSaver);
+    O.deductions = S.deductions;
+    O.weeks = S.weeks;
+    O.totalDeduct = round2(O.paye + O.acc + O.kiwi + O.deductions);
+    O.netPay = round2(O.grossPay - O.totalDeduct);
+    O.grossKrw = Math.round(O.grossPay * S.rate);
+    O.netKrw = Math.round(O.netPay * S.rate);
+    O.netHourly = hours > 0 ? round2(O.netPay / hours) : 0;
+    O.effRate = O.grossPay > 0 ? round6(O.totalDeduct / O.grossPay) : 0;
+    O.annualEffPaye = O.annualGross > 0 ? round6(O.annualPaye / O.annualGross) : 0;
+    O.annualAcc = round2(O.acc * C.WEEKS_PER_YEAR);
+    O.annualKiwi = round2(O.kiwi * C.WEEKS_PER_YEAR);
+    O.annualDeductions = round2(O.deductions * C.WEEKS_PER_YEAR);
+    O.annualNet = round2(O.netPay * C.WEEKS_PER_YEAR);
+    O.annualEffAll = O.annualGross > 0 ? round6((O.annualPaye + O.annualAcc + O.annualKiwi + O.annualDeductions) / O.annualGross) : 0;
+
+    /* YTD (같은 주급이 N주 반복 가정) */
+    O.ytdBaseGross = round2(O.baseGross * S.weeks);
+    O.ytdHoliday = round2(O.holidayPay * S.weeks);
+    O.ytdGross = round2(O.grossPay * S.weeks);
+    O.ytdPaye = round2(O.paye * S.weeks);
+    O.ytdAcc = round2(O.acc * S.weeks);
+    O.ytdKiwi = round2(O.kiwi * S.weeks);
+    O.ytdDeductions = round2(O.deductions * S.weeks);
+    O.ytdNet = round2(O.netPay * S.weeks);
+
+    /* 최저임금 점검 (성인 NZ$23.95/h · 시작형·훈련생 19.16은 워홀러 대상 아님) */
+    O.minWageOk = hourly >= C.MIN_WAGE - 1e-9 ? 1 : 0;
+    O.minWageGap = round2(Math.max(0, C.MIN_WAGE - hourly));
+
+    /* ── ⑤ IR330 M vs 미제출 45% ─────────────────────────────── */
+    O.noCodeRate = C.NO_CODE_RATE;
+    O.paye45 = round2(O.grossPay * C.NO_CODE_RATE);
+    O.net45 = round2(O.grossPay - O.paye45 - O.acc - O.kiwi - O.deductions);
+    O.diff45Week = round2(O.paye45 - O.paye);
+    O.diff45Year = round2(O.diff45Week * C.WEEKS_PER_YEAR);
+    O.eff45 = O.grossPay > 0 ? round6((O.paye45 + O.acc + O.kiwi + O.deductions) / O.grossPay) : 0;
+    O.annualPaye45 = round2(O.paye45 * C.WEEKS_PER_YEAR);
+
+    return O;
+  }
+
+  root.NZWhEngine = {
+    compute: compute,
+    sanitize: sanitize,
+    annualTax: annualTax,
+    CONST: CONST,
+    BUDGET_ITEMS: BUDGET_ITEMS,
+    CATS: CATS
+  };
+})(typeof window !== 'undefined' ? window : this);
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   2027 뉴질랜드 워홀 초기 정착 예산·급여 실수령 계산기 UI
+   입력 처리 · 렌더 · 경고 · 요약 · KIT_CONFIG
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* 판매 URL 연결 지점 (AdSense 클린 모드 유지 중에는 url = '' → '준비 중 · 구성 보기').
+   배포 담당자가 클린 모드 해제 후 RUHMH 판매 URL(얼리버드 9,900원 · ~12/31 · 정가 14,900원)을
+   url · price · priceShort 세 값에 넣고 다시 빌드하면 버튼이 판매 페이지로 활성화됩니다.
+   연결 URL·교체 절차는 검증 리포트(VERIFY.md) 6절에 적어 두었습니다. */
+var KIT_CONFIG = {
+  url: '',
+  price: '9,900원',
+  priceShort: '9,900원 (~12/31 얼리버드 · 정가 14,900원)'
+};
+
+(function () {
+  'use strict';
+
+  function $(id) { return document.getElementById(id); }
+  function rndA(x) { return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); }
+
+  function fmtInt(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
+
+  function nzd(v) {
+    var n = Number(v); if (!isFinite(n)) n = 0;
+    var neg = n < 0; n = Math.abs(n);
+    var cents = Math.round(n * 100);
+    var whole = Math.floor(cents / 100), frac = cents % 100;
+    var s = 'NZ$' + whole.toLocaleString('ko-KR');
+    if (frac !== 0) s += '.' + (frac < 10 ? '0' : '') + frac;
+    return (neg ? '−' : '') + s;
+  }
+  function nzdSigned(v) {
+    var n = Number(v); if (!isFinite(n)) n = 0;
+    if (Math.abs(n) < 0.005) return 'NZ$0';
+    return (n > 0 ? '+' : '−') + nzd(Math.abs(n));
+  }
+  function krw(v) {
+    var n = Number(v); if (!isFinite(n)) n = 0;
+    var neg = n < 0; n = Math.abs(n);
+    return (neg ? '−' : '') + '₩' + rndA(n).toLocaleString('ko-KR');
+  }
+  function krwSigned(v) {
+    var n = Number(v); if (!isFinite(n)) n = 0;
+    if (Math.abs(n) < 0.5) return '₩0';
+    return (n > 0 ? '+' : '−') + krw(Math.abs(n));
+  }
+  function pct1(r) { return (Math.round(Number(r) * 1000) / 10).toFixed(1) + '%'; }
+  function pct2(r) { return (Math.round(Number(r) * 10000) / 100).toFixed(2) + '%'; }
+  function num1(v) { return (Math.round(Number(v) * 10) / 10).toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  function num0(v) { return fmtInt(v); }
+  function numtrim(v) { return Number(v).toLocaleString('ko-KR', { maximumFractionDigits: 1 }); }
+
+  var FMT = {
+    nzd: nzd, nzdSigned: nzdSigned, krw: krw, krwSigned: krwSigned,
+    pct1: pct1, pct2: pct2, num1: num1, num0: num0, numtrim: numtrim,
+    text: function (v) { return (v === null || v === undefined) ? '—' : String(v); }
+  };
+
+  /* ── 상태 ───────────────────────────────────────────────── */
+  var S = { holiday: 'casual', acc: '0.0175' };
+  var BKEY = (window.NZWhEngine && window.NZWhEngine.BUDGET_ITEMS) ?
+    window.NZWhEngine.BUDGET_ITEMS.map(function (it) { return it.key; }) :
+    ['bFlight', 'bVisa', 'bPassport', 'bLicense', 'bInsurance', 'bHostel', 'bRent', 'bBond', 'bFood', 'bAthop', 'bSim', 'bWhe'];
+
+  function rawVal(id) { var el = $(id); return el ? String(el.value).trim() : ''; }
+  function numVal(id) {
+    var raw = rawVal(id).replace(/,/g, '');
+    if (raw === '') return '';
+    var n = Number(raw);
+    return isFinite(n) ? n : '';
+  }
+
+  function buildP() {
+    var P = {
+      age: numVal('age'),
+      passportMonths: numVal('passportMonths'),
+      funds: numVal('funds'),
+      rate: numVal('rate'),
+      weeklyLiving: numVal('weeklyLiving'),
+      hourly: numVal('hourly'),
+      hours: numVal('hours'),
+      holidayMode: S.holiday,
+      kiwiSaver: Number($('kiwiSaver') ? $('kiwiSaver').value : 0),
+      accRate: Number(S.acc),
+      deductions: numVal('deductions'),
+      weeks: numVal('weeks')
+    };
+    BKEY.forEach(function (k) { P[k] = numVal(k); });
+    return P;
+  }
+
+  /* ── 입력 포맷 ───────────────────────────────────────────── */
+  function fmtComma(el) {
+    var digits = String(el.value).replace(/[^0-9]/g, '');
+    if (digits.length > 10) digits = digits.slice(0, 10);
+    digits = digits.replace(/^0+(?=\d)/, '');
+    el.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+  }
+  function fmtIntInput(el) {
+    var digits = String(el.value).replace(/[^0-9]/g, '');
+    if (digits.length > 4) digits = digits.slice(0, 4);
+    digits = digits.replace(/^0+(?=\d)/, '');
+    el.value = digits;
+  }
+  function fmtDec(el, maxDec) {
+    var s = String(el.value).replace(/[^0-9.]/g, '');
+    var parts = s.split('.');
+    var head = parts[0].replace(/^0+(?=\d)/, '');
+    if (head === '' && s.indexOf('.') === 0) head = '0';
+    if (head.length > 5) head = head.slice(0, 5);
+    var out = head;
+    if (parts.length > 1) {
+      out += '.' + parts.slice(1).join('').slice(0, maxDec);
+    }
+    el.value = out;
+  }
+
+  function wireInputs() {
+    Array.prototype.forEach.call(document.querySelectorAll('input[data-kind]'), function (el) {
+      var kind = el.getAttribute('data-kind');
+      el.addEventListener('input', function () {
+        if (kind === 'int-comma') fmtComma(el);
+        else if (kind === 'int') fmtIntInput(el);
+        else if (kind === 'dec2') fmtDec(el, 2);
+        else if (kind === 'dec1') fmtDec(el, 1);
+        recalc();
+      });
+      if (kind === 'int-comma' && el.value) fmtComma(el);
+    });
+    var ks = $('kiwiSaver');
+    if (ks) ks.addEventListener('change', function () { recalc(); });
+  }
+
+  function wireSeg(attr, apply) {
+    var nodes = document.querySelectorAll('[' + attr + ']');
+    Array.prototype.forEach.call(nodes, function (b) {
+      b.addEventListener('click', function () {
+        apply(b.getAttribute(attr));
+        Array.prototype.forEach.call(nodes, function (o) {
+          o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+        });
+        recalc();
+      });
+    });
+  }
+
+  function setChipValue(id, v) {
+    var el = $(id); if (!el) return;
+    var kind = el.getAttribute('data-kind');
+    if (kind === 'int-comma') el.value = Number(v).toLocaleString('ko-KR');
+    else el.value = String(v);
+  }
+
+  function wireChips() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rate]'), function (b) {
+      b.addEventListener('click', function () { setChipValue('rate', b.getAttribute('data-rate')); recalc(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-living]'), function (b) {
+      b.addEventListener('click', function () { setChipValue('weeklyLiving', b.getAttribute('data-living')); recalc(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hourly]'), function (b) {
+      b.addEventListener('click', function () { setChipValue('hourly', b.getAttribute('data-hourly')); recalc(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hours]'), function (b) {
+      b.addEventListener('click', function () { setChipValue('hours', b.getAttribute('data-hours')); recalc(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-weeks]'), function (b) {
+      b.addEventListener('click', function () { setChipValue('weeks', b.getAttribute('data-weeks')); recalc(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-budget]'), function (b) {
+      b.addEventListener('click', function () {
+        var mode = b.getAttribute('data-budget');
+        var defaults = {};
+        Array.prototype.forEach.call(document.querySelectorAll('#budgetGrid input[data-default]'), function (el) {
+          defaults[el.id] = Number(el.getAttribute('data-default'));
+        });
+        BKEY.forEach(function (k) {
+          var v = defaults[k] || 0;
+          if (mode === 'basic9' && (k === 'bWhe' || k === 'bPassport' || k === 'bLicense')) v = 0;
+          setChipValue(k, v);
+        });
+        recalc();
+      });
+    });
+  }
+
+  /* ── 렌더 ────────────────────────────────────────────────── */
+  function setText(id, t) { var el = $(id); if (el) el.textContent = t; }
+  function setHTML(id, h) { var el = $(id); if (el) el.innerHTML = h; }
+  function setBadge(id, label, kind) {
+    var el = $(id); if (!el) return;
+    el.className = 'badge ' + (kind || 'skip');
+    el.textContent = label;
+  }
+  function renderOut(O) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-out]'), function (el) {
+      var k = el.getAttribute('data-out');
+      var f = el.getAttribute('data-fmt') || 'text';
+      if (!(k in O)) { el.textContent = '—'; return; }
+      var v = O[k];
+      el.setAttribute('data-raw', String(v));
+      el.textContent = (FMT[f] || FMT.text)(v);
+    });
+  }
+
+  function warningItems(O, P) {
+    var items = [];
+    if (!O.ageOk) {
+      items.push(['fail', '나이', '만 18~30세가 아닙니다 — 현재 만 ' + O.age + '세' + (O.ageGap ? ' (' + O.ageGap + '세 차이)' : '') + '. 비자 신청 시점 기준입니다.']);
+    }
+    if (!O.passportOk) {
+      items.push(['fail', '여권', '입국일 기준 여권 잔여 유효기간이 15개월 이상이어야 합니다 — 현재 ' + O.passportMonths + '개월 (' + O.passportGap + '개월 부족).']);
+    }
+    if (!O.fundsOk) {
+      items.push(['fail', '잔고', '잔고증명은 NZ$4,200 이상 필요 — 현재 ' + nzd(O.funds) + ' (' + nzd(O.fundsGap) + ' 부족). 본인 명의 계좌 기준이며 귀국 항공권 자금은 별도입니다.']);
+    }
+    if (O.hours > 0 && !O.minWageOk) {
+      items.push(['fail', '최저임금', '시급 ' + nzd(O.hourly) + '는 성인 최저임금 NZ$23.95/h보다 ' + nzd(O.minWageGap) + ' 낮습니다. 시작형·훈련생 요율 NZ$19.16은 워홀러(18세 이상)에게 적용되지 않습니다.']);
+    }
+    if (O.hours > 40) {
+      items.push(['warn', '근무시간', '주 ' + FMT.numtrim(O.hours) + '시간 — 주 40시간 초과분의 초과근무 수당(1.5배 등)과 계약 조건을 확인하세요. 이 계산기는 초과근무 수당을 반영하지 않습니다.']);
+    }
+    if (O.kiwiSaverRate > 0) {
+      items.push(['warn', 'KiwiSaver', '워홀러(임시 비자)는 KiwiSaver 가입 대상이 아닙니다. 이번 주 공제 ' + nzd(O.kiwi) + '는 오가입 — IRD(0800 775 247)에 취소·환급을 요청하세요.']);
+    }
+    if (O.holidayMode === 'fixed') {
+      items.push(['warn', '홀리데이페이', '정규·고정은 홀리데이페이 8%가 급여에 포함된 형태로 보고 별도 가산하지 않았습니다. 계약서에 8% 홀리데이페이·퇴직 정산 조항을 확인하세요.']);
+    }
+    if (O.deductions > 0) {
+      items.push(['warn', '서면 공제', '서면 동의 없는 공제는 돌려받을 수 있습니다 — 숙소비·유니폼·차량 공제 ' + nzd(O.deductions) + '의 서면 동의 여부를 확인하세요.']);
+    }
+    if (O.netPay < 0) {
+      items.push(['fail', '공제 초과', '서면 공제(' + nzd(O.deductions) + ')가 급여보다 커서 실수령액이 음수입니다. 공제 내역을 확인하세요.']);
+    }
+    return items;
+  }
+
+  function renderWarning(id, items, okText) {
+    var el = $(id); if (!el) return;
+    if (!items.length) {
+      el.className = 'warnbox ok';
+      el.innerHTML = '<div class="wi"><b>OK</b>' + okText + '</div>';
+      return;
+    }
+    var hasHard = items.some(function (it) { return it[0] === 'fail'; });
+    el.className = hasHard ? 'warnbox' : 'warnbox';
+    el.innerHTML = items.map(function (it) {
+      return '<div class="wi' + (it[0] === 'fail' ? ' fail' : '') + '"><b>' + it[1] + '</b>' + it[2] + '</div>';
+    }).join('');
+  }
+
+  function render(O, P) {
+    renderOut(O);
+    var C = window.NZWhEngine.CONST;
+
+    /* ① 비자 요건 */
+    var vc = O.visaCount;
+    setBadge('visaBadge', vc + '/3 충족' + (O.visaReady ? '' : ' · 확인 필요'), O.visaReady ? 'ok' : (vc === 2 ? 'warn' : 'fail'));
+    setHTML('visaAge', O.ageOk ?
+      '<span class="badge ok">적격</span> 만 ' + O.age + '세' :
+      '<span class="badge fail">부적격</span> 만 ' + O.age + '세 (' + O.ageGap + '세 차이)');
+    setHTML('visaPassport', O.passportOk ?
+      '<span class="badge ok">적격</span> ' + FMT.numtrim(O.passportMonths) + '개월' :
+      '<span class="badge fail">부족</span> ' + FMT.numtrim(O.passportMonths) + '개월 (' + FMT.numtrim(O.passportGap) + '개월 부족)');
+    setHTML('visaFunds', O.fundsOk ?
+      '<span class="badge ok">적격</span> ' + nzd(O.funds) :
+      '<span class="badge fail">부족</span> ' + nzd(O.funds) + ' (' + nzd(O.fundsGap) + ' 부족)');
+
+    /* ② 예산 — data-out으로 렌더됨 */
+
+    /* ③ 생존 주수 */
+    setBadge('livingBadge', O.livingStatus, O.livingStatus === '안전' ? 'ok' : (O.livingStatus === '주의' ? 'warn' : 'fail'));
+    var lv;
+    if (O.weeklyLiving <= 0) {
+      lv = '주당 생활비를 입력하면 생존 주수를 계산합니다.';
+    } else if (O.livingStatus === '안전') {
+      lv = '안전 — 잔고 ' + nzd(O.funds) + '으로 약 ' + FMT.num1(O.livingWeeks) + '주. 일자리를 구하기 전 4~6주를 버틸 수 있어요.';
+    } else if (O.livingStatus === '주의') {
+      lv = '주의 — 약 ' + FMT.num1(O.livingWeeks) + '주. 6주 이상 버티려면 주당 생활비를 낮추거나 잔고를 늘리세요.';
+    } else {
+      lv = '위험 — 약 ' + FMT.num1(O.livingWeeks) + '주. 첫 급여까지 4주도 버티기 어렵습니다.';
+    }
+    setText('livingVerdict', lv);
+
+    /* ④ 주급·페이슬립 */
+    var working = O.hours > 0 && O.hourly > 0;
+    setBadge('payBadge', !working ? '입력 대기' : (O.minWageOk ? '최저임금 충족' : '최저임금 미달'), !working ? 'skip' : (O.minWageOk ? 'ok' : 'fail'));
+    var payVerdict = !working ? '시급과 주당 시간을 입력하면 페이슬립 7줄을 계산합니다.' :
+      ('시급 ' + nzd(O.hourly) + ' × ' + FMT.numtrim(O.hours) + '시간' + (O.holidayMode === 'casual' ? ' + Holiday pay 8%' : ' (고정급)') +
+       ' → Gross ' + nzd(O.grossPay) + ' · 실수령 ' + nzd(O.netPay) + ' (실효 공제율 ' + pct2(O.effRate) + ')' +
+       (O.minWageOk ? ' · 최저임금 충족' : ' · 최저임금 미달'));
+    setText('payVerdict', payVerdict);
+
+    /* ⑤ IR330 비교 */
+    var cmpBadge, cmpVerdict;
+    if (!working) {
+      cmpBadge = ['입력 대기', 'skip'];
+      cmpVerdict = '시급과 주당 시간을 입력하면 IR330 M 코드와 미제출 45%를 비교합니다.';
+    } else if (O.diff45Week > 0) {
+      cmpBadge = ['M 코드 유리', 'ok'];
+      cmpVerdict = 'IR330에 M 코드를 내면 주 ' + nzd(O.diff45Week) + ' (연 ' + nzd(O.diff45Year) + ') 더 받습니다. 미제출 시 첫 급여부터 45%가 원천징수됩니다.';
+    } else {
+      cmpBadge = ['차이 없음', 'skip'];
+      cmpVerdict = 'M 코드와 미제출 45%의 PAYE 차이가 없습니다.';
+    }
+    setBadge('cmpBadge', cmpBadge[0], cmpBadge[1]);
+    setText('cmpVerdict', cmpVerdict);
+
+    /* 결과 요약 카드 */
+    setText('resBadge1', O.holidayMode === 'casual' ? '캐주얼 · Holiday pay 8% 가산' : '정규·고정 · Holiday pay 포함');
+    setText('resBadge2', 'IR330 M 코드');
+    setText('resBadge3', '주 ' + FMT.numtrim(O.hours) + '시간 · 시급 ' + nzd(O.hourly));
+    setText('resAmount', nzd(O.netPay));
+    setText('resKrw', '≈ ' + krw(O.netKrw));
+    var outEl = $('resultOut'); if (outEl) outEl.classList.toggle('zero', !working);
+    var sub = working ?
+      ('Gross ' + nzd(O.grossPay) + ' − PAYE ' + nzd(O.paye) + ' − ACC ' + nzd(O.acc) + ' − KiwiSaver ' + nzd(O.kiwi) + ' − 공제 ' + nzd(O.deductions) +
+       ' = 실수령 ' + nzd(O.netPay) + ' · 환율 ' + fmtInt(O.rate) + '원 · 초기 예산 ' + nzd(O.budgetTotal) + ('(' + krw(O.budgetTotalKrw) + ')') +
+       ' · 생존 ' + FMT.num1(O.livingWeeks) + '주')
+      : ('시급과 주당 시간을 입력하면 실수령액이 바로 나옵니다. 초기 예산 ' + nzd(O.budgetTotal) + ' (' + krw(O.budgetTotalKrw) + ') · 생존 ' + FMT.num1(O.livingWeeks) + '주');
+    setText('resSub', sub);
+    setText('kpiVisa', O.visaCount + '/3 충족' + (O.visaReady ? '' : ' · 확인 필요'));
+
+    var items = warningItems(O, P);
+    renderWarning('resWarn', items,
+      '비자 요건 3가지를 충족하고, 최저임금·KiwiSaver·서면 공제에서 주의할 항목이 없습니다.');
+  }
+
+  /* ── 요약 문장 ───────────────────────────────────────────── */
+  function summaryText(O) {
+    var L = [];
+    L.push('[2027 뉴질랜드 워홀 계산 요약]');
+    L.push('· 비자 요건: ' + O.visaCount + '/3 충족 (만 ' + O.age + '세 · 여권 ' + FMT.numtrim(O.passportMonths) + '개월 · 잔고 ' + nzd(O.funds) + ')');
+    L.push('· 초기 정착 예산: ' + nzd(O.budgetTotal) + ' (' + krw(O.budgetTotalKrw) + ' · 환율 ' + fmtInt(O.rate) + '원) — 잔고 대비 ' + nzdSigned(O.budgetVsFunds));
+    L.push('  항공 ' + nzd(O.catFlight) + ' · 비자·서류 ' + nzd(O.catVisa) + ' · 보험 ' + nzd(O.catInsurance) + ' · 숙소·주거 ' + nzd(O.catStay) + ' · 식비·교통·통신 ' + nzd(O.catLiving));
+    L.push('· 잔고 생존: ' + FMT.num1(O.livingWeeks) + '주 (주당 생활비 ' + nzd(O.weeklyLiving) + ') — ' + O.livingStatus);
+    L.push('· 주급: 시급 ' + nzd(O.hourly) + ' × ' + FMT.numtrim(O.hours) + '시간 · ' + (O.holidayMode === 'casual' ? '캐주얼 8% 가산' : '정규·고정 포함') + ' → Gross ' + nzd(O.grossPay));
+    L.push('  PAYE ' + nzd(O.paye) + ' · ACC ' + nzd(O.acc) + ' (' + pct2(O.accRate) + ') · KiwiSaver ' + nzd(O.kiwi) + ' · 서면 공제 ' + nzd(O.deductions));
+    L.push('  실수령 ' + nzd(O.netPay) + ' (' + krw(O.netKrw) + ' · 실수령 시급 ' + nzd(O.netHourly) + ' · 실효 공제율 ' + pct2(O.effRate) + ')');
+    L.push('  YTD ' + O.weeks + '주: Gross ' + nzd(O.ytdGross) + ' / PAYE ' + nzd(O.ytdPaye) + ' / Net ' + nzd(O.ytdNet));
+    L.push('· IR330 M 코드 vs 미제출 45%: 주 ' + nzd(O.diff45Week) + ' · 연 ' + nzd(O.diff45Year) + ' 차이');
+    L.push('· 기준 확인일 2026-12-24 · 템플릿 v2(2026-12-01) · 참고용 추정');
+    return L.join('\n');
+  }
+
+  /* ── 토스트 ─────────────────────────────────────────────── */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $('toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'toast';
+      t.className = 'toast';
+      t.setAttribute('role', 'status');
+      t.setAttribute('aria-live', 'polite');
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+  }
+
+  function copySummary() {
+    var text = $('summaryText') ? $('summaryText').textContent : '';
+    function done(ok) { toast(ok ? '요약을 복사했습니다' : '복사에 실패했습니다 — 직접 선택해 복사하세요'); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
+        return;
+      }
+    } catch (e) {}
+    fallbackCopy(text, done);
+  }
+  function fallbackCopy(text, done) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      done(ok);
+    } catch (e) { done(false); }
+  }
+
+  function resetInputs() {
+    Array.prototype.forEach.call(document.querySelectorAll('input[data-default]'), function (el) {
+      var d = el.getAttribute('data-default');
+      var kind = el.getAttribute('data-kind');
+      if (kind === 'int-comma') el.value = Number(d).toLocaleString('ko-KR');
+      else el.value = d;
+    });
+    var ks = $('kiwiSaver'); if (ks) ks.value = '0';
+    S.holiday = 'casual'; S.acc = '0.0175';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-holiday]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-holiday') === 'casual' ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-acc]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-acc') === '0.0175' ? 'true' : 'false');
+    });
+    recalc();
+    toast('처음 값으로 되돌렸습니다');
+  }
+
+  /* ── CTA: KIT_CONFIG.url 한 곳으로 키트 링크 교체 ─────────── */
+  function applyKitConfig() {
+    var url = String(KIT_CONFIG.url || '').trim();
+    var nodes = document.querySelectorAll('[data-kit-cta]');
+    Array.prototype.forEach.call(nodes, function (a) {
+      var label = a.querySelector('[data-kit-cta-label]');
+      if (url) {
+        a.setAttribute('href', url);
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer sponsored');
+        a.classList.remove('is-pending');
+        if (label) label.textContent = '키트 받기 →' + (KIT_CONFIG.priceShort ? ' ' + KIT_CONFIG.priceShort : '');
+      } else {
+        var back = a.getAttribute('data-kit-pending-href') || '#kit-preview';
+        a.setAttribute('href', back);
+        a.removeAttribute('target');
+        a.removeAttribute('rel');
+        a.classList.add('is-pending');
+        if (label) label.textContent = '준비 중 · 구성 보기 →';
+      }
+    });
+  }
+
+  var last = null, lastP = null;
+
+  function recalc() {
+    var P = buildP();
+    var O = window.NZWhEngine.compute(P);
+    lastP = P; last = O;
+    render(O, P);
+    var st = $('summaryText'); if (st) st.textContent = summaryText(O);
+    return O;
+  }
+
+  function wire() {
+    wireInputs();
+    wireSeg('data-holiday', function (v) { S.holiday = v; });
+    wireSeg('data-acc', function (v) { S.acc = v; });
+    wireChips();
+    var calcBtn = $('calcBtn');
+    if (calcBtn) calcBtn.addEventListener('click', function () {
+      recalc();
+      var r = $('resultOut'); if (r && r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    var resetBtn = $('resetBtn'); if (resetBtn) resetBtn.addEventListener('click', resetInputs);
+    var copyBtn = $('copyBtn'); if (copyBtn) copyBtn.addEventListener('click', copySummary);
+    var printBtn = $('printBtn'); if (printBtn) printBtn.addEventListener('click', function () { recalc(); window.print(); });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { wire(); applyKitConfig(); recalc(); });
+  } else {
+    wire(); applyKitConfig(); recalc();
+  }
+
+  window.KIT_CONFIG = KIT_CONFIG;
+  window.NZWhWeb = {
+    recalc: recalc, readInputs: buildP, last: function () { return last; }, lastP: function () { return lastP; },
+    applyKitConfig: applyKitConfig, FMT: FMT, summaryText: summaryText,
+    resetInputs: resetInputs, copySummary: copySummary
+  };
+})();
+</script>
+</body>
+</html>
