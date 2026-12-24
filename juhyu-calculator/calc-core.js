@@ -27,8 +27,8 @@
       status: 'confirmed', note: '' },
     { year: 2027, from: '2027-01-01', to: '2027-12-31', minWage: 10700,
       ins: { np: 0.05, hi: 0.03595, ltc: 0.1390, ei: 0.009 },
-      status: 'provisional',
-      note: '국민연금 5.0%와 장기요양 0.9994%는 확정, 고용보험은 현행 0.9%로 계산했습니다. 고용보험 1.0%(정부안·2026-12-05 공포 미확인)가 확정되면 합계가 10.0947%가 됩니다.' }
+      status: 'provisional', wageStatus: 'confirmed',
+      note: '최저임금 10,700원은 고용노동부 고시 제2026-60호(2026-08-05)로 확정됐습니다. 국민연금 5.0%와 장기요양 0.9994%는 확정, 고용보험은 현행 0.9%로 계산했습니다. 고용보험 1.0%(정부안·2026-12-05 공포 미확인)가 확정되면 합계가 10.0947%가 됩니다.' }
   ];
 
   function insParts(ins) {
@@ -71,7 +71,7 @@
   }
 
   function rateStatusLabel(rate) {
-    return rate.status === 'provisional' ? '확정 전' : '확정';
+    return rate.status === 'provisional' ? '일부 확정 전' : '확정';
   }
 
   /* input:

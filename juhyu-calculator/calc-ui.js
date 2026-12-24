@@ -114,10 +114,10 @@
 
   function syncRateLabels(rate) {
     /* 2안 개편에서 상단 기준 배지(topBadge)를 걷어냈다 — 없으면 건너뛴다(없다고 계산이 멈추면 안 됨). */
-    if (el.topBadge) el.topBadge.textContent = rate.year + '년 기준' + (rate.status === 'provisional' ? ' · 확정 전' : '');
+    if (el.topBadge) el.topBadge.textContent = rate.year + '년 기준' + (rate.status === 'provisional' ? ' · 일부 확정 전' : '');
     el.chipWage.textContent = rate.year + ' 최저임금 ' + won(rate.minWage) + '원';
     el.chipIns.textContent = '4대보험 ' + pc(rate.insTotal);
-    el.rbYear.textContent = rate.year + '년 기준' + (rate.status === 'provisional' ? ' · 확정 전' : '');
+    el.rbYear.textContent = rate.year + '년 기준' + (rate.status === 'provisional' ? ' · 일부 확정 전' : '');
     var p = rate.insParts;
     el.insDetail.innerHTML = '4대보험 근로자 부담(' + rate.year + '): 국민연금 ' + pct4(p.np) +
       ' · 건강보험 ' + pct4(p.hi) + ' · 장기요양 ' + pct4(p.ltc) + '(건강보험료의 ' + (rate.ins.ltc * 100).toFixed(2) + '%)' +
@@ -130,7 +130,7 @@
   function buildWageChips() {
     var html = C.RATES.map(function (r) {
       return '<button type="button" class="chip" data-wage="' + r.minWage + '">' + r.year + ' 최저임금 ' +
-        won(r.minWage) + '원' + (r.status === 'provisional' ? ' (확정 전)' : '') + '</button>';
+        won(r.minWage) + '원' + (r.wageStatus === 'provisional' ? ' (확정 전)' : '') + '</button>';
     }).join('');
     html += '<button type="button" class="chip" data-wage="12000">12,000원</button>' +
       '<button type="button" class="chip" data-wage="15000">15,000원</button>';
