@@ -30,10 +30,10 @@ LASTMOD_BY_PATH = {
     # 2026-12-19: 양주시 17단계 신설 + 36개 지역 동기화(허브·소개·문의·방침·야간 가이드·가이드)
     "/yangju/": "2026-12-19",
     "/minwon24/": "2026-12-24",
-    "/about/": "2026-12-23",
-    "/contact/": "2026-12-22",
+    "/about/": "2026-12-24",
+    "/contact/": "2026-12-24",
     # 2026-12-22 13라운드: /contact/ 최종 수정일·정정 안내 문구·중복 링크 정리, /about/ 중복 링크 정리
-    "/privacy.html": "2026-12-23",
+    "/privacy.html": "2026-12-24",
     "/guides/minwon24-night-guide.html": "2026-12-21",
     "/guides/juhyu-guide.html": "2026-12-24",
     # 2026-12-24 8시간 자율가동 1라운드: BreadcrumbList JSON-LD 보강(계산기 3·허브·가이드 3) + juhyu WebApplication url
@@ -120,8 +120,8 @@ LASTMOD_BY_PATH = {
     # 2026-12-22 클린 모드 본문 /deals/ 링크 13개(11쪽) 숨김·교체 — 나머지 6쪽 lastmod 갱신
     "/life-roi/": "2026-12-24",
     "/ja/korea-wh/": "2026-12-22",
-    "/survey/": "2026-12-22",
-    "/guides/": "2026-12-23",
+    "/survey/": "2026-12-24",
+    "/guides/": "2026-12-24",
     "/juhyu-calculator/": "2026-12-24",
 }
 
