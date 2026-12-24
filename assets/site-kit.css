@@ -140,6 +140,9 @@ html { scroll-padding-top: calc(var(--bk-bar-h) + 6px); }
     mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), transparent 100%);
   }
   .bk-bar--stack .bk-menu a { min-height: 40px; }
+  /* 두 줄로 접힌 바(375/320 실측 99px): 해시 앵커(#order·#pick 등)가 헤더에 가리지 않도록
+     html 기본 scroll-padding(52+6=58px) 대신 99px+6px=105px 로 착지시킨다 (2026-12-24 14라운드). */
+  html:has(.bk-bar--stack) { scroll-padding-top: calc(var(--bk-bar-h) + 53px); }
 }
 
 /* 게임처럼 화면 전체를 쓰는 페이지: 스크롤을 따라오지 않는 얇은 줄 */
