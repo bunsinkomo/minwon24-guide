@@ -11,8 +11,8 @@ gtag('config', 'G-7GNNSLXB5Q');
      threads_deal  — @jachi_deal.zip 스레드 (쿠파스 /deals/ 유입, 2026-12-18 추가)
      shorts        — 숏폼 유입 (쿠파스 /deals/ 연결, 2026-12-18 추가)
      ig_bonga / yt_bonga / tt_bonga — 본가.zip 인스타·유튜브·틱톡 (utm_campaign=bonga_zip)
-     tistory / naver_blog / naver_kin — 검색형 사용기 3편 (2026-12-24, utm_medium=content ·
-       utm_campaign=search_articles_20261224 · utm_content=01_welfare / 02_njob / 03_living)
+     tistory / naver_blog / naver_kin — 검색형 사용기 8편 (2026-12-24, utm_medium=content ·
+       utm_campaign=search_articles_20261224 · utm_content=01_welfare ~ 08_inheritance)
    세션당 1회만 보내 '어느 세션이 어느 채널에서 시작됐는지'를 셉니다(새로고침·페이지 이동으로
    부풀지 않게 sessionStorage로 한 번만 잡고, 저장이 막힌 브라우저에서는 그냥 보냅니다).
    이벤트: social_landing · 파라미터: utm_source · utm_campaign · utm_content · page_path
