@@ -24,7 +24,7 @@ LASTMOD = "2026-12-15"
 LASTMOD_BY_PATH = {
     "/en/korea-wh/": "2026-12-22",
     "/en/korea-wh/pay/": "2026-12-22",
-    "/ai-office/": "2026-12-22",
+    "/ai-office/": "2026-12-24",
     "/refund-calculator/": "2026-12-24",
     "/case-01/": "2026-12-22",
     # 2026-12-19: 양주시 17단계 신설 + 36개 지역 동기화(허브·소개·문의·방침·야간 가이드·가이드)
@@ -87,9 +87,9 @@ LASTMOD_BY_PATH = {
     "/namyangju/": "2026-12-22",
     "/yangju/": "2026-12-22",
     # 2026-12-22: /health-insurance-calculator/ 신설 + 허브 카드·연관 카드·본문 상호 링크 동기화
-    "/welfare-calculator/": "2026-12-22",
-    "/severance-calculator/": "2026-12-22",
-    "/unemployment-calculator/": "2026-12-22",
+    "/welfare-calculator/": "2026-12-24",
+    "/severance-calculator/": "2026-12-24",
+    "/unemployment-calculator/": "2026-12-24",
     "/year-end-tax-calculator/": "2026-12-22",
     "/net-pay-calculator/": "2026-12-24",
     "/health-insurance-calculator/": "2026-12-23",
@@ -115,10 +115,10 @@ LASTMOD_BY_PATH = {
     "/pension-isa-calculator/": "2026-12-23",
     # 2026-12-22 AdSense P1-1·P1-3·P2-1·P2-2·P2-3 패치: 접힘 기준표 open·워홀 급여 안내 접힘 해소·사건파일 세계관 보강
     "/ja/korea-wh/pay/": "2026-12-22",
-    "/welfare/": "2026-12-22",
-    "/": "2026-12-23",
+    "/welfare/": "2026-12-24",
+    "/": "2026-12-24",
     # 2026-12-22 클린 모드 본문 /deals/ 링크 13개(11쪽) 숨김·교체 — 나머지 6쪽 lastmod 갱신
-    "/life-roi/": "2026-12-22",
+    "/life-roi/": "2026-12-24",
     "/ja/korea-wh/": "2026-12-22",
     "/survey/": "2026-12-22",
     "/guides/": "2026-12-23",
