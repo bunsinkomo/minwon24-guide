@@ -77,7 +77,7 @@ gtag('config', 'G-7GNNSLXB5Q');
    보내는 값은 링크 주소에서만 뽑습니다 — 입력값·개인정보는 보내지 않습니다.
    파라미터: page(location.pathname) · product(상품 키) · utm_medium(href 쿼리, 없으면 none) · link_domain(호스트) · cta_pos(링크 위치)
    GA4 표준 파라미터(2026-12-20, 맞춤 측정기준 등록 없이 기본 보고서·실시간에서 읽도록):
-     item_id — 링크 주소의 상품 코드 그대로(xFKOC · XE8V0 · mdcw2 · 906009 · 905795 등, 쿠팡은 coupang_deal)
+     item_id — 링크 주소의 상품 코드 그대로(xFKOC · XE8V0 · mdcw2 · 906009 · 905795 · 922539 등, 쿠팡은 coupang_deal)
      item_name — PRODUCT_NAMES 의 사람이 읽는 상품명(예: 사회복지 프로포절 팩 v2.6 · AI 오피스 구축 키트)
      link_url — 클릭한 목적지의 origin+pathname(쿼리·해시 제외 — UTM·토큰·개인정보를 싣지 않음)
 
@@ -101,7 +101,8 @@ gtag('config', 'G-7GNNSLXB5Q');
     '906009': 'kmong_ai_office_22000',      // 크몽 3호 AI 오피스 구축 키트 22,000원
     '905795': 'kmong_notion_setup_15000',   // 크몽 노션 세팅 맞춤 대행 15,000원~(라이트 15,000·스탠다드 26,000·프리미엄 49,000, 2026-12-20 확인)
     '940281': 'kmong_welfare_24000',        // 크몽 사회복지 팩 24,000원
-    '940324': 'kmong_njob_12000'            // 크몽 N잡 계산시트 12,000원
+    '940324': 'kmong_njob_12000',           // 크몽 N잡 계산시트 12,000원
+    '922539': 'kmong_jachi_15000'           // 크몽 4호 자취 1인가구 구독 정리 엑셀+고정비 정산팩 15,000원 (2026-12-24 확인)
   };
   // GA4 item_name: PRODUCTS 의 상품 키 → 사람이 읽는 이름 (2026-12-20)
   var PRODUCT_NAMES = {
@@ -114,6 +115,7 @@ gtag('config', 'G-7GNNSLXB5Q');
     'kmong_notion_setup_15000': '노션 세팅 맞춤 대행 (크몽)',
     'kmong_welfare_24000': '사회복지 만족도·사전사후 분석+결과보고서 팩 (크몽)',
     'kmong_njob_12000': 'N잡·부업·초보 셀러 순수익·수수료·세금 통합 계산 시트 (크몽)',
+    'kmong_jachi_15000': '자취 1인가구 구독 정리 엑셀+고정비 정산팩 (크몽)',
     'coupang_deal': '쿠팡 파트너스 핫딜'
   };
 

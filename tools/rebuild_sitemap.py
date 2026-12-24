@@ -25,17 +25,20 @@ LASTMOD_BY_PATH = {
     "/en/korea-wh/": "2026-12-22",
     "/en/korea-wh/pay/": "2026-12-22",
     "/ai-office/": "2026-12-22",
-    "/refund-calculator/": "2026-12-22",
+    "/refund-calculator/": "2026-12-24",
     "/case-01/": "2026-12-22",
     # 2026-12-19: 양주시 17단계 신설 + 36개 지역 동기화(허브·소개·문의·방침·야간 가이드·가이드)
     "/yangju/": "2026-12-19",
-    "/minwon24/": "2026-12-21",
+    "/minwon24/": "2026-12-24",
     "/about/": "2026-12-23",
     "/contact/": "2026-12-22",
     # 2026-12-22 13라운드: /contact/ 최종 수정일·정정 안내 문구·중복 링크 정리, /about/ 중복 링크 정리
     "/privacy.html": "2026-12-23",
     "/guides/minwon24-night-guide.html": "2026-12-21",
-    "/guides/juhyu-guide.html": "2026-12-21",
+    "/guides/juhyu-guide.html": "2026-12-24",
+    # 2026-12-24 8시간 자율가동 1라운드: BreadcrumbList JSON-LD 보강(계산기 3·허브·가이드 3) + juhyu WebApplication url
+    "/guides/night-strategy.html": "2026-12-24",
+    "/guides/island-survival-guide.html": "2026-12-24",
     # 2026-12-21: /welfare-calculator/ 신설 + /severance-calculator/ 신설 + /welfare/·/net-pay-calculator/·/juhyu-calculator/·/refund-calculator/ 연결 + 허브 카드·푸터
     # 2026-12-21 (자율 가동 2차): 미색인 시군 5곳 본문 보강(#route·#p24·FAQ)
     "/uiwang/": "2026-12-21",
@@ -88,7 +91,7 @@ LASTMOD_BY_PATH = {
     "/severance-calculator/": "2026-12-22",
     "/unemployment-calculator/": "2026-12-22",
     "/year-end-tax-calculator/": "2026-12-22",
-    "/net-pay-calculator/": "2026-12-22",
+    "/net-pay-calculator/": "2026-12-24",
     "/health-insurance-calculator/": "2026-12-23",
     # 2026-12-22: /jeonse-wolse-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
     "/jeonse-wolse-calculator/": "2026-12-23",
@@ -119,7 +122,7 @@ LASTMOD_BY_PATH = {
     "/ja/korea-wh/": "2026-12-22",
     "/survey/": "2026-12-22",
     "/guides/": "2026-12-23",
-    "/juhyu-calculator/": "2026-12-22",
+    "/juhyu-calculator/": "2026-12-24",
 }
 
 CITIES = [
