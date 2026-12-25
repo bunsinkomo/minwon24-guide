@@ -195,6 +195,8 @@
   @media (prefers-color-scheme: dark){.chip .tower{background:linear-gradient(135deg,#6b4415,#8a5a1c);color:#ffd9a8}}
   /* ---------- 상단 컴팩트(접힘) — 960px 미만(모바일·태블릿 세로)에서 채팅 영역을 가리지 않게 ---------- */
   .hdr-detail{grid-column:1 / -1;display:flex;flex-direction:column;gap:6px;min-width:0}
+  /* 펼친 헤더(max-height 스크롤 상자)에서도 참여자·진행현황·1탭 업무 지시판이 압축되지 않게 — 375에서 #qboard가 2px로 찌그러지던 문제(2026-12-26 5차) */
+  .hdr-detail > *{flex-shrink:0}
   .hdr-more{display:none}
   @media (max-width:959px){
     header{padding:6px 10px 7px;gap:6px 8px}
@@ -3078,9 +3080,14 @@
       .replace(/`[^`\n]*`/g, ' ')
       .replace(/「[^」\n]*」/g, ' ')
       .replace(/“[^”\n]*”/g, ' ')
-      .replace(/"[^"\n]*"/g, ' ');
+      .replace(/"[^"\n]*"/g, ' ')
+      // 「AdSense 승인 대기 중」·「크몽 승인 대기 중」처럼 플랫폼 심사 현황은 승인 요청이 아니라 단순 상태라 걷어낸다(2026-12-26 5차)
+      .replace(/(?:AdSense|애드센스|크몽|심사|판매|상품|등록|계정)\s*승인\s*대기\s*중/g, ' ');
   }
-  var ROUTINE_GUARD_RE = /(?:\?|？|승인|허락|결정\s*필요|확인\s*부탁|질문(?!\s*[·/]|답변|\s*\d))/;
+  // 「승인」을 단독으로 잡으면 「승인 전 14」·「승인 후」·「AdSense 승인 대기」 같은 현황에도 걸려 보고가 접히지 않는다.
+  // → 사람의 승인이 실제로 필요한 표현(승인 필요/요청/부탁/대기 중/해 주/받아야)만 가드로 잡는다(2026-12-26 5차).
+  //   운영자·질문(?)·허락·결정 필요·확인 부탁·질문·작업 인계 비접힘 원칙은 그대로다.
+  var ROUTINE_GUARD_RE = /(?:\?|？|허락|결정\s*필요|확인\s*부탁|질문(?!\s*[·/]|답변|\s*\d)|승인\s*(?:이|을|를|은|는)?\s*(?:필요|요청|부탁|대기\s*중|해\s*주|해주|달라|기다|받아야)|승인[^\n]{0,10}(?:부탁|요청|필요|주세요|주십시오)|승인\s*(?:을|를)?\s*확인\s*(?:부탁|요청|필요))/;
   // 작업 인계 핵심 코멘트(「@코웹 인계」·「인계합니다」 등)는 상태 문패가 붙어 있어도 접지 않는다
   var HANDOVER_GUARD_RE = /(?:인계\s*(?:합니다|드립니다|바랍니다|부탁|해\s*주)|@코웹[^\n]{0,14}인계|작업\s*인계|인계\s*코멘트)/;
   function isRoutineReport(text) {
