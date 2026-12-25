@@ -742,7 +742,7 @@ footer a{color:var(--brand-d)}
     <a class="bk-rel-card" href="/2027-changes/">
       <span class="bk-rel-tag">2027 총정리</span>
       <b>2027년 달라지는 내 돈·세금·복지 총정리</b>
-      <span class="bk-rel-sub">38개 변화 카드·상태 배지·내 조건 필터·체크리스트</span>
+      <span class="bk-rel-sub">39개 변화 카드·상태 배지·내 조건 필터·체크리스트</span>
       <span class="bk-rel-go">열어보기 →</span>
     </a>
     <a class="bk-rel-card" href="/card-deduction-calculator/">
@@ -1023,8 +1023,9 @@ footer a{color:var(--brand-d)}
     var annualEdu = Math.floor(annualTax * RATES.edu_pct / 100);
     var annualTotal = annualTax + annualEdu;
 
-    var small = annualTax <= RATES.small_limit;         /* 10만원 이하 — 제128조 제4항 안내 */
-    var sepAvailable = !(annualTax < RATES.small_limit); /* 10만원 미만은 9월 연납 불가(위택스 안내) */
+    var hasTax = annualTax > 0;                         /* 배기량 0(빈 칸)은 세액 없음 — 10만원 이하 안내·9월 제한 제외 */
+    var small = hasTax && annualTax <= RATES.small_limit;         /* 10만원 이하 — 제128조 제4항 안내 */
+    var sepAvailable = !(hasTax && annualTax < RATES.small_limit); /* 10만원 미만은 9월 연납 불가(위택스 안내) */
 
     var when = whenReq;
     var fallback = null;
@@ -1049,7 +1050,7 @@ footer a{color:var(--brand-d)}
         saving: saving,
         effective_rate: eff,
         available: (key === 'sep') ? sepAvailable : true,
-        small_lump: (key === 'jun' && annualTax < RATES.small_limit)
+        small_lump: (key === 'jun' && hasTax && annualTax < RATES.small_limit)
       };
     }
 
