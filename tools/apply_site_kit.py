@@ -528,8 +528,8 @@ def check_main_deals():
     """
     bad = []
     sm = sitemap_html_paths()
-    if len(sm) != 74:
-        bad.append(f"sitemap URL {len(sm)}개 (74 기대)")
+    if len(sm) != 75:
+        bad.append(f"sitemap URL {len(sm)}개 (75 기대)")
     if CLEAN:
         for u, f in sm:
             if not os.path.exists(os.path.join(ROOT, f)):
@@ -835,6 +835,20 @@ def apply_nz_wh_calculator():
     commit(path, html)
 
 
+def apply_2027_changes():
+    """2027년 달라지는 내 돈·세금·복지 총정리 허브(/2027-changes/): 공통 슬림 네비 + 연관 카드.
+    2026-12-25 신설 — 코랩 완제품(인계 커밋 f3aa6ec, 101,913 B). 인계본의 자체 BK-BAR·BK-REL 마커를
+    표준 마커로 바꾼 뒤 표준 카드 4장(급여·4대보험 실수령·세금 환급·건강보험)으로 다시 깐다.
+    """
+    path = "2027-changes/index.html"
+    html = ensure_css(read(path), path)
+    html = re.sub(r"<!-- BK-BAR:START[^\n]*-->", lambda m: BAR_START, html, count=1)
+    html = re.sub(r"<!-- BK-REL:START[^\n]*-->", lambda m: REL_START, html, count=1)
+    html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
+    html = place_rel(html, rel(["calc", "netpay", "refund", "health"], medium="2027_changes"))
+    commit(path, html)
+
+
 def apply_hub():
     """허브: 로고·메뉴만 있던 머리를 공통 슬림 바로 바꾸고, 내용 폭 밖으로 뺀다."""
     path = "index.html"
@@ -1069,7 +1083,7 @@ def apply_games():
 
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
-    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "health-insurance-calculator/index.html", "jeonse-wolse-calculator/index.html", "vat-calculator/index.html", "parental-leave-calculator/index.html", "income-tax-calculator/index.html", "home-loan-calculator/index.html", "property-tax-calculator/index.html", "housing-subscription-calculator/index.html", "inheritance-tax-calculator/index.html", "welfare-basic-calculator/index.html", "pension-isa-calculator/index.html", "nz-wh-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "health-insurance-calculator/index.html", "jeonse-wolse-calculator/index.html", "vat-calculator/index.html", "parental-leave-calculator/index.html", "income-tax-calculator/index.html", "home-loan-calculator/index.html", "property-tax-calculator/index.html", "housing-subscription-calculator/index.html", "inheritance-tax-calculator/index.html", "welfare-basic-calculator/index.html", "pension-isa-calculator/index.html", "nz-wh-calculator/index.html", "2027-changes/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
     "guides/minwon24-night-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
@@ -1252,6 +1266,7 @@ def main():
     apply_welfare_basic_calculator()
     apply_pension_isa_calculator()
     apply_nz_wh_calculator()
+    apply_2027_changes()
     apply_guides()
     apply_docs()
     apply_tools()

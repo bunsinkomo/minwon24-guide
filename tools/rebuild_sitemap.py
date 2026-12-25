@@ -30,10 +30,10 @@ LASTMOD_BY_PATH = {
     # 2026-12-19: 양주시 17단계 신설 + 36개 지역 동기화(허브·소개·문의·방침·야간 가이드·가이드)
     "/yangju/": "2026-12-24",
     "/minwon24/": "2026-12-24",
-    "/about/": "2026-12-24",
+    "/about/": "2026-12-25",
     "/contact/": "2026-12-24",
     # 2026-12-22 13라운드: /contact/ 최종 수정일·정정 안내 문구·중복 링크 정리, /about/ 중복 링크 정리
-    "/privacy.html": "2026-12-24",
+    "/privacy.html": "2026-12-25",
     "/guides/minwon24-night-guide.html": "2026-12-24",
     "/guides/juhyu-guide.html": "2026-12-25",
     # 2026-12-24 8시간 자율가동 1라운드: BreadcrumbList JSON-LD 보강(계산기 3·허브·가이드 3) + juhyu WebApplication url
@@ -115,6 +115,8 @@ LASTMOD_BY_PATH = {
     "/pension-isa-calculator/": "2026-12-24",
     # 2026-12-24: /nz-wh-calculator/ 신설 + 허브·연관 카드·상호 링크 동기화
     "/nz-wh-calculator/": "2026-12-24",
+    # 2026-12-25: /2027-changes/ 신설 + 허브·가이드·소개·방침 동기화
+    "/2027-changes/": "2026-12-25",
     # 2026-12-22 AdSense P1-1·P1-3·P2-1·P2-2·P2-3 패치: 접힘 기준표 open·워홀 급여 안내 접힘 해소·사건파일 세계관 보강
     "/ja/korea-wh/pay/": "2026-12-22",
     "/welfare/": "2026-12-25",
@@ -178,6 +180,7 @@ PAGES = (
        ("/welfare-basic-calculator/", "0.8", "weekly"),
        ("/pension-isa-calculator/", "0.8", "weekly"),
        ("/nz-wh-calculator/", "0.8", "weekly"),
+       ("/2027-changes/", "0.8", "weekly"),
        ("/guides/", "0.8", "weekly"),
        ("/guides/juhyu-guide.html", "0.8", "monthly"),
        ("/guides/minwon24-night-guide.html", "0.8", "monthly"),
