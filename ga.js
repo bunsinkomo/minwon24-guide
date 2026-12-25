@@ -16,13 +16,14 @@ gtag('config', 'G-7GNNSLXB5Q');
        19: utm_campaign=search_articles · utm_content=19_nz_wh)
      youtube       — 유튜브 「모르면 손해 보는 30초」 EP.35~ (2026-12-25 추가, utm_medium=shorts · utm_campaign=money30)
      threads       — @money.zip 스레드 14편 post_04~post_17 (2026-12-25 추가, utm_medium=social · utm_campaign=money_zip)
+     community     — 커뮤니티 6건 qa_02·09·11·16·23·24 (2026-12-25 추가, utm_medium=qa · utm_campaign=season_2027)
    세션당 1회만 보내 '어느 세션이 어느 채널에서 시작됐는지'를 셉니다(새로고침·페이지 이동으로
    부풀지 않게 sessionStorage로 한 번만 잡고, 저장이 막힌 브라우저에서는 그냥 보냅니다).
    이벤트: social_landing · 파라미터: utm_source · utm_campaign · utm_content · page_path
    기존 보고서·탐색 세그먼트(threads_landing)와 이어 보려고 threads_* 값일 때는 같은 내용을
    threads_landing 으로 한 번 더 남깁니다. 두 이벤트 모두 세션당 1회라 숫자는 서로 같습니다. */
 (function () {
-  var LANDING_SOURCES = ['threads_kolab', 'threads_kobi', 'threads_deal', 'shorts', 'ig_bonga', 'yt_bonga', 'tt_bonga', 'tistory', 'naver_blog', 'naver_kin', 'youtube', 'threads'];
+  var LANDING_SOURCES = ['threads_kolab', 'threads_kobi', 'threads_deal', 'shorts', 'ig_bonga', 'yt_bonga', 'tt_bonga', 'tistory', 'naver_blog', 'naver_kin', 'youtube', 'threads', 'community'];
   var q;
   try { q = new URLSearchParams(location.search); } catch (err) { return; }
   var src = q.get('utm_source') || '';

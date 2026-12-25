@@ -570,7 +570,7 @@ footer a{color:var(--brand-d)}
         </a>
         <p class="res-cta-cap">2027 최저임금 반영 급여·주휴수당 자동 계산 시트(엑셀 3장 + 가이드 PDF 13쪽) · 래피드(latpeed.com)에서 결제</p>
         <a class="res-cta res-cta--alt" href="https://kmong.com/gig/940324?utm_source=bykosh&amp;utm_medium=refund_result&amp;utm_content=kmong_940324" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
-          <span class="res-cta-t">3.3%로 떼인 부업 수입이 여러 곳이라면 — N잡 순수익 계산 시트(수수료·3.3%·종소세)</span>
+          <span class="res-cta-t">3.3%로 떼인 부업 수입이 여러 곳이라면 — N잡 순수익 계산 시트(9개 채널 수수료·3.3%·종소세)</span>
           <span class="res-cta-p">얼리버드 12,000원(~12/31) →</span>
         </a>
         <p class="res-cta-cap">크몽 별도 상품 · 정가 15,900원 · 크몽 결제 시 수수료 4.5%(VAT 포함) 별도 → 12,540원 · 월별 거래장 200건 기준 간이 추산</p>
@@ -1077,8 +1077,23 @@ footer a{color:var(--brand-d)}
     if (results) results.setAttribute('data-tab', name);
     track('calc_tab', { calc_mode: name, form: 'refund_calculator' });
   }
+  /* #tax 딥링크 — 3.3% 환급 문맥 링크·SNS 착지에서 02 탭을 바로 연다(2026-12-25).
+     ga.js는 defer라 이 스크립트가 도는 동안에는 gtag가 없다 → DOMContentLoaded(defer 실행 뒤)에 연다. */
+  function applyHashTab() {
+    if (location.hash === '#tax') selectTab('tax');
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyHashTab);
+  } else {
+    applyHashTab();
+  }
+  window.addEventListener('hashchange', applyHashTab);
   tabs.forEach(function (b) {
-    b.addEventListener('click', function () { selectTab(b.getAttribute('data-tab')); });
+    b.addEventListener('click', function () {
+      var name = b.getAttribute('data-tab');
+      selectTab(name);
+      try { history.replaceState(null, '', name === 'tax' ? '#tax' : location.pathname + location.search); } catch (err) {}
+    });
     b.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       var i = tabs.indexOf(b);
