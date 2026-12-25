@@ -161,6 +161,10 @@ for _c in CITIES:
 for _c in CITIES:
     LASTMOD_BY_PATH[f"/{_c}/"] = "2026-12-24"
 
+# 2026-12-25 8시간 자율가동 7라운드: FAQ JSON-LD 답변 문구 정렬(seocheon·cheonan)
+LASTMOD_BY_PATH["/seocheon/"] = "2026-12-25"
+LASTMOD_BY_PATH["/cheonan/"] = "2026-12-25"
+
 # (경로, priority, changefreq) — 정보·도구·가이드 먼저, 게임·실험은 뒤
 PAGES = (
     [("/", "1.0", "daily"),
