@@ -75,6 +75,7 @@ CARDS = {
     "changes2027": ("2027 총정리", "2027년 달라지는 내 돈·세금·복지 총정리", "38개 변화 카드·상태 배지·내 조건 필터·체크리스트", "/2027-changes/"),
     "healthdep": ("피부양자 자격·탈락", "2027 건강보험 피부양자 자격·탈락 계산기", "합산소득 2,000만·사업소득 500만·재산 5.4억/9억 판정과 탈락 시 지역가입자 보험료", "/health-dependent-calculator/"),
     "cardded": ("카드 소득공제", "2027 연말정산 신용카드·현금영수증 소득공제 계산기", "총급여 25% 문턱·신용 15%·체크·현금 30%·전통시장·대중교통 40%·한도 300만/250만·절세액", "/card-deduction-calculator/"),
+    "cartax": ("자동차세·연납", "2027 자동차세 연납·차령경감 계산기", "배기량 cc당 세액·차령 경감 50%·전기차 정액 13만·1월 연납 4.58% 비교", "/car-tax-calculator/"),
     "roi": ("생활도구", "라이프 ROI 계산기", "실질 시급·자취 정산·시간과 돈 비교", "/life-roi/"),
     "refund": ("세금 환급", "월세·3.3% 환급 계산기", "월세 세액공제 17%와 5월 종소세 환급", "/refund-calculator/"),
     "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
@@ -531,8 +532,8 @@ def check_main_deals():
     """
     bad = []
     sm = sitemap_html_paths()
-    if len(sm) != 78:
-        bad.append(f"sitemap URL {len(sm)}개 (78 기대)")
+    if len(sm) != 79:
+        bad.append(f"sitemap URL {len(sm)}개 (79 기대)")
     if CLEAN:
         for u, f in sm:
             if not os.path.exists(os.path.join(ROOT, f)):
@@ -765,7 +766,7 @@ def apply_property_tax_calculator():
     html = re.sub(r"<!-- BK-BAR:START[^\n]*-->", lambda m: BAR_START, html, count=1)
     html = re.sub(r"<!-- BK-REL:START[^\n]*-->", lambda m: REL_START, html, count=1)
     html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["inheritance", "housing", "homeloan", "jeonse", "incometax", "yeartax"], medium="property_tax_calc"))
+    html = place_rel(html, rel(["inheritance", "housing", "homeloan", "jeonse", "incometax", "yeartax", "cartax"], medium="property_tax_calc"))
     commit(path, html)
 
 
@@ -892,6 +893,20 @@ def apply_card_deduction_calculator():
     html = re.sub(r"<!-- BK-REL:START[^\n]*-->", lambda m: REL_START, html, count=1)
     html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
     html = place_rel(html, rel(["yeartax", "refund", "incometax", "netpay", "pensionisa", "changes2027"], medium="card_deduction_calc"))
+    commit(path, html)
+
+
+def apply_car_tax_calculator():
+    """2027 자동차세 연납·차령경감 & 전기차·승용차 세액 계산기(/car-tax-calculator/): 공통 슬림 네비 + 연관 카드.
+    2026-12-25 신설 — 코랩 완제품(인계 커밋 9e545e1, 111,518 B). 인계본의 자체 BK-BAR·BK-REL 마커를
+    표준 마커로 바꾼 뒤 표준 카드 6장(부동산 세금·2027 총정리·카드 소득공제·연말정산·종합소득세·전세 vs 월세)으로 다시 깐다.
+    """
+    path = "car-tax-calculator/index.html"
+    html = ensure_css(read(path), path)
+    html = re.sub(r"<!-- BK-BAR:START[^\n]*-->", lambda m: BAR_START, html, count=1)
+    html = re.sub(r"<!-- BK-REL:START[^\n]*-->", lambda m: REL_START, html, count=1)
+    html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
+    html = place_rel(html, rel(["propertytax", "changes2027", "cardded", "yeartax", "incometax", "jeonse"], medium="car_tax_calc"))
     commit(path, html)
 
 
@@ -1129,7 +1144,7 @@ def apply_games():
 
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
-    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "health-insurance-calculator/index.html", "jeonse-wolse-calculator/index.html", "vat-calculator/index.html", "parental-leave-calculator/index.html", "income-tax-calculator/index.html", "home-loan-calculator/index.html", "property-tax-calculator/index.html", "housing-subscription-calculator/index.html", "inheritance-tax-calculator/index.html", "welfare-basic-calculator/index.html", "pension-isa-calculator/index.html", "nz-wh-calculator/index.html", "2027-changes/index.html", "youth-benefit-calculator/index.html", "health-dependent-calculator/index.html", "card-deduction-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "health-insurance-calculator/index.html", "jeonse-wolse-calculator/index.html", "vat-calculator/index.html", "parental-leave-calculator/index.html", "income-tax-calculator/index.html", "home-loan-calculator/index.html", "property-tax-calculator/index.html", "housing-subscription-calculator/index.html", "inheritance-tax-calculator/index.html", "welfare-basic-calculator/index.html", "pension-isa-calculator/index.html", "nz-wh-calculator/index.html", "2027-changes/index.html", "youth-benefit-calculator/index.html", "health-dependent-calculator/index.html", "card-deduction-calculator/index.html", "car-tax-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
     "guides/minwon24-night-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
@@ -1316,6 +1331,7 @@ def main():
     apply_youth_benefit_calculator()
     apply_health_dependent_calculator()
     apply_card_deduction_calculator()
+    apply_car_tax_calculator()
     apply_guides()
     apply_docs()
     apply_tools()

@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 자동차세 연납·차령경감 계산기 | 배기량·전기차 세액·1월 연납 공제 | bykosh</title>
+<meta name="description" content="배기량과 차령 기산일(최초등록일)만 넣으면 2027년 자동차세를 지방세법 제127조 표준세율 그대로 계산합니다. 1,000cc 이하 80원·1,600cc 이하 140원·1,600cc 초과 200원, 차령 3년차부터 매년 5%·최대 50% 경감, 지방교육세 30%, 전기·수소차 연 10만 원(교육세 포함 13만 원)을 반영하고 2027년 1월 16일~2월 1일 1월 연납(이자율 5% → 실효 약 4.58%)과 3월·6월·9월 연납·정기분을 비교합니다.">
+<meta name="keywords" content="자동차세 계산기, 2027 자동차세, 자동차세 연납, 2027 자동차세 연납, 자동차세 연납 공제율, 1월 연납, 자동차세 연납 4.58%, 자동차세 차령 경감, 차령 경감 50%, 자동차세 cc당 세액, 배기량별 자동차세, 전기차 자동차세, 전기차 자동차세 13만원, 수소차 자동차세, 경차 자동차세, 10만원 이하 자동차세, 지방교육세 30%, 2027년 1월 16일 연납, 위택스 자동차세 연납, 이택스 자동차세 연납, 자동차세 환급">
+<meta name="author" content="bykosh">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bykosh.com/car-tax-calculator/">
+<meta name="theme-color" content="#4338CA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="2027 자동차세 연납·차령경감 계산기 | 배기량·전기차 세액·1월 연납 공제">
+<meta property="og:description" content="배기량·차령 기산일만 넣으면 2027년 자동차세와 차령 경감(최대 50%), 전기차 정액 13만 원, 1월 연납 공제(약 4.58%)와 3·6·9월 연납·정기분 비교까지 한 화면에서 계산합니다.">
+<meta property="og:url" content="https://bykosh.com/car-tax-calculator/">
+<meta property="og:image" content="https://bykosh.com/assets/og-bykosh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 자동차세 연납·차령경감 계산기 — bykosh.com">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 자동차세 연납·차령경감 계산기">
+<meta name="twitter:description" content="배기량·차령 경감·전기차 정액·1월 연납 4.58%·3·6·9월 연납 비교 — 지방세법 제127조·제128조 그대로.">
+<meta name="twitter:image" content="https://bykosh.com/assets/og-bykosh.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234338CA'/%3E%3Ctext x='50' y='72' font-size='54' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#4338CA; --brand-d:#3730A3; --brand-deep:#312E81; --brand-soft:#EEF0FF;
+  --bg:#F2F4F6; --card:#FFFFFF;
+  --ink:#191F28; --ink2:#333D4B; --gray:#5C6673; --gray2:#59636F; --line:#E5E8EB;
+  --green:#007A4B; --green-soft:#E5F8F0;
+  --red:#C62F3C; --amber:#B45309; --amber-soft:#FFF6E5;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(23,23,23,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:16px; line-height:1.6; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
+.skip:focus{left:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gray);padding:6px 2px 0;flex-wrap:wrap}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);text-decoration:none;font-weight:700}
+.crumb a:hover{color:var(--brand-d)}
+
+/* hero */
+.hero{padding:18px 2px 6px}
+.hero .eyebrow{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.01em;margin:0 0 8px}
+.hero h1{margin:0 0 12px;font-size:clamp(25px,7.4vw,32px);line-height:1.3;letter-spacing:-.045em;font-weight:800}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.68}
+.hero p b{color:var(--ink);font-weight:800}
+.hero .hero-note{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--amber-soft);
+  font-size:12.4px;line-height:1.6;color:#6B3F06;letter-spacing:-.01em}
+.hero .hero-note b{color:#5A3304}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border-radius:999px;padding:7px 11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+
+/* calculator */
+.calcwrap{margin-top:18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:12px}
+.card-t{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:15.5px;font-weight:800;letter-spacing:-.03em;flex-wrap:wrap}
+.card-t .dot{width:5px;height:15px;border-radius:3px;background:var(--brand);flex:none}
+.card-t .opt-b{font-size:11px;font-weight:800;color:var(--gray2);background:#F2F4F6;border-radius:999px;padding:2px 8px;letter-spacing:0}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:6px;flex-wrap:wrap}
+.label .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+.hint{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.55}
+.inputbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 12px;transition:border-color .15s,background .15s}
+.inputbox:focus-within{border-color:var(--brand);background:#fff}
+.inputbox input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:17px;font-weight:700;color:var(--ink);padding:13px 0;text-align:right;letter-spacing:-.02em}
+.inputbox input::placeholder{color:#9AA4B2;font-weight:600;font-size:14px}
+.inputbox input::-webkit-outer-spin-button,.inputbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inputbox .unit{font-size:13.5px;font-weight:700;color:var(--gray);margin-left:6px;flex:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row>div{min-width:0}
+.selectbox{width:100%;min-height:50px;border:1.5px solid transparent;border-radius:14px;background:#F2F4F6;color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;padding:10px 30px 10px 12px;letter-spacing:-.02em;cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235C6673' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px}
+.selectbox:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-color:var(--brand);background-color:#fff}
+.seg{display:flex;background:#F2F4F6;border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;min-height:44px;padding:8px 4px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap;letter-spacing:-.02em}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.seg--wrap{flex-wrap:wrap}
+.seg--wrap button{flex:1 1 auto;min-width:88px;min-height:46px;padding:8px 8px}
+.chips-fill{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{border:0;background:var(--brand-soft);color:var(--brand-d);font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;transition:.15s}
+.chip:hover{background:#E0E3FF}
+.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.btnrow{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.btn-calc{width:100%;margin-top:0;border:0;border-radius:16px;background:var(--brand);color:#fff;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;padding:16px;cursor:pointer;transition:.15s;box-shadow:0 6px 16px rgba(67,56,202,.26);min-height:52px}
+.btnrow .btn-calc{flex:1;min-width:0;width:auto}
+.btn-calc:hover{background:var(--brand-d)}
+.btn-calc:active{transform:translateY(1px)}
+.btn-reset{flex:none;border:1.5px solid #D5DAE3;border-radius:16px;background:#fff;color:var(--ink2);font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;padding:0 16px;min-height:52px;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn-reset:hover{border-color:var(--brand);color:var(--brand-d)}
+.btn-reset:active{transform:translateY(1px)}
+.btn-calc:focus-visible,.btn-reset:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
+.personas{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.personas .persona-t{flex:0 0 100%;margin:0 0 2px;font-size:12px;font-weight:800;color:var(--gray);letter-spacing:.01em}
+.pchip{min-height:44px;border:1.5px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;cursor:pointer;letter-spacing:-.02em;transition:.15s}
+.pchip:hover{border-color:#C6CCD4}
+.pchip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.chk{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;line-height:1.5}
+.chk input{flex:none;width:20px;height:20px;accent-color:var(--brand);margin:0}
+.chkwrap{display:flex;flex-direction:column;gap:2px}
+
+/* receipt */
+.receipt{background:linear-gradient(160deg,#4F46E5 0%,#4338CA 58%,#3730A3 100%);color:#fff;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(49,46,129,.24);scroll-margin-top:70px}
+.receipt .rbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.receipt .rb{font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.14);color:#fff}
+.receipt .rt{font-size:13px;font-weight:700;color:#D9D6FF;letter-spacing:-.01em;margin:0}
+.receipt .big{font-size:clamp(30px,9vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.12;margin:4px 0 4px;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.receipt .big .won-unit{font-size:19px;font-weight:700;color:#E4E1FF}
+.receipt .big.dim{opacity:.5}
+.receipt .rsub{font-size:12.5px;color:#DCD9FF;font-weight:600;line-height:1.55;margin:0}
+.receipt .rsub b{color:#fff;font-weight:800}
+.receipt .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.22)}
+.receipt .rgrid div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.receipt .rgrid .k{font-size:11px;color:#D3CFFF;font-weight:700}
+.receipt .rgrid .v{font-size:14.5px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.receipt .rgrid .v.good{color:#C7F0D8}
+.warnbox{margin:12px 0 0;background:var(--amber-soft);border:1px solid #F3D9A6;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.65;color:#7A4B06}
+.warnbox b{color:#6B3F00;font-weight:800}
+.warnbox:empty{display:none}
+
+/* items */
+.items{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;background:#FCFCFD}
+.item.verdict-yes{border-color:#B7DFC9;background:#F7FCFA}
+.item.verdict-cond{border-color:#F0D49B;background:#FFFCF5}
+.item.verdict-no{background:#F8F9FB}
+.item-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.item-head h3{font-size:15px;font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.4}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap;line-height:1.35}
+.b-conf{background:#E5F8F0;color:#005E3A}
+.b-plan{background:#E8F1FD;color:#1D4E9E}
+.b-unk{background:#ECEFF3;color:#3F4854}
+.item-verdict{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.vd{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.vd.yes{background:#E5F8F0;color:#005E3A}
+.vd.cond{background:#FFF6E5;color:#7A3E00}
+.vd.no{background:#ECEFF3;color:#3F4854}
+.amt{font-size:16.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.amt small{font-size:12px;font-weight:700;color:var(--gray);margin-left:5px}
+.item p{margin:0 0 6px;font-size:12.8px;line-height:1.65;color:var(--ink2)}
+.item .item-sub{font-size:12px;color:var(--gray)}
+.item .item-next{font-size:12.2px;color:var(--gray);margin-bottom:0}
+.item .item-next a{color:var(--brand-d);font-weight:700}
+
+/* sections */
+.sec{margin:30px 0 0}
+.sec-h{display:flex;align-items:center;gap:8px;font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.sec-h .dot{width:5px;height:17px;border-radius:3px;background:var(--brand);flex:none}
+.sec-sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.sec .acc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.sec .acc>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:14px 18px;cursor:pointer;list-style:none}
+.sec .acc>summary::-webkit-details-marker{display:none}
+.sec .acc>summary:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.sec .acc>summary h2{margin:0;font-size:clamp(15.5px,4.2vw,17px);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.sec .acc>summary .chev{margin-left:auto;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-d);font-size:14px;font-weight:800;line-height:1}
+.sec .acc>summary .chev::before{content:"+"}
+.sec .acc[open]>summary .chev::before{content:"\2212"}
+.sec .acc[open]>summary{border-bottom:1px solid var(--line)}
+.sec .acc .acc-body{padding:14px 18px 18px}
+.sec .acc .acc-body>:last-child{margin-bottom:0}
+.sub{font-size:13.5px;color:var(--ink2);line-height:1.68;margin:0 0 12px}
+.sub b{color:var(--ink);font-weight:800}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.list li{position:relative;padding:12px 14px 12px 40px;background:#F7F8FA;border-radius:14px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.list li::before{content:attr(data-n);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.list li b{color:var(--ink);font-weight:800}
+.tblwrap{margin:0 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+.acc .tblwrap{box-shadow:none;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+caption{caption-side:top;padding:12px 14px 2px;text-align:left;font-size:12px;color:var(--gray);font-weight:700}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#F7F8FA;font-size:11.5px;font-weight:800;color:var(--gray2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr.hi td{background:#F5F4FF;font-weight:800}
+.note{font-size:12.5px;color:var(--gray);background:#F7F8FA;border-radius:12px;padding:12px 14px;margin:0 0 10px;line-height:1.65}
+.note b{color:var(--ink2)}
+.note a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.src{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;font-size:12.5px}
+.src li{padding-left:14px;position:relative;line-height:1.6;color:var(--ink2)}
+.src li::before{content:"·";position:absolute;left:2px;color:var(--brand)}
+.src a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.applygrid{display:grid;gap:8px}
+.applyrow{background:#F7F8FA;border-radius:14px;padding:12px 14px}
+.applyrow b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:2px}
+.applyrow span{display:block;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.applyrow a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.applyrow em{font-style:normal;font-weight:800;color:var(--brand-d)}
+
+/* faq */
+.faq{display:grid;gap:8px}
+.faq details{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:0 14px}
+.faq summary{min-height:48px;display:flex;align-items:center;font-size:13.5px;font-weight:800;cursor:pointer;letter-spacing:-.02em;color:var(--ink);padding:8px 0;list-style:none;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-weight:700;color:var(--brand);font-size:18px;padding-left:8px}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.faq details p{margin:0 0 12px;font-size:13px;line-height:1.72;color:var(--ink2)}
+
+/* footer */
+footer{margin-top:34px;padding:20px 2px 0;border-top:1px solid var(--line);font-size:12px;color:var(--gray);line-height:1.75}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+footer .fl a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none;font-weight:700;font-size:12.5px}
+footer .fl a:hover{color:var(--brand-d)}
+footer p{margin:0 0 8px}
+footer a{color:var(--brand-d)}
+
+/* 4열 이상 표는 좁은 화면에서 카드형으로 편다 */
+@media (max-width:600px){
+  .tbl-cards table,.tbl-cards tbody,.tbl-cards tr,.tbl-cards td{display:block;width:100%}
+  .tbl-cards thead{display:none}
+  .tbl-cards caption{display:block;width:100%;padding:12px 14px 4px}
+  .tbl-cards tbody tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+  .tbl-cards tbody tr:last-child{margin-bottom:0}
+  .tbl-cards td,.tbl-cards td.num{border:0;padding:4px 0;text-align:left;white-space:normal;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+  .tbl-cards td:first-child{display:block;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);padding:0 0 7px;margin-bottom:5px;font-size:14px}
+  .tbl-cards td::before{content:attr(data-label);color:var(--gray);font-weight:700;font-size:11.5px;flex:none}
+  .tbl-cards td:first-child::before{content:none}
+  .hero{padding:10px 2px 4px}
+  .hero .eyebrow{margin-bottom:5px;font-size:11.5px}
+  .hero h1{font-size:clamp(21px,6vw,25px);line-height:1.28;margin:0 0 8px}
+  .hero p{font-size:12.8px;line-height:1.58}
+  .hero .chips{margin-top:9px;gap:5px}
+  .hero .chips span{font-size:11px;padding:5px 9px}
+  .calcwrap{margin-top:12px}
+  .sec{margin-top:20px}
+  .sec .acc>summary{min-height:50px;padding:12px 15px}
+  .sec .acc .acc-body{padding:12px 15px 15px}
+  .card{padding:18px 15px}
+  .receipt{padding:20px 16px 16px}
+  .tblwrap table{font-size:12.5px}
+  .tblwrap th,.tblwrap td{padding:9px 10px}
+  .tblwrap th.num,.tblwrap td.num{white-space:normal}
+}
+@media (max-width:400px){
+  .row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+/* ── 25호 2027 자동차세 연납·차령경감 계산기 전용 추가 스타일 ── */
+.receipt .big{font-size:clamp(26px,7.4vw,38px);flex-wrap:wrap}
+.receipt .big .won-unit{font-size:17px}
+
+.subh{display:flex;align-items:center;gap:7px;margin:22px 0 10px;font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.subh::before{content:"";width:4px;height:13px;border-radius:2px;background:var(--brand);flex:none}
+.subh:first-of-type{margin-top:4px}
+
+/* 비교 박스 */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.cmpbox{border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.cmpbox .k{font-size:11px;font-weight:800;letter-spacing:-.01em}
+.cmpbox .v{font-size:14px;font-weight:800;letter-spacing:-.03em;line-height:1.4;overflow-wrap:anywhere}
+.cmpbox.ok{background:var(--green-soft);color:#005E3A}
+.cmpbox.bad{background:#FDECEE;color:#8E1B29}
+.cmpbox.na{background:#F2F4F6;color:#3F4854}
+.cmpbox.hi{background:var(--brand-soft);color:var(--brand-d)}
+
+/* 상태 배지 줄 */
+.rateline{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.rateline .badge{white-space:normal;line-height:1.45;border-radius:12px;padding:5px 10px;max-width:100%}
+
+/* 결과 표 강조 행 */
+.tblwrap td.subrow{padding-left:24px;color:var(--ink2)}
+.tblwrap tr.sep td{border-top:2px solid #D9DEE8}
+.tblwrap td .mini{display:block;font-size:11.5px;color:var(--gray);font-weight:600;line-height:1.45}
+.tblwrap td .mini.ok{color:var(--green);font-weight:800}
+.tblwrap td .mini.off{color:var(--red);font-weight:800}
+.tblwrap td .best{display:inline-block;margin-left:5px;font-size:10.5px;font-weight:800;color:#fff;background:var(--brand);border-radius:999px;padding:1px 7px;vertical-align:1px;white-space:nowrap}
+
+/* 액션 플랜 */
+.plan li{background:#F5F4FF}
+.plan li::before{background:var(--brand);color:#fff}
+.plan li b{color:var(--brand-deep)}
+
+/* 계산식 블록 */
+.formula{background:#F7F8FA;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:12.8px;line-height:1.75;color:var(--ink2);overflow-wrap:anywhere}
+.formula b{color:var(--ink)}
+.formula code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#EEF0F5;border-radius:6px;padding:1px 5px}
+.formula .eq{padding:2px 0;border-bottom:1px dashed #E1E5EC}
+.formula .eq:last-child{border-bottom:0}
+
+/* 참고 배지 줄 */
+.tagrow{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+
+/* 시기 세그먼트 — 5개 */
+#whenSeg button{flex:1 1 auto;min-width:64px;min-height:46px;padding:8px 6px}
+
+@media (max-width:400px){
+  .seg button{white-space:normal;word-break:keep-all;line-height:1.35}
+  .cmp{grid-template-columns:1fr}
+}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script defer src="/ga.js"></script>
+<link rel="stylesheet" href="../assets/site-kit.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools" aria-current="page">생활도구</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/guides/">가이드</a>
+      <a href="/#games">게임</a>
+      <a href="/about/">소개</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
+
+<main class="wrap" id="main">
+  <nav class="crumb" aria-label="위치">
+    <a href="/">bykosh</a><span aria-hidden="true">›</span><a href="/#tools">생활도구</a><span aria-hidden="true">›</span><span>자동차세 연납·차령경감 계산기</span>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">2026-12-25 기준 · 2027년 자동차세 · 지방세법 제127조·제128조 · 무료 계산</p>
+    <h1>2027 자동차세, 연납하면 얼마 아끼나?<br>배기량·차령·전기차 세액 한 번에</h1>
+    <p>배기량과 차령 기산일(최초등록일)만 넣으면 2027년 자동차세를 <b>지방세법 제127조 표준세율</b> 그대로 계산합니다. <b>1,000cc 이하 80원 · 1,600cc 이하 140원 · 1,600cc 초과 200원</b>, <b>차령 경감(3년차부터 매년 5%, 최대 50%)</b>, <b>지방교육세 30%</b>, 전기·수소차 정액 <b>연 10만 원</b>까지 반영하고, <b>2027년 1월 16일~2월 1일 1월 연납</b>(이자율 5% → 실효 약 4.58%)을 포함한 1·3·6·9월 연납 공제액과 정기분을 한 표에서 비교합니다.</p>
+    <p class="hero-note"><b>기준 안내.</b> 2026-12-25 확인 기준입니다. 지방세법(법률 제21308호, 2026-01-01 시행)과 지방세법 시행령(대통령령 제36878호, 2026-12-03 시행)을 적용했습니다. 2027년 1월 31일이 일요일이라 지방세기본법 제24조에 따라 1월 연납 기한은 <b>2월 1일(월)</b>까지입니다. 연납 공제 이자율 5%(시행령 제125조 제6항)는 2027년에도 그대로이고, 2026-12-25 기준 이를 바꾸는 개정안은 확인되지 않았습니다. 지방자치단체 조례 세율·감면·연중 일할계산은 반영하지 않았으므로 실제 고지액은 위택스·이택스 고지서로 확인하세요.</p>
+    <div class="chips">
+      <span>2027년 1월 연납 1/16~2/1</span>
+      <span>공제 이자율 5% → 실효 4.58%</span>
+      <span>차령 3년차부터 5% · 최대 50%</span>
+      <span>전기·수소차 연 13만 원</span>
+      <span>지방교육세 30%</span>
+      <span>1·3·6·9월 연납 비교</span>
+    </div>
+  </section>
+
+  <section class="calcwrap" id="calculator" aria-label="2027 자동차세 연납·차령경감 &amp; 전기차·승용차 세액 계산기">
+    <div class="personas" role="group" aria-label="예시 조건으로 채워 보기">
+      <p class="persona-t">예시 조건으로 채워 보기</p>
+      <button type="button" class="pchip" data-persona="avante">아반떼 1,598cc 신차</button>
+      <button type="button" class="pchip" data-persona="grandeur">그랜저 2,497cc 5년차</button>
+      <button type="button" class="pchip" data-persona="light">경차 998cc</button>
+      <button type="button" class="pchip" data-persona="ev">아이오닉·테슬라 전기차</button>
+    </div>
+
+    <div class="card" id="inputCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>내 차 조건 입력</h2>
+
+      <div class="field">
+        <span class="label" id="kindLabel">차종 <span class="opt">비영업용 승용자동차</span></span>
+        <div class="seg seg--wrap" role="group" aria-labelledby="kindLabel">
+          <button type="button" data-kind="ice" aria-pressed="true">내연기관 승용 (배기량)</button>
+          <button type="button" data-kind="ev" aria-pressed="false">전기·수소 등 그 밖의 승용</button>
+        </div>
+        <p class="hint">전기·태양열·알코올을 이용하는 승용자동차(수소전기차 포함)는 배기량과 관계없이 <b>연 100,000원 정액</b>이고 차령 경감은 없습니다(지방세법 제127조 제1항 제3호, 시행령 제123조 제2호).</p>
+      </div>
+
+      <div class="field" id="ccField">
+        <label class="label" for="cc">배기량 <span class="opt">자동차등록증 cc</span></label>
+        <div class="inputbox"><input id="cc" type="text" inputmode="numeric" value="1,598" maxlength="6" autocomplete="off"><span class="unit">cc</span></div>
+        <div class="chips-fill">
+          <button type="button" class="chip" data-cc="998">998cc (경차)</button>
+          <button type="button" class="chip" data-cc="1598">1,598cc</button>
+          <button type="button" class="chip" data-cc="1998">1,998cc</button>
+          <button type="button" class="chip" data-cc="2497">2,497cc</button>
+          <button type="button" class="chip" data-cc="2999">2,999cc</button>
+        </div>
+        <p class="hint">비영업용 승용 <b>1,000cc 이하 1cc당 80원 · 1,600cc 이하 140원 · 1,600cc 초과 200원</b>(지방세법 제127조 제1항 제1호). 예: 1,598cc → 223,720원, 2,497cc → 499,400원.</p>
+      </div>
+
+      <div id="ageFields">
+        <div class="field">
+          <label class="label" for="regYear">차령 기산 연도 <span class="opt">보통 최초등록 연도</span></label>
+          <select id="regYear" class="selectbox">
+            <option value="2027" selected>2027년 (차령 1년)</option>
+            <option value="2026">2026년 (차령 2년)</option>
+            <option value="2025">2025년 (차령 3년)</option>
+            <option value="2024">2024년 (차령 4년)</option>
+            <option value="2023">2023년 (차령 5년)</option>
+            <option value="2022">2022년 (차령 6년)</option>
+            <option value="2021">2021년 (차령 7년)</option>
+            <option value="2020">2020년 (차령 8년)</option>
+            <option value="2019">2019년 (차령 9년)</option>
+            <option value="2018">2018년 (차령 10년)</option>
+            <option value="2017">2017년 (차령 11년)</option>
+            <option value="2016">2016년 (차령 12년 · 50%)</option>
+            <option value="2015">2015년 이하 (차령 12년 이상 · 50%)</option>
+          </select>
+          <p class="hint">차령기산일은 제작연도에 등록한 차는 <b>최초의 신규등록일</b>, 제작연도에 등록하지 않은 차(수입·재고차)는 <b>제작연도 12월 31일</b>입니다(자동차관리법 시행령 제3조).</p>
+        </div>
+
+        <div class="field">
+          <span class="label" id="halfLabel">기산 시기 <span class="opt">등록(기산일) 월</span></span>
+          <div class="seg" role="group" aria-labelledby="halfLabel">
+            <button type="button" data-half="h1" aria-pressed="true">상반기 (1~6월)</button>
+            <button type="button" data-half="h2" aria-pressed="false">하반기 (7~12월)</button>
+          </div>
+          <p class="hint">기산일이 1~6월이면 2027년 차령 = 2027 − 기산 연도 + 1. <b>7~12월이면 제1기분 차령이 1년 적고, 제2기분은 +1년</b>입니다(지방세법 시행령 제122조 제2항). 예: 2024년 8월 등록 → 2027년 제1기분 3년(5%)·제2기분 4년(10%).</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="whenLabel">납부 시기 <span class="opt">연납하면 공제</span></span>
+        <div class="seg seg--wrap" id="whenSeg" role="group" aria-labelledby="whenLabel">
+          <button type="button" data-when="jan" aria-pressed="true">1월 연납</button>
+          <button type="button" data-when="mar" aria-pressed="false">3월 연납</button>
+          <button type="button" data-when="jun" aria-pressed="false">6월 연납</button>
+          <button type="button" data-when="sep" aria-pressed="false">9월 연납</button>
+          <button type="button" data-when="regular" aria-pressed="false">정기분 (6·12월)</button>
+        </div>
+        <p class="hint">2027년 1월 연납 <b>1월 16일(토)~1월 31일(일)</b> — 31일이 일요일이라 2월 1일(월)까지. 3월 16~31일, 6월 16~30일, 9월 16~30일. 정기분은 6월 16~30일(제1기분)과 12월 16~31일(제2기분)에 나눠 냅니다.</p>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn-calc" type="button" id="calcBtn">자동차세 계산</button>
+        <button class="btn-reset" type="button" id="resetBtn">초기화</button>
+      </div>
+      <p class="calc-note">입력값은 이 화면 안에서만 계산하고 저장하지 않습니다.</p>
+    </div>
+
+    <div class="receipt" id="result" aria-live="polite">
+      <div class="rbadges">
+        <span class="rb" id="rbKind">배기량 1,598cc 승용</span>
+        <span class="rb" id="rbAge">2027년 차령 1년 · 경감 0%</span>
+        <span class="rb" id="rbWhen">1월 연납</span>
+        <span class="rb" id="rbRate">공제 이자율 5%</span>
+      </div>
+      <p class="rt">2027년 자동차세 연세액 (지방교육세 포함)</p>
+      <p class="big" id="totalAnnual">0원</p>
+      <p class="rsub" id="annualSub">—</p>
+      <div class="rgrid">
+        <div><span class="k">① 선택한 납부 방식</span><span class="v" id="vWhen">—</span></div>
+        <div><span class="k">② 연납 공제액 (자동차세)</span><span class="v good" id="vDiscount">—</span></div>
+        <div><span class="k">③ 납부액 (자동차세+교육세)</span><span class="v" id="vPay">—</span></div>
+        <div><span class="k">④ 정기분 대비 절감</span><span class="v" id="vSaving">—</span></div>
+      </div>
+      <div class="warnbox" id="resultWarn"></div>
+    </div>
+    <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+
+    <div class="card" id="compareCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>① 연납 시기별 비교 — 언제 낼 때 가장 많이 아끼나 <span class="opt-b">2027년 기준</span></h2>
+      <p class="sub">이 차의 2027년 연세액은 <b id="cmAnnual">—</b>(자동차세 <span id="cmTax">—</span> + 지방교육세 <span id="cmEdu">—</span>)입니다. 공제 이자율은 지방세법 시행령 제125조 제6항의 <b>연 5%</b>이고, 1월 31일이 일요일이라 지방세기본법 제24조에 따라 <b>1월 기한이 2월 1일(월)</b>로 이어집니다.</p>
+      <div class="tblwrap tbl-cards" tabindex="0">
+        <table>
+          <caption>2027년 자동차세 연납 시기별 공제·납부액 (지방교육세 포함, 원)</caption>
+          <thead><tr><th scope="col">시기</th><th scope="col">신청·납부 기간 (2027)</th><th scope="col">공제 계산식</th><th scope="col" class="num">공제액</th><th scope="col" class="num">납부액</th><th scope="col" class="num">절감률</th></tr></thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+      <p class="note" id="compareNote"></p>
+    </div>
+
+    <div class="card" id="detailCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>② 2027년 자동차세 계산 내역 — 배기량·차령 경감·지방교육세</h2>
+      <div class="rateline" id="detailBadges"></div>
+      <div class="tblwrap tbl-cards" tabindex="0">
+        <table>
+          <caption>지방세법 제127조 표준세율 기준 (원)</caption>
+          <thead><tr><th scope="col">구분</th><th scope="col" class="num">제1기분 (1~6월)</th><th scope="col" class="num">제2기분 (7~12월)</th><th scope="col" class="num">연간</th></tr></thead>
+          <tbody id="detailBody"></tbody>
+        </table>
+      </div>
+      <div class="formula" id="detailFormula"></div>
+      <p class="note" id="detailNote"></p>
+    </div>
+
+    <div class="card" id="applyCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>③ 2027년 1월 연납 신청 방법 — 위택스·이택스·STAX</h2>
+      <div class="applygrid">
+        <div class="applyrow"><b>서울 외 전국 — 위택스</b><span>로그인 → <em>신청</em> → <em>연세액 납부</em> → <em>자동차세</em> → <em>연세액납부 신청</em> → 차량 선택 → 공제가 반영된 금액 확인 → 납부. PC <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">wetax.go.kr</a> · 스마트위택스 앱.</span></div>
+        <div class="applyrow"><b>서울 등록 차량 — 서울시 이택스·STAX</b><span>서울시 이택스(etax.seoul.go.kr) 또는 STAX 앱 → <em>신고납부 → 자동차세 연납</em>. 1월 연납 기간에는 위택스에서 서울 차량 신청이 제한됩니다.</span></div>
+        <div class="applyrow"><b>전화·방문 접수</b><span>관할 시·군·구청 세무과. 지자체에 따라 전화·방문 접수를 1월 초부터 먼저 받습니다(예: 영동군 1월 4일~2월 1일).</span></div>
+        <div class="applyrow"><b>2027년 1월 기간</b><span><em>1월 16일(토) ~ 1월 31일(일)</em> → 31일이 일요일이라 <em>2월 1일(월)</em>까지 납부 가능(지방세기본법 제24조). 3월은 3월 16~31일, 6월은 6월 16~30일, 9월은 9월 16~30일.</span></div>
+        <div class="applyrow"><b>자동이체(자동납부) 불가</b><span>연납은 자동이체가 적용되지 않아 직접 신고·납부해야 합니다. 신고만 하고 납부하지 않으면 연납 효력이 없습니다. 전년도에 연납한 차는 1월에 공제 반영 납부서가 발송되며, 추가 신청 없이 납부하면 됩니다.</span></div>
+        <div class="applyrow"><b>연세액 10만 원 이하·경차·전기차</b><span>지자체가 6월 제1기분 부과 시 전액을 부과할 수 있고(지방세법 제128조 제4항), 이때 제2기분 세액의 5%를 공제합니다. 위택스 안내상 <em>10만 원 미만</em> 차량은 1월·3월에만 연납 신청이 가능합니다.</span></div>
+      </div>
+      <p class="note">2026년에는 위택스 시스템 작업으로 1월 기한이 2월 4일까지 연장된 사례가 있습니다. 2027년 일정은 1월 초 위택스·지자체 공지와 신고 화면에 표시되는 납부기한을 최종 기준으로 확인하세요.</p>
+    </div>
+
+    <div class="card" id="refundCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>④ 팔거나 폐차하면? — 환급·승계·일할계산</h2>
+      <ol class="list">
+        <li data-n="1"><b>연납 후 매도(이전등록)·폐차(말소등록)</b> — 소유기간에 대해 일할계산한 뒤 남은 기간의 자동차세를 돌려받습니다. 지자체마다 절차가 달라 별도 신청 없이 환불되는 곳(서울 등)과 <b>'일할계산 신청서'</b>가 필요한 곳이 있으니 관할 세무과에 확인하세요.</li>
+        <li data-n="2"><b>환급액 계산</b> — 해당 기분 세액 × 과세대상 기간 일수 ÷ 해당 기분의 총일수(지방세법 시행령 제126조). 연세액을 미리 낸 뒤 남은 기간만큼 돌려받는 구조입니다.</li>
+        <li data-n="3"><b>남은 기간 승계</b> — 양수인이 원하면 양도인의 동의를 받아 <b>'연세액 납부승계 동의서'</b>(지방세법 시행령 별지 제72호서식, 일할계산 신청서 겸용)로 남은 기간의 납세를 승계할 수 있습니다(지방세법 제130조 제3항 단서).</li>
+        <li data-n="4"><b>연납하지 않은 경우(정기분)</b> — 제1기분은 6월 1일, 제2기분은 12월 1일 현재 등록원부상 소유자에게 부과됩니다. 연중에 사고팔면 소유기간만큼 양도인·양수인에게 각각 일할계산해 부과합니다(지방세법 제129조).</li>
+        <li data-n="5"><b>중고차 구입</b> — 소유권 이전등록일을 기준으로 소유기간만큼 일할계산합니다. 계약서상 양도일을 기준으로 하고 싶으면 소유권 변동을 증명하는 서류를 붙여 일할계산 신청을 합니다(지방세법 제130조 제3항).</li>
+      </ol>
+    </div>
+
+    <div class="card" id="ageCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>⑤ 차령 경감표 — 2027년 기준 기산 연도별</h2>
+      <p class="sub">비영업용 승용자동차는 차령이 3년 이상이면 각 기분세액을 <b>A/2 − (A/2 × 5/100)(n − 2)</b>로 계산합니다(A = 배기량 × cc당 세액, n = 차령). 차령이 12년을 넘으면 12년으로 보아 경감률은 <b>50%가 한도</b>입니다(지방세법 제127조 제1항 제2호).</p>
+      <div class="tblwrap tbl-cards" tabindex="0">
+        <table>
+          <caption>2027년 차령(기산일이 1~6월인 경우)과 경감률 · 1,598cc(1cc당 140원) 예시</caption>
+          <thead><tr><th scope="col">기산 연도</th><th scope="col" class="num">2027년 차령</th><th scope="col" class="num">경감률</th><th scope="col" class="num">1,598cc 연 자동차세</th></tr></thead>
+          <tbody>
+            <tr><td>2027년</td><td data-label="2027년 차령" class="num">1년</td><td data-label="경감률" class="num">0%</td><td data-label="1,598cc 연 자동차세" class="num">223,720원</td></tr>
+            <tr><td>2026년</td><td data-label="2027년 차령" class="num">2년</td><td data-label="경감률" class="num">0%</td><td data-label="1,598cc 연 자동차세" class="num">223,720원</td></tr>
+            <tr><td>2025년</td><td data-label="2027년 차령" class="num">3년</td><td data-label="경감률" class="num">5%</td><td data-label="1,598cc 연 자동차세" class="num">212,534원</td></tr>
+            <tr><td>2024년</td><td data-label="2027년 차령" class="num">4년</td><td data-label="경감률" class="num">10%</td><td data-label="1,598cc 연 자동차세" class="num">201,348원</td></tr>
+            <tr><td>2023년</td><td data-label="2027년 차령" class="num">5년</td><td data-label="경감률" class="num">15%</td><td data-label="1,598cc 연 자동차세" class="num">190,162원</td></tr>
+            <tr><td>2022년</td><td data-label="2027년 차령" class="num">6년</td><td data-label="경감률" class="num">20%</td><td data-label="1,598cc 연 자동차세" class="num">178,976원</td></tr>
+            <tr><td>2021년</td><td data-label="2027년 차령" class="num">7년</td><td data-label="경감률" class="num">25%</td><td data-label="1,598cc 연 자동차세" class="num">167,790원</td></tr>
+            <tr><td>2020년</td><td data-label="2027년 차령" class="num">8년</td><td data-label="경감률" class="num">30%</td><td data-label="1,598cc 연 자동차세" class="num">156,604원</td></tr>
+            <tr><td>2019년</td><td data-label="2027년 차령" class="num">9년</td><td data-label="경감률" class="num">35%</td><td data-label="1,598cc 연 자동차세" class="num">145,418원</td></tr>
+            <tr><td>2018년</td><td data-label="2027년 차령" class="num">10년</td><td data-label="경감률" class="num">40%</td><td data-label="1,598cc 연 자동차세" class="num">134,232원</td></tr>
+            <tr><td>2017년</td><td data-label="2027년 차령" class="num">11년</td><td data-label="경감률" class="num">45%</td><td data-label="1,598cc 연 자동차세" class="num">123,046원</td></tr>
+            <tr class="hi"><td>2016년 이하</td><td data-label="2027년 차령" class="num">12년 이상</td><td data-label="경감률" class="num">50%</td><td data-label="1,598cc 연 자동차세" class="num">111,860원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>하반기(7~12월) 기산</b>이면 제1기분은 위 표보다 차령이 1년 적고(예: 2024년 8월 등록 → 2027년 제1기분 3년·5%), 제2기분은 표와 같습니다(4년·10%). <b>전기·수소 등 그 밖의 승용자동차</b>는 정액 100,000원이라 차령 경감이 없습니다.</p>
+    </div>
+
+    <div class="card" id="formulaCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>⑥ 법령 계산식 — 지방세법 제127조·제128조</h2>
+      <div class="formula">
+        <div class="eq"><b>연세액 A</b> = 배기량 × cc당 세액 (1,000cc 이하 80원 · 1,600cc 이하 140원 · 1,600cc 초과 200원)</div>
+        <div class="eq"><b>각 기분세액</b> = <code>A/2 − (A/2 × 5/100)(n − 2)</code> &nbsp;(n = 차령, 2 ≤ n ≤ 12, 차령 3년 이상)</div>
+        <div class="eq"><b>지방교육세</b> = 자동차세액 × <code>30/100</code> (제151조 제1항 제7호)</div>
+        <div class="eq"><b>1월·3월 연납 공제</b> = 연세액 × <code>(납부기한 다음 날~12월 31일 일수 / 365)</code> × <code>5/100</code></div>
+        <div class="eq"><b>6월 연납 공제</b> = 제2기분 세액 × <code>5/100</code> &nbsp;·&nbsp; <b>9월 연납 공제</b> = 제2기분 세액 × <code>(10/1~12/31 일수 / 184)</code> × <code>5/100</code></div>
+        <div class="eq"><b>그 밖의 승용자동차</b>(전기·태양열·알코올) = 비영업용 연 <code>100,000원</code> 정액</div>
+        <div class="eq"><b>연세액 10만 원 이하</b> = 제2기분 세액 × <code>5/100</code> 공제 후 6월 제1기분 부과 시 전액 부과 가능(제128조 제4항)</div>
+      </div>
+      <p class="note">법은 <b>100분의 10을 상한</b>으로 두고 계산식으로 실제 공제액을 정합니다. 2027년은 평년(365일)이라 1월은 2월 1일~12월 31일 <b>334일</b> → 334/365×5% = 약 <b>4.575%</b>, 3월은 4월 1일~12월 31일 <b>275일</b> → 약 <b>3.767%</b>, 6월은 제2기분의 5% → 연세액의 약 <b>2.5%</b>, 9월은 제2기분 × 92/184 × 5% → 연세액의 약 <b>1.25%</b>입니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="standard-h">
+    <h2 class="sec-h" id="standard-h"><span class="dot" aria-hidden="true"></span>2027 자동차세 한눈에 보기</h2>
+    <p class="sec-sub">지방세법 제127조·제128조와 같은 법 시행령 제122조·제123조·제125조 원문, 2027년 지자체 연납 안내를 기준으로 정리했습니다(2026-12-25 확인).</p>
+
+    <details class="acc" open>
+      <summary><h2>① 비영업용 승용자동차 세율 — cc당 세액과 전기·수소차 정액</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>2027년 자동차세 표준세율 (지방세법 제127조 제1항)</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">배기량</th><th scope="col" class="num">1cc당 세액</th><th scope="col" class="num">연세액 예시 (경감 전)</th></tr></thead>
+            <tbody>
+              <tr><td>비영업용 승용</td><td data-label="배기량">1,000cc 이하</td><td data-label="1cc당 세액" class="num">80원</td><td data-label="연세액 예시 (경감 전)" class="num">998cc → 79,840원</td></tr>
+              <tr><td>비영업용 승용</td><td data-label="배기량">1,000cc 초과~1,600cc 이하</td><td data-label="1cc당 세액" class="num">140원</td><td data-label="연세액 예시 (경감 전)" class="num">1,598cc → 223,720원</td></tr>
+              <tr><td>비영업용 승용</td><td data-label="배기량">1,600cc 초과</td><td data-label="1cc당 세액" class="num">200원</td><td data-label="연세액 예시 (경감 전)" class="num">2,497cc → 499,400원</td></tr>
+              <tr><td>그 밖의 승용 (전기·태양열·알코올)</td><td data-label="배기량">배기량 없음</td><td data-label="1cc당 세액" class="num">연 100,000원 정액</td><td data-label="연세액 예시 (경감 전)" class="num">지방교육세 포함 130,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="list">
+          <li data-n="1"><b>지방교육세 30%</b> — 비영업용 승용자동차의 자동차세 납세의무자는 자동차세액의 30%를 지방교육세로 함께 냅니다(지방세법 제150조 제7호·제151조 제1항 제7호). 1,598cc 신차면 자동차세 223,720원 + 지방교육세 67,116원 = 290,836원입니다.</li>
+          <li data-n="2"><b>전기·수소차</b> — 「자동차관리법」상 승용자동차 중 전기·태양열·알코올을 이용하는 차(수소전기차 포함)는 '그 밖의 승용자동차'로 분류되어 배기량과 관계없이 비영업용 연 100,000원 정액입니다(제127조 제1항 제3호, 시행령 제123조 제2호). 지방교육세 30,000원을 더하면 연 130,000원이고 차령 경감은 없습니다.</li>
+          <li data-n="3"><b>조례 세율</b> — 지방자치단체는 조례로 표준세율의 50%까지 초과해 세율을 정할 수 있습니다(제127조 제3항). 대부분의 지자체는 표준세율을 쓰지만, 실제 고지액은 관할 시·군·구 고지서로 확인하세요.</li>
+          <li data-n="4"><b>영업용·기타 차종</b> — 영업용 승용은 cc당 18·19·24원(전기 20,000원, 지방교육세 없음)으로 달라 이 계산기 대상이 아닙니다. 승합·화물·특수자동차도 별도 세율표가 있습니다.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>② 차령 경감 — 3년차부터 매년 5%, 12년 이상 50%</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="formula">
+          <b>자동차 1대의 각 기분세액</b> = <code>A/2 − (A/2 × 5/100)(n − 2)</code><br>
+          A = 제127조 제1항 제1호에 따른 연세액(배기량 × cc당 세액)<br>
+          n = 차령 (2 ≤ n ≤ 12) — 차령이 12년을 초과하면 12년으로 봄
+        </div>
+        <ol class="list">
+          <li data-n="1"><b>적용 대상</b> — 비영업용 승용자동차 중 차령이 3년 이상인 자동차(제127조 제1항 제2호). 1·2년차는 경감이 없습니다. 전기·수소 등 그 밖의 승용자동차는 제3호 정액이라 경감 대상이 아닙니다.</li>
+          <li data-n="2"><b>경감률</b> — 3년차 5%, 4년차 10% … 11년차 45%, 12년차 이상 50%로 매년 5%포인트씩 오릅니다(최대 50%).</li>
+          <li data-n="3"><b>차령 계산</b> — 기산일이 1월 1일~6월 30일이면 차령 = 과세연도 − 기산 연도 + 1. 7월 1일~12월 31일이면 제1기분은 과세연도 − 기산 연도, 제2기분은 과세연도 − 기산 연도 + 1입니다(시행령 제122조 제2항).</li>
+          <li data-n="4"><b>차령기산일</b> — 제작연도에 등록한 자동차는 최초의 신규등록일, 제작연도에 등록하지 않은 자동차는 제작연도의 말일(12월 31일)입니다(자동차관리법 시행령 제3조).</li>
+        </ol>
+        <p class="note">예: 2023년 3월 최초등록한 2,497cc 그랜저 → 2027년 차령 5년(15% 경감). 경감 전 499,400원 → 각 기분 212,245원, 연 424,490원(지방교육세 127,347원 별도).</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>③ 연납 공제 — 시기별 계산식과 2027년 적용 이자율 5%</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>2027년 자동차세 연납 시기별 공제 계산식 (지방세법 제128조 제3항 표)</caption>
+            <thead><tr><th scope="col">신청·납부 기간 (2027)</th><th scope="col">공제 계산식</th><th scope="col" class="num">연세액 대비 공제율</th></tr></thead>
+            <tbody>
+              <tr><td>1월 16일(토)~1월 31일(일) → 2월 1일(월)</td><td data-label="공제 계산식">연세액 × 334/365 × 5%</td><td data-label="연세액 대비 공제율" class="num">약 4.58%</td></tr>
+              <tr><td>3월 16일(화)~3월 31일(수)</td><td data-label="공제 계산식">연세액 × 275/365 × 5%</td><td data-label="연세액 대비 공제율" class="num">약 3.77%</td></tr>
+              <tr><td>6월 16일(수)~6월 30일(수)</td><td data-label="공제 계산식">제2기분 세액 × 5%</td><td data-label="연세액 대비 공제율" class="num">약 2.5%</td></tr>
+              <tr><td>9월 16일(목)~9월 30일(목)</td><td data-label="공제 계산식">제2기분 세액 × 92/184 × 5%</td><td data-label="연세액 대비 공제율" class="num">약 1.25%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="list">
+          <li data-n="1"><b>법령 근거</b> — 지방세법 제128조 제3항은 1·3·6·9월의 각 16일부터 말일까지 연세액을 한꺼번에 신고납부하면 <b>100분의 10의 범위에서</b> 계산식에 따라 산출한 금액을 공제한다고 정합니다. 실제 이자율은 시행령 제125조 제6항의 <b>100분의 5</b>입니다.</li>
+          <li data-n="2"><b>5%가 아니라 4.58%인 이유</b> — 5%는 연세액 전체가 아니라 납부기한의 다음 날부터 12월 31일까지 남은 기간의 세액에만 곱합니다. 1월에 내면 1월분은 빠지고 2월 1일~12월 31일 334일분에만 적용되어 334/365×5% ≈ 4.575%가 됩니다.</li>
+          <li data-n="3"><b>2025-12-31 개정</b> — 지방세법(법률 제21308호, 2026-01-01 시행)이 제128조 제3·4항 계산식을 '납부기한 다음 날부터 12월 31일까지의 일수 ÷ 365(윤년 366)'로 바꿨습니다. 2026년 이후 납세의무 성립분부터 적용됩니다(부칙 제16조).</li>
+          <li data-n="4"><b>연도별 공제율</b> — 지자체 안내 기준 2022년 9.15% → 2023년 6.40% → 2024년 이후 4.57~4.58%. '2025년 이후 3%'로 줄이는 종전 시행령 규정은 2024-12-31 개정으로 5%로 바뀌었고, 2026-12-25 기준 적용 시한 없이 5%가 유지되고 있습니다.</li>
+          <li data-n="5"><b>2027년 1월 기한</b> — 법정 기간은 1월 16일~31일이고, 1월 31일이 일요일이라 지방세기본법 제24조에 따라 2월 1일(월)까지 납부할 수 있습니다. 지자체 안내문·위택스 화면에 마감일이 다르게 표시될 수 있으니 1월 넷째 주 안에 납부하는 편이 안전합니다.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>④ 2027년 자동차세 일정과 신청 방법</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>2027년 자동차세 납부 일정</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">기간</th><th scope="col">내용</th></tr></thead>
+            <tbody>
+              <tr><td>1월 연납</td><td data-label="기간">1월 16일(토)~1월 31일(일) → 2월 1일(월)</td><td data-label="내용">연세액의 약 4.58% 공제 (가장 유리)</td></tr>
+              <tr><td>3월 연납</td><td data-label="기간">3월 16일(화)~3월 31일(수)</td><td data-label="내용">연세액의 약 3.77% 공제</td></tr>
+              <tr><td>6월 연납</td><td data-label="기간">6월 16일(수)~6월 30일(수)</td><td data-label="내용">제2기분(7~12월) 세액의 5% = 연세액의 약 2.5% 공제</td></tr>
+              <tr><td>9월 연납</td><td data-label="기간">9월 16일(목)~9월 30일(목)</td><td data-label="내용">제2기분 세액의 2.5% = 연세액의 약 1.25% 공제</td></tr>
+              <tr><td>제1기분 정기분</td><td data-label="기간">6월 16일~6월 30일</td><td data-label="내용">1~6월분(비영업용 승용은 각 기분세액). 6월 1일 현재 소유자</td></tr>
+              <tr><td>제2기분 정기분</td><td data-label="기간">12월 16일~12월 31일</td><td data-label="내용">7~12월분. 12월 1일 현재 소유자</td></tr>
+              <tr><td>4분의 1 분할납부</td><td data-label="기간">3월 16~31일, 9월 16~30일</td><td data-label="내용">신청 시 각 기분세액의 2분의 1씩 분할 — 공제 없음(제128조 제1항 단서)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="list">
+          <li data-n="1"><b>위택스 (서울 외 전국)</b> — 로그인 → 신청 → 연세액 납부 → 자동차세 → 연세액납부 신청. 스마트위택스 앱에서도 신청·납부할 수 있습니다.</li>
+          <li data-n="2"><b>서울시 이택스·STAX (서울 등록 차량)</b> — 서울시 이택스(etax.seoul.go.kr) 또는 STAX 앱에서 신고납부. 1월 연납 기간에는 위택스에서 서울시 차량 신청이 제한됩니다.</li>
+          <li data-n="3"><b>전화·방문</b> — 관할 시·군·구청 세무과. 본인 명의가 아니거나 온라인 인증이 어려우면 유선 신청으로 가상계좌를 받을 수 있습니다. 지자체에 따라 전화 접수를 1월 초부터 받습니다.</li>
+          <li data-n="4"><b>자동이체 불가</b> — 연납은 자동납부 대상이 아니므로 기한 안에 직접 신고·납부해야 합니다. 전년도에 연납한 차는 1월에 납부서가 발송되고, 기한 안에 납부하지 않으면 연납이 취소되어 6·12월 정기분으로 고지됩니다.</li>
+          <li data-n="5"><b>연세액 10만 원 미만</b> — 위택스 안내상 1월·3월에만 연납 신청이 가능하고, 지자체가 6월 제1기분 부과 시 전액을 부과할 수 있습니다(제128조 제4항).</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>⑤ 팔거나 폐차할 때 — 환급·승계·일할계산</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <ol class="list">
+          <li data-n="1"><b>환급</b> — 연납한 차를 매도(이전등록)하거나 폐차(말소등록)하면, 소유기간만큼 일할계산하고 남은 기간의 자동차세를 환급받습니다. 지자체마다 절차가 달라(서울은 별도 신청 없이 환부, 2개월 정도 소요 / 일부 지자체는 일할계산 신청서 제출) 관할 세무과에 확인하세요.</li>
+          <li data-n="2"><b>일할계산</b> — 지방세법 시행령 제126조: 연세액 × 과세대상 기간 일수 ÷ 해당 연도의 총일수. 차령 3년 이상 비영업용 승용은 해당 기분의 세액 × 기간 일수 ÷ 해당 기분의 총일수.</li>
+          <li data-n="3"><b>승계</b> — 양수인이 원하면 양도인 동의를 받아 연세액 납부를 승계할 수 있습니다(지방세법 제130조 제3항 단서, 지방세법 시행령 별지 제72호서식).</li>
+          <li data-n="4"><b>부과 기준일</b> — 정기분은 그 납기가 있는 달의 1일(제1기분 6월 1일, 제2기분 12월 1일) 현재 자동차등록원부상 소유자에게 부과합니다(제128조 제1항).</li>
+          <li data-n="5"><b>2천 원 미만</b> — 수시부과·일할계산 세액이 2천 원 미만이면 자동차세를 징수하지 않습니다(제130조 제4항).</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>⑥ 연세액 10만 원 이하·경차·전기차 — 6월 일괄 부과와 연납</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <ol class="list">
+          <li data-n="1"><b>제128조 제4항</b> — 연세액이 10만 원 이하인 자동차세는 제1기분(6월)을 부과할 때 전액을 부과·징수할 수 있습니다. 이 경우 제2기분 세액의 10% 범위에서 계산식(제2기분 세액 × 이자율 5%)에 따라 산출한 금액을 공제합니다. 조항이 '할 수 있다'라서 적용 여부는 지자체가 정합니다.</li>
+          <li data-n="2"><b>전기차</b> — 비영업용 승용 전기차는 자동차세 연 100,000원으로 '10만 원 이하'에 해당합니다. 지자체가 6월에 전액 부과하면 제2기분 세액 50,000원의 5%인 2,500원을 공제해 자동차세 97,500원 + 지방교육세 29,250원 = 126,750원이 됩니다.</li>
+          <li data-n="3"><b>경차</b> — 998cc 경차는 경감 전 연세액 79,840원(998×80원)으로 10만 원 이하입니다. 위택스 안내상 10만 원 미만 차량은 1월·3월에만 연납 신청이 가능하므로, 1월 연납(공제 3,652원)이나 6월 일괄 부과(공제 1,996원) 중에서 고르게 됩니다.</li>
+          <li data-n="4"><b>지방교육세</b> — 10만 원 기준은 자동차세(본세) 연세액입니다. 지방교육세 30%는 별도로 붙습니다.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>⑦ 주의사항·계산의 한계</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <ol class="list">
+          <li data-n="1"><b>비영업용 승용 기준</b> — 이 계산기는 개인·법인의 비영업용 승용자동차(배기량 승용, 전기·수소 등 그 밖의 승용)만 다룹니다. 영업용 승용·승합·화물·특수자동차·이륜차는 세율이 달라 맞지 않습니다.</li>
+          <li data-n="2"><b>조례 세율·감면 미반영</b> — 지자체가 조례로 표준세율의 50%까지 세율을 올린 경우(제127조 제3항), 장애인·국가유공자·다자녀 등 감면·비과세, 감면분 지방교육세는 반영하지 않았습니다.</li>
+          <li data-n="3"><b>연중 변동 미반영</b> — 연도 중 신규등록·이전등록·말소등록한 경우의 일할계산(제128조 제5항·제130조)은 반영하지 않았고, 1년 내내 보유한다고 가정했습니다.</li>
+          <li data-n="4"><b>2027년 지방세법 개정안</b> — 2026-12-21 국회 행정안전위원회를 통과해 12월 29일 본회의 표결을 기다리는 개정안에는 장기렌터카를 비영업용 세율로 바꾸는 내용(2027-07-01 시행 예정)이 있습니다. 개인 자가용 승용차의 세율·차령 경감·연납 공제에는 영향이 없습니다.</li>
+          <li data-n="5"><b>원 미만 버림</b> — 모든 금액은 원 단위에서 버림(Math.floor)으로 계산했습니다. 지방자치단체 고지 방식(기분별 계산·10원 단위 절사 등)에 따라 1~10원 차이가 날 수 있습니다.</li>
+          <li data-n="6"><b>실제 고지액이 기준</b> — 연납 공제액·납부액은 위택스·이택스 신고 화면에 표시되는 금액과 관할 지자체 고지서가 최종 기준입니다. 이 페이지는 참고용 정보이며 법률·세무 자문이 아닙니다.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-h">
+    <h2 class="sec-h" id="faq-h"><span class="dot" aria-hidden="true"></span>자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary>2027년 자동차세 연납은 언제 신청하고 언제까지 내나요?</summary><p>법정 기간은 2027년 1월 16일(토)~1월 31일(일)이고, 1월 31일이 일요일이라 지방세기본법 제24조에 따라 2월 1일(월)까지 납부할 수 있습니다(지방세법 제128조 제3항). 서울 등록 차량은 서울시 이택스(etax.seoul.go.kr)·STAX, 그 밖의 지역은 위택스(wetax.go.kr)에서 신청합니다. 자동이체는 되지 않습니다. 3월은 3월 16~31일, 6월은 6월 16~30일, 9월은 9월 16~30일입니다.</p></details>
+      <details><summary>1월 연납하면 정말 5% 할인되나요? 실제 공제율은 얼마인가요?</summary><p>지방세법 시행령 제125조 제6항의 공제 이자율은 연 5%이지만, 연세액 전체가 아니라 납부기한 다음 날부터 12월 31일까지 남은 기간에 해당하는 세액에만 곱합니다. 2027년 1월에는 2월 1일~12월 31일 334일분에 적용되어 연세액의 약 4.58%(334÷365×5%)가 공제됩니다. 3월은 4월 1일~12월 31일 275일분으로 약 3.77%, 6월은 제2기분 세액의 5%(연세액의 약 2.5%), 9월은 제2기분 세액의 2.5%(연세액의 약 1.25%)입니다.</p></details>
+      <details><summary>2027년 연납 공제 이자율은 5%가 맞나요? 3%로 내려간다는 말도 있던데요.</summary><p>현행 지방세법 시행령 제125조 제6항은 이자율을 100분의 5로 정하고 있고 적용 시한이 없습니다. 공제율은 지자체 안내 기준 2022년 9.15% → 2023년 6.40% → 2024년 이후 4.57~4.58% 수준으로 낮아졌지만, &#x27;2025년 이후 3%&#x27;로 줄이는 종전 규정은 2024년 12월 31일 개정으로 5%로 바뀌었습니다. 2026-12-25 기준 2027년 공제율을 바꾸는 개정안은 확인되지 않았고, 실제 공제액은 위택스 고지액이 기준입니다.</p></details>
+      <details><summary>자동차세는 어떻게 계산하나요? cc당 세액은 얼마인가요?</summary><p>비영업용 승용자동차는 배기량 × cc당 세액으로 연세액을 정합니다. 1,000cc 이하 1cc당 80원, 1,600cc 이하 140원, 1,600cc 초과 200원(지방세법 제127조 제1항 제1호)이고, 자동차세액의 30%가 지방교육세로 붙습니다(제150조 제7호·제151조 제1항 제7호). 예를 들어 1,598cc 신차는 자동차세 223,720원 + 지방교육세 67,116원 = 290,836원입니다.</p></details>
+      <details><summary>차령 경감은 어떻게 되나요? 12년 이상이면 얼마나 깎이나요?</summary><p>비영업용 승용자동차의 차령이 3년 이상이면 각 기분세액을 &#x27;A/2 − (A/2 × 5/100)(n − 2)&#x27;로 계산합니다(A = 배기량 × cc당 세액, n = 차령). 3년차 5%에서 매년 5%포인트씩 올라 12년차에 50%이고, 차령이 12년을 넘으면 12년으로 보아 50%가 한도입니다(지방세법 제127조 제1항 제2호). 차령은 기산일이 1~6월이면 과세연도 − 기산 연도 + 1, 7~12월이면 제1기분은 1년 적고 제2기분은 +1년입니다(시행령 제122조 제2항).</p></details>
+      <details><summary>전기차·수소차 자동차세는 얼마인가요?</summary><p>전기·태양열·알코올을 이용하는 승용자동차(그 밖의 승용자동차)는 배기량과 관계없이 비영업용 연 100,000원 정액입니다(지방세법 제127조 제1항 제3호, 시행령 제123조 제2호). 여기에 지방교육세 30%(30,000원)가 붙어 연 130,000원이고 차령 경감은 적용되지 않습니다. 2027년 1월 연납하면 자동차세 공제 4,575원을 빼고 지방교육세 포함 124,052원을 냅니다(이 계산기 기준, 원 미만 버림).</p></details>
+      <details><summary>경차나 연세액 10만 원 이하 차량은 6월에 한 번에 내나요?</summary><p>지방세법 제128조 제4항은 연세액이 10만 원 이하인 자동차세를 제1기분(6월) 부과 시 전액 부과·징수할 수 있게 합니다. 이 경우 제2기분 세액의 5%를 공제합니다. 위택스 안내상 연세액 10만 원 미만 차량은 1월·3월에만 연납 신청이 가능합니다. 998cc 경차(연 79,840원)와 전기차(연 100,000원)가 이 범위에 해당할 수 있습니다.</p></details>
+      <details><summary>자동차를 팔거나 폐차하면 연납한 세금을 돌려받나요?</summary><p>연납한 차를 이전등록(매도)하거나 말소등록(폐차)하면 소유기간에 대해 일할계산하고 남은 기간의 자동차세를 환급받습니다. 지자체별로 절차가 달라 일할계산 신청서가 필요한 곳이 있으니 관할 세무과에 확인하세요. 양수인이 양도인의 동의를 받으면 남은 기간의 납세를 승계할 수도 있습니다(지방세법 제130조 제3항 단서).</p></details>
+      <details><summary>회사·법인 차량이나 영업용 차량도 이 계산기로 계산할 수 있나요?</summary><p>이 계산기는 비영업용 승용자동차(개인·법인 모두) 기준입니다. 영업용 승용차는 cc당 세액(18·19·24원)과 지방교육세가 달라 이 계산기 결과와 다릅니다. 또 지방자치단체가 조례로 표준세율의 50%까지 세율을 올릴 수 있고(제127조 제3항), 장애인·다자녀 등 감면, 연중 신규등록·이전·말소 일할계산, 장기렌터카(2027년 개정안은 국회 표결 대기)는 반영하지 않았습니다.</p></details>
+      <details><summary>2027년에 자동차세 제도가 바뀌는 게 있나요?</summary><p>2026-12-25 기준 비영업용 승용자동차 세율(80·140·200원), 전기차 정액 10만 원, 차령 경감, 연납 공제 이자율 5%를 바꾸는 시행 중 법령은 없습니다. 2026-12-21 국회 행정안전위원회를 통과해 12월 29일 본회의 표결을 기다리는 지방세법 개정안에는 장기렌터카를 비영업용 세율로 바꾸는 내용(2027-07-01 시행 예정)이 있지만 개인 자가용 승용차 계산에는 영향이 없습니다.</p></details>
+      <details><summary>이 계산기가 반영하지 않은 것은?</summary><p>영업용·승합·화물·특수자동차, 지자체 조례로 올린 세율, 장애인·국가유공자·다자녀 등 감면·비과세, 연중 신규등록·이전등록·말소등록 일할계산, 2027년 지방세법 개정안(장기렌터카 등), 10원 단위 절사 등 지자체 고지 방식 차이는 반영하지 않았습니다. 모든 금액은 원 미만 버림으로 계산한 참고용 추정치이므로, 실제 고지액은 위택스·이택스 고지서와 관할 지자체 세무과 안내로 확인하세요.</p></details>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="method-h">
+    <h2 class="sec-h" id="method-h"><span class="dot" aria-hidden="true"></span>기준·출처와 계산의 한계</h2>
+    <div class="note" style="background:#fff;box-shadow:var(--shadow);border-radius:var(--radius);padding:16px 18px">
+      <p style="margin:0 0 8px;font-size:13px;line-height:1.7;color:var(--ink2)">이 페이지는 참고용 정보이며 법률·세무 자문이 아닙니다. 실제 자동차세·연납 공제액은 위택스·이택스 고지서와 관할 지자체 세무과 안내로 확정됩니다. 기준 확인일 2026-12-25.</p>
+      <p style="margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--ink2)">공식 출처</p>
+      <ul class="src">
+        <li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029491357" target="_blank" rel="noopener">법제처 국가법령정보센터 — 지방세법 제127조(과세표준과 세율) [시행 2026-07-01, 법률 제21308호]</a></li>
+        <li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1031061523" target="_blank" rel="noopener">법제처 국가법령정보센터 — 지방세법 제128조(납기와 징수방법) — 연납 공제 계산식 [시행 2026-07-01, 법률 제21308호]</a></li>
+        <li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1029491389" target="_blank" rel="noopener">법제처 국가법령정보센터 — 지방세법 제129조·제130조(승계취득 시 납세의무·수시부과 세액계산)</a></li>
+        <li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95/%EC%A0%9C151%EC%A1%B0" target="_blank" rel="noopener">법제처 국가법령정보센터 — 지방세법 제151조(지방교육세 과세표준과 세율)</a></li>
+        <li><a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=0126000&amp;lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">법제처 국가법령정보센터 — 지방세법 시행령 제122조·제123조·제125조(차령 계산·자동차 종류·연납 이자율 5%) [시행 2026-12-03, 대통령령 제36878호]</a></li>
+        <li><a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsRvsGubun=Doc&amp;lsiSeq=282559" target="_blank" rel="noopener">법제처 국가법령정보센터 — 지방세법 일부개정법률(법률 제21308호, 2025-12-31 공포, 2026-01-01 시행) 개정문·부칙</a></li>
+        <li><a href="https://www.law.go.kr/lsLinkProc.do?joNo=000300000&amp;lsNm=%EC%9E%90%EB%8F%99%EC%B0%A8%EA%B4%80%EB%A6%AC%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=10" target="_blank" rel="noopener">법제처 국가법령정보센터 — 자동차관리법 시행령 제3조(자동차의 차령기산일)</a></li>
+        <li><a href="https://www.110.go.kr/data/counselView.do?curPage=1&amp;num=A01_660057" target="_blank" rel="noopener">정부민원안내콜센터 110 — 위택스 자동차세 연납 신청 FAQ — 2026년 기준 신청기간·공제세액</a></li>
+        <li><a href="https://news.seoul.go.kr/gov/archives/574407" target="_blank" rel="noopener">서울특별시 — 자동차세, 미리 내고 5% 절감! (2026-01-14)</a></li>
+        <li><a href="https://www.yd21.go.kr/kr/html/sub02/020101.html?mode=V&amp;no=9b1e2ba795bb18ac18e60db36e647e9e" target="_blank" rel="noopener">영동군 — 2027년 자동차세 연납 신청·납부 안내 (2026-12-21) — 1월 공제율 4.57%</a></li>
+        <li><a href="https://www.icbp.go.kr/newsWebzine/newsWebzineNo/newsWebzineNoDetail.do?menudetail=22&amp;no_seq=10489&amp;pgno=1" target="_blank" rel="noopener">인천광역시 부평구 — 1월은 자동차세 연세액 일시 납부의 달 (2026-12-21) — 2027-01-16~02-01</a></li>
+        <li><a href="https://www.etoday.co.kr/news/view/2663528" target="_blank" rel="noopener">이투데이 — 행안위, 지방세 관계법 의결 — 장기렌터카 세율 인상 (2026-12-21)</a></li>
+        <li><a href="https://www.wetax.go.kr" target="_blank" rel="noopener">행정안전부 위택스 — 지방세 연납 신청·납부</a></li>
+      </ul>
+      <p class="note" style="margin-top:12px">무료 상담 — 정부민원안내콜센터 110 · 위택스(wetax.go.kr) · 서울시 이택스(etax.seoul.go.kr) · 관할 시·군·구청 세무과. 이 페이지는 참고용 정보이며 법률·세무 자문이 아닙니다.</p>
+    </div>
+  </section>
+
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid bk-rel-grid--five">
+    <a class="bk-rel-card" href="/property-tax-calculator/">
+      <span class="bk-rel-tag">부동산 세금</span>
+      <b>2027 부동산 세금 계산기</b>
+      <span class="bk-rel-sub">취득세·양도소득세·증여세 한 화면 — 생애최초·다주택 중과·장기거주 공제</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/2027-changes/">
+      <span class="bk-rel-tag">2027 총정리</span>
+      <b>2027년 달라지는 내 돈·세금·복지 총정리</b>
+      <span class="bk-rel-sub">38개 변화 카드·상태 배지·내 조건 필터·체크리스트</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/card-deduction-calculator/">
+      <span class="bk-rel-tag">카드 소득공제</span>
+      <b>2027 연말정산 신용카드·현금영수증 소득공제 계산기</b>
+      <span class="bk-rel-sub">총급여 25% 문턱·신용 15%·체크·현금 30%·전통시장·대중교통 40%·한도 300만/250만·절세액</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/year-end-tax-calculator/">
+      <span class="bk-rel-tag">연말정산</span>
+      <b>연말정산 환급금 계산기</b>
+      <span class="bk-rel-sub">2026년 귀속 예상 환급액·추가 납부와 공제 한도 진단</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/income-tax-calculator/">
+      <span class="bk-rel-tag">종합소득세</span>
+      <b>종합소득세 계산기</b>
+      <span class="bk-rel-sub">2026년 귀속 단순·기준경비율·장부 3방법 비교·3.3%→2.2% 환급·절세</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/jeonse-wolse-calculator/">
+      <span class="bk-rel-tag">전월세 비교</span>
+      <b>전세 vs 월세 손익 비교 계산기</b>
+      <span class="bk-rel-sub">전세대출·월세 세액공제·청년월세·반전세 전환율·전세가율</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+  <footer>
+    <div class="fl">
+      <a href="/">bykosh 허브</a>
+      <a href="/2027-changes/">2027 달라지는 것 총정리</a>
+      <a href="/property-tax-calculator/">부동산 세금 계산기</a>
+      <a href="/card-deduction-calculator/">카드 소득공제 계산기</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p>2027 자동차세 연납·차령경감 &amp; 전기차·승용차 세액 계산기 · 기준 확인일 2026-12-25 · 최종 업데이트 2026-12-25</p>
+    <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+    <p>계산 결과는 참고용 추정치입니다. 실제 자동차세·연납 공제액은 위택스·이택스 고지서와 관할 지자체 세무과 안내로 확정됩니다.</p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://bykosh.com/car-tax-calculator/#webapp",
+      "name": "2027 자동차세 연납·차령경감 &amp; 전기차·승용차 세액 계산기",
+      "url": "https://bykosh.com/car-tax-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "description": "배기량과 차령 기산일(최초등록일)만 넣으면 2027년 자동차세를 지방세법 제127조 표준세율로 계산합니다. 1,000cc 이하 80원·1,600cc 이하 140원·1,600cc 초과 200원, 차령 3년차부터 매년 5%·최대 50% 경감, 지방교육세 30%, 전기·수소차 연 10만 원 정액을 반영하고 2027년 1월 16일~2월 1일 1월 연납(이자율 5% → 실효 약 4.58%)과 3월·6월·9월 연납·정기분을 비교합니다.",
+      "featureList": [
+        "비영업용 승용 배기량별 cc당 세액 — 1,000cc 이하 80원, 1,600cc 이하 140원, 1,600cc 초과 200원",
+        "차령 경감 — 3년차부터 매년 5%, 12년 이상 최대 50% (각 기분세액 A/2 − (A/2 × 5/100)(n − 2))",
+        "차령 기산일 상·하반기 구분 — 지방세법 시행령 제122조 제2항",
+        "전기·수소 등 그 밖의 승용자동차 — 연 100,000원 정액 + 지방교육세 30% = 130,000원",
+        "지방교육세 30% — 지방세법 제151조 제1항 제7호",
+        "2027년 연납 시기별 비교 — 1월(334/365×5% ≈ 4.58%), 3월(275/365×5% ≈ 3.77%), 6월(제2기분×5% ≈ 2.5%), 9월(제2기분×92/184×5% ≈ 1.25%), 정기분",
+        "연세액 10만 원 이하 — 6월 일괄 부과(제128조 제4항)·1·3월 연납 안내",
+        "2027년 1월 16일~2월 1일 신청 기간, 위택스·이택스·STAX 신청 방법, 매도·폐차 시 환급·승계 안내"
+      ],
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bykosh.com/car-tax-calculator/#faq",
+      "mainEntity": [
+            {
+                  "@type": "Question",
+                  "name": "2027년 자동차세 연납은 언제 신청하고 언제까지 내나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "법정 기간은 2027년 1월 16일(토)~1월 31일(일)이고, 1월 31일이 일요일이라 지방세기본법 제24조에 따라 2월 1일(월)까지 납부할 수 있습니다(지방세법 제128조 제3항). 서울 등록 차량은 서울시 이택스(etax.seoul.go.kr)·STAX, 그 밖의 지역은 위택스(wetax.go.kr)에서 신청합니다. 자동이체는 되지 않습니다. 3월은 3월 16~31일, 6월은 6월 16~30일, 9월은 9월 16~30일입니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "1월 연납하면 정말 5% 할인되나요? 실제 공제율은 얼마인가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "지방세법 시행령 제125조 제6항의 공제 이자율은 연 5%이지만, 연세액 전체가 아니라 납부기한 다음 날부터 12월 31일까지 남은 기간에 해당하는 세액에만 곱합니다. 2027년 1월에는 2월 1일~12월 31일 334일분에 적용되어 연세액의 약 4.58%(334÷365×5%)가 공제됩니다. 3월은 4월 1일~12월 31일 275일분으로 약 3.77%, 6월은 제2기분 세액의 5%(연세액의 약 2.5%), 9월은 제2기분 세액의 2.5%(연세액의 약 1.25%)입니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "2027년 연납 공제 이자율은 5%가 맞나요? 3%로 내려간다는 말도 있던데요.",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "현행 지방세법 시행령 제125조 제6항은 이자율을 100분의 5로 정하고 있고 적용 시한이 없습니다. 공제율은 지자체 안내 기준 2022년 9.15% → 2023년 6.40% → 2024년 이후 4.57~4.58% 수준으로 낮아졌지만, '2025년 이후 3%'로 줄이는 종전 규정은 2024년 12월 31일 개정으로 5%로 바뀌었습니다. 2026-12-25 기준 2027년 공제율을 바꾸는 개정안은 확인되지 않았고, 실제 공제액은 위택스 고지액이 기준입니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "자동차세는 어떻게 계산하나요? cc당 세액은 얼마인가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "비영업용 승용자동차는 배기량 × cc당 세액으로 연세액을 정합니다. 1,000cc 이하 1cc당 80원, 1,600cc 이하 140원, 1,600cc 초과 200원(지방세법 제127조 제1항 제1호)이고, 자동차세액의 30%가 지방교육세로 붙습니다(제150조 제7호·제151조 제1항 제7호). 예를 들어 1,598cc 신차는 자동차세 223,720원 + 지방교육세 67,116원 = 290,836원입니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "차령 경감은 어떻게 되나요? 12년 이상이면 얼마나 깎이나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "비영업용 승용자동차의 차령이 3년 이상이면 각 기분세액을 'A/2 − (A/2 × 5/100)(n − 2)'로 계산합니다(A = 배기량 × cc당 세액, n = 차령). 3년차 5%에서 매년 5%포인트씩 올라 12년차에 50%이고, 차령이 12년을 넘으면 12년으로 보아 50%가 한도입니다(지방세법 제127조 제1항 제2호). 차령은 기산일이 1~6월이면 과세연도 − 기산 연도 + 1, 7~12월이면 제1기분은 1년 적고 제2기분은 +1년입니다(시행령 제122조 제2항)."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "전기차·수소차 자동차세는 얼마인가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "전기·태양열·알코올을 이용하는 승용자동차(그 밖의 승용자동차)는 배기량과 관계없이 비영업용 연 100,000원 정액입니다(지방세법 제127조 제1항 제3호, 시행령 제123조 제2호). 여기에 지방교육세 30%(30,000원)가 붙어 연 130,000원이고 차령 경감은 적용되지 않습니다. 2027년 1월 연납하면 자동차세 공제 4,575원을 빼고 지방교육세 포함 124,052원을 냅니다(이 계산기 기준, 원 미만 버림)."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "경차나 연세액 10만 원 이하 차량은 6월에 한 번에 내나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "지방세법 제128조 제4항은 연세액이 10만 원 이하인 자동차세를 제1기분(6월) 부과 시 전액 부과·징수할 수 있게 합니다. 이 경우 제2기분 세액의 5%를 공제합니다. 위택스 안내상 연세액 10만 원 미만 차량은 1월·3월에만 연납 신청이 가능합니다. 998cc 경차(연 79,840원)와 전기차(연 100,000원)가 이 범위에 해당할 수 있습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "자동차를 팔거나 폐차하면 연납한 세금을 돌려받나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "연납한 차를 이전등록(매도)하거나 말소등록(폐차)하면 소유기간에 대해 일할계산하고 남은 기간의 자동차세를 환급받습니다. 지자체별로 절차가 달라 일할계산 신청서가 필요한 곳이 있으니 관할 세무과에 확인하세요. 양수인이 양도인의 동의를 받으면 남은 기간의 납세를 승계할 수도 있습니다(지방세법 제130조 제3항 단서)."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "회사·법인 차량이나 영업용 차량도 이 계산기로 계산할 수 있나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "이 계산기는 비영업용 승용자동차(개인·법인 모두) 기준입니다. 영업용 승용차는 cc당 세액(18·19·24원)과 지방교육세가 달라 이 계산기 결과와 다릅니다. 또 지방자치단체가 조례로 표준세율의 50%까지 세율을 올릴 수 있고(제127조 제3항), 장애인·다자녀 등 감면, 연중 신규등록·이전·말소 일할계산, 장기렌터카(2027년 개정안은 국회 표결 대기)는 반영하지 않았습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "2027년에 자동차세 제도가 바뀌는 게 있나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "2026-12-25 기준 비영업용 승용자동차 세율(80·140·200원), 전기차 정액 10만 원, 차령 경감, 연납 공제 이자율 5%를 바꾸는 시행 중 법령은 없습니다. 2026-12-21 국회 행정안전위원회를 통과해 12월 29일 본회의 표결을 기다리는 지방세법 개정안에는 장기렌터카를 비영업용 세율로 바꾸는 내용(2027-07-01 시행 예정)이 있지만 개인 자가용 승용차 계산에는 영향이 없습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "이 계산기가 반영하지 않은 것은?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "영업용·승합·화물·특수자동차, 지자체 조례로 올린 세율, 장애인·국가유공자·다자녀 등 감면·비과세, 연중 신규등록·이전등록·말소등록 일할계산, 2027년 지방세법 개정안(장기렌터카 등), 10원 단위 절사 등 지자체 고지 방식 차이는 반영하지 않았습니다. 모든 금액은 원 미만 버림으로 계산한 참고용 추정치이므로, 실제 고지액은 위택스·이택스 고지서와 관할 지자체 세무과 안내로 확인하세요."
+                  }
+            }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://bykosh.com/car-tax-calculator/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "bykosh", "item": "https://bykosh.com/"},
+        {"@type": "ListItem", "position": 2, "name": "생활도구", "item": "https://bykosh.com/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "자동차세 연납·차령경감 계산기", "item": "https://bykosh.com/car-tax-calculator/"}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   25호 2027 자동차세 연납·차령경감 & 전기차·승용차 세액 계산기 — 계산 엔진
+   - DOM을 건드리지 않는 순수 함수. window.CTEngine.compute(P) 로 호출합니다.
+   - 모든 금액은 원 단위·정수(양수 버림, Math.floor). 외부 전송·저장 없음.
+   - 근거:
+     · 지방세법(법률 제21308호, 2026-01-01 시행) 제127조(과세표준과 세율)
+       제128조(납기와 징수방법) 제150조·제151조(지방교육세)
+     · 지방세법 시행령(대통령령 제36878호, 2026-12-03 시행)
+       제122조(차령 계산) 제123조(자동차의 종류) 제125조(연납 이자율 5%)
+     · 자동차관리법 시행령 제3조(차령기산일)
+     · 지방세기본법 제24조(기한이 토요일·일요일·공휴일이면 다음 날)
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+
+  var RATES = {
+    year: 2027,
+    days_in_year: 365,        /* 2027년은 평년(365일) */
+    jan_days: 334,            /* 2월 1일~12월 31일 (1월 납부기한 1월 31일의 다음 날부터) */
+    mar_days: 275,            /* 4월 1일~12월 31일 */
+    sep_days: 92,             /* 10월 1일~12월 31일 */
+    sep_base: 184,            /* 제2기분 기간(7~12월) 일수 */
+    interest_pct: 5,          /* 지방세법 시행령 제125조 제6항 이자율 */
+    edu_pct: 30,              /* 지방교육세 — 지방세법 제151조 제1항 제7호 */
+    small_limit: 100000,      /* 연세액(자동차세) 10만원 이하 — 지방세법 제128조 제4항 */
+    age_start: 3,             /* 차령 3년 이상부터 경감 */
+    age_step_pct: 5,          /* 1년마다 5%포인트 */
+    age_cap_year: 12,         /* 차령 12년 초과는 12년으로 봄 */
+    age_cap_pct: 50,          /* 최대 50% */
+    cc_tiers: [[1000, 80], [1600, 140], [9e9, 200]],  /* 비영업용 승용 cc당 세액 */
+    other_annual: 100000,     /* 그 밖의 승용자동차(전기·태양열·알코올) 비영업용 연세액 */
+    whens: ['jan', 'mar', 'jun', 'sep', 'regular']
+  };
+
+  function num(x) {
+    if (x === null || x === undefined || x === '') return 0;
+    var n = Number(x);
+    return isFinite(n) ? n : 0;
+  }
+
+  function ccRate(cc) {
+    if (cc <= 1000) return 80;
+    if (cc <= 1600) return 140;
+    return 200;
+  }
+
+  /* 차령 n(년)에 따른 경감률(%). n < 3 이면 0%, 12년을 넘으면 12년으로 보고 최대 50%. */
+  function ageRate(n) {
+    if (n === null || n === undefined) return 0;
+    var nn = Math.min(Math.max(Math.floor(n), 0), RATES.age_cap_year);
+    if (nn < RATES.age_start) return 0;
+    return Math.min(RATES.age_cap_pct, RATES.age_step_pct * (nn - 2));
+  }
+
+  /* 연납 시기별 공제액 — 지방세법 제128조 제3항·제4항, 시행령 제125조 제6항 */
+  function discountFor(key, annualTax, q2) {
+    if (key === 'jan') return Math.floor(annualTax * RATES.jan_days * RATES.interest_pct / (RATES.days_in_year * 100));
+    if (key === 'mar') return Math.floor(annualTax * RATES.mar_days * RATES.interest_pct / (RATES.days_in_year * 100));
+    if (key === 'jun') return Math.floor(q2 * RATES.interest_pct / 100);
+    if (key === 'sep') return Math.floor(q2 * RATES.sep_days * RATES.interest_pct / (RATES.sep_base * 100));
+    return 0;
+  }
+
+  function compute(P) {
+    P = P || {};
+    var kind = (String(P.kind) === 'ev') ? 'ev' : 'ice';
+    var cc = Math.max(0, Math.round(num(P.cc)));
+    var regYear = Math.round(num(P.reg_year));
+    if (!regYear) regYear = RATES.year;
+    if (regYear > RATES.year) regYear = RATES.year;
+    if (regYear < 1900) regYear = 1900;
+    var half = (String(P.reg_half) === 'h2') ? 'h2' : 'h1';
+    var whenReq = RATES.whens.indexOf(String(P.when)) >= 0 ? String(P.when) : 'jan';
+
+    var baseAnnual, n1, n2, rate1, rate2, q1, q2;
+    if (kind === 'ev') {
+      baseAnnual = RATES.other_annual;
+      n1 = null; n2 = null; rate1 = 0; rate2 = 0;
+      q1 = Math.floor(baseAnnual / 2);
+      q2 = Math.floor(baseAnnual / 2);
+    } else {
+      baseAnnual = cc * ccRate(cc);
+      if (half === 'h1') {
+        n1 = RATES.year - regYear + 1;
+        n2 = n1;
+      } else {
+        n1 = RATES.year - regYear;
+        n2 = RATES.year - regYear + 1;
+      }
+      rate1 = ageRate(n1);
+      rate2 = ageRate(n2);
+      q1 = Math.floor(baseAnnual * (100 - rate1) / 200);
+      q2 = Math.floor(baseAnnual * (100 - rate2) / 200);
+    }
+
+    var annualTax = q1 + q2;
+    var annualEdu = Math.floor(annualTax * RATES.edu_pct / 100);
+    var annualTotal = annualTax + annualEdu;
+
+    var small = annualTax <= RATES.small_limit;         /* 10만원 이하 — 제128조 제4항 안내 */
+    var sepAvailable = !(annualTax < RATES.small_limit); /* 10만원 미만은 9월 연납 불가(위택스 안내) */
+
+    var when = whenReq;
+    var fallback = null;
+    if (whenReq === 'sep' && !sepAvailable) {
+      when = 'jun';
+      fallback = 'sep_small';
+    }
+
+    function evalKey(key) {
+      var d = discountFor(key, annualTax, q2);
+      var taxPay = annualTax - d;
+      var eduPay = Math.floor(taxPay * RATES.edu_pct / 100);
+      var totalPay = taxPay + eduPay;
+      var saving = annualTotal - totalPay;
+      var eff = annualTotal > 0 ? Math.round(saving / annualTotal * 10000) / 100 : 0;
+      return {
+        key: key,
+        discount: d,
+        tax_pay: taxPay,
+        edu_pay: eduPay,
+        total_pay: totalPay,
+        saving: saving,
+        effective_rate: eff,
+        available: (key === 'sep') ? sepAvailable : true,
+        small_lump: (key === 'jun' && annualTax < RATES.small_limit)
+      };
+    }
+
+    var rows = [];
+    var i, r;
+    for (i = 0; i < RATES.whens.length; i++) {
+      rows.push(evalKey(RATES.whens[i]));
+    }
+    var cur = rows[0];
+    var best = rows[0];
+    for (i = 0; i < rows.length; i++) {
+      if (rows[i].key === when) cur = rows[i];
+      if (rows[i].available && rows[i].saving > best.saving) best = rows[i];
+    }
+
+    return {
+      kind: kind,
+      cc: cc,
+      cc_rate: kind === 'ice' ? ccRate(cc) : 0,
+      reg_year: regYear,
+      reg_half: half,
+      base_annual: baseAnnual,
+      n1: n1,
+      n2: n2,
+      rate1: rate1,
+      rate2: rate2,
+      q1: q1,
+      q2: q2,
+      annual_tax: annualTax,
+      annual_edu: annualEdu,
+      annual_total: annualTotal,
+      small: small,
+      sep_available: sepAvailable,
+      when: when,
+      when_requested: whenReq,
+      fallback: fallback,
+      discount: cur.discount,
+      tax_pay: cur.tax_pay,
+      edu_pay: cur.edu_pay,
+      total_pay: cur.total_pay,
+      saving: cur.saving,
+      effective_rate: cur.effective_rate,
+      rows: rows,
+      best_key: best.key
+    };
+  }
+
+  root.CTEngine = { compute: compute, RATES: RATES, ccRate: ccRate, ageRate: ageRate };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script>
+/* 25호 2027 자동차세 연납·차령경감 계산기 — 입력 바인딩·렌더링 (DOM 전용) */
+(function () {
+  'use strict';
+
+  var PERSONAS = {
+    avante:   { kind: 'ice', cc: '1,598', reg_year: '2027', reg_half: 'h1', when: 'jan' },
+    grandeur: { kind: 'ice', cc: '2,497', reg_year: '2023', reg_half: 'h1', when: 'jan' },
+    light:    { kind: 'ice', cc: '998',   reg_year: '2027', reg_half: 'h1', when: 'jan' },
+    ev:       { kind: 'ev',  cc: '1,598', reg_year: '2027', reg_half: 'h1', when: 'jan' }
+  };
+  var DEFAULTS = PERSONAS.avante;
+
+  var WHEN_LABEL = { jan: '1월 연납', mar: '3월 연납', jun: '6월 연납', sep: '9월 연납', regular: '정기분 (6·12월)' };
+  var WHEN_PERIOD = {
+    jan: '1.16(토)~2.1(월)', mar: '3.16(화)~3.31(수)', jun: '6.16(수)~6.30(수)',
+    sep: '9.16(목)~9.30(목)', regular: '6.16~6.30 · 12.16~12.31'
+  };
+  var WHEN_FORMULA = {
+    jan: '연세액 × 334/365 × 5%', mar: '연세액 × 275/365 × 5%',
+    jun: '제2기분 세액 × 5%', sep: '제2기분 세액 × 92/184 × 5%', regular: '공제 없음'
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
+  function won(n) { return fmt(Math.round(Number(n) || 0)) + '원'; }
+  function toNum(v) { var d = String(v === null || v === undefined ? '' : v).replace(/[^0-9]/g, ''); return d ? parseInt(d, 10) : 0; }
+  function pressed(attr) {
+    var el = document.querySelector('[' + attr + '][aria-pressed="true"]');
+    return el ? el.getAttribute(attr) : '';
+  }
+  function setPressed(attr, val) {
+    var els = document.querySelectorAll('[' + attr + ']');
+    for (var i = 0; i < els.length; i++) els[i].setAttribute('aria-pressed', els[i].getAttribute(attr) === val ? 'true' : 'false');
+  }
+
+  function read() {
+    var regY = Number($('regYear').value);
+    if (!regY) regY = 2027;
+    return {
+      kind: pressed('data-kind') || 'ice',
+      cc: toNum($('cc').value),
+      reg_year: regY,
+      reg_half: pressed('data-half') || 'h1',
+      when: pressed('data-when') || 'jan'
+    };
+  }
+
+  function whenLabel(key, r) {
+    if (key === 'jun' && r.small && r.annual_tax < 100000) return '6월 일괄 부과';
+    return WHEN_LABEL[key];
+  }
+
+  function syncVisibility() {
+    var kind = pressed('data-kind') || 'ice';
+    $('ccField').hidden = (kind === 'ev');
+    $('ageFields').hidden = (kind === 'ev');
+  }
+
+  function render() {
+    var P = read();
+    var r = CTEngine.compute(P);
+    syncVisibility();
+
+    var isIce = (r.kind === 'ice');
+    var nLab = '', rLab = '';
+    if (isIce) {
+      var ad1 = (r.n1 > 12) ? '12년 이상' : (r.n1 + '년');
+      var ad2 = (r.n2 > 12) ? '12년 이상' : (r.n2 + '년');
+      nLab = (r.n1 === r.n2) ? ad1 : (ad1 + '/' + ad2);
+      rLab = (r.rate1 === r.rate2) ? (r.rate1 + '%') : (r.rate1 + '/' + r.rate2 + '%');
+    }
+
+    /* ── 결과 영수증 ── */
+    $('rbKind').textContent = isIce ? ('배기량 ' + fmt(r.cc) + 'cc 승용') : '전기·수소 등 그 밖의 승용';
+    $('rbAge').textContent = isIce ? ('2027년 차령 ' + nLab + ' · 경감 ' + rLab) : '차령 경감 없음 (정액 10만 원)';
+    var wl = whenLabel(r.when, r);
+    $('rbWhen').textContent = (r.fallback === 'sep_small') ? '6월 일괄 부과 (9월 대상 아님)' : wl;
+    $('rbRate').textContent = '공제 이자율 5%';
+
+    $('totalAnnual').textContent = won(r.annual_total);
+    if (isIce) {
+      $('annualSub').innerHTML = '자동차세 ' + won(r.annual_tax) + ' + 지방교육세 ' + won(r.annual_edu) +
+        ' · 배기량 × ' + r.cc_rate + '원' + (r.rate1 || r.rate2 ? ' · 차령 경감 ' + rLab : ' · 차령 경감 없음');
+    } else {
+      $('annualSub').innerHTML = '자동차세 정액 100,000원 + 지방교육세 30,000원';
+    }
+
+    $('vWhen').textContent = (r.when === 'regular') ? '정기분 (6월·12월)' : wl;
+    $('vDiscount').textContent = won(r.discount);
+    $('vPay').textContent = won(r.total_pay);
+    if (r.when === 'regular') {
+      $('vSaving').textContent = '0원 (정기분 기준)';
+    } else {
+      $('vSaving').textContent = won(r.saving) + ' (' + r.effective_rate.toFixed(2) + '%)';
+    }
+
+    /* 경고·안내 박스 */
+    var warns = [];
+    if (!isIce && r.cc === 0) { /* noop */ }
+    if (isIce && r.cc <= 0) warns.push('<b>배기량을 입력하세요.</b> 1cc 이상 넣으면 2027년 자동차세를 계산합니다.');
+    if (!isIce) warns.push('<b>전기·수소 등 그 밖의 승용자동차</b>는 배기량과 관계없이 연 100,000원 정액(지방교육세 30% 포함 130,000원)이고 차령 경감은 적용되지 않습니다(지방세법 제127조 제1항 제3호).');
+    if (r.fallback === 'sep_small') warns.push('<b>연세액 10만 원 미만 차량은 9월 연납 대상이 아닙니다.</b> 위택스 안내상 1월·3월에만 연납 신청이 가능해, 6월 일괄 부과(제2기분 세액의 5% 공제) 기준으로 계산했습니다.');
+    if (r.small && r.annual_tax < 100000 && r.fallback !== 'sep_small') warns.push('<b>연세액(자동차세) 10만 원 미만</b> — 지자체가 6월 제1기분 부과 시 전액을 부과·징수할 수 있으며(지방세법 제128조 제4항), 이때 제2기분 세액의 5%를 공제합니다. 위택스 안내상 10만 원 미만 차량은 1월·3월에만 연납 신청이 가능합니다.');
+    if (r.small && r.annual_tax === 100000) warns.push('<b>연세액(자동차세) 10만 원 이하</b> — 지자체가 6월 제1기분 부과 시 전액을 부과·징수할 수 있습니다(지방세법 제128조 제4항, 제2기분 세액의 5% 공제).');
+    if (isIce && r.reg_half === 'h2') warns.push('<b>기산일이 하반기(7~12월)</b>이면 제1기분 차령이 1년 적게, 제2기분 차령이 1년 많게 적용됩니다(지방세법 시행령 제122조 제2항).');
+    $('resultWarn').innerHTML = warns.join('<br>');
+    $('resultWarn').style.display = warns.length ? 'block' : 'none';
+
+    /* ── ① 연납 시기별 비교 ── */
+    $('cmAnnual').textContent = won(r.annual_total);
+    $('cmTax').textContent = won(r.annual_tax);
+    $('cmEdu').textContent = won(r.annual_edu);
+
+    var rowsHtml = '';
+    var i, row;
+    for (i = 0; i < r.rows.length; i++) {
+      row = r.rows[i];
+      var lab = whenLabel(row.key, r);
+      var extra = '';
+      if (r.best_key === row.key) extra += '<span class="best">가장 유리</span>';
+      if (row.key === r.when) extra += '<span class="mini">현재 선택</span>';
+      if (row.key === 'sep' && !row.available) extra += '<span class="mini off">10만 원 미만 — 신청 불가</span>';
+
+      var dCell, pCell, eCell;
+      if (row.available) {
+        dCell = won(row.discount);
+        pCell = won(row.total_pay);
+        eCell = row.effective_rate.toFixed(2) + '%';
+      } else {
+        dCell = '대상 아님'; pCell = '—'; eCell = '—';
+      }
+      rowsHtml += '<tr' + (row.key === r.when ? ' class="hi"' : '') + '>' +
+        '<td>' + lab + extra + '</td>' +
+        '<td data-label="신청·납부 기간 (2027)">' + WHEN_PERIOD[row.key] + '</td>' +
+        '<td data-label="공제 계산식">' + (row.key === 'jun' && row.small_lump ? '제2기분 세액 × 5% (제128조 제4항)' : WHEN_FORMULA[row.key]) + '</td>' +
+        '<td class="num" data-label="공제액">' + dCell + '</td>' +
+        '<td class="num" data-label="납부액">' + pCell + '</td>' +
+        '<td class="num" data-label="절감률">' + eCell + '</td>' +
+        '</tr>';
+    }
+    $('compareBody').innerHTML = rowsHtml;
+
+    var bestRow = null;
+    for (i = 0; i < r.rows.length; i++) if (r.rows[i].key === r.best_key) bestRow = r.rows[i];
+    var cNote = '가장 유리한 방법은 <b>' + whenLabel(r.best_key, r) + '</b> — 정기분(' + won(r.annual_total) + ') 대비 <b>' + won(bestRow ? bestRow.saving : 0) + '</b>을 아낍니다. ' +
+      '1월이 가장 많은 이유는 공제 이자율 5%가 연세액 전체가 아니라 2월 1일~12월 31일 334일분에만 적용되어 실효 약 4.58%가 되기 때문입니다. ' +
+      '실제 공제액은 위택스·이택스 신고 화면의 금액이 기준이며, 2027년 1월 기한은 1월 31일(일)이 일요일이라 2월 1일(월)까지입니다.';
+    if (r.small) cNote += ' 연세액이 10만 원 이하인 차는 지자체가 6월 제1기분 부과 시 전액을 부과할 수 있습니다(제128조 제4항).';
+    $('compareNote').innerHTML = cNote;
+
+    /* ── ② 계산 내역 ── */
+    var badges = [];
+    if (isIce) badges.push('<span class="badge b-conf">비영업용 승용 ' + fmt(r.cc) + 'cc · 1cc당 ' + r.cc_rate + '원</span>');
+    else badges.push('<span class="badge b-conf">그 밖의 승용(전기·수소 등) · 연 100,000원 정액</span>');
+    badges.push('<span class="badge b-conf">차령 경감 ' + (isIce ? (r.rate1 || r.rate2 ? rLab + ' (' + nLab + ')' : '없음 (' + nLab + ')') : '해당 없음') + '</span>');
+    badges.push('<span class="badge b-conf">지방교육세 30%</span>');
+    if (r.small) badges.push('<span class="badge b-plan">연세액 10만 원 이하 — 6월 일괄 부과 가능</span>');
+    $('detailBadges').innerHTML = badges.join('');
+
+    var age1 = isIce ? (r.n1 > 12 ? '12년 이상' : r.n1 + '년') : '—';
+    var age2 = isIce ? (r.n2 > 12 ? '12년 이상' : r.n2 + '년') : '—';
+    var rt1 = isIce ? (r.rate1 + '%') : '—';
+    var rt2 = isIce ? (r.rate2 + '%') : '—';
+    var rtY = '—';
+    if (isIce) rtY = (r.rate1 === r.rate2) ? (r.rate1 + '%') : ('제1기분 ' + r.rate1 + '% · 제2기분 ' + r.rate2 + '%');
+    var baseLabel = isIce ? '경감 전 연세액 (배기량 × cc당 세액)' : '정액 연세액 (그 밖의 승용자동차)';
+
+    $('detailBody').innerHTML =
+      '<tr><td>차령</td><td class="num" data-label="제1기분 (1~6월)">' + age1 + '</td><td class="num" data-label="제2기분 (7~12월)">' + age2 + '</td><td class="num" data-label="연간">' + (isIce ? '—' : '—') + '</td></tr>' +
+      '<tr><td>차령 경감률</td><td class="num" data-label="제1기분 (1~6월)">' + rt1 + '</td><td class="num" data-label="제2기분 (7~12월)">' + rt2 + '</td><td class="num" data-label="연간">' + rtY + '</td></tr>' +
+      '<tr><td>자동차세 (경감 후)</td><td class="num" data-label="제1기분 (1~6월)">' + won(r.q1) + '</td><td class="num" data-label="제2기분 (7~12월)">' + won(r.q2) + '</td><td class="num" data-label="연간">' + won(r.annual_tax) + '</td></tr>' +
+      '<tr><td>지방교육세 (자동차세의 30%)</td><td class="num" data-label="제1기분 (1~6월)">—</td><td class="num" data-label="제2기분 (7~12월)">—</td><td class="num" data-label="연간">' + won(r.annual_edu) + '</td></tr>' +
+      '<tr class="hi"><td>연세액 합계 (자동차세 + 지방교육세)</td><td class="num" data-label="제1기분 (1~6월)">—</td><td class="num" data-label="제2기분 (7~12월)">—</td><td class="num" data-label="연간">' + won(r.annual_total) + '</td></tr>' +
+      '<tr><td>' + baseLabel + '</td><td class="num" data-label="제1기분 (1~6월)">—</td><td class="num" data-label="제2기분 (7~12월)">—</td><td class="num" data-label="연간">' + won(r.base_annual) + '</td></tr>';
+
+    if (isIce) {
+      var halfTxt = (r.reg_half === 'h2')
+        ? ('2027 − ' + r.reg_year + ' (하반기: 제1기분 차령 ' + r.n1 + '년, 제2기분 차령 ' + r.n2 + '년)')
+        : ('2027 − ' + r.reg_year + ' + 1 = ' + r.n1 + '년');
+      if (r.n1 > 12 || r.n2 > 12) halfTxt += ' — 12년 초과는 12년으로 봄';
+      $('detailFormula').innerHTML =
+        '<div class="eq"><b>연세액 A</b> = 배기량 × cc당 세액 = ' + fmt(r.cc) + 'cc × ' + r.cc_rate + '원 = <b>' + won(r.base_annual) + '</b></div>' +
+        '<div class="eq"><b>차령 n</b> = ' + halfTxt + '</div>' +
+        '<div class="eq"><b>제1기분 세액</b> = A/2 − (A/2 × 5/100)(n − 2) = ' + fmt(r.base_annual / 2) + '원 − (' + fmt(r.base_annual / 2) + '원 × 5/100 × ' + (r.rate1 ? Math.max(r.n1 >= 12 ? 10 : r.n1 - 2, 0) : '0') + ') = <b>' + won(r.q1) + '</b></div>' +
+        '<div class="eq"><b>제2기분 세액</b> = <b>' + won(r.q2) + '</b></div>' +
+        '<div class="eq"><b>지방교육세</b> = 자동차세액 × 30/100 = ' + won(r.annual_tax) + '원 × 30/100 = <b>' + won(r.annual_edu) + '</b></div>' +
+        '<div class="eq"><b>연세액 합계</b> = ' + won(r.annual_tax) + ' + ' + won(r.annual_edu) + ' = <b>' + won(r.annual_total) + '</b></div>';
+    } else {
+      $('detailFormula').innerHTML =
+        '<div class="eq"><b>그 밖의 승용자동차</b>(전기·태양열·알코올) 비영업용 연세액 = <b>100,000원</b> (정액, 지방세법 제127조 제1항 제3호)</div>' +
+        '<div class="eq"><b>지방교육세</b> = 100,000원 × 30/100 = <b>30,000원</b> (제151조 제1항 제7호)</div>' +
+        '<div class="eq"><b>연세액 합계</b> = 100,000원 + 30,000원 = <b>130,000원</b> — 차령 경감 없음</div>';
+    }
+    $('detailNote').textContent = '원 미만은 버리고 계산했습니다(지방자치단체 고지 방식에 따라 1~10원 차이가 날 수 있음). 각 기분세액은 지방세법 제127조 제1항 제2호의 A/2 − (A/2 × 5/100)(n − 2)을 그대로 적용했습니다. 지방교육세는 공제 후 자동차세액의 30%로 계산했습니다.';
+
+    /* ── 스크린리더 상태 ── */
+    $('liveStatus').textContent = '계산 완료: 2027년 자동차세 연세액 ' + won(r.annual_total) + ', ' + wl + ' 시 납부액 ' + won(r.total_pay) + ', 절감 ' + won(r.saving) + '.';
+  }
+
+  function applyPersona(name) {
+    var p = PERSONAS[name] || DEFAULTS;
+    setPressed('data-kind', p.kind);
+    $('cc').value = p.cc;
+    $('regYear').value = p.reg_year;
+    setPressed('data-half', p.reg_half);
+    setPressed('data-when', p.when);
+    render();
+  }
+
+  /* ── 이벤트 ── */
+  document.querySelectorAll('[data-kind]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setPressed('data-kind', b.getAttribute('data-kind'));
+      render();
+    });
+  });
+  document.querySelectorAll('[data-half]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setPressed('data-half', b.getAttribute('data-half'));
+      render();
+    });
+  });
+  document.querySelectorAll('[data-when]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setPressed('data-when', b.getAttribute('data-when'));
+      render();
+    });
+  });
+  document.querySelectorAll('[data-cc]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $('cc').value = fmt(toNum(b.getAttribute('data-cc')));
+      render();
+    });
+  });
+  document.querySelectorAll('[data-persona]').forEach(function (b) {
+    b.addEventListener('click', function () { applyPersona(b.getAttribute('data-persona')); });
+  });
+  $('cc').addEventListener('input', function () {
+    var v = toNum(this.value);
+    this.value = v ? fmt(v) : '';
+    render();
+  });
+  $('regYear').addEventListener('change', render);
+  $('calcBtn').addEventListener('click', function () {
+    render();
+    var el = $('result');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('resetBtn').addEventListener('click', function () { applyPersona('avante'); });
+
+  applyPersona('avante');
+})();
+</script>
+</body>
+</html>
