@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>For C : 5분 체크인 — 프로토타입</title>
+<meta name="description" content="[한국로슈진단] For C : 5분 체크인 — 자궁경부암 검진 준비도 체크, 출생연도별 국가검진 대상 확인, 검진기관 찾기, 전화 예약 스크립트, 검진일 캘린더 저장(.ics), FAQ. 제24회 KPR 대학생 PR 아이디어 공모전 제출용 동작 프로토타입.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10233F; --ink2:#44546B; --muted:#7A8AA0;
+  --bg:#F2F7FB; --card:#FFFFFF; --line:#E1EAF2; --line2:#D3E0EC;
+  --blue:#0E5BD8; --blue-d:#0A46B8; --blue-s:#E8F0FD;
+  --teal:#0AA6A6; --teal-s:#E1F6F5;
+  --coral:#FF6B5A; --coral-s:#FFEDEA;
+  --green:#17A673; --green-s:#E3F6EE;
+  --yellow:#E09A00; --yellow-s:#FFF5DC;
+  --gray:#7C8DA3; --gray-s:#EEF2F6;
+  --radius:22px;
+  --shadow:0 6px 22px rgba(20,60,120,.08);
+  --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font); color:var(--ink); background:#E9F1F8;
+  background-image:radial-gradient(900px 520px at 8% -8%, #D9E9FB 0%, transparent 62%),radial-gradient(800px 520px at 108% 108%, #D6F3F1 0%, transparent 60%);
+  line-height:1.55; font-size:15px; -webkit-font-smoothing:antialiased;
+}
+[hidden]{display:none !important}
+button{font-family:inherit; cursor:pointer}
+select,input{font-family:inherit; font-size:16px}
+p{margin:0}
+h1,h2,h3{margin:0; letter-spacing:-.02em}
+.keep{word-break:keep-all}
+
+/* ===== phone shell ===== */
+.stage{min-height:100dvh; display:flex; justify-content:center}
+.phone{
+  width:100%; max-width:480px; height:100dvh; background:var(--bg);
+  display:flex; flex-direction:column; position:relative; overflow:hidden;
+}
+@media (min-width:900px){
+  .stage{align-items:center; padding:28px 0}
+  .phone{height:min(900px, calc(100dvh - 56px)); border-radius:38px; border:1px solid #D6E3EF; box-shadow:0 30px 80px rgba(14,55,115,.20), 0 4px 14px rgba(14,55,115,.08)}
+}
+
+/* ===== topbar ===== */
+.topbar{
+  flex:none; display:flex; align-items:center; justify-content:space-between;
+  padding:12px 18px; background:rgba(246,250,253,.92); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line); z-index:5;
+}
+.brand{display:flex; align-items:center; gap:8px; min-width:0}
+.brand-mark{
+  background:linear-gradient(135deg,var(--blue-d),var(--teal)); color:#fff;
+  font-weight:900; font-size:13px; letter-spacing:.02em; padding:4px 9px; border-radius:9px; white-space:nowrap;
+}
+.brand-sub{font-weight:800; font-size:15px; letter-spacing:-.02em; white-space:nowrap}
+.proto-chip{
+  font-size:10px; font-weight:700; letter-spacing:.08em; color:var(--blue);
+  border:1px solid #BFD4F2; background:#F2F8FF; padding:3px 8px; border-radius:999px; white-space:nowrap;
+}
+
+/* ===== main scroll ===== */
+.main{flex:1; overflow-y:auto; overflow-x:hidden; -webkit-overflow-scrolling:touch; padding:16px 16px 28px; scroll-behavior:smooth}
+.view{display:none}
+.view.active{display:block; animation:rise .22s ease}
+@keyframes rise{from{opacity:.0; transform:translateY(6px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){ .view.active{animation:none} }
+
+/* ===== common ===== */
+.sec-head{margin:22px 4px 10px}
+.sec-head h2{font-size:18px; font-weight:800}
+.sec-head p{font-size:12.5px; color:var(--muted); margin-top:3px}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); margin-top:12px}
+.card h3{font-size:15.5px; font-weight:800; margin-bottom:8px; display:flex; align-items:center; gap:6px}
+.small{font-size:12.5px; color:var(--muted); line-height:1.6}
+.footnote{font-size:11.5px; color:var(--muted); line-height:1.6; margin:14px 6px 0}
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  width:100%; border:none; border-radius:16px; padding:15px 16px;
+  font-size:15.5px; font-weight:800; letter-spacing:-.01em; text-decoration:none;
+  transition:transform .08s ease, filter .15s ease;
+}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.42; cursor:not-allowed}
+.btn-primary{background:var(--blue); color:#fff}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-coral{background:var(--coral); color:#fff; box-shadow:0 8px 20px rgba(255,107,90,.32)}
+.btn-soft{background:var(--blue-s); color:var(--blue-d)}
+.btn-white{background:rgba(255,255,255,.16); color:#fff; border:1.5px solid rgba(255,255,255,.55)}
+.btn-line{background:#fff; color:var(--blue-d); border:1.5px solid #C9DBF5}
+.btn-sm{width:auto; padding:9px 13px; font-size:13px; border-radius:12px}
+.btn + .btn{margin-top:9px}
+a.btn{display:flex}
+:focus-visible{outline:3px solid rgba(14,91,216,.45); outline-offset:2px; border-radius:12px}
+
+/* ===== hero ===== */
+.hero{
+  position:relative; overflow:hidden; border-radius:28px; color:#fff;
+  background:linear-gradient(152deg, #0A3FA8 0%, #0E5BD8 42%, #0AA6A6 100%);
+  padding:24px 20px 20px; box-shadow:0 16px 34px rgba(10,70,170,.28); margin-top:4px;
+}
+.hero::before{content:""; position:absolute; width:300px; height:300px; border-radius:50%; right:-140px; top:-130px; background:rgba(255,255,255,.09)}
+.hero::after{content:""; position:absolute; width:240px; height:240px; border-radius:50%; left:-120px; bottom:-150px; background:rgba(255,255,255,.07)}
+.hero-kicker{font-size:11.5px; font-weight:600; opacity:.88; letter-spacing:.01em; position:relative; z-index:1}
+.hero h1{font-size:42px; font-weight:900; line-height:1.06; margin-top:10px; letter-spacing:-.035em; position:relative; z-index:1}
+.hero-tag{font-size:16.5px; font-weight:800; margin-top:8px; position:relative; z-index:1}
+.hero-tag b{color:#FFD6CF}
+.hero p{font-size:13px; line-height:1.65; opacity:.94; margin-top:10px; max-width:270px; position:relative; z-index:1}
+.hero-cta{margin-top:18px; position:relative; z-index:1}
+.stamp{
+  position:absolute; right:12px; top:58px; width:104px; height:104px; border-radius:50%;
+  border:2px dashed rgba(255,255,255,.72); transform:rotate(-11deg);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  color:#fff; text-align:center; z-index:1; background:rgba(255,255,255,.06);
+}
+.stamp b{font-size:17px; font-weight:900; letter-spacing:.04em; line-height:1.05}
+.stamp span{font-size:9.5px; font-weight:700; letter-spacing:.14em; opacity:.9; margin-top:3px}
+.stamp i{font-style:normal; font-size:10px; margin-top:2px; color:#FFD6CF; font-weight:800}
+
+.facts{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px}
+.fact{background:#fff; border:1px solid var(--line); border-radius:16px; padding:11px 8px; text-align:center; box-shadow:0 3px 10px rgba(20,60,120,.05)}
+.fact b{display:block; font-size:13.5px; font-weight:900; color:var(--blue-d); letter-spacing:-.03em; line-height:1.25}
+.fact span{display:block; font-size:10.5px; color:var(--muted); margin-top:3px}
+
+/* quick menu */
+.qgrid{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px}
+.qcard{
+  background:#fff; border:1px solid var(--line); border-radius:18px; padding:13px 13px 12px; text-align:left;
+  box-shadow:0 3px 10px rgba(20,60,120,.05); display:flex; flex-direction:column; gap:2px; min-width:0;
+}
+.qcard .qi{font-size:21px; line-height:1.2; font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.qcard .qi.qitxt{font-size:20px}
+.qcard b{font-size:13.5px; font-weight:800; margin-top:4px; letter-spacing:-.02em}
+.qcard span{font-size:11px; color:var(--muted); line-height:1.45}
+
+/* notice strip */
+.notice{display:flex; gap:9px; align-items:flex-start; background:#FFF8E8; border:1px solid #F4E3B5; border-radius:16px; padding:11px 13px; margin-top:12px; font-size:11.5px; color:#7A5A10; line-height:1.55}
+.notice .ni{flex:none; font-size:15px; font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.res-emoji,.sc-emoji{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+
+/* ===== quiz ===== */
+.qtop{display:flex; justify-content:space-between; align-items:center; margin:16px 2px 6px; font-size:12.5px; color:var(--muted); font-weight:700}
+.qtop b{color:var(--blue); font-size:14px}
+.pbar{height:7px; background:#DCE8F5; border-radius:999px; overflow:hidden}
+.pbar i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--blue),var(--teal)); border-radius:999px; transition:width .25s ease}
+.qcardq{background:#fff; border:1px solid var(--line); border-radius:24px; padding:20px 18px; margin-top:12px; box-shadow:var(--shadow)}
+.qcardq h2{font-size:19px; font-weight:800; line-height:1.45}
+.qcardq .qhint{font-size:12.5px; color:var(--muted); margin-top:6px}
+.opts{margin-top:14px; display:flex; flex-direction:column; gap:8px}
+.opt{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+  background:#F7FAFD; border:1.5px solid var(--line2); border-radius:15px; padding:13px 13px;
+  font-size:14.5px; font-weight:600; color:var(--ink); line-height:1.4;
+}
+.opt .mark{flex:none; width:20px; height:20px; border-radius:50%; border:2px solid #B9C9DB; background:#fff; position:relative}
+.opt.multi .mark{border-radius:6px}
+.opt.selected{border-color:var(--blue); background:var(--blue-s); color:var(--blue-d); font-weight:800}
+.opt.selected .mark{border-color:var(--blue); background:var(--blue)}
+.opt.selected .mark::after{content:""; position:absolute; inset:0; margin:auto; width:8px; height:8px; background:#fff; border-radius:50%}
+.opt.multi.selected .mark::after{border-radius:2px}
+.qnav{display:flex; gap:8px; margin-top:14px}
+.qnav .btn{flex:1}
+.qnav .btn-prev{flex:0 0 92px}
+
+/* ===== result ===== */
+.res-card{border-radius:26px; padding:20px 18px; color:#fff; position:relative; overflow:hidden; margin-top:6px; box-shadow:0 14px 30px rgba(20,60,120,.2)}
+.res-card::after{content:""; position:absolute; width:220px; height:220px; border-radius:50%; right:-90px; bottom:-110px; background:rgba(255,255,255,.1)}
+.res-card[data-type="green"]{background:linear-gradient(150deg,#0A8F63,#17A673 60%,#0AA6A6)}
+.res-card[data-type="yellow"]{background:linear-gradient(150deg,#C98200,#E09A00 60%,#F2B01E)}
+.res-card[data-type="blue"]{background:linear-gradient(150deg,#0A3FA8,#0E5BD8 60%,#0AA6A6)}
+.res-card[data-type="gray"]{background:linear-gradient(150deg,#5C6E85,#7C8DA3 60%,#9FB0C3)}
+.res-top{display:flex; align-items:center; gap:12px; position:relative; z-index:1}
+.res-emoji{font-size:40px; line-height:1; flex:none}
+.res-kicker{font-size:11px; opacity:.85; font-weight:700; letter-spacing:.02em}
+.res-type{font-size:27px; font-weight:900; letter-spacing:-.03em; line-height:1.15}
+.res-desc{font-size:14px; margin-top:10px; line-height:1.6; position:relative; z-index:1; opacity:.97}
+.res-score{display:flex; align-items:flex-end; gap:8px; margin-top:14px; position:relative; z-index:1}
+.res-score b{font-size:44px; font-weight:900; line-height:1; letter-spacing:-.04em}
+.res-score span{font-size:14px; font-weight:700; opacity:.9; padding-bottom:4px}
+.res-score em{margin-left:auto; font-style:normal; font-size:12px; font-weight:700; opacity:.9; padding-bottom:4px}
+.bars{margin-top:12px; display:flex; flex-direction:column; gap:7px; position:relative; z-index:1}
+.bar-row{display:grid; grid-template-columns:42px 1fr 54px; align-items:center; gap:8px; font-size:11.5px; font-weight:700}
+.bar{height:7px; border-radius:999px; background:rgba(255,255,255,.28); overflow:hidden}
+.bar i{display:block; height:100%; background:#fff; border-radius:999px; width:0; transition:width .5s ease}
+.bar-row em{font-style:normal; text-align:right; opacity:.9; font-weight:700}
+
+.actions{display:flex; flex-direction:column; gap:9px; margin-top:12px}
+.act{background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px; display:flex; gap:12px; align-items:flex-start; box-shadow:0 3px 10px rgba(20,60,120,.05)}
+.act .num{flex:none; width:28px; height:28px; border-radius:50%; background:var(--coral-s); color:var(--coral); font-weight:900; font-size:14px; display:flex; align-items:center; justify-content:center}
+.act b{font-size:14.5px; font-weight:800; display:block; letter-spacing:-.02em}
+.act p{font-size:12.5px; color:var(--ink2); margin-top:2px; line-height:1.5}
+.act .btn{margin-top:9px; width:100%}
+
+/* share card */
+.share-wrap{margin-top:12px}
+.share-card{
+  border-radius:24px; padding:18px 16px 14px; color:#fff; position:relative; overflow:hidden;
+  background:linear-gradient(160deg,#0A3FA8 0%,#0E5BD8 45%,#0AA6A6 100%);
+  box-shadow:0 14px 30px rgba(10,70,170,.25); aspect-ratio:4/5; display:flex; flex-direction:column;
+}
+.share-card::before{content:""; position:absolute; width:220px; height:220px; border-radius:50%; right:-90px; top:-80px; background:rgba(255,255,255,.1)}
+.sc-top{display:flex; justify-content:space-between; align-items:center; position:relative; z-index:1}
+.sc-brand{font-size:13px; font-weight:900; letter-spacing:-.02em}
+.sc-stamp{width:64px; height:64px; border-radius:50%; border:1.5px dashed rgba(255,255,255,.8); transform:rotate(-10deg); display:flex; align-items:center; justify-content:center; font-size:9px; font-weight:900; letter-spacing:.04em; text-align:center; line-height:1.15}
+.sc-emoji{font-size:46px; margin-top:16px; line-height:1; position:relative; z-index:1}
+.sc-type{font-size:28px; font-weight:900; letter-spacing:-.03em; margin-top:4px; position:relative; z-index:1}
+.sc-desc{font-size:13px; line-height:1.55; margin-top:6px; opacity:.95; position:relative; z-index:1}
+.sc-score{margin-top:auto; font-size:19px; font-weight:900; position:relative; z-index:1}
+.sc-facts{font-size:11.5px; font-weight:700; opacity:.92; margin-top:4px; position:relative; z-index:1}
+.sc-foot{display:flex; justify-content:space-between; font-size:10.5px; opacity:.85; margin-top:9px; padding-top:8px; border-top:1px solid rgba(255,255,255,.28); position:relative; z-index:1}
+.share-btns{display:flex; gap:8px; margin-top:10px}
+.share-btns .btn{flex:1; margin-top:0}
+
+/* ===== target ===== */
+.field{display:block; margin-top:4px}
+.field label{display:block; font-size:12.5px; font-weight:700; color:var(--ink2); margin-bottom:6px}
+.select-wrap{position:relative}
+select.inp, input.inp{
+  width:100%; border:1.5px solid var(--line2); border-radius:14px; padding:13px 13px; background:#F9FBFD; color:var(--ink); font-weight:700; appearance:none;
+}
+select.inp{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2344546B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>"); background-repeat:no-repeat; background-position:right 13px center; padding-right:38px}
+input.inp::placeholder{color:#9FAFC2; font-weight:500}
+.tstatus{border-radius:22px; padding:18px 16px; margin-top:12px; border:1px solid var(--line); background:#fff; box-shadow:var(--shadow)}
+.tstatus[data-state="yes"]{border-color:#BFE6D6; background:linear-gradient(180deg,#F1FBF6,#FFFFFF)}
+.tstatus[data-state="no"]{border-color:#D9E2EC; background:linear-gradient(180deg,#F6F9FC,#FFFFFF)}
+.tstatus[data-state="wait"]{border-color:#E8DDBF; background:linear-gradient(180deg,#FFF9EA,#FFFFFF)}
+.tchip{display:inline-flex; align-items:center; font-size:12.5px; font-weight:800; padding:5px 10px; border-radius:999px; background:var(--blue-s); color:var(--blue-d)}
+.tstatus[data-state="yes"] .tchip{background:var(--green-s); color:#0B7A52}
+.tstatus[data-state="no"] .tchip{background:var(--gray-s); color:#4C5E74}
+.tstatus[data-state="wait"] .tchip{background:var(--yellow-s); color:#8A5B00}
+.tstatus h3{font-size:17.5px; font-weight:900; margin-top:10px; line-height:1.4; letter-spacing:-.025em}
+.trows{margin-top:12px; border-top:1px solid var(--line); padding-top:4px}
+.trow{display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-bottom:1px dashed var(--line); font-size:13px}
+.trow:last-child{border-bottom:none}
+.trow span{color:var(--muted); flex:none; font-weight:600}
+.trow b{text-align:right; font-weight:800; letter-spacing:-.01em}
+.tnote{margin-top:10px; font-size:12px; line-height:1.6; color:var(--ink2); background:#F4F8FC; border-radius:12px; padding:10px 12px}
+
+/* compare table */
+.cmp{margin-top:12px; border:1px solid var(--line); border-radius:18px; overflow:hidden; background:#fff; box-shadow:0 3px 10px rgba(20,60,120,.05)}
+.cmp-row{display:grid; grid-template-columns:78px 1fr 1fr; border-bottom:1px solid var(--line); font-size:11.5px; line-height:1.5}
+.cmp-row:last-child{border-bottom:none}
+.cmp-row > div{padding:9px 8px}
+.cmp-row .ch{background:#F2F8FF; font-weight:800; color:var(--blue-d)}
+.cmp-row .c1{background:#F4FBF7; font-weight:700; color:#0B6B4A}
+.cmp-row .c2{background:#FFF9F0; font-weight:700; color:#8A5B00}
+.cmp-head{font-size:12px; font-weight:800}
+.cmp-row .lab{color:var(--muted); font-weight:700; background:#FAFCFE}
+
+/* ===== book ===== */
+.script{background:#F7FAFD; border:1px solid var(--line); border-left:4px solid var(--blue); border-radius:14px; padding:13px 14px; font-size:13.5px; line-height:1.7; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere; color:var(--ink)}
+.script.sms{border-left-color:var(--teal)}
+.copy-row{display:flex; justify-content:flex-end; margin-top:9px}
+.steps{margin:10px 0 0; padding:0; list-style:none; counter-reset:s}
+.steps li{counter-increment:s; position:relative; padding-left:28px; font-size:12.5px; color:var(--ink2); line-height:1.55; margin-top:6px}
+.steps li::before{content:counter(s); position:absolute; left:0; top:1px; width:19px; height:19px; border-radius:50%; background:var(--blue-s); color:var(--blue-d); font-size:11px; font-weight:800; display:flex; align-items:center; justify-content:center}
+.check{display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px dashed var(--line); font-size:13.5px; font-weight:600; line-height:1.45; cursor:pointer}
+.check:last-child{border-bottom:none}
+.check input{width:20px; height:20px; accent-color:var(--blue); flex:none; margin:1px 0 0}
+.check.done span{color:var(--muted); text-decoration:line-through}
+.check-cnt{font-size:12px; font-weight:800; color:var(--blue-d); float:right}
+
+/* ===== calendar ===== */
+.date-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+.summary-box{border-radius:16px; padding:13px 14px; background:var(--blue-s); color:var(--blue-d); font-size:13px; font-weight:700; line-height:1.6; margin-top:10px}
+.summary-box b{font-weight:900}
+.summary-box .dd{font-size:22px; font-weight:900; letter-spacing:-.02em}
+.noti-card{background:#0F1E33; color:#fff; border-radius:20px; padding:14px 14px 15px; margin-top:10px}
+.noti-top{display:flex; align-items:center; gap:7px; font-size:11px; opacity:.75; font-weight:600}
+.noti-app{width:18px; height:18px; border-radius:5px; background:linear-gradient(135deg,var(--blue),var(--teal)); display:inline-block}
+.noti-title{font-size:14.5px; font-weight:800; margin-top:8px; letter-spacing:-.01em}
+.noti-body{font-size:12.5px; opacity:.86; margin-top:4px; line-height:1.55}
+.stage-btns{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+.stage-btns button{border:1px solid var(--line2); background:#fff; color:var(--ink2); font-size:12px; font-weight:700; padding:7px 10px; border-radius:999px}
+.stage-btns button.on{background:var(--blue); border-color:var(--blue); color:#fff}
+
+/* ===== faq ===== */
+.faq-item{background:#fff; border:1px solid var(--line); border-radius:16px; margin-top:8px; box-shadow:0 3px 10px rgba(20,60,120,.04); overflow:hidden}
+.faq-item summary{list-style:none; cursor:pointer; padding:14px 14px; font-size:14px; font-weight:800; display:flex; gap:9px; align-items:flex-start; letter-spacing:-.01em; line-height:1.45}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary .q{flex:none; width:22px; height:22px; border-radius:7px; background:var(--coral-s); color:var(--coral); font-weight:900; font-size:12.5px; display:flex; align-items:center; justify-content:center; margin-top:1px}
+.faq-item summary .chev{margin-left:auto; flex:none; color:var(--muted); font-size:13px; transition:transform .2s ease; margin-top:2px}
+.faq-item details[open] summary .chev{transform:rotate(180deg)}
+.faq-item .faq-a{padding:0 14px 14px 45px; font-size:13px; color:var(--ink2); line-height:1.7}
+.faq-item .faq-a b{color:var(--ink)}
+
+/* ===== tabbar ===== */
+.tabbar{
+  flex:none; display:grid; grid-template-columns:repeat(6,1fr);
+  background:rgba(252,254,255,.96); backdrop-filter:blur(10px);
+  border-top:1px solid var(--line); padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+  z-index:6;
+}
+.tab{
+  border:none; background:none; padding:5px 0 3px; display:flex; flex-direction:column; align-items:center; gap:1px;
+  color:#8A9BB0; font-size:10.5px; font-weight:700; letter-spacing:-.01em; min-width:0;
+}
+.tab .ico{font-size:19px; line-height:1.15; filter:grayscale(1) opacity(.6); transition:transform .15s ease, filter .15s ease}
+.tab.active{color:var(--blue)}
+.tab.active .ico{filter:none; transform:translateY(-1px)}
+.tab.active::after{content:""; width:4px; height:4px; border-radius:50%; background:var(--coral); margin-top:1px}
+
+/* ===== toast ===== */
+.toast{
+  position:absolute; left:50%; bottom:92px; transform:translate(-50%, 14px);
+  background:#13253F; color:#fff; font-size:13px; font-weight:700; padding:11px 16px; border-radius:999px;
+  opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease; z-index:20; white-space:nowrap; max-width:92%; overflow:hidden; text-overflow:ellipsis;
+}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+
+@media (max-width:359px){
+  .hero h1{font-size:36px}
+  .stamp{transform:rotate(-11deg) scale(.86); transform-origin:top right}
+  .tab{font-size:9.5px}
+  .date-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="phone" id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">For C</span>
+      <span class="brand-sub">5분 체크인</span>
+    </div>
+    <span class="proto-chip">PROTOTYPE</span>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- ================= HOME ================= -->
+    <section class="view active" id="view-home" aria-label="홈">
+      <div class="hero">
+        <div class="stamp" aria-hidden="true"><b>CHECK-IN</b><span>FOR C</span><i>5 MIN</i></div>
+        <div class="hero-kicker">한국로슈진단 For C 캠페인 · 동작 프로토타입</div>
+        <h1>5분 체크인</h1>
+        <div class="hero-tag">5분의 체크, <b>2년의 안심</b></div>
+        <p class="keep">자궁경부암 국가검진, 20세부터 2년마다. 대상자라면 무료예요. 지금, 나를 체크인해요.</p>
+        <div class="hero-cta">
+          <button class="btn btn-coral" id="hero-start" type="button">검진 준비도 체크 시작하기 →</button>
+          <button class="btn btn-white" type="button" data-goto="target">내 출생연도로 대상 확인</button>
+        </div>
+      </div>
+
+      <div class="facts" aria-label="핵심 사실 3가지">
+        <div class="fact"><b>20세부터</b><span>국가검진 시작</span></div>
+        <div class="fact"><b>2년마다</b><span>검진 주기</span></div>
+        <div class="fact"><b>대상자라면 무료</b><span>공단 전액부담</span></div>
+      </div>
+
+      <div class="qgrid">
+        <button class="qcard" type="button" data-goto="check"><span class="qi">✅</span><b>검진 준비도 체크</b><span>10문항 · 2분이면 내 유형이 나와요</span></button>
+        <button class="qcard" type="button" data-goto="target"><span class="qi">🎂</span><b>출생연도 대상 확인</b><span>2027년 내가 검진 받는 해인지</span></button>
+        <button class="qcard" type="button" data-goto="book"><span class="qi">📞</span><b>예약 돕기</b><span>기관 찾기 · 전화 스크립트 · 준비물</span></button>
+        <button class="qcard" type="button" data-goto="cal"><span class="qi">📅</span><b>캘린더 저장</b><span>검진일 .ics 저장 + C-데이 알림</span></button>
+        <button class="qcard" type="button" data-goto="faq" style="grid-column:1 / -1; flex-direction:row; align-items:center; gap:11px">
+          <span class="qi">💬</span>
+          <span style="min-width:0"><b style="display:block; margin-top:0">궁금증 FAQ</b><span>생리 중 검진 · 통증 · 준비물 · 남성 동반</span></span>
+        </button>
+      </div>
+
+      <div class="notice">
+        <span class="ni">🧪</span>
+        <span>이 화면은 제24회 KPR 대학생 PR 아이디어 공모전 제출용 <b>동작 프로토타입</b>이에요. 실제 캠페인 사이트가 아니며, 입력한 내용은 이 기기 안에서만 쓰여요(서버로 보내지 않아요).</span>
+      </div>
+    </section>
+
+    <!-- ================= CHECK (quiz) ================= -->
+    <section class="view" id="view-check" aria-label="검진 준비도 체크">
+
+      <!-- intro -->
+      <div id="quiz-intro">
+        <div class="sec-head" style="margin-top:6px">
+          <h2>✅ 검진 준비도 체크</h2>
+          <p>10개 질문에 답하면, 지금 나에게 필요한 다음 한 걸음을 알려드려요.</p>
+        </div>
+        <div class="card">
+          <div style="font-size:40px; line-height:1">🧭</div>
+          <h3 style="margin-top:8px">먼저, 출생연도만 알려주세요</h3>
+          <p class="small keep">출생연도는 2027년 국가검진 대상 여부(홀수년도 출생)를 확인하는 데에만 써요. 나이는 저장하지 않아요.</p>
+          <label class="field" style="margin-top:12px">
+            <span class="sr-only" style="position:absolute;left:-9999px">출생연도</span>
+            <div class="select-wrap">
+              <select class="inp" id="intro-year" aria-label="출생연도 선택">
+                <option value="" disabled selected>출생연도를 선택해 주세요</option>
+              </select>
+            </div>
+          </label>
+          <button class="btn btn-primary" id="quiz-start-btn" type="button" style="margin-top:11px">체크 시작하기 →</button>
+          <p class="small" style="margin-top:10px">🔒 익명 · 답변은 이 기기 밖으로 나가지 않아요.</p>
+        </div>
+        <div class="notice"><span class="ni">💛</span><span>정답을 맞히는 시험이 아니에요. 지금 알고 있는 그대로 골라주세요. 결과는 "다음에 뭘 하면 되는지"를 알려주는 참고 점수예요.</span></div>
+      </div>
+
+      <!-- quiz body -->
+      <div id="quiz-body" hidden>
+        <div class="qtop"><span>검진 준비도 체크</span><span><b id="q-step">1</b> / 10</span></div>
+        <div class="pbar" aria-hidden="true"><i id="quiz-progress"></i></div>
+        <div class="qcardq" role="group" aria-live="polite">
+          <h2 id="q-title"></h2>
+          <p class="qhint" id="q-hint"></p>
+          <div class="opts" id="q-options"></div>
+        </div>
+        <div class="qnav">
+          <button class="btn btn-line btn-prev" id="q-prev" type="button">← 이전</button>
+          <button class="btn btn-primary" id="q-next" type="button" disabled>다음 →</button>
+        </div>
+      </div>
+
+      <!-- result -->
+      <div id="quiz-result" hidden>
+        <div class="res-card" id="res-card" data-type="yellow">
+          <div class="res-top">
+            <div class="res-emoji" id="res-emoji">🟡</div>
+            <div>
+              <div class="res-kicker">나의 검진 준비도 유형</div>
+              <div class="res-type" id="res-type">대상인데 미수검</div>
+            </div>
+          </div>
+          <p class="res-desc keep" id="res-desc"></p>
+          <div class="res-score">
+            <b id="res-score">0</b><span>점</span><em id="res-score-label">준비도</em>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><span>지식</span><div class="bar"><i id="bar-k"></i></div><em id="val-k">0/40</em></div>
+            <div class="bar-row"><span>경험</span><div class="bar"><i id="bar-e"></i></div><em id="val-e">0/30</em></div>
+            <div class="bar-row"><span>계획</span><div class="bar"><i id="bar-p"></i></div><em id="val-p">0/30</em></div>
+          </div>
+        </div>
+
+        <div class="sec-head"><h2>맞춤 액션 3단계</h2><p>지금 바로 이어서 해볼 수 있어요.</p></div>
+        <div class="actions" id="res-actions"></div>
+
+        <div class="sec-head"><h2>결과 카드 미리보기</h2><p>인스타 스토리에 공유할 수 있는 4:5 카드예요.</p></div>
+        <div class="share-wrap">
+          <div class="share-card" id="share-card" aria-hidden="true">
+            <div class="sc-top">
+              <span class="sc-brand">For C : 5분 체크인</span>
+              <span class="sc-stamp">CHECK<br>-IN</span>
+            </div>
+            <div class="sc-emoji" id="sc-emoji">🟡</div>
+            <div class="sc-type" id="sc-type">대상인데 미수검</div>
+            <div class="sc-desc keep" id="sc-desc"></div>
+            <div class="sc-score" id="sc-score">준비도 0점</div>
+            <div class="sc-facts">20세부터 · 2년마다 · 대상자라면 무료</div>
+            <div class="sc-foot"><span id="sc-date"></span><span>#ForC #5분체크인</span></div>
+          </div>
+          <div class="share-btns">
+            <button class="btn btn-primary" id="save-card-btn" type="button">🖼️ 이미지로 저장</button>
+            <button class="btn btn-line" id="copy-share-btn" type="button">공유 문구 복사</button>
+          </div>
+        </div>
+
+        <button class="btn btn-soft" id="quiz-retry-btn" type="button" style="margin-top:12px">다시 체크하기</button>
+        <p class="footnote">이 결과는 진단이 아니에요. 검진·진단·치료에 관한 결정은 의료진과 상담하세요. 결과와 답변은 이 기기 안에서만 쓰여요.</p>
+      </div>
+    </section>
+
+    <!-- ================= TARGET ================= -->
+    <section class="view" id="view-target" aria-label="출생연도 대상 확인">
+      <div class="sec-head" style="margin-top:6px">
+        <h2>🎂 출생연도로 대상 확인</h2>
+        <p>2027년, 내가 국가암검진 대상인지 바로 확인해요. (여성 기준)</p>
+      </div>
+      <div class="card">
+        <label class="field">
+          <span style="display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:6px">출생연도</span>
+          <div class="select-wrap">
+            <select class="inp" id="target-year" aria-label="출생연도 선택">
+              <option value="">출생연도를 선택해 주세요</option>
+            </select>
+          </div>
+        </label>
+        <div id="target-out" data-state="empty" aria-live="polite">
+          <div class="tstatus" data-state="empty">
+            <span class="tchip">2027년 기준</span>
+            <h3>출생연도를 고르면 바로 알려드려요</h3>
+            <p class="small" style="margin-top:6px">국가암검진은 출생연도 홀·짝에 따라 검진받는 해가 달라요. 2027년은 홀수년도 출생자 차례예요.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📌 국가암검진 기본 (자궁경부암)</h3>
+        <div class="trows" style="margin-top:6px; border-top:none; padding-top:0">
+          <div class="trow"><span>대상</span><b>만 20세 이상 여성</b></div>
+          <div class="trow"><span>주기</span><b>2년마다</b></div>
+          <div class="trow"><span>검사 방법</span><b>자궁경부세포검사 (1차)</b></div>
+          <div class="trow"><span>비용</span><b>국가검진 대상자라면 공단 전액부담</b></div>
+          <div class="trow"><span>검진 연도</span><b>출생연도 홀·짝 교차 (2027년 = 홀수년도 출생)</b></div>
+        </div>
+        <p class="small" style="margin-top:8px">출처: 보건복지부 국가암검진사업·국민건강보험 정책센터(2026). 20세 이상 여성·2년 주기·세포검사·공단 전액부담은 공식 안내 기준이에요.</p>
+      </div>
+
+      <div class="sec-head"><h2>HPV DNA 검사는 뭐가 다른가요?</h2><p>헷갈리기 쉬운 두 검사를 나란히 놓고 봐요.</p></div>
+      <div class="cmp" role="table" aria-label="국가암검진과 HPV DNA 검사 비교">
+        <div class="cmp-row" role="row">
+          <div class="lab" role="cell"></div>
+          <div class="ch cmp-head" role="columnheader">국가암검진 1차</div>
+          <div class="ch cmp-head" role="columnheader">HPV DNA 검사</div>
+        </div>
+        <div class="cmp-row" role="row"><div class="lab">검사</div><div class="c1">자궁경부세포검사</div><div class="c2">고위험 HPV 감염 여부 확인<br>(16·18형 구분)</div></div>
+        <div class="cmp-row" role="row"><div class="lab">대상·주기</div><div class="c1">만 20세 이상 여성 · 2년마다</div><div class="c2">국가검진 1차 항목 아님<br>진료 시 상담해 선택</div></div>
+        <div class="cmp-row" role="row"><div class="lab">비용</div><div class="c1">국가검진 대상자라면 공단 전액부담</div><div class="c2">국가검진 외 비용 (기관마다 달라요)</div></div>
+        <div class="cmp-row" role="row"><div class="lab">권고</div><div class="c1">국가암검진 기본 검사</div><div class="c2">WHO가 1차 검진 방법으로 권고</div></div>
+      </div>
+      <p class="footnote">HPV DNA 검사는 WHO가 자궁경부암 1차 검진 방법으로 권고하고 있고, 2027년 상반기 검진 권고안 개정이 논의되고 있어요. 다만 <b>현재 국가암검진 1차 항목은 세포검사</b>예요. HPV DNA 검사를 받으면 비용과 주기는 기관·검사에 따라 달라질 수 있어요.</p>
+    </section>
+
+    <!-- ================= BOOK ================= -->
+    <section class="view" id="view-book" aria-label="예약 돕기">
+      <div class="sec-head" style="margin-top:6px">
+        <h2>📞 예약 돕기</h2>
+        <p>기관 찾기부터 전화·문자 첫마디까지, 5분이면 예약 준비 끝.</p>
+      </div>
+
+      <div class="card">
+        <h3>① 가까운 검진기관 찾기</h3>
+        <p class="small keep">국민건강보험공단 '검진기관 찾기'에서 동네 병원·산부인과를 찾아볼 수 있어요. 검진유형에서 <b>'암검진 → 자궁경부암'</b>을 골라주세요.</p>
+        <a class="btn btn-primary" id="nhis-link" href="https://www.nhis.or.kr/nhis/healthin/retrieveExmdAdminSearch.do" target="_blank" rel="noopener noreferrer" style="margin-top:11px">공단 검진기관 찾기 바로가기 ↗</a>
+        <ol class="steps">
+          <li>지역: 시·도 → 시·군·구를 고르세요.</li>
+          <li>검진기관 구분: 암검진 → <b>자궁경부암</b>을 선택하세요.</li>
+          <li>검색해서 나온 기관에 전화로 "자궁경부암 국가검진 예약"이라고 말하면 돼요.</li>
+        </ol>
+        <p class="small" style="margin-top:8px">기관 정보는 검색 시점에 따라 다를 수 있어요. 방문 전에 꼭 전화로 확인해 주세요.</p>
+      </div>
+
+      <div class="card">
+        <h3>② 전화 예약 스크립트 — 처음이라면</h3>
+        <p class="small">그대로 읽어도 돼요. "처음이라 예약 문의드려요" 한마디면 충분해요.</p>
+        <div class="script" id="script-phone" style="margin-top:10px">안녕하세요, 자궁경부암 국가검진 대상자인데요. 처음이라 예약 문의드려요.
+
+1. 자궁경부암 검진 예약이 가능한 날짜가 언제인가요?
+2. 검사는 얼마나 걸리고, 준비물이 있을까요?
+3. 생리 중이면 피해야 하는지도 알려주세요.
+
+감사합니다!</div>
+        <div class="copy-row"><button class="btn btn-soft btn-sm" type="button" data-copy="script-phone">📋 전화 스크립트 복사</button></div>
+
+        <h3 style="margin-top:16px">짧은 전화 한 줄</h3>
+        <div class="script" id="script-phone-short" style="margin-top:8px">안녕하세요, 자궁경부암 국가검진 예약 문의드려요. 검진 가능한 시간대와 준비물을 알려주실 수 있을까요? 감사합니다.</div>
+        <div class="copy-row"><button class="btn btn-soft btn-sm" type="button" data-copy="script-phone-short">📋 짧은 스크립트 복사</button></div>
+      </div>
+
+      <div class="card">
+        <h3>③ 문자 템플릿</h3>
+        <p class="small">전화가 부담스럽거나 예약이 안 될 때, 문자로 보내보세요.</p>
+        <div class="script sms" id="script-sms" style="margin-top:10px">[자궁경부암 국가검진 예약 문의]
+안녕하세요. 자궁경부암 국가검진 대상자예요.
+검진 가능한 날짜·시간과 준비물, 소요 시간을 알려주실 수 있나요?
+처음이라 궁금해요. 감사합니다 :)</div>
+        <div class="copy-row"><button class="btn btn-soft btn-sm" type="button" data-copy="script-sms">📋 문자 템플릿 복사</button></div>
+      </div>
+
+      <div class="card">
+        <h3>④ 준비물 체크 <span class="check-cnt" id="check-cnt">0 / 5</span></h3>
+        <label class="check"><input type="checkbox" data-prep><span>신분증 (주민등록증·운전면허증·여권 등)</span></label>
+        <label class="check"><input type="checkbox" data-prep><span>검진표 — 전자문서 확인, 못 받았으면 공단(1577-1000)에 발급 요청</span></label>
+        <label class="check"><input type="checkbox" data-prep><span>생리 중이 아닌 날로 예약했는지</span></label>
+        <label class="check"><input type="checkbox" data-prep><span>검진 전날은 질 세정·질정·성관계를 쉬어요 (기관 안내가 우선)</span></label>
+        <label class="check"><input type="checkbox" data-prep><span>예약 시간 10분 전에 도착하기</span></label>
+      </div>
+      <p class="footnote">준비물·주의사항은 기관마다 안내가 다를 수 있어요. 예약할 때 함께 물어보는 게 가장 정확해요.</p>
+    </section>
+
+    <!-- ================= CALENDAR ================= -->
+    <section class="view" id="view-cal" aria-label="검진일 캘린더 저장">
+      <div class="sec-head" style="margin-top:6px">
+        <h2>📅 검진일 캘린더 저장</h2>
+        <p>날짜를 정하면 캘린더 파일(.ics)과 2년 뒤 'C-데이' 알림까지 만들어드려요.</p>
+      </div>
+
+      <div class="card">
+        <div class="date-grid">
+          <label class="field">
+            <span style="display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:6px">검진일 *</span>
+            <input class="inp" type="date" id="cal-date" aria-label="검진일">
+          </label>
+          <label class="field">
+            <span style="display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:6px">검진 시간 (선택)</span>
+            <input class="inp" type="time" id="cal-time" aria-label="검진 시간">
+          </label>
+        </div>
+        <label class="field" style="margin-top:10px">
+          <span style="display:block;font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:6px">기관 이름 (선택)</span>
+          <input class="inp" type="text" id="cal-place" maxlength="30" placeholder="예: ○○산부인과" aria-label="기관 이름">
+        </label>
+
+        <div class="summary-box" id="cal-summary" hidden></div>
+
+        <button class="btn btn-primary" id="ics-btn" type="button" disabled style="margin-top:11px">📅 캘린더 파일(.ics) 받기</button>
+        <p class="small" id="cal-saved" aria-live="polite" style="margin-top:8px"></p>
+        <p class="small" style="margin-top:4px">휴대폰 캘린더 앱에서 .ics 파일을 열면 '일정 추가'를 누르면 돼요. 앱에 따라 파일 앱에서 먼저 열어야 할 수 있어요.</p>
+      </div>
+
+      <div class="sec-head"><h2>C-데이 리마인드 미리보기</h2><p>실제 서비스에서는 알림톡·이메일·캘린더로 보내드려요.</p></div>
+      <div class="card" style="padding:16px">
+        <div class="noti-card" aria-live="polite">
+          <div class="noti-top"><span class="noti-app"></span><span>For C : 5분 체크인</span><span style="margin-left:auto" id="noti-when">지금</span></div>
+          <div class="noti-title" id="noti-title">검진일을 먼저 골라주세요</div>
+          <div class="noti-body" id="noti-body">검진 날짜를 입력하면 D-7 · D-1 · 당일 아침 · 2년 뒤 C-데이 알림이 이렇게 도착해요.</div>
+        </div>
+        <div class="stage-btns" role="group" aria-label="알림 시점 미리보기">
+          <button type="button" data-stage="7">D-7 · 일주일 전</button>
+          <button type="button" data-stage="1">D-1 · 하루 전</button>
+          <button type="button" data-stage="0">D-day · 당일 아침</button>
+          <button type="button" data-stage="cday">C-데이 · 2년 뒤</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🗓️ C-데이란?</h3>
+        <p class="small keep">검진일을 생일처럼 저장해 두고, <b>2년 뒤 다음 검진 차례</b>를 다시 알려드려요. 국가암검진 주기가 2년이라 딱 맞아요. 검진을 마치면 '체크인 완료' 스탬프가 찍히고, 2년 뒤 C-데이에 다시 만나요.</p>
+      </div>
+      <p class="footnote">프로토타입에서는 캘린더 파일(.ics)이 실제로 만들어지고, 알림 발송은 화면 미리보기로만 보여드려요.</p>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="view" id="view-faq" aria-label="자주 묻는 질문">
+      <div class="sec-head" style="margin-top:6px">
+        <h2>💬 궁금증 FAQ</h2>
+        <p>묻기 어려웠던 것들, 여기에 모았어요. (일반 안내 · 의료진 검수 전 초안)</p>
+      </div>
+
+      <div class="faq-item"><details>
+        <summary><span class="q">Q</span><span>생리 중에도 검진받을 수 있나요?</span><span class="chev">▾</span></summary>
+        <div class="faq-a">생리 중에는 피가 섞여 검사에 영향을 줄 수 있어, 보통 <b>생리 끝나고 3~7일 뒤</b>에 받는 게 좋다고 안내돼요. 병원마다 기준이 조금씩 다를 수 있으니 예약할 때 "생리 중이면 언제가 좋을까요?"라고 꼭 물어보세요. <b>병원 안내가 우선</b>이에요.</div>
+      </details></div>
+
+      <div class="faq-item"><details>
+        <summary><span class="q">Q</span><span>아픈가요? 얼마나 걸려요?</span><span class="chev">▾</span></summary>
+        <div class="faq-a">자궁경부세포검사는 질경을 넣어 자궁경부의 세포를 부드럽게 채취하는 검사로, 채취 자체는 몇 초~1분 내외이고 <b>진료실에서 5분 안팎</b>이면 끝나요(기관마다 달라요). 불편함이 있을 수 있지만 대부분 금방 끝나고, 힘을 빼고 깊게 숨을 쉬면 도움이 돼요. "통증이 걱정돼요"라고 미리 말하면 안내를 받을 수 있어요.</div>
+      </details></div>
+
+      <div class="faq-item"><details>
+        <summary><span class="q">Q</span><span>준비물이 있나요? 전날에 뭘 피해야 하나요?</span><span class="chev">▾</span></summary>
+        <div class="faq-a"><b>신분증</b>(주민등록증·운전면허증·여권 등)과 <b>검진표</b>를 챙겨요. 검진표를 못 받았거나 잃어버렸으면 국민건강보험공단(1577-1000)에 발급을 요청할 수 있어요. 검사 전날은 성관계·질 세정·질정 사용을 피하는 게 좋다고 안내돼요. 자세한 건 기관 안내를 따라 주세요.</div>
+      </details></div>
+
+      <div class="faq-item"><details>
+        <summary><span class="q">Q</span><span>남자친구나 남편도 같이 가도 되나요? 남성도 검사하나요?</span><span class="chev">▾</span></summary>
+        <div class="faq-a">검진은 <b>본인만</b> 받으면 돼요. 대기실에 함께 오는 건 괜찮은 곳이 많지만, 검사실 동반은 병원마다 달라 예약할 때 물어보세요. 남성은 국가암검진 대상이 아니에요. HPV는 남성도 감염될 수 있어 HPV 백신 접종 상담을 받을 수 있으니 궁금하면 병원에서 물어보세요.</div>
+      </details></div>
+
+      <div class="faq-item"><details>
+        <summary><span class="q">Q</span><span>HPV DNA 검사는 뭐예요? 국가검진이랑 다른 건가요?</span><span class="chev">▾</span></summary>
+        <div class="faq-a">현재 국가암검진 1차 검사는 <b>자궁경부세포검사</b>(2년마다)예요. HPV DNA 검사는 자궁경부암의 주요 원인인 고위험 HPV 감염 여부와 16·18형을 확인하는 검사로, <b>WHO가 1차 검진 방법으로 권고</b>하고 있어요. 다만 현재 국가검진 1차 항목은 아니어서 비용은 기관마다 달라요. 원하면 진료 때 상담해 보세요. (2027년 상반기 검진 권고안 개정 논의 중)</div>
+      </details></div>
+
+      <div class="faq-item"><details>
+        <summary><span class="q">Q</span><span>어디서 받나요? 예약은 꼭 해야 하나요?</span><span class="chev">▾</span></summary>
+        <div class="faq-a">동네 산부인과·병원·보건소에서 받을 수 있어요. 기관마다 예약 방식이 달라 <b>'검진기관 찾기'에서 확인한 뒤 전화로 미리 예약</b>하는 게 편해요. '예약 돕기' 탭에 전화 스크립트와 문자 템플릿을 준비해 뒀어요.</div>
+      </details></div>
+
+      <div class="faq-item"><details>
+        <summary><span class="q">Q</span><span>정말 무료인가요?</span><span class="chev">▾</span></summary>
+        <div class="faq-a">자궁경부암 국가검진은 <b>국가검진 대상자라면 공단 전액부담</b>으로 본인부담이 없어요. 다만 '국가검진 대상자'일 때이고, HPV DNA 검사나 함께 받는 다른 검사는 비급여·본인부담이 있을 수 있어요. 출생연도로 2027년 대상인지 먼저 확인해 보세요.</div>
+      </details></div>
+
+      <div class="faq-item"><details>
+        <summary><span class="q">Q</span><span>올해 차례인데 지난번에 못 받았어요. 올해 받을 수 있나요?</span><span class="chev">▾</span></summary>
+        <div class="faq-a">지난해 미수검자는 <b>공단에 요청하면 올해 검진 대상으로 추가 등록</b>이 가능해요. 다만 비용 부담이 달라질 수 있으니 국민건강보험공단(1577-1000)에 먼저 문의해 보세요.</div>
+      </details></div>
+
+      <div class="notice" style="margin-top:14px"><span class="ni">🩺</span><span>이 FAQ는 일반적인 안내예요. 진단·검사·치료에 관한 결정은 의료진과 상담하세요. 이 내용은 최종 배포 전 의료진 검수를 거쳐요. 출처: 보건복지부 국가암검진사업, 국민건강보험, 한국로슈진단, WHO 권고 관련 보도(2026).</span></div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" aria-label="화면 이동">
+    <button class="tab active" type="button" data-view="home" aria-current="page"><span class="ico" aria-hidden="true">🏠</span><span>홈</span></button>
+    <button class="tab" type="button" data-view="check"><span class="ico" aria-hidden="true">✅</span><span>체크</span></button>
+    <button class="tab" type="button" data-view="target"><span class="ico" aria-hidden="true">🎂</span><span>대상</span></button>
+    <button class="tab" type="button" data-view="book"><span class="ico" aria-hidden="true">📞</span><span>예약</span></button>
+    <button class="tab" type="button" data-view="cal"><span class="ico" aria-hidden="true">📅</span><span>알림</span></button>
+    <button class="tab" type="button" data-view="faq"><span class="ico" aria-hidden="true">💬</span><span>FAQ</span></button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* ---------------- constants ---------------- */
+  var YEAR = 2027;
+  var BIRTH_MIN = 1980;
+  var BIRTH_MAX = 2012;
+
+  /* ---------------- toast ---------------- */
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2300);
+  }
+
+  /* ---------------- tab navigation ---------------- */
+  var VIEWS = ['home', 'check', 'target', 'book', 'cal', 'faq'];
+  function switchView(name){
+    if(VIEWS.indexOf(name) === -1) return;
+    $$('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + name); });
+    $$('.tab').forEach(function(b){
+      var on = b.dataset.view === name;
+      b.classList.toggle('active', on);
+      if(on){ b.setAttribute('aria-current', 'page'); } else { b.removeAttribute('aria-current'); }
+    });
+    $('#main').scrollTop = 0;
+    try { history.replaceState(null, '', '#' + name); } catch(e){}
+  }
+  $$('.tab').forEach(function(b){ b.addEventListener('click', function(){ switchView(b.dataset.view); }); });
+  $$('[data-goto]').forEach(function(b){ b.addEventListener('click', function(){ switchView(b.dataset.goto); }); });
+
+  /* ---------------- eligibility (2027 기준, 여성) ---------------- */
+  function eligibility(birthYear){
+    var age = YEAR - birthYear;
+    var sameParity = (birthYear % 2) === (YEAR % 2);
+    var isTarget2027 = age >= 20 && sameParity;
+    var first = YEAR;
+    while (!((first - birthYear) >= 20 && (first % 2) === (birthYear % 2))) first++;
+    var next = YEAR + 1;
+    while (!((next - birthYear) >= 20 && (next % 2) === (birthYear % 2))) next++;
+    return {
+      birthYear: birthYear,
+      age: age,
+      isTarget2027: isTarget2027,
+      firstYear: first,
+      nextYear: isTarget2027 ? next : first,
+      under20: age < 20
+    };
+  }
+
+  /* ---------------- birth-year selects ---------------- */
+  function fillYearSelect(sel, placeholder){
+    var html = '<option value="">' + placeholder + '</option>';
+    for (var y = BIRTH_MAX; y >= BIRTH_MIN; y--){
+      html += '<option value="' + y + '">' + y + '년생 (2027년 만 ' + (YEAR - y) + '세)</option>';
+    }
+    sel.innerHTML = html;
+  }
+  var targetSel = $('#target-year');
+  var introSel = $('#intro-year');
+  fillYearSelect(targetSel, '출생연도를 선택해 주세요');
+  fillYearSelect(introSel, '출생연도를 선택해 주세요');
+
+  function renderTarget(){
+    var out = $('#target-out');
+    var v = targetSel.value;
+    if (!v){
+      out.dataset.state = 'empty';
+      out.innerHTML = '<div class="tstatus" data-state="empty"><span class="tchip">2027년 기준</span><h3>출생연도를 고르면 바로 알려드려요</h3><p class="small" style="margin-top:6px">국가암검진은 출생연도 홀·짝에 따라 검진받는 해가 달라요. 2027년은 홀수년도 출생자 차례예요.</p></div>';
+      return;
+    }
+    var by = parseInt(v, 10);
+    var info = eligibility(by);
+    var state, chip, headline, rows, note;
+    if (info.isTarget2027){
+      state = 'yes';
+      chip = '✅ 2027년 검진 대상자예요';
+      headline = by + '년생 · 2027년 만 ' + info.age + '세 — 올해가 검진 받는 해예요';
+      rows = [
+        ['검진 주기', '2년마다 (다음 차례 ' + info.nextYear + '년)'],
+        ['검진 방법', '자궁경부세포검사 (국가암검진 1차)'],
+        ['비용', '국가검진 대상자라면 공단 전액부담 — 본인부담 없어요'],
+        ['출생연도 규칙', '홀수년도 출생 → 홀수년도에 검진해요']
+      ];
+      note = '이미 최근 2년 안에 받았다면 이번 주기는 챙긴 거예요. 지난 2년 안에 못 받았다면 국민건강보험공단(1577-1000)에 요청해 올해 검진 대상으로 추가 등록할 수 있어요. (비용 부담은 달라질 수 있어요)';
+    } else if (info.under20){
+      state = 'wait';
+      chip = '⏳ 아직 만 20세 전이에요';
+      headline = by + '년생 · 2027년 만 ' + info.age + '세 — 첫 검진 차례는 ' + info.firstYear + '년이에요';
+      rows = [
+        ['첫 대상 연도', info.firstYear + '년 (만 20세가 되는 해)'],
+        ['검진 주기', '2년마다'],
+        ['검진 방법', '자궁경부세포검사'],
+        ['비용', '대상자가 되면 공단 전액부담']
+      ];
+      note = '20세가 되는 해부터 2년마다 국가검진 대상이 돼요. 미리 알아두면 좋아요!';
+    } else {
+      state = 'no';
+      chip = '⏳ 2027년은 검진 차례가 아니에요';
+      headline = by + '년생 · 2027년 만 ' + info.age + '세 — 다음 검진 차례는 ' + info.nextYear + '년이에요';
+      rows = [
+        ['다음 대상 연도', info.nextYear + '년'],
+        ['검진 주기', '2년마다'],
+        ['비용', '국가검진 대상자라면 공단 전액부담'],
+        ['출생연도 규칙', '짝수년도 출생 → 짝수년도에 검진해요']
+      ];
+      note = '올해는 차례가 아니에요. 지난 검진을 못 받았다면 공단(1577-1000)에 추가 등록을 문의할 수 있어요.';
+    }
+    var h = '<div class="tstatus" data-state="' + state + '">';
+    h += '<span class="tchip">' + chip + '</span>';
+    h += '<h3 class="keep">' + headline + '</h3>';
+    h += '<div class="trows">';
+    rows.forEach(function(r){ h += '<div class="trow"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; });
+    h += '</div><div class="tnote keep">' + note + '</div></div>';
+    out.dataset.state = state;
+    out.innerHTML = h;
+  }
+  targetSel.addEventListener('change', function(){ renderTarget(); });
+  introSel.addEventListener('change', function(){
+    if (introSel.value){ targetSel.value = introSel.value; renderTarget(); }
+  });
+
+  /* ---------------- quiz data ---------------- */
+  var QUESTIONS = [
+    { id:'q1', type:'single', title:'최근 2년 안에 자궁경부암 검진(자궁경부세포검사)을 받아본 적 있나요?',
+      hint:'국가검진이 아니어도 괜찮아요. 산부인과에서 받은 적이 있다면 모두 해당돼요.',
+      options:[
+        { t:'받았어요 (최근 2년 이내)', e:3, tag:'done' },
+        { t:'받아봤지만 2년이 넘었어요', e:1, tag:'old' },
+        { t:'한 번도 받아본 적 없어요', e:0, tag:'never' },
+        { t:'기억이 잘 안 나요', e:1, tag:'unknown' }
+      ]},
+    { id:'q2', type:'single', title:'자궁경부암 국가검진은 몇 세부터 받을 수 있을까요?',
+      options:[
+        { t:'20세부터', k:2, correct:true },
+        { t:'30세부터', k:0 },
+        { t:'40세부터', k:0 },
+        { t:'50세부터', k:0 },
+        { t:'잘 모르겠어요', k:0 }
+      ]},
+    { id:'q3', type:'single', title:'자궁경부암 국가검진은 몇 년마다 받나요?',
+      options:[
+        { t:'1년마다', k:0 },
+        { t:'2년마다', k:2, correct:true },
+        { t:'3년마다', k:0 },
+        { t:'5년마다', k:0 },
+        { t:'잘 모르겠어요', k:0 }
+      ]},
+    { id:'q4', type:'single', title:'국가암검진 대상자가 자궁경부암 검진을 받을 때 본인 부담금은 얼마일까요?',
+      options:[
+        { t:'본인 부담 없어요 (공단 전액부담)', k:2, correct:true },
+        { t:'검사비의 10%', k:0 },
+        { t:'검사비의 30%', k:0 },
+        { t:'검사비 전액을 본인이 내요', k:0 },
+        { t:'잘 모르겠어요', k:0 }
+      ]},
+    { id:'q5', type:'single', title:'국가암검진은 출생연도 홀·짝에 따라 받는 해가 달라요. 2027년은 어느 해에 태어난 분들 차례일까요?',
+      options:[
+        { t:'홀수년도 출생', k:2, correct:true },
+        { t:'짝수년도 출생', k:0 },
+        { t:'잘 모르겠어요', k:0 }
+      ]},
+    { id:'q6', type:'single', title:'산부인과를 방문해 본 적이 있나요?',
+      hint:'검진이 아니어도 괜찮아요.',
+      options:[
+        { t:'여러 번 가봤어요', e:2 },
+        { t:'한두 번 가봤어요', e:1 },
+        { t:'한 번도 가본 적 없어요', e:0 },
+        { t:'말하고 싶지 않아요', e:0 }
+      ]},
+    { id:'q7', type:'multi', max:2, title:'검진을 미루게 되는 가장 큰 이유는 뭐예요?',
+      hint:'가장 가까운 걸 최대 2개까지 골라주세요.',
+      options:[
+        { t:'부끄럽고 낯설어요' },
+        { t:'아프거나 불편할 것 같아요' },
+        { t:'시간을 내기 어려워요' },
+        { t:'어디서 어떻게 예약하는지 몰라요' },
+        { t:'무료인지 몰라서·돈이 들 것 같아요' },
+        { t:'나와 상관없는 일 같아요' },
+        { t:'미룬 적 없어요', tag:'noBarrier' }
+      ]},
+    { id:'q8', type:'multi', max:2, title:'검진 정보는 주로 어디서 찾아요?',
+      hint:'최대 2개까지 골라주세요.',
+      options:[
+        { t:'인스타그램·틱톡' },
+        { t:'유튜브' },
+        { t:'에브리타임·대학 커뮤니티' },
+        { t:'네이버 등 포털 검색' },
+        { t:'가족·친구' },
+        { t:'병원·보건소' },
+        { t:'찾아본 적 없어요' }
+      ]},
+    { id:'q9', type:'multi', max:2, title:'어떤 말을 들으면 예약해 볼 마음이 생길까요?',
+      hint:'최대 2개까지 골라주세요.',
+      options:[
+        { t:'또래의 솔직한 후기' },
+        { t:'의료진의 쉬운 설명' },
+        { t:'"20세부터, 2년마다, 무료" 같은 사실 정보' },
+        { t:'친구와 함께 가기 약속' },
+        { t:'캘린더 알림 같은 리마인드' },
+        { t:'뭘 들어도 아직 부담돼요', tag:'negative' }
+      ]},
+    { id:'q10', type:'single', title:'지금 마음속 계획은 어디쯤인가요?',
+      options:[
+        { t:'이미 날짜를 잡았어요', p:2 },
+        { t:'올해 안에 가려고 생각 중이에요', p:1 },
+        { t:'아직 생각해 본 적 없어요', p:0 }
+      ]}
+  ];
+  var Q_BY_ID = {};
+  QUESTIONS.forEach(function(q){ Q_BY_ID[q.id] = q; });
+
+  /* ---------------- result types ---------------- */
+  var TYPES = {
+    green: { emoji:'🟢', name:'이미 체크인', color:'#17A673',
+      line: function(info){ return '최근 2년 안에 검진을 받았어요. 이번 주기는 잘 챙겼어요. 다음 차례는 ' + info.nextYear + '년이에요.'; },
+      card: function(info){ return '최근 2년 안에 검진을 받았어요. 다음 차례는 ' + info.nextYear + '년!'; } },
+    yellow: { emoji:'🟡', name:'대상인데 미수검', color:'#E09A00',
+      line: function(){ return '2027년이 검진 받는 해예요. 2년이 넘게 안 받았다면 지금이 딱 좋아요.'; },
+      card: function(){ return '2027년이 검진 받는 해예요. 지금 예약하면 돼요!'; } },
+    blue: { emoji:'🔵', name:'첫 검진 도전', color:'#0E5BD8',
+      line: function(){ return '올해가 첫 검진 차례예요. 처음이라면 5분이면 충분해요.'; },
+      card: function(){ return '올해가 첫 검진 차례! 처음이라도 5분이면 돼요.'; } },
+    gray: { emoji:'⚪', name:'아직 비대상', color:'#7C8DA3',
+      line: function(info){ return info.under20 ? ('아직 만 20세 전이에요. 첫 검진 차례는 ' + info.firstYear + '년이에요.') : ('2027년은 검진 차례가 아니에요. 다음 차례는 ' + info.nextYear + '년이에요.'); },
+      card: function(info){ return info.under20 ? ('첫 검진 차례는 ' + info.firstYear + '년! 미리 알아둬요.') : ('2027년은 차례가 아니에요. 다음 차례는 ' + info.nextYear + '년!'); } }
+  };
+
+  function classify(info, tag){
+    if (info.age < 20) return 'gray';
+    if (tag === 'done') return 'green';
+    if (!info.isTarget2027) return 'gray';
+    if (tag === 'never') return 'blue';
+    return 'yellow';
+  }
+
+  function computeResult(answers, birthYear){
+    var info = eligibility(birthYear);
+    var k = 0, e = 0, p = 0;
+    ['q2','q3','q4','q5'].forEach(function(id){
+      var opt = Q_BY_ID[id].options[answers[id]];
+      if (opt) k += (opt.k || 0);
+    });
+    ['q1','q6'].forEach(function(id){
+      var opt = Q_BY_ID[id].options[answers[id]];
+      if (opt) e += (opt.e || 0);
+    });
+    var q10 = Q_BY_ID.q10.options[answers.q10];
+    if (q10) p += (q10.p || 0);
+    var q7 = answers.q7 || [];
+    if (q7.indexOf(6) !== -1) p += 1; /* '미룬 적 없어요' */
+    var q9 = answers.q9 || [];
+    if (q9.length > 0 && q9.indexOf(5) === -1) p += 1; /* 부정 선택지만 아니면 */
+    var kScore = Math.round(k / 8 * 40);
+    var eScore = Math.round(e / 5 * 30);
+    var pScore = Math.round(p / 4 * 30);
+    var tag = (Q_BY_ID.q1.options[answers.q1] || {}).tag || '';
+    var type = classify(info, tag);
+    return { type: type, tag: tag, score: kScore + eScore + pScore, kScore: kScore, eScore: eScore, pScore: pScore, info: info };
+  }
+
+  function scoreLabel(score){
+    if (score >= 80) return '아주 잘 준비됐어요';
+    if (score >= 55) return '한 걸음만 더!';
+    if (score >= 30) return '지금 시작하면 돼요';
+    return '같이 하나씩 해봐요';
+  }
+
+  function actionsFor(res){
+    var info = res.info;
+    var T = TYPES[res.type];
+    if (res.type === 'green'){
+      return [
+        { title:'다음 검진 차례 확인하기', desc: info.nextYear + '년이 다음 차례예요. 2년 주기로 다시 돌아와요.', btn:'대상 확인 →', goto:'target' },
+        { title:'C-데이로 다음 검진일 등록하기', desc:'2년 뒤 알림을 캘린더에 저장해 둘 수 있어요.', btn:'캘린더 →', goto:'cal' },
+        { title:'결과 카드로 친구에게 알려주기', desc:'“나 이미 체크인!” 결과를 스토리로 공유해요.', btn:'결과 카드 보기 ↓', act:'scroll-card' }
+      ];
+    }
+    if (res.type === 'yellow'){
+      return [
+        { title:'내 대상·비용 다시 확인하기', desc:'2027년이 검진 받는 해예요. 대상자라면 본인부담 없어요.', btn:'대상 확인 →', goto:'target' },
+        { title:'검진기관 찾고 전화로 예약하기', desc:'기관 찾기 링크와 전화 스크립트를 그대로 써요.', btn:'예약 돕기 →', goto:'book' },
+        { title:'검진일을 캘린더에 저장하기', desc:'날짜를 정하면 .ics 파일로 알림까지 받아요.', btn:'캘린더 →', goto:'cal' }
+      ];
+    }
+    if (res.type === 'blue'){
+      return [
+        { title:'20세부터 · 2년마다 · 무료 확인하기', desc:'첫 검진 전에 꼭 알아야 할 3가지를 확인해요.', btn:'대상 확인 →', goto:'target' },
+        { title:'첫 검진 전화 스크립트로 예약하기', desc:'“처음이라 예약 문의드려요” 문장을 그대로 복사해요.', btn:'예약 돕기 →', goto:'book' },
+        { title:'검진일 저장하고 알림 받기', desc:'날짜를 정하면 D-7·D-1·당일에 알려드려요.', btn:'캘린더 →', goto:'cal' }
+      ];
+    }
+    return [
+      { title:'다음 검진 차례 확인하기', desc: info.under20 ? ('첫 차례는 ' + info.firstYear + '년이에요.') : ('다음 차례는 ' + info.nextYear + '년이에요.'), btn:'대상 확인 →', goto:'target' },
+      { title:'궁금한 것 미리 알아두기', desc:'생리 중 검진, 통증, 준비물을 FAQ에 모았어요.', btn:'FAQ →', goto:'faq' },
+      { title:'C-데이에 미리 알림 등록하기', desc:'차례가 오는 해에 다시 알려드려요.', btn:'캘린더 →', goto:'cal' }
+    ];
+  }
+
+  /* ---------------- quiz flow ---------------- */
+  var quiz = { answers:{}, step:0, birthYear:null };
+  var qBody = $('#quiz-body'), qIntro = $('#quiz-intro'), qResult = $('#quiz-result');
+
+  function resetQuizUI(){
+    quiz.answers = {}; quiz.step = 0;
+    qIntro.hidden = false; qBody.hidden = true; qResult.hidden = true;
+  }
+
+  function startQuiz(){
+    var y = parseInt(introSel.value, 10);
+    if (!y){ toast('출생연도를 먼저 선택해 주세요'); introSel.focus(); return; }
+    quiz.birthYear = y;
+    quiz.answers = {}; quiz.step = 0;
+    qIntro.hidden = true; qResult.hidden = true; qBody.hidden = false;
+    renderQuestion();
+    $('#main').scrollTop = 0;
+  }
+
+  function renderQuestion(){
+    var q = QUESTIONS[quiz.step];
+    $('#q-step').textContent = String(quiz.step + 1);
+    $('#quiz-progress').style.width = ((quiz.step) / QUESTIONS.length * 100) + '%';
+    $('#q-title').textContent = q.title;
+    $('#q-hint').textContent = q.hint || (q.type === 'multi' ? ('최대 ' + q.max + '개까지 고를 수 있어요.') : '하나만 골라주세요.');
+    var box = $('#q-options');
+    box.innerHTML = '';
+    var ans = quiz.answers[q.id];
+    q.options.forEach(function(o, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'opt ' + q.type;
+      b.dataset.idx = String(i);
+      var selected = q.type === 'multi' ? (ans || []).indexOf(i) !== -1 : ans === i;
+      if (selected) b.classList.add('selected');
+      b.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      var mark = document.createElement('span');
+      mark.className = 'mark';
+      mark.setAttribute('aria-hidden', 'true');
+      var txt = document.createElement('span');
+      txt.className = 'opt-text keep';
+      txt.textContent = o.t;
+      b.appendChild(mark); b.appendChild(txt);
+      b.addEventListener('click', function(){ chooseOption(q, i); });
+      box.appendChild(b);
+    });
+    refreshQuizNav();
+    $('#q-prev').textContent = quiz.step === 0 ? '← 나가기' : '← 이전';
+  }
+
+  function chooseOption(q, i){
+    if (q.type === 'single'){
+      quiz.answers[q.id] = i;
+    } else {
+      var arr = (quiz.answers[q.id] || []).slice();
+      var pos = arr.indexOf(i);
+      if (pos !== -1){ arr.splice(pos, 1); }
+      else {
+        if (arr.length >= q.max){ toast('최대 ' + q.max + '개까지 고를 수 있어요'); return; }
+        arr.push(i);
+      }
+      quiz.answers[q.id] = arr;
+    }
+    /* update selection classes in place */
+    $$('#q-options .opt').forEach(function(b){
+      var idx = parseInt(b.dataset.idx, 10);
+      var sel = q.type === 'multi' ? (quiz.answers[q.id] || []).indexOf(idx) !== -1 : quiz.answers[q.id] === idx;
+      b.classList.toggle('selected', sel);
+      b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+    });
+    refreshQuizNav();
+  }
+
+  function isAnswered(q){
+    if (q.type === 'single') return typeof quiz.answers[q.id] === 'number';
+    return (quiz.answers[q.id] || []).length > 0;
+  }
+  function refreshQuizNav(){
+    var q = QUESTIONS[quiz.step];
+    var ok = isAnswered(q);
+    var next = $('#q-next');
+    next.disabled = !ok;
+    next.textContent = quiz.step === QUESTIONS.length - 1 ? '결과 보기 →' : '다음 →';
+  }
+
+  $('#q-next').addEventListener('click', function(){
+    if (!isAnswered(QUESTIONS[quiz.step])) return;
+    if (quiz.step === QUESTIONS.length - 1){ finishQuiz(); }
+    else { quiz.step++; renderQuestion(); $('#main').scrollTop = 0; }
+  });
+  $('#q-prev').addEventListener('click', function(){
+    if (quiz.step === 0){ resetQuizUI(); return; }
+    quiz.step--; renderQuestion(); $('#main').scrollTop = 0;
+  });
+
+  function finishQuiz(){
+    var res = computeResult(quiz.answers, quiz.birthYear);
+    renderResult(res);
+    qBody.hidden = true; qResult.hidden = false;
+    $('#main').scrollTop = 0;
+  }
+
+  var lastResult = null;
+
+  function renderResult(res){
+    lastResult = res;
+    var T = TYPES[res.type];
+    var card = $('#res-card');
+    card.dataset.type = res.type;
+    $('#res-emoji').textContent = T.emoji;
+    $('#res-type').textContent = T.name;
+    $('#res-desc').textContent = T.line(res.info);
+    $('#res-score').textContent = String(res.score);
+    $('#res-score-label').textContent = scoreLabel(res.score);
+    $('#bar-k').style.width = res.kScore + '%';
+    $('#bar-e').style.width = res.eScore + '%';
+    $('#bar-p').style.width = res.pScore + '%';
+    $('#val-k').textContent = res.kScore + '/40';
+    $('#val-e').textContent = res.eScore + '/30';
+    $('#val-p').textContent = res.pScore + '/30';
+
+    /* actions */
+    var box = $('#res-actions');
+    box.innerHTML = '';
+    actionsFor(res).forEach(function(a, i){
+      var d = document.createElement('div');
+      d.className = 'act';
+      var num = document.createElement('div'); num.className = 'num'; num.textContent = String(i + 1);
+      var body = document.createElement('div'); body.style.minWidth = '0';
+      var b = document.createElement('b'); b.className = 'keep'; b.textContent = a.title;
+      var p = document.createElement('p'); p.className = 'keep'; p.textContent = a.desc;
+      var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-soft btn-sm'; btn.textContent = a.btn;
+      btn.addEventListener('click', function(){
+        if (a.goto) switchView(a.goto);
+        if (a.act === 'scroll-card'){ var sc = $('#share-card'); if (sc && sc.scrollIntoView){ sc.scrollIntoView({ behavior:'smooth', block:'center' }); } }
+      });
+      body.appendChild(b); body.appendChild(p); body.appendChild(btn);
+      d.appendChild(num); d.appendChild(body);
+      box.appendChild(d);
+    });
+
+    /* share card preview */
+    $('#sc-emoji').textContent = T.emoji;
+    $('#sc-type').textContent = T.name;
+    $('#sc-desc').textContent = T.card(res.info);
+    $('#sc-score').textContent = '준비도 ' + res.score + '점';
+    $('#sc-date').textContent = dateLabel(new Date());
+  }
+
+  function dateLabel(d){
+    return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate());
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+  $('#quiz-start-btn').addEventListener('click', startQuiz);
+  $('#hero-start').addEventListener('click', function(){
+    switchView('check');
+    if (introSel.value){ startQuiz(); } else { introSel.focus(); }
+  });
+  $('#quiz-retry-btn').addEventListener('click', function(){
+    resetQuizUI();
+    $('#main').scrollTop = 0;
+  });
+
+  /* ---------------- copy helpers ---------------- */
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+
+  function copyText(text){
+    return new Promise(function(resolve){
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ resolve(legacyCopy(text)); });
+      } else {
+        resolve(legacyCopy(text));
+      }
+    });
+  }
+
+  $$('[data-copy]').forEach(function(btn){
+    var original = btn.textContent;
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.dataset.copy);
+      if (!el) return;
+      copyText(el.textContent).then(function(ok){
+        if (ok){
+          toast('복사했어요! 이제 전화기나 문자창에 붙여넣어요');
+          btn.textContent = '✓ 복사됐어요';
+          setTimeout(function(){ btn.textContent = original; }, 1800);
+        } else {
+          toast('자동 복사가 안 됐어요. 길게 눌러 직접 복사해 주세요');
+        }
+      });
+    });
+  });
+
+  /* ---------------- prep checklist ---------------- */
+  function refreshPrep(){
+    var boxes = $$('[data-prep]');
+    var n = 0;
+    boxes.forEach(function(b){
+      var lab = b.closest('label');
+      if (lab) lab.classList.toggle('done', b.checked);
+      if (b.checked) n++;
+    });
+    $('#check-cnt').textContent = n + ' / ' + boxes.length;
+  }
+  $$('[data-prep]').forEach(function(b){ b.addEventListener('change', refreshPrep); });
+  refreshPrep();
+
+  /* ---------------- .ics + C-day ---------------- */
+  var calDate = $('#cal-date'), calTime = $('#cal-time'), calPlace = $('#cal-place');
+  var icsBtn = $('#ics-btn'), calSummary = $('#cal-summary'), calSaved = $('#cal-saved');
+  var lastIcs = null;
+  var currentStage = '7';
+
+  function parseDateInput(v){
+    var p = v.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2], 12, 0, 0);
+  }
+  function dateStr(d){ return '' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+  function addDays(d, n){ var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function addYears(d, n){ var x = new Date(d.getTime()); x.setFullYear(x.getFullYear() + n); return x; }
+  function ymdK(d){ return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }
+  function weekdayK(d){ return ['일','월','화','수','목','금','토'][d.getDay()]; }
+
+  function icsEsc(s){
+    return String(s).replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+  }
+  function fold(line){
+    /* RFC 5545: 75 octets(줄바꿈 제외) 이하로 폴딩. 한글은 3바이트라 바이트 기준으로 자릅니다. */
+    var enc = null;
+    try { enc = new TextEncoder(); } catch(e){}
+    function blen(s){ return enc ? enc.encode(s).length : s.length; }
+    if (blen(line) <= 75) return line;
+    var chars = Array.from(line);
+    var parts = [], cur = '', bytes = 0, limit = 75;
+    for (var i = 0; i < chars.length; i++){
+      var ch = chars[i];
+      var b = blen(ch);
+      if (bytes + b > limit && cur.length > 0){
+        parts.push(cur); cur = ch; bytes = b; limit = 74; /* 연속 줄은 앞 공백 1바이트 포함해 75 */
+      } else { cur += ch; bytes += b; }
+    }
+    if (cur.length > 0) parts.push(cur);
+    return parts.join('\r\n ');
+  }
+
+  function buildIcs(dateValue, timeValue, placeValue){
+    var d = parseDateInput(dateValue);
+    var nextD = addYears(d, 2);
+    var now = new Date();
+    var stamp = dateStr(now) + 'T' + pad2(now.getUTCHours()) + pad2(now.getUTCMinutes()) + pad2(now.getUTCSeconds()) + 'Z';
+    var key = dateValue.replace(/-/g, '');
+    var place = (placeValue || '').trim();
+    var timeTxt = (timeValue || '').trim();
+
+    var desc1Parts = [
+      '자궁경부암 국가검진 (만 20세 이상 여성 · 2년마다 · 자궁경부세포검사)',
+      timeTxt ? ('검진 시간: ' + timeTxt) : '',
+      place ? ('기관: ' + place) : '',
+      '준비물: 신분증 · 검진표(전자문서 확인, 없으면 공단 1577-1000)',
+      '검진기관 찾기: https://www.nhis.or.kr/nhis/healthin/retrieveExmdAdminSearch.do',
+      '문의: 국민건강보험공단 1577-1000'
+    ].filter(Boolean);
+    var desc2 = '2년이 지났어요. ' + nextD.getFullYear() + '년이 다음 자궁경부암 검진 차례예요. 다시 한 번, 5분 체크인!';
+
+    var L = [];
+    L.push('BEGIN:VCALENDAR');
+    L.push('VERSION:2.0');
+    L.push('PRODID:-//ForC 5min Checkin Prototype//KO');
+    L.push('CALSCALE:GREGORIAN');
+    L.push('METHOD:PUBLISH');
+    /* event 1: 검진일 */
+    L.push('BEGIN:VEVENT');
+    L.push('UID:forc-checkin-' + key + '@forc-checkin.prototype');
+    L.push('DTSTAMP:' + stamp);
+    L.push('DTSTART;VALUE=DATE:' + dateStr(d));
+    L.push('DTEND;VALUE=DATE:' + dateStr(addDays(d, 1)));
+    L.push('SUMMARY:' + icsEsc('For C : 5분 체크인 — 자궁경부암 검진'));
+    L.push('DESCRIPTION:' + icsEsc(desc1Parts.join('\n')));
+    L.push('BEGIN:VALARM');
+    L.push('ACTION:DISPLAY');
+    L.push('TRIGGER:-P7D');
+    L.push('DESCRIPTION:' + icsEsc('일주일 뒤가 For C 체크인 날이에요. 예약 시간과 준비물을 확인해요.'));
+    L.push('END:VALARM');
+    L.push('BEGIN:VALARM');
+    L.push('ACTION:DISPLAY');
+    L.push('TRIGGER:-P1D');
+    L.push('DESCRIPTION:' + icsEsc('내일이 For C 체크인 날이에요. 신분증·검진표를 챙기세요!'));
+    L.push('END:VALARM');
+    L.push('END:VEVENT');
+    /* event 2: C-데이 (2년 뒤) */
+    L.push('BEGIN:VEVENT');
+    L.push('UID:forc-cday-' + key + '@forc-checkin.prototype');
+    L.push('DTSTAMP:' + stamp);
+    L.push('DTSTART;VALUE=DATE:' + dateStr(nextD));
+    L.push('DTEND;VALUE=DATE:' + dateStr(addDays(nextD, 1)));
+    L.push('SUMMARY:' + icsEsc('C-데이 · 다음 자궁경부암 검진 차례 (' + nextD.getFullYear() + '년)'));
+    L.push('DESCRIPTION:' + icsEsc(desc2));
+    L.push('BEGIN:VALARM');
+    L.push('ACTION:DISPLAY');
+    L.push('TRIGGER:-P7D');
+    L.push('DESCRIPTION:' + icsEsc('C-데이까지 일주일! 다음 검진 차례예요. 5분 체크인해요.'));
+    L.push('END:VALARM');
+    L.push('BEGIN:VALARM');
+    L.push('ACTION:DISPLAY');
+    L.push('TRIGGER:-P1D');
+    L.push('DESCRIPTION:' + icsEsc('내일은 C-데이예요. 2년이 지났어요. 다시 한 번 5분 체크인!'));
+    L.push('END:VALARM');
+    L.push('END:VEVENT');
+    L.push('END:VCALENDAR');
+    return L.map(fold).join('\r\n') + '\r\n';
+  }
+
+  function daysFromToday(d){
+    var a = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    var b = new Date(); var n = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((a - n) / 86400000);
+  }
+  function ddayText(n){
+    if (n === 0) return 'D-DAY';
+    if (n > 0) return 'D-' + n;
+    return 'D+' + Math.abs(n);
+  }
+
+  function notiContent(stage, d, nextD){
+    if (!d) return { when:'지금', title:'검진일을 먼저 골라주세요', body:'검진 날짜를 입력하면 D-7 · D-1 · 당일 아침 · 2년 뒤 C-데이 알림이 이렇게 도착해요.' };
+    var place = (calPlace.value || '').trim();
+    var timeTxt = (calTime.value || '').trim();
+    var where = (place ? place + ' · ' : '') + ymdK(d) + '(' + weekdayK(d) + ')';
+    if (stage === '7') return { when:'7일 전', title:'일주일 뒤가 For C 체크인 날이에요', body: where + (timeTxt ? ' ' + timeTxt : '') + '. 예약 시간과 준비물을 다시 확인해요. 신분증 챙기기!' };
+    if (stage === '1') return { when:'하루 전', title:'내일이 검진일이에요!', body: (place ? place + '에 ' : '') + (timeTxt ? timeTxt + '에 ' : '') + '가요. 신분증·검진표를 챙기고, 힘 빼고 깊게 숨 쉬면 금방 끝나요.' };
+    if (stage === '0') return { when:'당일 아침', title:'오늘이 For C 체크인 날이에요', body: '5분의 체크로 2년의 안심을 시작해요. 검진을 마치면 체크인 완료 스탬프를 찍어 보세요!' };
+    return { when:'2년 뒤', title:'C-데이 — 2년이 지났어요', body: ymdK(nextD) + '(' + weekdayK(nextD) + '), 다음 검진 차례예요. 다시 한 번 5분 체크인!' };
+  }
+
+  function refreshNoti(){
+    var stage = currentStage;
+    var d = calDate.value ? parseDateInput(calDate.value) : null;
+    var nextD = d ? addYears(d, 2) : null;
+    var c = notiContent(stage, d, nextD);
+    $('#noti-when').textContent = c.when;
+    $('#noti-title').textContent = c.title;
+    $('#noti-body').textContent = c.body;
+    $$('.stage-btns button').forEach(function(b){ b.classList.toggle('on', b.dataset.stage === stage); });
+  }
+
+  function refreshCal(){
+    var v = calDate.value;
+    if (!v){
+      calSummary.hidden = true;
+      icsBtn.disabled = true;
+      calSaved.textContent = '';
+      lastIcs = null;
+      refreshNoti();
+      return;
+    }
+    var d = parseDateInput(v);
+    var nextD = addYears(d, 2);
+    var n = daysFromToday(d);
+    calSummary.hidden = false;
+    calSummary.innerHTML = '<div class="dd">' + ddayText(n) + '</div>' +
+      '<b>' + ymdK(d) + ' (' + weekdayK(d) + ')</b>' + (calTime.value ? ' · ' + calTime.value : '') + (calPlace.value ? ' · ' + calPlace.value : '') +
+      '<br>C-데이(다음 검진 차례): <b>' + ymdK(nextD) + ' (' + weekdayK(nextD) + ')</b>';
+    icsBtn.disabled = false;
+    calSaved.textContent = '';
+    lastIcs = null;
+    refreshNoti();
+  }
+
+  [calDate, calTime, calPlace].forEach(function(el){ el.addEventListener('input', refreshCal); el.addEventListener('change', refreshCal); });
+  $$('.stage-btns button').forEach(function(b){ b.addEventListener('click', function(){ currentStage = b.dataset.stage; refreshNoti(); }); });
+
+  icsBtn.addEventListener('click', function(){
+    if (!calDate.value) return;
+    var text = buildIcs(calDate.value, calTime.value, calPlace.value);
+    lastIcs = text;
+    var blob = new Blob([text], { type:'text/calendar;charset=utf-8' });
+    var name = 'ForC-checkin-' + calDate.value.replace(/-/g, '') + '.ics';
+    downloadBlob(blob, name);
+    calSaved.textContent = '✓ ' + name + ' 파일을 만들었어요. 휴대폰 캘린더 앱에서 열어 “일정 추가”를 눌러주세요.';
+    toast('캘린더 파일(.ics)을 만들었어요');
+  });
+
+  function downloadBlob(blob, name){
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  }
+
+  /* ---------------- share card canvas ---------------- */
+  function roundRect(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapLines(ctx, text, maxWidth){
+    /* Korean-friendly greedy wrap by character */
+    var lines = [], cur = '';
+    for (var i = 0; i < text.length; i++){
+      var ch = text.charAt(i);
+      if (ch === '\n'){ lines.push(cur); cur = ''; continue; }
+      var test = cur + ch;
+      if (ctx.measureText(test).width > maxWidth && cur.length > 0){
+        lines.push(cur); cur = ch;
+      } else { cur = test; }
+    }
+    if (cur.length > 0) lines.push(cur);
+    return lines;
+  }
+
+  function buildCardCanvas(res){
+    var W = 1080, H = 1350; /* 4:5 */
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var ctx = c.getContext('2d');
+    var T = TYPES[res.type];
+    var fontKR = '"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    var fontEmoji = '"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
+
+    /* background */
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    if (res.type === 'green'){ g.addColorStop(0, '#0A8F63'); g.addColorStop(.55, '#17A673'); g.addColorStop(1, '#0AA6A6'); }
+    else if (res.type === 'yellow'){ g.addColorStop(0, '#C98200'); g.addColorStop(.55, '#E09A00'); g.addColorStop(1, '#F2B01E'); }
+    else if (res.type === 'gray'){ g.addColorStop(0, '#5C6E85'); g.addColorStop(.55, '#7C8DA3'); g.addColorStop(1, '#9FB0C3'); }
+    else { g.addColorStop(0, '#0A3FA8'); g.addColorStop(.5, '#0E5BD8'); g.addColorStop(1, '#0AA6A6'); }
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    /* decorative circles */
+    ctx.fillStyle = 'rgba(255,255,255,.10)';
+    ctx.beginPath(); ctx.arc(970, 120, 300, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(40, 1280, 320, 0, Math.PI * 2); ctx.fill();
+
+    /* header */
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.font = '900 56px ' + fontKR;
+    ctx.fillText('For C : 5분 체크인', 84, 140);
+    ctx.font = '600 30px ' + fontKR; ctx.fillStyle = 'rgba(255,255,255,.9)';
+    ctx.fillText('5분의 체크, 2년의 안심', 86, 190);
+
+    /* stamp */
+    ctx.save(); ctx.translate(900, 130); ctx.rotate(-0.18);
+    ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.lineWidth = 5; ctx.setLineDash([12, 9]);
+    ctx.beginPath(); ctx.arc(0, 0, 92, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+    ctx.font = '900 33px ' + fontKR; ctx.fillText('CHECK-IN', 0, -2);
+    ctx.font = '800 22px ' + fontKR; ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillText('5 MIN', 0, 30);
+    ctx.restore();
+
+    /* white card */
+    ctx.save();
+    ctx.shadowColor = 'rgba(5,30,70,.28)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
+    ctx.fillStyle = '#ffffff'; roundRect(ctx, 84, 280, 912, 900, 52); ctx.fill();
+    ctx.restore();
+
+    /* card content */
+    var px = 150, pw = 780;
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#7A8AA0'; ctx.font = '700 27px ' + fontKR;
+    ctx.fillText('나의 검진 준비도 유형', px, 352);
+
+    ctx.font = '120px ' + fontEmoji;
+    ctx.fillText(T.emoji, px - 6, 486);
+
+    ctx.fillStyle = T.color; ctx.font = '900 86px ' + fontKR;
+    ctx.fillText(T.name, px, 590);
+
+    ctx.fillStyle = '#1E3350'; ctx.font = '500 39px ' + fontKR;
+    var lines = wrapLines(ctx, T.card(res.info), pw);
+    var ly = 665;
+    lines.slice(0, 3).forEach(function(l){ ctx.fillText(l, px, ly); ly += 54; });
+
+    /* divider */
+    ctx.strokeStyle = '#E1EAF2'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(px, 880); ctx.lineTo(px + pw, 880); ctx.stroke();
+
+    ctx.fillStyle = '#0E5BD8'; ctx.font = '900 62px ' + fontKR;
+    ctx.fillText('준비도 ' + res.score + '점', px, 968);
+    ctx.fillStyle = '#7A8AA0'; ctx.font = '600 28px ' + fontKR;
+    ctx.fillText('지식 ' + res.kScore + ' · 경험 ' + res.eScore + ' · 계획 ' + res.pScore, px, 1012);
+
+    ctx.fillStyle = '#44546B'; ctx.font = '800 32px ' + fontKR;
+    ctx.fillText('20세부터 · 2년마다 · 대상자라면 무료', px, 1090);
+
+    ctx.fillStyle = '#8A9BB0'; ctx.font = '600 26px ' + fontKR;
+    ctx.fillText(dateLabel(new Date()) + ' 체크', px, 1140);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#0E5BD8'; ctx.font = '800 26px ' + fontKR;
+    ctx.fillText('#ForC #5분체크인', px + pw, 1140);
+
+    /* footer */
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.font = '600 26px ' + fontKR;
+    ctx.fillText('자궁경부암 국가검진, 20세부터 2년마다 · 대상자라면 무료', 84, 1246);
+    ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.font = '500 23px ' + fontKR;
+    ctx.fillText('제24회 KPR 대학생 PR 아이디어 공모전 · 「For C : 5분 체크인」 프로토타입', 84, 1290);
+
+    return c;
+  }
+
+  $('#save-card-btn').addEventListener('click', function(){
+    if (!lastResult){ return; }
+    var c = buildCardCanvas(lastResult);
+    c.toBlob(function(blob){
+      if (!blob){ toast('이미지를 만들지 못했어요'); return; }
+      downloadBlob(blob, 'ForC-5min-checkin-card.png');
+      toast('결과 카드 이미지를 저장했어요');
+    }, 'image/png');
+  });
+
+  $('#copy-share-btn').addEventListener('click', function(){
+    if (!lastResult){ return; }
+    var T = TYPES[lastResult.type];
+    var txt = '나는 「' + T.emoji + ' ' + T.name + '」 유형이에요 — ' + T.card(lastResult.info) + '\n' +
+      '자궁경부암 국가검진, 20세부터 2년마다 · 대상자라면 무료!\n#ForC #5분체크인 #체크인챌린지';
+    var btn = this; var orig = btn.textContent;
+    copyText(txt).then(function(ok){
+      if (ok){ toast('공유 문구를 복사했어요'); btn.textContent = '✓ 복사됐어요'; setTimeout(function(){ btn.textContent = orig; }, 1800); }
+      else { toast('자동 복사가 안 됐어요'); }
+    });
+  });
+
+  /* ---------------- init ---------------- */
+  try {
+    var hash = (location.hash || '').replace('#', '');
+    if (VIEWS.indexOf(hash) !== -1) switchView(hash);
+  } catch(e){}
+  refreshNoti();
+
+  /* test hooks (읽기 전용 확인용) */
+  window.ForC = {
+    YEAR: YEAR,
+    eligibility: eligibility,
+    classify: classify,
+    computeResult: computeResult,
+    buildIcs: buildIcs,
+    buildCardCanvas: buildCardCanvas,
+    QUESTIONS: QUESTIONS,
+    TYPES: TYPES
+  };
+})();
+</script>
+</body>
+</html>

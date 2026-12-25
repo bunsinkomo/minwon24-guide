@@ -28,7 +28,9 @@ SITE = "https://bykosh.com"
 GA_ID = "G-7GNNSLXB5Q"
 # 사이트맵에 넣지 않는 디렉터리 (noindex·내부용)
 # senior-care/: 어르신-자녀 병원 일정 공유 앱 1차 프로토타입 (2026-12-18, feat/senior-care-proto 전용)
-NOINDEX_DIRS = ("demo/", "pickle-room/", "senior-care/")
+NOINDEX_DIRS = ("demo/", "pickle-room/", "senior-care/",
+                 # for-c/: 제24회 KPR 공모전 「For C : 5분 체크인」 PPT QR용 단독 프로토타입 (2026-12-25, noindex,nofollow)
+                 "for-c/")
 # 사이트맵에서 빼고 `noindex, follow`로 두는 페이지.
 # 2026-12-13 웹게임 8종 (AdSense 「가치가 별로 없는 콘텐츠」 대응)
 # 2026-12-21 클린 모드 P0: 미출시 앱 Notevy 3쪽·법적 고지(/senior-care-privacy/)·island 방침 2쪽,
