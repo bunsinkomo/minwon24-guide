@@ -1001,6 +1001,29 @@
   .pending{opacity:.55}
   .failed{outline:2px solid color-mix(in srgb,var(--err) 55%,transparent);outline-offset:2px}
 
+  /* ---------- 경량화: 긴 댓글 접기 · 이전 메시지 더 보기 (2026-12-25 1차) ---------- */
+  .bubble-body.clip{max-height:180px;overflow:hidden;position:relative;
+    -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
+  .bubble-more{display:inline-flex;align-items:center;min-height:30px;margin:3px 0 -3px;padding:4px 2px;
+    border:0;background:none;color:var(--accent);font:inherit;font-size:12px;font-weight:800;cursor:pointer;letter-spacing:-.01em}
+  .bubble-more:hover{text-decoration:underline}
+  .msg.me .bubble-more{color:#7a4a00}
+  .bubble.long.folded{padding-bottom:5px}
+  .thread-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:2px 0 12px}
+  .older-btn{min-height:34px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);
+    background:color-mix(in srgb,var(--panel) 92%,transparent);color:var(--text-2);
+    font:inherit;font-size:12px;font-weight:800;cursor:pointer;box-shadow:var(--shadow-sm)}
+  .older-btn:hover{background:var(--panel)}
+  .older-btn[disabled]{opacity:.6;cursor:default}
+  .fold-toggle{min-height:34px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);
+    background:var(--panel);color:var(--text-2);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer}
+  .fold-toggle[aria-pressed="true"]{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));color:var(--accent)}
+  .older-end{display:flex;justify-content:center;margin:2px 0 12px;font-size:11px;color:var(--muted)}
+  @media (max-width:600px){
+    .bubble-more{min-height:44px}
+    .older-btn,.fold-toggle{min-height:44px}
+  }
+
   /* ---------- 첨부 (대화 안) ---------- */
   .attach-card{
     display:inline-block;margin:6px 0 3px;max-width:min(330px,100%);
@@ -1787,17 +1810,17 @@
     <div class="field">
       <label for="tokenInput">GitHub Personal Access Token</label>
       <input id="tokenInput" type="password" placeholder="ghp_… 또는 github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <div class="hint">클래식 토큰은 <b>repo</b> 하나로 충분해요(첨부 업로드 포함). Fine-grained 토큰은 <b>Issues: Read and write</b> + <b>Contents: Read and write</b>가 필요합니다.</div>
+      <div class="hint"><b>Fine-grained 토큰</b>을 권장해요 — 저장소는 <b>bunsinkomo/pickle-chat</b> 하나만 선택하고 <b>Issues: Read and write</b> + <b>Contents: Read and write</b>만 주세요. 클래식 토큰을 쓴다면 <b>repo</b> 범위가 필요합니다(첨부 업로드 포함).</div>
     </div>
     <details class="help">
       <summary>토큰 발급 방법</summary>
       <ol>
         <li>GitHub 오른쪽 위 프로필 → <b>Settings</b></li>
-        <li><b>Developer settings</b> → <b>Personal access tokens</b></li>
-        <li><b>Tokens (classic)</b> → <b>Generate new token (classic)</b></li>
-        <li>권한에서 <code>repo</code> 체크 → 생성 후 토큰 복사</li>
+        <li><b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b></li>
+        <li><b>Repository access</b>에서 <b>Only select repositories</b> → <code>bunsinkomo/pickle-chat</code> 선택</li>
+        <li><b>Permissions</b> → Repository permissions에서 <code>Issues: Read and write</code>, <code>Contents: Read and write</code> 설정 → 생성 후 토큰 복사</li>
       </ol>
-      <p style="margin:8px 0 0"><a href="https://github.com/settings/tokens/new?scopes=repo&amp;description=Pickle%20Room" target="_blank" rel="noopener noreferrer">→ 새 토큰 만들러 가기</a></p>
+      <p style="margin:8px 0 0"><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">→ fine-grained 토큰 만들러 가기</a></p>
     </details>
     <div class="field two">
       <div>
@@ -1925,8 +1948,14 @@
   var CHAT_REPO = DEFAULTS.repo;
   var UPLOAD_DIR = 'uploads';
   var STATUS_FILE = 'status.json';
-  var POLL_MS = 10000;
-  var BUILD = '2026-12-21 01:30 KST';
+  var POLL_MS = 20000;          // 댓글 폴링 주기(2026-12-25 10s→20s 완화 — 활성 방·보이는 탭만)
+  var STATUS_POLL_MS = 60000;   // status.json(진행현황)은 따로 60초 주기
+  // 2026-12-25 1차 경량화: 초기·이전 더보기는 PAGE_SIZE 페이지 단위, 폴링은 since 증분 + ETag(304)만
+  var PAGE_SIZE = 20;
+  var LONG_CHARS = 600;     // 이 길이(또는 15줄)를 넘는 댓글은 접어서 렌더('자세히 보기')
+  var LONG_EXCERPT = 320;   // 접힌 상태에서 먼저 렌더할 앞부분 글자 수
+  var FOLD_KEY = 'pickleRoom.longFold';
+  var BUILD = '2026-12-25 23:55 KST';
   var MAX_FILES = 5;
   var MAX_FILE_MB = 50;
   var KEY = {
@@ -1966,20 +1995,37 @@
     fileCache: {},
     blobCache: {},
     audio: null,
-    refs: {}
+    refs: {},
+    etags: {},        // 조건부 요청(If-None-Match)용 ETag 보관
+    totals: {},       // 방별 전체 댓글 수(per_page=1 탐침 결과)
+    pollBusy: false,
+    lastPollAt: 0,
+    lastStatusAt: 0,
+    longFold: true    // 긴 댓글 접기 기본 켜짐
   };
   // 결정 필요 상세 패널 상태 — 어느 배지로 열었는지(포커스 복귀용)
   var waitPanelOpenKey = '';
   var waitTriggerEl = null;
+  // 펼쳐 둔 긴 댓글 id(방:댓글id) — 재렌더 후에도 펼침 유지
+  var OPEN_LONG = {};
 
   /* ================= 방별 상태 (💬 채팅방 / 📈 주식토론) ================= */
   // 캐시(comments·loadedOnce·lastMaxId)와 방별 미읽음(unread)·상태를 섞지 않는다.
   // S.comments 같은 기존 속성은 활성 방(S.rooms[S.active])으로 이어진다.
   function makeRoom() {
-    return { comments: [], lastMaxId: 0, loadedOnce: false, unread: 0, roomState: 'loading', lastError: '' };
+    return {
+      comments: [], lastMaxId: 0, loadedOnce: false, unread: 0, roomState: 'loading', lastError: '',
+      lastStamp: '',   // 불러온 댓글 중 가장 늦은 updated_at — since 증분 기준
+      totalCount: 0,   // 전체 댓글 수(서버)
+      pageCount: 0,    // PAGE_SIZE 기준 전체 페이지 수
+      oldestPage: 0,   // 지금 메모리에 있는 가장 오래된 페이지 번호
+      loadingOlder: false,
+      loading: null
+    };
   }
   function resetRooms() {
     S.rooms = { chat: makeRoom(), stock: makeRoom() };
+    OPEN_LONG = {};
   }
   resetRooms();
   function room() { return S.rooms[S.active]; }
@@ -2333,6 +2379,9 @@
     };
     if (S.token) headers['Authorization'] = 'Bearer ' + S.token;
     if (opts.body) headers['Content-Type'] = 'application/json';
+    // 조건부 요청(If-None-Match): 내용이 같으면 304 — 본문 0바이트이고 1차 요청 한도도 차감되지 않는다
+    var etagKey = opts.etag || '';
+    if (etagKey && S.etags[etagKey]) headers['If-None-Match'] = S.etags[etagKey];
     var url = /^https?:\/\//.test(path) ? path : API + path;
     return fetch(url, {
       method: opts.method || 'GET',
@@ -2340,6 +2389,13 @@
       body: opts.body ? JSON.stringify(opts.body) : undefined,
       cache: 'no-store'
     }).then(function (res) {
+      if (etagKey) {
+        var et = res.headers.get('etag');
+        if (et && res.status === 200) S.etags[etagKey] = et;
+      }
+      if (res.status === 304) {
+        return { ok: false, status: 304, notModified: true, data: null, headers: res.headers };
+      }
       return res.json().catch(function () { return null; }).then(function (data) {
         return { ok: res.ok, status: res.status, data: data, headers: res.headers };
       });
@@ -2947,6 +3003,7 @@
   }
 
   function paintState() {
+    thread.__html = '';   // render()의 동일 HTML 스킵 방지
     if (S.roomState === 'loading') {
       thread.innerHTML = stateCard('💬', '불러오는 중이에요', ['채팅방을 준비하고 있습니다…'], []);
       return;
@@ -2993,13 +3050,39 @@
     }
   }
 
+  function olderLabel(R) {
+    var loaded = R.comments.filter(function (c) { return !c.__pending; }).length;
+    var remain = Math.max(0, (R.totalCount || loaded) - loaded);
+    return '▲ 이전 메시지 더 보기' + (remain ? ' · 남은 ' + remain + '건' : '');
+  }
+  function isLongText(text) {
+    var s = String(text || '');
+    return s.length > LONG_CHARS || (s.match(/\n/g) || []).length > 14;
+  }
+  function foldOn() { return S.longFold !== false; }
+  function moreLabel(len) { return '자세히 보기 · ' + Number(len || 0).toLocaleString('ko-KR') + '자 ▾'; }
+
   function render(opts) {
     opts = opts || {};
+    var R = room();
     var prevBottom = nearBottom();
     var prevTop = thread.scrollTop;
     var keep = opts.keepScroll;
 
     var html = '';
+    // 이전 메시지 더보기 · 긴 댓글 접기 도구 (최근 페이지만 메모리에 있다)
+    if (R.loadedOnce && S.comments.length) {
+      html += '<div class="thread-tools">';
+      if (R.oldestPage > 1 || R.loadingOlder) {
+        html += '<button type="button" class="older-btn" data-older="1"' + (R.loadingOlder ? ' disabled' : '') + '>'
+          + esc(R.loadingOlder ? '이전 메시지를 불러오는 중…' : olderLabel(R)) + '</button>';
+      }
+      html += '<button type="button" class="fold-toggle" data-fold="1" aria-pressed="' + (foldOn() ? 'true' : 'false') + '"'
+        + ' title="긴 댓글은 앞부분만 보여 주고 ‘자세히 보기’로 펼칩니다(화면·스크롤 절약)">'
+        + (foldOn() ? '📄 긴 댓글 접기' : '📄 긴 댓글 펼침') + '</button>';
+      html += '</div>';
+    }
+
     var prevDay = '';
     var prevWho = '';
     var prevTime = 0;
@@ -3030,20 +3113,75 @@
         html += '</div>';
       }
       var cls = 'bubble' + (c.__pending ? ' pending' : '') + (c.__failed ? ' failed' : '');
-      var body = p.text ? renderMd(p.text) : '<span style="color:var(--muted)">(내용 없음)</span>';
+      var body;
+      if (p.text) {
+        var longOne = isLongText(p.text);
+        var isOpen = !!OPEN_LONG[S.active + ':' + c.id];
+        if (longOne && foldOn() && !isOpen) {
+          // 접힌 상태: 앞부분만 렌더해서 DOM·문맥을 줄인다(펼칠 때 원문 전체 렌더)
+          body = '<div class="bubble-body clip">' + renderMd(p.text.slice(0, LONG_EXCERPT)) + '…</div>'
+            + '<button type="button" class="bubble-more" data-more="1" aria-expanded="false">' + esc(moreLabel(p.text.length)) + '</button>';
+          cls += ' long folded';
+        } else if (longOne && foldOn()) {
+          body = '<div class="bubble-body">' + renderMd(p.text) + '</div>'
+            + '<button type="button" class="bubble-more" data-more="1" aria-expanded="true">접기 ▴</button>';
+          cls += ' long';
+        } else {
+          body = renderMd(p.text);
+        }
+      } else {
+        body = '<span style="color:var(--muted)">(내용 없음)</span>';
+      }
       html += '<div class="' + cls + '">' + body + '</div>';
       html += '</div></div>';
     });
 
     if (S.roomState === 'ready' && !S.comments.length) { paintState(); return; }
 
-    thread.innerHTML = html;
-    hydrateAttachments();
+    // 변경이 없으면 innerHTML을 다시 넣지 않는다(재렌더·재파싱 생략)
+    if (thread.__html !== html) {
+      thread.__html = html;
+      thread.innerHTML = html;
+      hydrateAttachments();
+    } else if (opts.hydrate) {
+      hydrateAttachments();
+    }
 
     if (keep) {
       thread.scrollTop = prevTop;
     } else if (prevBottom || opts.force) {
       scrollBottom(!opts.smooth);
+    }
+  }
+
+  // 긴 댓글 접기/펼치기 — 접힌 렌더는 앞 LONG_EXCERPT자만 DOM에 두고, 펼칠 때 원문 전체를 렌더한다
+  function toggleLong(btn) {
+    var msg = btn.closest ? btn.closest('.msg') : null;
+    var bubble = btn.closest ? btn.closest('.bubble') : null;
+    if (!msg || !bubble) return;
+    var id = msg.getAttribute('data-id') || '';
+    var R = room();
+    var c = null;
+    for (var i = 0; i < R.comments.length; i++) {
+      if (String(R.comments[i].id) === id) { c = R.comments[i]; break; }
+    }
+    if (!c) return;
+    var p = parseComment(c.body, c.user && c.user.login);
+    var holder = bubble.querySelector('.bubble-body');
+    var openKey = S.active + ':' + id;
+    if (OPEN_LONG[openKey]) {
+      delete OPEN_LONG[openKey];
+      if (holder) { holder.className = 'bubble-body clip'; holder.innerHTML = renderMd(p.text.slice(0, LONG_EXCERPT)) + '…'; }
+      bubble.classList.add('folded');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = moreLabel(p.text.length);
+    } else {
+      OPEN_LONG[openKey] = 1;
+      if (holder) { holder.className = 'bubble-body'; holder.innerHTML = renderMd(p.text); }
+      bubble.classList.remove('folded');
+      btn.setAttribute('aria-expanded', 'true');
+      btn.textContent = '접기 ▴';
+      hydrateAttachments(bubble);
     }
   }
 
@@ -3128,8 +3266,8 @@
     }
   }
 
-  function hydrateAttachments() {
-    var nodes = thread.querySelectorAll('a.attach-link[data-path]');
+  function hydrateAttachments(root) {
+    var nodes = (root || thread).querySelectorAll('a.attach-link[data-path]');
     Array.prototype.forEach.call(nodes, function (a) {
       var path = a.getAttribute('data-path');
       var name = a.getAttribute('data-name') || path.split('/').pop();
@@ -3202,80 +3340,290 @@
   }
 
   /* ================= 데이터 ================= */
-  function lastPage(url) {
-    // comments?per_page=100 → 댓글이 많으면 마지막 페이지(최신)를 읽는다
-    return api(url).then(function (r) {
-      if (!r.ok) return r;
-      var link = r.headers.get('link') || '';
-      var lastUrl = null;
-      (link.match(/<([^>]+)>;\s*rel="([^"]+)"/g) || []).forEach(function (part) {
-        var mm = /<([^>]+)>;\s*rel="([^"]+)"/.exec(part);
-        if (mm && mm[2] === 'last') lastUrl = mm[1];
-      });
-      if (lastUrl && lastUrl !== url) return api(lastUrl);
-      return r;
+  // 2026-12-25 1차 경량화
+  //  - 초기 로드: page 1(100건, ≈288KB)을 링크 확인용으로 긁지 않고 per_page=1 탐침으로 전체 건수만 본 뒤 마지막 PAGE_SIZE 페이지(≈20건)만 받는다.
+  //  - 폴링: since=마지막 갱신-3초 + If-None-Match(ETag). 새 댓글 없으면 304(0B·요청 한도 미차감), 있으면 새 댓글만.
+  //  - '이전 메시지 더 보기': 직전 페이지를 눌렀을 때만 한 장씩 받아 앞에 붙인다.
+  function linkRel(headers, rel) {
+    var link = headers && headers.get ? (headers.get('link') || '') : '';
+    var found = null;
+    (link.match(/<([^>]+)>;\s*rel="([^"]+)"/g) || []).forEach(function (part) {
+      var mm = /<([^>]+)>;\s*rel="([^"]+)"/.exec(part);
+      if (mm && mm[2] === rel) found = mm[1];
     });
+    return found;
+  }
+  function pageOfUrl(u) {
+    var m = /[?&]page=(\d+)/.exec(String(u || ''));
+    return m ? Number(m[1]) : 1;
+  }
+  function stampOf(c) {
+    return String((c && (c.updated_at || c.created_at)) || '');
+  }
+  function newerIso(a, b) {
+    a = String(a || ''); b = String(b || '');
+    if (!a) return b;
+    if (!b) return a;
+    var ta = Date.parse(a); var tb = Date.parse(b);
+    if (isNaN(ta) || isNaN(tb)) return a > b ? a : b;
+    return tb > ta ? b : a;
+  }
+  function sortComments(a, b) {
+    var x = Number(a && a.id), y = Number(b && b.id);
+    if (isFinite(x) && isFinite(y) && x !== y) return x - y;
+    var ta = Date.parse((a && (a.created_at || a.updated_at)) || '') || 0;
+    var tb = Date.parse((b && (b.created_at || b.updated_at)) || '') || 0;
+    return ta - tb;
+  }
+  // since 파라미터 — 같은 초에 달린 댓글을 놓치지 않게 3초 겹쳐 조회한다(병합은 id 기준 중복 제거)
+  function sinceParam(stamp) {
+    var t = Date.parse(stamp || '');
+    if (isNaN(t)) return '';
+    return new Date(Math.max(0, t - 3000)).toISOString().replace(/\.\d{3}Z$/, 'Z');
   }
 
   function issuePath() { return issuePathFor(S.active); }
   function commentsPath() { return commentsPathFor(S.active); }
 
-  // 방별로 댓글을 불러온다 — key: 'chat' | 'stock' (기본: 활성 방)
+  // 전체 댓글 수 — per_page=1로 1건만 받아 Link rel="last"의 페이지 번호(=전체 건수)만 읽는다
+  function fetchCommentTotal(key) {
+    var path = issuePathFor(key) + '/comments?per_page=1&page=1';
+    return api(path, { etag: 'total:' + key + ':' + S.repo + ':' + roomIssue(key) }).then(function (r) {
+      if (r.notModified) {
+        if (S.totals[key] !== undefined) return { ok: true, total: S.totals[key] };
+        delete S.etags['total:' + key + ':' + S.repo + ':' + roomIssue(key)];
+        return api(path).then(parseTotal.bind(null, key));
+      }
+      return parseTotal(key, r);
+    });
+  }
+  function parseTotal(key, r) {
+    if (!r.ok || !Array.isArray(r.data)) return { ok: false, r: r };
+    var last = linkRel(r.headers, 'last');
+    var total = last ? pageOfUrl(last) : r.data.length;
+    S.totals[key] = total;
+    return { ok: true, total: total };
+  }
+
+  function fetchCommentPage(key, page) {
+    var path = issuePathFor(key) + '/comments?per_page=' + PAGE_SIZE + '&page=' + page;
+    return api(path, { etag: 'page:' + key + ':' + page }).then(function (r) {
+      if (r.notModified) return { ok: true, notModified: true, list: null };
+      if (!r.ok || !Array.isArray(r.data)) return { ok: false, r: r };
+      return { ok: true, list: r.data };
+    });
+  }
+  // 페이지 요청이 304면 ETag를 지우고 한 번 더(세션 중 재로드 시 같은 페이지 ETag 재사용 대비)
+  function fetchCommentPageFresh(key, page) {
+    return fetchCommentPage(key, page).then(function (pg) {
+      if (pg.ok && pg.notModified) {
+        delete S.etags['page:' + key + ':' + page];
+        return fetchCommentPage(key, page);
+      }
+      return pg;
+    });
+  }
+
+  function rememberStamps(R, list) {
+    (list || []).forEach(function (c) {
+      var id = Number(c.id);
+      if (id > R.lastMaxId) R.lastMaxId = id;
+      var st = stampOf(c);
+      if (st) R.lastStamp = newerIso(R.lastStamp, st);
+    });
+  }
+  function bumpRoomWithOwn(R, c) {
+    var st = stampOf(c);
+    if (st) R.lastStamp = newerIso(R.lastStamp, st);
+    R.totalCount = (R.totalCount || 0) + 1;
+  }
+
+  function finishRoomLoad(key, list, pages, silent) {
+    var R = S.rooms[key];
+    var isActive = (key === S.active);
+    var loaded = (list || []).slice().sort(sortComments);
+    var pending = R.comments.filter(function (c) { return c.__pending; });
+    R.comments = pending.concat(loaded);
+    R.lastMaxId = 0;
+    R.lastStamp = '';
+    rememberStamps(R, loaded);
+    R.oldestPage = pages.length ? Math.min.apply(null, pages) : 0;
+    R.loadedOnce = true;
+    R.roomState = 'ready';
+    R.lastError = '';
+    // 진행현황(팀 상태)은 오피스 채팅방(Issue #1) 댓글만 본다 — 주식토론 댓글로 덮이지 않게
+    if (key === 'chat') S.activity = buildActivity(R.comments);
+    if (isActive) {
+      setStatus('ok', '연결됨 · ' + fmtTime(new Date().toISOString()));
+      render({ force: true, smooth: false });
+      renderStatusBar();
+    } else if (key === 'chat') {
+      renderStatusBar();
+    }
+    return { ok: true };
+  }
+
+  function loadComments(key, silent) {
+    var R = S.rooms[key];
+    if (!S.token || !R) return Promise.resolve();
+    if (R.loading) return R.loading;
+    var isActive = (key === S.active);
+    R.loading = fetchCommentTotal(key).then(function (res) {
+      if (!res.ok) { handleLoadError(res.r, silent, key); return res; }
+      R.totalCount = res.total;
+      if (!res.total) return finishRoomLoad(key, [], [], silent);
+      R.pageCount = Math.max(1, Math.ceil(res.total / PAGE_SIZE));
+      var last = R.pageCount;
+      return fetchCommentPageFresh(key, last).then(function (pg) {
+        if (!pg.ok) { handleLoadError(pg.r, silent, key); return pg; }
+        var list = pg.list || [];
+        var pages = [last];
+        // 마지막 페이지가 PAGE_SIZE보다 짧으면 직전 페이지를 한 장 더 붙여 최근 ≈20건을 채운다
+        if (list.length < PAGE_SIZE && last > 1) {
+          return fetchCommentPageFresh(key, last - 1).then(function (pg2) {
+            if (pg2.ok && pg2.list) { list = pg2.list.concat(list); pages.push(last - 1); }
+            return finishRoomLoad(key, list, pages, silent);
+          });
+        }
+        return finishRoomLoad(key, list, pages, silent);
+      });
+    }).catch(function () {
+      if (isActive) {
+        setStatus('err', '오프라인');
+        if (!silent) toast('네트워크에 연결할 수 없어요', 'err');
+      }
+    }).then(function (out) {
+      R.loading = null;
+      return out;
+    });
+    return R.loading;
+  }
+
+  // 증분 병합 — 새 id는 추가, 같은 id는 내용·시각이 달라졌을 때만 교체. 바뀐 게 없으면 changed=false
+  function mergeComments(R, incoming) {
+    if (!incoming || !incoming.length) return { added: [], changed: false };
+    var map = {};
+    R.comments.forEach(function (c) { if (!c.__pending) map[String(c.id)] = c; });
+    var added = [];
+    var changed = false;
+    incoming.forEach(function (c) {
+      if (!c || c.id == null) return;
+      var k = String(c.id);
+      if (map[k]) {
+        if (stampOf(map[k]) !== stampOf(c) || String(map[k].body || '') !== String(c.body || '')) { map[k] = c; changed = true; }
+      } else {
+        map[k] = c; added.push(c); changed = true;
+      }
+    });
+    if (!changed) return { added: [], changed: false };
+    var loaded = Object.keys(map).map(function (k) { return map[k]; }).sort(sortComments);
+    var pending = R.comments.filter(function (c) { return c.__pending; });
+    R.comments = pending.concat(loaded);
+    R.totalCount = (R.totalCount || 0) + added.length;
+    rememberStamps(R, loaded);
+    return { added: added, changed: true };
+  }
+
+  // 폴링용 증분 조회 — since + ETag(304)
+  function pollRoom(key) {
+    var R = S.rooms[key];
+    if (!R) return Promise.resolve();
+    if (!R.loadedOnce) return loadComments(key, true);
+    var since = sinceParam(R.lastStamp);
+    var path = issuePathFor(key) + '/comments?per_page=100' + (since ? '&since=' + encodeURIComponent(since) : '');
+    var etagKey = 'since:' + key + ':' + since;
+    return api(path, { etag: etagKey }).then(function (r) {
+      if (r.notModified) {
+        if (key === S.active) setStatus('ok', '연결됨 · ' + fmtTime(new Date().toISOString()));
+        return { ok: true, unchanged: true };
+      }
+      if (!r.ok || !Array.isArray(r.data)) {
+        if (r.status === 403 || r.status === 401) handleLoadError(r, true, key);
+        return { ok: false };
+      }
+      var res = mergeComments(R, r.data);
+      if (key === S.active) setStatus('ok', '연결됨 · ' + fmtTime(new Date().toISOString()));
+      if (!res.changed) return { ok: true, unchanged: true };
+      if (key === 'chat') S.activity = buildActivity(R.comments);
+      var fresh = res.added.filter(function (c) {
+        var p = parseComment(c.body, c.user && c.user.login);
+        return p.who.who !== 'me';
+      });
+      if (key === S.active) {
+        render({ force: false, smooth: !fresh.length });
+        renderStatusBar();
+      } else if (key === 'chat') {
+        renderStatusBar();
+      }
+      if (fresh.length) onNewReplies(fresh, key);
+      return { ok: true, added: res.added.length };
+    }).catch(function () {
+      if (key === S.active) setStatus('err', '오프라인');
+    });
+  }
+
+  // 방별로 댓글을 불러온다 — key: 'chat' | 'stock' (기본: 활성 방). 첫 로드는 최근 페이지만, 이후엔 증분.
   function fetchComments(silent, key) {
     if (!S.token) return Promise.resolve();
     key = key || S.active;
     var R = S.rooms[key];
     if (!R) return Promise.resolve();
-    return lastPage(API + commentsPathFor(key)).then(function (r) {
-      var isActive = (key === S.active);
-      if (r.ok) {
-        var list = Array.isArray(r.data) ? r.data : [];
-        var seen = {};
-        R.comments.forEach(function (c) { if (!c.__pending) seen[String(c.id)] = 1; });
-        var maxId = 0;
-        list.forEach(function (c) { if (Number(c.id) > maxId) maxId = Number(c.id); });
+    if (!R.loadedOnce) return loadComments(key, silent);
+    return pollRoom(key);
+  }
 
-        var fresh = [];
-        if (R.loadedOnce) {
-          list.forEach(function (c) {
-            if (seen[String(c.id)] || Number(c.id) <= R.lastMaxId) return;
-            var p = parseComment(c.body, c.user && c.user.login);
-            if (p.who.who !== 'me') fresh.push(c);
-          });
-        }
-
-        R.comments = R.comments.filter(function (c) { return c.__pending; }).concat(list);
-        R.lastMaxId = maxId;
-        // 진행현황(팀 상태)은 오피스 채팅방(Issue #1) 댓글만 본다 — 주식토론 댓글로 덮이지 않게
-        if (key === 'chat') {
-          S.activity = buildActivity(R.comments);
-          if (!isActive) renderStatusBar();
-        }
-        var firstLoad = !R.loadedOnce;
-        R.loadedOnce = true;
-        R.roomState = 'ready';
-        R.lastError = '';
-        if (isActive) {
-          setStatus('ok', '연결됨 · ' + fmtTime(new Date().toISOString()));
-          render({ force: firstLoad, smooth: !fresh.length });
-          renderStatusBar();
-        }
-        if (fresh.length) onNewReplies(fresh, key);
-      } else {
-        handleLoadError(r, silent, key);
+  // 이전 메시지 더 보기 — 직전 페이지 한 장만 받아 앞에 붙이고 보던 위치를 유지한다
+  function loadOlderComments() {
+    var key = S.active;
+    var R = S.rooms[key];
+    if (!R || R.loadingOlder || !S.token) return;
+    if (!R.oldestPage || R.oldestPage <= 1) { toast('대화의 처음이에요'); return; }
+    var prevPage = R.oldestPage - 1;
+    R.loadingOlder = true;
+    paintOlderButton();
+    var beforeH = thread.scrollHeight;
+    var beforeTop = thread.scrollTop;
+    fetchCommentPageFresh(key, prevPage).then(function (pg) {
+      if (key !== S.active) { R.loadingOlder = false; return; }
+      if (!pg.ok) {
+        R.loadingOlder = false;
+        paintOlderButton();
+        toast('이전 메시지를 불러오지 못했어요', 'err');
+        return;
       }
-      return r;
+      R.loadingOlder = false;
+      var list = pg.list || [];
+      var map = {};
+      R.comments.forEach(function (c) { if (!c.__pending) map[String(c.id)] = c; });
+      list.forEach(function (c) { if (c && c.id != null && !map[String(c.id)]) map[String(c.id)] = c; });
+      var loaded = Object.keys(map).map(function (k) { return map[k]; }).sort(sortComments);
+      var pending = R.comments.filter(function (c) { return c.__pending; });
+      R.comments = pending.concat(loaded);
+      R.oldestPage = prevPage;
+      rememberStamps(R, list);
+      if (key === 'chat') S.activity = buildActivity(R.comments);
+      render({ keepScroll: true });
+      thread.scrollTop = beforeTop + (thread.scrollHeight - beforeH);
+      if (key === 'chat') renderStatusBar();
     }).catch(function () {
-      if (key === S.active) {
-        setStatus('err', '오프라인');
-        if (!silent) toast('네트워크에 연결할 수 없어요', 'err');
-      }
+      R.loadingOlder = false;
+      paintOlderButton();
+      toast('이전 메시지를 불러오지 못했어요', 'err');
     });
+  }
+  function paintOlderButton() {
+    var b = thread.querySelector('.older-btn');
+    if (!b) return;
+    var R = room();
+    b.disabled = !!R.loadingOlder;
+    b.textContent = R.loadingOlder ? '이전 메시지를 불러오는 중…' : olderLabel(R);
   }
 
   function fetchStatus() {
     if (!S.token) return Promise.resolve();
-    return api(contentsPath(STATUS_FILE)).then(function (r) {
+    S.lastStatusAt = Date.now();
+    return api(contentsPath(STATUS_FILE), { etag: 'status:' + CHAT_REPO }).then(function (r) {
+      if (r.notModified) return;   // 바뀐 것 없음(304) — 다시 그리지 않는다
       if (r.ok && r.data && (r.data.sha || r.data.content !== undefined)) {
         var sha = r.data.sha || '';
         if (sha && sha === S.statusSha) { renderStatusBar(); return; }
@@ -3552,7 +3900,8 @@
     setStatus('wait', '연결 확인 중');
     renderRepoLine();
     renderStatusBar();
-    checkUser(true).then(function (ok) {
+    // 로그인 계정이 이미 저장돼 있으면 /user 확인을 건너뛰고 바로 댓글을 읽는다(토큰이 무효면 401 처리에서 안내)
+    (S.login ? Promise.resolve(true) : checkUser(true)).then(function (ok) {
       if (!ok) {
         S.roomState = 'error';
         S.lastError = '토큰이 유효하지 않아요. 설정에서 다시 넣어 주세요.';
@@ -3561,7 +3910,7 @@
         return;
       }
       return fetchComments(false, S.active).then(function () {
-        fetchComments(true, S.active === 'chat' ? 'stock' : 'chat');
+        // 비활성 방(예: 주식토론)은 그 탭을 열 때 switchRoom이 처음 불러온다 — 초기 전송량·폴링 절약
         fetchStatus();
         fetchDashboard();
         startPolling();
@@ -3571,18 +3920,26 @@
     });
   }
 
-  function pollOnce() {
+  function pollOnce(force) {
     if (!S.token || S.busy) return;
-    fetchComments(true, 'chat');
-    fetchComments(true, 'stock');
-    fetchStatus();
+    if (document.hidden && !force) return;   // 비활성 탭에서는 폴링하지 않는다
+    if (S.pollBusy) return;                  // 응답이 느릴 때 중복 폴링 방지
+    S.pollBusy = true;
+    S.lastPollAt = Date.now();
+    // 활성 방(보고 있는 탭)만 폴링. status.json은 60초 주기(복귀·강제 시에는 바로 조건부 조회)
+    var jobs = [fetchComments(true, S.active)];
+    if (force || Date.now() - S.lastStatusAt >= STATUS_POLL_MS) jobs.push(fetchStatus());
+    Promise.all(jobs).then(function () {
+      S.pollBusy = false;
+    }, function () { S.pollBusy = false; });
   }
 
   function startPolling() {
     stopPolling();
+    S.lastPollAt = Date.now();   // 직후 focus 이벤트로 같은 폴링을 또 하지 않게
     S.polling = setInterval(function () {
-      if (!S.token) return;
-      pollOnce();
+      if (!S.token || document.hidden) return;
+      pollOnce(false);
     }, POLL_MS);
   }
   function stopPolling() {
@@ -3949,6 +4306,7 @@
       R.comments = R.comments.filter(function (c) { return c.id !== tempId; });
       R.comments.push(r.data);
       if (Number(r.data.id) > R.lastMaxId) R.lastMaxId = Number(r.data.id);
+      bumpRoomWithOwn(R, r.data);
       clearAttachments();
       if (key === S.active) {
         render({ force: true, smooth: false });
@@ -4021,7 +4379,7 @@
       if (!ok) {
         S.token = prevToken;
         setBtnLoading(btn, false);
-        errBox.textContent = '토큰이 유효하지 않아요. 권한(repo 또는 Issues: Read and write)을 확인해 주세요.';
+        errBox.textContent = '토큰이 유효하지 않아요. 권한(fine-grained: Issues·Contents Read and write / 클래식: repo)을 확인해 주세요.';
         errBox.classList.add('show');
         return;
       }
@@ -4204,6 +4562,22 @@
       $('jumpBtn').classList.add('show');
     }
   }, { passive: true });
+  // 긴 댓글 접기/펼치기 · 이전 메시지 더 보기 · 긴 댓글 접기 옵션 토글
+  thread.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var more = t.closest('[data-more]');
+    if (more) { e.preventDefault(); toggleLong(more); return; }
+    var older = t.closest('[data-older]');
+    if (older) { e.preventDefault(); loadOlderComments(); return; }
+    var fold = t.closest('[data-fold]');
+    if (fold) {
+      e.preventDefault();
+      S.longFold = !foldOn();
+      store(FOLD_KEY, S.longFold ? '1' : '0');
+      render({ keepScroll: true });
+    }
+  });
   $('jumpBtn').addEventListener('click', function () {
     scrollBottom();
     $('jumpBtn').classList.remove('show');
@@ -4250,20 +4624,16 @@
   document.addEventListener('pointerdown', unlockAudio, { passive: true });
 
   document.addEventListener('visibilitychange', function () {
-    if (!document.hidden && S.token) {
-      if (!S.polling) startPolling();
-      fetchComments(true, 'chat');
-      fetchComments(true, 'stock');
-      fetchStatus();
-      fetchDashboard();
-      if (nearBottom()) clearUnread();
-    }
+    if (document.hidden) { stopPolling(); return; }   // 숨긴 탭에서는 폴링 중지
+    if (!S.token) return;
+    if (!S.polling) startPolling();
+    pollOnce(true);        // 돌아오면 한 번만 증분 조회(댓글 2방 since + status ETag)
+    fetchDashboard();      // dashboard.json도 ETag 조건부
+    if (nearBottom()) clearUnread();
   });
   window.addEventListener('focus', function () {
-    if (S.token) {
-      fetchComments(true, 'chat');
-      fetchComments(true, 'stock');
-    }
+    // visibilitychange와 겹쳐 두 번 요청하지 않도록 최근 3초 안에 폴링했으면 건너뛴다
+    if (S.token && !document.hidden && Date.now() - S.lastPollAt > 3000) pollOnce(true);
     if (nearBottom()) clearUnread();
   });
   window.addEventListener('online', function () { if (S.token) refresh(false); });
@@ -4295,23 +4665,9 @@
       { name: '버드', handle: '', role: '네이버 AI 에이전트 · 오피스 합류', cls: 'bird' },
       { name: '제미나이', handle: '', role: '토론 종합 요약 · 문서/코드 검수', cls: 'gemini' }
     ],
-    ddays: [
-      { title: '기말고사 시작 & 교내 헬스장 방학권', date: '2026-12-07' },
-      { title: '컴활 2급 실기 (14:30 천안) & 중핵영어 마감', date: '2026-12-11' },
-      { title: '상반기 근로장려금 심사 확인 (389,900원)', date: '2026-12-15' },
-      { title: '곤지암 스키장 여행 (12/21~23)', date: '2026-12-21' }
-    ],
-    pipelines: [
-      { title: '래피드(latpeed.com)', sub: '판매처 표시명: 콕콕콕 · 급여시트 6,900원 · AI 오피스 12,900원 · 워홀 템플릿 9,900원', pill: '판매중' },
-      { title: 'X (@kokonotev1) & Threads (@bykosh.zip)', sub: 'X 매일 23시 자동 트윗 · Threads 영문 한국 워홀 채널 09:00·12:30·20:00 API 자동 발행', pill: '자동' },
-      { title: '공공기관 리워드 설문 & 좌담회', sub: '누적 152건 응모 · 한국리서치 5만 원 좌담회 확인 전화 대기', pill: '누적' }
-    ],
-    todos: [
-      { id: 'semi_sign', label: '호남권 반도체 네이밍 2건 서명 후 kbh@jntp.or.kr 제출 (오늘 20시 알림)' },
-      { id: 'threads_invite', label: '폰 Threads 앱 → 웹사이트 권한 → Threads_Koko 초대 수락 확인' },
-      { id: 'shorts_up', label: '코글이 만든 test_shorts_01.mp4 유튜브 업로드 여부 결정' },
-      { id: 'kr_call', label: '한국리서치 5만 원 좌담회 확인 전화(12/2~3) 받기' }
-    ],
+    ddays: [],
+    pipelines: [],
+    todos: [],
     quick_actions: [
       { label: '📊 @전체 현황보고', text: '@전체 지금 각자 진행 상황과 오늘 결과 간단히 보고해 줘' },
       { label: '🌐 @코웹 웹 점검', text: '@코웹 bykosh.com 전체 점검해서 오류 있으면 고쳐서 보고해 줘' },
@@ -4319,38 +4675,8 @@
       { label: '📣 @코글 SNS·크몽', text: '@코글 SNS·블로그·쇼츠 발행 상태와 크몽 상품 현황 정리해 줘' },
       { label: '🪄 @뮤뮤 웹 리서치', text: '@뮤뮤 지금 챙길 만한 웹 리서치·트렌드 3개만 골라서 정리해 줘' }
     ],
-    channels: [
-      {
-        name: '네이버 블로그',
-        handle: 'letsko312',
-        followers_label: '이웃',
-        followers: '-',
-        views_label: '조회수',
-        views: '-',
-        note: '신규 발행 중단(12/6) · 기존 글 보관',
-        url: 'https://blog.naver.com/letsko312'
-      },
-      {
-        name: 'Threads',
-        handle: '@bykosh.zip',
-        followers_label: '팔로워',
-        followers: '-',
-        views_label: '조회수',
-        views: '-',
-        note: '영문 한국 워홀 채널 · 09:00·12:30·20:00 API 자동 발행',
-        url: 'https://www.threads.net/@bykosh.zip'
-      },
-      {
-        name: 'X (트위터)',
-        handle: '@kokonotev1',
-        followers_label: '팔로워',
-        followers: '-',
-        views_label: '조회수',
-        views: '-',
-        note: '코글 데이터 연동 대기 중',
-        url: 'https://x.com/kokonotev1'
-      }
-    ]
+    // 개인 일정·연락처·채널 지표는 공개 HTML 기본값에 두지 않는다 — 토큰을 연결하면 dashboard.json에서 읽는다
+    channels: []
   };
 
   function cloneList(list) {
@@ -4735,6 +5061,7 @@
       if (c && c.id) {
         chatR.comments.push(c);
         if (Number(c.id) > chatR.lastMaxId) chatR.lastMaxId = Number(c.id);
+        bumpRoomWithOwn(chatR, c);
       }
       toast('보냈어요 · 채팅방에서 확인하세요', 'ok');
       // 주식토론을 보고 있었어도 채팅방(Issue #1) 탭으로 이동해서 보여 준다
@@ -4753,7 +5080,8 @@
   // dashboard.json 동기화 (토큰이 있을 때만, 실패하면 기존 기본값 유지)
   function fetchDashboard() {
     if (!S.token) return Promise.resolve();
-    return api(contentsPath(DASH_FILE)).then(function (r) {
+    return api(contentsPath(DASH_FILE), { etag: 'dash:' + CHAT_REPO }).then(function (r) {
+      if (r.notModified) return;   // 바뀐 것 없음(304)
       if (r.ok && r.data && (r.data.sha || r.data.content !== undefined)) {
         var sha = r.data.sha || '';
         if (sha && sha === S.dashSha) return;
@@ -5086,7 +5414,7 @@
   }
 
   /* ================= 🤖 자율 가동 오더 ================= */
-  // 승현 님 지시(2026-12-20, 코줍 전달): "피클들에게 '알아서 할 일 찾아서 진행해'라고 바로 오더할 수 있는 버튼/기능"
+  // bykosh 님 지시(2026-12-20, 코줍 전달): "피클들에게 '알아서 할 일 찾아서 진행해'라고 바로 오더할 수 있는 버튼/기능"
   // 원클릭에 가까운 빠른 오더 + 오발송 방지: 모달에서 대상·분야를 고르고 문구를 확인·수정한 뒤에만 Issue #1로 보낸다.
   var AO_WHO = [
     { who: '전체', face: '🐾', cls: '' },
@@ -5102,7 +5430,7 @@
     { key: '전체', label: '🧭 전체(알아서)', body: '각자 손댈 수 있는 일(수익화·개발·콘텐츠·검수)을 알아서 찾아 진행해' },
     { key: '수익화', label: '💰 수익화·전환', body: '수익화·전환 분야에서 각자 손댈 수 있는 일을 알아서 찾아 진행해. 우선순위는 상품·가격·전환 동선·결제 직전 이탈 줄이기야' },
     { key: '웹콘텐츠', label: '🌐 웹·콘텐츠', body: '웹·콘텐츠 분야에서 각자 손댈 수 있는 일을 알아서 찾아 진행해. 우선순위는 bykosh.com 페이지·SEO·콘텐츠 보강이야' },
-    { key: '앱QA', label: '📱 앱·QA', body: '앱·QA 분야에서 각자 손댈 수 있는 일을 알아서 찾아 진행해. 우선순위는 「병원가는날」·Notevy 등 앱 점검·버그 수정·실기기 QA야' },
+    { key: '앱QA', label: '📱 앱·QA', body: '앱·QA 분야에서 각자 손댈 수 있는 일을 알아서 찾아 진행해. 우선순위는 앱 점검·버그 수정·실기기 QA야' },
     { key: '홍보리서치', label: '📢 홍보·리서치', body: '홍보·리서치 분야에서 각자 손댈 수 있는 일을 알아서 찾아 진행해. 우선순위는 무료 채널 홍보·트렌드·경쟁작 조사야' }
   ];
   // Ai rules.txt 승인 선 — 결제·본인인증·개인정보·대외 최종 제출은 승인 요청
@@ -5411,6 +5739,7 @@
       if (c && c.id) {
         chatR.comments.push(c);
         if (Number(c.id) > chatR.lastMaxId) chatR.lastMaxId = Number(c.id);
+        bumpRoomWithOwn(chatR, c);
       }
       toast('자율 가동 오더를 Issue #1에 보냈어요', 'ok');
       closeAutoOrder();
@@ -5626,6 +5955,7 @@
   initDash();
   initWaitPanel();
   loadPrefs();
+  S.longFold = read(FOLD_KEY) !== '0';   // 긴 댓글 접기 기본 켜짐
   initAutoOrder();
   renderRepoLine();
   initQuickBoard();
