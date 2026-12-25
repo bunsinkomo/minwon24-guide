@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 청년 지원금 통합 계산기 | 교통패스·월세·적금·구직수당·근로장려금 | bykosh</title>
+<meta name="description" content="만 나이·거주형태·월세·월 대중교통비·월 소득만 넣으면 2027년 청년 지원금 7종(K-패스·모두의카드, 청년월세, 청년미래적금, 청년도약계좌, 국민취업지원 구직촉진수당, 청년일자리도약장려금, 근로장려금)의 자격 판정(가능·조건부·미해당)과 연간 예상 혜택을 한 번에 계산합니다. 확정·예산·발표·확인 필요를 구분하고 신청 경로까지 안내합니다.">
+<meta name="keywords" content="청년 지원금 계산기, 2027 청년 지원금, K-패스 계산기, 모두의카드 환급 계산기, 청년월세 지원 2027, 청년미래적금 계산기, 청년도약계좌, 국민취업지원제도 구직촉진수당 2027, 청년일자리도약장려금 2027, 근로장려금 2027, 청년정책 통합 계산기, 2027 최저임금 10700, 2027 기준 중위소득">
+<meta name="author" content="bykosh">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bykosh.com/youth-benefit-calculator/">
+<meta name="theme-color" content="#4338CA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="2027 청년 지원금 통합 계산기 | 교통패스·월세·적금·구직수당·근로장려금">
+<meta property="og:description" content="내 조건으로 2027년 청년 지원금 7종의 자격 판정과 연간 예상 혜택을 한 번에 계산. 확정·예산·발표·확인 필요 구분 + 신청 경로.">
+<meta property="og:url" content="https://bykosh.com/youth-benefit-calculator/">
+<meta property="og:image" content="https://bykosh.com/assets/og-bykosh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 청년 지원금 통합 계산기 — bykosh.com">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 청년 지원금 통합 계산기">
+<meta name="twitter:description" content="K-패스·청년월세·청년미래적금·구직촉진수당·청년일자리도약장려금·근로장려금을 내 조건으로 한 번에 계산.">
+<meta name="twitter:image" content="https://bykosh.com/assets/og-bykosh.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234338CA'/%3E%3Ctext x='50' y='72' font-size='54' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#4338CA; --brand-d:#3730A3; --brand-deep:#312E81; --brand-soft:#EEF0FF;
+  --bg:#F2F4F6; --card:#FFFFFF;
+  --ink:#191F28; --ink2:#333D4B; --gray:#5C6673; --gray2:#59636F; --line:#E5E8EB;
+  --green:#007A4B; --green-soft:#E5F8F0;
+  --red:#C62F3C; --amber:#B45309; --amber-soft:#FFF6E5;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(23,23,23,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:16px; line-height:1.6; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
+.skip:focus{left:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gray);padding:6px 2px 0;flex-wrap:wrap}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);text-decoration:none;font-weight:700}
+.crumb a:hover{color:var(--brand-d)}
+
+/* hero */
+.hero{padding:18px 2px 6px}
+.hero .eyebrow{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.01em;margin:0 0 8px}
+.hero h1{margin:0 0 12px;font-size:clamp(25px,7.4vw,32px);line-height:1.3;letter-spacing:-.045em;font-weight:800}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.68}
+.hero p b{color:var(--ink);font-weight:800}
+.hero .hero-note{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--amber-soft);
+  font-size:12.4px;line-height:1.6;color:#6B3F06;letter-spacing:-.01em}
+.hero .hero-note b{color:#5A3304}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border-radius:999px;padding:7px 11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+
+/* calculator */
+.calcwrap{margin-top:18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:12px}
+.card-t{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:15.5px;font-weight:800;letter-spacing:-.03em;flex-wrap:wrap}
+.card-t .dot{width:5px;height:15px;border-radius:3px;background:var(--brand);flex:none}
+.card-t .opt-b{font-size:11px;font-weight:800;color:var(--gray2);background:#F2F4F6;border-radius:999px;padding:2px 8px;letter-spacing:0}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:6px;flex-wrap:wrap}
+.label .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+.hint{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.55}
+.inputbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 12px;transition:border-color .15s,background .15s}
+.inputbox:focus-within{border-color:var(--brand);background:#fff}
+.inputbox input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:17px;font-weight:700;color:var(--ink);padding:13px 0;text-align:right;letter-spacing:-.02em}
+.inputbox input::placeholder{color:#9AA4B2;font-weight:600;font-size:14px}
+.inputbox input::-webkit-outer-spin-button,.inputbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inputbox .unit{font-size:13.5px;font-weight:700;color:var(--gray);margin-left:6px;flex:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row>div{min-width:0}
+.selectbox{width:100%;min-height:50px;border:1.5px solid transparent;border-radius:14px;background:#F2F4F6;color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;padding:10px 30px 10px 12px;letter-spacing:-.02em;cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235C6673' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px}
+.selectbox:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-color:var(--brand);background-color:#fff}
+.seg{display:flex;background:#F2F4F6;border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;min-height:44px;padding:8px 4px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap;letter-spacing:-.02em}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.seg--wrap{flex-wrap:wrap}
+.seg--wrap button{flex:1 1 auto;min-width:88px;min-height:46px;padding:8px 8px}
+.chips-fill{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{border:0;background:var(--brand-soft);color:var(--brand-d);font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;transition:.15s}
+.chip:hover{background:#E0E3FF}
+.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.btnrow{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.btn-calc{width:100%;margin-top:0;border:0;border-radius:16px;background:var(--brand);color:#fff;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;padding:16px;cursor:pointer;transition:.15s;box-shadow:0 6px 16px rgba(67,56,202,.26);min-height:52px}
+.btnrow .btn-calc{flex:1;min-width:0;width:auto}
+.btn-calc:hover{background:var(--brand-d)}
+.btn-calc:active{transform:translateY(1px)}
+.btn-reset{flex:none;border:1.5px solid #D5DAE3;border-radius:16px;background:#fff;color:var(--ink2);font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;padding:0 16px;min-height:52px;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn-reset:hover{border-color:var(--brand);color:var(--brand-d)}
+.btn-reset:active{transform:translateY(1px)}
+.btn-calc:focus-visible,.btn-reset:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
+.personas{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.personas .persona-t{flex:0 0 100%;margin:0 0 2px;font-size:12px;font-weight:800;color:var(--gray);letter-spacing:.01em}
+.pchip{min-height:44px;border:1.5px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;cursor:pointer;letter-spacing:-.02em;transition:.15s}
+.pchip:hover{border-color:#C6CCD4}
+.pchip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.chk{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;line-height:1.5}
+.chk input{flex:none;width:20px;height:20px;accent-color:var(--brand);margin:0}
+.chkwrap{display:flex;flex-direction:column;gap:2px}
+
+/* receipt */
+.receipt{background:linear-gradient(160deg,#4F46E5 0%,#4338CA 58%,#3730A3 100%);color:#fff;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(49,46,129,.24);scroll-margin-top:70px}
+.receipt .rbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.receipt .rb{font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.14);color:#fff}
+.receipt .rt{font-size:13px;font-weight:700;color:#D9D6FF;letter-spacing:-.01em;margin:0}
+.receipt .big{font-size:clamp(30px,9vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.12;margin:4px 0 4px;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.receipt .big .won-unit{font-size:19px;font-weight:700;color:#E4E1FF}
+.receipt .big.dim{opacity:.5}
+.receipt .rsub{font-size:12.5px;color:#DCD9FF;font-weight:600;line-height:1.55;margin:0}
+.receipt .rsub b{color:#fff;font-weight:800}
+.receipt .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.22)}
+.receipt .rgrid div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.receipt .rgrid .k{font-size:11px;color:#D3CFFF;font-weight:700}
+.receipt .rgrid .v{font-size:14.5px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.receipt .rgrid .v.good{color:#C7F0D8}
+.warnbox{margin:12px 0 0;background:var(--amber-soft);border:1px solid #F3D9A6;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.65;color:#7A4B06}
+.warnbox b{color:#6B3F00;font-weight:800}
+.warnbox:empty{display:none}
+
+/* items */
+.items{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;background:#FCFCFD}
+.item.verdict-yes{border-color:#B7DFC9;background:#F7FCFA}
+.item.verdict-cond{border-color:#F0D49B;background:#FFFCF5}
+.item.verdict-no{background:#F8F9FB}
+.item-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.item-head h3{font-size:15px;font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.4}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap;line-height:1.35}
+.b-conf{background:#E5F8F0;color:#005E3A}
+.b-plan{background:#E8F1FD;color:#1D4E9E}
+.b-unk{background:#ECEFF3;color:#3F4854}
+.item-verdict{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.vd{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.vd.yes{background:#E5F8F0;color:#005E3A}
+.vd.cond{background:#FFF6E5;color:#7A3E00}
+.vd.no{background:#ECEFF3;color:#3F4854}
+.amt{font-size:16.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.amt small{font-size:12px;font-weight:700;color:var(--gray);margin-left:5px}
+.item p{margin:0 0 6px;font-size:12.8px;line-height:1.65;color:var(--ink2)}
+.item .item-sub{font-size:12px;color:var(--gray)}
+.item .item-next{font-size:12.2px;color:var(--gray);margin-bottom:0}
+.item .item-next a{color:var(--brand-d);font-weight:700}
+
+/* sections */
+.sec{margin:30px 0 0}
+.sec-h{display:flex;align-items:center;gap:8px;font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.sec-h .dot{width:5px;height:17px;border-radius:3px;background:var(--brand);flex:none}
+.sec-sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.sec .acc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.sec .acc>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:14px 18px;cursor:pointer;list-style:none}
+.sec .acc>summary::-webkit-details-marker{display:none}
+.sec .acc>summary:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.sec .acc>summary h2{margin:0;font-size:clamp(15.5px,4.2vw,17px);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.sec .acc>summary .chev{margin-left:auto;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-d);font-size:14px;font-weight:800;line-height:1}
+.sec .acc>summary .chev::before{content:"+"}
+.sec .acc[open]>summary .chev::before{content:"\2212"}
+.sec .acc[open]>summary{border-bottom:1px solid var(--line)}
+.sec .acc .acc-body{padding:14px 18px 18px}
+.sec .acc .acc-body>:last-child{margin-bottom:0}
+.sub{font-size:13.5px;color:var(--ink2);line-height:1.68;margin:0 0 12px}
+.sub b{color:var(--ink);font-weight:800}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.list li{position:relative;padding:12px 14px 12px 40px;background:#F7F8FA;border-radius:14px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.list li::before{content:attr(data-n);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.list li b{color:var(--ink);font-weight:800}
+.tblwrap{margin:0 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+.acc .tblwrap{box-shadow:none;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+caption{caption-side:top;padding:12px 14px 2px;text-align:left;font-size:12px;color:var(--gray);font-weight:700}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#F7F8FA;font-size:11.5px;font-weight:800;color:var(--gray2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr.hi td{background:#F5F4FF;font-weight:800}
+.note{font-size:12.5px;color:var(--gray);background:#F7F8FA;border-radius:12px;padding:12px 14px;margin:0 0 10px;line-height:1.65}
+.note b{color:var(--ink2)}
+.note a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.src{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;font-size:12.5px}
+.src li{padding-left:14px;position:relative;line-height:1.6;color:var(--ink2)}
+.src li::before{content:"·";position:absolute;left:2px;color:var(--brand)}
+.src a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.applygrid{display:grid;gap:8px}
+.applyrow{background:#F7F8FA;border-radius:14px;padding:12px 14px}
+.applyrow b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:2px}
+.applyrow span{display:block;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.applyrow a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.applyrow em{font-style:normal;font-weight:800;color:var(--brand-d)}
+
+/* faq */
+.faq{display:grid;gap:8px}
+.faq details{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:0 14px}
+.faq summary{min-height:48px;display:flex;align-items:center;font-size:13.5px;font-weight:800;cursor:pointer;letter-spacing:-.02em;color:var(--ink);padding:8px 0;list-style:none;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-weight:700;color:var(--brand);font-size:18px;padding-left:8px}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.faq details p{margin:0 0 12px;font-size:13px;line-height:1.72;color:var(--ink2)}
+
+/* footer */
+footer{margin-top:34px;padding:20px 2px 0;border-top:1px solid var(--line);font-size:12px;color:var(--gray);line-height:1.75}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+footer .fl a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none;font-weight:700;font-size:12.5px}
+footer .fl a:hover{color:var(--brand-d)}
+footer p{margin:0 0 8px}
+footer a{color:var(--brand-d)}
+
+/* 4열 이상 표는 좁은 화면에서 카드형으로 편다 */
+@media (max-width:600px){
+  .tbl-cards table,.tbl-cards tbody,.tbl-cards tr,.tbl-cards td{display:block;width:100%}
+  .tbl-cards thead{display:none}
+  .tbl-cards caption{display:block;width:100%;padding:12px 14px 4px}
+  .tbl-cards tbody tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+  .tbl-cards tbody tr:last-child{margin-bottom:0}
+  .tbl-cards td,.tbl-cards td.num{border:0;padding:4px 0;text-align:left;white-space:normal;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+  .tbl-cards td:first-child{display:block;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);padding:0 0 7px;margin-bottom:5px;font-size:14px}
+  .tbl-cards td::before{content:attr(data-label);color:var(--gray);font-weight:700;font-size:11.5px;flex:none}
+  .tbl-cards td:first-child::before{content:none}
+  .hero{padding:10px 2px 4px}
+  .hero .eyebrow{margin-bottom:5px;font-size:11.5px}
+  .hero h1{font-size:clamp(21px,6vw,25px);line-height:1.28;margin:0 0 8px}
+  .hero p{font-size:12.8px;line-height:1.58}
+  .hero .chips{margin-top:9px;gap:5px}
+  .hero .chips span{font-size:11px;padding:5px 9px}
+  .calcwrap{margin-top:12px}
+  .sec{margin-top:20px}
+  .sec .acc>summary{min-height:50px;padding:12px 15px}
+  .sec .acc .acc-body{padding:12px 15px 15px}
+  .card{padding:18px 15px}
+  .receipt{padding:20px 16px 16px}
+  .tblwrap table{font-size:12.5px}
+  .tblwrap th,.tblwrap td{padding:9px 10px}
+  .tblwrap th.num,.tblwrap td.num{white-space:normal}
+}
+@media (max-width:400px){
+  .row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script defer src="/ga.js"></script>
+<link rel="stylesheet" href="../assets/site-kit.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools" aria-current="page">생활도구</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/guides/">가이드</a>
+      <a href="/#games">게임</a>
+      <a href="/about/">소개</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
+
+<main class="wrap" id="main">
+  <nav class="crumb" aria-label="위치">
+    <a href="/">bykosh</a><span aria-hidden="true">›</span><a href="/#tools">생활도구</a><span aria-hidden="true">›</span><span>청년 지원금 통합 계산기</span>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">2026-12-25 기준 · 2027년 1월 시행 · 무료 계산</p>
+    <h1>2027 청년 지원금,<br>내 조건으로 한 번에 계산</h1>
+    <p>만 나이·거주형태·월세·월 대중교통비·월 소득·근로 상태만 넣으면 <b>K-패스(모두의카드)·청년월세·청년미래적금·청년도약계좌·국민취업지원 구직촉진수당·청년일자리도약장려금·근로장려금</b>까지 7개 제도의 <b>자격 판정(가능·조건부·미해당)</b>과 <b>연간 예상 혜택(원/년·원/월)</b>을 한 화면에서 계산합니다. 항목마다 신청 경로와 놓치기 쉬운 주의사항도 함께 보여 줍니다.</p>
+    <p class="hero-note"><b>기준 안내.</b> 2026-12-25 확인 기준으로 2026-12-22 공포·2027-01-01 시행 법령(조세특례제한법 개정 법률 제22152호 등), 2027년 예산 확정(2026-12-02), 2026-12-22 「2027년 경제정책방향」을 반영했습니다. 2027년 모두의카드 환급률·정액 기준금액, 청년월세 2027 모집 공고, 청년일자리도약장려금 운영지침, 청년미래적금 3차 모집 일정은 아직 공고 전이라 <b>2026년 현행 값·사업안</b>으로 계산하고 배지(<b>확정 / 예산·발표 / 확인 필요</b>)로 구분했습니다. 계산 결과는 참고용 추정치입니다.</p>
+    <div class="chips">
+      <span>2027 최저임금 10,700원 (월 2,236,300원)</span>
+      <span>2027 기준 중위소득 1인 2,736,042원 (+6.70%)</span>
+      <span>모두의카드 청년 30% · 저소득 53.3%</span>
+      <span>청년월세 월 20만×24개월</span>
+      <span>구직촉진수당 월 65만×6개월</span>
+      <span>근로장려금 단독 최대 180만</span>
+    </div>
+  </section>
+
+  <section class="calcwrap" id="calculator" aria-label="청년 지원금 통합 계산기">
+    <div class="personas" role="group" aria-label="예시 조건으로 채워 보기">
+      <p class="persona-t">예시 조건으로 채워 보기</p>
+      <button type="button" class="pchip" data-persona="student">대학생 알바·월세</button>
+      <button type="button" class="pchip" data-persona="junior">사회초년생</button>
+      <button type="button" class="pchip" data-persona="seeker">무직 구직자</button>
+      <button type="button" class="pchip" data-persona="high">고소득 미해당</button>
+    </div>
+
+    <div class="card" id="inputCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>내 조건 입력</h2>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="age">만 나이</label>
+            <div class="inputbox"><input id="age" type="text" inputmode="numeric" value="25" maxlength="2" autocomplete="off"><span class="unit">세</span></div>
+          </div>
+          <div>
+            <label class="label" for="region">거주 지역 <span class="opt">모두의카드 권역</span></label>
+            <select id="region" class="selectbox">
+              <option value="metro">수도권</option>
+              <option value="local">일반 지방권</option>
+              <option value="prefer">우대지원지역</option>
+              <option value="special">특별지원지역</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">만 나이(생일 지난 기준)입니다. 모두의카드 청년 유형은 만 19~34세(일부 지자체 최대 39세), 청년월세는 만 18~34세(군 복무 시 최대 37세)가 기준입니다.</p>
+      </div>
+
+      <div class="field">
+        <span class="label" id="housingLabel">거주 형태</span>
+        <div class="seg" role="group" aria-labelledby="housingLabel">
+          <button type="button" data-housing="wolse" aria-pressed="true">월세</button>
+          <button type="button" data-housing="jeonse" aria-pressed="false">전세</button>
+          <button type="button" data-housing="parents" aria-pressed="false">부모님·기숙사</button>
+        </div>
+        <p class="hint">청년월세 지원은 부모와 별도 거주하는 무주택 월세 세입자가 대상입니다. 전세·부모님 거주는 월세 지원에서 미해당으로 표시됩니다.</p>
+      </div>
+
+      <div class="field" id="rentField">
+        <label class="label" for="rent">월세액 <span class="opt">보증금·관리비 제외</span></label>
+        <div class="inputbox"><input id="rent" type="text" inputmode="numeric" value="450,000" maxlength="12" autocomplete="off"><span class="unit">원</span></div>
+        <div class="chips-fill">
+          <button type="button" class="chip" data-rent="200000">20만</button>
+          <button type="button" class="chip" data-rent="300000">30만</button>
+          <button type="button" class="chip" data-rent="450000">45만</button>
+          <button type="button" class="chip" data-rent="550000">55만</button>
+          <button type="button" class="chip" data-rent="700000">70만</button>
+        </div>
+        <p class="hint">실제 내는 월세입니다. 청년월세 지원은 월세 60만 원 이하(보증금 5,000만 원 이하)가 기본이고, 60만 원을 넘으면 보증금을 월세로 환산해 합산 70만 원 이하일 때만 대상입니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="transit">월 대중교통비 <span class="opt">모두의카드 환급 기준</span></label>
+        <div class="inputbox"><input id="transit" type="text" inputmode="numeric" value="70,000" maxlength="10" autocomplete="off"><span class="unit">원</span></div>
+        <div class="chips-fill">
+          <button type="button" class="chip" data-transit="40000">4만</button>
+          <button type="button" class="chip" data-transit="60000">6만</button>
+          <button type="button" class="chip" data-transit="80000">8만</button>
+          <button type="button" class="chip" data-transit="100000">10만</button>
+        </div>
+        <p class="hint">한 달 동안 카드로 낸 버스·지하철·광역버스·GTX 등 대중교통 요금입니다. 월 15회 이상 이용해야 환급되며, 기본형(정률)·일반형(정액)·플러스형(정액) 중 가장 큰 금액 하나가 자동 적용됩니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="income">월 소득(세전)</label>
+            <div class="inputbox"><input id="income" type="text" inputmode="numeric" value="2,000,000" maxlength="12" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="household">가구원 수 <span class="opt">본인 포함</span></label>
+            <select id="household" class="selectbox">
+              <option value="1" selected>1인</option>
+              <option value="2">2인</option>
+              <option value="3">3인</option>
+              <option value="4">4인</option>
+              <option value="5">5인</option>
+              <option value="6">6인</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">본인 월 소득(세전)과 청년가구(본인 포함) 가구원 수입니다. 청년월세·국민취업지원은 2027년 기준 중위소득(1인 2,736,042원) 비율로 판정합니다.</p>
+      </div>
+
+      <div class="field">
+        <span class="label" id="statusLabel">근로·구직 상태</span>
+        <div class="seg seg--wrap" role="group" aria-labelledby="statusLabel">
+          <button type="button" data-status="work" aria-pressed="true">재직(정규직)</button>
+          <button type="button" data-status="alba" aria-pressed="false">아르바이트</button>
+          <button type="button" data-status="seek" aria-pressed="false">구직 중</button>
+          <button type="button" data-status="student" aria-pressed="false">학생</button>
+          <button type="button" data-status="freelance" aria-pressed="false">프리랜서·사업자</button>
+        </div>
+        <p class="hint">구직촉진수당은 미취업 구직자(구직 중·학생)만, 청년일자리도약장려금은 중소·중견기업 정규직 재직자만, 청년미래적금 우대형은 중소기업 재직자만 해당합니다.</p>
+      </div>
+
+      <div class="field" id="workField">
+        <div class="row">
+          <div>
+            <span class="label" id="companyLabel">회사 규모</span>
+            <div class="seg" role="group" aria-labelledby="companyLabel">
+              <button type="button" data-company="sme" aria-pressed="true">중소·중견</button>
+              <button type="button" data-company="large" aria-pressed="false">대기업</button>
+            </div>
+          </div>
+          <div>
+            <span class="label" id="jobRegionLabel">회사 소재지</span>
+            <div class="seg" role="group" aria-labelledby="jobRegionLabel">
+              <button type="button" data-jobregion="수도권" aria-pressed="true">수도권</button>
+              <button type="button" data-jobregion="비수도권" aria-pressed="false">비수도권</button>
+            </div>
+          </div>
+        </div>
+        <p class="hint">청년일자리도약장려금은 회사 소재지(수도권/비수도권)와 규모로 청년 몫 금액이 달라지고, 청년미래적금 우대형은 중소·중견기업 재직 여부로 기여금 비율이 달라집니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="eitcType">근로장려금 가구 유형</label>
+            <select id="eitcType" class="selectbox">
+              <option value="single" selected>단독가구</option>
+              <option value="one">홑벌이 가구</option>
+              <option value="dual">맞벌이 가구</option>
+            </select>
+          </div>
+          <div>
+            <label class="label" for="savings">월 저축액 <span class="opt">청년미래적금</span></label>
+            <div class="inputbox"><input id="savings" type="text" inputmode="numeric" value="500,000" maxlength="10" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <p class="hint">가구 유형: 혼자면 단독, 배우자 소득이 없거나 부양자녀가 있으면 홑벌이, 부부 소득이 각각 300만 원 이상이면 맞벌이입니다. 월 저축액은 청년미래적금 납입액(월 최대 50만 원)으로 정부기여금 계산에만 쓰입니다.</p>
+      </div>
+
+      <div class="field" id="spouseField" hidden>
+        <label class="label" for="spouseIncome">배우자 월 소득(세전)</label>
+        <div class="inputbox"><input id="spouseIncome" type="text" inputmode="numeric" value="2,500,000" maxlength="12" autocomplete="off"><span class="unit">원</span></div>
+        <p class="hint">맞벌이 가구의 근로장려금 총소득(부부 합산)과 청년미래적금 가구소득 판정에 더해집니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="chkwrap">
+          <label class="chk"><input type="checkbox" id="lowIncome"><span>기초생활수급자 또는 차상위계층 (모두의카드 저소득 53.3%)</span></label>
+          <label class="chk"><input type="checkbox" id="shiftTime"><span>주로 시차출퇴근 시간대(05:30~06:30·09~10시·16~17시·19~20시 승차) 이용 — 기본형 +30%p</span></label>
+        </div>
+        <p class="hint">저소득 유형은 모두의카드 앱·누리집에서 따로 신청해야 적용됩니다. 시차 할증은 정률형(기본형)에만 붙고, 하차가 아닌 첫 승차 시각 기준입니다.</p>
+      </div>
+
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="parentIncome">부모(원가구) 월 소득 <span class="opt">선택 · 만 30세 미만</span></label>
+            <div class="inputbox"><input id="parentIncome" type="text" inputmode="numeric" value="" placeholder="예: 3,500,000" maxlength="12" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="parentHousehold">원가구 가구원 수</label>
+            <select id="parentHousehold" class="selectbox">
+              <option value="2">2인</option>
+              <option value="3" selected>3인</option>
+              <option value="4">4인</option>
+              <option value="5">5인</option>
+              <option value="6">6인</option>
+            </select>
+          </div>
+        </div>
+        <p class="hint">청년월세 지원은 만 30세 미만이면 부모를 포함한 원가구 소득도 봅니다(2027 사업안 기준 중위 140%). 모르면 비워 두세요 — 조건부로 표시됩니다.</p>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn-calc" type="button" id="calcBtn">혜택 계산하기</button>
+        <button class="btn-reset" type="button" id="resetBtn">초기화</button>
+      </div>
+      <p class="calc-note">입력값은 이 화면 안에서만 계산하고 저장하지 않습니다.</p>
+    </div>
+
+    <div class="receipt" id="result" aria-live="polite">
+      <div class="rbadges">
+        <span class="rb" id="rbAge">만 25세</span>
+        <span class="rb" id="rbHousing">월세</span>
+        <span class="rb" id="rbStatus">재직(정규직)</span>
+        <span class="rb" id="rbBasis">2026-12-25 기준 · 2027년 제도</span>
+      </div>
+      <p class="rt">내가 받을 수 있는 연간 예상 혜택 (가능 항목 합계)</p>
+      <p class="big"><span id="totalAnnual" class="num">0</span><span class="won-unit">원</span></p>
+      <p class="rsub" id="totalSub">월 0원 · 조건부 항목 0건</p>
+      <div class="rgrid">
+        <div><span class="k">가능 항목</span><span class="v" id="cntYes">0건</span></div>
+        <div><span class="k">조건부 항목</span><span class="v" id="cntCond">0건</span></div>
+        <div><span class="k">미해당 항목</span><span class="v" id="cntNo">0건</span></div>
+        <div><span class="k">조건부 포함 합계</span><span class="v" id="totalWithCond">연 0원</span></div>
+      </div>
+      <div class="warnbox" id="resultWarn"></div>
+    </div>
+    <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+
+    <div class="card" id="detailCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>항목별 자격 판정 · 예상 수령액</h2>
+      <div class="items" id="itemsList"></div>
+      <p class="note" style="margin:12px 0 0"><b>배지 읽는 법</b> — <span class="badge b-conf">확정</span> 법령 공포·고시·예산 확정으로 정해진 것 · <span class="badge b-plan">예산·발표</span> 예산·정부 발표는 확정됐으나 시행령·공고 전 · <span class="badge b-unk">확인 필요</span> 2026-12-25 기준 공고 전이거나 입력값만으로 판정할 수 없는 요건.</p>
+    </div>
+
+    <div class="card" id="applyCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>신청 경로 · 놓치기 쉬운 주의사항</h2>
+      <div class="applygrid">
+        <div class="applyrow"><b>모두의카드 (옛 K-패스)</b><span>모두의카드 누리집(<a href="https://www.korea-pass.kr" target="_blank" rel="noopener">korea-pass.kr</a>) 또는 앱에서 회원가입·카드 등록 → 카드사에서 모두의카드 신용·체크카드 발급. <em>상시 가입</em> (가입 전 이용분은 환급 제외, 가입 첫 달은 15회 예외 안내).</span></div>
+        <div class="applyrow"><b>청년월세 지원</b><span>복지로(<a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">bokjiro.go.kr</a>) 온라인 신청 또는 주소지 관할 행정복지센터 방문. <em>2027년 3월 신청 예정(잠정, 공고 전)</em>.</span></div>
+        <div class="applyrow"><b>청년미래적금</b><span>취급 은행 모바일 앱에서 비대면 신청 → 서민금융진흥원 소득·자격 심사 → 계좌 개설. <em>2027년 1분기 3차 모집 예정</em> (날짜 공고 전).</span></div>
+        <div class="applyrow"><b>국민취업지원제도 · 청년 첫취업지원제도</b><span>고용24(<a href="https://www.work24.go.kr" target="_blank" rel="noopener">work24.go.kr</a>) 또는 거주지 고용센터. <em>연중 수시</em>. 2027년 1월부터 Ⅰ유형 구직촉진수당 월 65만 원.</span></div>
+        <div class="applyrow"><b>청년일자리도약장려금</b><span>고용24에서 '청년일자리도약장려금' 검색. 회사가 먼저 참여 신청해 1회차 기업지원금을 받은 다음 날부터 청년이 신청합니다. <em>2027년 운영지침 공고 전</em>.</span></div>
+        <div class="applyrow"><b>근로장려금</b><span>국세청 홈택스(<a href="https://www.hometax.go.kr" target="_blank" rel="noopener">hometax.go.kr</a>) → 장려금 신청. 정기신청 5월, 반기신청 3월(하반기분)·9월(상반기분). <em>2027년 9월 반기신청부터 새 기준</em>.</span></div>
+      </div>
+      <h3 style="margin:18px 0 8px;font-size:15px;font-weight:800;letter-spacing:-.03em">놓치기 쉬운 주의사항</h3>
+      <ol class="list">
+        <li data-n="1"><b>2027년 1월에 들어오는 모두의카드 환급금은 2026년 12월 이용분</b>이라 2026년 기준(청년 30%, 시차 할증 포함)으로 계산됩니다. 2027년 1월 이용분부터 2027년 기준이 적용되지만, 2027년 환급률·정액 기준금액은 아직 공고 전입니다.</li>
+        <li data-n="2"><b>모두의카드는 월 15회 이상 이용</b>해야 환급됩니다. 기본형·일반형·플러스형 중 가장 큰 금액 <b>한 가지</b>만 자동 적용되고, 다자녀·저소득 유형은 앱에서 '혜택 적용 중'으로 표시돼야 합니다.</li>
+        <li data-n="3"><b>청년월세 지원은 생애 1회, 최대 24회</b>입니다. 실제 내는 월세까지만(보증금·관리비 제외) 지원하고, 주거급여 수급자는 월차임분을 차감합니다. 2차 사업(2024~2027) 수혜자는 2027년 12월까지 변경신청으로만 관리됩니다.</li>
+        <li data-n="4"><b>청년월세 소득 기준은 신청 시점 기준</b>입니다. 2027년 1월 1일부터 2027년 기준 중위소득이 적용되고, 2027년 모집 공고에서 세부 요건(나이·원가구 140%·신청 일정)이 확정됩니다.</li>
+        <li data-n="5"><b>청년도약계좌는 신규 가입이 2025-12-31 종료</b>됐고, 청년도약계좌를 만기까지 채운 사람은 청년미래적금에 가입할 수 없습니다. 두 상품은 중복 가입 불가입니다.</li>
+        <li data-n="6"><b>청년미래적금 3차 모집은 2027년 1분기</b>로 예고됐을 뿐 날짜는 아직 없습니다. 2026년 가입자에게는 우대형 기여금 상향분(월 1.5만 원)이 2027년 1분기에 소급 지급될 예정입니다.</li>
+        <li data-n="7"><b>구직촉진수당은 1회차만 취업활동계획(IAP) 수립으로 받고</b>, 2회차부터는 계획한 구직활동을 이행하고 이행보고서·지급 신청서를 내야 1개월 주기로 지급됩니다. 부양가족 가산(1인당 월 10만 원, 최대 40만 원)은 심사 때 확정된 가구원만 대상입니다.</li>
+        <li data-n="8"><b>청년일자리도약장려금 청년 몫은 회사가 받는 몫과 별개</b>입니다. 대기업 취업자는 청년 몫이 없고, 6·12·18·24개월 근속 시점에 나눠 지급됩니다. 회사 소재지 기준이라 주소지가 아니며, 건설·조선업은 추가 지원이 붙습니다.</li>
+        <li data-n="9"><b>2027년 5월 근로장려금 정기신청은 2026년 소득</b>이라 종전 기준(단독 2,200만·최대 165만 원)이 적용됩니다. 새 기준(단독 2,600만·최대 180만 원)은 2027년 9월 반기신청부터 쓰입니다.</li>
+        <li data-n="10"><b>근로장려금 재산 기준은 그대로</b>입니다. 가구원 재산 합계 2억 4,000만 원 미만이어야 하고, 1억 7,000만 원 이상이면 산정액의 50%만 받습니다. 비과세 식대(월 20만 원)는 총소득에서 빠집니다.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="summary-h">
+    <h2 class="sec-h" id="summary-h"><span class="dot" aria-hidden="true"></span>2027 청년 지원금 7종 — 2026년과 무엇이 달라지나</h2>
+    <p class="sec-sub">2026-12-25 확인 기준. 2026년 현행 값과 2027년 확정·발표 값을 나란히 놓고 상태 배지로 구분했습니다.</p>
+    <details class="acc" open>
+      <summary><h2>한눈에 보는 2027 기준표</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>청년 지원금 7종 — 2026년 vs 2027년 (2026-12-25 기준)</caption>
+            <thead><tr><th>제도</th><th>2026년</th><th>2027년</th><th>상태</th></tr></thead>
+            <tbody>
+              <tr><td>모두의카드 (옛 K-패스)</td><td data-label="2026년">기본형 일반 20%·청년 30%·저소득 53.3% / 시차 +30%p (2026-04-01~12-31)</td><td data-label="2027년">예산 8,720억 원(확정) · 청소년 유형 30% 신설·시차 상시화(방침) · 환급률·기준금액 공고 전</td><td data-label="상태">확정 / 예산·발표</td></tr>
+              <tr><td>청년월세 지원</td><td data-label="2026년">만 19~34세 · 청년가구 중위 60%(1인 154만) · 원가구 100% · 월 20만×24개월</td><td data-label="2027년">만 18~34세(군 복무 최대 37세) · 청년가구 중위 100%(1인 274만) · 원가구 140% · 예산 2,694억</td><td data-label="상태">예산·발표 / 확인 필요</td></tr>
+              <tr><td>청년도약계좌</td><td data-label="2026년">신규 가입 2025-12-31 종료</td><td data-label="2027년">기존 가입자 만기까지 정부기여금·비과세 유지</td><td data-label="상태">확정</td></tr>
+              <tr><td>청년미래적금</td><td data-label="2026년">총급여 7,500만·가구 중위 200% 이하 · 6%(우대 12%) · 3년</td><td data-label="2027년">3차: 일반형 소득요건 폐지 · 우대 15% · 지방 중소기업 25% · 2027년 1분기</td><td data-label="상태">예산·발표 / 확인 필요</td></tr>
+              <tr><td>국민취업지원 Ⅰ유형</td><td data-label="2026년">구직촉진수당 월 60만×6개월 (360만)</td><td data-label="2027년">월 65만×6개월 (390만) · 청년 첫취업지원제도 신설(16만 명)</td><td data-label="상태">확정 / 예산·발표</td></tr>
+              <tr><td>청년일자리도약장려금</td><td data-label="2026년">비수도권 2년 480~720만 · 수도권 청년 몫 없음</td><td data-label="2027년">비수도권 2년 최대 1,800만 · 수도권 2년 480만 · 건설·조선 최대 2,400만</td><td data-label="상태">예산·발표 / 확인 필요</td></tr>
+              <tr class="hi"><td>근로장려금</td><td data-label="2026년">단독 2,200만·최대 165만 / 홑벌이 3,200만·285만 / 맞벌이 4,400만·330만</td><td data-label="2027년">단독 2,600만·최대 180만 / 홑벌이 3,700만·310만 / 맞벌이 5,200만·360만</td><td data-label="상태">확정</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin:10px 0 0"><b>공통 기준.</b> 2027년 최저임금 10,700원(고용노동부 고시 제2026-60호, 월 2,236,300원) · 2027년 기준 중위소득 1인 2,736,042원·4인 6,929,885원(보건복지부 고시 제2026-157호, +6.70%, 2027-01-01 시행).</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>모두의카드 — 정률 환급률과 정액형 기준금액 (2026년 현행)</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">모두의카드(옛 K-패스, 2026-08-12 명칭 변경)는 한 달 이용분을 <b>기본형(정률)</b>·<b>일반형(정액)</b>·<b>플러스형(정액)</b>으로 각각 계산해 <b>가장 큰 금액 하나</b>를 자동 환급합니다. 정액형은 기준금액을 넘은 금액을 100% 돌려줍니다.</p>
+        <div class="tblwrap" tabindex="0">
+          <table>
+            <caption>기본형(정률) 환급률 — 2026년 시행 중</caption>
+            <thead><tr><th>유형</th><th>대상</th><th class="num">기본</th><th class="num">시차 출퇴근</th></tr></thead>
+            <tbody>
+              <tr><td>일반</td><td>만 35~64세</td><td class="num">20%</td><td class="num">50%</td></tr>
+              <tr><td>청년</td><td>만 19~34세 (일부 지자체 최대 39세)</td><td class="num">30%</td><td class="num">60%</td></tr>
+              <tr><td>어르신</td><td>만 65세 이상</td><td class="num">30%</td><td class="num">60%</td></tr>
+              <tr><td>2자녀</td><td>미성년 자녀 2명 부모</td><td class="num">30%</td><td class="num">60%</td></tr>
+              <tr><td>3자녀 이상</td><td>미성년 자녀 3명 이상 부모</td><td class="num">50%</td><td class="num">80%</td></tr>
+              <tr><td>저소득</td><td>기초생활수급자·차상위계층</td><td class="num">53.3%</td><td class="num">83.3%</td></tr>
+              <tr><td>청소년</td><td>만 13~18세 (2026-12-01 가입)</td><td class="num">20%</td><td class="num">50%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>정액형 기준금액 — 2026년 10월 이용분부터 (일반형 / 플러스형)</caption>
+            <thead><tr><th>권역</th><th>일반·청소년</th><th>청년·2자녀·어르신</th><th>3자녀 이상·저소득</th></tr></thead>
+            <tbody>
+              <tr><td>수도권</td><td data-label="일반·청소년">62,000 / 100,000</td><td data-label="청년·2자녀·어르신">55,000 / 90,000</td><td data-label="3자녀 이상·저소득">45,000 / 80,000</td></tr>
+              <tr><td>일반 지방권</td><td data-label="일반·청소년">55,000 / 95,000</td><td data-label="청년·2자녀·어르신">50,000 / 85,000</td><td data-label="3자녀 이상·저소득">40,000 / 75,000</td></tr>
+              <tr><td>우대지원지역</td><td data-label="일반·청소년">50,000 / 90,000</td><td data-label="청년·2자녀·어르신">45,000 / 80,000</td><td data-label="3자녀 이상·저소득">35,000 / 70,000</td></tr>
+              <tr><td>특별지원지역</td><td data-label="일반·청소년">45,000 / 85,000</td><td data-label="청년·2자녀·어르신">40,000 / 75,000</td><td data-label="3자녀 이상·저소득">30,000 / 65,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="list">
+          <li data-n="1"><b>시차출퇴근 시간대</b>는 승차 시각 기준 05:30~06:30, 09:00~10:00, 16:00~17:00, 19:00~20:00입니다. 기본형에만 30%p가 더해지고, 주말·공휴일도 같습니다.</li>
+          <li data-n="2"><b>정액형 구분</b> — 일반형은 1회(환승 포함) 총 이용금액 3,000원 미만 통행만, 플러스형은 3,000원 이상 광역버스·GTX까지 포함해 계산합니다. 정액형은 기준금액을 넘은 금액을 100% 환급합니다.</li>
+          <li data-n="3"><b>2027년 확정</b> — 예산 8,720억 원(2026년 5,580억 원 대비 +56.3%), 대중교통 소득공제 40% 우대 폐지(법률 제22152호, 2027-01-01 사용분부터).</li>
+          <li data-n="4"><b>2027년 방침·공고 전</b> — 청소년 유형 신설(기본형 30% 등), 시차 +30%p 지속·상시화(2026-12-22 「2027년 경제정책방향」). 2027년 환급률과 권역별 정액 기준금액은 모두의카드 누리집 공지 전입니다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>청년월세 지원 — 2027년 완화 기준 (예산 확정·사업안)</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">2026년부터 계속사업(상시 신청 체계)으로 전환됐고, 2027년 예산 2,694억 원(2026년 1,300억 원)이 확정(2026-12-02)돼 소득 기준이 크게 완화됩니다. 지원 내용은 <b>실제 내는 월세 범위에서 월 최대 20만 원, 최대 24개월(생애 1회, 최대 480만 원)</b> 그대로입니다.</p>
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>청년월세 지원 — 2026년 vs 2027년</caption>
+            <thead><tr><th>항목</th><th>2026년 (시행)</th><th>2027년</th><th>근거 단계</th></tr></thead>
+            <tbody>
+              <tr><td>국비 예산</td><td data-label="2026년 (시행)">1,300억 원</td><td data-label="2027년">2,694억 원</td><td data-label="근거 단계">확정 (2026-12-02 국회)</td></tr>
+              <tr><td>청년가구 소득</td><td data-label="2026년 (시행)">중위 60% (1인 월 154만)</td><td data-label="2027년">중위 100% (1인 월 274만)</td><td data-label="근거 단계">확정 (국토부 2026-12-03)</td></tr>
+              <tr><td>근로·사업소득 공제</td><td data-label="2026년 (시행)">실제 소득의 70% 반영 (1인 220만까지)</td><td data-label="2027년">폐지 (실제 소득 그대로)</td><td data-label="근거 단계">확정</td></tr>
+              <tr><td>나이</td><td data-label="2026년 (시행)">만 19~34세</td><td data-label="2027년">만 18~34세, 군 복무 기간만큼 최대 37세</td><td data-label="근거 단계">사업안 (공고 전)</td></tr>
+              <tr><td>원가구 소득</td><td data-label="2026년 (시행)">중위 100% 이하</td><td data-label="2027년">중위 140% 이하</td><td data-label="근거 단계">사업안 (공고 전)</td></tr>
+              <tr><td>재산</td><td data-label="2026년 (시행)">청년 1억 2,200만 / 원가구 4억 7,000만</td><td data-label="2027년">같은 기준</td><td data-label="근거 단계">사업안 (공고 전)</td></tr>
+              <tr><td>기초·차상위 지원기간</td><td data-label="2026년 (시행)">24개월</td><td data-label="2027년">48개월</td><td data-label="근거 단계">사업안 (공고 전)</td></tr>
+              <tr><td>신청 시기</td><td data-label="2026년 (시행)">2026-03-30~05-29</td><td data-label="2027년">2027년 3월 예정 (잠정)</td><td data-label="근거 단계">사업안 (공고 전)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="list">
+          <li data-n="1"><b>주택 요건</b> — 임차보증금 5,000만 원 이하 + 월세 60만 원 이하. 월세가 60만 원을 넘으면 보증금을 월세로 환산(연 2.5%)해 합산 70만 원 이하인 경우 지원 가능합니다.</li>
+          <li data-n="2"><b>원가구 예외</b> — 만 30세 이상, 혼인(이혼 포함), 미혼부·모, 30세 미만 미혼 청년이 중위 50% 이상으로 생계를 달리한다고 시·군·구청장이 인정하는 경우에는 원가구 소득을 보지 않습니다.</li>
+          <li data-n="3"><b>제외 대상</b> — 주택 소유자(분양권·입주권 포함), 2촌 이내 친족 주택 임차, 공공임대 거주, 1실 다수 전대, 다른 월세지원 사업 중복 수혜 중인 자 등.</li>
+          <li data-n="4"><b>서류</b> — 월세지원 신청서, 소득·재산 신고서, 임대차계약서, 최근 3개월 월세 이체 내역, 통장 사본, 가족관계증명서(상세). 전입신고 필수.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>청년 자산형성 — 청년도약계좌(종료) vs 청년미래적금(2027 3차)</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>청년도약계좌 · 청년미래적금 비교 (2026-12-25 기준)</caption>
+            <thead><tr><th>구분</th><th>청년도약계좌</th><th>청년미래적금 2026</th><th>청년미래적금 2027 3차</th></tr></thead>
+            <tbody>
+              <tr><td>신규 가입</td><td data-label="청년도약계좌">2025-12-31 종료</td><td data-label="청년미래적금 2026">1·2차 모집 마감(2026-11-27)</td><td data-label="청년미래적금 2027 3차">2027년 1분기 예정</td></tr>
+              <tr><td>만기</td><td data-label="청년도약계좌">5년</td><td data-label="청년미래적금 2026">3년</td><td data-label="청년미래적금 2027 3차">3년</td></tr>
+              <tr><td>월 납입 한도</td><td data-label="청년도약계좌">70만 원</td><td data-label="청년미래적금 2026">50만 원</td><td data-label="청년미래적금 2027 3차">50만 원</td></tr>
+              <tr><td>정부기여금</td><td data-label="청년도약계좌">소득구간별 3~6%</td><td data-label="청년미래적금 2026">일반형 6% · 우대형 12%</td><td data-label="청년미래적금 2027 3차">일반형 6% · 우대형 15% · 지방 중소기업 25%</td></tr>
+              <tr><td>소득 요건</td><td data-label="청년도약계좌">총급여 7,500만 · 가구 중위 250% 이하</td><td data-label="청년미래적금 2026">총급여 7,500만 · 가구 중위 200% 이하</td><td data-label="청년미래적금 2027 3차">일반형 폐지 (금융소득종합과세 대상자 제외)</td></tr>
+              <tr><td>비과세</td><td data-label="청년도약계좌">이자소득 비과세</td><td data-label="청년미래적금 2026">이자소득 비과세</td><td data-label="청년미래적금 2027 3차">이자소득 비과세</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="list">
+          <li data-n="1"><b>청년미래적금 2027년 개편(예산 확정)</b> — 일반형 개인·가구소득 요건 전면 폐지, 우대형 기여금 12%→15%(월 최대 7.5만 원), 비수도권 중소기업 재직 청년 25%(월 최대 12.5만 원) 트랙 신설. 3년 최대 기여금은 일반형 108만 원, 우대형 270만 원, 지방 중소기업 450만 원입니다.</li>
+          <li data-n="2"><b>우대형 요건(유지)</b> — 중소기업 신규 취업자(총급여 6,000만 원 이하), 중소기업 재직자(총급여 3,600만 원 이하·가구 중위 150% 이하), 연매출 1억 원 이하 소상공인 등.</li>
+          <li data-n="3"><b>2026년 가입자</b> — 확대된 우대형 기여금이 소급 적용돼 2027년 1분기에 지급될 예정입니다. 2027년 3차 모집의 신청 날짜는 아직 공고 전입니다.</li>
+          <li data-n="4"><b>중복 불가</b> — 청년도약계좌와 청년미래적금은 동시에 가질 수 없고, 청년도약계좌를 만기까지 유지한 사람은 청년미래적금에 가입할 수 없습니다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>청년 일자리·구직 — 구직촉진수당과 청년일자리도약장려금</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0"><b>국민취업지원제도 Ⅰ유형</b> 구직촉진수당은 2027년 1월부터 <b>월 65만 원 × 6개월 = 390만 원</b>으로 오릅니다(고용노동부 공고 제2026-552호, 2026년 제8차 고용정책심의회 의결). 기존 참여자도 2027년 1월부터 남은 지급기간에 인상 금액을 받습니다.</p>
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>국민취업지원제도 Ⅰ·Ⅱ유형 (2027년 기준)</caption>
+            <thead><tr><th>구분</th><th>Ⅰ유형 (소득지원형)</th><th>Ⅱ유형 (취업지원형)</th></tr></thead>
+            <tbody>
+              <tr><td>대상</td><td data-label="Ⅰ유형 (소득지원형)">만 15~69세 · 가구 중위 60% 이하(청년 특례 120% 이하) · 재산 4억 원(청년 5억 원) 이하</td><td data-label="Ⅱ유형 (취업지원형)">만 15~34세 청년(소득 무관) · 중장년 중위 100% 이하 · 특정계층</td></tr>
+              <tr><td>취업 경험</td><td data-label="Ⅰ유형 (소득지원형)">요건심사형 최근 2년 100일(800시간) 이상 · 청년 특례는 무관</td><td data-label="Ⅱ유형 (취업지원형)">무관</td></tr>
+              <tr><td>수당</td><td data-label="Ⅰ유형 (소득지원형)">구직촉진수당 월 65만 원×6개월 + 부양가족 1인당 월 10만 원(최대 40만 원)</td><td data-label="Ⅱ유형 (취업지원형)">참여수당 15~25만 원 + 참여장려수당 최대 10만 원(2만 원×5회)</td></tr>
+              <tr><td>취업성공수당</td><td data-label="Ⅰ유형 (소득지원형)">6개월 50만 원 · 12개월 100만 원 (최대 150만 원)</td><td data-label="Ⅱ유형 (취업지원형)">6개월 50만 원 · 12개월 100만 원 (최대 150만 원)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note"><b>2027년 신설 — 청년 첫취업지원제도(K-유스개런티)</b>: 만 15~34세(병역 최대 37세). Ⅰ유형은 가구 중위 120% 이하·재산 5억 원 이하, Ⅱ유형은 소득·재산 요건 없음. 예산 3,793억 원·16만 명(Ⅰ유형 12만 명·Ⅱ유형 4만 명) 규모로, 세부 운영 기준·신청 개시일은 2027년 사업 공고에서 최종 확정됩니다.</p>
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>청년일자리도약장려금 2027년 — 청년 몫 (중소·중견기업 정규직)</caption>
+            <thead><tr><th>구분</th><th>수도권</th><th>비수도권</th></tr></thead>
+            <tbody>
+              <tr><td>일반 취업 (2년)</td><td data-label="수도권">1년 240만 · 2년 최대 480만 원</td><td data-label="비수도권">1년 최대 900만 · 2년 1,440만~1,800만 원</td></tr>
+              <tr><td>건설·조선업 (2년)</td><td data-label="수도권">월 45만 · 2년 1,080만 원</td><td data-label="비수도권">월 85만~100만 · 2년 2,040만~2,400만 원</td></tr>
+              <tr><td>청년 몫 대상</td><td data-label="수도권">신규 졸업자, 4개월 이상 구직 청년, 직무역량 프로그램 수료 청년 등</td><td data-label="비수도권">중소·중견기업에 취업한 모든 청년</td></tr>
+              <tr><td>제외</td><td colspan="2" data-label="공통">대기업 취업 청년</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="list">
+          <li data-n="1"><b>기본 요건</b> — 채용일 기준 만 15~34세(병역 이행 시 최대 39세), 기간의 정함이 없는 정규직, 주 소정근로시간 28시간 이상, 월평균 급여 450만 원 이하, 채용일 현재 미취업 상태, 고용보험 피보험자 5인 이상 우선지원대상기업.</li>
+          <li data-n="2"><b>회사 몫</b> — 중소·중견기업 1년 최대 720만 원(월 60만 원), 직무역량 프로그램 수료 청년을 채용한 비수도권 대기업 1년 최대 360만 원, 졸업자 채용 우대 기업 1년 최대 1,080만 원.</li>
+          <li data-n="3"><b>2027년 예산</b> — 9,810억 원·16만 명(2026년 9,080억 원·10만 5,000명). 지역별 배분·회차별 지급액·업종 코드는 2027년 사업운영 지침 공고 전입니다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>근로장려금 — 2027년 소득부터 인상 (확정)</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub" style="margin-top:0">조세특례제한법 개정(법률 제22152호, 2026-12-22 공포·2027-01-01 시행)으로 <b>2027년에 번 소득부터</b> 기준이 오릅니다. 2027년 5월 정기신청(2026년 소득)은 종전 기준이 그대로 적용되고, 새 기준은 <b>2027년 9월 반기신청</b>부터 쓰입니다.</p>
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>근로장려금 가구 유형별 기준 (2027년 소득 기준)</caption>
+            <thead><tr><th>가구 유형</th><th>총소득 기준(미만)</th><th>최대 지급액</th><th>평탄 구간</th></tr></thead>
+            <tbody>
+              <tr><td>단독가구</td><td data-label="총소득 기준(미만)">2,600만 원</td><td data-label="최대 지급액">180만 원</td><td data-label="평탄 구간">400만~900만 원</td></tr>
+              <tr><td>홑벌이 가구</td><td data-label="총소득 기준(미만)">3,700만 원</td><td data-label="최대 지급액">310만 원</td><td data-label="평탄 구간">700만~1,400만 원</td></tr>
+              <tr><td>맞벌이 가구</td><td data-label="총소득 기준(미만)">5,200만 원</td><td data-label="최대 지급액">360만 원</td><td data-label="평탄 구간">800만~1,800만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>근로장려금 산정식 (2027년 소득 기준, 재산 1억 7,000만 원 미만)</caption>
+            <thead><tr><th>가구 유형</th><th>점증 구간</th><th>점감 구간</th></tr></thead>
+            <tbody>
+              <tr><td>단독</td><td data-label="점증 구간">400만 원 미만: 총급여액 등 × 180/400</td><td data-label="점감 구간">900만~2,600만 원: 180만 − (총급여액 등 − 900만) × 180/1,700</td></tr>
+              <tr><td>홑벌이</td><td data-label="점증 구간">700만 원 미만: 총급여액 등 × 310/700</td><td data-label="점감 구간">1,400만~3,700만 원: 310만 − (총급여액 등 − 1,400만) × 310/2,300</td></tr>
+              <tr><td>맞벌이</td><td data-label="점증 구간">800만 원 미만: 총급여액 등 × 360/800</td><td data-label="점감 구간">1,800만~5,200만 원: 360만 − (총급여액 등 − 1,800만) × 360/3,400</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="list">
+          <li data-n="1"><b>재산 요건</b> — 가구원 재산 합계 2억 4,000만 원 미만(부채 차감 안 함). 1억 7,000만 원 이상 2억 4,000만 원 미만이면 산정액의 50%만 지급합니다.</li>
+          <li data-n="2"><b>총소득과 총급여액 등</b> — 자격 판정은 총소득(근로·사업·종교인·기타·이자·배당·연금), 금액 계산은 총급여액 등(근로+사업+종교인소득)으로 봅니다. 비과세 식대(월 20만 원)는 빠집니다.</li>
+          <li data-n="3"><b>실제 지급액</b> — 시행령 별표 11 근로장려금 산정표의 구간별 금액으로 정해져 법정 산식과 수천 원 차이가 날 수 있습니다. 2027년 귀속분 산정표는 시행령 개정 전입니다.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>2027년 기준 중위소득 — 내 가구 기준은 얼마인가</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>2027년 기준 중위소득과 비율별 금액 (월, 원) — 보건복지부 고시 제2026-157호</caption>
+            <thead><tr><th>가구원 수</th><th class="num">100%</th><th class="num">60%</th><th class="num">120%</th><th class="num">140%</th><th class="num">150%</th></tr></thead>
+            <tbody>
+              <tr><td>1인</td><td data-label="100%" class="num">2,736,042</td><td data-label="60%" class="num">1,641,625</td><td data-label="120%" class="num">3,283,250</td><td data-label="140%" class="num">3,830,458</td><td data-label="150%" class="num">4,104,063</td></tr>
+              <tr><td>2인</td><td data-label="100%" class="num">4,480,645</td><td data-label="60%" class="num">2,688,387</td><td data-label="120%" class="num">5,376,774</td><td data-label="140%" class="num">6,272,903</td><td data-label="150%" class="num">6,720,967</td></tr>
+              <tr><td>3인</td><td data-label="100%" class="num">5,718,091</td><td data-label="60%" class="num">3,430,854</td><td data-label="120%" class="num">6,861,709</td><td data-label="140%" class="num">8,005,327</td><td data-label="150%" class="num">8,577,136</td></tr>
+              <tr><td>4인</td><td data-label="100%" class="num">6,929,885</td><td data-label="60%" class="num">4,157,931</td><td data-label="120%" class="num">8,315,862</td><td data-label="140%" class="num">9,701,839</td><td data-label="150%" class="num">10,394,827</td></tr>
+              <tr><td>5인</td><td data-label="100%" class="num">8,063,019</td><td data-label="60%" class="num">4,837,811</td><td data-label="120%" class="num">9,675,622</td><td data-label="140%" class="num">11,288,226</td><td data-label="150%" class="num">12,094,528</td></tr>
+              <tr><td>6인</td><td data-label="100%" class="num">9,129,201</td><td data-label="60%" class="num">5,477,520</td><td data-label="120%" class="num">10,955,041</td><td data-label="140%" class="num">12,780,881</td><td data-label="150%" class="num">13,693,801</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">100%는 고시 원금액이고, 나머지 비율 금액은 고시 금액에 비율을 곱해 원 미만을 버린 계산값입니다(예: 1인 60% = 2,736,042 × 0.6 = 1,641,625.2 → 1,641,625). 2026년 기준 중위소득은 1인 2,564,238원·4인 6,494,738원이었습니다.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-h">
+    <h2 class="sec-h" id="faq-h"><span class="dot" aria-hidden="true"></span>자주 묻는 질문</h2>
+    <p class="sec-sub">2027년 청년 지원금에서 가장 많이 나오는 질문 8개.</p>
+    <div class="faq">
+<details><summary>이 계산기의 연간 혜택 합계는 어떻게 계산하나요?</summary><p>입력한 조건으로 각 제도의 자격을 가능·조건부·미해당으로 나누고, 가능(또는 조건부) 항목의 연간 금액을 더합니다. 청년월세 월 20만 원×12개월, 모두의카드 환급액×12개월, 청년미래적금 정부기여금×12개월, 구직촉진수당 월 65만 원×6개월, 청년일자리도약장려금 1년 지원 상한, 근로장려금 산정식 금액입니다. 적금 원금·이자와 세액공제는 '지원금'이 아니라 제외했고, 재산·부양가족·실제 이용 횟수·모집 공고 등 입력하지 않은 요건은 반영하지 않아 실제 수령액과 다를 수 있습니다.</p></details>
+<details><summary>2027년 K-패스(모두의카드) 환급률은 얼마인가요?</summary><p>2026-12-25 현재 시행 중인 환급률은 기본형(정률) 기준 청년(만 19~34세) 30%, 일반 20%, 3자녀 이상 50%, 저소득(기초생활수급자·차상위) 53.3%, 청소년 20%이고, 시차출퇴근 시간대(승차 기준 05:30~06:30, 09:00~10:00, 16:00~17:00, 19:00~20:00)에는 30%p가 더해집니다. 정액형은 낸 금액이 권역·유형별 기준금액을 넘는 만큼 100%를 돌려주며, 기본형·일반형·플러스형 중 가장 큰 금액 하나가 자동 적용됩니다. 2027년 예산은 8,720억 원으로 확정됐고 청소년 유형(기본형 30%) 신설·시차 할증 상시화는 2026-12-22 2027 경제정책방향의 정부 방침이지만, 2027년 환급률과 기준금액은 아직 공고 전입니다.</p></details>
+<details><summary>2027년 청년월세 지원 소득 기준은 어떻게 되나요?</summary><p>2027년 예산(2,694억 원, 2026-12-02 국회 의결)과 국토교통부 발표에 따르면 청년가구 소득 기준이 기준 중위소득 60%(1인 월 154만 원)에서 100%(1인 월 274만 원, 2027년 기준 중위소득 2,736,042원)로 완화되고 근로·사업소득 공제는 폐지됩니다. 지원은 월 최대 20만 원, 최대 24개월(생애 1회, 최대 480만 원)이고, 한국장학재단 사업안은 나이를 만 18~34세(군 복무 기간만큼 최대 37세), 원가구 기준 중위소득 140%, 기초·차상위 48개월을 제시했습니다. 2027년 모집 공고는 아직 나오지 않았습니다.</p></details>
+<details><summary>청년도약계좌는 더 이상 가입할 수 없나요?</summary><p>청년도약계좌는 2025년 12월 31일로 신규 가입이 종료됐습니다. 이미 가입한 계좌는 5년 만기까지 월 70만 원 납입 한도, 정부기여금(소득구간별 3~6%), 이자소득 비과세가 그대로 유지됩니다. 후속 상품인 청년미래적금은 3년 만기·월 최대 50만 원 납입·일반형 정부기여금 6%·비과세 상품으로, 2027년 1분기 3차 모집에서 일반형 소득요건이 폐지됩니다(금융소득종합과세 대상자 제외). 우대형 기여금은 12%에서 15%로, 비수도권 중소기업 재직자는 25%로 올라갑니다.</p></details>
+<details><summary>2027년 국민취업지원제도 구직촉진수당은 얼마인가요?</summary><p>2027년 1월부터 Ⅰ유형 구직촉진수당이 월 60만 원에서 월 65만 원으로 인상됩니다(최대 6개월, 390만 원). 고용노동부 공고 제2026-552호와 2026년 제8차 고용정책심의회(2026-12-14~17) 의결에 따른 것으로, 기존 참여자도 2027년 1월부터 남은 기간에 인상 금액을 받습니다. 부양가족(18세 이하·70세 이상·중증장애인)이 있으면 1인당 월 10만 원(최대 40만 원)이 더해집니다. 2027년에는 만 15~34세 청년을 위한 '청년 첫취업지원제도(K-유스개런티)'가 신설 예정이며 예산 3,793억 원·16만 명 규모입니다.</p></details>
+<details><summary>2027년 청년일자리도약장려금은 얼마인가요?</summary><p>2027년 예산 9,810억 원·16만 명 규모로 확대됐습니다. 중소·중견기업에 정규직으로 취업한 만 15~34세(병역 이행 시 최대 39세) 청년이 대상이며, 청년 몫은 비수도권 2년간 최대 1,800만 원(1년 최대 900만 원), 수도권 2년간 최대 480만 원(1년 240만 원)입니다. 건설·조선업은 비수도권 2년 최대 2,400만 원·수도권 1,080만 원까지 늘어납니다. 대기업 취업자는 제외되고, 수도권은 신규 졸업자·4개월 이상 구직 청년·직무역량 프로그램 수료 청년 등이 대상입니다. 2027년 사업운영 지침은 아직 공고 전입니다.</p></details>
+<details><summary>2027년 근로장려금 기준은 어떻게 바뀌나요?</summary><p>2026-12-22 공포된 조세특례제한법 개정(법률 제22152호, 2027-01-01 시행)으로 2027년에 번 소득부터 단독가구 총소득 기준 2,600만 원 미만·최대 180만 원, 홑벌이 3,700만 원 미만·최대 310만 원, 맞벌이 5,200만 원 미만·최대 360만 원으로 오릅니다. 다만 2027년 5월 정기신청은 2026년 소득이므로 종전 기준(단독 2,200만 원·최대 165만 원)이 적용되고, 새 기준은 2027년 9월 반기신청부터 쓰입니다. 재산 기준은 그대로 2억 4,000만 원 미만이며 1억 7,000만 원 이상이면 산정액의 50%만 받습니다.</p></details>
+<details><summary>계산 결과가 실제 수령액과 다를 수 있나요?</summary><p>네. 이 계산기는 2026-12-25 기준 공식 발표와 법령으로 입력한 조건만 판정한 참고용 추정치입니다. 2027년 모두의카드 환급률·기준금액, 청년월세 2027 모집 공고, 청년일자리도약장려금 운영지침, 청년미래적금 3차 모집 일정은 아직 공고 전입니다. 재산·부양가족·주택 보유·임대차 계약 내용·가입 이력·다른 지원사업 중복 여부는 심사기관이 확인하므로, 신청 전에 각 기관 안내(복지로·모두의카드·홈택스·고용24)를 확인하세요.</p></details>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="method-h">
+    <h2 class="sec-h" id="method-h"><span class="dot" aria-hidden="true"></span>기준·출처와 계산의 한계</h2>
+    <p class="sub"><b>기준 확인일 2026-12-25.</b> 이 페이지는 2026-12-25 시점의 공식 발표·법령·고시를 대조해 만들었습니다. 「확정」은 법령 공포·시행일이나 고시·예산 확정으로 이미 정해진 것, 「예산·발표」는 예산·정부 발표는 확정됐으나 시행령·공고 전인 것, 「확인 필요」는 2026-12-25 기준 공고 전이거나 입력값만으로 판정할 수 없는 요건입니다.</p>
+    <div class="note"><b>계산의 한계</b> — 이 계산기는 입력한 값(나이·거주형태·월세·월 교통비·월 소득·가구원 수·근로 상태·가구 유형)으로 판정 가능한 요건만 반영합니다. 재산·부양가족·주택 보유·임대차 계약 내용·가입 이력·다른 지원사업 중복 수혜·주거급여 차감 등은 심사기관이 확인하므로 실제 수령액과 다를 수 있습니다. 적금 원금과 이자, 세액공제(월세 세액공제 등)는 '지원금'이 아니어서 합계에서 제외했습니다.</div>
+    <p class="sub"><b>계산 예시</b> — 대학생 알바(만 22세·월세 50만·교통 6만·소득 100만) 약 <b>424만 원/년</b> · 사회초년생(만 27세·비수도권 중소기업·월세 55만·교통 8만·소득 250만) 약 <b>1,326만 원/년</b> · 무직 구직자(만 24세·부모님 거주·교통 5만·소득 0) 약 <b>415만 원/년</b> · 고소득 재직(만 33세·수도권 대기업·전세·교통 10만·소득 600만) 약 <b>54만 원/년</b>(조건부 청년미래적금 별도). 위 예시 조건은 계산기 위의 「예시 조건으로 채워 보기」 버튼으로 그대로 불러올 수 있습니다.</p>
+    <ul class="src">
+      <li>고용노동부 보도자료 「국민취업지원제도 구직촉진수당 인상」 (2026-12-17, 2026년 제8차 고용정책심의회) · 고용노동부 공고 제2026-552호(2026-12-02) — <a href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=20433" target="_blank" rel="noopener">moel.go.kr</a></li>
+      <li>고용노동부 카드뉴스 「[2027 국민예산] 청년일자리도약장려금」 (2026-12-09·12-14·12-15) — <a href="https://www.korea.kr/news/policyFocusView.do?newsId=148977557" target="_blank" rel="noopener">korea.kr</a></li>
+      <li>국토교통부 「2027년 국토교통부 예산안 — 청년월세 지원 확대」 (2026-09-16) · 「2027년 경제정책방향」(2026-12-22) · 국토교통부 2027년 예산 보도참고자료(2026-12-03)</li>
+      <li>보건복지부 고시 제2026-157호 「기준 중위소득, 생계급여·의료급여의 수급자 선정기준 및 최저보장수준」 (2026-07-29, 2027-01-01 시행) — <a href="https://www.mohw.go.kr/menu.es?mid=a10708010900" target="_blank" rel="noopener">mohw.go.kr</a></li>
+      <li>고용노동부 고시 제2026-60호 「2027년 적용 최저임금 고시」 (2026-08-05, 시간급 10,700원, 월 환산 2,236,300원) — <a href="https://www.minimumwage.go.kr" target="_blank" rel="noopener">minimumwage.go.kr</a></li>
+      <li>조세특례제한법 개정 법률 제22152호 (2026-12-22 공포, 2027-01-01 시행) — 근로장려금 제100조의3·제100조의5, 부칙 제61조; 대중교통 소득공제 제126조의2 — <a href="https://www.law.go.kr" target="_blank" rel="noopener">law.go.kr</a></li>
+      <li>금융위원회 「청년미래적금 2차 가입기간 운영 결과」 (2026-12-03) · 「2027년 경제정책방향」 청년미래적금 개편 (2026-12-22) — <a href="https://www.fsc.go.kr" target="_blank" rel="noopener">fsc.go.kr</a></li>
+      <li>모두의카드(옛 K-패스) 사업안내·환급기준 (korea-pass.kr, 2026-12-25 확인) · 국토교통부 대도시권광역교통위원회 보도자료(2026-11-25) — <a href="https://www.korea-pass.kr" target="_blank" rel="noopener">korea-pass.kr</a></li>
+      <li>복지로 「2026년 청년월세 지원 신청 안내」 (2026-03-24) · 청년월세 지원사업 매뉴얼(2026. 3.) · 한국장학재단 「2027년 청년월세 지원사업(안)」 (2026-11-17)</li>
+    </ul>
+    <p class="note" style="margin:12px 0 0">이 페이지는 참고용 정보이며 법률·세무·복지 자문이 아닙니다. 신청 전에 각 기관의 최신 공고와 원문을 확인하세요. 무료 상담 — 고용노동부 1350 · 국세상담 126 · 복지로 129 · 국토교통부 청년월세 1599-0001.</p>
+  </section>
+
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid bk-rel-grid--five">
+    <a class="bk-rel-card" href="/2027-changes/">
+      <span class="bk-rel-tag">2027 총정리</span>
+      <b>2027년 달라지는 내 돈·세금·복지 총정리</b>
+      <span class="bk-rel-sub">37개 변화 카드·상태 배지·내 조건 필터·체크리스트</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/unemployment-calculator/">
+      <span class="bk-rel-tag">퇴직·실업</span>
+      <b>실업급여(구직급여) 계산기</b>
+      <span class="bk-rel-sub">상한·하한과 소정급여일수 120~270일, 총 예상 수급액</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/welfare-basic-calculator/">
+      <span class="bk-rel-tag">기초생활·긴급복지</span>
+      <b>2027 기초생활보장·긴급복지·차상위 계산기</b>
+      <span class="bk-rel-sub">소득인정액·4대 급여 선정 기준·2027 임차급여·긴급복지 3중 판정</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/jeonse-wolse-calculator/">
+      <span class="bk-rel-tag">전월세 비교</span>
+      <b>전세 vs 월세 손익 비교 계산기</b>
+      <span class="bk-rel-sub">전세대출·월세 세액공제·청년월세·반전세 전환율·전세가율</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/net-pay-calculator/">
+      <span class="bk-rel-tag">급여 비교</span>
+      <b>4대보험 vs 3.3% 실수령액</b>
+      <span class="bk-rel-sub">같은 월급, 4대보험과 3.3% 한 달 차이와 유리한 조건</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/year-end-tax-calculator/">
+      <span class="bk-rel-tag">연말정산</span>
+      <b>연말정산 환급금 계산기</b>
+      <span class="bk-rel-sub">2026년 귀속 예상 환급액·추가 납부와 공제 한도 진단</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+  <footer>
+    <div class="fl">
+      <a href="/">bykosh 허브</a>
+      <a href="/2027-changes/">2027 달라지는 것 총정리</a>
+      <a href="/unemployment-calculator/">실업급여 계산기</a>
+      <a href="/welfare-basic-calculator/">기초생활보장 계산기</a>
+      <a href="/jeonse-wolse-calculator/">전세 vs 월세 계산기</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p>2027 청년 지원금 통합 계산기 · 기준 확인일 2026-12-25 · 최종 업데이트 2026-12-25</p>
+    <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+    <p>계산 결과는 참고용 추정치입니다. 실제 자격과 지급액은 각 기관의 공고·심사로 확정됩니다.</p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://bykosh.com/youth-benefit-calculator/#webapp",
+      "name": "2027 청년 지원금 통합 계산기 — 교통패스·월세·적금·구직수당·근로장려금",
+      "url": "https://bykosh.com/youth-benefit-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "description": "만 나이·거주형태·월세·월 대중교통비·월 소득·가구원 수·근로 상태를 넣으면 2027년 청년 지원금 7종(모두의카드, 청년월세, 청년미래적금, 청년도약계좌, 국민취업지원 구직촉진수당, 청년일자리도약장려금, 근로장려금)의 자격 판정과 연간 예상 혜택을 계산하고 신청 경로·주의사항을 안내합니다.",
+      "featureList": [
+        "K-패스·모두의카드 기본형(정률)·일반형·플러스형(정액) 중 최대 환급액 자동 계산",
+        "2027년 청년월세 소득 기준 중위 100%(1인 274만 원)·원가구 140% 반영",
+        "청년미래적금 6%·우대형 15%·지방 중소기업 25% 정부기여금 계산과 청년도약계좌 신규 가입 종료 안내",
+        "국민취업지원 Ⅰ유형 구직촉진수당 월 65만 원×6개월과 2027년 청년 첫취업지원제도 안내",
+        "청년일자리도약장려금 수도권 480만·비수도권 최대 1,800만 원(2년) 판정",
+        "근로장려금 2027년 소득 기준 단독 2,600만 원·최대 180만 원 산정식 계산",
+        "확정·예산·발표·확인 필요 상태 배지와 공식 출처·기준일 표시"
+      ],
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bykosh.com/youth-benefit-calculator/#faq",
+      "mainEntity": [
+            {
+                  "@type": "Question",
+                  "name": "이 계산기의 연간 혜택 합계는 어떻게 계산하나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "입력한 조건으로 각 제도의 자격을 가능·조건부·미해당으로 나누고, 가능(또는 조건부) 항목의 연간 금액을 더합니다. 청년월세 월 20만 원×12개월, 모두의카드 환급액×12개월, 청년미래적금 정부기여금×12개월, 구직촉진수당 월 65만 원×6개월, 청년일자리도약장려금 1년 지원 상한, 근로장려금 산정식 금액입니다. 적금 원금·이자와 세액공제는 '지원금'이 아니라 제외했고, 재산·부양가족·실제 이용 횟수·모집 공고 등 입력하지 않은 요건은 반영하지 않아 실제 수령액과 다를 수 있습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "2027년 K-패스(모두의카드) 환급률은 얼마인가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "2026-12-25 현재 시행 중인 환급률은 기본형(정률) 기준 청년(만 19~34세) 30%, 일반 20%, 3자녀 이상 50%, 저소득(기초생활수급자·차상위) 53.3%, 청소년 20%이고, 시차출퇴근 시간대(승차 기준 05:30~06:30, 09:00~10:00, 16:00~17:00, 19:00~20:00)에는 30%p가 더해집니다. 정액형은 낸 금액이 권역·유형별 기준금액을 넘는 만큼 100%를 돌려주며, 기본형·일반형·플러스형 중 가장 큰 금액 하나가 자동 적용됩니다. 2027년 예산은 8,720억 원으로 확정됐고 청소년 유형(기본형 30%) 신설·시차 할증 상시화는 2026-12-22 2027 경제정책방향의 정부 방침이지만, 2027년 환급률과 기준금액은 아직 공고 전입니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "2027년 청년월세 지원 소득 기준은 어떻게 되나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "2027년 예산(2,694억 원, 2026-12-02 국회 의결)과 국토교통부 발표에 따르면 청년가구 소득 기준이 기준 중위소득 60%(1인 월 154만 원)에서 100%(1인 월 274만 원, 2027년 기준 중위소득 2,736,042원)로 완화되고 근로·사업소득 공제는 폐지됩니다. 지원은 월 최대 20만 원, 최대 24개월(생애 1회, 최대 480만 원)이고, 한국장학재단 사업안은 나이를 만 18~34세(군 복무 기간만큼 최대 37세), 원가구 기준 중위소득 140%, 기초·차상위 48개월을 제시했습니다. 2027년 모집 공고는 아직 나오지 않았습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "청년도약계좌는 더 이상 가입할 수 없나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "청년도약계좌는 2025년 12월 31일로 신규 가입이 종료됐습니다. 이미 가입한 계좌는 5년 만기까지 월 70만 원 납입 한도, 정부기여금(소득구간별 3~6%), 이자소득 비과세가 그대로 유지됩니다. 후속 상품인 청년미래적금은 3년 만기·월 최대 50만 원 납입·일반형 정부기여금 6%·비과세 상품으로, 2027년 1분기 3차 모집에서 일반형 소득요건이 폐지됩니다(금융소득종합과세 대상자 제외). 우대형 기여금은 12%에서 15%로, 비수도권 중소기업 재직자는 25%로 올라갑니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "2027년 국민취업지원제도 구직촉진수당은 얼마인가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "2027년 1월부터 Ⅰ유형 구직촉진수당이 월 60만 원에서 월 65만 원으로 인상됩니다(최대 6개월, 390만 원). 고용노동부 공고 제2026-552호와 2026년 제8차 고용정책심의회(2026-12-14~17) 의결에 따른 것으로, 기존 참여자도 2027년 1월부터 남은 기간에 인상 금액을 받습니다. 부양가족(18세 이하·70세 이상·중증장애인)이 있으면 1인당 월 10만 원(최대 40만 원)이 더해집니다. 2027년에는 만 15~34세 청년을 위한 '청년 첫취업지원제도(K-유스개런티)'가 신설 예정이며 예산 3,793억 원·16만 명 규모입니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "2027년 청년일자리도약장려금은 얼마인가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "2027년 예산 9,810억 원·16만 명 규모로 확대됐습니다. 중소·중견기업에 정규직으로 취업한 만 15~34세(병역 이행 시 최대 39세) 청년이 대상이며, 청년 몫은 비수도권 2년간 최대 1,800만 원(1년 최대 900만 원), 수도권 2년간 최대 480만 원(1년 240만 원)입니다. 건설·조선업은 비수도권 2년 최대 2,400만 원·수도권 1,080만 원까지 늘어납니다. 대기업 취업자는 제외되고, 수도권은 신규 졸업자·4개월 이상 구직 청년·직무역량 프로그램 수료 청년 등이 대상입니다. 2027년 사업운영 지침은 아직 공고 전입니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "2027년 근로장려금 기준은 어떻게 바뀌나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "2026-12-22 공포된 조세특례제한법 개정(법률 제22152호, 2027-01-01 시행)으로 2027년에 번 소득부터 단독가구 총소득 기준 2,600만 원 미만·최대 180만 원, 홑벌이 3,700만 원 미만·최대 310만 원, 맞벌이 5,200만 원 미만·최대 360만 원으로 오릅니다. 다만 2027년 5월 정기신청은 2026년 소득이므로 종전 기준(단독 2,200만 원·최대 165만 원)이 적용되고, 새 기준은 2027년 9월 반기신청부터 쓰입니다. 재산 기준은 그대로 2억 4,000만 원 미만이며 1억 7,000만 원 이상이면 산정액의 50%만 받습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "계산 결과가 실제 수령액과 다를 수 있나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "네. 이 계산기는 2026-12-25 기준 공식 발표와 법령으로 입력한 조건만 판정한 참고용 추정치입니다. 2027년 모두의카드 환급률·기준금액, 청년월세 2027 모집 공고, 청년일자리도약장려금 운영지침, 청년미래적금 3차 모집 일정은 아직 공고 전입니다. 재산·부양가족·주택 보유·임대차 계약 내용·가입 이력·다른 지원사업 중복 여부는 심사기관이 확인하므로, 신청 전에 각 기관 안내(복지로·모두의카드·홈택스·고용24)를 확인하세요."
+                  }
+            }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://bykosh.com/youth-benefit-calculator/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "bykosh", "item": "https://bykosh.com/"},
+        {"@type": "ListItem", "position": 2, "name": "생활도구", "item": "https://bykosh.com/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "청년 지원금 통합 계산기", "item": "https://bykosh.com/youth-benefit-calculator/"}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  var MEDIAN_2027 = {1:2736042, 2:4480645, 3:5718091, 4:6929885, 5:8063019, 6:9129201};
+  var MEDIAN_2026 = {1:2564238, 2:4199292, 3:5359036, 4:6494738, 5:7556719, 6:8555952};
+  var KP_FLAT = {
+    metro:  {general:[62000,100000], youth:[55000,90000], low:[45000,80000]},
+    local:  {general:[55000,95000],  youth:[50000,85000], low:[40000,75000]},
+    prefer: {general:[50000,90000],  youth:[45000,80000], low:[35000,70000]},
+    special:{general:[45000,85000],  youth:[40000,75000], low:[30000,65000]}
+  };
+  var KP_REGION_NAME = {metro:'수도권', local:'일반 지방권', prefer:'우대지원지역', special:'특별지원지역'};
+  var EITC_2027 = {
+    single: {thr:26000000, max:1800000, rise:4000000, flat:9000000, span:17000000, label:'단독가구'},
+    one:    {thr:37000000, max:3100000, rise:7000000, flat:14000000, span:23000000, label:'홑벌이 가구'},
+    dual:   {thr:52000000, max:3600000, rise:8000000, flat:18000000, span:34000000, label:'맞벌이 가구'}
+  };
+  var EITC_2026 = {
+    single: {thr:22000000, max:1650000, rise:4000000, flat:9000000, span:13000000},
+    one:    {thr:32000000, max:2850000, rise:7000000, flat:14000000, span:18000000},
+    dual:   {thr:44000000, max:3300000, rise:8000000, flat:17000000, span:27000000}
+  };
+  var HOUSE_NAME = {wolse:'월세', jeonse:'전세', parents:'부모님·기숙사'};
+  var STATUS_NAME = {work:'재직(정규직)', alba:'아르바이트', seek:'구직 중', student:'학생', freelance:'프리랜서·사업자'};
+  var VERDICT_TEXT = {yes:'가능', cond:'조건부', no:'미해당'};
+
+  var PERSONAS = {
+    student: {age:'22', region:'metro', housing:'wolse', rent:'500000', transit:'60000', income:'1000000', household:'1', status:'alba', company:'sme', jobRegion:'수도권', eitcType:'single', spouseIncome:'0', savings:'200000', low:false, shift:false, parentIncome:'3000000', parentHousehold:'3'},
+    junior:  {age:'27', region:'local', housing:'wolse', rent:'550000', transit:'80000', income:'2500000', household:'1', status:'work', company:'sme', jobRegion:'비수도권', eitcType:'single', spouseIncome:'0', savings:'500000', low:false, shift:false, parentIncome:'3500000', parentHousehold:'3'},
+    seeker:  {age:'24', region:'metro', housing:'parents', rent:'0', transit:'50000', income:'0', household:'3', status:'seek', company:'sme', jobRegion:'수도권', eitcType:'single', spouseIncome:'0', savings:'100000', low:false, shift:false, parentIncome:'', parentHousehold:'3'},
+    high:    {age:'33', region:'metro', housing:'jeonse', rent:'0', transit:'100000', income:'6000000', household:'1', status:'work', company:'large', jobRegion:'수도권', eitcType:'single', spouseIncome:'0', savings:'500000', low:false, shift:false, parentIncome:'', parentHousehold:'3'}
+  };
+  var DEFAULTS = {age:'25', region:'metro', housing:'wolse', rent:'450000', transit:'70000', income:'2000000', household:'1', status:'work', company:'sme', jobRegion:'수도권', eitcType:'single', spouseIncome:'2500000', savings:'500000', low:false, shift:false, parentIncome:'', parentHousehold:'3'};
+
+  function $(id){ return document.getElementById(id); }
+  function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
+  function pct(r){ var v = Math.round(r*1000)/10; return String(v).replace(/\.0$/,'') + '%'; }
+  function toNum(v){ var d = String(v).replace(/[^0-9]/g,''); return d ? parseInt(d,10) : 0; }
+
+  function readState(){
+    var st = {
+      age: toNum($('age').value),
+      region: $('region').value,
+      housing: pressed('housing'),
+      rent: toNum($('rent').value),
+      transit: toNum($('transit').value),
+      income: toNum($('income').value),
+      household: parseInt($('household').value,10) || 1,
+      status: pressed('status'),
+      company: pressed('company'),
+      jobRegion: pressed('jobregion'),
+      eitcType: $('eitcType').value,
+      spouseIncome: toNum($('spouseIncome').value),
+      savings: toNum($('savings').value),
+      low: $('lowIncome').checked,
+      shift: $('shiftTime').checked,
+      parentIncomeRaw: $('parentIncome').value.trim(),
+      parentIncome: toNum($('parentIncome').value),
+      parentHousehold: parseInt($('parentHousehold').value,10) || 3
+    };
+    return st;
+  }
+  function pressed(kind){
+    var sel = kind === 'jobregion' ? '[data-jobregion]' : '[data-' + kind + ']';
+    var el = document.querySelector('.seg ' + sel + '[aria-pressed="true"]') || document.querySelector(sel + '[aria-pressed="true"]');
+    if (!el) return '';
+    if (kind === 'jobregion') return el.getAttribute('data-jobregion');
+    return el.getAttribute('data-' + kind);
+  }
+
+  var NEXT = {
+    kpass: '모두의카드 누리집(korea-pass.kr) 또는 앱에서 회원가입·카드 등록 → 카드사 모두의카드 발급',
+    rent: '복지로(bokjiro.go.kr) 또는 주소지 행정복지센터 · 2027년 3월 신청 예정(잠정, 공고 전)',
+    future: '취급 은행 모바일 앱에서 비대면 신청 · 2027년 1분기 3차 모집 예정(공고 전)',
+    doyak: '가입 은행 앱 — 신규 가입 불가 · 기존 계좌는 만기까지 유지',
+    employ: '고용24(work24.go.kr) 또는 거주지 고용센터 · 연중 수시',
+    jobleap: '고용24 → 청년일자리도약장려금 검색 · 회사 신청 후 청년 신청 · 2027년 지침 공고 전',
+    eitc: '국세청 홈택스(hometax.go.kr) → 장려금 신청 · 정기 5월, 반기 3월·9월'
+  };
+
+  function mkItem(id, name, badges, verdict, amount, reason, sub, next){
+    return {id:id, name:name, badges:badges, verdict:verdict, amount:amount, reason:reason, sub:sub || '', next:next || NEXT[id] || ''};
+  }
+
+  /* 1. K-패스 · 모두의카드 */
+  function calcKpass(s){
+    var badges = [['b-conf','확정'], ['b-plan','예산·발표']];
+    var name = 'K-패스 · 모두의카드 대중교통 환급';
+    if (s.age < 13) return mkItem('kpass', name, badges, 'no', 0, '만 13세 이상부터 모두의카드(옛 K-패스)를 이용할 수 있습니다.');
+    if (s.transit <= 0) return mkItem('kpass', name, badges, 'no', 0, '월 대중교통비가 0원이면 환급액도 0원입니다.');
+    var rate, group, label;
+    if (s.low) { rate = 0.533; group = 'low'; label = '저소득(기초생활수급자·차상위)'; }
+    else if (s.age >= 19 && s.age <= 34) { rate = 0.30; group = 'youth'; label = '청년(만 19~34세)'; }
+    else if (s.age >= 65) { rate = 0.30; group = 'youth'; label = '어르신(만 65세 이상)'; }
+    else if (s.age >= 13 && s.age <= 18) { rate = 0.20; group = 'general'; label = '청소년(만 13~18세)'; }
+    else { rate = 0.20; group = 'general'; label = '일반(만 35~64세)'; }
+    if (s.shift) rate = Math.min(1, rate + 0.30);
+    var flat = KP_FLAT[s.region][group];
+    var jeong = Math.floor(s.transit * rate);
+    var ilban = Math.max(0, s.transit - flat[0]);
+    var plus = Math.max(0, s.transit - flat[1]);
+    var monthly = Math.max(jeong, ilban, plus);
+    var annual = monthly * 12;
+    var which = (jeong >= ilban && jeong >= plus) ? '기본형(정률)' : (ilban >= plus ? '일반형(정액)' : '플러스형(정액)');
+    var reason = label + ' 기본형 ' + pct(rate) + ' → 월 ' + fmt(s.transit) + '원 × ' + pct(rate) + ' = ' + fmt(jeong) + '원 · ' + KP_REGION_NAME[s.region] + ' 정액형 기준(일반형 ' + fmt(flat[0]) + '원 / 플러스형 ' + fmt(flat[1]) + '원) → ' + which + ' 적용, 월 ' + fmt(monthly) + '원 → 연 ' + fmt(annual) + '원.';
+    var sub = '월 15회 이상 이용·카드 등록 가정. 기본형·일반형·플러스형 중 가장 큰 금액 하나만 자동 적용됩니다.';
+    if (s.age >= 13 && s.age <= 18) sub += ' 2027년 청소년 유형(기본형 30%)은 정부 방침으로 공고 전이라 2026년 현행 20%로 계산했습니다.';
+    if (s.shift) sub += ' 시차출퇴근 +30%p는 2026년 시행 중이며 2027년 상시화는 정부 방침입니다.';
+    return mkItem('kpass', name, badges, 'yes', annual, reason, sub);
+  }
+
+  /* 2. 청년월세 지원 */
+  function calcRent(s){
+    var badges = [['b-plan','예산·발표'], ['b-unk','확인 필요']];
+    var name = '청년월세 지원 (월 최대 20만 원 × 24개월)';
+    if (s.housing !== 'wolse') return mkItem('rent', name, badges, 'no', 0, '월세 거주 무주택 청년만 대상입니다 — ' + HOUSE_NAME[s.housing] + ' 거주는 해당하지 않습니다.');
+    if (s.age < 18) return mkItem('rent', name, badges, 'no', 0, '2027년 사업안은 만 18세 이상부터 지원합니다(2026년은 만 19세 이상).');
+    if (s.age > 37) return mkItem('rent', name, badges, 'no', 0, '나이 기준(만 18~34세, 군 복무 시 최대 37세)을 넘었습니다.');
+    if (s.rent <= 0) return mkItem('rent', name, badges, 'no', 0, '월세액이 0원이면 지원금도 0원입니다.');
+    var med100 = MEDIAN_2027[s.household];
+    if (s.income > med100) return mkItem('rent', name, badges, 'no', 0, '청년가구 월 소득 ' + fmt(s.income) + '원이 2027년 기준 중위소득 100%(' + fmt(med100) + '원)를 넘습니다.');
+    var reasons = ['청년가구 월 소득 ' + fmt(s.income) + '원 ≤ 2027 중위 100% ' + fmt(med100) + '원'];
+    var conds = [];
+    if (s.age > 34) conds.push('만 35~37세는 군 복무 기간만큼 나이 상한이 늘어납니다(최대 37세) — 복무 기간 확인');
+    if (s.rent > 600000) conds.push('월세 60만 원 초과 — 보증금을 월세로 환산해 합산 70만 원 이하일 때만 대상');
+    else reasons.push('월세 ' + fmt(s.rent) + '원 ≤ 60만 원');
+    if (s.age < 30) {
+      var pth = Math.floor(MEDIAN_2027[s.parentHousehold] * 1.4);
+      if (s.parentIncomeRaw === '') conds.push('원가구(부모) 소득 미입력 — 사업안 기준 중위 140% 이하(' + s.parentHousehold + '인 ' + fmt(pth) + '원) 확인 필요');
+      else if (s.parentIncome > pth) return mkItem('rent', name, badges, 'no', 0, '원가구 월 소득 ' + fmt(s.parentIncome) + '원이 2027 사업안 기준 중위 140%(' + fmt(pth) + '원, ' + s.parentHousehold + '인)를 넘습니다.');
+      else reasons.push('원가구 ' + s.parentHousehold + '인 월 소득 ' + fmt(s.parentIncome) + '원 ≤ 140% ' + fmt(pth) + '원');
+    } else {
+      reasons.push('만 30세 이상 — 원가구 소득 미고려');
+    }
+    var m = Math.min(s.rent, 200000);
+    var annual = m * 12;
+    var verdict = conds.length ? 'cond' : 'yes';
+    var reason = reasons.join(' · ') + (conds.length ? ' · 조건: ' + conds.join(' · ') : '');
+    var sub = '2027년 예산 2,694억 원 확정·청년가구 소득 기준 중위 100% 완화 확정(국토부 2026-12-03). 나이 18~34세·원가구 140%·기초·차상위 48개월은 한국장학재단 사업안(공고 전). 재산(청년 1억 2,200만·원가구 4억 7,000만)과 보증금 5,000만 원 이하 요건은 직접 확인이 필요합니다. 최대 24개월 총 ' + fmt(m * 24) + '원.';
+    return mkItem('rent', name, badges, verdict, annual, reason, sub);
+  }
+
+  /* 3. 청년미래적금 */
+  function calcFuture(s){
+    var badges = [['b-plan','예산·발표'], ['b-unk','확인 필요']];
+    var name = '청년미래적금 정부기여금 (3년)';
+    if (s.age < 19 || s.age > 34) return mkItem('future', name, badges, 'no', 0, '만 19~34세만 가입할 수 있습니다(청년도약계좌·청년미래적금 공통).');
+    var save = Math.min(s.savings, 500000);
+    if (save <= 0) return mkItem('future', name, badges, 'no', 0, '월 저축액이 0원이면 정부기여금도 0원입니다.');
+    var annualIncome = s.income * 12;
+    var hhMonthly = s.income + (s.eitcType === 'dual' ? s.spouseIncome : 0);
+    var hhAnnual = hhMonthly * 12;
+    var ok2026 = (annualIncome <= 75000000) && (hhMonthly <= Math.floor(MEDIAN_2026[s.household] * 2));
+    var hh150Monthly = Math.floor(MEDIAN_2027[s.household] * 1.5);
+    var rate = 0.06, label = '일반형 6%';
+    if (s.status === 'work' && s.company === 'sme' && annualIncome <= 36000000 && hhMonthly <= hh150Monthly) {
+      if (s.jobRegion === '비수도권') { rate = 0.25; label = '지방 중소기업 우대형 25%'; }
+      else { rate = 0.15; label = '우대형 15%'; }
+    }
+    var monthly = Math.floor(save * rate);
+    var annual = monthly * 12;
+    var verdict = ok2026 ? 'yes' : 'cond';
+    var reason = '만 ' + s.age + '세 · 월 저축 ' + fmt(save) + '원 → ' + label + ' = 월 ' + fmt(monthly) + '원 → 연 ' + fmt(annual) + '원 (3년 ' + fmt(monthly * 36) + '원).' + (ok2026 ? '' : ' 2026년 기준 소득요건(총급여 7,500만·가구 중위 200%)을 넘어 2027년 3차 소득요건 폐지(예산 확정)에 기대는 조건부입니다.');
+    var sub = '2027년 3차 모집(2027년 1분기 예정)부터 일반형 소득요건 폐지(금융소득종합과세 대상자 제외)·우대형 15%·지방 중소기업 25% — 예산 확정, 모집 공고 전. 2026년 2차까지는 우대형 12%였습니다. 우대형은 중소기업 신규 취업자(총급여 6,000만 원 이하)나 재직자(총급여 3,600만 원 이하·가구 중위 150% 이하) 등이 대상입니다.';
+    return mkItem('future', name, badges, verdict, annual, reason, sub);
+  }
+
+  /* 4. 청년도약계좌 (안내) */
+  function calcDoyak(){
+    var badges = [['b-conf','확정']];
+    return mkItem('doyak', '청년도약계좌 (신규 가입 종료)', badges, 'no', 0,
+      '신규 가입은 2025-12-31 종료됐습니다. 기존 가입자는 5년 만기까지 월 70만 원 한도·정부기여금(소득구간별 3~6%)·이자소득 비과세를 그대로 받습니다. 청년도약계좌를 만기까지 유지한 사람은 청년미래적금에 가입할 수 없습니다.',
+      '청년도약계좌는 대상이 아니라는 뜻이 아니라 신규 창구가 닫혔다는 뜻입니다 — 기존 계좌는 해지하지 말고 만기까지 유지하는 편이 유리합니다.');
+  }
+
+  /* 5. 국민취업지원제도 Ⅰ유형 + 청년 첫취업지원제도 */
+  function calcEmploy(s){
+    var badges = [['b-conf','확정'], ['b-plan','예산·발표']];
+    var name = '국민취업지원제도 Ⅰ유형 구직촉진수당 (월 65만×6개월)';
+    var amount = 650000 * 6;
+    if (s.status !== 'seek' && s.status !== 'student') {
+      return mkItem('employ', name, badges, 'no', 0, '미취업 구직자(구직 중·학생) 대상입니다 — 현재 상태(' + STATUS_NAME[s.status] + ')는 신청 대상이 아닙니다.',
+        'Ⅱ유형(취업활동비용: 참여수당 15~25만 원 + 참여장려수당 최대 10만 원)은 청년이면 소득 요건 없이 참여할 수 있습니다. 2027년에는 만 15~34세 청년을 위한 청년 첫취업지원제도(K-유스개런티, 예산 3,793억 원·16만 명)가 신설 예정입니다.');
+    }
+    if (s.age < 15 || s.age > 69) return mkItem('employ', name, badges, 'no', 0, '만 15~69세가 대상입니다.');
+    var med60 = Math.floor(MEDIAN_2027[s.household] * 0.6);
+    var med120 = Math.floor(MEDIAN_2027[s.household] * 1.2);
+    var sub = 'Ⅱ유형: 참여수당 15~25만 원 + 참여장려수당 최대 10만 원(회당 2만 원×최대 5회). 2027년 신설 예정인 청년 첫취업지원제도(K-유스개런티)는 만 15~34세·Ⅰ유형 중위 120% 이하·재산 5억 원 이하, Ⅱ유형은 소득·재산 요건 없음 — 예산 3,793억 원·16만 명, 세부 기준 공고 전. 부양가족(18세 이하·70세 이상·중증장애인)이 있으면 1인당 월 10만 원(최대 40만 원) 추가.';
+    if (s.income <= med60) {
+      if (s.age <= 34) {
+        return mkItem('employ', name, badges, 'yes', amount,
+          '가구 월 소득 ' + fmt(s.income) + '원 ≤ 2027 중위 60%(' + fmt(med60) + '원, ' + s.household + '인) · 만 ' + s.age + '세 청년 특례(120% 이하)까지 해당해 취업 경험 없이도 선발 가능(재산 5억 원 이하).',
+          sub);
+      }
+      return mkItem('employ', name, badges, 'cond', amount,
+        '가구 월 소득 ' + fmt(s.income) + '원 ≤ 중위 60%(' + fmt(med60) + '원) — 요건심사형은 최근 2년 100일(800시간) 이상 취업 경험과 재산 4억 원 이하 확인이 필요합니다.',
+        sub);
+    }
+    if (s.age <= 34 && s.income <= med120) {
+      return mkItem('employ', name, badges, 'cond', amount,
+        '가구 월 소득 ' + fmt(s.income) + '원 ≤ 청년 특례 기준 중위 120%(' + fmt(med120) + '원, ' + s.household + '인) — 선발형이라 예산 범위에서 선발하고 재산 5억 원 이하가 기준입니다.',
+        sub);
+    }
+    return mkItem('employ', name, badges, 'no', 0, '가구 월 소득 ' + fmt(s.income) + '원이 기준 중위 120%(' + fmt(med120) + '원)를 넘습니다.', sub);
+  }
+
+  /* 6. 청년일자리도약장려금 */
+  function calcJobLeap(s){
+    var badges = [['b-plan','예산·발표'], ['b-unk','확인 필요']];
+    var name = '청년일자리도약장려금 (중소·중견기업 정규직 청년 몫)';
+    var sub = '회사 몫은 청년 몫과 별개입니다(중소·중견기업 1년 최대 720만 원, 졸업자 채용 우대 1년 최대 1,080만 원). 기본 요건: 채용일 기준 만 15~34세(병역 최대 39세), 정규직, 주 28시간 이상, 월평균 급여 450만 원 이하, 고용보험 5인 이상 우선지원대상기업. 2027년 운영지침·지역별 배분·업종 코드는 공고 전입니다.';
+    if (s.status !== 'work') return mkItem('jobleap', name, badges, 'no', 0, '정규직 취업자 대상입니다 — 현재 상태(' + STATUS_NAME[s.status] + ')는 해당하지 않습니다.', sub);
+    if (s.company === 'large') return mkItem('jobleap', name, badges, 'no', 0, '대기업 취업 청년은 청년 몫에서 제외됩니다.', sub);
+    if (s.age < 15 || s.age > 34) return mkItem('jobleap', name, badges, 'no', 0, '채용일 기준 만 15~34세(병역 이행 시 최대 39세)가 대상입니다.', sub);
+    if (s.income > 4500000) return mkItem('jobleap', name, badges, 'no', 0, '월평균 급여 450만 원 이하 요건을 넘습니다(입력 월 소득 ' + fmt(s.income) + '원).', sub);
+    if (s.jobRegion === '비수도권') {
+      return mkItem('jobleap', name, badges, 'yes', 9000000,
+        '비수도권 중소·중견기업 정규직 · 만 ' + s.age + '세 · 월 소득 ' + fmt(s.income) + '원 → 2년간 최대 1,800만 원(1년 최대 900만 원). 회사가 먼저 참여 신청해 1회차 기업지원금을 받은 다음 날부터 청년이 신청합니다.',
+        sub + ' 건설·조선업이면 2년 최대 2,400만 원(1년 최대 1,200만 원)까지 늘어납니다.');
+    }
+    return mkItem('jobleap', name, badges, 'cond', 2400000,
+      '수도권 중소·중견기업 · 만 ' + s.age + '세 · 월 소득 ' + fmt(s.income) + '원 → 2년 최대 480만 원(1년 240만 원). 수도권은 신규 졸업자·4개월 이상 구직 청년·직무역량 프로그램 수료 청년 등 요건을 충족한 청년만 대상이라 조건부입니다.',
+      sub + ' 건설·조선업이면 2년 1,080만 원(월 45만 원)까지 늘어납니다.');
+  }
+
+  /* 7. 근로장려금 */
+  function eitcCalc(r, gross){
+    if (gross <= 0 || gross >= r.thr) return 0;
+    if (gross < r.rise) return Math.floor(r.max * gross / r.rise);
+    if (gross < r.flat) return r.max;
+    return Math.max(0, Math.floor(r.max - (gross - r.flat) * r.max / r.span));
+  }
+  function calcEitc(s){
+    var badges = [['b-conf','확정']];
+    var name = '근로장려금 (2027년 소득 기준)';
+    var r27 = EITC_2027[s.eitcType], r26 = EITC_2026[s.eitcType];
+    var gross = s.income * 12 + (s.eitcType === 'dual' ? s.spouseIncome * 12 : 0);
+    if (gross <= 0) return mkItem('eitc', name, badges, 'no', 0, '근로·사업소득이 없어 근로장려금 대상이 아닙니다.', '');
+    var a27 = eitcCalc(r27, gross), a26 = eitcCalc(r26, gross);
+    var sub = r27.label + ' · 총소득 ' + fmt(gross) + '원(연) 기준. 2026년 소득 기준(2027년 5월 정기신청)으로는 ' + fmt(a26) + '원 — 2027년 5월 신청은 종전 기준이 적용되고 새 기준은 2027년 9월 반기신청부터입니다. 재산 2억 4,000만 원 미만·1억 7,000만 원 이상 50% 감액 가정, 실제 지급액은 시행령 별표 11 산정표로 천 원 단위 차이가 날 수 있습니다.';
+    if (gross >= r27.thr) return mkItem('eitc', name, badges, 'no', 0,
+      r27.label + ' 총소득 기준 ' + fmt(r27.thr) + '원 미만에 해당하지 않습니다(연 총소득 ' + fmt(gross) + '원).', sub);
+    var cond = (s.status === 'freelance');
+    var reason = r27.label + ' · 연 총소득 ' + fmt(gross) + '원 → 산정식 ' + fmt(a27) + '원' + (gross < r27.rise ? ' (점증 구간)' : (gross < r27.flat ? ' (평탄 구간 · 최대 지급액)' : ' (점감 구간)')) + '.';
+    if (cond) reason += ' 프리랜서·사업소득은 업종별 조정률을 곱한 금액으로 계산하므로 참고치입니다.';
+    return mkItem('eitc', name, badges, cond ? 'cond' : 'yes', a27, reason, sub);
+  }
+
+  function compute(s){
+    return [calcKpass(s), calcRent(s), calcFuture(s), calcDoyak(s), calcEmploy(s), calcJobLeap(s), calcEitc(s)];
+  }
+
+  function render(items, s){
+    var yes = 0, cond = 0, yesN = 0, condN = 0, noN = 0;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].verdict === 'yes') { yes += items[i].amount; yesN++; }
+      else if (items[i].verdict === 'cond') { cond += items[i].amount; condN++; }
+      else noN++;
+    }
+    $('totalAnnual').textContent = fmt(yes);
+    var sub = '월 ' + fmt(Math.floor(yes / 12)) + '원 · 조건부 항목 ' + condN + '건';
+    if (cond > 0) sub += ' (포함 시 연 ' + fmt(yes + cond) + '원)';
+    $('totalSub').textContent = sub;
+    $('cntYes').textContent = yesN + '건';
+    $('cntCond').textContent = condN + '건';
+    $('cntNo').textContent = noN + '건';
+    $('totalWithCond').textContent = '연 ' + fmt(yes + cond) + '원';
+    $('rbAge').textContent = '만 ' + s.age + '세';
+    $('rbHousing').textContent = HOUSE_NAME[s.housing];
+    $('rbStatus').textContent = STATUS_NAME[s.status] + (s.status === 'work' ? ' · ' + (s.company === 'sme' ? '중소·중견' : '대기업') + ' · ' + s.jobRegion : '');
+    var warn = '';
+    if (condN > 0) warn = '조건부 항목 ' + condN + '건은 입력하지 않은 요건(원가구 소득·재산·모집 공고 등)을 확인해야 합니다. 기본 합계에는 가능 항목만 반영했습니다.';
+    if (yes === 0 && cond === 0) warn = '현재 조건으로는 해당하는 지원금이 없습니다. 나이·거주형태·소득을 바꿔 다시 계산해 보세요.';
+    $('resultWarn').textContent = warn;
+
+    var html = '';
+    for (var j = 0; j < items.length; j++) {
+      var it = items[j];
+      var badges = '';
+      for (var k = 0; k < it.badges.length; k++) badges += '<span class="badge ' + it.badges[k][0] + '">' + it.badges[k][1] + '</span>';
+      html += '<article class="item verdict-' + it.verdict + '" data-item="' + it.id + '" data-verdict="' + it.verdict + '">' +
+        '<div class="item-head"><h3>' + it.name + '</h3><span class="badges">' + badges + '</span></div>' +
+        '<p class="item-verdict"><span class="vd ' + it.verdict + '">' + VERDICT_TEXT[it.verdict] + '</span>' +
+        (it.amount > 0 ? '<span class="amt num">연 ' + fmt(it.amount) + '원<small>월 ' + fmt(Math.floor(it.amount / 12)) + '원</small></span>' : '<span class="amt num">0원</span>') +
+        '</p>' +
+        '<p>' + it.reason + '</p>' +
+        (it.sub ? '<p class="item-sub">' + it.sub + '</p>' : '') +
+        '<p class="item-next">신청: ' + it.next + '</p>' +
+        '</article>';
+    }
+    $('itemsList').innerHTML = html;
+  }
+
+  function recalc(announce){
+    var s = readState();
+    var items = compute(s);
+    render(items, s);
+    if (announce) {
+      var yes = 0, cond = 0;
+      for (var i = 0; i < items.length; i++) { if (items[i].verdict === 'yes') yes += items[i].amount; if (items[i].verdict === 'cond') cond += items[i].amount; }
+      $('liveStatus').textContent = '계산 완료. 가능 항목 합계 연 ' + fmt(yes) + '원, 조건부 포함 연 ' + fmt(yes + cond) + '원.';
+    }
+  }
+
+  /* 상태 UI 동기화: 세그먼트 aria-pressed, 조건부 필드 표시 */
+  function setSeg(attr, val){
+    var btns = document.querySelectorAll('.seg [data-' + attr + ']');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-' + attr) === String(val);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+  function syncFields(){
+    $('rentField').hidden = (pressed('housing') !== 'wolse');
+    $('workField').hidden = (pressed('status') !== 'work');
+    $('spouseField').hidden = ($('eitcType').value !== 'dual');
+  }
+
+  function fillState(st){
+    $('age').value = st.age;
+    $('region').value = st.region;
+    setSeg('housing', st.housing);
+    $('rent').value = fmt(toNum(st.rent));
+    $('transit').value = fmt(toNum(st.transit));
+    $('income').value = fmt(toNum(st.income));
+    $('household').value = String(st.household);
+    setSeg('status', st.status);
+    setSeg('company', st.company);
+    setSeg('jobregion', st.jobRegion);
+    $('eitcType').value = st.eitcType;
+    $('spouseIncome').value = fmt(toNum(st.spouseIncome));
+    $('savings').value = fmt(toNum(st.savings));
+    $('lowIncome').checked = !!st.low;
+    $('shiftTime').checked = !!st.shift;
+    $('parentIncome').value = st.parentIncome === '' ? '' : fmt(toNum(st.parentIncome));
+    $('parentHousehold').value = String(st.parentHousehold);
+    syncFields();
+  }
+
+  function parseTyped(el){ return el.value; }
+
+  /* 이벤트 */
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!(t instanceof Element)) return;
+    var per = t.closest('[data-persona]');
+    if (per) { fillState(PERSONAS[per.getAttribute('data-persona')]); recalc(true); return; }
+    var segBtn = t.closest('.seg [aria-pressed]');
+    if (segBtn) {
+      if (segBtn.hasAttribute('data-housing')) setSeg('housing', segBtn.getAttribute('data-housing'));
+      else if (segBtn.hasAttribute('data-status')) setSeg('status', segBtn.getAttribute('data-status'));
+      else if (segBtn.hasAttribute('data-company')) setSeg('company', segBtn.getAttribute('data-company'));
+      else if (segBtn.hasAttribute('data-jobregion')) setSeg('jobregion', segBtn.getAttribute('data-jobregion'));
+      syncFields(); recalc(false); return;
+    }
+    var chip = t.closest('.chip');
+    if (chip) {
+      if (chip.hasAttribute('data-rent')) $('rent').value = fmt(toNum(chip.getAttribute('data-rent')));
+      if (chip.hasAttribute('data-transit')) $('transit').value = fmt(toNum(chip.getAttribute('data-transit')));
+      recalc(false); return;
+    }
+    if (t.closest('#calcBtn')) { recalc(true); return; }
+    if (t.closest('#resetBtn')) { fillState(DEFAULTS); recalc(true); return; }
+  });
+  document.addEventListener('change', function(e){
+    var t = e.target;
+    if (!(t instanceof Element)) return;
+    if (t.id === 'eitcType') { syncFields(); recalc(false); }
+    else if (t.id === 'household' || t.id === 'region' || t.id === 'parentHousehold' || t.id === 'lowIncome' || t.id === 'shiftTime') recalc(false);
+  });
+  document.addEventListener('blur', function(e){
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('inputbox') === false && t.closest && t.closest('.inputbox')) {
+      var v = toNum(t.value);
+      if (t.id !== 'parentIncome' || t.value.trim() !== '') t.value = fmt(v);
+      if (t.id === 'age') t.value = String(v);
+      recalc(false);
+    }
+  }, true);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' && e.target instanceof Element && e.target.closest('#inputCard') && e.target.tagName !== 'BUTTON') { recalc(true); }
+  });
+
+  fillState(DEFAULTS);
+  recalc(false);
+})();
+</script>
+</body>
+</html>
