@@ -1950,12 +1950,15 @@
   var STATUS_FILE = 'status.json';
   var POLL_MS = 20000;          // 댓글 폴링 주기(2026-12-25 10s→20s 완화 — 활성 방·보이는 탭만)
   var STATUS_POLL_MS = 60000;   // status.json(진행현황)은 따로 60초 주기
-  // 2026-12-25 1차 경량화: 초기·이전 더보기는 PAGE_SIZE 페이지 단위, 폴링은 since 증분 + ETag(304)만
-  var PAGE_SIZE = 20;
+  // 2026-12-25 1차 경량화: 초기·이전 더보기는 페이지 단위, 폴링은 since 증분 + ETag(304)만
+  // 2026-12-26 2차: 방별 페이지 크기 — 주식토론(Issue #2)은 댓글 한 건이 길어 10건, 채팅방(Issue #1)은 20건
+  var PAGE_SIZE_CHAT = 20;
+  var PAGE_SIZE_STOCK = 10;
+  function pageSizeFor(key) { return key === 'stock' ? PAGE_SIZE_STOCK : PAGE_SIZE_CHAT; }
   var LONG_CHARS = 600;     // 이 길이(또는 15줄)를 넘는 댓글은 접어서 렌더('자세히 보기')
   var LONG_EXCERPT = 320;   // 접힌 상태에서 먼저 렌더할 앞부분 글자 수
   var FOLD_KEY = 'pickleRoom.longFold';
-  var BUILD = '2026-12-25 23:55 KST';
+  var BUILD = '2026-12-26 00:50 KST';
   var MAX_FILES = 5;
   var MAX_FILE_MB = 50;
   var KEY = {
@@ -2017,7 +2020,7 @@
       comments: [], lastMaxId: 0, loadedOnce: false, unread: 0, roomState: 'loading', lastError: '',
       lastStamp: '',   // 불러온 댓글 중 가장 늦은 updated_at — since 증분 기준
       totalCount: 0,   // 전체 댓글 수(서버)
-      pageCount: 0,    // PAGE_SIZE 기준 전체 페이지 수
+      pageCount: 0,    // 방별 페이지 크기 기준 전체 페이지 수
       oldestPage: 0,   // 지금 메모리에 있는 가장 오래된 페이지 번호
       loadingOlder: false,
       loading: null
@@ -3341,7 +3344,7 @@
 
   /* ================= 데이터 ================= */
   // 2026-12-25 1차 경량화
-  //  - 초기 로드: page 1(100건, ≈288KB)을 링크 확인용으로 긁지 않고 per_page=1 탐침으로 전체 건수만 본 뒤 마지막 PAGE_SIZE 페이지(≈20건)만 받는다.
+  //  - 초기 로드: page 1(100건, ≈288KB)을 링크 확인용으로 긁지 않고 per_page=1 탐침으로 전체 건수만 본 뒤 마지막 페이지(채팅방 20건·주식토론 10건)만 받는다.
   //  - 폴링: since=마지막 갱신-3초 + If-None-Match(ETag). 새 댓글 없으면 304(0B·요청 한도 미차감), 있으면 새 댓글만.
   //  - '이전 메시지 더 보기': 직전 페이지를 눌렀을 때만 한 장씩 받아 앞에 붙인다.
   function linkRel(headers, rel) {
@@ -3406,7 +3409,7 @@
   }
 
   function fetchCommentPage(key, page) {
-    var path = issuePathFor(key) + '/comments?per_page=' + PAGE_SIZE + '&page=' + page;
+    var path = issuePathFor(key) + '/comments?per_page=' + pageSizeFor(key) + '&page=' + page;
     return api(path, { etag: 'page:' + key + ':' + page }).then(function (r) {
       if (r.notModified) return { ok: true, notModified: true, list: null };
       if (!r.ok || !Array.isArray(r.data)) return { ok: false, r: r };
@@ -3472,14 +3475,15 @@
       if (!res.ok) { handleLoadError(res.r, silent, key); return res; }
       R.totalCount = res.total;
       if (!res.total) return finishRoomLoad(key, [], [], silent);
-      R.pageCount = Math.max(1, Math.ceil(res.total / PAGE_SIZE));
+      var ps = pageSizeFor(key);
+      R.pageCount = Math.max(1, Math.ceil(res.total / ps));
       var last = R.pageCount;
       return fetchCommentPageFresh(key, last).then(function (pg) {
         if (!pg.ok) { handleLoadError(pg.r, silent, key); return pg; }
         var list = pg.list || [];
         var pages = [last];
-        // 마지막 페이지가 PAGE_SIZE보다 짧으면 직전 페이지를 한 장 더 붙여 최근 ≈20건을 채운다
-        if (list.length < PAGE_SIZE && last > 1) {
+        // 마지막 페이지가 페이지 크기의 절반도 안 되면 직전 페이지를 한 장 더 붙여 채운다(두 페이지를 통째로 받지 않게)
+        if (list.length * 2 < ps && last > 1) {
           return fetchCommentPageFresh(key, last - 1).then(function (pg2) {
             if (pg2.ok && pg2.list) { list = pg2.list.concat(list); pages.push(last - 1); }
             return finishRoomLoad(key, list, pages, silent);
