@@ -127,6 +127,11 @@ LASTMOD_BY_PATH = {
     "/juhyu-calculator/": "2026-12-24",
 }
 
+# 2026-12-25 8시간 자율가동 1라운드: 2027 장기요양보험료율 표기 정합성 보완
+# (juhyu 총 0.9994%↔근로자 0.4997%·건강보험 지역 전액·공포 전 상태 통일 + juhyu-guide 1원 정합)
+for _p in ("/juhyu-calculator/", "/health-insurance-calculator/", "/net-pay-calculator/", "/guides/juhyu-guide.html"):
+    LASTMOD_BY_PATH[_p] = "2026-12-25"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
