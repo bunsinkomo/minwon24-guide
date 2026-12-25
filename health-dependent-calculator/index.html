@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 건강보험 피부양자 자격·탈락 계산기 | 지역가입자 전환 보험료·요율 7.19% | bykosh</title>
+<meta name="description" content="관계·연 소득·사업자등록·재산세 과세표준만 넣으면 2027년 건강보험 피부양자 자격 유지·탈락을 판정하고, 탈락 시 지역가입자로 전환될 때의 월 예상 건강보험료·장기요양보험료(2027년 요율 7.19%·0.9994%, 재산 기본공제 1억 원)와 연간 추가 부담액을 계산합니다. 기혼자 부부 공동 소득요건, 사업소득 500만 원 예외(3.3%·2.2% 프리랜서), 재산 5.4억·9억·형제자매 1.8억 기준, 해촉증명서·소득정산부과 조정 제도까지 안내합니다.">
+<meta name="keywords" content="피부양자 계산기, 2027 피부양자 자격, 피부양자 탈락, 건강보험 피부양자 조건, 합산소득 2000만원, 사업소득 500만원, 금융소득 1000만원, 재산세 과세표준 5.4억, 9억, 형제자매 1.8억, 지역가입자 전환 보험료, 지역가입자 건강보험료 계산기, 2027 건강보험료율 7.19%, 장기요양보험료 0.9994%, 재산 기본공제 1억, 기혼자 부부 소득요건, 해촉증명서, 소득정산부과, 3.3% 프리랜서 건강보험료">
+<meta name="author" content="bykosh">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bykosh.com/health-dependent-calculator/">
+<meta name="theme-color" content="#4338CA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="2027 건강보험 피부양자 자격·탈락 계산기 | 탈락 시 지역가입자 보험료">
+<meta property="og:description" content="소득·사업소득·배우자·재산 요건으로 2027년 피부양자 자격을 판정하고, 탈락 시 지역가입자 전환 보험료(건보 7.19%+장기요양 0.9994%)를 바로 계산합니다.">
+<meta property="og:url" content="https://bykosh.com/health-dependent-calculator/">
+<meta property="og:image" content="https://bykosh.com/assets/og-bykosh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 건강보험 피부양자 자격·탈락 계산기 — bykosh.com">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 건강보험 피부양자 자격·탈락 계산기">
+<meta name="twitter:description" content="합산소득 2,000만·사업소득 500만·재산 5.4억/9억 — 피부양자 유지·탈락 판정과 탈락 시 지역가입자 보험료 계산.">
+<meta name="twitter:image" content="https://bykosh.com/assets/og-bykosh.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234338CA'/%3E%3Ctext x='50' y='72' font-size='54' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#4338CA; --brand-d:#3730A3; --brand-deep:#312E81; --brand-soft:#EEF0FF;
+  --bg:#F2F4F6; --card:#FFFFFF;
+  --ink:#191F28; --ink2:#333D4B; --gray:#5C6673; --gray2:#59636F; --line:#E5E8EB;
+  --green:#007A4B; --green-soft:#E5F8F0;
+  --red:#C62F3C; --amber:#B45309; --amber-soft:#FFF6E5;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(23,23,23,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:16px; line-height:1.6; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
+.skip:focus{left:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gray);padding:6px 2px 0;flex-wrap:wrap}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);text-decoration:none;font-weight:700}
+.crumb a:hover{color:var(--brand-d)}
+
+/* hero */
+.hero{padding:18px 2px 6px}
+.hero .eyebrow{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.01em;margin:0 0 8px}
+.hero h1{margin:0 0 12px;font-size:clamp(25px,7.4vw,32px);line-height:1.3;letter-spacing:-.045em;font-weight:800}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.68}
+.hero p b{color:var(--ink);font-weight:800}
+.hero .hero-note{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--amber-soft);
+  font-size:12.4px;line-height:1.6;color:#6B3F06;letter-spacing:-.01em}
+.hero .hero-note b{color:#5A3304}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border-radius:999px;padding:7px 11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+
+/* calculator */
+.calcwrap{margin-top:18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:12px}
+.card-t{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:15.5px;font-weight:800;letter-spacing:-.03em;flex-wrap:wrap}
+.card-t .dot{width:5px;height:15px;border-radius:3px;background:var(--brand);flex:none}
+.card-t .opt-b{font-size:11px;font-weight:800;color:var(--gray2);background:#F2F4F6;border-radius:999px;padding:2px 8px;letter-spacing:0}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:6px;flex-wrap:wrap}
+.label .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+.hint{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.55}
+.inputbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 12px;transition:border-color .15s,background .15s}
+.inputbox:focus-within{border-color:var(--brand);background:#fff}
+.inputbox input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:17px;font-weight:700;color:var(--ink);padding:13px 0;text-align:right;letter-spacing:-.02em}
+.inputbox input::placeholder{color:#9AA4B2;font-weight:600;font-size:14px}
+.inputbox input::-webkit-outer-spin-button,.inputbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inputbox .unit{font-size:13.5px;font-weight:700;color:var(--gray);margin-left:6px;flex:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row>div{min-width:0}
+.selectbox{width:100%;min-height:50px;border:1.5px solid transparent;border-radius:14px;background:#F2F4F6;color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;padding:10px 30px 10px 12px;letter-spacing:-.02em;cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235C6673' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px}
+.selectbox:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-color:var(--brand);background-color:#fff}
+.seg{display:flex;background:#F2F4F6;border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;min-height:44px;padding:8px 4px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap;letter-spacing:-.02em}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.seg--wrap{flex-wrap:wrap}
+.seg--wrap button{flex:1 1 auto;min-width:88px;min-height:46px;padding:8px 8px}
+.chips-fill{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{border:0;background:var(--brand-soft);color:var(--brand-d);font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;transition:.15s}
+.chip:hover{background:#E0E3FF}
+.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.btnrow{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.btn-calc{width:100%;margin-top:0;border:0;border-radius:16px;background:var(--brand);color:#fff;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;padding:16px;cursor:pointer;transition:.15s;box-shadow:0 6px 16px rgba(67,56,202,.26);min-height:52px}
+.btnrow .btn-calc{flex:1;min-width:0;width:auto}
+.btn-calc:hover{background:var(--brand-d)}
+.btn-calc:active{transform:translateY(1px)}
+.btn-reset{flex:none;border:1.5px solid #D5DAE3;border-radius:16px;background:#fff;color:var(--ink2);font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;padding:0 16px;min-height:52px;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn-reset:hover{border-color:var(--brand);color:var(--brand-d)}
+.btn-reset:active{transform:translateY(1px)}
+.btn-calc:focus-visible,.btn-reset:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
+.personas{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.personas .persona-t{flex:0 0 100%;margin:0 0 2px;font-size:12px;font-weight:800;color:var(--gray);letter-spacing:.01em}
+.pchip{min-height:44px;border:1.5px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;cursor:pointer;letter-spacing:-.02em;transition:.15s}
+.pchip:hover{border-color:#C6CCD4}
+.pchip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.chk{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;line-height:1.5}
+.chk input{flex:none;width:20px;height:20px;accent-color:var(--brand);margin:0}
+.chkwrap{display:flex;flex-direction:column;gap:2px}
+
+/* receipt */
+.receipt{background:linear-gradient(160deg,#4F46E5 0%,#4338CA 58%,#3730A3 100%);color:#fff;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(49,46,129,.24);scroll-margin-top:70px}
+.receipt .rbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.receipt .rb{font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.14);color:#fff}
+.receipt .rt{font-size:13px;font-weight:700;color:#D9D6FF;letter-spacing:-.01em;margin:0}
+.receipt .big{font-size:clamp(30px,9vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.12;margin:4px 0 4px;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.receipt .big .won-unit{font-size:19px;font-weight:700;color:#E4E1FF}
+.receipt .big.dim{opacity:.5}
+.receipt .rsub{font-size:12.5px;color:#DCD9FF;font-weight:600;line-height:1.55;margin:0}
+.receipt .rsub b{color:#fff;font-weight:800}
+.receipt .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.22)}
+.receipt .rgrid div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.receipt .rgrid .k{font-size:11px;color:#D3CFFF;font-weight:700}
+.receipt .rgrid .v{font-size:14.5px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.receipt .rgrid .v.good{color:#C7F0D8}
+.warnbox{margin:12px 0 0;background:var(--amber-soft);border:1px solid #F3D9A6;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.65;color:#7A4B06}
+.warnbox b{color:#6B3F00;font-weight:800}
+.warnbox:empty{display:none}
+
+/* items */
+.items{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;background:#FCFCFD}
+.item.verdict-yes{border-color:#B7DFC9;background:#F7FCFA}
+.item.verdict-cond{border-color:#F0D49B;background:#FFFCF5}
+.item.verdict-no{background:#F8F9FB}
+.item-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.item-head h3{font-size:15px;font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.4}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap;line-height:1.35}
+.b-conf{background:#E5F8F0;color:#005E3A}
+.b-plan{background:#E8F1FD;color:#1D4E9E}
+.b-unk{background:#ECEFF3;color:#3F4854}
+.item-verdict{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.vd{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.vd.yes{background:#E5F8F0;color:#005E3A}
+.vd.cond{background:#FFF6E5;color:#7A3E00}
+.vd.no{background:#ECEFF3;color:#3F4854}
+.amt{font-size:16.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.amt small{font-size:12px;font-weight:700;color:var(--gray);margin-left:5px}
+.item p{margin:0 0 6px;font-size:12.8px;line-height:1.65;color:var(--ink2)}
+.item .item-sub{font-size:12px;color:var(--gray)}
+.item .item-next{font-size:12.2px;color:var(--gray);margin-bottom:0}
+.item .item-next a{color:var(--brand-d);font-weight:700}
+
+/* sections */
+.sec{margin:30px 0 0}
+.sec-h{display:flex;align-items:center;gap:8px;font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.sec-h .dot{width:5px;height:17px;border-radius:3px;background:var(--brand);flex:none}
+.sec-sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.sec .acc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.sec .acc>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:14px 18px;cursor:pointer;list-style:none}
+.sec .acc>summary::-webkit-details-marker{display:none}
+.sec .acc>summary:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.sec .acc>summary h2{margin:0;font-size:clamp(15.5px,4.2vw,17px);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.sec .acc>summary .chev{margin-left:auto;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-d);font-size:14px;font-weight:800;line-height:1}
+.sec .acc>summary .chev::before{content:"+"}
+.sec .acc[open]>summary .chev::before{content:"\2212"}
+.sec .acc[open]>summary{border-bottom:1px solid var(--line)}
+.sec .acc .acc-body{padding:14px 18px 18px}
+.sec .acc .acc-body>:last-child{margin-bottom:0}
+.sub{font-size:13.5px;color:var(--ink2);line-height:1.68;margin:0 0 12px}
+.sub b{color:var(--ink);font-weight:800}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.list li{position:relative;padding:12px 14px 12px 40px;background:#F7F8FA;border-radius:14px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.list li::before{content:attr(data-n);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.list li b{color:var(--ink);font-weight:800}
+.tblwrap{margin:0 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+.acc .tblwrap{box-shadow:none;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+caption{caption-side:top;padding:12px 14px 2px;text-align:left;font-size:12px;color:var(--gray);font-weight:700}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#F7F8FA;font-size:11.5px;font-weight:800;color:var(--gray2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr.hi td{background:#F5F4FF;font-weight:800}
+.note{font-size:12.5px;color:var(--gray);background:#F7F8FA;border-radius:12px;padding:12px 14px;margin:0 0 10px;line-height:1.65}
+.note b{color:var(--ink2)}
+.note a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.src{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;font-size:12.5px}
+.src li{padding-left:14px;position:relative;line-height:1.6;color:var(--ink2)}
+.src li::before{content:"·";position:absolute;left:2px;color:var(--brand)}
+.src a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.applygrid{display:grid;gap:8px}
+.applyrow{background:#F7F8FA;border-radius:14px;padding:12px 14px}
+.applyrow b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:2px}
+.applyrow span{display:block;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.applyrow a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.applyrow em{font-style:normal;font-weight:800;color:var(--brand-d)}
+
+/* faq */
+.faq{display:grid;gap:8px}
+.faq details{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:0 14px}
+.faq summary{min-height:48px;display:flex;align-items:center;font-size:13.5px;font-weight:800;cursor:pointer;letter-spacing:-.02em;color:var(--ink);padding:8px 0;list-style:none;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-weight:700;color:var(--brand);font-size:18px;padding-left:8px}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.faq details p{margin:0 0 12px;font-size:13px;line-height:1.72;color:var(--ink2)}
+
+/* footer */
+footer{margin-top:34px;padding:20px 2px 0;border-top:1px solid var(--line);font-size:12px;color:var(--gray);line-height:1.75}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+footer .fl a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none;font-weight:700;font-size:12.5px}
+footer .fl a:hover{color:var(--brand-d)}
+footer p{margin:0 0 8px}
+footer a{color:var(--brand-d)}
+
+/* 4열 이상 표는 좁은 화면에서 카드형으로 편다 */
+@media (max-width:600px){
+  .tbl-cards table,.tbl-cards tbody,.tbl-cards tr,.tbl-cards td{display:block;width:100%}
+  .tbl-cards thead{display:none}
+  .tbl-cards caption{display:block;width:100%;padding:12px 14px 4px}
+  .tbl-cards tbody tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+  .tbl-cards tbody tr:last-child{margin-bottom:0}
+  .tbl-cards td,.tbl-cards td.num{border:0;padding:4px 0;text-align:left;white-space:normal;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+  .tbl-cards td:first-child{display:block;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);padding:0 0 7px;margin-bottom:5px;font-size:14px}
+  .tbl-cards td::before{content:attr(data-label);color:var(--gray);font-weight:700;font-size:11.5px;flex:none}
+  .tbl-cards td:first-child::before{content:none}
+  .hero{padding:10px 2px 4px}
+  .hero .eyebrow{margin-bottom:5px;font-size:11.5px}
+  .hero h1{font-size:clamp(21px,6vw,25px);line-height:1.28;margin:0 0 8px}
+  .hero p{font-size:12.8px;line-height:1.58}
+  .hero .chips{margin-top:9px;gap:5px}
+  .hero .chips span{font-size:11px;padding:5px 9px}
+  .calcwrap{margin-top:12px}
+  .sec{margin-top:20px}
+  .sec .acc>summary{min-height:50px;padding:12px 15px}
+  .sec .acc .acc-body{padding:12px 15px 15px}
+  .card{padding:18px 15px}
+  .receipt{padding:20px 16px 16px}
+  .tblwrap table{font-size:12.5px}
+  .tblwrap th,.tblwrap td{padding:9px 10px}
+  .tblwrap th.num,.tblwrap td.num{white-space:normal}
+}
+@media (max-width:400px){
+  .row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+/* ── 23호 피부양자 계산기 전용 추가 스타일 ── */
+.subh{display:flex;align-items:center;gap:7px;margin:22px 0 10px;font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.subh::before{content:"";width:4px;height:13px;border-radius:2px;background:var(--brand);flex:none}
+.subh:first-of-type{margin-top:4px}
+
+/* 입력 카드 안 접이식 (지역가입자 정밀 입력) */
+details.miniacc{background:#F7F8FA;border-radius:14px;padding:0 14px;margin-top:10px}
+details.miniacc>summary{min-height:46px;display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:12.8px;font-weight:800;color:var(--ink2);letter-spacing:-.02em}
+details.miniacc>summary::-webkit-details-marker{display:none}
+details.miniacc>summary::after{content:"+";margin-left:auto;color:var(--brand);font-weight:800;font-size:17px}
+details.miniacc[open]>summary::after{content:"−"}
+details.miniacc>summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+details.miniacc .mini-body{padding:2px 0 14px}
+
+/* 판정 항목 — 탈락·공단확인 */
+.item.verdict-fail{border-color:#F2C4C9;background:#FFF8F8}
+.item.verdict-info{border-color:#CBD9F2;background:#F7FAFF}
+.vd.fail{background:#FDE8EA;color:#A51D2D}
+.vd.info{background:#E8F1FD;color:#1D4E9E}
+
+/* 보험료 카드 */
+.premhead{padding:2px 2px 12px}
+.premlabel{margin:0;font-size:12.5px;font-weight:700;color:var(--gray)}
+.prembig{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;margin:2px 0 2px;font-size:clamp(30px,8.6vw,40px);font-weight:800;letter-spacing:-.05em;line-height:1.15;color:var(--ink)}
+.prembig .unit{font-size:15px;font-weight:700;color:var(--gray);letter-spacing:-.02em}
+.premsub{margin:0;font-size:12.8px;color:var(--ink2);font-weight:600}
+.premsub b{font-weight:800;color:var(--ink)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.cmpbox{border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.cmpbox .k{font-size:11px;font-weight:800;letter-spacing:-.01em}
+.cmpbox .v{font-size:14px;font-weight:800;letter-spacing:-.03em;line-height:1.4;overflow-wrap:anywhere}
+.cmpbox.ok{background:var(--green-soft);color:#005E3A}
+.cmpbox.bad{background:#FDECEE;color:#8E1B29}
+.cmpbox.na{background:#F2F4F6;color:#3F4854}
+.tbl-mini caption{font-weight:800;color:var(--ink2)}
+.premtable td:last-child,.premtable th:last-child{text-align:right}
+
+/* 요금 상태 배지 줄 */
+.rateline{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.rateline .badge{white-space:normal;line-height:1.45;border-radius:12px;padding:5px 10px;max-width:100%}
+
+@media (max-width:400px){
+  .seg button{white-space:normal;word-break:keep-all;line-height:1.35}
+  .cmp{grid-template-columns:1fr}
+}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script defer src="/ga.js"></script>
+<link rel="stylesheet" href="../assets/site-kit.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools" aria-current="page">생활도구</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/guides/">가이드</a>
+      <a href="/#games">게임</a>
+      <a href="/about/">소개</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
+
+<main class="wrap" id="main">
+  <nav class="crumb" aria-label="위치">
+    <a href="/">bykosh</a><span aria-hidden="true">›</span><a href="/#tools">생활도구</a><span aria-hidden="true">›</span><span>피부양자 자격·탈락 계산기</span>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">2026-12-25 기준 · 2027년 요율 · 무료 계산</p>
+    <h1>2027 건강보험 피부양자,<br>유지될까? 탈락하면 얼마?</h1>
+    <p>관계·연 소득·사업자등록 여부·재산세 과세표준만 넣으면 <b>2027년 건강보험 피부양자 자격</b>을 소득·사업소득·배우자·재산 요건으로 나눠 판정하고, 탈락해 <b>지역가입자로 전환될 때</b>의 월 예상 건강보험료·장기요양보험료와 연간 추가 부담액을 바로 계산합니다. 기혼자의 <b>부부 공동 소득요건</b>, 사업소득 <b>500만 원 예외</b>(3.3%·2.2% 프리랜서), 재산 <b>5.4억·9억</b> 구간과 <b>형제·자매 1.8억</b> 기준, 탈락 후 <b>해촉증명서·소득정산부과</b>로 보험료를 조정하는 방법까지 함께 안내합니다.</p>
+    <p class="hero-note"><b>기준 안내.</b> 2026-12-25 확인 기준입니다. 2027년 건강보험료율 7.19%와 지역가입자 재산보험료 부과점수당 211.5원은 2026-09-08 제15차 건정심에서 동결 의결됐고(확정), 장기요양보험료율 0.9994%(건강보험료의 13.90%)는 2026-12-22 국무회의 의결 후 공포를 기다리는 상태입니다. 피부양자 기준은 국민건강보험법 시행규칙 별표 1·별표 1의2(2026-09-28 시행)입니다. 지역가입자 월 보험료 상·하한은 2027년 고시 전이라 2026년 값(20,160원·4,591,740원)을 적용했습니다. 계산 결과는 참고용 추정치이고 공단의 최종 판정이 아닙니다.</p>
+    <div class="chips">
+      <span>합산소득 연 2,000만 원 이하</span>
+      <span>사업소득 예외 연 500만 원</span>
+      <span>재산세 과표 5.4억 / 9억</span>
+      <span>형제·자매 1.8억</span>
+      <span>건보 7.19% · 장기요양 0.9994%</span>
+      <span>지역가입자 재산 기본공제 1억</span>
+    </div>
+  </section>
+
+  <section class="calcwrap" id="calculator" aria-label="2027 건강보험 피부양자 자격·탈락 계산기">
+    <div class="personas" role="group" aria-label="예시 조건으로 채워 보기">
+      <p class="persona-t">예시 조건으로 채워 보기</p>
+      <button type="button" class="pchip" data-persona="freelance">프리랜서 3.3%·2.2% 부업자</button>
+      <button type="button" class="pchip" data-persona="retiree">은퇴 연금수령자</button>
+      <button type="button" class="pchip" data-persona="financial">금융소득 2,000만 초과</button>
+      <button type="button" class="pchip" data-persona="safe">무난히 유지</button>
+    </div>
+
+    <div class="card" id="inputCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>내 조건 입력</h2>
+
+      <div class="field">
+        <span class="label" id="relLabel">누구의 피부양자 자격인가요? <span class="opt">직장가입자와의 관계</span></span>
+        <div class="seg seg--wrap" role="group" aria-labelledby="relLabel">
+          <button type="button" data-rel="spouse" aria-pressed="true">배우자</button>
+          <button type="button" data-rel="parent" aria-pressed="false">부모·직계존속</button>
+          <button type="button" data-rel="child" aria-pressed="false">자녀·직계비속</button>
+          <button type="button" data-rel="sibling" aria-pressed="false">형제·자매</button>
+        </div>
+        <p class="hint">직장가입자의 배우자·직계존속·직계비속(그 배우자 포함)은 원칙적으로 피부양자 대상입니다. <b>형제·자매</b>는 만 30세 미만·65세 이상·장애인·국가유공자 등에 해당하고 미혼일 때만 인정되며, 재산 기준도 1.8억 원으로 따로 봅니다.</p>
+      </div>
+
+      <div class="note" id="spouseNote" style="margin:0 0 16px">배우자가 곧 직장가입자 본인이므로 <b>부부 공동 소득요건(별표 1의2 제1호 라목)은 적용하지 않습니다.</b> 공단 해설도 이 경우 실무상 소득요건을 충족하는 것으로 봅니다. 본인의 소득·재산 요건만 확인합니다.</div>
+
+      <div id="sibBlock" hidden>
+        <div class="field">
+          <div class="row">
+            <div>
+              <label class="label" for="age">만 나이</label>
+              <div class="inputbox"><input id="age" type="text" inputmode="numeric" value="34" maxlength="3" autocomplete="off"><span class="unit">세</span></div>
+            </div>
+            <div>
+              <span class="label" id="sibMarLabel">혼인 상태</span>
+              <div class="seg" role="group" aria-labelledby="sibMarLabel">
+                <button type="button" data-sibmar="single" aria-pressed="true">미혼·이혼·사별</button>
+                <button type="button" data-sibmar="married" aria-pressed="false">기혼</button>
+              </div>
+            </div>
+          </div>
+          <p class="hint">형제·자매는 <b>미혼(이혼·사별 포함)</b>이면서 <b>만 30세 미만 또는 만 65세 이상, 장애인, 국가유공자·보훈보상대상자 상이자</b> 중 하나에 해당해야 부양요건을 충족합니다. 기혼이면 형제·자매 피부양자가 될 수 없습니다.</p>
+        </div>
+      </div>
+
+      <div class="field" id="marField" hidden>
+        <span class="label" id="marLabel">혼인 상태 <span class="opt">기혼자는 배우자 소득요건도 함께 확인</span></span>
+        <div class="seg" role="group" aria-labelledby="marLabel">
+          <button type="button" data-mar="single" aria-pressed="true">미혼·이혼·사별</button>
+          <button type="button" data-mar="married" aria-pressed="false">기혼</button>
+        </div>
+        <p class="hint">피부양자가 되려는 사람이 기혼이면 <b>부부 모두</b> 합산소득 2,000만 원 이하·사업소득 요건을 각각 충족해야 합니다(별표 1의2 제1호 라목). 본인만 통과해도 배우자가 못 넘으면 함께 탈락합니다. 재산요건과 5.4억 원 초과 구간의 연소득 1,000만 원 기준은 본인 기준으로 봅니다.</p>
+      </div>
+
+      <h3 class="subh">연간 소득 (원)</h3>
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="biz">사업소득 <span class="opt">프리랜서 3.3%·2.2% 포함</span></label>
+            <div class="inputbox"><input id="biz" type="text" inputmode="numeric" value="0" maxlength="12" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="fin">금융소득 <span class="opt">이자·배당</span></label>
+            <div class="inputbox"><input id="fin" type="text" inputmode="numeric" value="1,500,000" maxlength="12" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <p class="hint">사업소득은 매출이 아니라 <b>필요경비를 뺀 소득금액</b>(국세청 종합소득세 신고·소득금액증명 기준)입니다. 3.3%·2.2% 원천징수 프리랜서(인적용역)도 사업소득으로 잡힙니다. 이자·배당은 합계 <b>1,000만 원 이하이면 합산소득에서 빠지고, 1원이라도 넘으면 전액</b> 합산됩니다.</p>
+      </div>
+      <div class="field">
+        <div class="row">
+          <div>
+            <label class="label" for="pension">연금소득 <span class="opt">공적연금 전액</span></label>
+            <div class="inputbox"><input id="pension" type="text" inputmode="numeric" value="0" maxlength="12" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+          <div>
+            <label class="label" for="wage">근로소득</label>
+            <div class="inputbox"><input id="wage" type="text" inputmode="numeric" value="2,400,000" maxlength="12" autocomplete="off"><span class="unit">원</span></div>
+          </div>
+        </div>
+        <p class="hint">연금소득에는 국민연금·공무원연금 등 <b>공적연금 전액</b>을 적습니다(연금저축·IRP 등 사적연금은 공단 실무상 반영되지 않아 제외). 자격 판정에는 근로·연금 모두 100%로, 지역가입자 보험료를 매길 때는 50%로 평가합니다.</p>
+      </div>
+      <div class="field">
+        <label class="label" for="etc">기타소득</label>
+        <div class="inputbox"><input id="etc" type="text" inputmode="numeric" value="0" maxlength="12" autocomplete="off"><span class="unit">원</span></div>
+        <p class="hint">강연료·원고료·인적용역 등의 기타소득금액(국세청 소득자료 기준)입니다. 양도소득·퇴직소득은 합산에서 제외됩니다.</p>
+      </div>
+
+      <div class="field">
+        <span class="label" id="bizRegLabel">사업자등록 <span class="opt">사업소득이 있을 때만 의미</span></span>
+        <div class="seg" role="group" aria-labelledby="bizRegLabel">
+          <button type="button" data-bizreg="no" aria-pressed="true">없음</button>
+          <button type="button" data-bizreg="yes" aria-pressed="false">있음</button>
+        </div>
+        <div class="chkwrap" style="margin-top:6px">
+          <label class="chk"><input type="checkbox" id="rental"><span>주택임대소득이 있음 — 등록·금액과 무관하게 사업소득 요건 탈락</span></label>
+          <label class="chk"><input type="checkbox" id="disabled"><span>장애인 등록 — 사업자등록이 있어도 사업소득 연 500만 원 이하이면 인정</span></label>
+          <label class="chk"><input type="checkbox" id="veteran"><span>국가유공자·보훈보상대상자 상이등급 판정</span></label>
+        </div>
+        <p class="hint">사업자등록이 <b>있으면</b> 사업소득이 1원이라도 있는 순간 원칙적으로 탈락합니다(사업소득이 0원이면 통과). 사업자등록이 <b>없으면</b> 사업소득 연 500만 원 이하까지 사업소득이 없는 것으로 봅니다.</p>
+      </div>
+
+      <div id="spouseBlock" hidden>
+        <h3 class="subh">배우자 소득 (기혼자 부부 공동 요건)</h3>
+        <div class="field">
+          <div class="row">
+            <div>
+              <label class="label" for="spIncome">배우자 연간 합산소득</label>
+              <div class="inputbox"><input id="spIncome" type="text" inputmode="numeric" value="0" maxlength="12" autocomplete="off"><span class="unit">원</span></div>
+            </div>
+            <div>
+              <label class="label" for="spBiz">배우자 사업소득</label>
+              <div class="inputbox"><input id="spBiz" type="text" inputmode="numeric" value="0" maxlength="12" autocomplete="off"><span class="unit">원</span></div>
+            </div>
+          </div>
+          <span class="label" style="margin-top:12px" id="spBizRegLabel">배우자 사업자등록</span>
+          <div class="seg" role="group" aria-labelledby="spBizRegLabel">
+            <button type="button" data-spbizreg="no" aria-pressed="true">없음</button>
+            <button type="button" data-spbizreg="yes" aria-pressed="false">있음</button>
+          </div>
+          <div class="chkwrap" style="margin-top:6px">
+            <label class="chk"><input type="checkbox" id="spRental"><span>배우자에게 주택임대소득이 있음</span></label>
+            <label class="chk"><input type="checkbox" id="spException"><span>배우자가 장애인·국가유공자 등 특례 대상</span></label>
+          </div>
+          <p class="hint">배우자도 <b>합산소득 2,000만 원 이하</b>(이자·배당 1,000만 원 이하 합산 제외)와 <b>사업소득 요건</b>(사업자등록 있으면 0원, 없으면 500만 원 이하)을 각각 충족해야 합니다. 부부 소득을 합쳐서 비교하는 것이 아닙니다.</p>
+        </div>
+      </div>
+
+      <h3 class="subh">재산 (재산세 과세표준)</h3>
+      <div class="field">
+        <label class="label" for="propTax">재산세 과세표준 합계 <span class="opt">만원</span></label>
+        <div class="inputbox"><input id="propTax" type="text" inputmode="numeric" value="21,000" maxlength="9" autocomplete="off"><span class="unit">만원</span></div>
+        <div class="chips-fill">
+          <button type="button" class="chip" data-prop="10000">1억</button>
+          <button type="button" class="chip" data-prop="20000">2억</button>
+          <button type="button" class="chip" data-prop="30000">3억</button>
+          <button type="button" class="chip" data-prop="54000">5.4억</button>
+          <button type="button" class="chip" data-prop="70000">7억</button>
+          <button type="button" class="chip" data-prop="90000">9억</button>
+        </div>
+        <p class="hint">재산세 고지서의 <b>과세표준</b>(공시가격 × 공정시장가액비율) 합계입니다. 시세·공시가격이 아닙니다. 본인 소유 토지·건축물·주택·선박·항공기가 대상이며, 현재 입력값은 <b id="propRead">2억 1,000만 원</b>입니다.</p>
+        <details class="miniacc">
+          <summary>지역가입자 보험료 정밀 입력 (선택) — 전월세·주택금융부채</summary>
+          <div class="mini-body">
+            <div class="row">
+              <div>
+                <label class="label" for="deposit">전월세 보증금</label>
+                <div class="inputbox"><input id="deposit" type="text" inputmode="numeric" value="0" maxlength="12" autocomplete="off"><span class="unit">원</span></div>
+              </div>
+              <div>
+                <label class="label" for="monthlyRent">월세</label>
+                <div class="inputbox"><input id="monthlyRent" type="text" inputmode="numeric" value="0" maxlength="10" autocomplete="off"><span class="unit">원</span></div>
+              </div>
+            </div>
+            <div style="margin-top:10px">
+              <label class="label" for="mortgage">주택금융부채 (구입·임차대출)</label>
+              <div class="inputbox"><input id="mortgage" type="text" inputmode="numeric" value="0" maxlength="12" autocomplete="off"><span class="unit">원</span></div>
+            </div>
+            <p class="hint">지역가입자 보험료의 재산평가는 <b>재산세 과세표준 + 전월세 평가액((보증금 + 월세×40)×30%) − 기본공제 1억 원 − 주택금융부채(최대 5,000만 원)</b>입니다. 임차가구면 보증금·월세를 넣으세요. 비워 두면 0으로 계산합니다. 실제 공단은 1세대 1주택 구입대출은 5,000만 원 한도, 1세대 무주택 임차대출은 전월세평가금 1.8억 원 내 한도 없음으로 공제하지만, 이 계산기는 구입·임차 구분 없이 5,000만 원 한도로 단순 계산합니다.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn-calc" type="button" id="calcBtn">자격 판정 · 보험료 계산</button>
+        <button class="btn-reset" type="button" id="resetBtn">초기화</button>
+      </div>
+      <p class="calc-note">입력값은 이 화면 안에서만 계산하고 저장하지 않습니다.</p>
+    </div>
+
+    <div class="receipt" id="result" aria-live="polite">
+      <div class="rbadges">
+        <span class="rb" id="rbRel">배우자</span>
+        <span class="rb" id="rbMar">기혼(배우자)</span>
+        <span class="rb" id="rbIncome">합산소득 240만 원</span>
+        <span class="rb" id="rbBasis">2026-12-25 기준 · 2027년</span>
+      </div>
+      <p class="rt">피부양자 자격 판정</p>
+      <p class="big" id="verdictBig">유지 가능</p>
+      <p class="rsub" id="verdictSub">요건을 확인하고 있습니다.</p>
+      <div class="rgrid">
+        <div><span class="k">① 합산소득</span><span class="v" id="vIncome">0만 원 / 2,000만</span></div>
+        <div><span class="k">② 사업소득 요건</span><span class="v" id="vBiz">충족</span></div>
+        <div><span class="k">③ 배우자 소득요건</span><span class="v" id="vSpouse">해당 없음</span></div>
+        <div><span class="k">④ 재산 요건</span><span class="v" id="vProp">2.1억 / 5.4억</span></div>
+      </div>
+      <div class="warnbox" id="resultWarn"></div>
+    </div>
+    <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+
+    <div class="card" id="premiumCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>탈락 시 지역가입자 예상 보험료 <span class="opt-b">2027년 요율</span></h2>
+      <div class="cmp">
+        <div class="cmpbox ok" id="cmpOk"><span class="k">피부양자 유지</span><span class="v" id="cmpOkVal">보험료 0원</span></div>
+        <div class="cmpbox bad" id="cmpBad"><span class="k">탈락 → 지역가입자 전환</span><span class="v" id="cmpBadVal">월 0원 · 연 0원</span></div>
+      </div>
+      <div class="premhead">
+        <p class="premlabel" id="premLabel">탈락 시 월 예상 납부액 (건강보험료 + 장기요양보험료)</p>
+        <p class="prembig"><span id="premMonthly" class="num">0</span><span class="unit">원 / 월</span></p>
+        <p class="premsub" id="premAnnual">연간 추가 부담 <b>0원</b></p>
+      </div>
+      <div class="rateline">
+        <span class="badge b-conf">확정 — 건강보험료율 7.19% · 점수당 211.5원 (2026-09-08 건정심 동결)</span>
+        <span class="badge b-plan">국무회의 의결 · 공포 대기 — 장기요양 0.9994%(13.90%), 2027-01-01 시행 예정</span>
+        <span class="badge b-unk">2026년 값 적용 — 월 상한 4,591,740원 · 하한 20,160원 (2027년 고시 전)</span>
+      </div>
+      <div class="tblwrap" tabindex="0">
+        <table class="premtable">
+          <caption>지역가입자 월 보험료 계산 내역 (원)</caption>
+          <thead><tr><th scope="col">구분</th><th scope="col" class="num">금액</th></tr></thead>
+          <tbody>
+            <tr><td>소득월액 <span class="opt">연 소득 ÷ 12</span></td><td class="num" id="pIncomeMonthly">0원</td></tr>
+            <tr><td>ㄴ 소득보험료 <span class="opt">소득월액 × 7.19%</span></td><td class="num" id="pIncomePrem">0원</td></tr>
+            <tr><td>재산 대상금액 <span class="opt">과표 + 전월세 − 1억 − 주택부채</span></td><td class="num" id="pPropTarget">0원</td></tr>
+            <tr><td>재산 등급 · 점수</td><td class="num" id="pGrade">0등급 · 0점</td></tr>
+            <tr><td>ㄴ 재산보험료 <span class="opt">점수 × 211.5원</span></td><td class="num" id="pPropPrem">0원</td></tr>
+            <tr class="hi"><td>건강보험료</td><td class="num" id="pHea">0원</td></tr>
+            <tr><td>장기요양보험료 <span class="opt">건강보험료 × 13.90%</span></td><td class="num" id="pLtc">0원</td></tr>
+            <tr class="hi"><td>월 합계 (건강보험료 + 장기요양보험료)</td><td class="num" id="pMonthly">0원</td></tr>
+            <tr class="hi"><td>연간 합계 (× 12개월)</td><td class="num" id="pAnnual">0원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" id="premNote" style="margin-top:12px">탈락자 본인 단독 세대·본인 소득·재산 기준 추정입니다.</p>
+    </div>
+
+    <div class="card" id="detailCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>요건별 판정 — 무엇이 통과·탈락인가요</h2>
+      <div class="items" id="itemsList"></div>
+      <p class="note" style="margin:12px 0 0"><b>배지 읽는 법</b> — <span class="badge b-conf">확정</span> 법령·고시·건정심 의결로 정해진 기준 · <span class="badge b-plan">국무회의 의결</span> 시행령 개정안이 국무회의를 통과해 공포를 기다리는 상태 · <span class="badge b-unk">확인 필요</span> 2026-12-25 기준 고시 전이거나 공단이 최종 판정하는 요건.</p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="standard-h">
+    <h2 class="sec-h" id="standard-h"><span class="dot" aria-hidden="true"></span>2027년 피부양자 자격 기준 한눈에 보기</h2>
+    <p class="sec-sub">국민건강보험법 시행규칙 별표 1(부양요건)과 별표 1의2(소득·재산요건)를 모두 충족해야 합니다. 아래는 소득·재산요건 중심 정리입니다.</p>
+
+    <details class="acc" open>
+      <summary><h2>① 자격 요건 요약 — 소득·사업소득·배우자·재산</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>2027년 건강보험 피부양자 자격 기준 (시행규칙 별표 1·별표 1의2, 2026-09-28 시행)</caption>
+            <thead><tr><th scope="col">요건</th><th scope="col">기준</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><td>합산소득</td><td data-label="기준">연 <b>2,000만 원 이하</b></td><td data-label="비고">이자·배당·사업·근로·연금·기타소득 합계. 이자·배당은 합계 1,000만 원 이하이면 합산 제외, 넘으면 전액 합산</td></tr>
+              <tr><td>사업소득</td><td data-label="기준">원칙 <b>0원</b></td><td data-label="비고">사업자등록이 없거나 장애인·국가유공자 등이면 연 <b>500만 원 이하</b>까지 인정. 주택임대소득은 금액·등록과 무관하게 탈락</td></tr>
+              <tr><td>기혼자 (부부 공동)</td><td data-label="기준">부부 <b>모두</b> 소득요건 충족</td><td data-label="비고">본인과 배우자가 각각 합산소득 2,000만 원 이하 + 사업소득 요건. 직장가입자의 배우자로 등재할 때는 실무상 충족</td></tr>
+              <tr><td>재산 (일반)</td><td data-label="기준">재산세 과표 <b>5.4억 원 이하</b></td><td data-label="비고">5.4억 초과~9억 이하: 연소득 <b>1,000만 원 이하</b>이면 인정 / 9억 초과: 소득과 무관하게 탈락</td></tr>
+              <tr><td>재산 (형제·자매)</td><td data-label="기준">재산세 과표 <b>1.8억 원 이하</b></td><td data-label="비고">미혼(이혼·사별 포함) + 만 30세 미만·65세 이상·장애인·국가유공자 등</td></tr>
+              <tr><td>부양요건</td><td data-label="기준">별표 1 (관계·동거·생계유지)</td><td data-label="비고">재산세 과표 9억 원(형제·자매 3억 원) 초과 시 불인정 — 장애인·국가유공자 예외</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:12px"><b>재산세 과세표준이란?</b> 공시가격에 공정시장가액비율(주택 60%, 1세대 1주택은 43~45% 등)을 곱한 재산세 고지서상 과세표준입니다. 시세나 공시가격을 넣으면 기준을 지나치게 높게 보게 됩니다.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>② 2027년 요율·기준값 — 확정과 공포 대기 구분</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>2027년 건강보험·장기요양·지역가입자 기준값 (2026-12-25 확인)</caption>
+            <thead><tr><th scope="col">항목</th><th scope="col">2027년 값</th><th scope="col">상태</th></tr></thead>
+            <tbody>
+              <tr><td>건강보험료율</td><td data-label="2027년 값" class="num">7.19% (2026년과 동일)</td><td data-label="상태">확정 — 2026-09-08 제15차 건정심 동결 의결</td></tr>
+              <tr><td>지역 재산보험료 부과점수당</td><td data-label="2027년 값" class="num">211.5원</td><td data-label="상태">확정 — 같은 의결</td></tr>
+              <tr><td>장기요양보험료율</td><td data-label="2027년 값" class="num">0.9994% (건강보험료의 13.90%)</td><td data-label="상태">국무회의 의결 2026-12-22 · 공포 대기, 2027-01-01 시행 예정</td></tr>
+              <tr><td>지역가입자 재산 기본공제</td><td data-label="2027년 값" class="num">1억 원</td><td data-label="상태">확정 — 2024-02 개편 시행 중, 2027년 변경 없음</td></tr>
+              <tr><td>자동차 보험료</td><td data-label="2027년 값">폐지</td><td data-label="상태">확정 — 2024-02부터 부과하지 않음</td></tr>
+              <tr><td>소득 정률제 최저 소득월액</td><td data-label="2027년 값" class="num">28만 원 (최저보험료 20,160원)</td><td data-label="상태">2026년 기준 — 2027년 고시 전</td></tr>
+              <tr><td>월 보험료 상한</td><td data-label="2027년 값" class="num">4,591,740원</td><td data-label="상태">2026년 고시값 — 2027년 고시 전</td></tr>
+              <tr><td>전월세 평가</td><td data-label="2027년 값" class="num">(보증금 + 월세×40) × 30%</td><td data-label="상태">확정 — 시행규칙 별표 8</td></tr>
+              <tr><td>주택금융부채 공제</td><td data-label="2027년 값" class="num">최대 5,000만 원</td><td data-label="상태">확정 — 시행령 제42조의2 (구입·임차 구분 없이 단순 적용)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="margin-top:12px"><b>2026년과 달라지는 점.</b> 요율(7.19%)·점수당 금액(211.5원)은 2027년에도 동결됐습니다. 장기요양보험료율만 2026년 0.9448%(건강보험료의 13.14%)에서 2027년 0.9994%(13.90%)로 5.78% 오릅니다. 피부양자 자격 기준(2,000만·500만·5.4억·9억·1.8억)은 2025-04-23 개정본 그대로입니다.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>③ 형제·자매 피부양자 — 따로 보는 기준</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <p class="sub">형제·자매는 원칙적으로 피부양자에서 제외되고, 아래 <b>모든 조건</b>을 충족할 때만 인정됩니다(시행규칙 별표 1 제10호·별표 1의2 제2호 나목).</p>
+        <ol class="list">
+          <li data-n="1"><b>미혼</b>(이혼·사별 포함)일 것 — 기혼이면 형제·자매 피부양자가 될 수 없습니다.</li>
+          <li data-n="2"><b>만 30세 미만</b> 또는 <b>만 65세 이상</b>, 장애인 등록, 국가유공자·보훈보상대상자 상이등급 판정 중 하나에 해당할 것.</li>
+          <li data-n="3"><b>재산세 과세표준 합계 1.8억 원 이하</b> — 일반 피부양자의 5.4억 원과 다릅니다.</li>
+          <li data-n="4">합산소득 2,000만 원 이하와 사업소득 요건(0원 또는 500만 원 이하 예외)은 일반 피부양자와 같이 적용됩니다.</li>
+          <li data-n="5">부양요건상 재산세 과표가 3억 원을 넘으면 불인정(장애인·국가유공자 예외)이고, 미혼이라도 부모·동거 형제자매의 소득 유무를 공단이 확인합니다.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <section class="sec" aria-labelledby="defense-h">
+    <h2 class="sec-h" id="defense-h"><span class="dot" aria-hidden="true"></span>탈락했을 때 쓸 수 있는 방어·조정 수단</h2>
+    <p class="sec-sub">피부양자 자격이 상실되면 자격 상실일이 속한 달부터 지역가입자 보험료가 부과됩니다. 이미 부과된 보험료는 <b>소득 정산부과(소득 조정·정산제도)</b>로 줄이거나 환급받을 수 있고, 해촉증명서·소득금액증명원 같은 증빙이 핵심입니다.</p>
+
+    <div class="card" id="defenseCard">
+      <div class="applygrid">
+        <div class="applyrow"><b>① 소득 정산부과 조정 신청 — 국민건강보험공단</b><span>휴·폐업, 퇴직, 해촉 등으로 <b>사업·근로소득이 중단·감소</b>한 지역가입자(또는 직장가입자 중 보수 외 소득월액보험료 대상자)가 대상입니다. 이자·배당·연금·기타소득은 조정할 수 없고 <b>사업소득·근로소득만</b> 조정됩니다. The건강보험 앱·홈페이지 → 민원여기요 → 보험료 조회/신청 → <b>소득 조정·정산 신청 및 조회</b>, 또는 방문·우편·팩스. 신청일이 속한 달의 다음 달부터 그 해 12월까지 적용되고(매월 1일 신청 시 그 달부터), 다음 해 11월 국세청 확인소득으로 정산합니다.</span></div>
+        <div class="applyrow"><b>② 해촉증명서 · 퇴직증명서 — 전 직장에서 발급</b><span>퇴직·해촉으로 근로소득이 끊겼음을 증명하는 서류입니다. 원천징수 의무자(전 직장)에 요청해 받고, 소득 정산부과 동의서·신분증 사본과 함께 냅니다. 휴·폐업자는 <b>휴·폐업사실증명</b>으로 대신할 수 있고, 공단 전산에서 확인되면 생략될 수 있습니다.</span></div>
+        <div class="applyrow"><b>③ 소득금액증명원 — 국세청 홈택스</b><span>직전연도 소득이 없거나 줄었음을 증명합니다. 7~10월에는 '소득금액증명' 사유로 종합소득 감소 조정도 신청할 수 있습니다. 사업소득이 0원인데 사업자등록만 남아 있다면 이 증명으로 사업소득 없음을 소명합니다.</span></div>
+        <div class="applyrow"><b>④ 공단 확인 부양요건 — 별표 1 제11호</b><span>관계·동거 기준에 맞지 않더라도 <b>직장가입자에게 주로 생계를 의존</b>하고 있음을 공단이 확인하면 부양요건을 인정합니다. 가족관계증명서·주민등록등본 등으로 소명하고, 최종 판단은 공단 지사에서 확인하세요.</span></div>
+        <div class="applyrow"><b>⑤ 소득·자격 정리 캘린더</b><span>사업소득은 연 500만 원 이하로 유지(사업자등록 있으면 0원), 주택임대소득은 정리, 이자·배당은 합계 1,000만 원 아래로 관리. 다만 <b>소득이 줄었더라도 정산 결과 추가 부과</b>될 수 있고, <b>조정 후 피부양자 자격취득은 별도 신고</b>가 필요합니다. 정산보험료는 12회 이내 분할, 조정 신청은 90일 이내 취소(정산보험료 부과 후에는 취소 불가)입니다.</span></div>
+      </div>
+
+      <h3 style="margin:18px 0 8px;font-size:15px;font-weight:800;letter-spacing:-.03em">놓치기 쉬운 주의사항</h3>
+      <ol class="list">
+        <li data-n="1"><b>탈락은 다음 달부터.</b> 사업소득 발생 신고로 요건을 못 채운 경우 그 소득이 발생한 달의 다음 달 말일, 공단이 확인한 경우 그 달의 말일에 자격을 잃습니다(시행규칙 제2조 제3항). 자격을 잃은 달부터 지역가입자 보험료가 부과됩니다.</li>
+        <li data-n="2"><b>이자·배당 1,000만 원은 '절벽'입니다.</b> 합계 1,000만 원까지는 합산소득에서 빠지지만 1원이라도 넘으면 이자·배당 <b>전액</b>이 합산됩니다. 연금 1,500만 원을 받는 분이 이자 1,001만 원을 받으면 합산소득이 2,501만 원이 됩니다.</li>
+        <li data-n="3"><b>재산 과표 5.4억 원을 넘으면 소득 한도가 반으로</b> 내려갑니다(1,000만 원). 합산소득 2,000만 원 이하라도 재산 요건에서 탈락합니다.</li>
+        <li data-n="4"><b>사업자등록이 있으면 1원도 안 됩니다.</b> 반대로 사업자등록이 있어도 그 해 사업소득이 0원이면 통과합니다. 사업자등록이 없을 때만 500만 원 이하 예외가 붙고, 주택임대소득은 예외가 없습니다.</li>
+        <li data-n="5"><b>기혼자는 부부를 각자 봅니다.</b> 부부 소득을 합치는 것이 아니라 각자의 합산소득이 2,000만 원 이하여야 하고, 배우자의 사업소득 요건도 별도로 충족해야 합니다. 본인만 통과하면 안 됩니다.</li>
+        <li data-n="6"><b>3.3%·2.2% 프리랜서도 사업소득입니다.</b> 원천징수를 뗐다고 사업소득이 아닌 것이 아닙니다. 국세청 소득금액(필요경비 차감 후)이 기준이고, 사업자등록 없이 연 500만 원을 넘으면 탈락합니다.</li>
+        <li data-n="7"><b>공적연금은 전액</b>이 자격 판정의 합산소득에 들어갑니다. '연금 50% 반영'은 지역가입자 보험료를 매길 때의 규칙입니다. 연금저축·IRP 등 사적연금은 공단 실무상 반영되지 않습니다.</li>
+        <li data-n="8"><b>소득 반영 시기를 확인하세요.</b> 1~10월 보험료는 전전년도 소득, 11~12월은 전년도 소득(연금은 전년도)을 봅니다. 올해 소득이 줄었어도 내년 11월 전에는 작년 소득이 계속 반영될 수 있습니다.</li>
+        <li data-n="9"><b>탈락 후에도 임의계속가입·다른 피부양자 자격</b>을 검토할 수 있습니다. 퇴직 후 2년 이내 직장가입자였다면 임의계속가입(최대 36개월)과 지역가입자를 비교해 보세요 — <a href="/health-insurance-calculator/">건강보험료 임의계속가입 비교 계산기</a>에서 계산할 수 있습니다.</li>
+        <li data-n="10"><b>세대 합산을 잊지 마세요.</b> 지역가입자 보험료는 세대 단위로 세대원 소득·재산을 합산해 부과합니다. 이 계산기의 보험료는 탈락자 본인 단독 세대 기준 추정입니다.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="formula-h">
+    <h2 class="sec-h" id="formula-h"><span class="dot" aria-hidden="true"></span>지역가입자 보험료는 이렇게 계산합니다</h2>
+    <details class="acc" open>
+      <summary><h2>계산식 — 소득 정률제 + 재산 점수제 + 장기요양 13.90%</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <ol class="list">
+          <li data-n="1"><b>소득월액</b> = (사업소득 + 이자·배당[합계 1,000만 원 초과 시 전액] + 기타소득 + 근로소득×50% + 연금소득×50%) ÷ 12</li>
+          <li data-n="2"><b>소득보험료</b> = 소득월액 × 7.19%. 소득월액이 28만 원 이하면 최저보험료 <b>20,160원</b>.</li>
+          <li data-n="3"><b>재산 대상금액</b> = 재산세 과세표준 + 전월세 평가액((보증금 + 월세×40)×30%) − 기본공제 <b>1억 원</b> − 주택금융부채(최대 5,000만 원) — 구입·임차 구분 없이 단순 적용</li>
+          <li data-n="4"><b>재산보험료</b> = 재산 대상금액을 시행령 별표 4의 <b>60등급</b> 점수로 바꾼 뒤 × <b>211.5원</b>. 자동차 보험료는 2024-02부터 폐지.</li>
+          <li data-n="5"><b>건강보험료</b> = 소득보험료 + 재산보험료 (월 하한 20,160원 · 월 상한 4,591,740원)</li>
+          <li data-n="6"><b>장기요양보험료</b> = 건강보험료 × 13.90% (0.9994% ÷ 7.19%) · <b>월 합계</b> = 건강보험료 + 장기요양보험료 · <b>연간</b> = 월 합계 × 12</li>
+        </ol>
+        <p class="note" style="margin-top:12px">2027년 상·하한은 아직 고시 전입니다. 이 페이지는 2026년 고시값(하한 20,160원·상한 4,591,740원)과 2026년 최저 소득월액 기준(28만 원)을 적용했습니다.</p>
+      </div>
+    </details>
+    <details class="acc">
+      <summary><h2>재산등급별 점수표 — 시행령 별표 4 (60등급)</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>지역가입자 재산보험료 부과점수 — 재산 대상금액(만원) 구간별 점수</caption>
+            <thead><tr><th scope="col">등급</th><th scope="col" class="num">재산 상한(만원)</th><th scope="col" class="num">점수</th></tr></thead>
+            <tbody>
+              <tr><td data-label="등급">1등급</td><td class="num" data-label="재산 상한(만원)">450</td><td class="num" data-label="점수">22</td></tr>
+              <tr><td data-label="등급">2등급</td><td class="num" data-label="재산 상한(만원)">900</td><td class="num" data-label="점수">44</td></tr>
+              <tr><td data-label="등급">3등급</td><td class="num" data-label="재산 상한(만원)">1,350</td><td class="num" data-label="점수">66</td></tr>
+              <tr><td data-label="등급">4등급</td><td class="num" data-label="재산 상한(만원)">1,800</td><td class="num" data-label="점수">97</td></tr>
+              <tr><td data-label="등급">5등급</td><td class="num" data-label="재산 상한(만원)">2,250</td><td class="num" data-label="점수">122</td></tr>
+              <tr><td data-label="등급">6등급</td><td class="num" data-label="재산 상한(만원)">2,700</td><td class="num" data-label="점수">146</td></tr>
+              <tr><td data-label="등급">7등급</td><td class="num" data-label="재산 상한(만원)">3,150</td><td class="num" data-label="점수">171</td></tr>
+              <tr><td data-label="등급">8등급</td><td class="num" data-label="재산 상한(만원)">3,600</td><td class="num" data-label="점수">195</td></tr>
+              <tr><td data-label="등급">9등급</td><td class="num" data-label="재산 상한(만원)">4,050</td><td class="num" data-label="점수">219</td></tr>
+              <tr><td data-label="등급">10등급</td><td class="num" data-label="재산 상한(만원)">4,500</td><td class="num" data-label="점수">244</td></tr>
+              <tr><td data-label="등급">11등급</td><td class="num" data-label="재산 상한(만원)">5,020</td><td class="num" data-label="점수">268</td></tr>
+              <tr><td data-label="등급">12등급</td><td class="num" data-label="재산 상한(만원)">5,590</td><td class="num" data-label="점수">294</td></tr>
+              <tr><td data-label="등급">13등급</td><td class="num" data-label="재산 상한(만원)">6,220</td><td class="num" data-label="점수">320</td></tr>
+              <tr><td data-label="등급">14등급</td><td class="num" data-label="재산 상한(만원)">6,930</td><td class="num" data-label="점수">344</td></tr>
+              <tr><td data-label="등급">15등급</td><td class="num" data-label="재산 상한(만원)">7,710</td><td class="num" data-label="점수">365</td></tr>
+              <tr><td data-label="등급">16등급</td><td class="num" data-label="재산 상한(만원)">8,590</td><td class="num" data-label="점수">386</td></tr>
+              <tr><td data-label="등급">17등급</td><td class="num" data-label="재산 상한(만원)">9,570</td><td class="num" data-label="점수">412</td></tr>
+              <tr><td data-label="등급">18등급</td><td class="num" data-label="재산 상한(만원)">10,700</td><td class="num" data-label="점수">439</td></tr>
+              <tr><td data-label="등급">19등급</td><td class="num" data-label="재산 상한(만원)">11,900</td><td class="num" data-label="점수">465</td></tr>
+              <tr><td data-label="등급">20등급</td><td class="num" data-label="재산 상한(만원)">13,300</td><td class="num" data-label="점수">490</td></tr>
+              <tr><td data-label="등급">21등급</td><td class="num" data-label="재산 상한(만원)">14,800</td><td class="num" data-label="점수">516</td></tr>
+              <tr><td data-label="등급">22등급</td><td class="num" data-label="재산 상한(만원)">16,400</td><td class="num" data-label="점수">535</td></tr>
+              <tr><td data-label="등급">23등급</td><td class="num" data-label="재산 상한(만원)">18,300</td><td class="num" data-label="점수">559</td></tr>
+              <tr><td data-label="등급">24등급</td><td class="num" data-label="재산 상한(만원)">20,400</td><td class="num" data-label="점수">586</td></tr>
+              <tr><td data-label="등급">25등급</td><td class="num" data-label="재산 상한(만원)">22,700</td><td class="num" data-label="점수">611</td></tr>
+              <tr><td data-label="등급">26등급</td><td class="num" data-label="재산 상한(만원)">25,300</td><td class="num" data-label="점수">637</td></tr>
+              <tr><td data-label="등급">27등급</td><td class="num" data-label="재산 상한(만원)">28,100</td><td class="num" data-label="점수">659</td></tr>
+              <tr><td data-label="등급">28등급</td><td class="num" data-label="재산 상한(만원)">31,300</td><td class="num" data-label="점수">681</td></tr>
+              <tr><td data-label="등급">29등급</td><td class="num" data-label="재산 상한(만원)">34,900</td><td class="num" data-label="점수">706</td></tr>
+              <tr><td data-label="등급">30등급</td><td class="num" data-label="재산 상한(만원)">38,800</td><td class="num" data-label="점수">731</td></tr>
+              <tr><td data-label="등급">31등급</td><td class="num" data-label="재산 상한(만원)">43,200</td><td class="num" data-label="점수">757</td></tr>
+              <tr><td data-label="등급">32등급</td><td class="num" data-label="재산 상한(만원)">48,100</td><td class="num" data-label="점수">785</td></tr>
+              <tr><td data-label="등급">33등급</td><td class="num" data-label="재산 상한(만원)">53,600</td><td class="num" data-label="점수">812</td></tr>
+              <tr><td data-label="등급">34등급</td><td class="num" data-label="재산 상한(만원)">59,700</td><td class="num" data-label="점수">841</td></tr>
+              <tr><td data-label="등급">35등급</td><td class="num" data-label="재산 상한(만원)">66,500</td><td class="num" data-label="점수">881</td></tr>
+              <tr><td data-label="등급">36등급</td><td class="num" data-label="재산 상한(만원)">74,000</td><td class="num" data-label="점수">921</td></tr>
+              <tr><td data-label="등급">37등급</td><td class="num" data-label="재산 상한(만원)">82,400</td><td class="num" data-label="점수">961</td></tr>
+              <tr><td data-label="등급">38등급</td><td class="num" data-label="재산 상한(만원)">91,800</td><td class="num" data-label="점수">1,001</td></tr>
+              <tr><td data-label="등급">39등급</td><td class="num" data-label="재산 상한(만원)">103,000</td><td class="num" data-label="점수">1,041</td></tr>
+              <tr><td data-label="등급">40등급</td><td class="num" data-label="재산 상한(만원)">114,000</td><td class="num" data-label="점수">1,091</td></tr>
+              <tr><td data-label="등급">41등급</td><td class="num" data-label="재산 상한(만원)">127,000</td><td class="num" data-label="점수">1,141</td></tr>
+              <tr><td data-label="등급">42등급</td><td class="num" data-label="재산 상한(만원)">142,000</td><td class="num" data-label="점수">1,191</td></tr>
+              <tr><td data-label="등급">43등급</td><td class="num" data-label="재산 상한(만원)">158,000</td><td class="num" data-label="점수">1,241</td></tr>
+              <tr><td data-label="등급">44등급</td><td class="num" data-label="재산 상한(만원)">176,000</td><td class="num" data-label="점수">1,291</td></tr>
+              <tr><td data-label="등급">45등급</td><td class="num" data-label="재산 상한(만원)">196,000</td><td class="num" data-label="점수">1,341</td></tr>
+              <tr><td data-label="등급">46등급</td><td class="num" data-label="재산 상한(만원)">218,000</td><td class="num" data-label="점수">1,391</td></tr>
+              <tr><td data-label="등급">47등급</td><td class="num" data-label="재산 상한(만원)">242,000</td><td class="num" data-label="점수">1,451</td></tr>
+              <tr><td data-label="등급">48등급</td><td class="num" data-label="재산 상한(만원)">270,000</td><td class="num" data-label="점수">1,511</td></tr>
+              <tr><td data-label="등급">49등급</td><td class="num" data-label="재산 상한(만원)">300,000</td><td class="num" data-label="점수">1,571</td></tr>
+              <tr><td data-label="등급">50등급</td><td class="num" data-label="재산 상한(만원)">330,000</td><td class="num" data-label="점수">1,641</td></tr>
+              <tr><td data-label="등급">51등급</td><td class="num" data-label="재산 상한(만원)">363,000</td><td class="num" data-label="점수">1,711</td></tr>
+              <tr><td data-label="등급">52등급</td><td class="num" data-label="재산 상한(만원)">399,300</td><td class="num" data-label="점수">1,781</td></tr>
+              <tr><td data-label="등급">53등급</td><td class="num" data-label="재산 상한(만원)">439,230</td><td class="num" data-label="점수">1,851</td></tr>
+              <tr><td data-label="등급">54등급</td><td class="num" data-label="재산 상한(만원)">483,153</td><td class="num" data-label="점수">1,921</td></tr>
+              <tr><td data-label="등급">55등급</td><td class="num" data-label="재산 상한(만원)">531,468</td><td class="num" data-label="점수">1,991</td></tr>
+              <tr><td data-label="등급">56등급</td><td class="num" data-label="재산 상한(만원)">584,615</td><td class="num" data-label="점수">2,061</td></tr>
+              <tr><td data-label="등급">57등급</td><td class="num" data-label="재산 상한(만원)">643,077</td><td class="num" data-label="점수">2,131</td></tr>
+              <tr><td data-label="등급">58등급</td><td class="num" data-label="재산 상한(만원)">707,385</td><td class="num" data-label="점수">2,201</td></tr>
+              <tr><td data-label="등급">59등급</td><td class="num" data-label="재산 상한(만원)">778,124</td><td class="num" data-label="점수">2,271</td></tr>
+              <tr><td data-label="등급">60등급</td><td class="num" data-label="재산 상한(만원)">778,124 초과(최고등급)</td><td class="num" data-label="점수">2,341</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="sec" aria-labelledby="scope-h">
+    <h2 class="sec-h" id="scope-h"><span class="dot" aria-hidden="true"></span>이 계산기가 하는 것 · 못 하는 것</h2>
+    <div class="tblwrap tbl-cards" tabindex="0">
+      <table>
+        <caption>반영 범위</caption>
+        <thead><tr><th scope="col">항목</th><th scope="col">반영</th><th scope="col">내용</th></tr></thead>
+        <tbody>
+          <tr><td>합산소득 요건</td><td data-label="반영">반영</td><td data-label="내용">사업·금융·연금·근로·기타소득 합계(이자·배당 1,000만 원 이하 제외), 연 2,000만 원·1,000만 원 기준</td></tr>
+          <tr><td>사업소득 요건</td><td data-label="반영">반영</td><td data-label="내용">사업자등록 유무, 500만 원 예외, 장애인·국가유공자 특례, 주택임대소득</td></tr>
+          <tr><td>기혼자 배우자 소득요건</td><td data-label="반영">반영</td><td data-label="내용">배우자 합산소득·사업소득·사업자등록·특례 (직장가입자 배우자는 제외)</td></tr>
+          <tr><td>재산 요건</td><td data-label="반영">반영</td><td data-label="내용">재산세 과세표준 5.4억·9억·형제·자매 1.8억, 5.4~9억 구간 소득 1,000만 원</td></tr>
+          <tr><td>형제·자매 부양요건</td><td data-label="반영">반영</td><td data-label="내용">미혼, 만 30세 미만·65세 이상·장애인·국가유공자</td></tr>
+          <tr><td>지역가입자 보험료</td><td data-label="반영">반영</td><td data-label="내용">소득 정률제, 재산 60등급, 기본공제 1억, 전월세 30%, 주택금융부채, 장기요양 13.90%</td></tr>
+          <tr><td>부양요건(동거·생계유지)</td><td data-label="반영">미반영</td><td data-label="내용">공단이 최종 확인합니다(별표 1). 입력한 관계가 대상 관계인지만 확인합니다.</td></tr>
+          <tr><td>세대 합산·경감·지자체 지원</td><td data-label="반영">미반영</td><td data-label="내용">세대원 소득·재산 합산, 노인·장애인·한부모 경감, 섬·벽지 경감 등</td></tr>
+          <tr><td>소득 반영 시기·재산 변동</td><td data-label="반영">미반영</td><td data-label="내용">전전년도/전년도 소득, 6월 1일 재산세 기준일, 연중 취득·양도 변동</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-h">
+    <h2 class="sec-h" id="faq-h"><span class="dot" aria-hidden="true"></span>자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary>2027년 피부양자 자격 소득 기준은 얼마인가요?</summary><p>직장가입자의 피부양자가 되려는 사람은 이자·배당·사업·근로·연금·기타소득을 합한 합산소득이 연 2,000만 원 이하여야 하고(국민건강보험법 시행규칙 별표 1의2 제1호 가목), 사업소득은 원칙적으로 없어야 합니다(나목). 이자·배당소득은 합계 1,000만 원 이하이면 합산하지 않고 1원이라도 넘으면 전액 합산합니다(시행규칙 제44조 제1항 단서). 재산세 과세표준이 5.4억 원을 초과해 9억 원 이하이면 합산소득 한도가 연 1,000만 원으로 내려갑니다.</p></details>
+      <details><summary>3.3%·2.2% 프리랜서 부업소득이 있는데 사업자등록이 없으면 피부양자가 될 수 있나요?</summary><p>사업자등록이 없고 사업소득이 연 500만 원 이하이면 사업소득이 없는 것으로 봅니다(주택임대소득은 제외). 3.3%·2.2% 원천징수 인적용역도 사업소득이므로 필요경비를 뺀 소득금액이 연 500만 원을 넘으면 탈락합니다. 사업자등록이 있으면 사업소득이 1원이라도 있는 순간 원칙적으로 탈락하고, 장애인 등록자나 국가유공자·보훈보상대상자 상이자만 사업자등록이 있어도 연 500만 원 이하까지 인정됩니다. 사업자등록이 있어도 사업소득이 0원이면 충족합니다.</p></details>
+      <details><summary>기혼자인데 배우자 소득이 높으면 나도 함께 탈락하나요?</summary><p>네. 별표 1의2 제1호 라목은 기혼자인 피부양자가 되려는 사람에게 부부 모두 소득요건(합산소득 2,000만 원 이하, 사업소득 요건)을 충족하도록 합니다. 부부 소득을 합쳐서 비교하는 것이 아니라 각자 판정하며, 본인이 통과해도 배우자가 못 넘으면 함께 탈락합니다. 다만 직장가입자의 배우자로 등재하는 경우 그 배우자가 곧 직장가입자이므로 공단 해설은 실무상 소득요건을 충족하는 것으로 봅니다. 재산요건과 5.4억 원 초과 구간의 소득 1,000만 원 기준은 본인 기준으로 봅니다.</p></details>
+      <details><summary>재산이 5.4억 원을 넘으면 무조건 탈락인가요?</summary><p>아닙니다. 재산세 과세표준 합계가 5.4억 원 이하이면 충족이고, 5.4억 원 초과~9억 원 이하이면 합산소득이 연 1,000만 원 이하일 때 인정됩니다. 9억 원을 초과하면 소득과 무관하게 재산요건에서 탈락합니다. 형제·자매는 재산세 과세표준 1.8억 원 이하로 따로 봅니다. 기준은 시세나 공시가격이 아니라 재산세 고지서의 과세표준(공시가격 × 공정시장가액비율)입니다.</p></details>
+      <details><summary>형제·자매는 어떤 조건이어야 피부양자가 될 수 있나요?</summary><p>형제·자매는 미혼(이혼·사별 포함)이면서 만 30세 미만 또는 만 65세 이상, 장애인 등록, 국가유공자·보훈보상대상자 상이등급 판정 중 하나에 해당해야 하고, 재산세 과세표준 합계가 1.8억 원 이하여야 합니다. 합산소득 2,000만 원 이하와 사업소득 요건은 일반 피부양자와 같습니다. 기혼이면 형제·자매 피부양자가 될 수 없고, 재산세 과표 3억 원을 넘으면 부양요건에서도 불인정됩니다(장애인·국가유공자 예외).</p></details>
+      <details><summary>피부양자에서 탈락하면 지역가입자 보험료는 얼마인가요?</summary><p>지역가입자 건강보험료는 소득보험료(소득월액 × 7.19%, 소득월액 28만 원 이하면 최저 20,160원)와 재산보험료(재산 대상금액을 60등급 점수로 바꾼 뒤 × 211.5원)를 더해 정하고, 월 하한 20,160원·상한 4,591,740원을 적용합니다. 재산 대상금액은 재산세 과세표준 + 전월세 평가액((보증금+월세×40)×30%) − 기본공제 1억 원 − 주택금융부채(최대 5,000만 원)입니다. 여기에 건강보험료의 13.90%(장기요양보험료율 0.9994%)를 장기요양보험료로 더합니다. 실제 보험료는 세대원 소득·재산을 합산해 부과하므로 이 계산기의 본인 단독 세대 추정과 다를 수 있습니다.</p></details>
+      <details><summary>2027년 건강보험료율과 장기요양보험료율은 확정됐나요?</summary><p>2027년 건강보험료율 7.19%와 지역가입자 재산보험료 부과점수당 211.5원은 2026-09-08 제15차 건강보험정책심의위원회에서 2026년과 같은 수준으로 동결이 의결돼 확정됐습니다. 장기요양보험료율 0.9994%(건강보험료의 13.90%)는 2026-10-30 제5차 장기요양위원회 의결을 반영한 노인장기요양보험법 시행령 개정안이 2026-12-22 국무회의를 통과해 공포를 기다리는 상태이며, 2027-01-01 시행돼 1월분 보험료부터 적용됩니다. 지역가입자 월 보험료 상·하한은 2027년 고시 전이라 2026년 값(20,160원·4,591,740원)을 적용했습니다.</p></details>
+      <details><summary>탈락했는데 소득이 줄었을 때 보험료를 낮출 수 있나요?</summary><p>휴·폐업, 퇴직, 해촉 등으로 사업·근로소득이 중단·감소했다면 국민건강보험공단에 소득 정산부과(소득 조정·정산)를 신청할 수 있습니다. 소득 정산부과 동의서, 신분증 사본과 함께 해촉증명서(퇴직증명서), 휴·폐업사실증명, 소득금액증명원 등을 냅니다. 신청일이 속한 달의 다음 달부터 그 해 12월까지 조정되고(매월 1일 신청 시 그 달부터), 다음 해 11월 국세청 확인소득으로 정산해 차액을 부과하거나 환급합니다. 정산보험료는 12회 이내 분할할 수 있고, 조정 신청은 90일 이내에만 취소할 수 있습니다. 이자·배당·연금·기타소득은 조정 대상이 아니며, 조정 후 피부양자 자격취득은 별도 신고가 필요합니다.</p></details>
+      <details><summary>이 계산기의 결과가 공단의 실제 판정과 같나요?</summary><p>아니요. 이 계산기는 2026-12-25 기준 공개된 법령과 공단 안내로 입력한 조건만 판정한 참고용 추정치입니다. 부양요건(동거·생계유지), 세대원 소득·재산 합산, 노인·장애인·한부모 경감, 섬·벽지 경감, 소득 반영 시기(1~10월 전전년도·11~12월 전년도), 6월 1일 재산세 기준일과 연중 재산 변동은 반영하지 않았습니다. 최종 자격과 보험료는 국민건강보험공단(1577-1000)에서 확인하세요.</p></details>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="method-h">
+    <h2 class="sec-h" id="method-h"><span class="dot" aria-hidden="true"></span>기준·출처와 계산의 한계</h2>
+    <div class="note" style="background:#fff;box-shadow:var(--shadow);border-radius:var(--radius);padding:16px 18px">
+      <p style="margin:0 0 8px;font-size:13px;line-height:1.7;color:var(--ink2)">이 페이지는 참고용 정보이며 법률·보험·세무 자문이 아닙니다. 실제 자격 상실 여부와 보험료는 국민건강보험공단의 확인·부과로 확정됩니다. 기준 확인일 2026-12-25.</p>
+      <p style="margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--ink2)">공식 출처</p>
+      <ul class="src">
+        <li><a href="https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do" target="_blank" rel="noopener">국민건강보험공단 — 피부양자 자격의 인정기준 중 소득 및 재산요건(별표 1의2)</a></li>
+        <li><a href="https://www.nhis.or.kr/nhis/policy/wbhada07300m01.do" target="_blank" rel="noopener">국민건강보험공단 — 피부양자 취득안내</a></li>
+        <li><a href="https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?articleNo=10946887&amp;mode=view" target="_blank" rel="noopener">국민건강보험공단 — 피부양자 자격취득(민원 안내)</a></li>
+        <li><a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1034254101" target="_blank" rel="noopener">법제처 국가법령정보센터 — 국민건강보험법 시행규칙(시행 2026-09-28, 보건복지부령 제1202호) 제2조·제44조</a></li>
+        <li><a href="https://www.law.go.kr/flDownload.do?flSeq=161169965" target="_blank" rel="noopener">법제처 국가법령정보센터 — [별표 1] 피부양자 자격의 인정기준 중 부양요건</a></li>
+        <li><a href="https://www.law.go.kr/LSW/flDownload.do?bylClsCd=110201&amp;flSeq=149746101" target="_blank" rel="noopener">법제처 국가법령정보센터 — [별표 1의2] 피부양자 자격의 인정기준 중 소득 및 재산요건(2025-04-23 개정)</a></li>
+        <li><a href="https://www.nhis.or.kr/lm/lmxsrv/data/commentaryDataRoomView.do?seqJomun=0&amp;seqJomunData=67691" target="_blank" rel="noopener">국민건강보험공단 — 국민건강보험법 제5조 해설(해설자료실)</a></li>
+        <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148971474" target="_blank" rel="noopener">정책브리핑(보건복지부) — 내년 건강보험료율 7.19%로 동결 — 2026-09-08 제15차 건정심</a></li>
+        <li><a href="https://mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=380402&amp;mid=a10605040000" target="_blank" rel="noopener">보건복지부 — 2027년도 건강보험료율 7.19% 결정(2026-09-08)</a></li>
+        <li><a href="https://www.yna.co.kr/view/AKR20260908089851530" target="_blank" rel="noopener">연합뉴스 — 내년 건강보험료 안 오른다…보험료율 7.19%로 동결(2026-09-08)</a></li>
+        <li><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794935" target="_blank" rel="noopener">정책브리핑(보건복지부) — 내년도 장기요양보험료율 0.9994% 확정(2026-12-22)</a></li>
+        <li><a href="https://www.yna.co.kr/view/AKR20261221138500530" target="_blank" rel="noopener">연합뉴스 — 내년 장기요양보험료 세대당 월평균 1,100원↑…요율 0.9994%(2026-12-22)</a></li>
+        <li><a href="https://www.mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=380579&amp;mid=a10607030000" target="_blank" rel="noopener">보건복지부 — 2026년 제5차 장기요양위원회(2026-10-30) — 2027년 장기요양보험료율 0.9994%·건강보험료의 13.90%</a></li>
+        <li><a href="https://www.mohw.go.kr/board.es?act=view&amp;bid=0027&amp;list_no=1479676&amp;mid=a10503000000" target="_blank" rel="noopener">보건복지부 — 재산·자동차에 대한 건강보험료 부담 확 줄인다(2024-01-05) — 재산 기본공제 1억 원·자동차 보험료 폐지</a></li>
+        <li><a href="https://www.nhis.or.kr/nhis/policy/wbhada08000m01.do" target="_blank" rel="noopener">국민건강보험공단 — 지역가입자 보험료 산정방법</a></li>
+        <li><a href="https://www.nhis.or.kr/nhis/policy/wbhada07910p01.do" target="_blank" rel="noopener">국민건강보험공단 — 지역가입자 부과체계(재산등급별 점수 — 시행령 별표 4)</a></li>
+        <li><a href="https://www.nhis.or.kr/renewal_popup/poster/20260204_poster_longdesc_1.html" target="_blank" rel="noopener">국민건강보험공단 — 2026년 달라지는 건강보험·장기요양보험 제도 리플릿</a></li>
+        <li><a href="https://www.law.go.kr/admRulInfoP.do?admRulSeq=2100000270472" target="_blank" rel="noopener">법제처 국가법령정보센터 — 월별 건강보험료액의 상한과 하한에 관한 고시(보건복지부고시 제2025-222호)</a></li>
+        <li><a href="https://www.nhis.or.kr/nhis/policy/wbhada09500m01.do" target="_blank" rel="noopener">국민건강보험공단 — 지역보험료 조정의 취지(보험료조정)</a></li>
+        <li><a href="https://www.nhis.or.kr/nhis/minwon/wbhapa01000m01.do?articleNo=10946867&amp;mode=view" target="_blank" rel="noopener">국민건강보험공단 — 건강보험료 소득 정산제도</a></li>
+        <li><a href="https://law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1021968827" target="_blank" rel="noopener">법제처 국가법령정보센터 — 국민건강보험법 시행령 제41조의2(소득월액의 조정 등)</a></li>
+        <li><a href="https://www.moleg.go.kr/lawinfo/makingInfo.mo?cptOfiOrgCd=&amp;currentPage=2&amp;edYdFmt=&amp;keyField=&amp;keyWord=&amp;lawCd=0&amp;lawSeq=89392&amp;lawType=TYPE5&amp;lsClsCd=&amp;mid=a10104010000" target="_blank" rel="noopener">법제처 — 노인장기요양보험법 시행령 일부개정령안 입법예고(공고 제2026-846호, 2026-11-10)</a></li>
+      </ul>
+      <p class="note" style="margin-top:12px">무료 상담 — 국민건강보험공단 1577-1000 · The건강보험 앱 · 가까운 공단 지사. 이 페이지는 참고용 정보이며 법률·보험·세무 자문이 아닙니다.</p>
+    </div>
+  </section>
+
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid bk-rel-grid--five">
+    <a class="bk-rel-card" href="/health-insurance-calculator/">
+      <span class="bk-rel-tag">퇴직·건강보험</span>
+      <b>2027 건강보험료 비교 계산기</b>
+      <span class="bk-rel-sub">피부양자 탈락 판정·지역가입자·임의계속가입 36개월 손익</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/2027-changes/">
+      <span class="bk-rel-tag">2027 총정리</span>
+      <b>2027년 달라지는 내 돈·세금·복지 총정리</b>
+      <span class="bk-rel-sub">37개 변화 카드·상태 배지·내 조건 필터·체크리스트</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/net-pay-calculator/">
+      <span class="bk-rel-tag">급여 비교</span>
+      <b>4대보험 vs 3.3% 실수령액</b>
+      <span class="bk-rel-sub">같은 월급, 4대보험과 3.3% 한 달 차이와 유리한 조건</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/income-tax-calculator/">
+      <span class="bk-rel-tag">종합소득세</span>
+      <b>종합소득세 계산기</b>
+      <span class="bk-rel-sub">2026년 귀속 단순·기준경비율·장부 3방법 비교·3.3%→2.2% 환급·절세</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/year-end-tax-calculator/">
+      <span class="bk-rel-tag">연말정산</span>
+      <b>연말정산 환급금 계산기</b>
+      <span class="bk-rel-sub">2026년 귀속 예상 환급액·추가 납부와 공제 한도 진단</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/jeonse-wolse-calculator/">
+      <span class="bk-rel-tag">전월세 비교</span>
+      <b>전세 vs 월세 손익 비교 계산기</b>
+      <span class="bk-rel-sub">전세대출·월세 세액공제·청년월세·반전세 전환율·전세가율</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+  <footer>
+    <div class="fl">
+      <a href="/">bykosh 허브</a>
+      <a href="/2027-changes/">2027 달라지는 것 총정리</a>
+      <a href="/health-insurance-calculator/">건강보험료 임의계속가입 비교</a>
+      <a href="/net-pay-calculator/">4대보험 vs 3.3% 계산기</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p>2027 건강보험 피부양자 자격·탈락 계산기 · 기준 확인일 2026-12-25 · 최종 업데이트 2026-12-25</p>
+    <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+    <p>계산 결과는 참고용 추정치입니다. 실제 자격과 보험료는 국민건강보험공단의 확인·부과로 확정됩니다.</p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://bykosh.com/health-dependent-calculator/#webapp",
+      "name": "2027 건강보험 피부양자 자격·탈락 계산기 — 지역가입자 전환 보험료",
+      "url": "https://bykosh.com/health-dependent-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "description": "관계·연 소득·사업자등록·재산세 과세표준을 입력하면 2027년 건강보험 피부양자 자격을 합산소득(2,000만 원)·사업소득(500만 원 예외)·배우자 소득요건(기혼자 부부 공동)·재산(5.4억·9억·형제자매 1.8억)으로 판정하고, 탈락 시 지역가입자로 전환될 때의 월 예상 건강보험료·장기요양보험료(2027년 요율 7.19%·0.9994%, 재산 기본공제 1억 원)와 연간 추가 부담액을 계산합니다.",
+      "featureList": [
+        "피부양자 자격 판정 — 합산소득 연 2,000만 원(이자·배당 1,000만 원 이하 합산 제외), 사업소득 0원·500만 원 예외(3.3%·2.2% 프리랜서), 기혼자 부부 공동 소득요건",
+        "재산 요건 — 재산세 과세표준 5.4억 원 이하, 5.4억 초과~9억 이하 연소득 1,000만 원, 9억 초과 무조건 탈락, 형제·자매 1.8억 원",
+        "지역가입자 전환 시 월 건강보험료 — 소득 정률제 7.19%, 재산 60등급 점수 × 211.5원, 재산 기본공제 1억 원, 전월세 30%, 주택금융부채 최대 5,000만 원",
+        "장기요양보험료 — 건강보험료 × 13.90%(0.9994%), 국무회의 의결 2026-12-22·공포 대기 배지",
+        "탈락 시 월 예상 납부액과 연간 추가 부담액 비교",
+        "해촉증명서·소득금액증명원·소득 정산부과 조정 제도와 주의사항 안내",
+        "확정·국무회의 의결·확인 필요 상태 배지와 공식 출처·기준일 표시"
+      ],
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bykosh.com/health-dependent-calculator/#faq",
+      "mainEntity": [
+            {
+                  "@type": "Question",
+                  "name": "2027년 피부양자 자격 소득 기준은 얼마인가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "직장가입자의 피부양자가 되려는 사람은 이자·배당·사업·근로·연금·기타소득을 합한 합산소득이 연 2,000만 원 이하여야 하고(국민건강보험법 시행규칙 별표 1의2 제1호 가목), 사업소득은 원칙적으로 없어야 합니다(나목). 이자·배당소득은 합계 1,000만 원 이하이면 합산하지 않고 1원이라도 넘으면 전액 합산합니다(시행규칙 제44조 제1항 단서). 재산세 과세표준이 5.4억 원을 초과해 9억 원 이하이면 합산소득 한도가 연 1,000만 원으로 내려갑니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "3.3%·2.2% 프리랜서 부업소득이 있는데 사업자등록이 없으면 피부양자가 될 수 있나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "사업자등록이 없고 사업소득이 연 500만 원 이하이면 사업소득이 없는 것으로 봅니다(주택임대소득은 제외). 3.3%·2.2% 원천징수 인적용역도 사업소득이므로 필요경비를 뺀 소득금액이 연 500만 원을 넘으면 탈락합니다. 사업자등록이 있으면 사업소득이 1원이라도 있는 순간 원칙적으로 탈락하고, 장애인 등록자나 국가유공자·보훈보상대상자 상이자만 사업자등록이 있어도 연 500만 원 이하까지 인정됩니다. 사업자등록이 있어도 사업소득이 0원이면 충족합니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "기혼자인데 배우자 소득이 높으면 나도 함께 탈락하나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "네. 별표 1의2 제1호 라목은 기혼자인 피부양자가 되려는 사람에게 부부 모두 소득요건(합산소득 2,000만 원 이하, 사업소득 요건)을 충족하도록 합니다. 부부 소득을 합쳐서 비교하는 것이 아니라 각자 판정하며, 본인이 통과해도 배우자가 못 넘으면 함께 탈락합니다. 다만 직장가입자의 배우자로 등재하는 경우 그 배우자가 곧 직장가입자이므로 공단 해설은 실무상 소득요건을 충족하는 것으로 봅니다. 재산요건과 5.4억 원 초과 구간의 소득 1,000만 원 기준은 본인 기준으로 봅니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "재산이 5.4억 원을 넘으면 무조건 탈락인가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "아닙니다. 재산세 과세표준 합계가 5.4억 원 이하이면 충족이고, 5.4억 원 초과~9억 원 이하이면 합산소득이 연 1,000만 원 이하일 때 인정됩니다. 9억 원을 초과하면 소득과 무관하게 재산요건에서 탈락합니다. 형제·자매는 재산세 과세표준 1.8억 원 이하로 따로 봅니다. 기준은 시세나 공시가격이 아니라 재산세 고지서의 과세표준(공시가격 × 공정시장가액비율)입니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "형제·자매는 어떤 조건이어야 피부양자가 될 수 있나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "형제·자매는 미혼(이혼·사별 포함)이면서 만 30세 미만 또는 만 65세 이상, 장애인 등록, 국가유공자·보훈보상대상자 상이등급 판정 중 하나에 해당해야 하고, 재산세 과세표준 합계가 1.8억 원 이하여야 합니다. 합산소득 2,000만 원 이하와 사업소득 요건은 일반 피부양자와 같습니다. 기혼이면 형제·자매 피부양자가 될 수 없고, 재산세 과표 3억 원을 넘으면 부양요건에서도 불인정됩니다(장애인·국가유공자 예외)."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "피부양자에서 탈락하면 지역가입자 보험료는 얼마인가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "지역가입자 건강보험료는 소득보험료(소득월액 × 7.19%, 소득월액 28만 원 이하면 최저 20,160원)와 재산보험료(재산 대상금액을 60등급 점수로 바꾼 뒤 × 211.5원)를 더해 정하고, 월 하한 20,160원·상한 4,591,740원을 적용합니다. 재산 대상금액은 재산세 과세표준 + 전월세 평가액((보증금+월세×40)×30%) − 기본공제 1억 원 − 주택금융부채(최대 5,000만 원)입니다. 여기에 건강보험료의 13.90%(장기요양보험료율 0.9994%)를 장기요양보험료로 더합니다. 실제 보험료는 세대원 소득·재산을 합산해 부과하므로 이 계산기의 본인 단독 세대 추정과 다를 수 있습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "2027년 건강보험료율과 장기요양보험료율은 확정됐나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "2027년 건강보험료율 7.19%와 지역가입자 재산보험료 부과점수당 211.5원은 2026-09-08 제15차 건강보험정책심의위원회에서 2026년과 같은 수준으로 동결이 의결돼 확정됐습니다. 장기요양보험료율 0.9994%(건강보험료의 13.90%)는 2026-10-30 제5차 장기요양위원회 의결을 반영한 노인장기요양보험법 시행령 개정안이 2026-12-22 국무회의를 통과해 공포를 기다리는 상태이며, 2027-01-01 시행돼 1월분 보험료부터 적용됩니다. 지역가입자 월 보험료 상·하한은 2027년 고시 전이라 2026년 값(20,160원·4,591,740원)을 적용했습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "탈락했는데 소득이 줄었을 때 보험료를 낮출 수 있나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "휴·폐업, 퇴직, 해촉 등으로 사업·근로소득이 중단·감소했다면 국민건강보험공단에 소득 정산부과(소득 조정·정산)를 신청할 수 있습니다. 소득 정산부과 동의서, 신분증 사본과 함께 해촉증명서(퇴직증명서), 휴·폐업사실증명, 소득금액증명원 등을 냅니다. 신청일이 속한 달의 다음 달부터 그 해 12월까지 조정되고(매월 1일 신청 시 그 달부터), 다음 해 11월 국세청 확인소득으로 정산해 차액을 부과하거나 환급합니다. 정산보험료는 12회 이내 분할할 수 있고, 조정 신청은 90일 이내에만 취소할 수 있습니다. 이자·배당·연금·기타소득은 조정 대상이 아니며, 조정 후 피부양자 자격취득은 별도 신고가 필요합니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "이 계산기의 결과가 공단의 실제 판정과 같나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "아니요. 이 계산기는 2026-12-25 기준 공개된 법령과 공단 안내로 입력한 조건만 판정한 참고용 추정치입니다. 부양요건(동거·생계유지), 세대원 소득·재산 합산, 노인·장애인·한부모 경감, 섬·벽지 경감, 소득 반영 시기(1~10월 전전년도·11~12월 전년도), 6월 1일 재산세 기준일과 연중 재산 변동은 반영하지 않았습니다. 최종 자격과 보험료는 국민건강보험공단(1577-1000)에서 확인하세요."
+                  }
+            }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://bykosh.com/health-dependent-calculator/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "bykosh", "item": "https://bykosh.com/"},
+        {"@type": "ListItem", "position": 2, "name": "생활도구", "item": "https://bykosh.com/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "피부양자 자격·탈락 계산기", "item": "https://bykosh.com/health-dependent-calculator/"}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   2027 건강보험 피부양자 자격·탈락 & 지역가입자 전환 보험료 — 계산 엔진
+   - DOM을 건드리지 않는 순수 함수. window.HDEngine.compute(P) 로 호출합니다.
+   - 모든 금액은 원 단위·정수(양수 버림). 외부 전송·저장 없음.
+   - 근거: 국민건강보험법 시행규칙 별표 1·별표 1의2(2025-04-23 개정),
+           시행규칙 제44조(이자·배당 1,000만 원 이하 합산 제외, 근로·연금 50%),
+           시행령 별표 4(재산등급 60등급), 2027 건강보험료율 7.19%·
+           부과점수당 211.5원(2026-09-08 건정심 동결), 장기요양 0.9994%(13.90%).
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+
+  /* 국민건강보험법 시행령 별표 4 — 재산등급별 점수표 (60등급, 2024-02-13 개정) */
+  var PROP_GRADES = [
+    [1, 450, 22], [2, 900, 44], [3, 1350, 66], [4, 1800, 97], [5, 2250, 122],
+    [6, 2700, 146], [7, 3150, 171], [8, 3600, 195], [9, 4050, 219], [10, 4500, 244],
+    [11, 5020, 268], [12, 5590, 294], [13, 6220, 320], [14, 6930, 344], [15, 7710, 365],
+    [16, 8590, 386], [17, 9570, 412], [18, 10700, 439], [19, 11900, 465], [20, 13300, 490],
+    [21, 14800, 516], [22, 16400, 535], [23, 18300, 559], [24, 20400, 586], [25, 22700, 611],
+    [26, 25300, 637], [27, 28100, 659], [28, 31300, 681], [29, 34900, 706], [30, 38800, 731],
+    [31, 43200, 757], [32, 48100, 785], [33, 53600, 812], [34, 59700, 841], [35, 66500, 881],
+    [36, 74000, 921], [37, 82400, 961], [38, 91800, 1001], [39, 103000, 1041], [40, 114000, 1091],
+    [41, 127000, 1141], [42, 142000, 1191], [43, 158000, 1241], [44, 176000, 1291], [45, 196000, 1341],
+    [46, 218000, 1391], [47, 242000, 1451], [48, 270000, 1511], [49, 300000, 1571], [50, 330000, 1641],
+    [51, 363000, 1711], [52, 399300, 1781], [53, 439230, 1851], [54, 483153, 1921], [55, 531468, 1991],
+    [56, 584615, 2061], [57, 643077, 2131], [58, 707385, 2201], [59, 778124, 2271], [60, 99999999, 2341]
+  ];
+
+  var RATES = {
+    hea_rate: 0.0719,          /* 2027 건강보험료율 — 확정 (2026-09-08 제15차 건정심 동결) */
+    ltc_rate: 0.009994,        /* 2027 장기요양보험료율 — 국무회의 2026-12-22 의결·공포 대기 */
+    ltc_ratio: 0.1390,         /* 장기요양보험료 = 건강보험료 × 13.90% */
+    score_price: 211.5,        /* 지역 재산보험료 부과점수당 금액 — 확정 (동결) */
+    local_floor: 20160,        /* 월 보험료 하한 — 2026년 고시값(2027년 고시 전) */
+    local_cap: 4591740,        /* 월 보험료 상한 — 2026년 고시값(2027년 고시 전) */
+    min_income_monthly: 280000,
+    min_premium: 20160,
+    prop_ded: 100000000,       /* 재산 기본공제 1억 원 (2024-02 개편 시행 중) */
+    jeonwolse_rate: 0.30,      /* 전월세 평가: (보증금 + 월세×40) × 30% */
+    rent_mult: 40,
+    mortgage_cap: 50000000,    /* 주택금융부채 공제 최대 5,000만 원 */
+    fin_threshold: 10000000,   /* 이자·배당 1,000만 원 이하 → 합산 제외 / 초과 → 전액 */
+    income_limit: 20000000,    /* 합산소득 연 2,000만 원 */
+    biz_limit: 5000000,        /* 사업소득 예외 연 500만 원 */
+    prop_base: 540000000,      /* 재산세 과표 5.4억 원 */
+    prop_high: 900000000,      /* 재산세 과표 9억 원 */
+    high_income_limit: 10000000, /* 5.4억 초과~9억 이하 구간 연소득 1,000만 원 */
+    sib_prop: 180000000,       /* 형제·자매 재산세 과표 1.8억 원 */
+    sib_age_lo: 30,
+    sib_age_hi: 65
+  };
+
+  function rd(x) {
+    if (x === null || x === undefined || !isFinite(x)) return 0;
+    return x >= 0 ? Math.floor(x) : -Math.floor(-x);
+  }
+  function num(x) {
+    if (x === null || x === undefined || x === '') return 0;
+    var n = Number(x);
+    return isFinite(n) ? n : 0;
+  }
+  function txt(x) { return (x === null || x === undefined) ? '' : String(x); }
+  function flag(x) {
+    if (x === true) return true;
+    var s = txt(x).trim().toLowerCase();
+    return s === 'yes' || s === 'true' || s === '1' || s === 'on' || s === 'y';
+  }
+
+  function propGrade(val) {
+    if (val <= 0) return 0;
+    var cnt = 0;
+    for (var i = 0; i < PROP_GRADES.length; i++) {
+      var g = PROP_GRADES[i][0], up = PROP_GRADES[i][1];
+      if (g < 60 && up * 10000 < val) cnt++;
+    }
+    return cnt + 1;
+  }
+  function propPoints(grade) {
+    if (grade <= 0) return 0;
+    return PROP_GRADES[Math.min(grade, 60) - 1][2];
+  }
+
+  function compute(P) {
+    P = P || {};
+    var R = RATES;
+    var rel = txt(P.rel) || 'spouse';
+    var isSpouse = (rel === 'spouse');
+    var isSib = (rel === 'sibling');
+    var marital = isSpouse ? 'married' : (txt(P.marital) || 'single');
+    var age = num(P.age);
+
+    var biz = num(P.biz), fin = num(P.fin), pension = num(P.pension), wage = num(P.wage), etc = num(P.etc);
+    var bizReg = flag(P.biz_reg);
+    var rental = flag(P.rental);
+    var exc = flag(P.exception);
+    var propTax = num(P.prop_tax);
+    var deposit = num(P.deposit), mrent = num(P.monthly_rent), mortgage = num(P.mortgage);
+    var spIncome = num(P.sp_income), spBiz = num(P.sp_biz);
+    var spReg = flag(P.sp_biz_reg);
+    var spRental = flag(P.sp_rental);
+    var spExc = flag(P.sp_exception);
+
+    /* ① 합산소득 — 이자·배당은 합계 1,000만 원 이하이면 합산하지 않음 (시행규칙 제44조① 단서) */
+    var finRefl = (fin > R.fin_threshold) ? fin : 0;
+    var incomeSum = biz + finRefl + pension + wage + etc;
+    var incomeOk = incomeSum <= R.income_limit;
+
+    /* ② 사업소득 요건 — 별표 1의2 제1호 나목 */
+    var bizOk, bizCode;
+    if (rental) { bizOk = false; bizCode = 'rental'; }
+    else if (biz <= 0) { bizOk = true; bizCode = bizReg ? 'reg_zero' : 'zero'; }
+    else if ((!bizReg || exc) && biz <= R.biz_limit) { bizOk = true; bizCode = exc ? 'exception_ok' : 'no_reg_ok'; }
+    else { bizOk = false; bizCode = (bizReg && !exc) ? 'reg_income' : 'over_limit'; }
+
+    /* ③ 배우자 소득요건 — 별표 1의2 제1호 라목 (부부 각자 판정) */
+    var spIncomeOk = spIncome <= R.income_limit;
+    var spBizOk;
+    if (spRental) spBizOk = false;
+    else if (spBiz <= 0) spBizOk = true;
+    else if ((!spReg || spExc) && spBiz <= R.biz_limit) spBizOk = true;
+    else spBizOk = false;
+    var spouseState; /* 'na' | 'ok' | 'fail' */
+    if (isSpouse || marital !== 'married') spouseState = 'na';
+    else spouseState = (spIncomeOk && spBizOk) ? 'ok' : 'fail';
+
+    /* ④ 재산 요건 — 별표 1의2 제2호 */
+    var propOk, propCode;
+    if (isSib) { propOk = propTax <= R.sib_prop; propCode = propOk ? 'sib_ok' : 'sib_over'; }
+    else if (propTax <= R.prop_base) { propOk = true; propCode = 'base_ok'; }
+    else if (propTax <= R.prop_high) { propOk = incomeSum <= R.high_income_limit; propCode = propOk ? 'high_ok' : 'high_income_over'; }
+    else { propOk = false; propCode = 'over_high'; }
+
+    /* ⑤ 형제·자매 부양요건 — 별표 1 제10호 */
+    var sibAgeOk = (age < R.sib_age_lo) || (age >= R.sib_age_hi) || exc;
+    var sibSingle = (marital !== 'married');
+    var sibOk = isSib ? (sibAgeOk && sibSingle) : null;
+
+    var eligible = !!(incomeOk && bizOk && spouseState !== 'fail' && propOk && (isSib ? sibOk : true));
+
+    /* ── 탈락 시 지역가입자 보험료 ── */
+    var pen50 = rd(pension * 0.5), wage50 = rd(wage * 0.5);
+    var incAnnual = biz + finRefl + pen50 + wage50 + etc;
+    var incomeMonthly = rd(incAnnual / 12);
+    var incomePrem = (incomeMonthly <= R.min_income_monthly) ? R.min_premium : rd(incomeMonthly * R.hea_rate);
+    var jeonwolse = rd((deposit + mrent * R.rent_mult) * R.jeonwolse_rate);
+    var propTarget = Math.max(0, propTax + jeonwolse - R.prop_ded - Math.min(mortgage, R.mortgage_cap));
+    var grade = propGrade(propTarget);
+    var score = propPoints(grade);
+    var propPrem = rd(score * R.score_price);
+    var hea = Math.max(R.local_floor, Math.min(R.local_cap, incomePrem + propPrem));
+    var ltc = rd(hea * R.ltc_ratio);
+    var monthly = hea + ltc;
+    var annual = monthly * 12;
+
+    return {
+      rel: rel, is_spouse: isSpouse, is_sibling: isSib, marital: marital, age: age,
+      fin_refl: finRefl, income_sum: incomeSum, income_ok: incomeOk,
+      biz_ok: bizOk, biz_code: bizCode,
+      sp_income_ok: spIncomeOk, sp_biz_ok: spBizOk, spouse_state: spouseState,
+      prop_ok: propOk, prop_code: propCode,
+      sib_age_ok: sibAgeOk, sib_single: sibSingle, sib_ok: sibOk,
+      eligible: eligible,
+      local: {
+        pen50: pen50, wage50: wage50, inc_annual: incAnnual, income_monthly: incomeMonthly,
+        income_prem: incomePrem, jeonwolse: jeonwolse, prop_target: propTarget,
+        grade: grade, score: score, prop_prem: propPrem, hea: hea, ltc: ltc,
+        monthly: monthly, annual: annual
+      }
+    };
+  }
+
+  root.HDEngine = { compute: compute, RATES: RATES, PROP_GRADES: PROP_GRADES };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script>
+/* 23호 피부양자 자격·탈락 계산기 — 입력 바인딩·렌더링 (DOM 전용) */
+(function () {
+  'use strict';
+
+  var REL_NAME = { spouse: '배우자', parent: '부모·직계존속', child: '자녀·직계비속', sibling: '형제·자매' };
+
+  var PERSONAS = {
+    freelance: { rel: 'spouse', mar: 'single', sibmar: 'single', age: '34', biz: '5,600,000', bizreg: 'no', rental: false, disabled: false, veteran: false,
+                 fin: '1,200,000', pension: '0', wage: '0', etc: '0', propTax: '24,000', deposit: '0', monthlyRent: '0', mortgage: '0',
+                 spIncome: '0', spBiz: '0', spbizreg: 'no', spRental: false, spException: false },
+    retiree:   { rel: 'parent', mar: 'married', sibmar: 'single', age: '68', biz: '0', bizreg: 'no', rental: false, disabled: false, veteran: false,
+                 fin: '2,200,000', pension: '14,500,000', wage: '0', etc: '0', propTax: '46,000', deposit: '0', monthlyRent: '0', mortgage: '0',
+                 spIncome: '0', spBiz: '0', spbizreg: 'no', spRental: false, spException: false },
+    financial: { rel: 'parent', mar: 'married', sibmar: 'single', age: '66', biz: '0', bizreg: 'no', rental: false, disabled: false, veteran: false,
+                 fin: '25,000,000', pension: '0', wage: '0', etc: '0', propTax: '32,000', deposit: '0', monthlyRent: '0', mortgage: '0',
+                 spIncome: '0', spBiz: '0', spbizreg: 'no', spRental: false, spException: false },
+    safe:      { rel: 'spouse', mar: 'single', sibmar: 'single', age: '34', biz: '0', bizreg: 'no', rental: false, disabled: false, veteran: false,
+                 fin: '1,500,000', pension: '0', wage: '2,400,000', etc: '0', propTax: '21,000', deposit: '0', monthlyRent: '0', mortgage: '0',
+                 spIncome: '0', spBiz: '0', spbizreg: 'no', spRental: false, spException: false }
+  };
+  var DEFAULTS = PERSONAS.safe;
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
+  function koreanWon(won) {
+    won = Math.max(0, Math.round(Number(won)));
+    var eok = Math.floor(won / 100000000);
+    var man = Math.floor((won % 100000000) / 10000);
+    var out = '';
+    if (eok > 0) out += fmt(eok) + '억 ';
+    if (man > 0) out += fmt(man) + '만 ';
+    return (out || '0') + '원';
+  }
+  function manwon(won) {
+    won = Number(won) || 0;
+    if (won <= 0) return '0원';
+    if (won >= 100000000 && Math.round(won) % 10000 === 0) return koreanWon(won);
+    if (Math.round(won) % 10000 !== 0) return fmt(Math.round(won)) + '원';
+    return fmt(Math.round(won / 10000)) + '만 원';
+  }
+  function toNum(v) { var d = String(v === null || v === undefined ? '' : v).replace(/[^0-9]/g, ''); return d ? parseInt(d, 10) : 0; }
+  function pressed(attr) {
+    var el = document.querySelector('[' + attr + '][aria-pressed="true"]');
+    return el ? el.getAttribute(attr) : '';
+  }
+  function setPressed(attr, val) {
+    var els = document.querySelectorAll('[' + attr + ']');
+    for (var i = 0; i < els.length; i++) els[i].setAttribute('aria-pressed', els[i].getAttribute(attr) === val ? 'true' : 'false');
+  }
+
+  function readState() {
+    var rel = pressed('data-rel') || 'spouse';
+    var marital;
+    if (rel === 'spouse') marital = 'married';
+    else if (rel === 'sibling') marital = pressed('data-sibmar') || 'single';
+    else marital = pressed('data-mar') || 'single';
+    return {
+      rel: rel, marital: marital, age: toNum($('age').value),
+      biz: toNum($('biz').value), fin: toNum($('fin').value), pension: toNum($('pension').value),
+      wage: toNum($('wage').value), etc: toNum($('etc').value),
+      biz_reg: pressed('data-bizreg') === 'yes',
+      rental: $('rental').checked,
+      exception: $('disabled').checked || $('veteran').checked,
+      prop_tax: toNum($('propTax').value) * 10000,
+      deposit: toNum($('deposit').value), monthly_rent: toNum($('monthlyRent').value),
+      mortgage: toNum($('mortgage').value),
+      sp_income: toNum($('spIncome').value), sp_biz: toNum($('spBiz').value),
+      sp_biz_reg: pressed('data-spbizreg') === 'yes',
+      sp_rental: $('spRental').checked, sp_exception: $('spException').checked
+    };
+  }
+
+  function syncVisibility() {
+    var rel = pressed('data-rel') || 'spouse';
+    var maritalForField = rel === 'sibling' ? (pressed('data-sibmar') || 'single') : (pressed('data-mar') || 'single');
+    $('sibBlock').hidden = rel !== 'sibling';
+    $('marField').hidden = (rel === 'spouse' || rel === 'sibling');
+    $('spouseNote').hidden = rel !== 'spouse';
+    $('spouseBlock').hidden = !(rel !== 'spouse' && maritalForField === 'married');
+  }
+
+  function failReasons(P, r) {
+    var f = [];
+    if (!r.income_ok) f.push('합산소득 ' + manwon(r.income_sum) + ' > 2,000만 원');
+    if (!r.biz_ok) {
+      if (r.biz_code === 'rental') f.push('주택임대소득 있음(사업소득 요건 탈락)');
+      else if (r.biz_code === 'reg_income') f.push('사업자등록 있음 + 사업소득 ' + manwon(P.biz) + '(1원이라도 있으면 탈락)');
+      else f.push('사업소득 ' + manwon(P.biz) + ' > 500만 원');
+    }
+    if (r.spouse_state === 'fail') f.push('배우자 소득요건 미충족(부부 모두 충족 필요)');
+    if (!r.prop_ok) {
+      if (r.prop_code === 'high_income_over') f.push('재산 과표 ' + manwon(P.prop_tax) + '(5.4억 초과~9억) + 합산소득 ' + manwon(r.income_sum) + ' > 1,000만 원');
+      else if (r.prop_code === 'over_high') f.push('재산 과표 ' + manwon(P.prop_tax) + ' > 9억 원(무조건 탈락)');
+      else if (r.prop_code === 'sib_over') f.push('형제·자매 재산 과표 ' + manwon(P.prop_tax) + ' > 1.8억 원');
+    }
+    if (r.is_sibling && r.sib_ok === false) {
+      if (!r.sib_single) f.push('형제·자매가 기혼');
+      else f.push('형제·자매 만 ' + P.age + '세(만 30세 미만·65세 이상·장애인·국가유공자 아님)');
+    }
+    return f;
+  }
+
+  function buildItems(P, r) {
+    var items = [];
+    var L = r.local;
+
+    /* ① 합산소득 */
+    var parts = [];
+    if (P.fin > 0) parts.push('이자·배당 ' + manwon(P.fin) + (r.fin_refl > 0 ? ' (1,000만 원 초과 → 전액 합산)' : ' (1,000만 원 이하 → 합산 제외)'));
+    if (P.biz > 0) parts.push('사업소득 ' + manwon(P.biz));
+    if (P.pension > 0) parts.push('연금소득 ' + manwon(P.pension));
+    if (P.wage > 0) parts.push('근로소득 ' + manwon(P.wage));
+    if (P.etc > 0) parts.push('기타소득 ' + manwon(P.etc));
+    var incomeReason = (parts.length ? parts.join(' · ') + ' → ' : '') +
+      '합산소득 ' + manwon(r.income_sum) + (r.income_ok ? ' ≤ 2,000만 원' : ' > 2,000만 원');
+    var incomeSub = '시행규칙 별표 1의2 제1호 가목 — 시행령 제41조제1항 각 호 소득의 합계액 연 2,000만 원 이하. 이자·배당은 시행규칙 제44조제1항 단서에 따라 합계 1,000만 원 이하이면 합산하지 않고, 넘으면 전액 합산합니다.';
+    if (P.rel !== 'sibling' && P.prop_tax > 540000000 && P.prop_tax <= 900000000) {
+      incomeSub += ' 지금은 재산 과표가 5.4억 원을 넘는 구간이라 ④ 재산 요건의 연소득 1,000만 원 기준도 함께 적용됩니다.';
+    }
+    items.push(mkItem('income', '① 합산소득 요건 — 연 2,000만 원 이하', [['b-conf', '확정']],
+      r.income_ok ? 'yes' : 'fail', r.income_ok ? '충족' : '탈락', manwon(r.income_sum), incomeReason, incomeSub));
+
+    /* ② 사업소득 */
+    var bizReason, bizSub = '3.3%·2.2% 원천징수 프리랜서(인적용역)도 사업소득입니다. 사업소득은 매출이 아니라 필요경비를 뺀 소득금액 기준입니다.';
+    if (r.biz_code === 'rental') bizReason = '주택임대소득이 있음 — 사업자등록·금액과 무관하게 사업소득 요건에서 탈락합니다.';
+    else if (r.biz_code === 'zero') bizReason = '사업소득 0원 — 충족.';
+    else if (r.biz_code === 'reg_zero') bizReason = '사업자등록 있음 + 사업소득 0원 — 사업소득이 없으므로 충족.';
+    else if (r.biz_code === 'no_reg_ok') bizReason = '사업자등록 없음 + 사업소득 ' + manwon(P.biz) + ' ≤ 500만 원 — 사업소득이 없는 것으로 인정.' + (P.biz > 0 ? ' 연 500만 원을 넘는 해에는 탈락합니다.' : '');
+    else if (r.biz_code === 'exception_ok') bizReason = '장애인·국가유공자 등 특례 + 사업소득 ' + manwon(P.biz) + ' ≤ 500만 원 — 사업자등록이 있어도 사업소득이 없는 것으로 인정.';
+    else if (r.biz_code === 'reg_income') bizReason = '사업자등록 있음 + 사업소득 ' + manwon(P.biz) + ' — 사업소득이 1원이라도 있으면 원칙적으로 탈락(장애인·국가유공자·보훈보상대상자 특례 대상이면 500만 원 이하까지 인정).';
+    else bizReason = (P.biz_reg ? '사업자등록 있음' : '사업자등록 없음') + ' + 사업소득 ' + manwon(P.biz) + ' > 500만 원 — 예외 한도를 넘어 탈락.';
+    items.push(mkItem('biz', '② 사업소득 요건 — 원칙 0원 · 예외 500만 원', [['b-conf', '확정']],
+      r.biz_ok ? 'yes' : 'fail', r.biz_ok ? '충족' : '탈락', manwon(P.biz), bizReason, bizSub));
+
+    /* ③ 배우자 소득요건 */
+    var spVerdict, spText, spAmt, spReason;
+    if (r.spouse_state === 'na') {
+      spVerdict = 'info'; spText = '해당 없음'; spAmt = '—';
+      spReason = r.is_spouse
+        ? '배우자가 직장가입자 본인이므로 부부 공동 소득요건(별표 1의2 제1호 라목)을 적용하지 않습니다. 공단 해설은 이 경우 실무상 소득요건을 충족하는 것으로 봅니다.'
+        : '미혼(이혼·사별 포함)이라 배우자 소득요건이 없습니다.';
+    } else if (r.spouse_state === 'ok') {
+      spVerdict = 'yes'; spText = '충족'; spAmt = manwon(P.sp_income);
+      spReason = '배우자 합산소득 ' + manwon(P.sp_income) + ' ≤ 2,000만 원 · 배우자 사업소득 ' + (P.sp_biz > 0 ? manwon(P.sp_biz) + ' — 사업소득 요건 충족' : '0원');
+    } else {
+      spVerdict = 'fail'; spText = '탈락'; spAmt = manwon(P.sp_income);
+      var spf = [];
+      if (!r.sp_income_ok) spf.push('배우자 합산소득 ' + manwon(P.sp_income) + ' > 2,000만 원');
+      if (!r.sp_biz_ok) spf.push('배우자 사업소득 ' + manwon(P.sp_biz) + (P.sp_rental ? ' — 주택임대소득 있음' : (P.sp_biz_reg && !P.sp_exception ? ' — 사업자등록 있음 + 사업소득 있음' : ' > 500만 원')));
+      spReason = spf.join(' · ') + ' — 본인이 모든 요건을 충족해도 배우자 때문에 함께 탈락합니다.';
+    }
+    items.push(mkItem('spouse', '③ 배우자 소득요건 (기혼자 부부 공동)', [['b-conf', '확정']],
+      spVerdict, spText, spAmt, spReason,
+      '시행규칙 별표 1의2 제1호 라목 — 기혼자는 부부 모두 가목부터 다목까지의 요건을 충족해야 합니다. 부부 소득을 합쳐서 보는 것이 아니라 각자 판정합니다.'));
+
+    /* ④ 재산 요건 */
+    var propReason, propSub = '별표 1의2 제2호 — 재산세 과세표준(공시가격 × 공정시장가액비율) 합계 기준. 시세·공시가격이 아닙니다. 재산에는 토지·건축물·주택·선박·항공기가 포함됩니다.';
+    if (r.prop_code === 'base_ok') propReason = '재산세 과표 ' + manwon(P.prop_tax) + ' ≤ 5.4억 원 — 충족.';
+    else if (r.prop_code === 'high_ok') propReason = '재산세 과표 ' + manwon(P.prop_tax) + ' (5.4억 초과~9억 이하 구간) + 합산소득 ' + manwon(r.income_sum) + ' ≤ 1,000만 원 — 충족.';
+    else if (r.prop_code === 'high_income_over') propReason = '재산세 과표 ' + manwon(P.prop_tax) + ' (5.4억 초과~9억 이하 구간)인데 합산소득 ' + manwon(r.income_sum) + ' > 1,000만 원 — 탈락. 이 구간은 재산이 아니라 소득 1,000만 원 기준에서 갈립니다.';
+    else if (r.prop_code === 'over_high') propReason = '재산세 과표 ' + manwon(P.prop_tax) + ' > 9억 원 — 소득과 무관하게 무조건 탈락.';
+    else if (r.prop_code === 'sib_ok') propReason = '형제·자매 — 재산세 과표 ' + manwon(P.prop_tax) + ' ≤ 1.8억 원 — 충족.';
+    else propReason = '형제·자매 — 재산세 과표 ' + manwon(P.prop_tax) + ' > 1.8억 원 — 탈락(일반 5.4억 원 기준이 아닙니다).';
+    items.push(mkItem('prop', '④ 재산 요건 — 재산세 과세표준', [['b-conf', '확정']],
+      r.prop_ok ? 'yes' : 'fail', r.prop_ok ? '충족' : '탈락', manwon(P.prop_tax), propReason, propSub));
+
+    /* ⑤ 부양요건 */
+    if (r.is_sibling) {
+      var sReason;
+      if (r.sib_ok) sReason = '미혼(이혼·사별 포함) + 만 ' + P.age + '세' + (P.age < 30 || P.age >= 65 ? '' : ' · 장애인·국가유공자 특례') + ' — 충족.';
+      else if (!r.sib_single) sReason = '형제·자매가 기혼 — 부양요건 미충족(형제·자매는 미혼이어야 함).';
+      else sReason = '만 ' + P.age + '세 — 형제·자매는 만 30세 미만·65세 이상·장애인·국가유공자 등이어야 합니다.';
+      items.push(mkItem('support', '⑤ 부양요건 (형제·자매 — 미혼·연령·장애)', [['b-conf', '확정'], ['b-unk', '공단 확인']],
+        r.sib_ok ? 'yes' : 'fail', r.sib_ok ? '충족' : '탈락', '만 ' + P.age + '세', sReason,
+        '시행규칙 별표 1 제10호 — 미혼(이혼·사별 포함)으로 부모·동거 형제자매의 소득 유무를 공단이 함께 확인합니다. 재산세 과표 3억 원 초과 시 불인정(장애인·국가유공자 예외).'));
+    } else {
+      items.push(mkItem('support', '⑤ 부양요건 (관계·동거·생계유지)', [['b-conf', '확정'], ['b-unk', '공단 확인']],
+        'info', '공단 확인', REL_NAME[P.rel],
+        '입력한 관계(' + REL_NAME[P.rel] + ')는 피부양자 대상 관계에 해당합니다. 동거·생계유지·다른 부양자 유무는 공단이 최종 확인합니다(별표 1).',
+        '부양요건은 별표 1에 따라 동거 여부·관계별로 다르며, 재산세 과표 9억 원(형제·자매 3억 원) 초과 시 불인정됩니다(장애인·국가유공자 예외).'));
+    }
+    return items;
+  }
+
+  function mkItem(id, name, badges, verdict, verdictText, amount, reason, sub) {
+    return { id: id, name: name, badges: badges, verdict: verdict, verdictText: verdictText, amount: amount, reason: reason, sub: sub || '' };
+  }
+
+  function render(scroll) {
+    var P = readState();
+    var r = HDEngine.compute(P);
+    var L = r.local;
+
+    /* 배지 */
+    $('rbRel').textContent = REL_NAME[P.rel];
+    $('rbMar').textContent = P.rel === 'spouse' ? '기혼(배우자)' : (r.marital === 'married' ? '기혼' : '미혼·이혼·사별');
+    $('rbIncome').textContent = '합산소득 ' + manwon(r.income_sum);
+    $('propRead').textContent = koreanWon(P.prop_tax);
+
+    /* 판정 */
+    var fails = failReasons(P, r);
+    $('verdictBig').textContent = r.eligible ? '유지 가능' : '탈락';
+    if (r.eligible) {
+      $('verdictSub').innerHTML = (r.is_sibling ? '형제·자매 부양요건까지 충족했습니다. ' : '') +
+        '소득·사업소득·재산 요건을 모두 충족합니다. 직장가입자에게 <b>피부양자 자격취득 신고</b>를 요청하세요 — 보험료는 <b>0원</b>(직장가입자 보험료에 포함)입니다.';
+    } else {
+      $('verdictSub').innerHTML = '지역가입자로 전환됩니다 — ' + fails.join(' · ') + '. 탈락 사유는 아래 요건별 판정에서 확인하세요.';
+    }
+
+    /* 요약 그리드 */
+    var incomeThresh = (P.rel !== 'sibling' && P.prop_tax > 540000000 && P.prop_tax <= 900000000) ? '1,000만' : '2,000만';
+    $('vIncome').textContent = manwon(r.income_sum) + ' / ' + incomeThresh + ' 원';
+    $('vBiz').textContent = r.biz_ok ? '충족' : '탈락';
+    $('vSpouse').textContent = r.spouse_state === 'na' ? '해당 없음' : (r.spouse_state === 'ok' ? '충족' : '탈락');
+    var propBaseTxt = r.is_sibling ? '1.8억' : (r.prop_code === 'high_ok' || r.prop_code === 'high_income_over' ? '5.4억 초과' : '5.4억');
+    $('vProp').textContent = manwon(P.prop_tax) + ' / ' + propBaseTxt;
+
+    /* 경고·참고 박스 */
+    var warns = [];
+    if (r.eligible) {
+      if (r.prop_code === 'base_ok' && r.income_sum > 10000000) {
+        warns.push('<b>주의.</b> 합산소득이 1,000만 원을 넘습니다. 재산세 과표가 5.4억 원을 넘는 순간 소득 한도가 1,000만 원으로 내려가 탈락합니다.');
+      }
+      if (r.biz_code === 'no_reg_ok' && P.biz > 0) {
+        warns.push('<b>사업소득 500만 원 예외</b>는 해마다 다시 봅니다 — 연 500만 원을 넘는 해에는 자격을 잃습니다.');
+      }
+      if (P.fin > 0 && P.fin <= 10000000) {
+        warns.push('<b>이자·배당</b>은 1,000만 원을 1원이라도 넘으면 전액 합산됩니다. 경계선이면 공단에 확인하세요.');
+      }
+      warns.push('<b>부양요건</b>(관계·동거·생계유지)은 공단이 최종 확인합니다. 아래 지역가입자 보험료는 탈락했을 때 새로 부과될 금액입니다.');
+    } else {
+      if (r.spouse_state === 'fail') {
+        warns.push('<b>배우자 소득요건</b>은 부부 소득을 합쳐 비교하는 것이 아니라 각자 기준입니다. 배우자 소득이 줄거나 사업소득 예외에 해당하면 결과가 달라집니다.');
+      }
+      warns.push('아래 지역가입자 보험료는 <b>본인 단독 세대·본인 소득·본인 재산</b> 기준 추정입니다. 실제로는 세대원 합산·경감·소득 반영 시기(1~10월 전전년도·11~12월 전년도)·재산 변동에 따라 달라집니다.');
+    }
+    $('resultWarn').innerHTML = warns.join(' ');
+
+    /* 보험료 카드 */
+    $('cmpOk').className = 'cmpbox ' + (r.eligible ? 'ok' : 'na');
+    $('cmpOkVal').textContent = r.eligible ? '보험료 0원 (직장가입자 부담)' : '자격 미달 — 유지 불가';
+    $('cmpBadVal').textContent = '월 ' + fmt(L.monthly) + '원 · 연 ' + fmt(L.annual) + '원';
+    $('premLabel').textContent = r.eligible
+      ? '탈락 시 월 예상 납부액 — 현재 조건은 유지 가능(실제 부담 0원)'
+      : '탈락 시 월 예상 납부액 (건강보험료 + 장기요양보험료)';
+    $('premMonthly').textContent = fmt(L.monthly);
+    $('premAnnual').innerHTML = '연간 추가 부담 <b>' + fmt(L.annual) + '원</b> (월 ' + fmt(L.monthly) + '원 × 12개월)';
+    $('pIncomeMonthly').textContent = fmt(L.income_monthly) + '원';
+    $('pIncomePrem').textContent = fmt(L.income_prem) + '원' + (L.income_monthly <= 280000 ? ' (최저보험료)' : '');
+    $('pPropTarget').textContent = fmt(L.prop_target) + '원';
+    $('pGrade').textContent = L.grade > 0 ? (L.grade + '등급 · ' + fmt(L.score) + '점') : '0등급 · 0점';
+    $('pPropPrem').textContent = fmt(L.prop_prem) + '원';
+    $('pHea').textContent = fmt(L.hea) + '원';
+    $('pLtc').textContent = fmt(L.ltc) + '원';
+    $('pMonthly').textContent = fmt(L.monthly) + '원';
+    $('pAnnual').textContent = fmt(L.annual) + '원';
+    $('premNote').innerHTML = (r.eligible ? '현재 조건으로는 <b>피부양자 유지 가능</b> — 위 금액은 탈락해 지역가입자로 전환되면 새로 부과될 월 예상액입니다. ' : '') +
+      '2027년 기준: 건강보험료율 7.19%·부과점수당 211.5원은 확정(2026-09-08 건정심 동결), 장기요양 0.9994%(13.90%)는 국무회의 의결(2026-12-22)·공포 대기, 월 상·하한(20,160원·4,591,740원)은 2026년 고시값을 적용했습니다. 탈락자 본인 단독 세대·본인 소득·본인 재산 기준 추정으로, 실제 지역가입자 보험료는 세대원 소득·재산 합산, 경감, 소득 반영 시기(1~10월 전전년도·11~12월 전년도), 재산 변동에 따라 달라집니다.';
+
+    /* 요건별 items */
+    var items = buildItems(P, r);
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var badges = '';
+      for (var b = 0; b < it.badges.length; b++) badges += '<span class="badge ' + it.badges[b][0] + '">' + it.badges[b][1] + '</span>';
+      html += '<div class="item verdict-' + it.verdict + '" data-item="' + it.id + '" data-verdict="' + it.verdict + '">' +
+        '<div class="item-head"><h3>' + it.name + '</h3><span class="badges">' + badges + '</span></div>' +
+        '<p class="item-verdict"><span class="vd ' + it.verdict + '">' + it.verdictText + '</span><span class="amt">' + it.amount + '</span></p>' +
+        '<p>' + it.reason + '</p>' +
+        (it.sub ? '<p class="item-sub">' + it.sub + '</p>' : '') +
+        '</div>';
+    }
+    $('itemsList').innerHTML = html;
+
+    /* 스크린리더 알림 */
+    var sr = r.eligible ? '피부양자 자격 유지 가능' : '피부양자 자격 탈락, 지역가입자 전환 시 월 ' + fmt(L.monthly) + '원';
+    $('liveStatus').textContent = sr;
+
+    if (scroll) {
+      var el = $('result');
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function setPersona(name) {
+    var s = PERSONAS[name] || DEFAULTS;
+    setPressed('data-rel', s.rel); setPressed('data-mar', s.mar); setPressed('data-sibmar', s.sibmar || 'single');
+    setPressed('data-bizreg', s.bizreg); setPressed('data-spbizreg', s.spbizreg);
+    $('age').value = s.age;
+    $('biz').value = fmt(toNum(s.biz)); $('fin').value = fmt(toNum(s.fin)); $('pension').value = fmt(toNum(s.pension));
+    $('wage').value = fmt(toNum(s.wage)); $('etc').value = fmt(toNum(s.etc));
+    $('propTax').value = fmt(toNum(s.propTax));
+    $('deposit').value = fmt(toNum(s.deposit)); $('monthlyRent').value = fmt(toNum(s.monthlyRent)); $('mortgage').value = fmt(toNum(s.mortgage));
+    $('spIncome').value = fmt(toNum(s.spIncome)); $('spBiz').value = fmt(toNum(s.spBiz));
+    $('rental').checked = !!s.rental; $('disabled').checked = !!s.disabled; $('veteran').checked = !!s.veteran;
+    $('spRental').checked = !!s.spRental; $('spException').checked = !!s.spException;
+    syncVisibility();
+    render(false);
+  }
+
+  /* 이벤트 */
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest) {
+      var per = t.closest('.pchip');
+      if (per) { setPersona(per.getAttribute('data-persona')); return; }
+      var chip = t.closest('.chip[data-prop]');
+      if (chip) { $('propTax').value = fmt(toNum(chip.getAttribute('data-prop'))); render(false); return; }
+      var segBtn = t.closest('.seg button');
+      if (segBtn) {
+        var seg = segBtn.closest('.seg');
+        var btns = seg.querySelectorAll('button');
+        for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i] === segBtn ? 'true' : 'false');
+        syncVisibility();
+        render(false);
+        return;
+      }
+    }
+  });
+
+  var NUMERIC_IDS = ['biz', 'fin', 'pension', 'wage', 'etc', 'propTax', 'deposit', 'monthlyRent', 'mortgage', 'spIncome', 'spBiz', 'age'];
+  for (var n = 0; n < NUMERIC_IDS.length; n++) {
+    (function (id) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        if (id !== 'age') {
+          var raw = toNum(el.value);
+          el.value = raw ? fmt(raw) : '';
+        }
+        render(false);
+      });
+    })(NUMERIC_IDS[n]);
+  }
+  var CHKS = ['rental', 'disabled', 'veteran', 'spRental', 'spException'];
+  for (var c = 0; c < CHKS.length; c++) {
+    (function (id) {
+      var el = $(id);
+      if (el) el.addEventListener('change', function () { render(false); });
+    })(CHKS[c]);
+  }
+
+  $('calcBtn').addEventListener('click', function () { render(true); });
+  $('resetBtn').addEventListener('click', function () { setPersona('safe'); });
+
+  /* 초기화 */
+  setPersona('safe');
+})();
+</script>
+</body>
+</html>
