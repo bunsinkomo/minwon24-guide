@@ -100,7 +100,8 @@ LASTMOD_BY_PATH = {
     # 2026-12-22: /parental-leave-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
     "/parental-leave-calculator/": "2026-12-24",
     # 2026-12-22: /income-tax-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
-    "/income-tax-calculator/": "2026-12-24",
+    # 2026-12-25: /savings-interest-calculator/ 상호 연관 카드(savings) 추가
+    "/income-tax-calculator/": "2026-12-25",
     # 2026-12-23: /home-loan-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
     "/home-loan-calculator/": "2026-12-24",
     # 2026-12-23: /property-tax-calculator/ 신설 + 허브·연관 카드·상호 링크 동기화
@@ -112,7 +113,8 @@ LASTMOD_BY_PATH = {
     # 2026-12-23: /welfare-basic-calculator/ 신설 + 허브·연관 카드·상호 링크 동기화
     "/welfare-basic-calculator/": "2026-12-24",
     # 2026-12-23: /pension-isa-calculator/ 신설 + 허브·연관 카드·상호 링크 동기화
-    "/pension-isa-calculator/": "2026-12-24",
+    # 2026-12-25: /savings-interest-calculator/ 상호 연관 카드(savings) 추가
+    "/pension-isa-calculator/": "2026-12-25",
     # 2026-12-24: /nz-wh-calculator/ 신설 + 허브·연관 카드·상호 링크 동기화
     "/nz-wh-calculator/": "2026-12-24",
     # 2026-12-25: /2027-changes/ 신설 + 허브·가이드·소개·방침 동기화
@@ -127,6 +129,8 @@ LASTMOD_BY_PATH = {
     "/car-tax-calculator/": "2026-12-25",
     # 2026-12-25: /acquisition-tax-calculator/ 신설 + 허브·가이드·소개·방침·2027-changes 디렉터리 동기화
     "/acquisition-tax-calculator/": "2026-12-25",
+    # 2026-12-25: /savings-interest-calculator/ 신설 + 허브·가이드·소개·방침·2027-changes 디렉터리 동기화
+    "/savings-interest-calculator/": "2026-12-25",
     # 2026-12-22 AdSense P1-1·P1-3·P2-1·P2-2·P2-3 패치: 접힘 기준표 open·워홀 급여 안내 접힘 해소·사건파일 세계관 보강
     "/ja/korea-wh/pay/": "2026-12-22",
     "/welfare/": "2026-12-25",
@@ -200,6 +204,7 @@ PAGES = (
        ("/card-deduction-calculator/", "0.8", "weekly"),
        ("/car-tax-calculator/", "0.8", "weekly"),
        ("/acquisition-tax-calculator/", "0.8", "weekly"),
+       ("/savings-interest-calculator/", "0.8", "weekly"),
        ("/guides/", "0.8", "weekly"),
        ("/guides/juhyu-guide.html", "0.8", "monthly"),
        ("/guides/minwon24-night-guide.html", "0.8", "monthly"),

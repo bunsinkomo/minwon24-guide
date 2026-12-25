@@ -77,6 +77,7 @@ CARDS = {
     "cardded": ("카드 소득공제", "2027 연말정산 신용카드·현금영수증 소득공제 계산기", "총급여 25% 문턱·신용 15%·체크·현금 30%·전통시장·대중교통 40%·한도 300만/250만·절세액", "/card-deduction-calculator/"),
     "cartax": ("자동차세·연납", "2027 자동차세 연납·차령경감 계산기", "배기량 cc당 세액·차령 경감 50%·전기차 정액 13만·1월 연납 4.58% 비교", "/car-tax-calculator/"),
     "acqtax": ("취득세·중개보수", "2027 취득세·생애최초·출산감면 & 중개보수 계산기", "6억 이하 1%·9억 초과 3%·중과 8%·12%·생애최초 200만·300만·출산 500만·오피스텔 4.6%·중개보수 0.4~0.7%", "/acquisition-tax-calculator/"),
+    "savings": ("예·적금 이자", "2027 예·적금 이자·만기 수령액 & 비과세·세금우대 비교 계산기", "일반과세 15.4%·세금우대 1.4%·5.9%·9.5%·비과세 0%·ISA 9.9%·단리·월복리·목표 역산", "/savings-interest-calculator/"),
     "roi": ("생활도구", "라이프 ROI 계산기", "실질 시급·자취 정산·시간과 돈 비교", "/life-roi/"),
     "refund": ("세금 환급", "월세·3.3% 환급 계산기", "월세 세액공제 17%와 5월 종소세 환급", "/refund-calculator/"),
     "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
@@ -533,8 +534,8 @@ def check_main_deals():
     """
     bad = []
     sm = sitemap_html_paths()
-    if len(sm) != 80:
-        bad.append(f"sitemap URL {len(sm)}개 (80 기대)")
+    if len(sm) != 81:
+        bad.append(f"sitemap URL {len(sm)}개 (81 기대)")
     if CLEAN:
         for u, f in sm:
             if not os.path.exists(os.path.join(ROOT, f)):
@@ -739,7 +740,7 @@ def apply_income_tax_calculator():
     html = re.sub(r"<!-- BK-BAR:START[^\n]*-->", lambda m: BAR_START, html, count=1)
     html = re.sub(r"<!-- BK-REL:START[^\n]*-->", lambda m: REL_START, html, count=1)
     html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["pensionisa", "inheritance", "propertytax", "vat", "yeartax", "refund", "netpay"], medium="income_tax_calc"))
+    html = place_rel(html, rel(["pensionisa", "savings", "inheritance", "propertytax", "vat", "yeartax", "refund", "netpay"], medium="income_tax_calc"))
     commit(path, html)
 
 
@@ -823,7 +824,7 @@ def apply_pension_isa_calculator():
     html = re.sub(r"<!-- BK-BAR:START[^\n]*-->", lambda m: BAR_START, html, count=1)
     html = re.sub(r"<!-- BK-REL:START[^\n]*-->", lambda m: REL_START, html, count=1)
     html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["incometax", "yeartax", "health", "propertytax"], medium="pension_isa_calc"))
+    html = place_rel(html, rel(["savings", "incometax", "yeartax", "health", "propertytax"], medium="pension_isa_calc"))
     commit(path, html)
 
 
@@ -922,6 +923,20 @@ def apply_acquisition_tax_calculator():
     html = re.sub(r"<!-- BK-REL:START[^\n]*-->", lambda m: REL_START, html, count=1)
     html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
     html = place_rel(html, rel(["propertytax", "homeloan", "jeonse", "housing", "changes2027", "cartax"], medium="acquisition_tax_calc"))
+    commit(path, html)
+
+
+def apply_savings_interest_calculator():
+    """2027 예·적금 이자·만기 수령액 & 비과세·세금우대 비교 계산기(/savings-interest-calculator/): 공통 슬림 네비 + 연관 카드.
+    2026-12-25 27호 신설 — 코랩 완제품(인계 커밋 a723364, 138,799 B). 인계본의 자체 BK-BAR·BK-REL 마커를
+    표준 마커로 바꾼 뒤 표준 카드 6장(연금저축·ISA 절세·종합소득세·2027 총정리·카드 소득공제·주택청약·자동차세)으로 다시 깐다.
+    """
+    path = "savings-interest-calculator/index.html"
+    html = ensure_css(read(path), path)
+    html = re.sub(r"<!-- BK-BAR:START[^\n]*-->", lambda m: BAR_START, html, count=1)
+    html = re.sub(r"<!-- BK-REL:START[^\n]*-->", lambda m: REL_START, html, count=1)
+    html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
+    html = place_rel(html, rel(["pensionisa", "incometax", "changes2027", "cardded", "housing", "cartax"], medium="savings_interest_calc"))
     commit(path, html)
 
 
@@ -1159,7 +1174,7 @@ def apply_games():
 
 CHECK_TARGETS = [
     "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
-    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "health-insurance-calculator/index.html", "jeonse-wolse-calculator/index.html", "vat-calculator/index.html", "parental-leave-calculator/index.html", "income-tax-calculator/index.html", "home-loan-calculator/index.html", "property-tax-calculator/index.html", "housing-subscription-calculator/index.html", "inheritance-tax-calculator/index.html", "welfare-basic-calculator/index.html", "pension-isa-calculator/index.html", "nz-wh-calculator/index.html", "2027-changes/index.html", "youth-benefit-calculator/index.html", "health-dependent-calculator/index.html", "card-deduction-calculator/index.html", "car-tax-calculator/index.html", "acquisition-tax-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
+    "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "health-insurance-calculator/index.html", "jeonse-wolse-calculator/index.html", "vat-calculator/index.html", "parental-leave-calculator/index.html", "income-tax-calculator/index.html", "home-loan-calculator/index.html", "property-tax-calculator/index.html", "housing-subscription-calculator/index.html", "inheritance-tax-calculator/index.html", "welfare-basic-calculator/index.html", "pension-isa-calculator/index.html", "nz-wh-calculator/index.html", "2027-changes/index.html", "youth-benefit-calculator/index.html", "health-dependent-calculator/index.html", "card-deduction-calculator/index.html", "car-tax-calculator/index.html", "acquisition-tax-calculator/index.html", "savings-interest-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
     "guides/minwon24-night-guide.html", "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
@@ -1348,6 +1363,7 @@ def main():
     apply_card_deduction_calculator()
     apply_car_tax_calculator()
     apply_acquisition_tax_calculator()
+    apply_savings_interest_calculator()
     apply_guides()
     apply_docs()
     apply_tools()

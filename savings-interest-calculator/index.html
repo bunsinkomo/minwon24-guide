@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 예·적금 이자·비과세 계산기 — 세후 이자·만기 수령액·세금우대 비교 | bykosh</title>
+<meta name="description" content="원금·연이율·기간만 넣으면 2027년 정기예금·정기적금의 세전 이자와 세후 이자, 만기 수령액을 계산합니다. 일반과세 15.4%·세금우대 1.4%·5.9%·9.5%(2027년 가입)·비과세종합저축 0%·ISA 9.9%를 나란히 비교하고, 단리·월복리·목표 금액 월 납입액 역산, 금융소득종합과세 2,000만 원 경고까지 반영합니다.">
+<meta name="keywords" content="예금 이자 계산기, 적금 이자 계산기, 2027 예금 이자, 세후 이자 계산, 이자소득세 15.4%, 이자소득세 계산, 세금우대 1.4%, 세금우대 5.9%, 세금우대 9.5%, 조합등예탁금, 비과세종합저축, 비과세 종합저축 5천만원, ISA 비과세 200만, ISA 400만, ISA 9.9%, 정기예금 단리 월복리, 정기적금 적수, 목표금액 역산, 월 납입액 계산, 금융소득종합과세 2000만원, 2027 세금우대 인상, 생산적금융 ISA">
+<meta name="author" content="bykosh">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://bykosh.com/savings-interest-calculator/">
+<meta name="theme-color" content="#4338CA">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bykosh">
+<meta property="og:title" content="2027 예·적금 이자·비과세 계산기 — 세후 이자·만기 수령액·세금우대 비교">
+<meta property="og:description" content="일반과세 15.4%·세금우대 1.4%·5.9%·9.5%·비과세 0%·ISA 9.9% 비교. 정기예금·정기적금 단리·월복리, 목표 금액 월 납입액 역산, 금융소득종합과세 2,000만 원 경고까지 한 화면에서 계산합니다.">
+<meta property="og:url" content="https://bykosh.com/savings-interest-calculator/">
+<meta property="og:image" content="https://bykosh.com/assets/og-bykosh.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 예·적금 이자·비과세 계산기 — bykosh.com">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 예·적금 이자·비과세 계산기 — 세후 이자·만기 수령액 비교">
+<meta name="twitter:description" content="일반과세 15.4%·세금우대 1.4%·5.9%·9.5%·비과세 0%·ISA 9.9% — 소득세법·조세특례제한법 원문 그대로 계산합니다.">
+<meta name="twitter:image" content="https://bykosh.com/assets/og-bykosh.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%234338CA'/%3E%3Ctext x='50' y='72' font-size='54' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='white'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --brand:#4338CA; --brand-d:#3730A3; --brand-deep:#312E81; --brand-soft:#EEF0FF;
+  --bg:#F2F4F6; --card:#FFFFFF;
+  --ink:#191F28; --ink2:#333D4B; --gray:#5C6673; --gray2:#59636F; --line:#E5E8EB;
+  --green:#007A4B; --green-soft:#E5F8F0;
+  --red:#C62F3C; --amber:#B45309; --amber-soft:#FFF6E5;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(23,23,23,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  font-size:16px; line-height:1.6; letter-spacing:-.01em;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+a.skip{position:absolute;left:-9999px;top:0;background:#fff;color:var(--brand-d);padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
+a.skip:focus{left:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 60px}
+.crumb{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--gray);padding:6px 2px 0;flex-wrap:wrap}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;color:var(--gray);text-decoration:none;font-weight:700}
+.crumb a:hover{color:var(--brand-d)}
+
+/* hero */
+.hero{padding:18px 2px 6px}
+.hero .eyebrow{font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:.01em;margin:0 0 8px}
+.hero h1{margin:0 0 12px;font-size:clamp(25px,7.4vw,32px);line-height:1.3;letter-spacing:-.045em;font-weight:800}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.68}
+.hero p b{color:var(--ink);font-weight:800}
+.hero .hero-note{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--amber-soft);
+  font-size:12.4px;line-height:1.6;color:#6B3F06;letter-spacing:-.01em}
+.hero .hero-note b{color:#5A3304}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chips span{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border-radius:999px;padding:7px 11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+
+/* calculator */
+.calcwrap{margin-top:18px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 18px;margin-bottom:12px}
+.card-t{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:15.5px;font-weight:800;letter-spacing:-.03em;flex-wrap:wrap}
+.card-t .dot{width:5px;height:15px;border-radius:3px;background:var(--brand);flex:none}
+.card-t .opt-b{font-size:11px;font-weight:800;color:var(--gray2);background:#F2F4F6;border-radius:999px;padding:2px 8px;letter-spacing:0}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.label{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink2);margin-bottom:6px;flex-wrap:wrap}
+.label .opt{font-weight:700;color:var(--gray2);font-size:11.5px;background:#F2F4F6;border-radius:6px;padding:1px 6px}
+.hint{font-size:12.5px;color:var(--gray);margin-top:6px;line-height:1.55}
+.inputbox{display:flex;align-items:center;min-width:0;background:#F2F4F6;border:1.5px solid transparent;border-radius:14px;padding:0 12px;transition:border-color .15s,background .15s}
+.inputbox:focus-within{border-color:var(--brand);background:#fff}
+.inputbox input{flex:1;min-width:0;width:100%;border:0;background:transparent;outline:0;font:inherit;font-size:17px;font-weight:700;color:var(--ink);padding:13px 0;text-align:right;letter-spacing:-.02em}
+.inputbox input::placeholder{color:#9AA4B2;font-weight:600;font-size:14px}
+.inputbox input::-webkit-outer-spin-button,.inputbox input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inputbox .unit{font-size:13.5px;font-weight:700;color:var(--gray);margin-left:6px;flex:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row>div{min-width:0}
+.selectbox{width:100%;min-height:50px;border:1.5px solid transparent;border-radius:14px;background:#F2F4F6;color:var(--ink);font:inherit;font-size:14.5px;font-weight:700;padding:10px 30px 10px 12px;letter-spacing:-.02em;cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235C6673' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px}
+.selectbox:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-color:var(--brand);background-color:#fff}
+.seg{display:flex;background:#F2F4F6;border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:12.5px;font-weight:700;min-height:44px;padding:8px 4px;border-radius:9px;cursor:pointer;transition:.15s;white-space:nowrap;letter-spacing:-.02em}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--brand-d);box-shadow:0 1px 3px rgba(0,0,0,.09)}
+.seg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.seg--wrap{flex-wrap:wrap}
+.seg--wrap button{flex:1 1 auto;min-width:88px;min-height:46px;padding:8px 8px}
+.chips-fill{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.chip{border:0;background:var(--brand-soft);color:var(--brand-d);font:inherit;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;transition:.15s}
+.chip:hover{background:#E0E3FF}
+.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.btnrow{display:flex;gap:8px;align-items:stretch;margin-top:4px}
+.btn-calc{width:100%;margin-top:0;border:0;border-radius:16px;background:var(--brand);color:#fff;font:inherit;font-size:16.5px;font-weight:800;letter-spacing:-.02em;padding:16px;cursor:pointer;transition:.15s;box-shadow:0 6px 16px rgba(67,56,202,.26);min-height:52px}
+.btnrow .btn-calc{flex:1;min-width:0;width:auto}
+.btn-calc:hover{background:var(--brand-d)}
+.btn-calc:active{transform:translateY(1px)}
+.btn-reset{flex:none;border:1.5px solid #D5DAE3;border-radius:16px;background:#fff;color:var(--ink2);font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;padding:0 16px;min-height:52px;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn-reset:hover{border-color:var(--brand);color:var(--brand-d)}
+.btn-reset:active{transform:translateY(1px)}
+.btn-calc:focus-visible,.btn-reset:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
+.personas{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+.personas .persona-t{flex:0 0 100%;margin:0 0 2px;font-size:12px;font-weight:800;color:var(--gray);letter-spacing:.01em}
+.pchip{min-height:44px;border:1.5px solid var(--line);background:#fff;color:var(--ink2);font:inherit;font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;cursor:pointer;letter-spacing:-.02em;transition:.15s}
+.pchip:hover{border-color:#C6CCD4}
+.pchip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.chk{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-size:13px;font-weight:700;color:var(--ink2);cursor:pointer;line-height:1.5}
+.chk input{flex:none;width:20px;height:20px;accent-color:var(--brand);margin:0}
+.chkwrap{display:flex;flex-direction:column;gap:2px}
+
+/* receipt */
+.receipt{background:linear-gradient(160deg,#4F46E5 0%,#4338CA 58%,#3730A3 100%);color:#fff;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(49,46,129,.24);scroll-margin-top:70px}
+.receipt .rbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.receipt .rb{font-size:10.5px;font-weight:800;letter-spacing:.02em;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.14);color:#fff}
+.receipt .rt{font-size:13px;font-weight:700;color:#D9D6FF;letter-spacing:-.01em;margin:0}
+.receipt .big{font-size:clamp(30px,9vw,42px);font-weight:800;letter-spacing:-.05em;line-height:1.12;margin:4px 0 4px;display:flex;align-items:baseline;gap:3px;flex-wrap:wrap}
+.receipt .big .won-unit{font-size:19px;font-weight:700;color:#E4E1FF}
+.receipt .big.dim{opacity:.5}
+.receipt .rsub{font-size:12.5px;color:#DCD9FF;font-weight:600;line-height:1.55;margin:0}
+.receipt .rsub b{color:#fff;font-weight:800}
+.receipt .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.22)}
+.receipt .rgrid div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.receipt .rgrid .k{font-size:11px;color:#D3CFFF;font-weight:700}
+.receipt .rgrid .v{font-size:14.5px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.receipt .rgrid .v.good{color:#C7F0D8}
+.warnbox{margin:12px 0 0;background:var(--amber-soft);border:1px solid #F3D9A6;border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.65;color:#7A4B06}
+.warnbox b{color:#6B3F00;font-weight:800}
+.warnbox:empty{display:none}
+
+/* items */
+.items{display:grid;gap:10px}
+.item{border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;background:#FCFCFD}
+.item.verdict-yes{border-color:#B7DFC9;background:#F7FCFA}
+.item.verdict-cond{border-color:#F0D49B;background:#FFFCF5}
+.item.verdict-no{background:#F8F9FB}
+.item-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.item-head h3{font-size:15px;font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.4}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:-.01em;white-space:nowrap;line-height:1.35}
+.b-conf{background:#E5F8F0;color:#005E3A}
+.b-plan{background:#E8F1FD;color:#1D4E9E}
+.b-unk{background:#ECEFF3;color:#3F4854}
+.item-verdict{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.vd{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.vd.yes{background:#E5F8F0;color:#005E3A}
+.vd.cond{background:#FFF6E5;color:#7A3E00}
+.vd.no{background:#ECEFF3;color:#3F4854}
+.amt{font-size:16.5px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.amt small{font-size:12px;font-weight:700;color:var(--gray);margin-left:5px}
+.item p{margin:0 0 6px;font-size:12.8px;line-height:1.65;color:var(--ink2)}
+.item .item-sub{font-size:12px;color:var(--gray)}
+.item .item-next{font-size:12.2px;color:var(--gray);margin-bottom:0}
+.item .item-next a{color:var(--brand-d);font-weight:700}
+
+/* sections */
+.sec{margin:30px 0 0}
+.sec-h{display:flex;align-items:center;gap:8px;font-size:clamp(19px,5.4vw,21px);font-weight:800;letter-spacing:-.04em;margin:0 0 6px;line-height:1.4}
+.sec-h .dot{width:5px;height:17px;border-radius:3px;background:var(--brand);flex:none}
+.sec-sub{font-size:13.5px;color:var(--gray);margin:0 0 14px;line-height:1.65}
+.sec .acc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.sec .acc>summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:14px 18px;cursor:pointer;list-style:none}
+.sec .acc>summary::-webkit-details-marker{display:none}
+.sec .acc>summary:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.sec .acc>summary h2{margin:0;font-size:clamp(15.5px,4.2vw,17px);font-weight:800;letter-spacing:-.03em;line-height:1.4}
+.sec .acc>summary .chev{margin-left:auto;flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--brand-soft);color:var(--brand-d);font-size:14px;font-weight:800;line-height:1}
+.sec .acc>summary .chev::before{content:"+"}
+.sec .acc[open]>summary .chev::before{content:"\2212"}
+.sec .acc[open]>summary{border-bottom:1px solid var(--line)}
+.sec .acc .acc-body{padding:14px 18px 18px}
+.sec .acc .acc-body>:last-child{margin-bottom:0}
+.sub{font-size:13.5px;color:var(--ink2);line-height:1.68;margin:0 0 12px}
+.sub b{color:var(--ink);font-weight:800}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.list li{position:relative;padding:12px 14px 12px 40px;background:#F7F8FA;border-radius:14px;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.list li::before{content:attr(data-n);position:absolute;left:12px;top:12px;width:20px;height:20px;border-radius:7px;background:var(--brand-soft);color:var(--brand-d);font-size:11.5px;font-weight:800;display:grid;place-items:center}
+.list li b{color:var(--ink);font-weight:800}
+.tblwrap{margin:0 0 12px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+.acc .tblwrap{box-shadow:none;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+caption{caption-side:top;padding:12px 14px 2px;text-align:left;font-size:12px;color:var(--gray);font-weight:700}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#F7F8FA;font-size:11.5px;font-weight:800;color:var(--gray2);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr.hi td{background:#F5F4FF;font-weight:800}
+.note{font-size:12.5px;color:var(--gray);background:#F7F8FA;border-radius:12px;padding:12px 14px;margin:0 0 10px;line-height:1.65}
+.note b{color:var(--ink2)}
+.note a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.src{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px;font-size:12.5px}
+.src li{padding-left:14px;position:relative;line-height:1.6;color:var(--ink2)}
+.src li::before{content:"·";position:absolute;left:2px;color:var(--brand)}
+.src a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.applygrid{display:grid;gap:8px}
+.applyrow{background:#F7F8FA;border-radius:14px;padding:12px 14px}
+.applyrow b{display:block;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:2px}
+.applyrow span{display:block;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.applyrow a{color:var(--brand-d);font-weight:700;text-decoration:none}
+.applyrow em{font-style:normal;font-weight:800;color:var(--brand-d)}
+
+/* faq */
+.faq{display:grid;gap:8px}
+.faq details{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:0 14px}
+.faq summary{min-height:48px;display:flex;align-items:center;font-size:13.5px;font-weight:800;cursor:pointer;letter-spacing:-.02em;color:var(--ink);padding:8px 0;list-style:none;gap:8px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-weight:700;color:var(--brand);font-size:18px;padding-left:8px}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.faq details p{margin:0 0 12px;font-size:13px;line-height:1.72;color:var(--ink2)}
+
+/* footer */
+footer{margin-top:34px;padding:20px 2px 0;border-top:1px solid var(--line);font-size:12px;color:var(--gray);line-height:1.75}
+footer .fl{display:flex;flex-wrap:wrap;gap:4px 12px;margin-bottom:10px}
+footer .fl a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink2);text-decoration:none;font-weight:700;font-size:12.5px}
+footer .fl a:hover{color:var(--brand-d)}
+footer p{margin:0 0 8px}
+footer a{color:var(--brand-d)}
+
+/* 4열 이상 표는 좁은 화면에서 카드형으로 편다 */
+@media (max-width:600px){
+  .tbl-cards table,.tbl-cards tbody,.tbl-cards tr,.tbl-cards td{display:block;width:100%}
+  .tbl-cards thead{display:none}
+  .tbl-cards caption{display:block;width:100%;padding:12px 14px 4px}
+  .tbl-cards tbody tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}
+  .tbl-cards tbody tr:last-child{margin-bottom:0}
+  .tbl-cards td,.tbl-cards td.num{border:0;padding:4px 0;text-align:left;white-space:normal;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}
+  .tbl-cards td:first-child{display:block;font-weight:800;color:var(--ink);border-bottom:1px solid var(--line);padding:0 0 7px;margin-bottom:5px;font-size:14px}
+  .tbl-cards td::before{content:attr(data-label);color:var(--gray);font-weight:700;font-size:11.5px;flex:none}
+  .tbl-cards td:first-child::before{content:none}
+  .hero{padding:10px 2px 4px}
+  .hero .eyebrow{margin-bottom:5px;font-size:11.5px}
+  .hero h1{font-size:clamp(21px,6vw,25px);line-height:1.28;margin:0 0 8px}
+  .hero p{font-size:12.8px;line-height:1.58}
+  .hero .chips{margin-top:9px;gap:5px}
+  .hero .chips span{font-size:11px;padding:5px 9px}
+  .calcwrap{margin-top:12px}
+  .sec{margin-top:20px}
+  .sec .acc>summary{min-height:50px;padding:12px 15px}
+  .sec .acc .acc-body{padding:12px 15px 15px}
+  .card{padding:18px 15px}
+  .receipt{padding:20px 16px 16px}
+  .tblwrap table{font-size:12.5px}
+  .tblwrap th,.tblwrap td{padding:9px 10px}
+  .tblwrap th.num,.tblwrap td.num{white-space:normal}
+}
+@media (max-width:400px){
+  .row{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+/* ── 27호 2027 예·적금 이자·비과세 계산기 전용 추가 스타일 ── */
+[hidden]{display:none!important}
+.receipt .big{font-size:clamp(26px,7.4vw,38px);flex-wrap:wrap}
+.receipt .big .won-unit{font-size:17px}
+
+.subh{display:flex;align-items:center;gap:7px;margin:22px 0 10px;font-size:14px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.subh::before{content:"";width:4px;height:13px;border-radius:2px;background:var(--brand);flex:none}
+.subh:first-of-type{margin-top:4px}
+
+/* 상태 배지 줄 */
+.rateline{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.rateline .badge{white-space:normal;line-height:1.45;border-radius:12px;padding:5px 10px;max-width:100%}
+
+/* 결과 표 */
+.tblwrap td.subrow{padding-left:24px;color:var(--ink2)}
+.tblwrap tr.sep td{border-top:2px solid #D9DEE8}
+.tblwrap td .mini{display:block;font-size:11.5px;color:var(--gray);font-weight:600;line-height:1.45}
+.tblwrap td .mini.ok{color:var(--green);font-weight:800}
+.tblwrap td .mini.off{color:var(--red);font-weight:800}
+.tblwrap td .best{display:inline-block;margin-left:5px;font-size:10.5px;font-weight:800;color:#fff;background:var(--brand);border-radius:999px;padding:1px 7px;vertical-align:1px;white-space:nowrap}
+.tblwrap tr.is-sel td{background:var(--brand-soft)}
+.tblwrap tr.is-sel td:first-child{font-weight:800;color:var(--brand-deep)}
+.tblwrap tr.is-best td.num{font-weight:800}
+
+/* 계산식 블록 */
+.formula{background:#F7F8FA;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px;font-size:12.8px;line-height:1.75;color:var(--ink2);overflow-wrap:anywhere}
+.formula b{color:var(--ink)}
+.formula code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;background:#EEF0F5;border-radius:6px;padding:1px 5px}
+.formula .eq{padding:2px 0;border-bottom:1px dashed #E1E5EC}
+.formula .eq:last-child{border-bottom:0}
+
+/* 상세 표 */
+#detailBody td:nth-child(2){color:var(--ink2);font-size:12.5px}
+#detailBody td:first-child{font-weight:700;color:var(--ink)}
+
+/* 과세 유형 세그먼트 — 글자 줄바꿈 허용 */
+#taxLabel + .seg button, #prefLabel + .seg button, #isaLabel + .seg button, #kindLabel + .seg button{
+  white-space:normal;word-break:keep-all;line-height:1.35;flex:1 1 auto;min-width:120px;padding:8px 6px;
+}
+#prefField .seg button{min-width:130px}
+
+/* 역산 버튼 줄 */
+#goalBtn{margin-top:0}
+
+/* 결과·비교 카드 위치 보정 */
+#result, #detailCard, #compareCard{scroll-margin-top:70px}
+
+@media (max-width:400px){
+  .seg button{white-space:normal;word-break:keep-all;line-height:1.35}
+  #taxLabel + .seg button, #prefLabel + .seg button, #isaLabel + .seg button, #kindLabel + .seg button{min-width:0}
+  #prefField .seg button{min-width:0}
+}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) — Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-7GNNSLXB5Q"></script>
+<script defer src="/ga.js"></script>
+<link rel="stylesheet" href="../assets/site-kit.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->
+<header class="bk-bar">
+  <div class="bk-bar-in">
+    <a class="bk-brand" href="/" aria-label="bykosh.com 홈"><span class="bk-brand-k" aria-hidden="true">K</span><span class="bk-brand-t">bykosh<span class="bk-brand-tld">.com</span></span></a>
+    <nav class="bk-menu" aria-label="주요 메뉴">
+      <a href="/#tools" aria-current="page">생활도구</a>
+      <a href="/minwon24/">민원24</a>
+      <a href="/guides/">가이드</a>
+      <a href="/#games">게임</a>
+      <a href="/about/">소개</a>
+    </nav>
+  </div>
+</header>
+<!-- BK-BAR:END -->
+
+<main class="wrap" id="main">
+  <nav class="crumb" aria-label="위치">
+    <a href="/">bykosh</a><span aria-hidden="true">›</span><a href="/#tools">생활도구</a><span aria-hidden="true">›</span><span>예·적금 이자·비과세 계산기</span>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">2026-12-25 기준 · 2027 예·적금 이자 · 소득세법 제129조 · 조세특례제한법 제88조의2·제89조의3 · 무료 계산</p>
+    <h1>2027 예·적금 이자, 세금 떼고<br>얼마 받는지 한 번에</h1>
+    <p>원금·연이율·기간만 넣으면 <b>정기예금</b>과 <b>정기적금</b>의 세전 이자, 세금, <b>세후 이자</b>, <b>만기 수령액</b>을 계산합니다. <b>일반과세 15.4%</b>(소득세 14% + 지방소득세 1.4%) · <b>세금우대 1.4%·5.9%·9.5%</b>(조합등예탁금) · <b>비과세종합저축 0%</b> · <b>ISA</b>(200만·400만 원 비과세, 초과 9.9%)를 같은 조건으로 나란히 비교하고, <b>단리·월복리</b>, <b>목표 금액 월 납입액 역산</b>, <b>금융소득종합과세 2,000만 원 경고</b>까지 반영합니다.</p>
+    <p class="hero-note"><b>기준 안내.</b> 2026-12-25 확인 기준입니다. 소득세법(법률 제21221호, 2026-07-01 시행), 조세특례제한법(법률 제22152호, 2026-12-22 공포·2027-01-01 시행), 농어촌특별세법(법률 제21611호, 2026-05-12 시행), 지방세법(법률 제21308호, 2026-07-01 시행)을 적용했습니다. <b>2027-01-01 이후 가입하는 세금우대 예탁금은 소득세 9% + 농어촌특별세 0.5% = 9.5%</b>로 오르며, 이를 반영했습니다. 실제 이율·우대금리와 만기 수령액은 가입 금융회사 상품설명서가 기준입니다.</p>
+    <div class="chips">
+      <span>일반과세 15.4%</span>
+      <span>세금우대 1.4% · 5.9% · 9.5%</span>
+      <span>비과세 종합저축 0%</span>
+      <span>ISA 200만·400만 원 비과세</span>
+      <span>단리·월복리</span>
+      <span>금융소득종합과세 2,000만 원</span>
+    </div>
+  </section>
+
+  <section class="calcwrap" id="calculator" aria-label="2027 예·적금 이자·비과세 계산기">
+    <div class="personas" role="group" aria-label="예시 조건으로 채워 보기">
+      <p class="persona-t">예시 조건으로 채워 보기</p>
+      <button type="button" class="pchip" data-persona="dep10">1,000만 · 3.5% · 1년 일반</button>
+      <button type="button" class="pchip" data-persona="pref30">3,000만 · 3.0% · 세금우대 1.4%</button>
+      <button type="button" class="pchip" data-persona="exempt50">5,000만 · 3.2% · 2년 비과세</button>
+      <button type="button" class="pchip" data-persona="inst50">월 50만 · 3.5% · 1년 적금</button>
+      <button type="button" class="pchip" data-persona="isa20">2,000만 · 4.0% · 3년 ISA</button>
+      <button type="button" class="pchip" data-persona="goal12">목표 1,000만 역산</button>
+    </div>
+
+    <div class="card" id="inputCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>내 예·적금 조건 입력 <span class="opt-b">2026-12-25 현행 · 2027 시행 반영</span></h2>
+
+      <div class="field">
+        <span class="label" id="kindLabel">상품 유형 <span class="opt">거치식 · 정액적립식</span></span>
+        <div class="seg" role="group" aria-labelledby="kindLabel">
+          <button type="button" data-kind="deposit" aria-pressed="true">정기예금 (거치식)</button>
+          <button type="button" data-kind="installment" aria-pressed="false">정기적금 (월납입)</button>
+        </div>
+        <p class="hint" id="kindHint">정기예금은 <b>원금 × 연이율 × 기간/12</b>(단리)로, 정기적금은 매월 납입액이 <b>1/12~n/12</b>씩 이자를 쌓는 적수 방식(<b>월납입 × 연이율 × n(n+1)/24</b>)으로 계산합니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="amount"><span id="amountLabel">예치 원금</span> <span class="opt" id="amountOpt">만원 단위</span></label>
+        <div class="inputbox"><input id="amount" type="text" inputmode="numeric" value="1,000" maxlength="12" autocomplete="off"><span class="unit">만원</span></div>
+        <div class="chips-fill" id="amountChipsDep">
+          <button type="button" class="chip" data-amount="100">100만</button>
+          <button type="button" class="chip" data-amount="500">500만</button>
+          <button type="button" class="chip" data-amount="1000">1,000만</button>
+          <button type="button" class="chip" data-amount="3000">3,000만</button>
+          <button type="button" class="chip" data-amount="5000">5,000만</button>
+        </div>
+        <div class="chips-fill" id="amountChipsInst" hidden>
+          <button type="button" class="chip" data-amount="30">30만</button>
+          <button type="button" class="chip" data-amount="50">50만</button>
+          <button type="button" class="chip" data-amount="70">70만</button>
+          <button type="button" class="chip" data-amount="100">100만</button>
+          <button type="button" class="chip" data-amount="200">200만</button>
+        </div>
+        <p class="hint" id="amountHint">1,000만 원 → <b>1,000</b>만 원. 세금우대 <b>3,000만 원</b>, 비과세종합저축 <b>5,000만 원</b>, ISA <b>1억 원</b>이 한도 경계입니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="rate">연 이자율 <span class="opt">세전 · 연 %</span></label>
+        <div class="inputbox"><input id="rate" type="text" inputmode="decimal" value="3.5" maxlength="5" autocomplete="off"><span class="unit">%</span></div>
+        <div class="chips-fill">
+          <button type="button" class="chip" data-rate="2.5">2.5%</button>
+          <button type="button" class="chip" data-rate="3.0">3.0%</button>
+          <button type="button" class="chip" data-rate="3.5">3.5%</button>
+          <button type="button" class="chip" data-rate="4.0">4.0%</button>
+          <button type="button" class="chip" data-rate="4.5">4.5%</button>
+        </div>
+        <p class="hint">소수점 둘째 자리까지 입력합니다(예: 3.55%). 특판·우대금리는 금융회사 상품설명서를 확인하세요.</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="months">계약 기간 <span class="opt">1~120개월</span></label>
+        <div class="inputbox"><input id="months" type="text" inputmode="numeric" value="12" maxlength="3" autocomplete="off"><span class="unit">개월</span></div>
+        <div class="chips-fill">
+          <button type="button" class="chip" data-months="6">6개월</button>
+          <button type="button" class="chip" data-months="12">12개월</button>
+          <button type="button" class="chip" data-months="24">24개월</button>
+          <button type="button" class="chip" data-months="36">36개월</button>
+          <button type="button" class="chip" data-months="60">60개월</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label" id="compLabel">이자 방식 <span class="opt">단리 · 월복리</span></span>
+        <div class="seg" role="group" aria-labelledby="compLabel">
+          <button type="button" data-comp="simple" aria-pressed="true">단리</button>
+          <button type="button" data-comp="monthly" aria-pressed="false">월복리</button>
+        </div>
+        <p class="hint">월복리는 매월 이자에 다시 이자가 붙는 방식(<b>(1 + 연이율/12)<sup>개월</sup></b>)입니다. 정기적금은 매월 초 납입·월별 복리를 가정합니다.</p>
+      </div>
+
+      <div class="field">
+        <span class="label" id="taxLabel">이자소득 과세 유형 <span class="opt">4종 비교</span></span>
+        <div class="seg seg--wrap" role="group" aria-labelledby="taxLabel">
+          <button type="button" data-tax="general" aria-pressed="true">일반과세 15.4%</button>
+          <button type="button" data-tax="pref" aria-pressed="false">세금우대 (조합등예탁금)</button>
+          <button type="button" data-tax="exempt" aria-pressed="false">비과세 종합저축 0%</button>
+          <button type="button" data-tax="isa" aria-pressed="false">ISA</button>
+        </div>
+        <p class="hint" id="taxHint">일반과세는 <b>소득세 14% + 개인지방소득세 1.4% = 15.4%</b>입니다(소득세법 제129조, 지방세법 제103조의13). 세액은 각각 10원 미만을 절사합니다.</p>
+      </div>
+
+      <div class="field" id="prefField" hidden>
+        <span class="label" id="prefLabel">세금우대 세율 <span class="opt">조세특례제한법 제89조의3</span></span>
+        <div class="seg seg--wrap" role="group" aria-labelledby="prefLabel">
+          <button type="button" data-pref="low" aria-pressed="false">소득요건 충족 1.4%</button>
+          <button type="button" data-pref="y2026" aria-pressed="false">2026년 가입 5.9%</button>
+          <button type="button" data-pref="y2027" aria-pressed="true">2027년 가입 9.5%</button>
+        </div>
+        <p class="hint"><b>1.4%</b>는 소득요건을 충족하는 조합원·준조합원이 2026~2028년에 가입한 경우(소득세 비과세 + 농어촌특별세 1.4%)입니다. 소득기준을 넘으면 <b>2026년 가입 5.9%</b>(소득세 5% + 농특세 0.9%), <b>2027-01-01 이후 가입 9.5%</b>(소득세 9% + 농특세 0.5%)가 적용됩니다. 1인당 <b>3,000만 원</b> 한도입니다.</p>
+      </div>
+
+      <div class="field" id="isaField" hidden>
+        <span class="label" id="isaLabel">ISA 유형 <span class="opt">조세특례제한법 제91조의18</span></span>
+        <div class="seg seg--wrap" role="group" aria-labelledby="isaLabel">
+          <button type="button" data-isa="general" aria-pressed="true">일반형 200만 원</button>
+          <button type="button" data-isa="seomin" aria-pressed="false">서민형·농어민 400만 원</button>
+        </div>
+        <p class="hint">ISA는 계약기간(3년 이상) 만료·해지 때 계좌 전체 이자·배당에서 손실을 뺀 순이익 중 <b>200만 원(서민형·농어민형 400만 원)</b>까지 비과세, 초과분은 <b>소득세 9% + 지방소득세 0.9% = 9.9% 분리과세</b>입니다. 연 2,000만 원·총 1억 원 납입한도가 있습니다.</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="otherFin">다른 금융소득 <span class="opt">연간 · 선택 · 없으면 0</span></label>
+        <div class="inputbox"><input id="otherFin" type="text" inputmode="numeric" value="0" maxlength="10" autocomplete="off"><span class="unit">만원</span></div>
+        <p class="hint">이 계산기 밖의 연간 이자·배당소득입니다. 합계가 <b>2,000만 원을 넘으면 금융소득종합과세</b> 대상(소득세법 제14조 제3항 제6호)이라고 경고합니다.</p>
+      </div>
+
+      <div class="field" id="goalField" hidden>
+        <label class="label" for="goal">목표 금액 역산 <span class="opt">세후 만기 수령액 기준</span></label>
+        <div class="inputbox"><input id="goal" type="text" inputmode="numeric" value="1,000" maxlength="12" autocomplete="off"><span class="unit">만원</span></div>
+        <div class="btnrow" style="margin-top:10px">
+          <button class="btn-calc" type="button" id="goalBtn">월 납입액 역산</button>
+        </div>
+        <p class="hint" id="goalOut">목표 금액을 넣고 <b>월 납입액 역산</b>을 누르면, 지금 설정한 기간·이율·이자 방식·과세 유형으로 그 목표(세후 만기 수령액)에 닿는 <b>월 납입액</b>(10원 단위 올림)을 구해 위 금액 칸에 채웁니다.</p>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn-calc" type="button" id="calcBtn">이자 계산</button>
+        <button class="btn-reset" type="button" id="resetBtn">초기화</button>
+      </div>
+      <p class="calc-note">입력값은 이 화면 안에서만 계산하고 저장하지 않습니다.</p>
+    </div>
+
+    <div class="receipt" id="result" aria-live="polite">
+      <div class="rbadges">
+        <span class="rb" id="rbKind">정기예금 · 단리</span>
+        <span class="rb" id="rbTax">일반과세 15.4%</span>
+        <span class="rb" id="rbRate">연 3.50% · 12개월</span>
+      </div>
+      <p class="rt">만기 수령액 (세후 · 원리금)</p>
+      <p class="big" id="totalMat">0원</p>
+      <p class="rsub" id="matSub">—</p>
+      <div class="rgrid">
+        <div><span class="k">① 세전 이자</span><span class="v" id="vInterest">—</span></div>
+        <div><span class="k">② 소득세</span><span class="v" id="vIncome">—</span></div>
+        <div><span class="k">③ 개인지방소득세</span><span class="v" id="vLocal">—</span></div>
+        <div><span class="k">④ 농어촌특별세</span><span class="v" id="vFarm">—</span></div>
+        <div><span class="k">⑤ 세금 합계</span><span class="v" id="vTax">—</span></div>
+        <div><span class="k">⑥ 세후 이자</span><span class="v good" id="vAfter">—</span></div>
+      </div>
+      <div class="warnbox" id="resultWarn"></div>
+    </div>
+    <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
+
+    <div class="card" id="detailCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>계산 내역 — 이자·세금·만기 수령액</h2>
+      <div class="rateline" id="detailBadges"></div>
+      <div class="tblwrap tbl-cards" tabindex="0">
+        <table>
+          <caption>2026-12-25 현행 법령 기준 (원 · 세액 10원 미만 절사)</caption>
+          <thead><tr><th scope="col">구분</th><th scope="col">계산</th><th scope="col" class="num">금액</th></tr></thead>
+          <tbody id="detailBody"></tbody>
+        </table>
+      </div>
+      <div class="formula" id="detailFormula"></div>
+      <p class="note" id="detailNote"></p>
+    </div>
+
+    <div class="card" id="compareCard">
+      <h2 class="card-t"><span class="dot" aria-hidden="true"></span>과세 유형 7종 비교 <span class="opt-b">같은 원금·이율·기간</span></h2>
+      <div class="tblwrap tbl-cards" tabindex="0">
+        <table>
+          <caption>일반과세 15.4% · 세금우대 1.4%·5.9%·9.5% · 비과세 0% · ISA — 세후 이자와 만기 수령액</caption>
+          <thead><tr><th scope="col">과세 유형</th><th scope="col" class="num">세금</th><th scope="col" class="num">세후 이자</th><th scope="col" class="num">만기 수령액</th><th scope="col" class="num">일반과세 대비</th></tr></thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+      <p class="note" id="compareNote"></p>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="standard-h">
+    <h2 class="sec-h" id="standard-h"><span class="dot" aria-hidden="true"></span>2027 예·적금 이자·세금 한눈에 보기</h2>
+    <p class="sec-sub">소득세법 제129조·제14조, 지방세법 제103조의13, 조세특례제한법 제88조의2·제89조의3·제91조의18·제91조의29, 농어촌특별세법 제5조, 국고금 관리법 제47조 원문을 기준으로 정리했습니다(2026-12-25 확인).</p>
+
+    <details class="acc" open>
+      <summary><h2>① 예·적금 이자 계산 — 단리·월복리와 적금 적수</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="formula">
+          <div class="eq"><b>정기예금 단리</b> = <code>원금 × 연이율 × 개월 수 ÷ 12</code></div>
+          <div class="eq"><b>정기예금 월복리</b> = <code>원금 × (1 + 연이율 ÷ 12)<sup>개월</sup> − 원금</code></div>
+          <div class="eq"><b>정기적금 단리</b> = <code>월납입액 × 연이율 × n(n+1) ÷ 24</code> (1/12 + 2/12 + … + n/12 적수)</div>
+          <div class="eq"><b>정기적금 월복리</b> = <code>Σ 월납입액 × {(1 + 연이율 ÷ 12)<sup>k</sup> − 1}</code> (k = 1 … n, 매월 초 납입)</div>
+        </div>
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>같은 조건에서 단리 vs 월복리 세전 이자 (2026-12-25 계산)</caption>
+            <thead><tr><th scope="col">상품</th><th scope="col">조건</th><th scope="col" class="num">단리</th><th scope="col" class="num">월복리</th><th scope="col" class="num">차이</th></tr></thead>
+            <tbody>
+              <tr><td>정기예금</td><td data-label="조건">1,000만 원 · 연 3.5% · 12개월</td><td data-label="단리" class="num">350,000원</td><td data-label="월복리" class="num">355,669원</td><td data-label="차이" class="num">+5,669원</td></tr>
+              <tr><td>정기적금</td><td data-label="조건">월 50만 원 · 연 3.5% · 12개월</td><td data-label="단리" class="num">113,750원</td><td data-label="월복리" class="num">114,975원</td><td data-label="차이" class="num">+1,225원</td></tr>
+              <tr><td>정기예금</td><td data-label="조건">5,000만 원 · 연 3.2% · 24개월</td><td data-label="단리" class="num">3,200,000원</td><td data-label="월복리" class="num">3,300,079원</td><td data-label="차이" class="num">+100,079원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="list">
+          <li data-n="1"><b>적금의 적수</b> — 정기적금은 첫 회차 납입액이 n개월, 마지막 회차가 1개월 동안 이자를 쌓습니다. <b>n(n+1)/2</b>개의 ‘월’만큼 이자가 붙어 월납입액 × 연이율 × n(n+1)/24가 됩니다. 월 50만 원·연 3.5%·12개월이면 적수는 78개월, 세전 이자는 113,750원입니다.</li>
+          <li data-n="2"><b>실제 금융회사 계산</b> — 은행은 보통 <b>365일(일수) 기준</b>으로 계산하고 우대금리·특판을 따로 붙입니다. 이 계산기는 개월 단위·연 365일 균등 가정이라 실제 이자와 몇 원~몇십 원 차이가 날 수 있습니다.</li>
+          <li data-n="3"><b>원 미만 절사</b> — 세전 이자는 원 미만을 버리고, 세금은 세목별로 10원 미만을 절사합니다(국고금 관리법 제47조).</li>
+          <li data-n="4"><b>월복리 가정</b> — 정기예금은 보통 만기 일시지급(단리)이고, 월복리는 이자를 매월 원금에 더하는 상품(회전식·월복리 정기예금 등)을 가정한 비교값입니다.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>② 이자소득 과세 4종 — 일반 15.4% · 세금우대 1.4/5.9/9.5% · 비과세 0% · ISA</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>이자소득 과세 유형별 세율과 한도 (2026-12-25 기준)</caption>
+            <thead><tr><th scope="col">과세 유형</th><th scope="col">소득세</th><th scope="col">지방소득세</th><th scope="col">농어촌특별세</th><th scope="col" class="num">합계</th><th scope="col">한도</th></tr></thead>
+            <tbody>
+              <tr><td>일반과세</td><td data-label="소득세">14%</td><td data-label="지방소득세">소득세의 10% (1.4%)</td><td data-label="농어촌특별세">—</td><td data-label="합계" class="num">15.4%</td><td data-label="한도">—</td></tr>
+              <tr><td>세금우대 (소득요건 충족)</td><td data-label="소득세">비과세</td><td data-label="지방소득세">—</td><td data-label="농어촌특별세">1.4%</td><td data-label="합계" class="num">1.4%</td><td data-label="한도">1인당 3,000만 원</td></tr>
+              <tr><td>세금우대 (2026년 가입)</td><td data-label="소득세">5%</td><td data-label="지방소득세">—</td><td data-label="농어촌특별세">0.9%</td><td data-label="합계" class="num">5.9%</td><td data-label="한도">1인당 3,000만 원</td></tr>
+              <tr><td>세금우대 (2027-01-01 이후 가입)</td><td data-label="소득세">9%</td><td data-label="지방소득세">—</td><td data-label="농어촌특별세">0.5%</td><td data-label="합계" class="num">9.5%</td><td data-label="한도">1인당 3,000만 원</td></tr>
+              <tr><td>비과세 종합저축</td><td data-label="소득세">0</td><td data-label="지방소득세">0</td><td data-label="농어촌특별세">0</td><td data-label="합계" class="num">0%</td><td data-label="한도">1인당 5,000만 원</td></tr>
+              <tr><td>ISA 일반형</td><td data-label="소득세">200만 원까지 비과세, 초과 9%</td><td data-label="지방소득세">0.9%</td><td data-label="농어촌특별세">—</td><td data-label="합계" class="num">0% / 9.9%</td><td data-label="한도">연 2,000만 원 · 총 1억 원</td></tr>
+              <tr><td>ISA 서민형·농어민형</td><td data-label="소득세">400만 원까지 비과세, 초과 9%</td><td data-label="지방소득세">0.9%</td><td data-label="농어촌특별세">—</td><td data-label="합계" class="num">0% / 9.9%</td><td data-label="한도">연 2,000만 원 · 총 1억 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>정기예금 1,000만 원 · 연 3.5% · 12개월 단리 — 과세 유형별 세후 이자</caption>
+            <thead><tr><th scope="col">과세 유형</th><th scope="col" class="num">세금</th><th scope="col" class="num">세후 이자</th><th scope="col" class="num">일반과세 대비</th></tr></thead>
+            <tbody>
+              <tr><td>일반과세 15.4%</td><td data-label="세금" class="num">53,900원</td><td data-label="세후 이자" class="num">296,100원</td><td data-label="일반과세 대비" class="num">—</td></tr>
+              <tr><td>세금우대 1.4%</td><td data-label="세금" class="num">4,900원</td><td data-label="세후 이자" class="num">345,100원</td><td data-label="일반과세 대비" class="num">+49,000원</td></tr>
+              <tr><td>세금우대 5.9% (2026년 가입)</td><td data-label="세금" class="num">20,650원</td><td data-label="세후 이자" class="num">329,350원</td><td data-label="일반과세 대비" class="num">+33,250원</td></tr>
+              <tr><td>세금우대 9.5% (2027년 가입)</td><td data-label="세금" class="num">33,250원</td><td data-label="세후 이자" class="num">316,750원</td><td data-label="일반과세 대비" class="num">+20,650원</td></tr>
+              <tr><td>비과세 종합저축 0%</td><td data-label="세금" class="num">0원</td><td data-label="세후 이자" class="num">350,000원</td><td data-label="일반과세 대비" class="num">+53,900원</td></tr>
+              <tr><td>ISA 일반형 (200만 원 비과세)</td><td data-label="세금" class="num">0원</td><td data-label="세후 이자" class="num">350,000원</td><td data-label="일반과세 대비" class="num">+53,900원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="list">
+          <li data-n="1"><b>일반과세</b> — 소득세법 제129조 제1항 제1호 라목의 이자소득 원천징수세율 <b>14%</b>와, 원천징수한 소득세의 100분의 10을 함께 떼는 개인지방소득세(지방세법 제103조의13) <b>1.4%</b>를 합쳐 15.4%입니다.</li>
+          <li data-n="2"><b>세금우대(조합등예탁금)</b> — 농협·수협·산림조합·신협·새마을금고 등 상호금융 조합의 예탁금(1인당 3,000만 원)에 적용합니다(조세특례제한법 제89조의3). 소득세·개인지방소득세는 없고, 감면받은 소득세의 10%인 <b>농어촌특별세</b>만 붙습니다(농어촌특별세법 제5조 제1항 제2호·제4항).</li>
+          <li data-n="3"><b>비과세 종합저축</b> — 조세특례제한법 제88조의2. 1인당 5,000만 원까지 이자·배당에 소득세를 부과하지 않아 소득세·지방소득세·농특세가 모두 0입니다.</li>
+          <li data-n="4"><b>ISA</b> — 조세특례제한법 제91조의18. 계좌 전체 순이익 중 200만 원(서민형·농어민형 400만 원)까지 비과세, 초과분은 9% 분리과세(지방소득세 0.9% 포함 9.9%)이고 종합소득 합산에서 빠집니다.</li>
+          <li data-n="5"><b>50만 원 적금이라면</b> — 월 50만 원·3.5%·12개월 적금의 세전 이자 113,750원에 대한 세금은 일반과세 17,510원, 세금우대 1.4% 1,590원, 5.9% 6,700원, 9.5% 10,790원, 비과세·ISA 0원입니다.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>③ 2027년 세금우대 세율 — 5.9%에서 9.5%로 오릅니다</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>조합등예탁금 가입 시기별 원천징수세율 (조세특례제한법 제89조의3, 2025-12-23 전문개정)</caption>
+            <thead><tr><th scope="col">가입 시기 · 요건</th><th scope="col">소득세</th><th scope="col">농어촌특별세</th><th scope="col" class="num">합계</th></tr></thead>
+            <tbody>
+              <tr><td>2025-12-31까지 가입 (종전)</td><td data-label="소득세">비과세</td><td data-label="농어촌특별세">1.4%</td><td data-label="합계" class="num">1.4%</td></tr>
+              <tr><td>2026-01-01 ~ 2026-12-31 가입 · 소득기준 초과</td><td data-label="소득세">5%</td><td data-label="농어촌특별세">0.9%</td><td data-label="합계" class="num">5.9%</td></tr>
+              <tr><td>2027-01-01 이후 가입 · 소득기준 초과</td><td data-label="소득세">9%</td><td data-label="농어촌특별세">0.5%</td><td data-label="합계" class="num">9.5%</td></tr>
+              <tr><td>2026-01-01 ~ 2028-12-31 가입 · 소득기준 충족</td><td data-label="소득세">비과세</td><td data-label="농어촌특별세">1.4%</td><td data-label="합계" class="num">1.4%</td></tr>
+              <tr><td>2029년 가입 (예정)</td><td data-label="소득세">5%</td><td data-label="농어촌특별세">0.9%</td><td data-label="합계" class="num">5.9%</td></tr>
+              <tr><td>2030년 이후 가입 (예정)</td><td data-label="소득세">9%</td><td data-label="농어촌특별세">0.5%</td><td data-label="합계" class="num">9.5%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="list">
+          <li data-n="1"><b>무엇이 바뀌었나</b> — 2025-12-23 조세특례제한법 개정(법률 제21223호, 2026-01-01 시행)으로 상호금융 예탁금 비과세는 농어민과 소득요건을 충족하는 조합원·준조합원(2026~2028년 가입)에게만 남았고, 그 밖의 가입자는 <b>2026년 5.9% → 2027년 9.5%</b> 분리과세로 바뀌었습니다(제89조의3 제1항).</li>
+          <li data-n="2"><b>소득요건</b> — 직전 과세기간에 근로소득만 있으면 <b>총급여 7,000만 원 이하</b>, 그 밖에는 종합소득과세표준에 합산되는 <b>종합소득금액 6,000만 원 이하</b>이면서 농협·수협·산림조합의 조합원이거나 소득확인증명서를 제출한 준조합원입니다(제88조의5 제2항 제1호).</li>
+          <li data-n="3"><b>농어촌특별세가 붙는 이유</b> — 농어촌특별세법 제5조 제4항은 소득세가 부과되지 않거나 특례세율이 적용될 때 <code>(이자소득 × 14% − 실제 소득세) × 10%</code>를 농어촌특별세로 냅니다. 그래서 소득세 5%면 0.9%, 9%면 0.5%, 비과세면 1.4%가 됩니다.</li>
+          <li data-n="4"><b>한도·가입자격</b> — 만 19세 이상 거주자, 모든 조합 합산 1인당 예탁원금 <b>3,000만 원</b>입니다. 직전 3개 과세기간 중 한 번이라도 금융소득종합과세 대상이었다면 가입이 제한됩니다.</li>
+          <li data-n="5"><b>2027년에 가입한다면</b> — 같은 3,000만 원·3.0%·12개월(세전 이자 90만 원)이면 2026년 가입(5.9%) 세금 53,100원, 2027년 가입(9.5%) 세금 85,500원으로 <b>32,400원</b> 차이가 납니다.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>④ 비과세 종합저축 — 대상·한도 5,000만 원·2028년까지</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <ol class="list">
+          <li data-n="1"><b>혜택</b> — 조세특례제한법 제88조의2. 1명당 저축원금 <b>5,000만 원</b> 이하인 비과세종합저축에서 2028년 12월 31일까지 가입하면 계약기간 중 발생하는 이자소득·배당소득에 소득세를 부과하지 않습니다. 소득세가 0이면 지방소득세·농어촌특별세도 0입니다.</li>
+          <li data-n="2"><b>가입 대상 7가지</b> — ① <b>65세 이상이면서 기초연금 수급자</b>(2026-01-01 이후 가입분부터) ② 장애인복지법상 등록 장애인 ③ 독립유공자와 유족·가족 ④ 국가유공자 상이자 ⑤ 국민기초생활보장 수급자 ⑥ 고엽제후유의증환자 ⑦ 5·18민주화운동부상자.</li>
+          <li data-n="3"><b>65세 요건이 좁아졌습니다</b> — 2025-12-23 개정(법률 제21223호)으로 2026-01-01 이후 새로 가입하는 65세 이상은 ‘기초연금을 실제로 받는 사람’이어야 합니다. 2025-12-31 이전에 가입한 통장은 종전 규정(65세 이상)이 그대로 적용됩니다(부칙 제41조).</li>
+          <li data-n="4"><b>한도 계산</b> — 전 금융회사·공제회에 가입한 계약금액 총액 기준입니다(시행령 제82조의2). 이자·배당을 원금에 더한 금액은 한도에 넣지 않고, 해지하지 않은 세금우대종합저축이 있으면 5,000만 원에서 그 금액을 뺍니다.</li>
+          <li data-n="5"><b>신청</b> — 가입할 때 비과세 적용을 신청해야 하고, 통장·거래명세서에 ‘비과세종합저축’ 표시가 있어야 합니다. 가입 기한은 2028-12-31입니다.</li>
+          <li data-n="6"><b>한도를 넘으면</b> — 5,000만 원을 넘는 원금의 이자는 일반과세 15.4%가 적용됩니다. 이 계산기는 초과 원금에 비례하는 이자를 일반과세로 나누어 계산합니다(예: 6,000만 원·3.0%·12개월 → 세전 이자 180만 원 중 150만 원 비과세, 초과분 30만 원 이자에 46,200원 과세).</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>⑤ ISA 200만·400만 원 비과세와 2027년 생산적금융 ISA</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <div class="tblwrap tbl-cards" tabindex="0">
+          <table>
+            <caption>ISA와 생산적금융 ISA (2027-01-01 시행)</caption>
+            <thead><tr><th scope="col">구분</th><th scope="col">일반 ISA (조특법 제91조의18)</th><th scope="col">생산적금융 ISA (제91조의29, 2027년 신설)</th></tr></thead>
+            <tbody>
+              <tr><td>과세</td><td data-label="일반 ISA">순이익 200만 원(서민형·농어민형 400만 원)까지 비과세, 초과분 9% 분리과세(지방소득세 포함 9.9%)</td><td data-label="생산적금융 ISA">이자·배당 <b>전액 비과세</b> (한도 없음)</td></tr>
+              <tr><td>납입한도</td><td data-label="일반 ISA">연 2,000만 원 · 총 1억 원</td><td data-label="생산적금융 ISA">연 2,000만 원 · 총 2억 원</td></tr>
+              <tr><td>계약기간</td><td data-label="일반 ISA">3년 이상</td><td data-label="생산적금융 ISA">3년 이상</td></tr>
+              <tr><td>운용 대상</td><td data-label="일반 ISA">예·적금, 펀드, ETF, 채권, 국내 상장주식 등</td><td data-label="생산적금융 ISA">국내 상장주식, 국내 주식형 펀드, 국민성장펀드, 기업성장집합투자기구(BDC), 예탁금 등 <b>국내자산</b></td></tr>
+              <tr><td>청년 혜택</td><td data-label="일반 ISA">—</td><td data-label="생산적금융 ISA">총급여 7,500만 원 이하 청년은 납입금 10% 소득공제 (연 200만 원 한도)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol class="list">
+          <li data-n="1"><b>ISA 일반형·서민형</b> — 비과세 한도는 200만 원(서민형·농어민형 400만 원)이고, 가입 유형은 가입 직전 과세기간 소득으로 정해집니다(서민형: 총급여 5,000만 원 이하 또는 종합소득금액 3,800만 원 이하). 직전 3개 과세기간 중 한 번이라도 금융소득종합과세 대상이었던 사람은 가입할 수 없습니다.</li>
+          <li data-n="2"><b>손익통산·만기 정산</b> — 세금은 매년 떼지 않고 계좌 해지 시 계좌 전체 이자·배당에서 손실을 뺀 순이익을 기준으로 정산합니다. 3년이 되기 전에 해지하면 특례받은 세액을 추징합니다.</li>
+          <li data-n="3"><b>예시</b> — 2,000만 원·연 4.0%·36개월 단리(세전 이자 240만 원)면 ISA 일반형은 200만 원 비과세, 초과 40만 원에 9.9% → <b>39,600원</b> 과세이고, 서민형이면 세금 0원입니다.</li>
+          <li data-n="4"><b>생산적금융 ISA</b> — 2026-12-22 공포된 조세특례제한법(법률 제22152호, 2027-01-01 시행)이 신설한 별도 계좌입니다. 국내 상장주식·국내 주식형 펀드·국민성장펀드·BDC·예탁금 등 국내자산에 투자하면 이자·배당을 한도 없이 비과세합니다. 미국 주식과 해외 ETF는 편입할 수 없습니다.</li>
+          <li data-n="5"><b>일반 ISA는 그대로</b> — 2026년 세제개편안에 있다가 철회된 계약기간 5년 제한·납입한도 이월 폐지는 2027년에도 적용되지 않아 현행(3년 이상, 연 2,000만 원·총 1억 원)이 유지됩니다.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>⑥ 금융소득종합과세 2,000만 원과 원천징수·10원 절사</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <ol class="list">
+          <li data-n="1"><b>2,000만 원 기준</b> — 소득세법 제14조 제3항 제6호는 이자소득·배당소득의 합계액이 <b>2,000만 원 이하</b>이면서 원천징수된 소득을 종합소득과세표준에 합산하지 않습니다. 합계가 2,000만 원을 넘으면 종합소득에 합산되어 다른 소득과 합쳐 기본세율(6~45%)로 다시 과세됩니다.</li>
+          <li data-n="2"><b>합산에서 빠지는 소득</b> — 비과세 소득(제88조의2), 조세특례제한법에 따라 분리과세되는 소득(세금우대·ISA 초과분 등)은 2,000만 원 계산에 들어가지 않습니다(같은 항 제1호·제5호). 일반과세 이자와 세금우대·비과세 한도를 넘은 초과분만 합산 대상입니다.</li>
+          <li data-n="3"><b>2,000만 원을 넘으면</b> — ① 2,000만 원까지는 분리과세하고 초과분만 다른 소득과 합산하는 방법과, ② 이자·배당 전액에 14%를 적용하고 다른 종합소득에만 기본세율을 적용하는 방법 중 큰 세액을 냅니다(소득세법 제62조, 비교과세).</li>
+          <li data-n="4"><b>원천징수</b> — 이자를 지급할 때 소득세 14%(제129조·제130조)와 그 10%의 개인지방소득세(지방세법 제103조의13)를 원천징수합니다. <b>세액 10원 미만은 절사</b>합니다(국고금 관리법 제47조 제1항).</li>
+          <li data-n="5"><b>작은 이자도 세금을 뗍니다</b> — 소득세법 제86조는 원천징수세액이 1천 원 미만이면 징수하지 않지만, <b>이자소득은 예외</b>입니다.</li>
+          <li data-n="6"><b>언제 소득으로 잡히나</b> — 이자 수입시기는 실제로 받는 날입니다(소득세법 시행령 제45조 제4호). 3년 만기 일시지급이면 3년 치 이자가 만기일이 속한 해에 몰려 2,000만 원 기준을 넘기기 쉬우니, 만기일을 나눠 보는 것이 좋습니다.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>⑦ 2027년 달라지는 것과 목표 금액 역산</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <ol class="list">
+          <li data-n="1"><b>세금우대 9.5%</b> — 2027-01-01 이후 가입하는 조합등예탁금부터 소득세 9% + 농어촌특별세 0.5% = 9.5%가 적용됩니다(2026년 가입 5.9%보다 3.6%p 상승).</li>
+          <li data-n="2"><b>생산적금융 ISA 신설</b> — 조세특례제한법 제91조의29(법률 제22152호, 2026-12-22 공포, 2027-01-01 시행). 국내자산 투자 계좌의 이자·배당 전액 비과세, 총 2억 원·연 2,000만 원, 3년 이상.</li>
+          <li data-n="3"><b>비과세 종합저축</b> — 2026-01-01 이후 새로 가입하는 65세 이상은 기초연금 수급자여야 하는 요건이 2027년에도 유지됩니다. 가입 기한은 2028-12-31입니다.</li>
+          <li data-n="4"><b>일반 ISA 유지</b> — 2026년 세제개편안의 계약기간 5년 제한·이월 폐지안은 철회되어 현행 조건(3년 이상, 연 2,000만 원·총 1억 원, 200만·400만 원 비과세)이 그대로 갑니다.</li>
+          <li data-n="5"><b>목표 금액 역산 예시</b> — 12개월 뒤 세후 <b>1,000만 원</b>을 모으려면(연 3.5%, 단리, 정기적금) 일반과세 월 <b>820,180원</b>, 세금우대 1.4% 월 <b>818,050원</b>, 비과세 월 <b>817,830원</b>, 월복리 일반과세 월 <b>820,040원</b>입니다.</li>
+          <li data-n="6"><b>역산 방식</b> — 월 납입액을 0원부터 이분 탐색해 <b>세후 만기 수령액이 목표 이상이 되는 가장 작은 금액</b>을 찾고 10원 단위로 올림합니다. 그래서 실제 만기 수령액이 목표를 몇 원~몇십 원 넘을 수 있습니다.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><h2>⑧ 계산의 한계와 주의사항</h2><span class="chev" aria-hidden="true"></span></summary>
+      <div class="acc-body">
+        <ol class="list">
+          <li data-n="1"><b>대상</b> — 개인이 가입하는 원화 정기예금·정기적금의 이자소득만 계산합니다. 펀드·주식·채권·발행어음·연금저축·IRP, 외화예금, 법인 예금은 다루지 않습니다.</li>
+          <li data-n="2"><b>이율·기간</b> — 계약기간 동안 금리가 바뀌지 않고 만기까지 유지하는 것으로 가정합니다. 변동금리·중도해지(중도해지 금리 적용)·우대금리 조건은 반영하지 않았습니다.</li>
+          <li data-n="3"><b>일수 계산</b> — 개월 단위 균등 계산(연 이율 ÷ 12)입니다. 금융회사는 실제 일수(365일)와 끝수 처리 방식이 달라 몇 원~몇십 원 차이가 날 수 있습니다.</li>
+          <li data-n="4"><b>한도 초과</b> — 세금우대 3,000만 원·비과세 5,000만 원을 넘으면 초과 원금에 비례하는 이자를 일반과세 15.4%로 계산했습니다. 실제로는 금융회사가 가입 단계에서 한도를 관리하므로 초과분은 일반과세 계좌로 따로 가입하는 방식이 일반적입니다.</li>
+          <li data-n="5"><b>ISA</b> — 손익통산 전 이자만 계산합니다. 3년 미만 중도해지 추징, 연금계좌 이전 추가 세액공제, 계좌별 손실 반영은 계산하지 않았습니다.</li>
+          <li data-n="6"><b>금융소득종합과세</b> — 2,000만 원 초과 여부만 경고하고, 실제 추가 세액(비교과세·다른 소득의 세율)은 계산하지 않습니다.</li>
+          <li data-n="7"><b>기준 시점</b> — 2026-12-25 확인 법령 기준입니다. 이후 국회에서 세법이 바뀌면 결과가 달라질 수 있습니다.</li>
+          <li data-n="8"><b>참고용</b> — 이 페이지는 참고용 정보이며 법률·세무 자문이 아닙니다. 실제 세율 적용과 만기 수령액은 가입 금융회사 상품설명서·약관과 국세청 안내로 확정됩니다.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <section class="sec" aria-labelledby="faq-h">
+    <h2 class="sec-h" id="faq-h"><span class="dot" aria-hidden="true"></span>자주 묻는 질문</h2>
+    <div class="faq">
+      <details><summary>2027년 예금 이자에 붙는 세금은 얼마인가요?</summary><p>일반과세는 소득세 14%(소득세법 제129조 제1항 제1호 라목)와 원천징수한 소득세의 100분의 10인 개인지방소득세 1.4%(지방세법 제103조의13)를 합쳐 15.4%입니다. 예를 들어 세전 이자 350,000원이면 소득세 49,000원, 지방소득세 4,900원, 합계 53,900원을 떼고 296,100원을 받습니다. 세액은 세목별로 10원 미만을 절사합니다(국고금 관리법 제47조 제1항). 소득세법 제86조의 소액부징수(원천징수세액 1천 원 미만)는 이자소득을 제외하므로 작은 이자에도 세금이 붙습니다.</p></details>
+      <details><summary>세금우대(조합등예탁금) 세율은 2026년과 2027년이 어떻게 다른가요?</summary><p>농협·수협·산림조합·신협·새마을금고 등 상호금융 조합의 예탁금(1인당 3,000만 원)은 조세특례제한법 제89조의3에 따라 소득세와 개인지방소득세 대신 낮은 세율로 분리과세됩니다. 2025년 12월 23일 개정으로 2026년 1월 1일부터 12월 31일까지 가입한 예탁금은 소득세 5% + 농어촌특별세 0.9% = 5.9%, 2027년 1월 1일 이후 가입분은 소득세 9% + 농어촌특별세 0.5% = 9.5%입니다. 소득요건을 충족하는 조합원·준조합원이 2026~2028년에 가입하면 소득세가 비과세되고 농어촌특별세 1.4%만 붙습니다. 2029년 가입분은 5% + 0.9%, 2030년 이후 가입분은 9% + 0.5%가 예정되어 있습니다.</p></details>
+      <details><summary>세금우대 1.4%를 받으려면 어떤 요건이 필요한가요?</summary><p>가입일 기준 만 19세 이상이어야 하고, 직전 과세기간에 근로소득만 있으면 총급여 7,000만 원 이하, 그 밖에는 종합소득과세표준에 합산되는 종합소득금액 6,000만 원 이하여야 합니다. 농협·수협·산림조합의 조합원이거나, 그 밖의 조합원·준조합원으로서 세무서장이 발급한 소득확인증명서를 제출해야 합니다(조세특례제한법 제88조의5 제2항 제1호, 제89조의3 제2항, 시행령 제83조의3). 2026년 1월 1일부터 2028년 12월 31일까지 가입한 예탁금이 대상이고, 모든 조합을 합쳐 1인당 3,000만 원 한도입니다. 직전 3개 과세기간 중 한 번이라도 금융소득종합과세 대상이었다면 가입이 제한됩니다.</p></details>
+      <details><summary>비과세종합저축은 누가 가입할 수 있고 한도는 얼마인가요?</summary><p>조세특례제한법 제88조의2에 따라 ① 65세 이상이면서 기초연금법상 기초연금을 받는 사람(2026년 1월 1일 이후 가입분부터) ② 등록 장애인 ③ 독립유공자와 그 유족·가족 ④ 국가유공 상이자 ⑤ 국민기초생활보장 수급자 ⑥ 고엽제후유의증환자 ⑦ 5·18민주화운동부상자 중 하나에 해당하면 가입할 수 있습니다. 한도는 모든 금융회사·공제회를 합쳐 1명당 저축원금 5,000만 원이고, 가입 기한은 2028년 12월 31일입니다. 가입할 때 비과세 적용을 신청해야 하며, 계약기간 중 발생한 이자·배당에 소득세·지방소득세·농어촌특별세가 모두 0%입니다. 5,000만 원을 넘는 원금의 이자는 일반과세 15.4%가 적용됩니다.</p></details>
+      <details><summary>2026년부터 65세 이상도 기초연금 수급자만 비과세종합저축에 가입할 수 있나요?</summary><p>네. 2025년 12월 23일 개정된 조세특례제한법(법률 제21223호, 2026년 1월 1일 시행)은 제88조의2 제1항 제1호를 ‘65세 이상인 거주자’에서 ‘65세 이상인 거주자로서 기초연금법 제2조 제3호에 따른 기초연금 수급자’로 바꿨습니다. 다만 시행 전에 가입한 비과세종합저축은 종전 규정을 그대로 적용받습니다(부칙 제41조). 65세 이상이어도 장애인·기초생활수급자 등 다른 호에 해당하면 나이와 관계없이 가입할 수 있습니다.</p></details>
+      <details><summary>ISA는 얼마부터 세금이 붙고 한도는 어떻게 되나요?</summary><p>ISA(개인종합자산관리계좌)는 계약기간이 3년 이상이고, 계좌에서 발생한 이자·배당에서 손실을 차감한 순이익 중 일반형은 200만 원, 서민형·농어민형은 400만 원까지 비과세이며 초과분에는 소득세 9%와 개인지방소득세 0.9%를 합친 9.9%가 분리과세됩니다(조세특례제한법 제91조의18). 납입한도는 연 2,000만 원, 총 1억 원이고 못 채운 연간 한도는 다음 해로 이월됩니다. 직전 3개 과세기간 중 한 번이라도 금융소득종합과세 대상이었던 사람은 가입할 수 없고, 3년이 되기 전에 해지하면 특례받은 세액을 추징합니다. 서민형은 직전 과세기간 총급여 5,000만 원 이하 또는 종합소득금액 3,800만 원 이하가 기준입니다.</p></details>
+      <details><summary>2027년 새로 생기는 생산적금융 ISA는 무엇인가요?</summary><p>2026년 12월 22일 공포된 조세특례제한법 개정(법률 제22152호, 2027년 1월 1일 시행)이 제91조의29로 신설한 별도 계좌입니다. 국내 상장주식, 국내 주식형 펀드, 국민성장펀드, 기업성장집합투자기구(BDC), 예탁금 등 국내자산에 투자하면 계좌에서 발생하는 이자·배당을 한도 없이 전액 비과세합니다. 계약기간은 3년 이상, 납입한도는 연 2,000만 원·총 2억 원입니다. 직전 과세기간 총급여 7,500만 원(종합소득금액 6,300만 원) 이하인 청년은 납입금의 10%를 연 200만 원 한도로 소득공제받습니다. 미국 주식과 해외 ETF는 편입할 수 없습니다.</p></details>
+      <details><summary>이자 계산은 단리와 월복리로 어떻게 다른가요?</summary><p>정기예금 단리는 원금 × 연이율 × 개월 수 ÷ 12이고, 월복리는 원금 × (1 + 연이율 ÷ 12)^개월 − 원금입니다. 1,000만 원을 연 3.5%로 12개월 맡기면 단리 세전 이자는 350,000원, 월복리 세전 이자는 355,669원으로 5,669원 차이가 납니다. 정기적금 단리는 월납입액 × 연이율 × n(n+1) ÷ 24로, 매월 납입액이 1/12부터 n/12까지 이자를 쌓는 적수를 반영합니다. 월 50만 원·연 3.5%·12개월이면 적수는 78개월이고 세전 이자는 113,750원이며, 월복리로는 114,975원입니다.</p></details>
+      <details><summary>정기적금 이자와 만기 수령액은 어떻게 계산되나요?</summary><p>정기적금은 매월 같은 금액을 넣으므로 첫 회차 납입액이 n개월, 마지막 회차가 1개월 동안 이자를 쌓습니다. 세전 이자 = 월납입액 × 연이율 × n(n+1) ÷ 24입니다. 월 50만 원·연 3.5%·12개월 단리면 세전 이자 113,750원, 일반과세(15.4%) 세금 17,510원, 세후 이자 96,240원, 만기 수령액 6,096,240원입니다. 같은 적금을 비과세종합저축(0%)으로 들면 세금 0원, 세후 이자 113,750원, 만기 수령액 6,113,750원입니다.</p></details>
+      <details><summary>1년 뒤 1,000만 원을 모으려면 매달 얼마를 넣어야 하나요?</summary><p>연 3.5% 단리 정기적금으로 12개월 뒤 세후 1,000만 원을 모으려면 일반과세는 월 820,180원, 세금우대 1.4%는 월 818,050원, 비과세종합저축(0%)은 월 817,830원, 월복리 일반과세는 월 820,040원입니다. 이 계산기의 ‘목표 금액 역산’은 월 납입액을 이분 탐색해 세후 만기 수령액이 목표 이상이 되는 가장 작은 금액을 찾고 10원 단위로 올림하므로, 실제 만기 수령액이 목표를 몇 원~몇십 원 넘을 수 있습니다.</p></details>
+      <details><summary>이자소득이 2,000만 원을 넘으면 세금이 어떻게 달라지나요?</summary><p>소득세법 제14조 제3항 제6호는 이자소득과 배당소득의 합계액이 2,000만 원 이하이면서 원천징수된 소득을 종합소득과세표준에 합산하지 않습니다. 합계가 2,000만 원을 넘으면 종합소득에 합산되어 다른 소득과 합쳐 기본세율(6~45%)로 다시 과세됩니다. 이때 ① 2,000만 원까지는 분리과세하고 초과분만 합산하는 방법과 ② 이자·배당 전액에 14%를 적용하고 다른 종합소득에만 기본세율을 적용하는 방법 중 큰 세액을 냅니다(소득세법 제62조). 비과세 소득과 분리과세 소득(세금우대·ISA 등)은 2,000만 원 계산에 들어가지 않습니다.</p></details>
+      <details><summary>이자에 붙는 세금은 언제 떼고 원 단위는 어떻게 처리하나요?</summary><p>이자를 실제로 지급할 때 원천징수의무자가 소득세를 원천징수하고(소득세법 제130조), 같은 시점에 그 소득세의 10%를 개인지방소득세로 특별징수합니다(지방세법 제103조의13). 세액은 10원 미만을 절사합니다(국고금 관리법 제47조 제1항). 이자 수입시기는 실제로 받는 날이므로(소득세법 시행령 제45조 제4호), 3년 만기 일시지급이면 3년 치 이자가 만기일이 속한 해에 몰려 2,000만 원 기준을 넘기기 쉽습니다.</p></details>
+      <details><summary>세금우대·비과세 한도를 넘으면 초과분은 어떻게 계산되나요?</summary><p>이 계산기는 한도(세금우대 3,000만 원, 비과세종합저축 5,000만 원)를 넘는 원금에 비례하는 이자를 한도 내 이자와 초과 이자로 나누어, 초과 이자에는 일반과세 15.4%를 적용합니다. 예를 들어 6,000만 원·연 3.0%·12개월이면 세전 이자 180만 원 중 150만 원은 비과세, 초과분 30만 원에는 소득세 42,000원과 지방소득세 4,200원이 붙습니다. 실제로는 금융회사가 가입 단계에서 한도를 관리하므로 초과분은 일반과세 계좌로 따로 가입하는 것이 보통입니다. 해지하지 않은 세금우대종합저축이 있으면 비과세종합저축 한도 5,000만 원에서 그 계약금액을 뺍니다.</p></details>
+      <details><summary>이 계산기가 반영하지 않은 것은 무엇인가요?</summary><p>특판·우대금리, 변동금리, 중도해지(중도해지 금리 적용·세금우대 1년 이내 해지 추징), 이자 지급 방식(월 이자 지급), 실제 일수(365일)와 금융회사별 끝수 처리, ISA 손익통산·3년 미만 해지 추징·연금계좌 이전 세액공제, 생산적금융 ISA, 금융소득종합과세가 실제로 붙는 추가 세액(비교과세·다른 소득의 세율), 외화·법인 예금, 2026-12-25 이후 세법 개정은 반영하지 않았습니다. 금액은 참고용 추정치이며 실제 이자·세금·만기 수령액은 가입 금융회사 상품설명서와 국세청 안내로 확정됩니다.</p></details>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="method-h">
+    <h2 class="sec-h" id="method-h"><span class="dot" aria-hidden="true"></span>기준·출처와 계산의 한계</h2>
+    <div class="note" style="background:#fff;box-shadow:var(--shadow);border-radius:var(--radius);padding:16px 18px">
+      <p style="margin:0 0 8px;font-size:13px;line-height:1.7;color:var(--ink2)">이 페이지는 참고용 정보이며 법률·세무 자문이 아닙니다. 실제 이자·세금·만기 수령액은 가입 금융회사 상품설명서와 국세청 안내로 확정됩니다. 기준 확인일 2026-12-25.</p>
+      <p style="margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--ink2)">공식 출처</p>
+      <ul class="src">
+        <li><a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=012900&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">법제처 국가법령정보센터 — 소득세법 제129조(원천징수세율) [시행 2026-07-01, 법률 제21221호]</a></li>
+        <li><a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=000140&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">법제처 국가법령정보센터 — 소득세법 제14조(과세표준의 계산 — 제3항 제6호 금융소득 2천만 원)</a></li>
+        <li><a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=000860&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">법제처 국가법령정보센터 — 소득세법 제86조(소액 부징수)</a></li>
+        <li><a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=103013&amp;lsNm=%EC%A7%80%EB%B0%A9%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">법제처 국가법령정보센터 — 지방세법 제103조의13(개인지방소득세의 특별징수) [시행 2026-07-01, 법률 제21308호]</a></li>
+        <li><a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=008802&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">법제처 국가법령정보센터 — 조세특례제한법 제88조의2(비과세종합저축에 대한 과세특례)</a></li>
+        <li><a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=008903&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">법제처 국가법령정보센터 — 조세특례제한법 제89조의3(조합등예탁금에 대한 저율과세 등)</a></li>
+        <li><a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=008805&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">법제처 국가법령정보센터 — 조세특례제한법 제88조의5(조합 등 출자금 등에 대한 과세특례 — 소득요건)</a></li>
+        <li><a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=009118&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">법제처 국가법령정보센터 — 조세특례제한법 제91조의18(개인종합자산관리계좌에 대한 과세특례)</a></li>
+        <li><a href="https://law.go.kr/LSW/lsLinkProc.do?efYd=20270101&amp;joNo=009129&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">법제처 국가법령정보센터 — 조세특례제한법 제91조의29(생산적금융 개인종합자산관리계좌 — 2027-01-01 시행)</a></li>
+        <li><a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=008202&amp;lsNm=%EC%A1%B0%EC%84%B8%ED%8A%B9%EB%A1%80%EC%A0%9C%ED%95%9C%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" target="_blank" rel="noopener">법제처 국가법령정보센터 — 조세특례제한법 시행령 제82조의2(비과세종합저축의 요건 등)</a></li>
+        <li><a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=000500&amp;lsNm=%EB%86%8D%EC%96%B4%EC%B4%8C%ED%8A%B9%EB%B3%84%EC%84%B8%EB%B2%95&amp;mode=11" target="_blank" rel="noopener">법제처 국가법령정보센터 — 농어촌특별세법 제5조(과세표준과 세율 — 감면 이자소득 소득세의 10%) [시행 2026-05-12, 법률 제21611호]</a></li>
+        <li><a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EA%B3%A0%EA%B8%88%EA%B4%80%EB%A6%AC%EB%B2%95" target="_blank" rel="noopener">법제처 국가법령정보센터 — 국고금 관리법 제47조(국고금의 끝수 계산 — 10원 미만 절사)</a></li>
+        <li><a href="https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010102&amp;lsId=001584" target="_blank" rel="noopener">법제처 국가법령정보센터 — 조세특례제한법 [시행 2027-01-01, 법률 제22152호, 2026-12-22 공포] 개정문 — 생산적금융 ISA 신설</a></li>
+        <li><a href="https://www.kcie.or.kr/guide/249/252/web_view?content_idx=2015" target="_blank" rel="noopener">전국투자자교육협의회 — ISA(개인종합자산관리계좌) 안내 — 200만·400만 원 비과세, 초과분 9.9%, 연 2천만 원·최대 1억 원</a></li>
+        <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7907&amp;mi=40352" target="_blank" rel="noopener">국세청 — 금융(이자·배당)소득 — 이자소득 과세 안내</a></li>
+        <li><a href="https://www.yna.co.kr/view/AKR20250730169000002" target="_blank" rel="noopener">연합뉴스 — 상호금융 저율과세 개편 — 2026년 5%·2027년 9% 과세 (2025-07-31)</a></li>
+        <li><a href="https://biz.suhyup-bank.com/ib20/mnu/CBM00970?boardGroup=0&amp;boardTable=0&amp;num=6491" target="_blank" rel="noopener">Sh수협은행 — 조세특례제한법 개정에 따른 세제혜택 상품 변경 안내 — 세금우대 5.9%·9.5%, 비과세종합저축 대상 변경 (2025-12-30)</a></li>
+        <li><a href="https://nabo.go.kr/board/file/bulkDown.do?bid=68&amp;idx=9245" target="_blank" rel="noopener">국회예산정책처 — NABO Focus 제156호 — 개인종합자산관리계좌(ISA)의 국내외 현황 및 쟁점 (2026-04-30)</a></li>
+      </ul>
+      <p class="note" style="margin-top:12px">무료 상담 — 국세청 세미래 콜센터 126 · 금융감독원 1332 · 서민금융콜센터 1397. 이 페이지는 참고용 정보이며 법률·세무 자문이 아닙니다.</p>
+    </div>
+  </section>
+
+<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->
+<aside class="bk-rel" aria-label="이어서 보기">
+  <h2 class="bk-rel-h">이어서 보기</h2>
+  <div class="bk-rel-grid bk-rel-grid--five">
+    <a class="bk-rel-card" href="/pension-isa-calculator/">
+      <span class="bk-rel-tag">연금·ISA 절세</span>
+      <b>2027 연금저축·IRP·ISA 절세 계산기</b>
+      <span class="bk-rel-sub">세액공제·ISA 만기전환·연금수령 한도·연금소득세</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/income-tax-calculator/">
+      <span class="bk-rel-tag">종합소득세</span>
+      <b>종합소득세 계산기</b>
+      <span class="bk-rel-sub">2026년 귀속 단순·기준경비율·장부 3방법 비교·3.3%→2.2% 환급·절세</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/2027-changes/">
+      <span class="bk-rel-tag">2027 총정리</span>
+      <b>2027년 달라지는 내 돈·세금·복지 총정리</b>
+      <span class="bk-rel-sub">39개 변화 카드·상태 배지·내 조건 필터·체크리스트</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/card-deduction-calculator/">
+      <span class="bk-rel-tag">카드 소득공제</span>
+      <b>2027 연말정산 신용카드·현금영수증 소득공제 계산기</b>
+      <span class="bk-rel-sub">총급여 25% 문턱·신용 15%·체크·현금 30%·전통시장·대중교통 40%·한도 300만/250만·절세액</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/housing-subscription-calculator/">
+      <span class="bk-rel-tag">주택청약</span>
+      <b>2027 주택청약 계산기</b>
+      <span class="bk-rel-sub">청약 가점 84점·특별공급 자격·청년주택드림 통장·대출·소득공제</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+    <a class="bk-rel-card" href="/car-tax-calculator/">
+      <span class="bk-rel-tag">자동차세·연납</span>
+      <b>2027 자동차세 연납·차령경감 계산기</b>
+      <span class="bk-rel-sub">배기량 cc당 세액·차령 경감 50%·전기차 정액 13만·1월 연납 4.58% 비교</span>
+      <span class="bk-rel-go">열어보기 →</span>
+    </a>
+  </div>
+</aside>
+<!-- BK-REL:END -->
+  <footer>
+    <div class="fl">
+      <a href="/">bykosh 허브</a>
+      <a href="/2027-changes/">2027 달라지는 것 총정리</a>
+      <a href="/income-tax-calculator/">소득세 계산기</a>
+      <a href="/card-deduction-calculator/">카드 소득공제 계산기</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about/">소개</a>
+      <a href="/contact/">문의</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+    </div>
+    <p>2027 예·적금 이자·비과세 계산기 · 기준 확인일 2026-12-25 · 최종 업데이트 2026-12-25</p>
+    <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+    <p>계산 결과는 참고용 추정치입니다. 실제 세율 적용과 만기 수령액은 가입 금융회사 상품설명서·약관과 국세청 안내로 확정됩니다.</p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://bykosh.com/savings-interest-calculator/#webapp",
+      "name": "2027 예·적금 이자·비과세 계산기",
+      "url": "https://bykosh.com/savings-interest-calculator/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "description": "원금·연이율·기간만 넣으면 2027년 정기예금·정기적금의 세전 이자와 세후 이자, 만기 수령액을 계산합니다. 일반과세 15.4%·세금우대 1.4%·5.9%·9.5%·비과세종합저축 0%·ISA 9.9%를 나란히 비교하고, 단리·월복리·목표 금액 월 납입액 역산, 금융소득종합과세 2,000만 원 경고까지 반영합니다.",
+      "featureList": [
+        "정기예금 거치식 단리·월복리 이자 계산 — 원금 × 연이율 × 개월/12, 원금 × (1+연이율/12)^개월 − 원금",
+        "정기적금 정액적립식 단리·월복리 이자 계산 — 월납입 × 연이율 × n(n+1)/24 (1/12~n/12 적수), 월별 복리",
+        "목표 금액 역산 — 세후 만기 수령액 1,000만 원 등 목표에 닿는 월 납입액(10원 단위 올림)",
+        "일반과세 15.4% (소득세 14% + 개인지방소득세 1.4%)",
+        "세금우대 조합등예탁금 — 소득요건 충족 1.4%, 2026년 가입 5.9%, 2027년 가입 9.5%, 1인당 3,000만 원",
+        "비과세 종합저축 0% — 65세 이상 기초연금 수급자·장애인 등, 5,000만 원, 2028-12-31까지",
+        "ISA — 200만 원(서민형·농어민형 400만 원) 비과세, 초과분 9.9% 분리과세, 연 2,000만 원·총 1억 원",
+        "금융소득종합과세 2,000만 원 경고와 10원 미만 절사"
+      ],
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://bykosh.com/savings-interest-calculator/#faq",
+      "mainEntity": [
+            {
+                  "@type": "Question",
+                  "name": "2027년 예금 이자에 붙는 세금은 얼마인가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "일반과세는 소득세 14%(소득세법 제129조 제1항 제1호 라목)와 원천징수한 소득세의 100분의 10인 개인지방소득세 1.4%(지방세법 제103조의13)를 합쳐 15.4%입니다. 예를 들어 세전 이자 350,000원이면 소득세 49,000원, 지방소득세 4,900원, 합계 53,900원을 떼고 296,100원을 받습니다. 세액은 세목별로 10원 미만을 절사합니다(국고금 관리법 제47조 제1항). 소득세법 제86조의 소액부징수(원천징수세액 1천 원 미만)는 이자소득을 제외하므로 작은 이자에도 세금이 붙습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "세금우대(조합등예탁금) 세율은 2026년과 2027년이 어떻게 다른가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "농협·수협·산림조합·신협·새마을금고 등 상호금융 조합의 예탁금(1인당 3,000만 원)은 조세특례제한법 제89조의3에 따라 소득세와 개인지방소득세 대신 낮은 세율로 분리과세됩니다. 2025년 12월 23일 개정으로 2026년 1월 1일부터 12월 31일까지 가입한 예탁금은 소득세 5% + 농어촌특별세 0.9% = 5.9%, 2027년 1월 1일 이후 가입분은 소득세 9% + 농어촌특별세 0.5% = 9.5%입니다. 소득요건을 충족하는 조합원·준조합원이 2026~2028년에 가입하면 소득세가 비과세되고 농어촌특별세 1.4%만 붙습니다. 2029년 가입분은 5% + 0.9%, 2030년 이후 가입분은 9% + 0.5%가 예정되어 있습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "세금우대 1.4%를 받으려면 어떤 요건이 필요한가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "가입일 기준 만 19세 이상이어야 하고, 직전 과세기간에 근로소득만 있으면 총급여 7,000만 원 이하, 그 밖에는 종합소득과세표준에 합산되는 종합소득금액 6,000만 원 이하여야 합니다. 농협·수협·산림조합의 조합원이거나, 그 밖의 조합원·준조합원으로서 세무서장이 발급한 소득확인증명서를 제출해야 합니다(조세특례제한법 제88조의5 제2항 제1호, 제89조의3 제2항, 시행령 제83조의3). 2026년 1월 1일부터 2028년 12월 31일까지 가입한 예탁금이 대상이고, 모든 조합을 합쳐 1인당 3,000만 원 한도입니다. 직전 3개 과세기간 중 한 번이라도 금융소득종합과세 대상이었다면 가입이 제한됩니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "비과세종합저축은 누가 가입할 수 있고 한도는 얼마인가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "조세특례제한법 제88조의2에 따라 ① 65세 이상이면서 기초연금법상 기초연금을 받는 사람(2026년 1월 1일 이후 가입분부터) ② 등록 장애인 ③ 독립유공자와 그 유족·가족 ④ 국가유공 상이자 ⑤ 국민기초생활보장 수급자 ⑥ 고엽제후유의증환자 ⑦ 5·18민주화운동부상자 중 하나에 해당하면 가입할 수 있습니다. 한도는 모든 금융회사·공제회를 합쳐 1명당 저축원금 5,000만 원이고, 가입 기한은 2028년 12월 31일입니다. 가입할 때 비과세 적용을 신청해야 하며, 계약기간 중 발생한 이자·배당에 소득세·지방소득세·농어촌특별세가 모두 0%입니다. 5,000만 원을 넘는 원금의 이자는 일반과세 15.4%가 적용됩니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "2026년부터 65세 이상도 기초연금 수급자만 비과세종합저축에 가입할 수 있나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "네. 2025년 12월 23일 개정된 조세특례제한법(법률 제21223호, 2026년 1월 1일 시행)은 제88조의2 제1항 제1호를 ‘65세 이상인 거주자’에서 ‘65세 이상인 거주자로서 기초연금법 제2조 제3호에 따른 기초연금 수급자’로 바꿨습니다. 다만 시행 전에 가입한 비과세종합저축은 종전 규정을 그대로 적용받습니다(부칙 제41조). 65세 이상이어도 장애인·기초생활수급자 등 다른 호에 해당하면 나이와 관계없이 가입할 수 있습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "ISA는 얼마부터 세금이 붙고 한도는 어떻게 되나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "ISA(개인종합자산관리계좌)는 계약기간이 3년 이상이고, 계좌에서 발생한 이자·배당에서 손실을 차감한 순이익 중 일반형은 200만 원, 서민형·농어민형은 400만 원까지 비과세이며 초과분에는 소득세 9%와 개인지방소득세 0.9%를 합친 9.9%가 분리과세됩니다(조세특례제한법 제91조의18). 납입한도는 연 2,000만 원, 총 1억 원이고 못 채운 연간 한도는 다음 해로 이월됩니다. 직전 3개 과세기간 중 한 번이라도 금융소득종합과세 대상이었던 사람은 가입할 수 없고, 3년이 되기 전에 해지하면 특례받은 세액을 추징합니다. 서민형은 직전 과세기간 총급여 5,000만 원 이하 또는 종합소득금액 3,800만 원 이하가 기준입니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "2027년 새로 생기는 생산적금융 ISA는 무엇인가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "2026년 12월 22일 공포된 조세특례제한법 개정(법률 제22152호, 2027년 1월 1일 시행)이 제91조의29로 신설한 별도 계좌입니다. 국내 상장주식, 국내 주식형 펀드, 국민성장펀드, 기업성장집합투자기구(BDC), 예탁금 등 국내자산에 투자하면 계좌에서 발생하는 이자·배당을 한도 없이 전액 비과세합니다. 계약기간은 3년 이상, 납입한도는 연 2,000만 원·총 2억 원입니다. 직전 과세기간 총급여 7,500만 원(종합소득금액 6,300만 원) 이하인 청년은 납입금의 10%를 연 200만 원 한도로 소득공제받습니다. 미국 주식과 해외 ETF는 편입할 수 없습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "이자 계산은 단리와 월복리로 어떻게 다른가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "정기예금 단리는 원금 × 연이율 × 개월 수 ÷ 12이고, 월복리는 원금 × (1 + 연이율 ÷ 12)^개월 − 원금입니다. 1,000만 원을 연 3.5%로 12개월 맡기면 단리 세전 이자는 350,000원, 월복리 세전 이자는 355,669원으로 5,669원 차이가 납니다. 정기적금 단리는 월납입액 × 연이율 × n(n+1) ÷ 24로, 매월 납입액이 1/12부터 n/12까지 이자를 쌓는 적수를 반영합니다. 월 50만 원·연 3.5%·12개월이면 적수는 78개월이고 세전 이자는 113,750원이며, 월복리로는 114,975원입니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "정기적금 이자와 만기 수령액은 어떻게 계산되나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "정기적금은 매월 같은 금액을 넣으므로 첫 회차 납입액이 n개월, 마지막 회차가 1개월 동안 이자를 쌓습니다. 세전 이자 = 월납입액 × 연이율 × n(n+1) ÷ 24입니다. 월 50만 원·연 3.5%·12개월 단리면 세전 이자 113,750원, 일반과세(15.4%) 세금 17,510원, 세후 이자 96,240원, 만기 수령액 6,096,240원입니다. 같은 적금을 비과세종합저축(0%)으로 들면 세금 0원, 세후 이자 113,750원, 만기 수령액 6,113,750원입니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "1년 뒤 1,000만 원을 모으려면 매달 얼마를 넣어야 하나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "연 3.5% 단리 정기적금으로 12개월 뒤 세후 1,000만 원을 모으려면 일반과세는 월 820,180원, 세금우대 1.4%는 월 818,050원, 비과세종합저축(0%)은 월 817,830원, 월복리 일반과세는 월 820,040원입니다. 이 계산기의 ‘목표 금액 역산’은 월 납입액을 이분 탐색해 세후 만기 수령액이 목표 이상이 되는 가장 작은 금액을 찾고 10원 단위로 올림하므로, 실제 만기 수령액이 목표를 몇 원~몇십 원 넘을 수 있습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "이자소득이 2,000만 원을 넘으면 세금이 어떻게 달라지나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "소득세법 제14조 제3항 제6호는 이자소득과 배당소득의 합계액이 2,000만 원 이하이면서 원천징수된 소득을 종합소득과세표준에 합산하지 않습니다. 합계가 2,000만 원을 넘으면 종합소득에 합산되어 다른 소득과 합쳐 기본세율(6~45%)로 다시 과세됩니다. 이때 ① 2,000만 원까지는 분리과세하고 초과분만 합산하는 방법과 ② 이자·배당 전액에 14%를 적용하고 다른 종합소득에만 기본세율을 적용하는 방법 중 큰 세액을 냅니다(소득세법 제62조). 비과세 소득과 분리과세 소득(세금우대·ISA 등)은 2,000만 원 계산에 들어가지 않습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "이자에 붙는 세금은 언제 떼고 원 단위는 어떻게 처리하나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "이자를 실제로 지급할 때 원천징수의무자가 소득세를 원천징수하고(소득세법 제130조), 같은 시점에 그 소득세의 10%를 개인지방소득세로 특별징수합니다(지방세법 제103조의13). 세액은 10원 미만을 절사합니다(국고금 관리법 제47조 제1항). 이자 수입시기는 실제로 받는 날이므로(소득세법 시행령 제45조 제4호), 3년 만기 일시지급이면 3년 치 이자가 만기일이 속한 해에 몰려 2,000만 원 기준을 넘기기 쉽습니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "세금우대·비과세 한도를 넘으면 초과분은 어떻게 계산되나요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "이 계산기는 한도(세금우대 3,000만 원, 비과세종합저축 5,000만 원)를 넘는 원금에 비례하는 이자를 한도 내 이자와 초과 이자로 나누어, 초과 이자에는 일반과세 15.4%를 적용합니다. 예를 들어 6,000만 원·연 3.0%·12개월이면 세전 이자 180만 원 중 150만 원은 비과세, 초과분 30만 원에는 소득세 42,000원과 지방소득세 4,200원이 붙습니다. 실제로는 금융회사가 가입 단계에서 한도를 관리하므로 초과분은 일반과세 계좌로 따로 가입하는 것이 보통입니다. 해지하지 않은 세금우대종합저축이 있으면 비과세종합저축 한도 5,000만 원에서 그 계약금액을 뺍니다."
+                  }
+            },
+            {
+                  "@type": "Question",
+                  "name": "이 계산기가 반영하지 않은 것은 무엇인가요?",
+                  "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "특판·우대금리, 변동금리, 중도해지(중도해지 금리 적용·세금우대 1년 이내 해지 추징), 이자 지급 방식(월 이자 지급), 실제 일수(365일)와 금융회사별 끝수 처리, ISA 손익통산·3년 미만 해지 추징·연금계좌 이전 세액공제, 생산적금융 ISA, 금융소득종합과세가 실제로 붙는 추가 세액(비교과세·다른 소득의 세율), 외화·법인 예금, 2026-12-25 이후 세법 개정은 반영하지 않았습니다. 금액은 참고용 추정치이며 실제 이자·세금·만기 수령액은 가입 금융회사 상품설명서와 국세청 안내로 확정됩니다."
+                  }
+            }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://bykosh.com/savings-interest-calculator/#breadcrumb",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "bykosh", "item": "https://bykosh.com/"},
+        {"@type": "ListItem", "position": 2, "name": "생활도구", "item": "https://bykosh.com/#tools"},
+        {"@type": "ListItem", "position": 3, "name": "예·적금 이자·비과세 계산기", "item": "https://bykosh.com/savings-interest-calculator/"}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   27호 2027 예·적금 이자 · 만기 수령액 · 비과세·세금우대 비교 계산기 — 계산 엔진
+   - DOM을 건드리지 않는 순수 함수.
+     window.SVEngine.computeSavings(P) · compare(P) · solveMonthly(P)
+   - 모든 금액은 원 단위 정수, 세액은 10원 미만 절사(Math.floor).
+   - 근거(2026-12-25 확인):
+     · 소득세법 제129조(이자소득 원천징수 14%)·제14조 제3항 제6호(2,000만 원)
+       ·제86조(소액 부징수, 이자 제외)
+     · 지방세법 제103조의13(원천징수 소득세의 10%)
+     · 조세특례제한법 제88조의2(비과세종합저축)·제89조의3(조합등예탁금)
+       ·제88조의5(조합 출자금 기준)·제91조의18(ISA)·제91조의29(생산적금융 ISA, 2027-01-01)
+     · 농어촌특별세법 제5조(감면 이자소득 소득세의 10%)
+     · 국고금 관리법 제47조(10원 미만 절사)
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function (root) {
+  'use strict';
+
+  var LIMIT_PREF = 30000000;        /* 조합등예탁금 1인당 3,000만 원 */
+  var LIMIT_EXEMPT = 50000000;      /* 비과세종합저축 1인당 5,000만 원 */
+  var LIMIT_ISA_TOTAL = 100000000;  /* ISA 총납입 1억 원 */
+  var LIMIT_ISA_ANNUAL = 20000000;  /* ISA 연간 2,000만 원 */
+  var ISA_ALLOWANCE = { general: 2000000, seomin: 4000000 };
+  var AGG_LIMIT = 20000000;         /* 금융소득종합과세 기준 2,000만 원 */
+
+  var MAX_AMOUNT = 10000000000;     /* 100억 원 */
+  var MAX_MONTHS = 120;
+  var MAX_RATE_BP = 2000;           /* 20.00% */
+  var MAX_OTHER = 100000000000;
+
+  function toInt(x) {
+    if (x === null || x === undefined || x === '') return 0;
+    var n = Number(x);
+    if (!isFinite(n)) return 0;
+    return Math.round(n);
+  }
+
+  function clamp(x, lo, hi) {
+    return Math.max(lo, Math.min(hi, x));
+  }
+
+  function bp10(interest, bp) {
+    /* interest × bp/10000 을 10원 미만 절사 */
+    return Math.floor(interest * bp / 100000) * 10;
+  }
+
+  /* ── 이자 계산 ─────────────────────────────────────────────────────────
+     단리: BigInt 정수 연산
+       정기예금  = 원금 × 연이율 × 개월/12
+       정기적금  = 월납입 × 연이율 × n(n+1)/24  (1/12~n/12 적수 합)
+     월복리: 매월 (1 + 연이율/12) 곱셈 반복 (double, engine·oracle 동일 순서)
+       정기예금  = 원금 × (1+r/12)^n − 원금
+       정기적금  = 매월 초 납입 후 월별 복리, Σ(1+r/12)^k − 월납입×n
+  ─────────────────────────────────────────────────────────────────────── */
+  function calcInterest(kind, amount, rateBp, months, comp) {
+    if (amount <= 0 || rateBp <= 0 || months <= 0) return 0;
+    if (comp === 'monthly') {
+      var rm = rateBp / 120000;
+      var i, bal;
+      if (kind === 'deposit') {
+        bal = amount;
+        for (i = 0; i < months; i++) bal = bal * (1 + rm);
+        return Math.floor(bal) - amount;
+      }
+      bal = 0;
+      for (i = 0; i < months; i++) {
+        bal = (bal + amount) * (1 + rm);
+      }
+      return Math.floor(bal) - amount * months;
+    }
+    if (kind === 'deposit') {
+      return Number(BigInt(amount) * BigInt(rateBp) * BigInt(months) / 120000n);
+    }
+    return Number(BigInt(amount) * BigInt(rateBp) * BigInt(months) * BigInt(months + 1) / 240000n);
+  }
+
+  function taxGeneral(interest) {
+    var inc = bp10(interest, 1400);                       /* 소득세 14% */
+    var loc = Math.floor(inc / 100) * 10;                 /* 지방소득세 = 소득세의 10% */
+    return { income: inc, local: loc, farm: 0, total: inc + loc };
+  }
+
+  function taxPref(interest, pref) {
+    if (pref === 'low') {
+      var farm0 = bp10(interest, 140);                    /* 소득세 비과세 + 농특세 1.4% */
+      return { income: 0, local: 0, farm: farm0, total: farm0 };
+    }
+    if (pref === 'y2026') {
+      var inc6 = bp10(interest, 500);                     /* 소득세 5% */
+      var farm6 = bp10(interest, 90);                     /* 농특세 0.9% */
+      return { income: inc6, local: 0, farm: farm6, total: inc6 + farm6 };
+    }
+    if (pref === 'y2027') {
+      var inc7 = bp10(interest, 900);                     /* 소득세 9% */
+      var farm7 = bp10(interest, 50);                     /* 농특세 0.5% */
+      return { income: inc7, local: 0, farm: farm7, total: inc7 + farm7 };
+    }
+    return { income: 0, local: 0, farm: 0, total: 0 };
+  }
+
+  function taxIsa(interest, isa) {
+    var allow = ISA_ALLOWANCE[isa] !== undefined ? ISA_ALLOWANCE[isa] : 2000000;
+    var taxable = Math.max(0, interest - allow);
+    var inc = bp10(taxable, 900);                         /* 초과분 9% 분리과세 */
+    var loc = Math.floor(inc / 100) * 10;                 /* 지방소득세 0.9% */
+    return { income: inc, local: loc, farm: 0, total: inc + loc, taxable: taxable, allowance: allow };
+  }
+
+  function core(kind, amount, rateBp, months, comp, tax, sub, otherFin) {
+    var totalPrincipal = (kind === 'deposit') ? amount : amount * months;
+    var interest = calcInterest(kind, amount, rateBp, months, comp);
+
+    var prefInterest = interest;
+    var excessInterest = 0;
+    var limit = 0;
+    if (tax === 'exempt') limit = LIMIT_EXEMPT;
+    else if (tax === 'pref') limit = LIMIT_PREF;
+    if (limit && totalPrincipal > limit) {
+      prefInterest = Math.floor(interest * limit / totalPrincipal);
+      excessInterest = interest - prefInterest;
+    }
+
+    var t, agg;
+    if (tax === 'general') {
+      t = taxGeneral(interest);
+      agg = interest + otherFin;
+    } else if (tax === 'pref') {
+      var a = taxPref(prefInterest, sub);
+      var b = taxGeneral(excessInterest);
+      t = { income: a.income + b.income, local: a.local + b.local, farm: a.farm + b.farm, total: a.total + b.total };
+      agg = excessInterest + otherFin;
+    } else if (tax === 'exempt') {
+      var b2 = taxGeneral(excessInterest);
+      t = { income: b2.income, local: b2.local, farm: b2.farm, total: b2.total };
+      agg = excessInterest + otherFin;
+    } else if (tax === 'isa') {
+      t = taxIsa(interest, sub);
+      agg = otherFin;
+    } else {
+      t = taxGeneral(interest);
+      agg = interest + otherFin;
+    }
+
+    var after = interest - t.total;
+    var maturity = totalPrincipal + after;
+
+    var flags = [];
+    if (totalPrincipal <= 0) flags.push('empty');
+    if (limit && totalPrincipal > limit) flags.push('limit_exceeded');
+    if (agg > AGG_LIMIT) flags.push('over_20m');
+    if (tax === 'isa') {
+      if (months < 36) flags.push('isa_short');
+      if ((kind === 'deposit' && amount > LIMIT_ISA_ANNUAL) ||
+          (kind === 'installment' && amount * 12 > LIMIT_ISA_ANNUAL)) flags.push('isa_annual');
+      if (totalPrincipal > LIMIT_ISA_TOTAL) flags.push('isa_total');
+      if (interest > (ISA_ALLOWANCE[sub] !== undefined ? ISA_ALLOWANCE[sub] : 2000000)) flags.push('isa_taxable');
+    }
+    if (rateBp === 0) flags.push('zero_rate');
+
+    return {
+      kind: kind, amount: amount, total_principal: totalPrincipal, months: months,
+      rate_bp: rateBp, comp: comp, tax: tax, sub: sub,
+      interest_pre: interest, pref_interest: prefInterest, excess_interest: excessInterest,
+      income_tax: t.income, local_tax: t.local, farm_tax: t.farm, tax_total: t.total,
+      after_tax_interest: after, maturity: maturity,
+      agg_income: agg, other_fin: otherFin,
+      flags: flags
+    };
+  }
+
+  function normParams(P) {
+    P = P || {};
+    var kind = String(P.kind || 'deposit');
+    if (kind !== 'deposit' && kind !== 'installment') kind = 'deposit';
+    var amount = clamp(toInt(P.amount), 0, MAX_AMOUNT);
+    var rateBp = clamp(toInt(P.rate_bp), 0, MAX_RATE_BP);
+    var months = clamp(toInt(P.months === undefined ? 12 : P.months), 1, MAX_MONTHS);
+    var comp = String(P.comp || 'simple');
+    if (comp !== 'simple' && comp !== 'monthly') comp = 'simple';
+    var tax = String(P.tax || 'general');
+    if (['general', 'pref', 'exempt', 'isa'].indexOf(tax) < 0) tax = 'general';
+    var sub = String(P.sub === undefined ? '' : P.sub);
+    if (tax === 'pref' && ['low', 'y2026', 'y2027'].indexOf(sub) < 0) sub = 'y2027';
+    if (tax === 'isa' && ['general', 'seomin'].indexOf(sub) < 0) sub = 'general';
+    var otherFin = clamp(toInt(P.other_fin), 0, MAX_OTHER);
+    return { kind: kind, amount: amount, rateBp: rateBp, months: months, comp: comp, tax: tax, sub: sub, otherFin: otherFin };
+  }
+
+  function computeSavings(P) {
+    var n = normParams(P);
+    return core(n.kind, n.amount, n.rateBp, n.months, n.comp, n.tax, n.sub, n.otherFin);
+  }
+
+  function compare(P) {
+    var n = normParams(P);
+    var opts = [
+      ['general', 'general', ''],
+      ['pref_low', 'pref', 'low'],
+      ['pref_2026', 'pref', 'y2026'],
+      ['pref_2027', 'pref', 'y2027'],
+      ['exempt', 'exempt', ''],
+      ['isa_general', 'isa', 'general'],
+      ['isa_seomin', 'isa', 'seomin']
+    ];
+    var base = core(n.kind, n.amount, n.rateBp, n.months, n.comp, 'general', '', n.otherFin);
+    var out = [];
+    for (var i = 0; i < opts.length; i++) {
+      var r = core(n.kind, n.amount, n.rateBp, n.months, n.comp, opts[i][1], opts[i][2], n.otherFin);
+      out.push({
+        key: opts[i][0], tax: opts[i][1], sub: opts[i][2],
+        tax_total: r.tax_total, after_tax_interest: r.after_tax_interest,
+        maturity: r.maturity, diff_vs_general: r.after_tax_interest - base.after_tax_interest
+      });
+    }
+    return out;
+  }
+
+  function solveMonthly(P) {
+    P = P || {};
+    var target = clamp(toInt(P.target), 0, MAX_AMOUNT * MAX_MONTHS);
+    var rateBp = clamp(toInt(P.rate_bp), 0, MAX_RATE_BP);
+    var months = clamp(toInt(P.months === undefined ? 12 : P.months), 1, MAX_MONTHS);
+    var comp = String(P.comp || 'simple');
+    if (comp !== 'simple' && comp !== 'monthly') comp = 'simple';
+    var tax = String(P.tax || 'general');
+    if (['general', 'pref', 'exempt', 'isa'].indexOf(tax) < 0) tax = 'general';
+    var sub = String(P.sub === undefined ? '' : P.sub);
+    if (tax === 'pref' && ['low', 'y2026', 'y2027'].indexOf(sub) < 0) sub = 'y2027';
+    if (tax === 'isa' && ['general', 'seomin'].indexOf(sub) < 0) sub = 'general';
+    var otherFin = clamp(toInt(P.other_fin), 0, MAX_OTHER);
+
+    function mat(m) {
+      return core('installment', m, rateBp, months, comp, tax, sub, otherFin).maturity;
+    }
+
+    var monthly;
+    if (target <= 0) {
+      monthly = 0;
+    } else {
+      var lo = 0, hi = Math.min(1000000000000, target + 10);
+      while (lo < hi) {
+        var mid = Math.floor((lo + hi) / 2);
+        if (mat(mid) >= target) hi = mid;
+        else lo = mid + 1;
+      }
+      monthly = Math.min(Math.ceil(lo / 10) * 10, MAX_AMOUNT);
+    }
+
+    var r = core('installment', monthly, rateBp, months, comp, tax, sub, otherFin);
+    r.monthly = monthly;
+    r.target = target;
+    return r;
+  }
+
+  root.SVEngine = {
+    computeSavings: computeSavings,
+    compare: compare,
+    solveMonthly: solveMonthly,
+    calcInterest: calcInterest,
+    LIMITS: {
+      pref: LIMIT_PREF, exempt: LIMIT_EXEMPT, isa_total: LIMIT_ISA_TOTAL,
+      isa_annual: LIMIT_ISA_ANNUAL, isa_allowance: ISA_ALLOWANCE, agg: AGG_LIMIT,
+      max_amount: MAX_AMOUNT, max_months: MAX_MONTHS, max_rate_bp: MAX_RATE_BP, max_other: MAX_OTHER
+    }
+  };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script>
+/* 27호 2027 예·적금 이자·비과세 계산기 — 입력 바인딩·렌더링 (DOM 전용) */
+(function () {
+  'use strict';
+
+  var PERSONAS = {
+    dep10:   { kind: 'deposit', amount: '1,000', rate: '3.5', months: '12', comp: 'simple', tax: 'general', pref: 'y2027', isa: 'general', other: '0' },
+    pref30:  { kind: 'deposit', amount: '3,000', rate: '3.0', months: '12', comp: 'simple', tax: 'pref', pref: 'low', isa: 'general', other: '0' },
+    exempt50:{ kind: 'deposit', amount: '5,000', rate: '3.2', months: '24', comp: 'simple', tax: 'exempt', pref: 'y2027', isa: 'general', other: '0' },
+    inst50:  { kind: 'installment', amount: '50', rate: '3.5', months: '12', comp: 'simple', tax: 'general', pref: 'y2027', isa: 'general', other: '0' },
+    isa20:   { kind: 'deposit', amount: '2,000', rate: '4.0', months: '36', comp: 'simple', tax: 'isa', pref: 'y2027', isa: 'general', other: '0' },
+    goal12:  { kind: 'installment', amount: '82.018', rate: '3.5', months: '12', comp: 'simple', tax: 'general', pref: 'y2027', isa: 'general', other: '0', goal: '1,000', doSolve: true }
+  };
+  var DEFAULT = PERSONAS.dep10;
+
+  var TAX_LABEL = {
+    general: '일반과세 15.4%',
+    pref: '세금우대',
+    exempt: '비과세 종합저축 0%',
+    isa: 'ISA'
+  };
+  var PREF_LABEL = { low: '세금우대 1.4%', y2026: '세금우대 5.9%', y2027: '세금우대 9.5%' };
+  var PREF_SHORT = { low: '1.4% (소득요건 충족)', y2026: '5.9% (2026년 가입)', y2027: '9.5% (2027년 가입)' };
+  var ISA_LABEL = { general: 'ISA 일반형 (200만 원 비과세)', seomin: 'ISA 서민형 (400만 원 비과세)' };
+  var CMP_LABEL = {
+    general: ['일반과세', '15.4%'],
+    pref_low: ['세금우대 1.4%', '소득요건 충족'],
+    pref_2026: ['세금우대 5.9%', '2026년 가입'],
+    pref_2027: ['세금우대 9.5%', '2027년 가입'],
+    exempt: ['비과세 종합저축', '0%'],
+    isa_general: ['ISA 일반형', '200만 원 비과세 · 초과 9.9%'],
+    isa_seomin: ['ISA 서민형·농어민형', '400만 원 비과세 · 초과 9.9%']
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
+  function won(n) { return fmt(Math.round(Number(n) || 0)) + '원'; }
+  function toNum(v) { var d = String(v === null || v === undefined ? '' : v).replace(/[^0-9]/g, ''); return d ? parseInt(d, 10) : 0; }
+  function toDec(v) {
+    var s = String(v === null || v === undefined ? '' : v).replace(/[^0-9.]/g, '');
+    var i = s.indexOf('.');
+    if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, '');
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+  function pressed(attr) {
+    var el = document.querySelector('[' + attr + '][aria-pressed="true"]');
+    return el ? el.getAttribute(attr) : '';
+  }
+  function setPressed(attr, val) {
+    var els = document.querySelectorAll('[' + attr + ']');
+    for (var i = 0; i < els.length; i++) els[i].setAttribute('aria-pressed', els[i].getAttribute(attr) === val ? 'true' : 'false');
+  }
+  function rateStr(bp) { return (bp / 100).toFixed(2).replace(/\.?0+$/, '') || '0'; }
+
+  function readP() {
+    var kind = pressed('data-kind') || 'deposit';
+    var tax = pressed('data-tax') || 'general';
+    var sub = '';
+    if (tax === 'pref') sub = pressed('data-pref') || 'y2027';
+    else if (tax === 'isa') sub = pressed('data-isa') || 'general';
+    return {
+      kind: kind,
+      amount: Math.round(toDec($('amount').value) * 10000),
+      rate_bp: Math.round(toDec($('rate').value) * 100),
+      months: toNum($('months').value),
+      comp: pressed('data-comp') || 'simple',
+      tax: tax, sub: sub,
+      other_fin: toNum($('otherFin').value) * 10000
+    };
+  }
+
+  function taxLabelOf(P) {
+    if (P.tax === 'pref') return PREF_LABEL[P.sub] || PREF_LABEL.y2027;
+    if (P.tax === 'isa') return ISA_LABEL[P.sub] || ISA_LABEL.general;
+    return TAX_LABEL[P.tax] || TAX_LABEL.general;
+  }
+
+  function syncVisibility() {
+    var kind = pressed('data-kind') || 'deposit';
+    var tax = pressed('data-tax') || 'general';
+    $('prefField').hidden = tax !== 'pref';
+    $('isaField').hidden = tax !== 'isa';
+    $('goalField').hidden = kind !== 'installment';
+    $('amountChipsDep').hidden = kind !== 'deposit';
+    $('amountChipsInst').hidden = kind === 'deposit';
+    $('amountLabel').textContent = kind === 'deposit' ? '예치 원금' : '월 납입액';
+    $('amountOpt').textContent = kind === 'deposit' ? '만원 단위' : '매월 같은 금액 · 만원';
+    $('kindHint').innerHTML = kind === 'deposit'
+      ? '정기예금은 <b>원금 × 연이율 × 기간/12</b>(단리)로 계산합니다. 월복리는 <b>원금 × (1 + 연이율/12)<sup>개월</sup> − 원금</b>입니다.'
+      : '정기적금은 매월 납입액이 <b>1/12~n/12</b>씩 이자를 쌓는 적수 방식(<b>월납입 × 연이율 × n(n+1)/24</b>)으로 계산합니다. 12개월이면 적수 78개월입니다.';
+    $('amountHint').innerHTML = kind === 'deposit'
+      ? '1,000만 원 → <b>1,000</b>만 원(소수 셋째 자리까지 10원 단위 입력 가능). 세금우대 <b>3,000만 원</b>, 비과세종합저축 <b>5,000만 원</b>, ISA <b>1억 원</b>이 한도 경계입니다.'
+      : '월 50만 원 → <b>50</b>만 원. 세금우대 <b>3,000만 원</b>·비과세종합저축 <b>5,000만 원</b> 한도는 <b>월납입액 × 개월</b>로 판정합니다.';
+    $('taxHint').innerHTML = tax === 'general'
+      ? '일반과세는 <b>소득세 14% + 개인지방소득세 1.4% = 15.4%</b>입니다(소득세법 제129조, 지방세법 제103조의13). 세액은 각각 10원 미만을 절사합니다.'
+      : tax === 'pref' ? '<b>세금우대(조합등예탁금)</b>은 상호금융 조합 예탁금에 1인당 3,000만 원까지 적용합니다. 소득세·지방소득세 없이 농어촌특별세만 붙습니다(조세특례제한법 제89조의3).'
+      : tax === 'exempt' ? '<b>비과세 종합저축</b>은 소득세·지방소득세·농어촌특별세 모두 0%입니다. 65세 이상 기초연금 수급자·장애인 등 대상, 1인당 5,000만 원, 2028-12-31까지 가입(조세특례제한법 제88조의2).'
+      : '<b>ISA</b>는 순이익 200만 원(서민형·농어민형 400만 원)까지 비과세, 초과분 9.9% 분리과세입니다. 3년 이상 가입ㆍ연 2,000만 원ㆍ총 1억 원 한도(조세특례제한법 제91조의18).';
+  }
+
+  function interestExpr(P, r) {
+    var rate = (r.rate_bp / 100).toFixed(2) + '%';
+    if (P.kind === 'deposit') {
+      if (r.comp === 'monthly') {
+        return '원금 ' + fmt(r.amount) + '원 × (1 + ' + rate + '÷12)<sup>' + r.months + '</sup> − 원금';
+      }
+      return '원금 ' + fmt(r.amount) + '원 × ' + rate + ' × ' + r.months + '개월÷12';
+    }
+    if (r.comp === 'monthly') {
+      return '월 ' + fmt(r.amount) + '원 × Σ{(1 + ' + rate + '÷12)<sup>k</sup> − 1}, k = 1~' + r.months;
+    }
+    var n = r.months;
+    return '월 ' + fmt(r.amount) + '원 × ' + rate + ' × ' + n + '×' + (n + 1) + '÷24 (적수 ' + (n * (n + 1) / 2) + '개월)';
+  }
+
+  function render() {
+    syncVisibility();
+    var P = readP();
+    var r = SVEngine.computeSavings(P);
+    var ratePct = (r.rate_bp / 100).toFixed(2);
+
+    $('rbKind').textContent = (r.kind === 'deposit' ? '정기예금' : '정기적금') + ' · ' + (r.comp === 'simple' ? '단리' : '월복리');
+    $('rbTax').textContent = taxLabelOf(P);
+    $('rbRate').textContent = '연 ' + ratePct + '% · ' + r.months + '개월';
+
+    $('totalMat').innerHTML = fmt(r.maturity) + '<span class="won-unit">원</span>';
+    var yieldPct = r.total_principal > 0 ? (r.after_tax_interest / r.total_principal * 100) : 0;
+    $('matSub').innerHTML = '원금 ' + won(r.total_principal) + ' + 세후 이자 ' + won(r.after_tax_interest) +
+      ' · 기간 수익률 <b>' + yieldPct.toFixed(2) + '%</b>' +
+      (r.tax_total > 0 ? ' · 세금 ' + won(r.tax_total) : ' · 세금 0원');
+
+    $('vInterest').textContent = won(r.interest_pre);
+    $('vIncome').textContent = won(r.income_tax);
+    $('vLocal').textContent = won(r.local_tax);
+    $('vFarm').textContent = won(r.farm_tax);
+    $('vTax').textContent = won(r.tax_total);
+    $('vAfter').textContent = won(r.after_tax_interest);
+
+    /* 경고·안내 */
+    var w = [];
+    if (r.amount <= 0) w.push('<b>금액을 입력하세요.</b> 원금(또는 월 납입액)을 넣으면 이자와 세금을 계산합니다.');
+    if (r.flags.indexOf('zero_rate') >= 0 && r.amount > 0) w.push('<b>연 이자율이 0%</b>라 이자가 없습니다. 연 이자율을 입력하세요.');
+    if (r.flags.indexOf('limit_exceeded') >= 0) {
+      var lim = r.tax === 'exempt' ? 50000000 : 30000000;
+      var limName = r.tax === 'exempt' ? '비과세 종합저축 5,000만 원' : '세금우대(조합등예탁금) 3,000만 원';
+      w.push('<b>' + limName + ' 한도를 넘었습니다.</b> 한도 내 이자 ' + won(r.pref_interest) + '은(는) 특례 세율, 초과 원금에 비례하는 이자 ' + won(r.excess_interest) + '은(는) 일반과세 15.4%로 계산했습니다.');
+    }
+    if (r.flags.indexOf('over_20m') >= 0) w.push('<b>금융소득종합과세 대상.</b> 연간 과세 이자·배당이 다른 금융소득을 포함해 ' + won(r.agg_income) + '으로 <b>2,000만 원을 넘습니다</b>. 종합소득에 합산되어 실제 세금이 달라질 수 있습니다(소득세법 제14조 제3항 제6호).');
+    if (P.tax === 'pref' && P.sub === 'low') w.push('<b>세금우대 1.4%</b>는 직전 과세기간 총급여 7,000만 원 이하(근로소득만) 또는 종합소득금액 6,000만 원 이하이면서 조합원·소득확인 준조합원이 2026~2028년에 가입한 경우에만 적용됩니다(조세특례제한법 제89조의3 제2항).');
+    if (P.tax === 'exempt') w.push('<b>비과세 종합저축</b>은 65세 이상 기초연금 수급자·장애인 등 가입 대상이어야 하고, 가입할 때 비과세 적용을 신청해야 합니다. 2026년 이후 새로 가입하는 65세 이상은 기초연금 수급자만 가능합니다.');
+    if (r.flags.indexOf('isa_short') >= 0) w.push('<b>ISA는 의무가입기간 3년(36개월) 이상</b>입니다. 지금 기간(' + r.months + '개월)은 3년이 안 되어 중도해지 시 비과세 혜택을 추징합니다.');
+    if (r.flags.indexOf('isa_annual') >= 0) w.push('<b>ISA 연간 납입한도는 2,000만 원</b>입니다. 납입액이 한도를 넘으면 ISA에 넣을 수 없습니다(못 채운 한도는 다음 해로 이월, 총 1억 원).');
+    if (r.flags.indexOf('isa_total') >= 0) w.push('<b>ISA 총납입한도 1억 원</b>을 넘었습니다.');
+    if (r.flags.indexOf('isa_taxable') >= 0) w.push('<b>ISA 비과세 한도(' + fmt(P.sub === 'seomin' ? 4000000 : 2000000) + '원)를 넘는 이자 ' + won(r.interest_pre - (P.sub === 'seomin' ? 4000000 : 2000000)) + '에 9.9% 분리과세</b>가 붙습니다. 손익통산 후 순이익 기준입니다.');
+    if (r.kind === 'deposit' && r.comp === 'monthly') w.push('<b>월복리</b>는 이자를 매월 원금에 더하는 상품 기준입니다. 만기 일시지급 정기예금은 보통 단리로 계산합니다.');
+    $('resultWarn').innerHTML = w.join('<br>');
+    $('resultWarn').style.display = w.length ? 'block' : 'none';
+
+    /* 상세 배지 */
+    var badges = [];
+    badges.push('<span class="badge b-conf">' + (r.kind === 'deposit' ? '정기예금 거치식' : '정기적금 정액적립식') + ' · ' + (r.comp === 'simple' ? '단리' : '월복리') + '</span>');
+    badges.push('<span class="badge b-conf">' + taxLabelOf(P) + '</span>');
+    if (r.tax === 'pref' || r.tax === 'exempt') {
+      badges.push('<span class="badge ' + (r.flags.indexOf('limit_exceeded') >= 0 ? 'b-unk' : 'b-conf') + '">' + (r.flags.indexOf('limit_exceeded') >= 0 ? '한도 초과 분할' : '한도 내') + '</span>');
+    }
+    if (r.flags.indexOf('over_20m') >= 0) badges.push('<span class="badge b-unk">금융소득 2,000만 원 초과</span>');
+    else badges.push('<span class="badge b-conf">과세 금융소득 ' + fmt(r.agg_income) + '원 (2,000만 원 이하)</span>');
+    $('detailBadges').innerHTML = badges.join('');
+
+    /* 상세 표 */
+    var rows = '';
+    rows += '<tr><td>세전 이자</td><td data-label="계산">' + interestExpr(P, r) + '</td><td class="num" data-label="금액">' + won(r.interest_pre) + '</td></tr>';
+
+    var prefPortion = false;
+    if ((r.tax === 'pref' || r.tax === 'exempt') && r.excess_interest > 0) {
+      prefPortion = true;
+      var limText = r.tax === 'exempt' ? '5,000만 원' : '3,000만 원';
+      rows += '<tr><td class="subrow">한도 내 이자 (' + limText + ')</td><td data-label="계산">세전 이자 × 한도 ÷ 납입원금</td><td class="num" data-label="금액">' + won(r.pref_interest) + '</td></tr>';
+      rows += '<tr><td class="subrow">한도 초과 이자</td><td data-label="계산">세전 이자 − 한도 내 이자 → 일반과세</td><td class="num" data-label="금액">' + won(r.excess_interest) + '</td></tr>';
+    }
+
+    var incExpr, locExpr, farmExpr;
+    if (r.tax === 'general') {
+      incExpr = '이자 × 14% (소득세법 제129조)';
+      locExpr = '소득세 × 10% (지방세법 제103조의13)';
+      farmExpr = '—';
+    } else if (r.tax === 'pref' && P.sub === 'low') {
+      incExpr = '비과세 (0%)';
+      locExpr = '— (지방소득세 없음)';
+      farmExpr = '이자 × 1.4% = (14% − 0%) × 10%';
+    } else if (r.tax === 'pref' && P.sub === 'y2026') {
+      incExpr = '이자 × 5% (2026년 가입)';
+      locExpr = '— (지방소득세 없음)';
+      farmExpr = '이자 × 0.9% = (14% − 5%) × 10%';
+    } else if (r.tax === 'pref' && P.sub === 'y2027') {
+      incExpr = '이자 × 9% (2027년 가입)';
+      locExpr = '— (지방소득세 없음)';
+      farmExpr = '이자 × 0.5% = (14% − 9%) × 10%';
+    } else if (r.tax === 'exempt') {
+      incExpr = '비과세 (0%)';
+      locExpr = '—';
+      farmExpr = '—';
+    } else if (r.tax === 'isa') {
+      var allow = P.sub === 'seomin' ? 4000000 : 2000000;
+      incExpr = 'max(0, 이자 − ' + fmt(allow) + '원) × 9%';
+      locExpr = '소득세 × 10% (0.9%)';
+      farmExpr = '—';
+    } else {
+      incExpr = '이자 × 14%';
+      locExpr = '소득세 × 10%';
+      farmExpr = '—';
+    }
+    if (prefPortion) {
+      incExpr += ' + 초과분 × 14%';
+      if (r.tax === 'pref' && P.sub === 'low') farmExpr += ' (한도 내 이자 기준)';
+    }
+    rows += '<tr class="sep"><td>소득세</td><td data-label="계산">' + incExpr + '</td><td class="num" data-label="금액">' + won(r.income_tax) + '</td></tr>';
+    rows += '<tr><td>개인지방소득세</td><td data-label="계산">' + locExpr + '</td><td class="num" data-label="금액">' + won(r.local_tax) + '</td></tr>';
+    rows += '<tr><td>농어촌특별세</td><td data-label="계산">' + farmExpr + '</td><td class="num" data-label="금액">' + won(r.farm_tax) + '</td></tr>';
+    rows += '<tr class="sep"><td>세금 합계</td><td data-label="계산">소득세 + 지방소득세 + 농어촌특별세</td><td class="num" data-label="금액">' + won(r.tax_total) + '</td></tr>';
+    rows += '<tr><td>세후 이자</td><td data-label="계산">세전 이자 − 세금</td><td class="num" data-label="금액">' + won(r.after_tax_interest) + '</td></tr>';
+    rows += '<tr class="sep"><td>만기 수령액</td><td data-label="계산">' + (r.kind === 'deposit' ? '원금 ' + fmt(r.amount) + '원' : '월 ' + fmt(r.amount) + '원 × ' + r.months + '개월 = ' + fmt(r.total_principal) + '원') + ' + 세후 이자</td><td class="num" data-label="금액">' + won(r.maturity) + '</td></tr>';
+    $('detailBody').innerHTML = rows;
+
+    /* 계산식 */
+    var f = '';
+    f += '<div class="eq"><b>세전 이자</b> = ' + interestExpr(P, r) + ' = <b>' + won(r.interest_pre) + '</b> (원 미만 절사)</div>';
+    if (r.tax === 'general') {
+      f += '<div class="eq"><b>소득세</b> = ' + won(r.interest_pre) + ' × 14% = <b>' + won(r.income_tax) + '</b> (10원 미만 절사)</div>';
+      f += '<div class="eq"><b>개인지방소득세</b> = ' + won(r.income_tax) + ' × 10% = <b>' + won(r.local_tax) + '</b></div>';
+    } else if (r.tax === 'pref') {
+      f += '<div class="eq"><b>소득세</b> = ' + won(r.pref_interest) + ' × ' + (P.sub === 'low' ? '0' : P.sub === 'y2026' ? '5' : '9') + '% = <b>' + won(r.income_tax) + '</b></div>';
+      f += '<div class="eq"><b>농어촌특별세</b> = ' + won(r.pref_interest) + ' × ' + (P.sub === 'low' ? '1.4' : P.sub === 'y2026' ? '0.9' : '0.5') + '% = <b>' + won(r.farm_tax) + '</b>' + (r.excess_interest > 0 ? ' · 초과분 ' + won(r.excess_interest) + ' × 14% 소득세 포함' : '') + '</div>';
+    } else if (r.tax === 'exempt') {
+      f += '<div class="eq"><b>소득세·지방소득세·농특세</b> = 0원' + (r.excess_interest > 0 ? ' · 한도 초과 이자 ' + won(r.excess_interest) + ' × 15.4%는 일반과세' : '') + '</div>';
+    } else if (r.tax === 'isa') {
+      var allow2 = P.sub === 'seomin' ? 4000000 : 2000000;
+      f += '<div class="eq"><b>ISA 과세 대상</b> = max(0, ' + won(r.interest_pre) + ' − ' + fmt(allow2) + '원) = <b>' + won(Math.max(0, r.interest_pre - allow2)) + '</b></div>';
+      f += '<div class="eq"><b>소득세</b> = ' + won(Math.max(0, r.interest_pre - allow2)) + ' × 9% = <b>' + won(r.income_tax) + '</b> · <b>지방소득세</b> = ' + won(r.local_tax) + '</div>';
+    }
+    f += '<div class="eq"><b>세후 이자</b> = ' + won(r.interest_pre) + ' − ' + won(r.tax_total) + ' = <b>' + won(r.after_tax_interest) + '</b></div>';
+    f += '<div class="eq"><b>만기 수령액</b> = 원금 ' + won(r.total_principal) + ' + 세후 이자 ' + won(r.after_tax_interest) + ' = <b>' + won(r.maturity) + '</b></div>';
+    $('detailFormula').innerHTML = f;
+
+    $('detailNote').innerHTML = '세액은 세목별로 10원 미만을 절사했습니다(국고금 관리법 제47조). 소득세법 제86조의 소액부징수(원천징수세액 1천 원 미만)는 이자소득에 적용되지 않습니다. 실제 금융회사는 일수(365일) 기준·우대금리·끝수 처리가 달라 몇 원~몇십 원 차이가 날 수 있습니다.';
+
+    /* 과세 유형 7종 비교 */
+    var cmp = SVEngine.compare(P);
+    var chosenKey = r.tax === 'general' ? 'general' : r.tax === 'pref' ? ('pref_' + (P.sub === 'low' ? 'low' : P.sub === 'y2026' ? '2026' : '2027')) : r.tax === 'exempt' ? 'exempt' : ('isa_' + P.sub);
+    var bestVal = -1;
+    for (var i = 0; i < cmp.length; i++) if (cmp[i].after_tax_interest > bestVal) bestVal = cmp[i].after_tax_interest;
+    var crow = '';
+    for (var j = 0; j < cmp.length; j++) {
+      var c = cmp[j];
+      var lab = CMP_LABEL[c.key] || [c.key, ''];
+      var isSel = c.key === chosenKey;
+      var isBest = c.after_tax_interest === bestVal;
+      var diff = c.diff_vs_general;
+      crow += '<tr class="' + (isSel ? 'is-sel' : '') + (isBest ? ' is-best' : '') + '">' +
+        '<td>' + lab[0] + (isSel ? '<span class="best">선택</span>' : '') + (isBest && !isSel ? '<span class="best">최고</span>' : '') +
+        '<span class="mini">' + lab[1] + '</span></td>' +
+        '<td class="num" data-label="세금">' + won(c.tax_total) + '</td>' +
+        '<td class="num" data-label="세후 이자">' + won(c.after_tax_interest) + '</td>' +
+        '<td class="num" data-label="만기 수령액">' + won(c.maturity) + '</td>' +
+        '<td class="num" data-label="일반과세 대비">' + (diff > 0 ? '+' + won(diff) : '—') + '</td></tr>';
+    }
+    $('compareBody').innerHTML = crow;
+    $('compareNote').innerHTML = '세금우대(3,000만 원)·비과세 종합저축(5,000만 원)은 한도를 넘는 원금의 이자를 일반과세 15.4%로 나누어 계산했습니다. ISA는 3년 이상 가입·손익통산 후 만기 정산 기준이며 200만·400만 원 비과세 한도는 계좌(계약기간) 기준입니다. 세금우대 1.4%·비과세·ISA는 가입 자격이 있어야 합니다.';
+
+    $('liveStatus').textContent = '계산 완료: 세전 이자 ' + won(r.interest_pre) + ', 세금 ' + won(r.tax_total) + ', 세후 이자 ' + won(r.after_tax_interest) + ', 만기 수령액 ' + won(r.maturity) + '.';
+  }
+
+  /* ── 목표 금액 역산 ─────────────────────────────────────────────────── */
+  function solveGoal() {
+    var P = readP();
+    var target = toNum($('goal').value) * 10000;
+    var res = SVEngine.solveMonthly({
+      target: target,
+      rate_bp: P.rate_bp,
+      months: P.months,
+      comp: P.comp,
+      tax: P.tax,
+      sub: P.sub,
+      other_fin: P.other_fin
+    });
+    var monthly = res.monthly;
+    /* 만원 단위 소수 셋째 자리(=10원)로 정확히 표기 */
+    $('amount').value = (monthly / 10000).toFixed(3).replace(/\.?0+$/, '');
+    $('goalOut').innerHTML = '월 <b>' + won(monthly) + '</b> × ' + res.months + '개월 → 세후 만기 <b>' + won(res.maturity) + '</b> (세전 이자 ' + won(res.interest_pre) + ' · 세금 ' + won(res.tax_total) + ')';
+    render();
+  }
+
+  /* ── 페르소나 ────────────────────────────────────────────────────────── */
+  function applyPersona(name) {
+    var p = PERSONAS[name] || DEFAULT;
+    setPressed('data-kind', p.kind);
+    setPressed('data-comp', p.comp);
+    setPressed('data-tax', p.tax);
+    setPressed('data-pref', p.pref);
+    setPressed('data-isa', p.isa);
+    $('amount').value = p.amount;
+    $('rate').value = p.rate;
+    $('months').value = p.months;
+    $('otherFin').value = p.other;
+    $('goal').value = p.goal || '1,000';
+    if (p.doSolve) {
+      syncVisibility();
+      solveGoal();
+    } else {
+      $('goalOut').textContent = '목표 금액을 넣고 월 납입액 역산을 누르면, 지금 설정한 기간·이율·이자 방식·과세 유형으로 그 목표(세후 만기 수령액)에 닿는 월 납입액(10원 단위 올림)을 구해 위 금액 칸에 채웁니다.';
+      render();
+    }
+  }
+
+  /* ── 이벤트 ──────────────────────────────────────────────────────────── */
+  ['data-kind', 'data-comp', 'data-tax', 'data-pref', 'data-isa'].forEach(function (attr) {
+    document.querySelectorAll('[' + attr + ']').forEach(function (b) {
+      b.addEventListener('click', function () {
+        setPressed(attr, b.getAttribute(attr));
+        render();
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-amount]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $('amount').value = fmt(toNum(b.getAttribute('data-amount')));
+      render();
+    });
+  });
+  document.querySelectorAll('[data-rate]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $('rate').value = b.getAttribute('data-rate');
+      render();
+    });
+  });
+  document.querySelectorAll('[data-months]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      $('months').value = b.getAttribute('data-months');
+      render();
+    });
+  });
+  document.querySelectorAll('[data-persona]').forEach(function (b) {
+    b.addEventListener('click', function () { applyPersona(b.getAttribute('data-persona')); });
+  });
+
+  function bindComma(id, cb) {
+    $(id).addEventListener('input', function () {
+      var v = toNum(this.value);
+      this.value = v ? fmt(v) : '';
+      if (cb) cb();
+    });
+  }
+  bindComma('otherFin', render);
+  bindComma('goal', null);
+  /* 금액은 만원 단위, 소수 셋째 자리(10원 단위)까지 허용 */
+  $('amount').addEventListener('input', function () {
+    var s = this.value.replace(/[^0-9.]/g, '');
+    var i = s.indexOf('.');
+    if (i >= 0) s = s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, '').slice(0, 3);
+    this.value = s;
+    render();
+  });
+  $('rate').addEventListener('input', function () {
+    this.value = this.value.replace(/[^0-9.]/g, '');
+    render();
+  });
+  $('months').addEventListener('input', function () {
+    this.value = this.value.replace(/[^0-9]/g, '');
+    render();
+  });
+
+  $('calcBtn').addEventListener('click', function () {
+    render();
+    var el = $('result');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('goalBtn').addEventListener('click', function () {
+    if ((pressed('data-kind') || 'deposit') !== 'installment') {
+      setPressed('data-kind', 'installment');
+      syncVisibility();
+    }
+    solveGoal();
+  });
+  $('resetBtn').addEventListener('click', function () { applyPersona('dep10'); });
+
+  applyPersona('dep10');
+})();
+</script>
+</body>
+</html>
