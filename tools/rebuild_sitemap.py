@@ -7,6 +7,8 @@ priority 0.9 를 받고 사이트맵 앞쪽에 몰려 있던 구성을, 생활 �
 사이트맵에서 아예 빼서, 색인되는 URL은 정보·도구·가이드만 남긴다.
 2026-12-21 클린 모드(P0): 미출시 앱(Notevy 3쪽)·법적 고지(/senior-care-privacy/),
 제휴 링크가 몰린 /deals/(대안 B)도 `noindex, follow`로 돌리고 사이트맵에서 뺀다.
+2026-12-26: 무인민원발급기·민원24 가이드 정리 — /minwon24/ 허브, 시·군 36곳,
+/guides/minwon24-night-guide.html 은 리디렉트 스텁이 돼 사이트맵에서 뺀다(43 URL).
 
     python3 tools/rebuild_sitemap.py           # 다시 쓰기
     python3 tools/rebuild_sitemap.py --check   # 규칙과 다르면 종료 코드 1
@@ -22,7 +24,7 @@ LASTMOD = "2026-12-15"
 # 이번 실행에서 실제로 고친 URL만 lastmod를 올린다. 전체를 매번 올리면 lastmod 신호가
 # 무의미해지므로(Google은 신뢰할 수 없는 lastmod를 무시한다) 페이지별로 따로 적는다.
 LASTMOD_BY_PATH = {
-    "/en/korea-wh/": "2026-12-22",
+    "/en/korea-wh/": "2026-12-26",
     "/en/korea-wh/pay/": "2026-12-22",
     "/ai-office/": "2026-12-25",
     "/refund-calculator/": "2026-12-25",
@@ -30,10 +32,10 @@ LASTMOD_BY_PATH = {
     # 2026-12-19: 양주시 17단계 신설 + 36개 지역 동기화(허브·소개·문의·방침·야간 가이드·가이드)
     "/yangju/": "2026-12-24",
     "/minwon24/": "2026-12-24",
-    "/about/": "2026-12-25",
-    "/contact/": "2026-12-24",
+    "/about/": "2026-12-26",
+    "/contact/": "2026-12-26",
     # 2026-12-22 13라운드: /contact/ 최종 수정일·정정 안내 문구·중복 링크 정리, /about/ 중복 링크 정리
-    "/privacy.html": "2026-12-25",
+    "/privacy.html": "2026-12-26",
     "/guides/minwon24-night-guide.html": "2026-12-24",
     "/guides/juhyu-guide.html": "2026-12-25",
     # 2026-12-24 8시간 자율가동 1라운드: BreadcrumbList JSON-LD 보강(계산기 3·허브·가이드 3) + juhyu WebApplication url
@@ -118,7 +120,7 @@ LASTMOD_BY_PATH = {
     # 2026-12-24: /nz-wh-calculator/ 신설 + 허브·연관 카드·상호 링크 동기화
     "/nz-wh-calculator/": "2026-12-24",
     # 2026-12-25: /2027-changes/ 신설 + 허브·가이드·소개·방침 동기화
-    "/2027-changes/": "2026-12-25",
+    "/2027-changes/": "2026-12-26",
     # 2026-12-25: /youth-benefit-calculator/ 신설 + 허브·가이드·소개·방침·2027-changes 디렉터리 동기화
     "/youth-benefit-calculator/": "2026-12-25",
     # 2026-12-25: /health-dependent-calculator/ 신설 + 허브·가이드·소개·방침·2027-changes 디렉터리 동기화
@@ -134,12 +136,12 @@ LASTMOD_BY_PATH = {
     # 2026-12-22 AdSense P1-1·P1-3·P2-1·P2-2·P2-3 패치: 접힘 기준표 open·워홀 급여 안내 접힘 해소·사건파일 세계관 보강
     "/ja/korea-wh/pay/": "2026-12-22",
     "/welfare/": "2026-12-25",
-    "/": "2026-12-25",
+    "/": "2026-12-26",
     # 2026-12-22 클린 모드 본문 /deals/ 링크 13개(11쪽) 숨김·교체 — 나머지 6쪽 lastmod 갱신
-    "/life-roi/": "2026-12-24",
-    "/ja/korea-wh/": "2026-12-22",
+    "/life-roi/": "2026-12-26",
+    "/ja/korea-wh/": "2026-12-26",
     "/survey/": "2026-12-24",
-    "/guides/": "2026-12-25",
+    "/guides/": "2026-12-26",
     "/juhyu-calculator/": "2026-12-24",
 }
 
@@ -173,11 +175,13 @@ for _c in CITIES:
 LASTMOD_BY_PATH["/seocheon/"] = "2026-12-25"
 LASTMOD_BY_PATH["/cheonan/"] = "2026-12-25"
 
+# 2026-12-26: 무인민원발급기·민원24 가이드 정리 — 허브·시군 36곳·야간 가이드는
+# 경량 리디렉트 스텁(noindex,nofollow → 홈)이 돼 사이트맵에서 뺀다.
+RETIRED_PAGES = ("/minwon24/", "/guides/minwon24-night-guide.html") + tuple(f"/{c}/" for c in CITIES)
+
 # (경로, priority, changefreq) — 정보·도구·가이드 먼저, 게임·실험은 뒤
 PAGES = (
-    [("/", "1.0", "daily"),
-     ("/minwon24/", "0.9", "weekly")]
-    + [(f"/{c}/", "0.8", "weekly") for c in CITIES]
+    [("/", "1.0", "daily")]
     + [("/juhyu-calculator/", "0.8", "weekly"),
        ("/life-roi/", "0.8", "weekly"),
        ("/refund-calculator/", "0.8", "weekly"),
@@ -207,7 +211,6 @@ PAGES = (
        ("/savings-interest-calculator/", "0.8", "weekly"),
        ("/guides/", "0.8", "weekly"),
        ("/guides/juhyu-guide.html", "0.8", "monthly"),
-       ("/guides/minwon24-night-guide.html", "0.8", "monthly"),
        ("/about/", "0.6", "monthly"),
        ("/contact/", "0.5", "yearly"),
        ("/privacy.html", "0.3", "yearly"),
@@ -239,6 +242,7 @@ def build():
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, prio, freq in PAGES:
         assert path not in GAME_NOINDEX_PAGES and path not in CLEAN_NOINDEX_PAGES, path
+        assert path not in RETIRED_PAGES, path
         lastmod = LASTMOD_BY_PATH.get(path, LASTMOD)
         out += ["  <url>",
                 f"    <loc>{SITE}{path}</loc>",
@@ -261,9 +265,9 @@ def main():
     old = io.open(path, encoding="utf-8").read()
     old_urls = sorted(current_urls())
     new_urls = sorted(f"{SITE}{p}" for p, _, _ in PAGES)
-    stray = [u for u in old_urls if u.replace(SITE, "") in GAME_NOINDEX_PAGES + CLEAN_NOINDEX_PAGES]
+    stray = [u for u in old_urls if u.replace(SITE, "") in GAME_NOINDEX_PAGES + CLEAN_NOINDEX_PAGES + RETIRED_PAGES]
     if stray and "--check" in sys.argv:
-        print("  noindex 페이지가 사이트맵에 남아 있음:", stray)
+        print("  noindex·정리 페이지가 사이트맵에 남아 있음:", stray)
     if "--check" in sys.argv:
         ok = old == want and old_urls == new_urls
         print("sitemap:", "일치" if ok else "재생성 필요")

@@ -44,6 +44,25 @@ NOINDEX_PAGES = {
 }
 # 사이트맵에 넣지 않는 파일 (리디렉션·검증 파일)
 SKIP_PAGES = {"404.html", "juhyu/index.html", "study/index.html", "google6abca4ca311725f2.html"}
+# 2026-12-26: 무인민원발급기·민원24 가이드 정리 — 허브(/minwon24/), 시·군 36곳,
+# /guides/minwon24-night-guide.html 은 경량 리디렉트 스텁(noindex,nofollow → 홈)이 됐다.
+MINWON_CITY_SLUGS = (
+    "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
+    "yesan", "gyeryong", "buyeo", "taean", "geumsan", "seocheon", "cheongyang",
+    "pyeongtaek", "anseong", "osan", "hwaseong", "suwon", "yongin", "siheung", "gimpo",
+    "bucheon", "anyang", "seongnam", "paju", "uijeongbu", "gwangmyeong", "gunpo",
+    "uiwang", "hanam", "gwacheon", "guri", "namyangju", "yangju",
+)
+REDIRECT_PAGES = {"minwon24/index.html", "guides/minwon24-night-guide.html"} | {
+    f"{s}/index.html" for s in MINWON_CITY_SLUGS}
+RETIRED_URLS = ("/minwon24/", "/guides/minwon24-night-guide.html") + tuple(f"/{s}/" for s in MINWON_CITY_SLUGS)
+REDIRECT_MARKERS = (
+    '<meta name="robots" content="noindex, nofollow">',
+    '<meta http-equiv="refresh" content="0; url=https://bykosh.com/">',
+    '<link rel="canonical" href="https://bykosh.com/">',
+    '<script>window.location.replace("https://bykosh.com/");</script>',
+    '<a href="https://bykosh.com/">',
+)
 # GA4를 넣지 않는 예외 (없음 — pickle-room은 NOINDEX_DIRS에서 이미 빠짐)
 GA_EXEMPT = set()
 # 판매자 목록(Product·Offer) 마크업을 둘 수 있는 페이지 — 자체 결제가 되는 제품 페이지만.
@@ -52,7 +71,7 @@ GA_EXEMPT = set()
 # (2026-12-07 /deals/ · 2026-12-13 /ai-office/ ‘category’ 값 오류)
 PRODUCT_ALLOWED = set()
 
-problems = {"links": [], "sitemap": [], "canonical": [], "noindex": [], "ga": [], "jsonld": [], "head": []}
+problems = {"links": [], "sitemap": [], "canonical": [], "noindex": [], "ga": [], "jsonld": [], "head": [], "redirect": []}
 
 
 def walk_html():
@@ -89,7 +108,10 @@ def read_sitemap():
     dups = sorted({u for u in locs if locs.count(u) > 1})
     if dups:
         problems["sitemap"].append(f"중복 URL: {dups}")
+    retired_urls = {SITE + u for u in RETIRED_URLS}
     for loc in locs:
+        if loc in retired_urls:
+            problems["sitemap"].append(f"정리된 URL이 사이트맵에 남음: {loc}")
         target = url_to_file(loc)
         if target is None:
             problems["sitemap"].append(f"도메인 불일치: {loc}")
@@ -144,6 +166,10 @@ def check_head(locs):
         else:
             page_url = f"{SITE}/{r}"
         in_sitemap = page_url in sitemap_set
+
+        if r in REDIRECT_PAGES:
+            # 경량 리디렉트 스텁 — GA·title 대신 check_redirects()에서 표식을 검증한다.
+            continue
 
         if r.startswith(NOINDEX_DIRS) and not is_noindex:
             problems["noindex"].append(f"{r}: demo/pickle-room은 noindex여야 함")
@@ -260,6 +286,37 @@ def check_jsonld():
                     f"{r}: Product 마크업 — 자체 결제 페이지가 아니면 넣지 않는다"
                     " (PRODUCT_ALLOWED 참고)"
                 )
+
+
+def check_redirects():
+    """정리된 38개 경로가 경량 리디렉트 스텁(홈으로 이동)인지 확인한다."""
+    bad = []
+    for p in sorted(REDIRECT_PAGES):
+        path = os.path.join(ROOT, p)
+        if not os.path.exists(path):
+            bad.append(f"{p}: 리디렉트 스텁 없음")
+            continue
+        html = open(path, encoding="utf-8").read()
+        for marker in REDIRECT_MARKERS:
+            if marker not in html:
+                bad.append(f"{p}: 리디렉트 스텁 표식 누락 {marker[:48]}")
+    return bad
+
+
+def check_retired_links():
+    """살아남은 페이지에 정리된 민원24·무인민원발급기 페이지 링크가 남지 않았는지 확인한다."""
+    bad = []
+    pat = re.compile(r'href=["\'](?:https://bykosh\.com)?(%s)["\']'
+                     % "|".join(re.escape(u) for u in RETIRED_URLS))
+    for path in walk_html():
+        r = rel(path)
+        if r in REDIRECT_PAGES:
+            continue
+        body = re.sub(r"<!--.*?-->", "", open(path, encoding="utf-8").read(), flags=re.S)
+        m = pat.search(body)
+        if m:
+            bad.append(f"{r}: 정리된 페이지 링크 남음 ({m.group(0)[:60]})")
+    return bad
 
 
 def check_live(locs):
@@ -452,6 +509,8 @@ def main():
     check_head(locs)
     check_jsonld()
     check_deals_editorial()
+    problems["redirect"].extend(check_redirects())
+    problems["redirect"].extend(check_retired_links())
     print(f"사이트맵 {len(locs)} URL · HTML {sum(1 for _ in walk_html())}개 검사")
 
     if args.live:

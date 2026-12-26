@@ -14,7 +14,11 @@
 
 2026-12-22 AdSense 클린 모드 P1-2 후속(본문): 사이트맵 67 URL 의 <main> 본문에 남은 /deals/
 링크 13개(11쪽)와 사이트맵 밖 noindex 5쪽(게임 4종·/notevy/)의 /deals/ 링크를 클린 모드에서
-숨기거나 /guides/·/health-insurance-calculator/·/minwon24/ 등 정보 페이지로 바꾼다.
+숨기거나 /guides/·/health-insurance-calculator/ 등 정보 페이지로 바꾼다.
+
+2026-12-26: 무인민원발급기·민원24 가이드 정리 — 허브(/minwon24/), 시·군 36곳,
+/guides/minwon24-night-guide.html 을 경량 리디렉트 스텁으로 바꾸고, 공통 네비·연관 카드·
+지역 목록·홈 카드에서 민원24 를 뺀다. 정리된 38개 경로는 apply/check 대상에서 빠진다.
 원문 앵커는 `<!-- BK-MAIN-DEALS-OFF:<key>:<base64> -->` 마커에 넣어 두었다가 `--paid` 에서
 원래 문구와 자리 그대로 되돌린다. BK-REL 연관 카드의 deals 카드는 클린 모드에서 다른 무료 카드로
 교체하고 `--paid` 에서 deals 카드로 되돌린다.
@@ -41,7 +45,7 @@ CHIP_END = "<!-- BK-CHIPS:END -->"
 # 2026-12-21: AdSense 클린 모드(P0-5) — 홈·허브로 가는 동선을 살리려고 민원24 메뉴를 복원한다.
 # 2026-12-22: AdSense 클린 모드(P1-2) — /deals/ 링크는 클린 모드에서 전역 네비·푸터에서 숨기고 --paid 로만 복원한다.
 NAV = {
-    "ko": [("생활도구", "/#tools"), ("민원24", "/minwon24/"), ("자취핫딜", "/deals/"), ("가이드", "/guides/"), ("게임", "/#games"), ("소개", "/about/")],
+    "ko": [("생활도구", "/#tools"), ("자취핫딜", "/deals/"), ("가이드", "/guides/"), ("게임", "/#games"), ("소개", "/about/")],
     "en": [("Tools", "/#tools"), ("Deals", "/deals/"), ("Guides", "/guides/"), ("Games", "/#games"), ("About", "/about/")],
     "ja": [("ツール", "/#tools"), ("お買い得", "/deals/"), ("ガイド", "/guides/"), ("ゲーム", "/#games"), ("サイト紹介", "/about/")],
 }
@@ -81,7 +85,6 @@ CARDS = {
     "roi": ("생활도구", "라이프 ROI 계산기", "실질 시급·자취 정산·시간과 돈 비교", "/life-roi/"),
     "refund": ("세금 환급", "월세·3.3% 환급 계산기", "월세 세액공제 17%와 5월 종소세 환급", "/refund-calculator/"),
     "deals": ("자취 살림", "자취방 살림·겨울나기 20종", "첫 달 예산표와 겨울 전기요금 예시까지", "/deals/"),
-    "minwon": ("민원24", "무인민원발급기 위치 안내", "충남·경기 36개 시군 설치장소와 운영시간", "/minwon24/"),
     "ai-office": ("AI 오피스", "AI 오피스 구축 키트", "10쪽 무료 미리보기 · AI 비서 3명 팀 만드는 75쪽", "/ai-office/"),
     "welfare": ("복지", "사회복지 프로포절·예산 통합관리 팩", "14규칙 자동 검증 · Deluxe 6종 29,900원", "/welfare/"),
     "welfarecalc": ("복지 예산", "복지 보조금 비목·단가 검증 계산기", "프로포절 예산 5개 비목 비율·단가 상한 1분 점검", "/welfare-calculator/"),
@@ -100,7 +103,6 @@ CARDS_EN = {
     "roi": ("Tools", "Life ROI calculator", "Real hourly wage, flat costs and time vs money", "/life-roi/"),
     "refund": ("Refunds", "Rent tax credit & 3.3% refund", "Rent credit 17% and May income tax refund", "/refund-calculator/"),
     "deals": ("Living", "20 winter picks for a first flat", "First-month budget and power-bill examples", "/deals/"),
-    "minwon": ("Minwon24", "24h self-service kiosk map", "Kiosk locations and hours across 36 cities", "/minwon24/"),
     "ai-office": ("AI office", "AI office build kit", "Free 10-page preview · 75-page guide to a 3-assistant team", "/ai-office/"),
     "sheet": ("Template", "2027 shift pay & holiday sheet", "6,900 KRW · shifts, absences and night pay in one file", "https://www.latpeed.com/products/mdcw2"),
     "guides": ("Guides", "bykosh guide collection", "Weekly holiday pay, night walk and island survival", "/guides/"),
@@ -114,7 +116,6 @@ CARDS_JA = {
     "roi": ("ツール", "ライフROI計算機", "実質時給・一人暮らし精算・時間とお金の比較", "/life-roi/"),
     "refund": ("税金還付", "家賃・3.3%還付計算機", "家賃税額控除17%と5月の所得税還付", "/refund-calculator/"),
     "deals": ("暮らし", "一人暮らし冬の必需品20選", "初月予算表と電気代の例まで", "/deals/"),
-    "minwon": ("ミョンウォン24", "無人証明発給機の案内", "忠南・京畿36市郡の設置場所と運営時間", "/minwon24/"),
     "ai-office": ("AIオフィス", "AIオフィス構築キット", "10ページ無料プレビュー・AI秘書3人チームの75ページ", "/ai-office/"),
     "sheet": ("有料テンプレート", "2027年 給与・週休手当シート", "6,900ウォン・欠勤・交代・夜勤まで1ファイルで月次精算", "https://www.latpeed.com/products/mdcw2"),
     "guides": ("ガイド", "bykosh ガイド集", "週休手当の条件・夜道攻略・無人島サバイバル", "/guides/"),
@@ -157,20 +158,24 @@ def sponsored_url(href, medium, key):
         put("utm_content", UTM_CONTENT[key], False)
     return base + "?" + "&".join(params)
 
-# 민원24 지역 36곳 (충남 15 · 경기 21) — 접힌 목록으로 모든 지역 링크를 유지한다
-REGIONS = [
-    ("충남", [("asan", "아산시"), ("cheonan", "천안시"), ("seosan", "서산시"), ("dangjin", "당진시"),
-              ("gongju", "공주시"), ("boryeong", "보령시"), ("nonsan", "논산시"), ("hongseong", "홍성군"),
-              ("yesan", "예산군"), ("gyeryong", "계룡시"), ("buyeo", "부여군"), ("taean", "태안군"),
-              ("geumsan", "금산군"), ("seocheon", "서천군"), ("cheongyang", "청양군")]),
-    ("경기", [("pyeongtaek", "평택시"), ("anseong", "안성시"), ("osan", "오산시"), ("hwaseong", "화성시"),
-              ("suwon", "수원시"), ("yongin", "용인시"), ("siheung", "시흥시"), ("gimpo", "김포시"),
-              ("bucheon", "부천시"), ("anyang", "안양시"), ("seongnam", "성남시"), ("paju", "파주시"),
-              ("uijeongbu", "의정부시"), ("gwangmyeong", "광명시"), ("gunpo", "군포시"), ("uiwang", "의왕시"),
-              ("hanam", "하남시"), ("gwacheon", "과천시"), ("guri", "구리시"), ("namyangju", "남양주시"),
-              ("yangju", "양주시")]),
+# 2026-12-26: 무인민원발급기·민원24 가이드 정리 — 시·군 36곳(충남 15 · 경기 21)은
+# 모두 경량 리디렉트 스텁이 됐고, 허브(/minwon24/)·야간 가이드와 함께 아래 경로로 관리한다.
+MINWON_CITY_SLUGS = [
+    "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
+    "yesan", "gyeryong", "buyeo", "taean", "geumsan", "seocheon", "cheongyang",
+    "pyeongtaek", "anseong", "osan", "hwaseong", "suwon", "yongin", "siheung", "gimpo",
+    "bucheon", "anyang", "seongnam", "paju", "uijeongbu", "gwangmyeong", "gunpo",
+    "uiwang", "hanam", "gwacheon", "guri", "namyangju", "yangju",
 ]
-REGION_SLUGS = [slug for _, items in REGIONS for slug, _ in items]
+RETIRED_PATHS = ["minwon24/index.html", "guides/minwon24-night-guide.html"] + [f"{s}/index.html" for s in MINWON_CITY_SLUGS]
+RETIRED_URLS = ["/minwon24/", "/guides/minwon24-night-guide.html"] + [f"/{s}/" for s in MINWON_CITY_SLUGS]
+REDIRECT_MARKERS = (
+    '<meta name="robots" content="noindex, nofollow">',
+    '<meta http-equiv="refresh" content="0; url=https://bykosh.com/">',
+    '<link rel="canonical" href="https://bykosh.com/">',
+    '<script>window.location.replace("https://bykosh.com/");</script>',
+    '<a href="https://bykosh.com/">',
+)
 
 
 def bar(lang="ko", current=None, game=False, extra="", stack=False):
@@ -239,20 +244,6 @@ def rel(keys, lang="ko", dark=False, heading=None, medium="rel", on_dark=False):
                 f'      <span class="bk-rel-go">{go_label}</span>',
                 '    </a>']
     out += ['  </div>', '</aside>', REL_END]
-    return "\n".join(out)
-
-
-def cities(current_slug=None):
-    out = ['<!-- BK-CITIES:START — 민원24 지역 36곳 전체 목록(접힘). tools/apply_site_kit.py 로 재적용 -->',
-           '<details class="bk-cities">',
-           '  <summary>무인민원발급기 안내 지역 36곳 전체 보기</summary>']
-    for group, items in REGIONS:
-        out.append(f'  <div class="bk-city-group"><b>{group}</b><ul>')
-        for slug, name in items:
-            cur = ' aria-current="page"' if slug == current_slug else ""
-            out.append(f'    <li><a href="/{slug}/"{cur}>{name}</a></li>')
-        out.append('  </ul></div>')
-    out += ['</details>', '<!-- BK-CITIES:END -->']
     return "\n".join(out)
 
 
@@ -399,6 +390,7 @@ MAIN_DEALS_OFF = {
         ("home-gmore",
          '<a class="gmore" href="/deals/">20종 가격과 예산표 보기 →</a>',
          '          <a class="gmore" href="/guides/">생활 가이드 모음 보기 →</a>'),
+        # 2026-12-26: 무인민원발급기 카드가 정리돼 클린 모드에서는 자리만 비운다(--paid 에서 자취 핫딜 카드 복원).
         ("home-card",
          _block('<a class="c" href="/deals/" data-cat="tool">',
                 '        <span class="c-top"><span class="cicon ic-tool ic-small" aria-hidden="true">20</span></span>',
@@ -406,12 +398,7 @@ MAIN_DEALS_OFF = {
                 '        <span class="cdesc">화장지·즉석밥·겨울템을 쿠팡 판매가로</span>',
                 '        <span class="ctag">매일 갱신</span>',
                 '      </a>'),
-         _block('      <a class="c" href="/minwon24/" data-cat="tool">',
-                '        <span class="c-top"><span class="cicon ic-minwon" aria-hidden="true">24</span></span>',
-                '        <span class="ctitle">무인민원발급기 위치 안내</span>',
-                '        <span class="cdesc">충남·경기 36개 시군 설치장소와 운영시간</span>',
-                '        <span class="ctag">민원24</span>',
-                '      </a>')),
+         None),
     ],
     "life-roi/index.html": [
         ("life-roi-tool",
@@ -528,14 +515,14 @@ def sitemap_html_paths():
 
 
 def check_main_deals():
-    """클린 모드: 사이트맵 69 URL(과 공개 HTML 전체)의 <a href=.../deals/...> 0건을 검증한다.
+    """클린 모드: 사이트맵 43 URL(과 공개 HTML 전체)의 <a href=.../deals/...> 0건을 검증한다.
 
     --paid: 본문 마커가 모두 풀렸는지, 사이트맵 11쪽에 /deals/ 링크가 되살아났는지 확인한다.
     """
     bad = []
     sm = sitemap_html_paths()
-    if len(sm) != 81:
-        bad.append(f"sitemap URL {len(sm)}개 (81 기대)")
+    if len(sm) != 43:
+        bad.append(f"sitemap URL {len(sm)}개 (43 기대)")
     if CLEAN:
         for u, f in sm:
             if not os.path.exists(os.path.join(ROOT, f)):
@@ -580,25 +567,6 @@ def check_main_deals():
 def commit(path, html):
     write(path, apply_main_deals(path, apply_footer_deals(html)))
     changed.append(path)
-
-
-def apply_region_pages():
-    """민원24 시군 36곳 + 허브: 36개 지역 네비 → 공통 슬림 네비, 하단에 지역 전체 목록·연관 카드."""
-    # 검색 유입이 가장 많은 페이지군 — 도구 → 자체 상품(ai-office) → 무료 가이드 순으로 깐다.
-    # 2026-12-21 클린 모드(P0-2): 유료 시트(mdcw2) 카드를 무료 가이드로 교체(--paid 로 복원).
-    cards = ["calc", "roi", "ai-office", "guides" if CLEAN else "sheet"]
-    for slug in REGION_SLUGS:
-        path = f"{slug}/index.html"
-        html = ensure_css(read(path), path)
-        html = apply_bar(html, r'<header class="site-header">.*?</header>', bar("ko"))
-        html = place_rel(html, rel(cards, medium="region") + "\n" + cities(slug))
-        commit(path, html)
-
-    path = "minwon24/index.html"
-    html = ensure_css(read(path), path)
-    html = apply_bar(html, r'<header class="site-header">.*?</header>', bar("ko"))
-    html = place_rel(html, rel(cards, medium="minwon"))
-    commit(path, html)
 
 
 def apply_ai_office():
@@ -960,7 +928,6 @@ def apply_guides():
         "guides/juhyu-guide.html": ["calc", "roi", "guides" if CLEAN else "sheet"],
         "guides/night-strategy.html": ["night", "cvs", "terrasim"],
         "guides/island-survival-guide.html": ["island", "night", "survive"],
-        "guides/minwon24-night-guide.html": ["minwon", "calc", "ai-office", "guides" if CLEAN else "sheet"],
     }
     for path, keys in pages.items():
         html = ensure_css(read(path), path)
@@ -1173,14 +1140,14 @@ def apply_games():
 
 
 CHECK_TARGETS = [
-    "index.html", "404.html", "minwon24/index.html", "deals/index.html", "life-roi/index.html",
+    "index.html", "404.html", "deals/index.html", "life-roi/index.html",
     "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "health-insurance-calculator/index.html", "jeonse-wolse-calculator/index.html", "vat-calculator/index.html", "parental-leave-calculator/index.html", "income-tax-calculator/index.html", "home-loan-calculator/index.html", "property-tax-calculator/index.html", "housing-subscription-calculator/index.html", "inheritance-tax-calculator/index.html", "welfare-basic-calculator/index.html", "pension-isa-calculator/index.html", "nz-wh-calculator/index.html", "2027-changes/index.html", "youth-benefit-calculator/index.html", "health-dependent-calculator/index.html", "card-deduction-calculator/index.html", "car-tax-calculator/index.html", "acquisition-tax-calculator/index.html", "savings-interest-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
-    "guides/minwon24-night-guide.html", "notevy/index.html",
+    "notevy/index.html",
     "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
     "night/index.html", "cvs/index.html", "2126/index.html", "terrasim/index.html",
     "lab/survive-12s/index.html", "korea-life/index.html",
-] + [f"{s}/index.html" for s in REGION_SLUGS]
+]
 CHECK_NO_REL = {"index.html", "404.html", "privacy.html", "about/index.html", "contact/index.html",
                 "notevy/privacy/index.html", "notevy/terms/index.html", "senior-care-privacy/index.html"}
 
@@ -1249,6 +1216,7 @@ def check():
     bad += check_utm_keep()
     bad += check_deals_nav_footer()
     bad += check_main_deals()
+    bad += check_retired()
     print("검사", len(CHECK_TARGETS) + 8, "페이지")
     if bad:
         print("\n".join(" - " + b for b in bad))
@@ -1325,19 +1293,49 @@ def check_utm_keep():
 
 
 def check_deals_rel():
-    """ /deals/ 하단 카드는 수익·순환 페이지로만 — 비수익 민원24 카드가 다시 들어오면 실패."""
+    """ /deals/ 하단 카드는 수익·순환 페이지로만 — 비수익 카드가 다시 들어오면 실패."""
     block = rel_block(read("deals/index.html"))
     if not block:
         return ["deals/index.html: 연관 카드 없음"]
     if 'href="/minwon24/"' in block:
-        return ["deals/index.html: 하단 카드에 민원24(비수익) 카드가 들어감"]
+        return ["deals/index.html: 하단 카드에 정리된 민원24 카드가 들어감"]
     return []
+
+
+def check_retired():
+    """2026-12-26: 정리한 38개 경로(무인민원발급기·민원24 가이드)가
+
+    ① 경량 리디렉트 스텁(noindex,nofollow + meta refresh + canonical + JS replace + 홈 링크)인지,
+    ② 사이트맵에 남아 있지 않은지, ③ 살아남은 페이지 어디에도 링크가 남지 않았는지 확인한다.
+    """
+    bad = []
+    sm = set(u.replace("https://bykosh.com", "") for u in (re.findall(r"<loc>\s*(.*?)\s*</loc>", read("sitemap.xml"), re.S)))
+    retired = set(RETIRED_PATHS)
+    for p in RETIRED_PATHS:
+        url = "/" + (p[:-len("index.html")] if p.endswith("index.html") else p)
+        if url in sm:
+            bad.append(f"{url}: 사이트맵에 정리된 URL 이 남음")
+        if not os.path.exists(os.path.join(ROOT, p)):
+            bad.append(f"{p}: 리디렉트 스텁 없음")
+            continue
+        html = read(p)
+        for marker in REDIRECT_MARKERS:
+            if marker not in html:
+                bad.append(f"{p}: 리디렉트 스텁 표식 누락 {marker[:48]}")
+    link_re = re.compile(r'href=["\'](?:https://bykosh\.com)?(%s)["\']' % "|".join(re.escape(u) for u in RETIRED_URLS))
+    for path in site_html_files():
+        if path in retired:
+            continue
+        html = re.sub(r"<!--.*?-->", "", read(path), flags=re.S)
+        m = link_re.search(html)
+        if m:
+            bad.append(f"{path}: 정리된 페이지 링크 남음 ({m.group(0)[:60]})")
+    return bad
 
 
 def main():
     if "--check" in sys.argv:
         sys.exit(check())
-    apply_region_pages()
     apply_hub()
     apply_ai_office()
     apply_welfare()
