@@ -8,7 +8,8 @@ priority 0.9 를 받고 사이트맵 앞쪽에 몰려 있던 구성을, 생활 �
 2026-12-21 클린 모드(P0): 미출시 앱(Notevy 3쪽)·법적 고지(/senior-care-privacy/),
 제휴 링크가 몰린 /deals/(대안 B)도 `noindex, follow`로 돌리고 사이트맵에서 뺀다.
 2026-12-26: 무인민원발급기·민원24 가이드 정리 — /minwon24/ 허브, 시·군 36곳,
-/guides/minwon24-night-guide.html 은 리디렉트 스텁이 돼 사이트맵에서 뺀다(43 URL).
+/guides/minwon24-night-guide.html, 설문 패널 가이드(/survey/)는 리디렉트 스텁이 돼
+사이트맵에서 뺀다(42 URL).
 
     python3 tools/rebuild_sitemap.py           # 다시 쓰기
     python3 tools/rebuild_sitemap.py --check   # 규칙과 다르면 종료 코드 1
@@ -140,7 +141,6 @@ LASTMOD_BY_PATH = {
     # 2026-12-22 클린 모드 본문 /deals/ 링크 13개(11쪽) 숨김·교체 — 나머지 6쪽 lastmod 갱신
     "/life-roi/": "2026-12-26",
     "/ja/korea-wh/": "2026-12-26",
-    "/survey/": "2026-12-24",
     "/guides/": "2026-12-26",
     "/juhyu-calculator/": "2026-12-24",
 }
@@ -177,7 +177,7 @@ LASTMOD_BY_PATH["/cheonan/"] = "2026-12-25"
 
 # 2026-12-26: 무인민원발급기·민원24 가이드 정리 — 허브·시군 36곳·야간 가이드는
 # 경량 리디렉트 스텁(noindex,nofollow → 홈)이 돼 사이트맵에서 뺀다.
-RETIRED_PAGES = ("/minwon24/", "/guides/minwon24-night-guide.html") + tuple(f"/{c}/" for c in CITIES)
+RETIRED_PAGES = ("/minwon24/", "/guides/minwon24-night-guide.html", "/survey/") + tuple(f"/{c}/" for c in CITIES)
 
 # (경로, priority, changefreq) — 정보·도구·가이드 먼저, 게임·실험은 뒤
 PAGES = (
@@ -214,7 +214,6 @@ PAGES = (
        ("/about/", "0.6", "monthly"),
        ("/contact/", "0.5", "yearly"),
        ("/privacy.html", "0.3", "yearly"),
-       ("/survey/", "0.6", "monthly"),
        ("/ai-office/", "0.6", "monthly"),
        ("/welfare/", "0.6", "monthly"),
        ("/en/korea-wh/", "0.7", "monthly"),

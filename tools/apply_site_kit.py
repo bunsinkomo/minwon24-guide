@@ -19,6 +19,8 @@
 2026-12-26: 무인민원발급기·민원24 가이드 정리 — 허브(/minwon24/), 시·군 36곳,
 /guides/minwon24-night-guide.html 을 경량 리디렉트 스텁으로 바꾸고, 공통 네비·연관 카드·
 지역 목록·홈 카드에서 민원24 를 뺀다. 정리된 38개 경로는 apply/check 대상에서 빠진다.
+2026-12-26(2차): 설문 패널 가이드(/survey/)도 같은 방식의 경량 리디렉트 스텁으로 바꿔
+RETIRED_PATHS·RETIRED_URLS 에 넣고, apply_docs·CHECK_TARGETS·SITEMAP_DEALS_PAGES 에서 뺀다.
 원문 앵커는 `<!-- BK-MAIN-DEALS-OFF:<key>:<base64> -->` 마커에 넣어 두었다가 `--paid` 에서
 원래 문구와 자리 그대로 되돌린다. BK-REL 연관 카드의 deals 카드는 클린 모드에서 다른 무료 카드로
 교체하고 `--paid` 에서 deals 카드로 되돌린다.
@@ -167,8 +169,8 @@ MINWON_CITY_SLUGS = [
     "bucheon", "anyang", "seongnam", "paju", "uijeongbu", "gwangmyeong", "gunpo",
     "uiwang", "hanam", "gwacheon", "guri", "namyangju", "yangju",
 ]
-RETIRED_PATHS = ["minwon24/index.html", "guides/minwon24-night-guide.html"] + [f"{s}/index.html" for s in MINWON_CITY_SLUGS]
-RETIRED_URLS = ["/minwon24/", "/guides/minwon24-night-guide.html"] + [f"/{s}/" for s in MINWON_CITY_SLUGS]
+RETIRED_PATHS = ["minwon24/index.html", "guides/minwon24-night-guide.html", "survey/index.html"] + [f"{s}/index.html" for s in MINWON_CITY_SLUGS]
+RETIRED_URLS = ["/minwon24/", "/guides/minwon24-night-guide.html", "/survey/"] + [f"/{s}/" for s in MINWON_CITY_SLUGS]
 REDIRECT_MARKERS = (
     '<meta name="robots" content="noindex, nofollow">',
     '<meta http-equiv="refresh" content="0; url=https://bykosh.com/">',
@@ -472,7 +474,7 @@ SITEMAP_DEALS_PAGES = [
     "index.html", "life-roi/index.html", "ai-office/index.html",
     "en/korea-wh/index.html", "en/korea-wh/pay/index.html",
     "ja/korea-wh/index.html", "ja/korea-wh/pay/index.html",
-    "survey/index.html", "welfare/index.html", "guides/index.html",
+    "welfare/index.html", "guides/index.html",
     "juhyu-calculator/index.html",
 ]
 MAIN_DEALS_ANCHOR_RE = re.compile(r'<a\b[^>]*\bhref=["\'][^"\']*/deals/[^"\']*["\']', re.I)
@@ -515,14 +517,14 @@ def sitemap_html_paths():
 
 
 def check_main_deals():
-    """클린 모드: 사이트맵 43 URL(과 공개 HTML 전체)의 <a href=.../deals/...> 0건을 검증한다.
+    """클린 모드: 사이트맵 42 URL(과 공개 HTML 전체)의 <a href=.../deals/...> 0건을 검증한다.
 
     --paid: 본문 마커가 모두 풀렸는지, 사이트맵 11쪽에 /deals/ 링크가 되살아났는지 확인한다.
     """
     bad = []
     sm = sitemap_html_paths()
-    if len(sm) != 43:
-        bad.append(f"sitemap URL {len(sm)}개 (43 기대)")
+    if len(sm) != 42:
+        bad.append(f"sitemap URL {len(sm)}개 (42 기대)")
     if CLEAN:
         for u, f in sm:
             if not os.path.exists(os.path.join(ROOT, f)):
@@ -964,13 +966,6 @@ def apply_docs():
     html = place_rel(html, rel(["roi", "guides" if CLEAN else "deals", "calc"]))
     commit(path, html)
 
-    path = "survey/index.html"
-    html = ensure_css(read(path), path)
-    html = replace_once(html, r'<header class="site-head">.*?</header>', bar("ko")) \
-        if BAR_START not in html else replace_marked(html, bar("ko"))
-    html = place_rel(html, rel(["calc", "guides" if CLEAN else "deals", "ai-office"], medium="survey"))
-    commit(path, html)
-
     path = "404.html"
     html = ensure_css(read(path), path)
     html = replace_once(html, r'<header class="site-header">.*?</header>', bar("ko")) \
@@ -1144,7 +1139,7 @@ CHECK_TARGETS = [
     "juhyu-calculator/index.html", "refund-calculator/index.html", "net-pay-calculator/index.html", "severance-calculator/index.html", "unemployment-calculator/index.html", "year-end-tax-calculator/index.html", "health-insurance-calculator/index.html", "jeonse-wolse-calculator/index.html", "vat-calculator/index.html", "parental-leave-calculator/index.html", "income-tax-calculator/index.html", "home-loan-calculator/index.html", "property-tax-calculator/index.html", "housing-subscription-calculator/index.html", "inheritance-tax-calculator/index.html", "welfare-basic-calculator/index.html", "pension-isa-calculator/index.html", "nz-wh-calculator/index.html", "2027-changes/index.html", "youth-benefit-calculator/index.html", "health-dependent-calculator/index.html", "card-deduction-calculator/index.html", "car-tax-calculator/index.html", "acquisition-tax-calculator/index.html", "savings-interest-calculator/index.html", "ai-office/index.html", "welfare/index.html", "welfare-calculator/index.html", "guides/index.html", "guides/juhyu-guide.html",
     "guides/night-strategy.html", "guides/island-survival-guide.html",
     "notevy/index.html",
-    "survey/index.html", "en/korea-wh/index.html", "ja/korea-wh/index.html",
+    "en/korea-wh/index.html", "ja/korea-wh/index.html",
     "night/index.html", "cvs/index.html", "2126/index.html", "terrasim/index.html",
     "lab/survive-12s/index.html", "korea-life/index.html",
 ]
@@ -1299,11 +1294,13 @@ def check_deals_rel():
         return ["deals/index.html: 연관 카드 없음"]
     if 'href="/minwon24/"' in block:
         return ["deals/index.html: 하단 카드에 정리된 민원24 카드가 들어감"]
+    if 'href="/survey/"' in block:
+        return ["deals/index.html: 하단 카드에 정리된 설문 패널 카드가 들어감"]
     return []
 
 
 def check_retired():
-    """2026-12-26: 정리한 38개 경로(무인민원발급기·민원24 가이드)가
+    """2026-12-26: 정리한 39개 경로(무인민원발급기·민원24 가이드·설문 패널 가이드)가
 
     ① 경량 리디렉트 스텁(noindex,nofollow + meta refresh + canonical + JS replace + 홈 링크)인지,
     ② 사이트맵에 남아 있지 않은지, ③ 살아남은 페이지 어디에도 링크가 남지 않았는지 확인한다.

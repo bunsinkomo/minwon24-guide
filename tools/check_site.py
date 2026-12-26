@@ -45,7 +45,8 @@ NOINDEX_PAGES = {
 # 사이트맵에 넣지 않는 파일 (리디렉션·검증 파일)
 SKIP_PAGES = {"404.html", "juhyu/index.html", "study/index.html", "google6abca4ca311725f2.html"}
 # 2026-12-26: 무인민원발급기·민원24 가이드 정리 — 허브(/minwon24/), 시·군 36곳,
-# /guides/minwon24-night-guide.html 은 경량 리디렉트 스텁(noindex,nofollow → 홈)이 됐다.
+# /guides/minwon24-night-guide.html · 설문 패널 가이드(/survey/)는 경량 리디렉트 스텁
+# (noindex,nofollow → 홈)이 됐다.
 MINWON_CITY_SLUGS = (
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
     "yesan", "gyeryong", "buyeo", "taean", "geumsan", "seocheon", "cheongyang",
@@ -53,9 +54,9 @@ MINWON_CITY_SLUGS = (
     "bucheon", "anyang", "seongnam", "paju", "uijeongbu", "gwangmyeong", "gunpo",
     "uiwang", "hanam", "gwacheon", "guri", "namyangju", "yangju",
 )
-REDIRECT_PAGES = {"minwon24/index.html", "guides/minwon24-night-guide.html"} | {
+REDIRECT_PAGES = {"minwon24/index.html", "guides/minwon24-night-guide.html", "survey/index.html"} | {
     f"{s}/index.html" for s in MINWON_CITY_SLUGS}
-RETIRED_URLS = ("/minwon24/", "/guides/minwon24-night-guide.html") + tuple(f"/{s}/" for s in MINWON_CITY_SLUGS)
+RETIRED_URLS = ("/minwon24/", "/guides/minwon24-night-guide.html", "/survey/") + tuple(f"/{s}/" for s in MINWON_CITY_SLUGS)
 REDIRECT_MARKERS = (
     '<meta name="robots" content="noindex, nofollow">',
     '<meta http-equiv="refresh" content="0; url=https://bykosh.com/">',
@@ -289,7 +290,7 @@ def check_jsonld():
 
 
 def check_redirects():
-    """정리된 38개 경로가 경량 리디렉트 스텁(홈으로 이동)인지 확인한다."""
+    """정리된 39개 경로가 경량 리디렉트 스텁(홈으로 이동)인지 확인한다."""
     bad = []
     for p in sorted(REDIRECT_PAGES):
         path = os.path.join(ROOT, p)
