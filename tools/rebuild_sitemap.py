@@ -150,6 +150,10 @@ LASTMOD_BY_PATH = {
 for _p in ("/juhyu-calculator/", "/health-insurance-calculator/", "/net-pay-calculator/", "/guides/juhyu-guide.html"):
     LASTMOD_BY_PATH[_p] = "2026-12-25"
 
+# 2026-12-26 밤 루틴: 가이드 확인일 정합(주휴수당 가이드 12-05→12-25) 반영
+for _p in ("/juhyu-calculator/", "/guides/juhyu-guide.html"):
+    LASTMOD_BY_PATH[_p] = "2026-12-26"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
