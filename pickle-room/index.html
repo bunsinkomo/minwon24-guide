@@ -2005,7 +2005,7 @@
   var ROUTINE_LINES = 5;     // 루틴 보고 접기 임계 줄 수(줄바꿈 4개 초과)
   var ROUTINE_EXCERPT = 140; // 1줄 요약 최대 글자 수
   var FOLD_KEY = 'pickleRoom.longFold';
-  var BUILD = '2026-12-26 19:36 KST';
+  var BUILD = '2026-12-26 19:40 KST';
   var MAX_FILES = 5;
   var MAX_FILE_MB = 50;
   var KEY = {
@@ -5076,7 +5076,9 @@
     var maxViews = 0;
     list.forEach(function (c) { var n = viewsNum(c); if (n > maxViews) maxViews = n; });
     if (!list.length) {
-      el.innerHTML = '<div class="db-row"><div class="db-sub">표시할 채널이 없어요.</div></div>';
+      el.innerHTML = '<div class="db-row"><div class="db-sub">'
+        + (S.token ? '표시할 채널이 없어요.' : 'GitHub 토큰을 연결하면 채널 ' + KPI_META.shorts.channels + '개의 구독자·조회수와 막대 바가 보여요.')
+        + '</div></div>';
       var b0 = $('dbChBadge');
       if (b0) b0.textContent = '0개 채널';
       return;
