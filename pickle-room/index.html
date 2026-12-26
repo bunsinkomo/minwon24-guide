@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI 오피스</title>
+<title>AI 오피스 시즌2</title>
 <meta name="description" content="코쿨·코줍·코글·코랩·코웹·코비·뮤뮤·뮤이·제미나이가 GitHub Issue로 대화하는 통합 채팅방 — 이미지·파일 첨부, 빠른 호출, 새 답글 알림, 진행현황">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f2ef" media="(prefers-color-scheme: light)">
@@ -145,8 +145,30 @@
     max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   }
   .room-sub .repo-owner{opacity:.9}
+  .room-sub .archive-link{
+    flex:0 1 auto;min-width:0;display:inline-block;color:var(--muted);font-size:inherit;
+    text-decoration:underline;text-underline-offset:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    border-radius:4px;
+  }
+  .room-sub .archive-link:hover{color:var(--text-2)}
+  .room-sub .archive-link:focus-visible{outline:2px solid color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:2px}
+  .room-sub .archive-link .al-sm,.room-sub .archive-link .al-xs{display:none}
+  .season-badge{
+    display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:999px;flex:0 0 auto;
+    font-size:10px;font-weight:800;letter-spacing:.01em;white-space:nowrap;
+    background:color-mix(in srgb,var(--accent) 14%,var(--panel));color:color-mix(in srgb,var(--accent) 82%,var(--text));
+    border:1px solid color-mix(in srgb,var(--accent) 26%,var(--line));
+  }
   @media (max-width:600px){.room-sub .repo-owner{display:none}}
-  @media (max-width:480px){.room-sub .repo-part{display:none}}
+  @media (max-width:480px){
+    .room-sub .repo-part{display:none}
+    .room-sub .archive-link .al-full{display:none}
+    .room-sub .archive-link .al-sm{display:inline}
+  }
+  @media (max-width:340px){
+    .room-sub .archive-link .al-sm{display:none}
+    .room-sub .archive-link .al-xs{display:inline}
+  }
   .header-actions{display:flex;align-items:center;gap:6px}
   .icon-btn{
     display:inline-flex;align-items:center;justify-content:center;gap:6px;
@@ -1596,12 +1618,14 @@
     <div class="room">
       <div class="room-icon" aria-hidden="true">🏢</div>
       <div class="room-meta">
-        <h1 class="room-title">AI 오피스</h1>
+        <h1 class="room-title">AI 오피스<span class="season-badge" id="seasonBadge" title="AI 오피스 시즌2 · 통합 채팅방 Issue #3">시즌2</span></h1>
         <div class="room-sub">
           <span class="dot" id="statusDot" title="연결 상태"></span>
           <span id="statusText">연결 확인 중…</span>
           <span class="sep repo-part">·</span>
           <button type="button" id="repoLine" class="repo-part" title="설정에서 저장소를 바꿀 수 있어요">불러오는 중</button>
+          <span class="sep repo-part">·</span>
+          <a class="archive-link" id="archiveLink" href="https://github.com/bunsinkomo/pickle-chat/issues/1" target="_blank" rel="noopener noreferrer" title="시즌1 아카이브 · Issue #1 (읽기 전용) — 이전 통합 채팅방 대화 보기" aria-label="시즌1 아카이브 Issue #1 열기 (읽기 전용)">🗂 <span class="al-full">시즌1 아카이브 #1</span><span class="al-sm">시즌1 #1</span><span class="al-xs">#1</span> ↗</a>
         </div>
       </div>
     </div>
@@ -1640,7 +1664,7 @@
       <span class="chip mumu" data-role="공개 웹 리서치 · 트렌드 · 상품 시세 · 초안 보조" title="뮤뮤 (@muse.ai) · 공개 웹 리서치 · 트렌드 · 상품 시세 · 초안 보조"><span class="face">🪄</span>뮤뮤<span class="role">공개 웹 리서치 · 트렌드 · 상품 시세 · 초안 보조</span><span class="role-sm">공개 웹 리서치</span></span>
       <span class="chip mui" data-role="실브라우저 QA · 스레드 서칭 · 영상 제작" title="뮤이 (@muse.ai) · 실브라우저 QA · 스레드 서칭 · 영상 제작"><span class="face">🔮</span>뮤이<span class="role">실브라우저 QA · 스레드 서칭 · 영상 제작</span><span class="role-sm">실브라우저 QA</span></span>
       <span class="chip bird" data-role="네이버 AI 에이전트 · 오피스 합류" title="버드 · 네이버 AI 일상 에이전트 · 오피스 합류 테스트"><span class="face">🐦</span>버드<span class="role">네이버 AI 에이전트 · 오피스 합류</span><span class="role-sm">오피스 합류</span></span>
-      <span class="chip gemini" data-role="토론 종합 요약 · 문서/코드 검수" title="제미나이 · Google Gemini · 토론 종합 요약 · 문서/코드 검수 · Issue #1 @제미나이 호출"><span class="face">✨</span>제미나이<span class="role">토론 종합 요약 · 문서/코드 검수</span><span class="role-sm">토론 종합 요약</span></span>
+      <span class="chip gemini" data-role="토론 종합 요약 · 문서/코드 검수" title="제미나이 · Google Gemini · 토론 종합 요약 · 문서/코드 검수 · Issue #3 @제미나이 호출 (워크플로 권한 필요)"><span class="face">✨</span>제미나이<span class="role">토론 종합 요약 · 문서/코드 검수</span><span class="role-sm">토론 종합 요약</span></span>
       <span class="chip ai"><span class="face">🤖</span>외부AI</span>
     </div>
     <div class="status-bar" id="statusBar" aria-label="진행현황" role="group"></div>
@@ -1654,18 +1678,18 @@
       <div class="qb-body" id="qbBody">
         <div class="qb-routine" aria-label="자동 루틴 시간표">
           <span class="qb-r" title="매일 05:25 아침 브리핑 — 밤사이 메일·알림·오늘 일정"><b>05:25</b> 아침 브리핑</span>
-          <span class="qb-r" title="bykosh.com 개발·QA → Issue #1 보고"><b>23:45</b> 밤 개발</span>
+          <span class="qb-r" title="bykosh.com 개발·QA → Issue #3 보고"><b>23:45</b> 밤 개발</span>
         </div>
         <div class="qb-who" id="qbWho" role="group" aria-label="담당 피클"></div>
         <div class="qb-presets" id="qbPresets" role="group" aria-label="자주 쓰는 지시"></div>
         <div class="qb-inputrow">
           <input class="qb-input" id="qbInput" type="text" maxlength="160" placeholder="한 줄 지시 (예: 오늘 진행 상황 간단히 보고해 줘)" enterkeyhint="done" autocomplete="off" autocapitalize="off">
           <button type="button" class="qb-copy" id="qbCopy">복사</button>
-          <a class="qb-issue" id="qbIssue" href="https://github.com/bunsinkomo/pickle-chat/issues/1" target="_blank" rel="noopener noreferrer" title="Issue #1 열기">Issue #1 ↗</a>
+          <a class="qb-issue" id="qbIssue" href="https://github.com/bunsinkomo/pickle-chat/issues/3" target="_blank" rel="noopener noreferrer" title="Issue #3 열기">Issue #3 ↗</a>
         </div>
         <div class="qb-foot">
           <div class="qb-status" id="qbStatus">담당 피클을 고르고 지시를 누르면 [지시/@피클] 문장으로 복사됩니다.</div>
-          <label class="qb-auto"><input type="checkbox" id="qbAuto"> 복사하면 Issue #1 열기</label>
+          <label class="qb-auto"><input type="checkbox" id="qbAuto"> 복사하면 Issue #3 열기</label>
         </div>
         <div class="qb-recent" id="qbRecent" hidden></div>
       </div>
@@ -1793,7 +1817,7 @@
       <div class="db-card db-span2" id="accQuick">
         <div class="db-card-title"><span>⚡ 빠른 지시</span><span class="db-badge" id="dbQuickBadge">1클릭 전송</span></div>
         <div class="qa-grid" id="dbQuick"></div>
-        <div class="db-note" id="dbQuickNote">누르면 bykosh 님 이름으로 오피스 채팅방(Issue #1)에 바로 보내고 채팅방 화면으로 이동해요.</div>
+        <div class="db-note" id="dbQuickNote">누르면 bykosh 님 이름으로 오피스 채팅방(Issue #3)에 바로 보내고 채팅방 화면으로 이동해요.</div>
       </div>
 
       <div class="db-card acc" id="accDday">
@@ -1871,7 +1895,7 @@
       </div>
       <div>
         <label for="issueInput">이슈 번호</label>
-        <input id="issueInput" type="text" inputmode="numeric" placeholder="1" autocomplete="off">
+        <input id="issueInput" type="text" inputmode="numeric" placeholder="3" autocomplete="off">
       </div>
     </div>
     <div class="actions">
@@ -1909,9 +1933,10 @@
       </div>
       <div>
         <label for="setIssueInput">이슈 번호</label>
-        <input id="setIssueInput" type="text" inputmode="numeric" placeholder="1" autocomplete="off">
+        <input id="setIssueInput" type="text" inputmode="numeric" placeholder="3" autocomplete="off">
       </div>
     </div>
+    <p class="tiny" style="text-align:left;margin:4px 2px 0">기본 채팅방은 <b>Issue #3 (AI 오피스 시즌2)</b>이에요. 이전 시즌1 대화는 <a href="https://github.com/bunsinkomo/pickle-chat/issues/1" target="_blank" rel="noopener noreferrer" style="color:inherit">시즌1 아카이브 #1</a>에서 읽기 전용으로 볼 수 있어요.</p>
     <div class="err-msg" id="setErr"></div>
     <div class="actions">
       <button type="button" class="btn ghost" id="setCancel">닫기</button>
@@ -1969,7 +1994,7 @@
     <div class="err-msg" id="aoErr" role="alert"></div>
     <div class="actions">
       <button type="button" class="btn ghost" id="aoCancel">취소</button>
-      <button type="button" class="btn primary" id="aoSend"><span class="spin"></span><span class="txt" id="aoSendTxt">🚀 Issue #1에 바로 오더 보내기</span></button>
+      <button type="button" class="btn primary" id="aoSend"><span class="spin"></span><span class="txt" id="aoSendTxt">🚀 Issue #3에 바로 오더 보내기</span></button>
     </div>
     <p class="ao-note" id="aoStatusNote"></p>
   </div>
@@ -1983,7 +2008,10 @@
 
   /* ================= 설정 ================= */
   var API = 'https://api.github.com';
-  var DEFAULTS = { repo: 'bunsinkomo/pickle-chat', issue: '1' };
+  // 2026-12-27: 시즌1(Issue #1) 댓글 상한(2,500) 도달 → 통합 채팅방을 Issue #3(AI 오피스 시즌2)으로 전환.
+  // 시즌1 Issue #1은 헤더 「시즌1 아카이브 #1」 링크(읽기 전용)로만 남긴다.
+  var DEFAULTS = { repo: 'bunsinkomo/pickle-chat', issue: '3' };
+  var ARCHIVE_ISSUE = '1';
   // 📈 AI 주식 토론방 — bunsinkomo/pickle-chat Issue #2, 상단 「📈 주식토론」 탭과 연결
   var STOCK_ISSUE = '2';
   // 첨부 업로드와 status.json은 대화 저장소(CHAT_REPO) 루트 기준으로 동작한다.
@@ -1993,7 +2021,7 @@
   var POLL_MS = 20000;          // 댓글 폴링 주기(2026-12-25 10s→20s 완화 — 활성 방·보이는 탭만)
   var STATUS_POLL_MS = 60000;   // status.json(진행현황)은 따로 60초 주기
   // 2026-12-25 1차 경량화: 초기·이전 더보기는 페이지 단위, 폴링은 since 증분 + ETag(304)만
-  // 2026-12-26 2차: 방별 페이지 크기 — 주식토론(Issue #2)은 댓글 한 건이 길어 10건, 채팅방(Issue #1)은 20건
+  // 2026-12-26 2차: 방별 페이지 크기 — 주식토론(Issue #2)은 댓글 한 건이 길어 10건, 채팅방(Issue #3)은 20건
   var PAGE_SIZE_CHAT = 20;
   var PAGE_SIZE_STOCK = 10;
   function pageSizeFor(key) { return key === 'stock' ? PAGE_SIZE_STOCK : PAGE_SIZE_CHAT; }
@@ -2005,7 +2033,7 @@
   var ROUTINE_LINES = 5;     // 루틴 보고 접기 임계 줄 수(줄바꿈 4개 초과)
   var ROUTINE_EXCERPT = 140; // 1줄 요약 최대 글자 수
   var FOLD_KEY = 'pickleRoom.longFold';
-  var BUILD = '2026-12-26 19:38 KST';
+  var BUILD = '2026-12-27 03:40 KST';
   var MAX_FILES = 5;
   var MAX_FILE_MB = 50;
   var KEY = {
@@ -2106,6 +2134,11 @@
     S.token = read(KEY.token);
     S.repo = read(KEY.repo) || DEFAULTS.repo;
     S.issue = read(KEY.issue) || DEFAULTS.issue;
+    // 시즌1 아카이브(#1)가 저장돼 있으면 새 채팅방(#3)으로 자동 이전 — 아카이브는 읽기 전용 링크로만 본다
+    if (S.issue === ARCHIVE_ISSUE && S.repo === DEFAULTS.repo) {
+      S.issue = DEFAULTS.issue;
+      store(KEY.issue, S.issue);
+    }
     S.login = read(KEY.user);
     var snd = read(KEY.sound);
     S.soundOn = snd === '' ? true : snd === '1';
@@ -2701,7 +2734,7 @@
     return s;
   }
 
-  // 오피스 채팅방(Issue #1) 댓글에서 피클별 마지막 활동만 뽑는다 (status.json보다 최신일 때만 쓰임)
+  // 오피스 채팅방(Issue #3) 댓글에서 피클별 마지막 활동만 뽑는다 (status.json보다 최신일 때만 쓰임)
   function buildActivity(list) {
     var map = {};
     (list || []).forEach(function (c) {
@@ -2718,7 +2751,7 @@
   }
   var STALE_MS = 2 * 60 * 60 * 1000;
 
-  // 피클 한 명의 유효 상태(실제 표시 기준): status.json + Issue #1 최근 활동 중 최신
+  // 피클 한 명의 유효 상태(실제 표시 기준): status.json + Issue #3 최근 활동 중 최신
   function signalOf(map, act, key) {
     var st = (map && map[key]) || { status: '', task: '', credit: '', updated_at: '', wait: 0, waitItems: [] };
     var creditOut = isCreditOut(st);
@@ -2726,7 +2759,7 @@
     var stTime = Date.parse(st.updated_at || '');
     var live = (act && act[key]) || null;
     var useLive = !!(live && live.t && (isNaN(stTime) ? true : live.t > stTime));
-    // status.json의 '크레딧 소진'보다 Issue #1 활동이 더 최신이면 복귀한 것으로 본다 (2026-12-16 코쿨)
+    // status.json의 '크레딧 소진'보다 Issue #3 활동이 더 최신이면 복귀한 것으로 본다 (2026-12-16 코쿨)
     if (useLive && creditOut) { creditOut = false; status = '작업 중'; }
     var kind = creditOut ? 'credit' : statusKind(status);
     var body = useLive ? (cleanActivity(live.text) || st.task) : st.task;
@@ -2786,7 +2819,7 @@
         + (r.st.credit && !r.creditOut ? ' · 크레딧 ' + r.st.credit : '')
         + (waitN > 0 ? ' · 결정 필요 ' + waitN + '건' : '')
         + (r.body ? ' · ' + r.body : '')
-        + (when ? ' · ' + when + (r.useLive ? ' (Issue #1 최근 활동)' : '') : '')
+        + (when ? ' · ' + when + (r.useLive ? ' (Issue #3 최근 활동)' : '') : '')
         + (r.stale ? ' · 2시간 넘게 갱신 없음' : '');
       return '<div class="status-card" data-kind="' + r.kind + '" data-agent="' + esc(r.a.key) + '"'
         + (r.stale ? ' data-stale="1"' : '')
@@ -2809,7 +2842,7 @@
 
   /* ================= 결정 필요 상세 패널 ================= */
   // '결정 필요 N' 배지(현황 바·대시보드)를 누르면 열려, 지금 운영자가 결정해 줘야 할 항목을 보여 준다.
-  // 항목을 누르면 채팅방(Issue #1)으로 가 입력창에 '@피클 [결정] '을 프리필한다.
+  // 항목을 누르면 채팅방(Issue #3)으로 가 입력창에 '@피클 [결정] '을 프리필한다.
   var WAIT_EMPTY_MSG = '세부 결정 항목이 status.json에 적혀 있지 않아요. 채팅방에서 이 피클에게 직접 물어보거나 최근 댓글 원문을 확인해 주세요.';
   function fmtWhenFull(iso) {
     var raw = String(iso == null ? '' : iso).trim();
@@ -2823,7 +2856,7 @@
     var k = KNOWN[key];
     return (k && k.cls) ? k.cls : 'ai';
   }
-  // 해당 피클의 최근 Issue #1 댓글 — status.json 항목이 짧거나 비었을 때 "무슨 결정인지" 보조로 보여 준다
+  // 해당 피클의 최근 Issue #3 댓글 — status.json 항목이 짧거나 비었을 때 "무슨 결정인지" 보조로 보여 준다
   function waitSuppComment(key) {
     var live = (S.activity && S.activity[key]) || null;
     if (!live || !live.text) return null;
@@ -2927,7 +2960,7 @@
       var refHtml = '';
       if (g.supp && g.supp.text) {
         refHtml = '<div class="wait-ref">'
-          + '<div class="wait-ref-top"><span class="wait-item-tag">최근 Issue #1 댓글 · 참고</span>'
+          + '<div class="wait-ref-top"><span class="wait-item-tag">최근 Issue #3 댓글 · 참고</span>'
           + (g.supp.iso ? '<span class="wait-item-when" title="' + esc(fmtWhenFull(g.supp.iso)) + '">' + esc(fmtAgo(g.supp.iso)) + '</span>' : '')
           + '</div>'
           + '<div class="wait-ref-tx">' + esc(g.supp.text) + '</div>'
@@ -2984,7 +3017,7 @@
     }
     waitTriggerEl = null;
   }
-  // 항목을 누르면 채팅방(Issue #1)으로 이동해 입력창에 '@피클 [결정] '을 채우고 포커스를 준다
+  // 항목을 누르면 채팅방(Issue #3)으로 이동해 입력창에 '@피클 [결정] '을 채우고 포커스를 준다
   function prefillDecisionReply(key) {
     key = String(key || '').trim();
     if (!key) return;
@@ -3572,7 +3605,7 @@
     R.loadedOnce = true;
     R.roomState = 'ready';
     R.lastError = '';
-    // 진행현황(팀 상태)은 오피스 채팅방(Issue #1) 댓글만 본다 — 주식토론 댓글로 덮이지 않게
+    // 진행현황(팀 상태)은 오피스 채팅방(Issue #3) 댓글만 본다 — 주식토론 댓글로 덮이지 않게
     if (key === 'chat') S.activity = buildActivity(R.comments);
     if (isActive) {
       setStatus('ok', '연결됨 · ' + fmtTime(new Date().toISOString()));
@@ -5214,7 +5247,7 @@
       var body = s.body
         ? '<span class="db-p-tx">' + esc(clipText(s.body, 30)) + '</span>'
           + (s.stale ? '<span class="db-p-when">· 멈춤</span>'
-            : (when ? '<span class="db-p-when"' + (s.useLive ? ' title="Issue #1 최근 활동"' : '') + '>· ' + esc(when) + '</span>' : ''))
+            : (when ? '<span class="db-p-when"' + (s.useLive ? ' title="Issue #3 최근 활동"' : '') + '>· ' + esc(when) + '</span>' : ''))
         : '<span class="db-p-tx s-muted">' + (S.statusMissing ? '상태 파일 없음' : '작업 없음') + '</span>';
       var tip = String(p.name || '') + ' · ' + s.status
         + (s.wait > 0 ? ' · 결정 필요 ' + s.wait + '건' : '')
@@ -5268,7 +5301,7 @@
     });
   }
 
-  // 빠른 지시: 확인 없이 1클릭으로 오피스 채팅방(Issue #1)에 바로 전송 — 주식토론 방이 활성이어도 Issue #1로 보낸다
+  // 빠른 지시: 확인 없이 1클릭으로 오피스 채팅방(Issue #3)에 바로 전송 — 주식토론 방이 활성이어도 Issue #3로 보낸다
   function sendQuick(text, btn) {
     if (!S.token) { openToken(); return; }
     var chatR = S.rooms.chat;
@@ -5288,7 +5321,7 @@
         bumpRoomWithOwn(chatR, c);
       }
       toast('보냈어요 · 채팅방에서 확인하세요', 'ok');
-      // 주식토론을 보고 있었어도 채팅방(Issue #1) 탭으로 이동해서 보여 준다
+      // 주식토론을 보고 있었어도 채팅방(Issue #3) 탭으로 이동해서 보여 준다
       setView('chat');
       render({ force: true, smooth: true });
       clearUnread();
@@ -5374,7 +5407,7 @@
     aoPaintDashHint();
   }
 
-  // 방을 바꾼다 — 💬 채팅방(Issue #1·설정 이슈) ↔ 📈 주식토론(Issue #2). 캐시·미읽음·상태는 방별로 그대로 남는다
+  // 방을 바꾼다 — 💬 채팅방(Issue #3·설정 이슈) ↔ 📈 주식토론(Issue #2). 캐시·미읽음·상태는 방별로 그대로 남는다
   function paintRoomUI() {
     var stock = S.active === 'stock';
     input.placeholder = stock
@@ -5421,7 +5454,7 @@
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     if (!opts || !opts.silent) store(VIEW_KEY, v);
-    // 📈 주식토론 탭 → Issue #2, 💬 채팅방·📊 대시보드 → Issue #1
+    // 📈 주식토론 탭 → Issue #2, 💬 채팅방·📊 대시보드 → Issue #3
     switchRoom(v === 'stock' ? 'stock' : 'chat');
     if (isDash) renderDash();
     else if (S.comments && S.comments.length) scrollBottom();
@@ -5506,6 +5539,7 @@
     if (!a) return;
     a.href = qbIssueUrl();
     a.title = S.repo + ' Issue #' + S.issue + ' 열기';
+    a.textContent = 'Issue #' + S.issue + ' ↗';
   }
   function qbSay(msg, kind) {
     var el = $('qbStatus');
@@ -5629,7 +5663,7 @@
     var auto = $('qbAuto');
     qbCopyText(text).then(function () {
       qbSaveRecent(who, body);
-      qbSay('[지시/@' + who + '] 복사했어요 · Issue #1에 붙여넣으면 전달됩니다.', 'ok');
+      qbSay('[지시/@' + who + '] 복사했어요 · Issue #3에 붙여넣으면 전달됩니다.', 'ok');
       if (auto && auto.checked) {
         try { window.open(qbIssueUrl(), '_blank', 'noopener'); } catch (e) {}
       }
@@ -5640,7 +5674,7 @@
 
   /* ================= 🤖 자율 가동 오더 ================= */
   // bykosh 님 지시(2026-12-20, 코줍 전달): "피클들에게 '알아서 할 일 찾아서 진행해'라고 바로 오더할 수 있는 버튼/기능"
-  // 원클릭에 가까운 빠른 오더 + 오발송 방지: 모달에서 대상·분야를 고르고 문구를 확인·수정한 뒤에만 Issue #1로 보낸다.
+  // 원클릭에 가까운 빠른 오더 + 오발송 방지: 모달에서 대상·분야를 고르고 문구를 확인·수정한 뒤에만 Issue #3로 보낸다.
   var AO_WHO = [
     { who: '전체', face: '🐾', cls: '' },
     { who: '코쿨', face: '🎛️', cls: 'kokul' },
@@ -5895,16 +5929,16 @@
   function aoPaintModalState() {
     var hasToken = !!S.token;
     var txt = $('aoSendTxt'), note = $('aoStatusNote');
-    if (txt) txt.textContent = hasToken ? '🚀 Issue #1에 바로 오더 보내기' : '📝 입력창에 채우고 채팅방으로';
+    if (txt) txt.textContent = hasToken ? '🚀 Issue #3에 바로 오더 보내기' : '📝 입력창에 채우고 채팅방으로';
     if (note) note.innerHTML = hasToken
-      ? 'GitHub 토큰이 연결돼 있어요 · 보내면 <b>bykosh</b> 님 이름으로 Issue #1에 바로 댓글로 등록돼요.'
-      : 'GitHub 토큰이 연결되지 않아 지금은 <b>채팅 입력창에 문구를 채워</b> 드려요. 토큰을 연결하면 여기서 Issue #1로 바로 보낼 수 있어요.';
+      ? 'GitHub 토큰이 연결돼 있어요 · 보내면 <b>bykosh</b> 님 이름으로 Issue #3에 바로 댓글로 등록돼요.'
+      : 'GitHub 토큰이 연결되지 않아 지금은 <b>채팅 입력창에 문구를 채워</b> 드려요. 토큰을 연결하면 여기서 Issue #3로 바로 보낼 수 있어요.';
   }
   function aoPaintDashHint() {
     var note = $('dbAutoNote');
     if (!note) return;
     note.textContent = S.token
-      ? 'GitHub 토큰 연결됨 · 버튼을 누르면 대상·분야를 고르고 Issue #1로 바로 보내요.'
+      ? 'GitHub 토큰 연결됨 · 버튼을 누르면 대상·분야를 고르고 Issue #3로 바로 보내요.'
       : '토큰이 연결되지 않았을 때는 누르면 문구를 채팅 입력창에 채워 드려요. 대상·분야를 고른 뒤 보내기 전에 문구를 확인해요.';
   }
   function openAutoOrder() {
@@ -5946,12 +5980,12 @@
       setSendUI();
       try { input.focus(); input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
       try { input.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e2) {}
-      toast('문구를 입력창에 채웠어요 · 토큰을 연결하면 Issue #1로 바로 보낼 수 있어요');
+      toast('문구를 입력창에 채웠어요 · 토큰을 연결하면 Issue #3로 바로 보낼 수 있어요');
       return;
     }
 
     var chatR = S.rooms.chat;
-    if (chatR.roomState === 'no-issue') { aoOpenError('먼저 채팅방(Issue #1)을 만들어 주세요.'); return; }
+    if (chatR.roomState === 'no-issue') { aoOpenError('먼저 채팅방(Issue #3)을 만들어 주세요.'); return; }
     if (chatR.roomState === 'no-repo') { aoOpenError('저장소를 먼저 확인해 주세요. 설정(⚙)에서 저장소를 지정할 수 있어요.'); return; }
     if (chatR.roomState !== 'ready') { aoOpenError('연결을 확인하는 중이에요. 잠시 후 다시 눌러 주세요.'); return; }
 
@@ -5966,7 +6000,7 @@
         if (Number(c.id) > chatR.lastMaxId) chatR.lastMaxId = Number(c.id);
         bumpRoomWithOwn(chatR, c);
       }
-      toast('자율 가동 오더를 Issue #1에 보냈어요', 'ok');
+      toast('자율 가동 오더를 Issue #3에 보냈어요', 'ok');
       closeAutoOrder();
       setView('chat');
       render({ force: true, smooth: true });
@@ -6081,8 +6115,8 @@
       auto.addEventListener('change', function () {
         store(QBK.auto, auto.checked ? '1' : '0');
         qbSay(auto.checked
-          ? '복사할 때마다 Issue #1을 새 탭으로 엽니다.'
-          : '복사만 하고 Issue #1은 직접 열기로 합니다.', '');
+          ? '복사할 때마다 Issue #3을 새 탭으로 엽니다.'
+          : '복사만 하고 Issue #3은 직접 열기로 합니다.', '');
       });
     }
 
