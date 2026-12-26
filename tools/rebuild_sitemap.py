@@ -125,7 +125,8 @@ LASTMOD_BY_PATH = {
     # 2026-12-25: /youth-benefit-calculator/ 신설 + 허브·가이드·소개·방침·2027-changes 디렉터리 동기화
     "/youth-benefit-calculator/": "2026-12-25",
     # 2026-12-25: /health-dependent-calculator/ 신설 + 허브·가이드·소개·방침·2027-changes 디렉터리 동기화
-    "/health-dependent-calculator/": "2026-12-25",
+    # 2026-12-27: 안내문 정정(소득 정산 6종·감소·증가 / 임의계속가입 요건 / 비과세 연금 제외)
+    "/health-dependent-calculator/": "2026-12-27",
     # 2026-12-25: /card-deduction-calculator/ 신설 + 허브·가이드·소개·방침·2027-changes 디렉터리 동기화
     "/card-deduction-calculator/": "2026-12-25",
     # 2026-12-25: /car-tax-calculator/ 신설 + 허브·가이드·소개·방침·2027-changes 디렉터리 동기화
