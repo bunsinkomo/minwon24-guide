@@ -1610,6 +1610,25 @@ var KIT_CONFIG = {
   'use strict';
 
   function $(id) { return document.getElementById(id); }
+  /* GA4 — 입력값은 보내지 않고 계산기 이름만 남깁니다(2026-12-28). 입력 즉시 자동 계산 → 첫 입력·선택 뒤 첫 결과에 calc_start · calc_complete 각 1회 */
+  var tracked = false, completed = false;
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function markStart() {
+    if (tracked) return;
+    tracked = true;
+    track('calc_start', { form: 'nz_wh_calculator' });
+  }
+  document.addEventListener('input', markStart, true);
+  document.addEventListener('change', markStart, true);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    var id = b.id || '';
+    if (id === 'resetBtn' || id === 'printBtn' || id === 'copyBtn') return;
+    markStart();
+  }, true);
   function rndA(x) { return x >= 0 ? Math.floor(x + 0.5) : -Math.floor(-x + 0.5); }
 
   function fmtInt(n) { return Math.round(Number(n) || 0).toLocaleString('ko-KR'); }
@@ -2027,6 +2046,10 @@ var KIT_CONFIG = {
     lastP = P; last = O;
     render(O, P);
     var st = $('summaryText'); if (st) st.textContent = summaryText(O);
+    if (tracked && !completed) {
+      completed = true;
+      track('calc_complete', { form: 'nz_wh_calculator' });
+    }
     return O;
   }
 
