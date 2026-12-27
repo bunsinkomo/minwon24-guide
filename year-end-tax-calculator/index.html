@@ -673,6 +673,33 @@ footer a{color:var(--brand-d)}
       <div class="warnbox" id="warnOut"></div>
     </div>
 
+    <!-- BK-NEXT:START — 결과 바로 아래 다음 행동 (2026-12-27 · 클린 모드: 내부 링크만, 외부 유료·광고 0) -->
+    <nav class="bk-next" aria-labelledby="bkNextH-yt">
+      <p class="bk-next-h" id="bkNextH-yt">이 결과, 다음에 확인할 것</p>
+      <div class="bk-next-grid">
+        <a class="bk-next-item" href="/refund-calculator/">
+          <span class="bk-next-t">월세 세액공제·3.3% 환급 계산기</span>
+          <span class="bk-next-d">연말정산과 별개인 5월 환급·월세 공제 확인</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/card-deduction-calculator/">
+          <span class="bk-next-t">2027 신용카드 등 소득공제 계산기</span>
+          <span class="bk-next-d">대중교통·문화체육 개편 반영한 내 공제액</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/net-pay-calculator/">
+          <span class="bk-next-t">4대보험 vs 3.3% 실수령액 계산기</span>
+          <span class="bk-next-d">월급에서 빠지는 4대보험·3.3% 비교</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+      </div>
+      <div class="bk-next-bar">
+        <button type="button" class="bk-next-copy" data-result-copy="#resultOut" data-copy-type="year_end_tax" hidden>결과 요약 복사</button>
+        <span class="bk-next-msg" role="status" aria-live="polite" data-result-copy-msg></span>
+      </div>
+    </nav>
+    <!-- BK-NEXT:END -->
+
     <!-- 단계별 명세 -->
     <div class="card" id="detailCard">
       <h2 class="card-t"><span class="dot"></span>단계별 계산 명세 <span class="opt">06 대시보드와 같은 순서</span></h2>
@@ -2298,5 +2325,6 @@ var KIT_CONFIG = {
   window.YEARTaxWeb = { recalc: recalc, last: function () { return last; }, applyKitConfig: applyKitConfig };
 })();
 </script>
+<script defer src="/assets/result-actions.js?v=20261227"></script>
 </body>
 </html>

@@ -386,3 +386,69 @@ html { scroll-padding-top: calc(var(--bk-bar-h) + 6px); }
 }
 .bk-cities a:hover { background: #f2f6fa; color: var(--bk-ink); text-decoration: none; }
 .bk-cities a[aria-current="page"] { background: var(--bk-brand-soft); border-color: #bcd9e8; color: var(--bk-brand); }
+
+/* ---------- 8. 결과 다음 행동 (2026-12-27) ----------
+   계산 결과 바로 아래에 붙는 「이 결과, 다음에 확인할 것」 + 「결과 요약 복사」.
+   클린 모드: 내부 링크(무료 계산기·허브)만 둔다. 외부 유료 링크·광고 슬롯 없음. */
+.bk-next {
+  margin: 12px 0 0;
+  padding: 14px 14px 12px;
+  background: var(--bk-surface);
+  border: 1px solid var(--bk-line);
+  border-radius: var(--bk-radius);
+  box-shadow: var(--bk-shadow);
+}
+.bk-next-h {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: .9rem;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  color: var(--bk-ink);
+}
+.bk-next-h::after { content: ""; flex: 1 1 auto; height: 1px; background: var(--bk-line); }
+.bk-next-grid { display: grid; gap: 8px; grid-template-columns: 1fr; }
+@media (min-width: 620px) { .bk-next-grid { grid-template-columns: repeat(3, 1fr); } }
+.bk-next-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  padding: 10px 12px;
+  background: var(--bk-bg);
+  border: 1px solid var(--bk-line);
+  border-radius: 12px;
+  color: var(--bk-ink);
+  text-decoration: none;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.bk-next-item:hover { border-color: #b9d4e4; transform: translateY(-1px); text-decoration: none; }
+.bk-next-item:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.bk-next-t { font-size: .92rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; }
+.bk-next-d { font-size: .82rem; line-height: 1.45; color: var(--bk-soft); overflow-wrap: anywhere; }
+.bk-next-go { margin-top: 4px; font-size: .8rem; font-weight: 800; color: var(--bk-brand); }
+.bk-next-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.bk-next-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--bk-line);
+  border-radius: 999px;
+  background: var(--bk-surface);
+  color: var(--bk-ink);
+  font-size: .85rem;
+  font-weight: 800;
+  font-family: inherit;
+  letter-spacing: -.01em;
+  cursor: pointer;
+}
+.bk-next-copy:hover { border-color: #b9d4e4; background: var(--bk-brand-soft); }
+.bk-next-copy:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.bk-next-copy[hidden] { display: none; }
+.bk-next-msg { font-size: .82rem; font-weight: 700; line-height: 1.4; color: var(--bk-brand-2); }
+.bk-next-msg:empty { display: none; }
