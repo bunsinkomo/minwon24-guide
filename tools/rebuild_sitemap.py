@@ -159,6 +159,10 @@ for _p in ("/juhyu-calculator/", "/guides/juhyu-guide.html"):
 for _p in ("/juhyu-calculator/", "/severance-calculator/"):
     LASTMOD_BY_PATH[_p] = "2026-12-27"
 
+# 2026-12-27 클린 모드 PR 초안: 클린 모드 이전 계산기 5곳의 잔여 유료 CTA(래피드·크몽) 제거
+for _p in ("/refund-calculator/", "/net-pay-calculator/", "/welfare-calculator/", "/life-roi/", "/unemployment-calculator/"):
+    LASTMOD_BY_PATH[_p] = "2026-12-27"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",

@@ -159,10 +159,9 @@ body{
 .goodbox li{margin-bottom:2px}
 .goodbox li b{color:var(--ink);font-weight:800}
 
-/* buy / bottom cta */
-.buycard{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:12px}
-.buycard h3{margin:0 0 6px;font-size:15px;font-weight:800;letter-spacing:-.03em}
-.buycard p{margin:0 0 12px;font-size:13px;line-height:1.65;color:var(--ink2)}
+/* 이어서 보기 카드 (2026-12-27 클린 모드: 판매 카드 → 무료 계산기 동선 카드) */
+.nextcard{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:12px}
+.nextcard h3{margin:0 0 6px;font-size:15px;font-weight:800;letter-spacing:-.03em}
 .btn-buy{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border-radius:14px;background:var(--brand);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.02em;text-decoration:none;padding:12px 14px;box-shadow:0 6px 16px rgba(67,56,202,.22)}
 .btn-buy:active{transform:translateY(1px)}
 .buyalt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-top:8px;padding:10px 13px;border:1.5px solid #CDD6E6;border-radius:13px;background:#fff;color:#33415c;font-size:12.8px;font-weight:800;text-decoration:none;line-height:1.35}
@@ -416,13 +415,6 @@ footer a{color:var(--brand-d)}
       <div class="warnbox" id="payWarn"></div>
     </div>
 
-    <!-- RES-CTA:START — 계산 결과 바로 아래 1줄 유료 동선. cta_pos=result -->
-    <a class="res-cta" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=netpay_result&amp;utm_content=mdcw2" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
-      <span class="res-cta-t">한 달 급여·주휴 정산은 시트로</span>
-      <span class="res-cta-p">6,900원 →</span>
-    </a>
-    <!-- RES-CTA:END (2026-12-21: 결과 박스에는 직결 상품 mdcw2만 — 2026-12-24: 하단 크몽 buyalt를 940324로 교체) -->
-
     <!-- 두 방식 나란히 -->
     <div class="cmp2" role="group" aria-label="4대보험 가입과 3.3% 프리랜서 실수령액 비교">
       <div class="ccard ins">
@@ -476,13 +468,9 @@ footer a{color:var(--brand-d)}
       </div>
     </div>
 
-    <!-- BOTTOM CTA -->
-    <div class="buycard">
-      <h3>여러 교대·결근까지 한 달치 정산한다면</h3>
-      <p>이 계산기는 한 달 조건을 한 번에 비교합니다. 주별 주휴 판정·야간 가산·급여명세서 검산까지 한 파일로 하려면 정산 시트를 씁니다. 결제 즉시 다운로드 · 래피드 · 위 무료 계산 결과는 그대로 유지됩니다.</p>
-      <a class="btn-buy" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=netpay&amp;utm_content=mdcw2" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="bottom">6,900원 · 급여 정산 시트 받기</a>
-      <a class="buyalt" href="https://kmong.com/gig/940324?utm_source=bykosh&amp;utm_medium=netpay&amp;utm_content=kmong_940324" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="bottom"><span>3.3%로 받으면 5월에 돌려받는 돈까지 — N잡 순수익 계산 시트(9개 채널 수수료·3.3%·종소세)</span><span class="p">얼리버드 12,000원(~12/31) →</span></a>
-      <p class="buyalt-note">크몽 별도 상품 · 정가 15,900원 · ~12/31 얼리버드 · 크몽 결제 시 수수료 4.5%(VAT 포함) 별도 → 12,540원 · 근로소득 합산 미반영 간이 추산</p>
+    <!-- 이어서 보기 — 2026-12-27 애드센스 클린 모드: 유료 시트 판매 카드 제거 — 무료 계산기 동선만 유지 -->
+    <div class="nextcard">
+      <h3>이어서 보면 좋은 무료 계산기</h3>
       <div class="altlinks">
         <a href="/unemployment-calculator/"><span><b>실업급여(구직급여) 계산기</b> — 18개월 180일 자격 체크와 상한·하한·소정급여일수 →</span></a>
         <a href="/severance-calculator/"><span><b>퇴직금·미사용 연차수당 계산기</b> — 1년 이상·주 15시간 기준과 평균임금·퇴직소득세 →</span></a>
@@ -731,9 +719,8 @@ footer a{color:var(--brand-d)}
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>4대보험 vs 3.3% 실수령액 비교 계산기 · 2026년 요율 기준 · 최종 업데이트 2026-12-25</p>
+    <p>4대보험 vs 3.3% 실수령액 비교 계산기 · 2026년 요율 기준 · 최종 업데이트 2026-12-27</p>
     <p>이 페이지에는 Google AdSense 등 맞춤형 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
-    <p>유료 상품 안내. 이 페이지의 유료 링크는 bykosh가 만든 ‘알바 급여·주휴수당 자동 계산 시트’(래피드 6,900원)와 ‘N잡 순수익 계산 시트’(크몽 얼리버드 12,000원)이며, 제휴 표시(sponsored)가 붙어 있습니다. 결제·다운로드·환불 조건은 각 판매 페이지를 따릅니다.</p>
     <p>계산 결과는 참고용 추정치입니다. 실제 급여·세금은 근로계약, 비과세, 부양가족, 신고 결과에 따릅니다.</p>
   </footer>
 </main>
