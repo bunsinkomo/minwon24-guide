@@ -1146,7 +1146,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>부가가치세 계산기 · 기준 확인일 2026-12-22 · 최종 업데이트 2026-12-22</p>
+    <p>부가가치세 계산기 · 기준 확인일 2026-12-22 · 최종 업데이트 2026-12-28</p>
     <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 이 페이지는 제휴·상품 판매 링크를 싣지 않으며, 계산 결과는 참고용 추정치입니다. 실제 납부세액·가산세·환급은 홈택스 신고 결과와 세무대리인의 확인을 따릅니다.</p>
   </footer>
 </main>
@@ -1884,6 +1884,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
 
   var calcBtn = $('calcBtn');
   if (calcBtn) calcBtn.addEventListener('click', function () {
+    track('calc_complete', { form: 'vat_calculator' });
     var out = $('resultOut'); if (out) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 

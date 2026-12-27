@@ -181,6 +181,11 @@ for _p in ("/health-dependent-calculator/", "/year-end-tax-calculator/", "/card-
 for _p in ("/net-pay-calculator/", "/refund-calculator/", "/welfare-calculator/"):
     LASTMOD_BY_PATH[_p] = "2026-12-28"
 
+# 2026-12-28 5시간 수익화·전환 4라운드 Draft PR: BK-NEXT + 결과 요약 복사 5쪽 추가(주택청약·내집마련대출·육아휴직·종합소득세·연금저축ISA)
+for _p in ("/housing-subscription-calculator/", "/home-loan-calculator/", "/parental-leave-calculator/",
+           "/income-tax-calculator/", "/pension-isa-calculator/", "/vat-calculator/"):
+    LASTMOD_BY_PATH[_p] = "2026-12-28"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
