@@ -811,7 +811,7 @@ footer a{color:var(--brand-d)}
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>2027 연말정산 신용카드·체크카드·현금영수증 소득공제 계산기 · 기준 확인일 2026-12-25 · 최종 업데이트 2026-12-25</p>
+    <p>2027 연말정산 신용카드·체크카드·현금영수증 소득공제 계산기 · 기준 확인일 2026-12-25 · 최종 업데이트 2026-12-27</p>
     <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
     <p>계산 결과는 참고용 추정치입니다. 실제 소득공제 금액은 국세청 홈택스 간소화 자료와 회사의 연말정산으로 확정됩니다.</p>
   </footer>
@@ -841,7 +841,7 @@ footer a{color:var(--brand-d)}
         "황금비율 액션 플랜과 법령 계산식·공식 출처·기준일 표시"
       ],
       "datePublished": "2026-12-25",
-      "dateModified": "2026-12-25"
+      "dateModified": "2026-12-27"
     },
     {
       "@type": "FAQPage",
@@ -1140,6 +1140,15 @@ footer a{color:var(--brand-d)}
   function $(id) { return document.getElementById(id); }
   function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
   function won(n) { return fmt(Math.round(Number(n) || 0)) + '원'; }
+  var tracked = false;
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function markStart() {
+    if (tracked) return;
+    tracked = true;
+    track('calc_start', { form: 'card_deduction_calculator' });
+  }
   function koreanWon(v) {
     v = Math.max(0, Math.round(Number(v) || 0));
     var eok = Math.floor(v / 100000000);
@@ -1430,11 +1439,12 @@ footer a{color:var(--brand-d)}
     var t = e.target;
     if (t.closest) {
       var per = t.closest('.pchip');
-      if (per) { setPersona(per.getAttribute('data-persona')); return; }
+      if (per) { markStart(); setPersona(per.getAttribute('data-persona')); return; }
       var chip = t.closest('.chip[data-gross]');
-      if (chip) { $('gross').value = fmt(toNum(chip.getAttribute('data-gross'))); syncVisibility(); render(false); return; }
+      if (chip) { markStart(); $('gross').value = fmt(toNum(chip.getAttribute('data-gross'))); syncVisibility(); render(false); return; }
       var segBtn = t.closest('.seg button');
       if (segBtn) {
+        markStart();
         var seg = segBtn.closest('.seg');
         var btns = seg.querySelectorAll('button');
         for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i] === segBtn ? 'true' : 'false');
@@ -1453,13 +1463,17 @@ footer a{color:var(--brand-d)}
         var raw = toNum(el.value);
         el.value = raw ? fmt(raw) : '';
         if (id === 'gross') syncVisibility();
+        markStart();
         render(false);
       });
     })(IDS[n]);
   }
-  $('marginal').addEventListener('change', function () { render(false); });
+  $('marginal').addEventListener('change', function () { markStart(); render(false); });
 
-  $('calcBtn').addEventListener('click', function () { render(true); });
+  $('calcBtn').addEventListener('click', function () {
+    track('calc_complete', { form: 'card_deduction_calculator' });
+    render(true);
+  });
   $('resetBtn').addEventListener('click', function () { setPersona('credit_heavy'); });
 
   /* 초기화 */

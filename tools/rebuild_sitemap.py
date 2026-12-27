@@ -93,7 +93,8 @@ LASTMOD_BY_PATH = {
     "/welfare-calculator/": "2026-12-25",
     "/severance-calculator/": "2026-12-25",
     "/unemployment-calculator/": "2026-12-24",
-    "/year-end-tax-calculator/": "2026-12-25",
+    # 2026-12-27 5시간 수익화·전환 2라운드: 클린 문구 정리(얼리버드·크몽·심사·UTM·유료 CTA 제거)
+    "/year-end-tax-calculator/": "2026-12-27",
     "/net-pay-calculator/": "2026-12-25",
     "/health-insurance-calculator/": "2026-12-24",
     # 2026-12-22: /jeonse-wolse-calculator/ 신설 + 허브 카드·연관 카드·상호 링크 동기화
@@ -119,7 +120,8 @@ LASTMOD_BY_PATH = {
     # 2026-12-25: /savings-interest-calculator/ 상호 연관 카드(savings) 추가
     "/pension-isa-calculator/": "2026-12-25",
     # 2026-12-24: /nz-wh-calculator/ 신설 + 허브·연관 카드·상호 링크 동기화
-    "/nz-wh-calculator/": "2026-12-24",
+    # 2026-12-27 2라운드: 클린 문구 정리(얼리버드 가격 문구 제거)
+    "/nz-wh-calculator/": "2026-12-27",
     # 2026-12-25: /2027-changes/ 신설 + 허브·가이드·소개·방침 동기화
     "/2027-changes/": "2026-12-26",
     # 2026-12-25: /youth-benefit-calculator/ 신설 + 허브·가이드·소개·방침·2027-changes 디렉터리 동기화
@@ -128,7 +130,8 @@ LASTMOD_BY_PATH = {
     # 2026-12-27: 안내문 정정(소득 정산 6종·감소·증가 / 임의계속가입 요건 / 비과세 연금 제외)
     "/health-dependent-calculator/": "2026-12-27",
     # 2026-12-25: /card-deduction-calculator/ 신설 + 허브·가이드·소개·방침·2027-changes 디렉터리 동기화
-    "/card-deduction-calculator/": "2026-12-25",
+    # 2026-12-27 2라운드: GA4 calc_start/calc_complete 계측 추가
+    "/card-deduction-calculator/": "2026-12-27",
     # 2026-12-25: /car-tax-calculator/ 신설 + 허브·가이드·소개·방침·2027-changes 디렉터리 동기화
     "/car-tax-calculator/": "2026-12-25",
     # 2026-12-25: /acquisition-tax-calculator/ 신설 + 허브·가이드·소개·방침·2027-changes 디렉터리 동기화
