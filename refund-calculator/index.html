@@ -114,13 +114,13 @@ body{
 .calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
 .panel[hidden]{display:none}
 
-/* 결과 최상단 1줄 CTA (2026-12-14) — 계산 결과 바로 아래 유료 동선. cta_pos=result */
+/* 결과 아래 1줄 동선 링크 (2026-12-14 · 2026-12-27 클린 모드: 무료 계산기 동선만) */
 .res-cta{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 12px;padding:11px 14px;background:var(--brand-soft);border:1.5px solid #C7C9F5;border-radius:14px;color:var(--brand-d);font-size:13.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;line-height:1.35}
 .res-cta-t{flex:1;min-width:0}
 .res-cta-p{flex:none;color:var(--brand);white-space:nowrap}
 .res-cta:hover{border-color:var(--brand)}
 .res-cta:active{transform:translateY(1px)}
-/* 크몽 병렬 CTA (2026-12-20): 래피드 1줄 CTA 아래 보조 줄. 같은 상품의 다른 판매처 */
+/* 보조 줄(무료 내부 동선) 링크 스타일 */
 .res-cta--alt{margin-top:-4px;background:#fff;border-color:#CDD6E6;color:#33415c}
 .res-cta--alt .res-cta-p{color:#1d4ed8}
 .res-cta--alt:hover{border-color:#9fb4d6}
@@ -270,7 +270,7 @@ footer a{color:var(--brand-d)}
   .rowline.total{margin:0 -15px;padding:13px 15px}
   .receipt{padding:20px 16px 16px}
 }
-/* 2026-12-16: 계산 결과 공유 카드(1080×1350 PNG) 버튼 — 결과 영역 안에만 두고 유료 CTA와 분리 */
+/* 2026-12-16: 계산 결과 공유 카드(1080×1350 PNG) 버튼 — 결과 영역 안에만 둔다 */
 .share-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0 14px}
 .share-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 15px;border:1.5px solid #C6D9F5;background:#fff;color:var(--blue-dark);font:inherit;font-size:13.5px;font-weight:800;letter-spacing:-.02em;border-radius:14px;cursor:pointer;line-height:1.2}
 .share-btn svg{width:17px;height:17px;flex:none}
@@ -470,20 +470,14 @@ footer a{color:var(--brand-d)}
           <div class="warnbox" id="rentWarn"></div>
         </div>
 
-        <!-- RES-CTA:START — 월세 세액공제 결과 바로 아래 유료 동선 (2026-12-21 맥락 보강: 오피스킷 → 급여·주휴수당 정산 시트). cta_pos=result -->
-        <a class="res-cta" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=refund_result&amp;utm_content=mdcw2" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
-          <span class="res-cta-t">월세 낼 알바 급여·주휴수당 정산은 시트로</span>
-          <span class="res-cta-p">6,900원 →</span>
-        </a>
-        <p class="res-cta-cap">2027 최저임금 반영 급여·주휴수당 자동 계산 시트(엑셀 3장 + 가이드 PDF 13쪽) · 래피드(latpeed.com)에서 결제</p>
+        <!-- 2026-12-27 애드센스 클린 모드: 유료 CTA 제거 — 무료 계산기 동선만 유지 -->
         <a class="res-cta res-cta--alt" href="/life-roi/">
           <span class="res-cta-t">자취 고정비·실질 시급 정산은 무료 계산기로</span>
           <span class="res-cta-p">열기 →</span>
         </a>
-        <!-- RES-CTA:END -->
 
         <!-- SHARE:START — 결과 카드 저장·공유 (2026-12-16). 브라우저에서 1080×1350 PNG를 만들어
-             모바일은 공유 시트, 나머지는 다운로드로 넘깁니다. 유료 CTA와는 별개 보조 버튼입니다. -->
+             모바일은 공유 시트, 나머지는 다운로드로 넘깁니다. 계산 결과를 저장하는 보조 버튼입니다. -->
         <div class="share-row">
           <button type="button" class="share-btn" data-share-card="refund_rent" aria-label="월세 세액공제 결과를 이미지 카드로 저장하거나 공유">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>
@@ -561,19 +555,6 @@ footer a{color:var(--brand-d)}
           </div>
           <div class="warnbox" id="taxWarn"></div>
         </div>
-
-        <!-- RES-CTA:START — 3.3% 환급 결과 바로 아래 유료 동선 (2026-12-14 · 2026-12-21 맥락 문구 보강). cta_pos=result -->
-        <a class="res-cta" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=refund_result&amp;utm_content=mdcw2" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
-          <span class="res-cta-t">3.3% 알바 급여·주휴수당 한 해 정산은 시트로</span>
-          <span class="res-cta-p">6,900원 →</span>
-        </a>
-        <p class="res-cta-cap">2027 최저임금 반영 급여·주휴수당 자동 계산 시트(엑셀 3장 + 가이드 PDF 13쪽) · 래피드(latpeed.com)에서 결제</p>
-        <a class="res-cta res-cta--alt" href="https://kmong.com/gig/940324?utm_source=bykosh&amp;utm_medium=refund_result&amp;utm_content=kmong_940324" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
-          <span class="res-cta-t">3.3%로 떼인 부업 수입이 여러 곳이라면 — N잡 순수익 계산 시트(9개 채널 수수료·3.3%·종소세)</span>
-          <span class="res-cta-p">얼리버드 12,000원(~12/31) →</span>
-        </a>
-        <p class="res-cta-cap">크몽 별도 상품 · 정가 15,900원 · 크몽 결제 시 수수료 4.5%(VAT 포함) 별도 → 12,540원 · 월별 거래장 200건 기준 간이 추산</p>
-        <!-- RES-CTA:END -->
 
         <!-- SHARE:START — 3.3% 환급 결과 카드 저장·공유 (2026-12-16) -->
         <div class="share-row">
@@ -872,18 +853,12 @@ footer a{color:var(--brand-d)}
     </details>
   </section>
 
-  <!-- NEXT-CTA:START — 환급·고정비 정산 맥락의 하단 CTA (2026-12-21). cta_pos=bottom -->
+  <!-- NEXT-CTA:START — 환급·고정비 정산 맥락의 하단 무료 동선 (2026-12-27 클린 모드) -->
   <section class="sec" id="next-cta" aria-labelledby="next-title">
     <div class="info next-box">
-      <h2 id="next-title">환급액 나왔다면, 급여·고정비도 한 번에 정리</h2>
-      <p>월세·3.3% 환급은 한 해에 한 번이지만, 급여명세서와 자취 고정비는 달마다 반복됩니다. 이어서 정리하면 환급액이 어디서 새는지 보입니다.</p>
+      <h2 id="next-title">환급액 나왔다면, 자취 고정비도 한 번에 정리</h2>
+      <p>월세·3.3% 환급은 한 해에 한 번이지만, 자취 고정비는 달마다 반복됩니다. 이어서 정리하면 환급액이 어디서 새는지 보입니다.</p>
       <div class="next-grid">
-        <a class="next-card" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=refund_bottom&amp;utm_content=mdcw2" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="bottom">
-          <span class="next-tag">유료 시트 · 6,900원</span>
-          <b>알바 급여·주휴수당 자동 계산 시트</b>
-          <span class="next-desc">2027 최저임금 반영 · 엑셀 3장 + 사용가이드 PDF 13쪽 · 주차별 15시간 O/X 판정과 3.3% vs 4대보험 비교</span>
-          <span class="next-go">래피드(latpeed.com)에서 받기 →</span>
-        </a>
         <a class="next-card" href="/life-roi/">
           <span class="next-tag">무료 도구</span>
           <b>라이프 ROI · 자취 고정비 정산</b>
@@ -957,9 +932,8 @@ footer a{color:var(--brand-d)}
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>월세 세액공제·알바 3.3% 환급 계산기 · 2026년 연말정산·5월 종소세 · 경비율은 2025년 귀속 고시 기준 · 최종 업데이트 2026-12-25</p>
+    <p>월세 세액공제·알바 3.3% 환급 계산기 · 2026년 연말정산·5월 종소세 · 경비율은 2025년 귀속 고시 기준 · 최종 업데이트 2026-12-27</p>
     <p>이 페이지에는 Google AdSense 등 맞춤형 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
-    <p>유료 상품 안내. 이 페이지의 유료 링크는 bykosh가 만든 ‘알바 급여·주휴수당 자동 계산 시트’(래피드 6,900원)와 ‘N잡 순수익 계산 시트’(크몽 얼리버드 12,000원)이며, 제휴 표시(sponsored)가 붙어 있습니다. 결제·다운로드·환불 조건은 각 판매 페이지를 따릅니다.</p>
     <p>계산 결과는 참고용 추정치입니다. 실제 세액은 국세청 신고 결과와 홈택스 모의계산에 따릅니다.</p>
   </footer>
 </main>
