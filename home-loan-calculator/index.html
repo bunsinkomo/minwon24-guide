@@ -834,6 +834,33 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <div class="warnbox" id="resWarn"></div>
     </div>
 
+    <!-- BK-NEXT:START — 결과 바로 아래 다음 행동 (2026-12-28 · 클린 모드: 내부 링크만, 외부 유료·광고 0) -->
+    <nav class="bk-next" aria-labelledby="bkNextH-hl">
+      <p class="bk-next-h" id="bkNextH-hl">이 결과, 다음에 확인할 것</p>
+      <div class="bk-next-grid">
+        <a class="bk-next-item" href="/housing-subscription-calculator/">
+          <span class="bk-next-t">2027 주택청약 가점 계산기</span>
+          <span class="bk-next-d">청약 가점 84점·특별공급 자격·청년주택드림</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/acquisition-tax-calculator/">
+          <span class="bk-next-t">2027 취득세 계산기</span>
+          <span class="bk-next-d">집 살 때 취득세·생애최초·출산 감면 한 번에</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/jeonse-wolse-calculator/">
+          <span class="bk-next-t">전세 vs 월세 손익 비교 계산기</span>
+          <span class="bk-next-d">전세대출 이자와 월세 총비용 비교</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+      </div>
+      <div class="bk-next-bar">
+        <button type="button" class="bk-next-copy" data-result-copy="#resultOut" data-copy-type="home_loan" hidden>결과 요약 복사</button>
+        <span class="bk-next-msg" role="status" aria-live="polite" data-result-copy-msg></span>
+      </div>
+    </nav>
+    <!-- BK-NEXT:END -->
+
     <!-- ① 5개 상품 한도·자격 비교 -->
     <div class="card" id="cmpCard">
       <h2 class="card-t"><span class="dot"></span><span class="step">①</span>5개 상품 한도 · 자격 비교 <span class="badge skip" id="cmpBadge">—</span></h2>
@@ -1604,7 +1631,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>내집마련 · 스트레스 DSR 계산기 (2027-01-01 기준) · 기준 확인일 2026-12-23 · 최종 업데이트 2026-12-23</p>
+    <p>내집마련 · 스트레스 DSR 계산기 (2027-01-01 기준) · 기준 확인일 2026-12-23 · 최종 업데이트 2026-12-28</p>
     <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
   </footer>
 </main>
@@ -2700,6 +2727,7 @@ var KIT_CONFIG = {
 
   var calcBtn = $('calcBtn');
   if (calcBtn) calcBtn.addEventListener('click', function () {
+    track('calc_complete', { form: 'home_loan_calculator' });
     var out = $('resultOut'); if (out) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
@@ -3289,5 +3317,6 @@ var KIT_CONFIG = {
   };
 })();
 </script>
+<script defer src="/assets/result-actions.js?v=20261227"></script>
 </body>
 </html>

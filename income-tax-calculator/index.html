@@ -821,6 +821,33 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <div class="warnbox" id="resWarn"></div>
     </div>
 
+    <!-- BK-NEXT:START — 결과 바로 아래 다음 행동 (2026-12-28 · 클린 모드: 내부 링크만, 외부 유료·광고 0) -->
+    <nav class="bk-next" aria-labelledby="bkNextH-it">
+      <p class="bk-next-h" id="bkNextH-it">이 결과, 다음에 확인할 것</p>
+      <div class="bk-next-grid">
+        <a class="bk-next-item" href="/vat-calculator/">
+          <span class="bk-next-t">부가가치세 계산기</span>
+          <span class="bk-next-d">2026년 2기 확정신고 예상 납부세액·간이과세 유불리</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/refund-calculator/">
+          <span class="bk-next-t">월세 세액공제·3.3% 환급 계산기</span>
+          <span class="bk-next-d">3.3% 떼고 이미 낸 세금 환급금 계산</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/net-pay-calculator/">
+          <span class="bk-next-t">4대보험 vs 3.3% 실수령액 계산기</span>
+          <span class="bk-next-d">프리랜서 3.3%와 4대보험 실수령액 비교</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+      </div>
+      <div class="bk-next-bar">
+        <button type="button" class="bk-next-copy" data-result-copy="#resultOut" data-copy-type="income_tax" hidden>결과 요약 복사</button>
+        <span class="bk-next-msg" role="status" aria-live="polite" data-result-copy-msg></span>
+      </div>
+    </nav>
+    <!-- BK-NEXT:END -->
+
     <!-- ① 3방법 비교·추천 -->
     <div class="card" id="cmpCard">
       <h2 class="card-t"><span class="dot"></span><span class="step">①</span>단순경비율 · 기준경비율 · 장부(실제경비) 비교 <span class="badge skip" id="cmpBadge">—</span></h2>
@@ -1516,7 +1543,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>종합소득세 계산기 (2026년 귀속 · 2027년 5월 신고) · 기준 확인일 2026-12-22 · 최종 업데이트 2026-12-22</p>
+    <p>종합소득세 계산기 (2026년 귀속 · 2027년 5월 신고) · 기준 확인일 2026-12-22 · 최종 업데이트 2026-12-28</p>
     <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 이 페이지는 제휴·상품 판매 링크를 싣지 않으며, 계산 결과는 참고용 추정치입니다. 실제 납부세액·가산세·환급은 홈택스 신고 결과와 세무대리인의 확인을 따릅니다.</p>
   </footer>
 </main>
@@ -2598,6 +2625,7 @@ var KIT_CONFIG = {
 
   var calcBtn = $('calcBtn');
   if (calcBtn) calcBtn.addEventListener('click', function () {
+    track('calc_complete', { form: 'income_tax_calculator' });
     var out = $('resultOut'); if (out) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
@@ -2935,5 +2963,6 @@ var KIT_CONFIG = {
   };
 })();
 </script>
+<script defer src="/assets/result-actions.js?v=20261227"></script>
 </body>
 </html>
