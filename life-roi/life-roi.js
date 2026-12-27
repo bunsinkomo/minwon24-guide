@@ -26,6 +26,31 @@
   function txt(id, t) { var e = el(id); if (e) e.textContent = t; }
   function html(id, t) { var e = el(id); if (e) e.innerHTML = t; }
 
+  /* GA4 — 입력값은 보내지 않고 계산기 이름만 남깁니다(2026-12-28). 입력 즉시 자동 계산 → 첫 입력·선택 뒤 첫 결과에 calc_start · calc_complete 각 1회 */
+  var tracked = false, completed = false;
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function markStart() {
+    if (tracked) return;
+    tracked = true;
+    track('calc_start', { form: 'life_roi_calculator' });
+  }
+  function finishOnce() {
+    if (!tracked || completed) return;
+    completed = true;
+    track('calc_complete', { form: 'life_roi_calculator' });
+  }
+  document.addEventListener('input', markStart, true);
+  document.addEventListener('change', markStart, true);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    if (b.classList && b.classList.contains('tab')) return;      // 탭 전환은 계산 시작이 아님
+    if (b.hasAttribute('data-result-copy')) return;
+    markStart();
+  }, true);
+
   /* ── 탭 ───────────────────────────────────────────── */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
 
@@ -103,6 +128,7 @@
   }
 
   function renderWage() {
+    finishOnce();
     var r = calcWage();
     state.realWage = r.real;
 
@@ -179,6 +205,7 @@
   }
 
   function renderHome() {
+    finishOnce();
     var r = calcHome();
     txt('hPerDayBig', Math.round(r.perDay).toLocaleString('ko-KR'));
     html('hPerDaySub', '월 <b class="num">' + won(r.my) + '</b> · 연 <b class="num">' + won(r.my * 12)
@@ -236,6 +263,7 @@
   }
 
   function renderSwap() {
+    finishOnce();
     var r = calcSwap();
     var v = el('sVerdict'), sub = el('sVerdictSub');
     if (v && sub) {

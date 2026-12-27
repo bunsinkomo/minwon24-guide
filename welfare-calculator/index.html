@@ -994,6 +994,24 @@ footer a{color:var(--brand-d)}
   'use strict';
 
   function $(id) { return document.getElementById(id); }
+  /* GA4 — 입력값은 보내지 않고 계산기 이름만 남깁니다(2026-12-28). 계산 버튼 없이 입력 즉시 자동 계산 → 첫 입력 뒤 첫 결과에 calc_start · calc_complete 각 1회 */
+  var tracked = false, completed = false;
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function markStart() {
+    if (tracked) return;
+    tracked = true;
+    track('calc_start', { form: 'welfare_calculator' });
+  }
+  document.addEventListener('input', markStart, true);
+  document.addEventListener('change', markStart, true);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    if (b.hasAttribute('data-result-copy')) return;
+    markStart();
+  }, true);
   function fmt(n) {
     if (!isFinite(n)) n = 0;
     return Math.round(n).toLocaleString('ko-KR');
@@ -1340,6 +1358,11 @@ footer a{color:var(--brand-d)}
     $('partHintSrc').innerHTML = source === 'local'
       ? '지금 지원처는 <b>지자체 보조금</b> — 제출 서식은 보조비목(편성목)–보조세목(통계목) 구조입니다. 5개 비목 기준 단가와 비품·장비 50% 한도 판정은 공동모금회와 공통으로 적용됩니다.'
       : '지금 지원처는 <b>공동모금회</b> — 목은 <b>인건비·사업비·관리운영비</b> 3개이고, 자본보조(비품·장비)와 기타는 지자체 보조비목·한도 점검을 함께 보려고 나눈 실무용 구분입니다.';
+
+    if (tracked && !completed) {
+      completed = true;
+      track('calc_complete', { form: 'welfare_calculator' });
+    }
   }
 
   function bindNum(el, allowDot) {

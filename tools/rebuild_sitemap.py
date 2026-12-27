@@ -191,6 +191,11 @@ for _p in ("/acquisition-tax-calculator/", "/car-tax-calculator/", "/health-insu
            "/housing-subscription-calculator/", "/pension-isa-calculator/"):
     LASTMOD_BY_PATH[_p] = "2026-12-28"
 
+# 2026-12-28 5시간 수익화·전환 6라운드 Draft PR: 남은 계산기 GA4 calc_start/calc_complete 보강(life-roi·welfare-calculator·nz-wh-calculator)
+# — welfare-calculator는 3라운드 블록에서 이미 2026-12-28 · nz-wh-calculator는 PR #5와 같은 파일이라 lastmod는 PR #5 머지 후 값 유지
+for _p in ("/life-roi/",):
+    LASTMOD_BY_PATH[_p] = "2026-12-28"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
