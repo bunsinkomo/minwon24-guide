@@ -610,6 +610,33 @@ footer a{color:var(--brand-d)}
       <span class="res-cta-p">상세 보기 →</span>
     </a>
 
+    <!-- BK-NEXT:START — 결과 바로 아래 다음 행동 (2026-12-28 · 클린 모드: 내부 링크만, 외부 유료·광고 0) -->
+    <nav class="bk-next" aria-labelledby="bkNextH-wf">
+      <p class="bk-next-h" id="bkNextH-wf">이 결과, 다음에 확인할 것</p>
+      <div class="bk-next-grid">
+        <a class="bk-next-item" href="/welfare-basic-calculator/">
+          <span class="bk-next-t">2027 기초생활보장·차상위·긴급복지 계산기</span>
+          <span class="bk-next-d">소득인정액·생계급여·차상위 해당 여부</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/2027-changes/">
+          <span class="bk-next-t">2027년 달라지는 내 돈·세금·복지 총정리</span>
+          <span class="bk-next-d">복지·보조금 제도 변화 39개 카드</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/parental-leave-calculator/">
+          <span class="bk-next-t">육아휴직·출산휴가·부모급여 계산기</span>
+          <span class="bk-next-d">6+6 부모함께육아휴직제·부모급여</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+      </div>
+      <div class="bk-next-bar">
+        <button type="button" class="bk-next-copy" data-result-copy="#resultOut" data-copy-type="welfare" hidden>결과 요약 복사</button>
+        <span class="bk-next-msg" role="status" aria-live="polite" data-result-copy-msg></span>
+      </div>
+    </nav>
+    <!-- BK-NEXT:END -->
+
     <!-- 비목별 비율 -->
     <div class="card" id="allocCard">
       <h2 class="card-t"><span class="dot"></span>비목별 비율과 판정</h2>
@@ -887,7 +914,7 @@ footer a{color:var(--brand-d)}
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>사회복지 보조금 5단 비목·단가 1분 검증 계산기 · 2026년 기준 참고값 · 최종 업데이트 2026-12-27</p>
+    <p>사회복지 보조금 5단 비목·단가 1분 검증 계산기 · 2026년 기준 참고값 · 최종 업데이트 2026-12-28</p>
     <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
     <p>계산 결과는 참고용 추정치입니다. 실제 심사·정산 기준은 해당 배분 공고 지침과 지회·지자체 기준표에 따릅니다.</p>
   </footer>
@@ -1399,5 +1426,6 @@ footer a{color:var(--brand-d)}
   init();
 })();
 </script>
+<script defer src="/assets/result-actions.js?v=20261227"></script>
 </body>
 </html>
