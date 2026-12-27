@@ -688,7 +688,7 @@
   .db-link:hover .db-link-go{color:var(--accent)}
   .db-link-ico.kg{background:color-mix(in srgb,#03c75a 14%,var(--panel));border-color:color-mix(in srgb,#03c75a 30%,var(--line))}
   .db-link-ico.gh{background:color-mix(in srgb,#57606a 13%,var(--panel));border-color:color-mix(in srgb,#57606a 28%,var(--line))}
-  /* 📝 KOlog Studio — 네이버 블로그 자동화 대시보드 (로컬 PC :3120 바로가기) */
+  /* 📝 KOlog Studio — 네이버 블로그 자동화 대시보드 (Cloudflare Workers 라이브) */
   .db-kolog{
     border-color:color-mix(in srgb,#03c75a 34%,var(--line));
     background:linear-gradient(150deg,color-mix(in srgb,#03c75a 8%,var(--panel)) 0%,var(--panel) 55%);
@@ -1861,13 +1861,13 @@
       <div class="db-card db-span2 acc db-kolog" id="accKolog">
         <button type="button" class="db-card-title acc-head" aria-expanded="true" aria-controls="accKologBody">
           <span>📝 KOlog Studio</span>
-          <span class="acc-tail"><span class="db-badge">네이버 블로그 · :3120</span><span class="acc-chev" aria-hidden="true">▼</span></span>
+          <span class="acc-tail"><span class="db-badge">네이버 블로그 · Workers</span><span class="acc-chev" aria-hidden="true">▼</span></span>
         </button>
         <div class="acc-body" id="accKologBody">
           <div class="db-links">
-            <a class="db-link" href="http://localhost:3120" target="_blank" rel="noopener noreferrer">
+            <a class="db-link" href="https://kolog-studio.bykosh.workers.dev" target="_blank" rel="noopener noreferrer">
               <span class="db-link-ico kg" aria-hidden="true">📝</span>
-              <span class="db-link-tx"><b>KOlog Studio 열기</b><small>http://localhost:3120 · PC 로컬</small></span>
+              <span class="db-link-tx"><b>KOlog Studio 열기</b><small>kolog-studio.bykosh.workers.dev · PC·모바일</small></span>
               <span class="db-link-go" aria-hidden="true">↗</span>
             </a>
             <a class="db-link" href="https://github.com/bunsinkomo/kolog-studio" target="_blank" rel="noopener noreferrer">
@@ -1883,15 +1883,16 @@
             <div class="kg-feat"><span class="kg-feat-ico" aria-hidden="true">📤</span><span class="kg-feat-tx"><b>네이버 임시저장</b><small>스마트에디터 리치 HTML 원클릭 복사 + 로컬 PC Playwright 임시저장 워커(worker/naver-draft.mjs)</small></span></div>
           </div>
           <details class="kg-run">
-            <summary>로컬 실행 안내 (PC에서 켜는 법)</summary>
+            <summary>로컬 실행 안내 (PC에서 직접 돌릴 때)</summary>
             <div class="kg-run-body">
               <ol>
-                <li>PC에 Private 저장소를 클론해요: <code>git clone https://github.com/bunsinkomo/kolog-studio.git</code></li>
-                <li>Node.js로 Express 서버를 포트 <code>3120</code>에 띄워요 (실행 명령·의존성 설치는 저장소 README 기준).</li>
-                <li>브라우저에서 <code>http://localhost:3120</code>을 열면 위 「KOlog Studio 열기」와 같은 화면이에요.</li>
+                <li>지금은 Cloudflare Workers + KV 라이브 배포본이라 PC·모바일 어디서나 위 「KOlog Studio 열기」(<code>https://kolog-studio.bykosh.workers.dev</code>)로 바로 열려요.</li>
+                <li>PC에서 직접 돌릴 때만: Private 저장소를 클론해요 <code>git clone https://github.com/bunsinkomo/kolog-studio.git</code></li>
+                <li>Node.js로 Express 서버를 포트 <code>3120</code>에 띄우면 <code>http://localhost:3120</code>에서 같은 화면을 볼 수 있어요 (실행 명령·의존성 설치는 저장소 README 기준).</li>
+                <li>네이버 스마트에디터 「임시저장」은 로컬 PC Playwright 워커(<code>worker/naver-draft.mjs</code>)가 필요해요.</li>
                 <li>Gemini/OpenAI·네이버 검색 API 같은 선택 기능 키는 저장소의 환경변수 안내를 따라 주세요.</li>
               </ol>
-              <p>bykosh.com은 정적 호스팅(GitHub Pages)이라 Express 서버를 여기서 직접 돌릴 수 없어요. 그래서 이 카드는 PC에서 켠 로컬 서버로 보내는 바로가기예요. 휴대폰에서는 <code>localhost</code>가 휴대폰 자신을 가리켜 열리지 않아요.</p>
+              <p>bykosh.com은 정적 호스팅(GitHub Pages)이라 Express 서버를 여기서 직접 돌릴 수 없어요. 상시 실행은 Cloudflare Workers가 맡고, 로컬 서버(<code>localhost:3120</code>)는 PC에서 직접 띄울 때만 쓰는 대안이에요.</p>
             </div>
           </details>
           <div class="db-note">KOlog는 bykosh 님의 네이버 블로그 자동화 도구예요. 글감 수집 → 초안·카드 → 문체/SEO 진단 → 임시저장까지 한 화면에서 처리해요.</div>
@@ -2111,7 +2112,7 @@
   var ROUTINE_LINES = 5;     // 루틴 보고 접기 임계 줄 수(줄바꿈 4개 초과)
   var ROUTINE_EXCERPT = 140; // 1줄 요약 최대 글자 수
   var FOLD_KEY = 'pickleRoom.longFold';
-  var BUILD = '2026-12-27 21:00 KST';
+  var BUILD = '2026-12-27 21:30 KST';
   var MAX_FILES = 5;
   var MAX_FILE_MB = 50;
   var KEY = {
