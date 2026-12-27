@@ -464,6 +464,38 @@ MAIN_DEALS_OFF = {
     ],
 }
 
+# 2026-12-27 Tier 1 추가(안티그래비티 전수 점검 #8116220524): 홈 #shop '디지털 템플릿' 카드의
+# 외부 유료 결제 링크 3건(래피드 mdcw2·RUHMH, 크몽 905795) — AdSense 심사 중에는 링크를 숨기고
+# (비링크 카드로 바꾸거나 문단을 숨김) --paid 에서 원문 앵커 그대로 복원한다.
+MAIN_PAID_OFF = {
+    "index.html": [
+        ("shop-sheet",
+         _block('<a class="prod" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=hub-shop&amp;utm_content=mdcw2" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="shop" aria-label="래피드에서 알바 급여·주휴수당 자동 계산 시트 6,900원에 구매">',
+                '          <span class="prod-badge">시트</span>',
+                '          <span class="prod-main">',
+                '            <strong>알바 급여·주휴수당 자동 계산 시트</strong>',
+                '            <small>엑셀 3장 + 사용가이드 PDF 13쪽 · 2027 최저임금 반영 · bykosh</small>',
+                '          </span>',
+                '          <span class="prod-price"><small>래피드에서</small><b>6,900원</b><em>구매 ↗</em></span>',
+                '        </a>'),
+         _block('        <div class="prod">',
+                '          <span class="prod-badge">시트</span>',
+                '          <span class="prod-main">',
+                '            <strong>알바 급여·주휴수당 자동 계산 시트</strong>',
+                '            <small>엑셀 3장 + 사용가이드 PDF 13쪽 · 2027 최저임금 반영 · bykosh</small>',
+                '          </span>',
+                '          <span class="prod-price"><small>래피드에서</small><b>6,900원</b></span>',
+                '        </div>')),
+        ("shop-nzwh",
+         '<a class="prod-price" href="https://www.latpeed.com/products/RUHMH?utm_source=bykosh&amp;utm_medium=hub-shop&amp;utm_content=RUHMH" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="shop" aria-label="래피드에서 2027 뉴질랜드 워홀 노션 템플릿 9,900원에 구매"><small>래피드에서</small><b>9,900원</b><em>구매 ↗</em></a>',
+         '          <span class="prod-price"><small>래피드에서</small><b>9,900원</b></span>'),
+        ("shop-kmong",
+         '<p class="shop-extra">노션을 처음 세팅하거나 내 업무보드로 바꾸고 싶다면 <a href="https://kmong.com/gig/905795?utm_source=bykosh&amp;utm_medium=hub&amp;utm_content=kmong_905795" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="inline">크몽 노션 세팅 대행 — STANDARD 15,000원~ (DELUXE 26,000원 · PREMIUM 49,000원) ↗</a><span class="fee-note"> · 결제 시 수수료 4.5%(VAT 포함) 별도(15,675원~) · 첫 화면 기본 선택은 DELUXE 26,000원</span></p>',
+         None),
+    ],
+}
+MAIN_PAID_ANCHOR_RE = re.compile(r'<a\b[^>]*\bhref=["\'](?:https?://(?:www\.)?(?:latpeed\.com|kmong\.com)/)[^"\']*["\']', re.I)
+
 # 사이트맵 67 URL 중 본문 /deals/ 링크가 있던 11쪽 — 클린 0건·--paid 복원 확인용
 SITEMAP_DEALS_PAGES = [
     "index.html", "life-roi/index.html", "ai-office/index.html",
@@ -489,6 +521,29 @@ def apply_main_deals(path, html):
                 html = html.replace(orig, block, 1)
             elif marker not in html:
                 raise SystemExit(f"본문 /deals/ 링크 원문 없음: {path} ({key})")
+        else:
+            clean_block = marker + ("\n" + repl if repl else "")
+            if clean_block in html:
+                html = html.replace(clean_block, orig, 1)
+            elif orig not in html:
+                raise SystemExit(f"--paid 복원 표식 없음: {path} ({key})")
+    return html
+
+
+def main_paid_marker(key, orig):
+    b64 = base64.b64encode(orig.encode("utf-8")).decode("ascii")
+    return f"<!-- BK-MAIN-PAID-OFF:{key}:{b64} -->"
+
+
+def apply_main_paid(path, html):
+    """홈 #shop 외부 유료 링크를 클린 모드에서 비링크/숨김으로 바꾸고 --paid 에서 원문 그대로 되돌린다."""
+    for key, orig, repl in MAIN_PAID_OFF.get(path, []):
+        marker = main_paid_marker(key, orig)
+        if CLEAN:
+            if orig in html:
+                html = html.replace(orig, marker + ("\n" + repl if repl else ""), 1)
+            elif marker not in html:
+                raise SystemExit(f"본문 유료 링크 원문 없음: {path} ({key})")
         else:
             clean_block = marker + ("\n" + repl if repl else "")
             if clean_block in html:
@@ -560,8 +615,35 @@ def check_main_deals():
     return bad
 
 
+def check_main_paid():
+    """클린 모드: 홈 #shop 외부 유료 결제 링크(latpeed·kmong) 0건 + 클린 마커 확인.
+
+    --paid: 마커가 풀리고 원문 링크가 되살아났는지 확인한다.
+    """
+    bad = []
+    html = read("index.html")
+    stripped = re.sub(r"<!--.*?-->", "", html, flags=re.S)
+    for key, orig, _repl in MAIN_PAID_OFF.get("index.html", []):
+        marker = main_paid_marker(key, orig)
+        if CLEAN:
+            if marker not in html:
+                bad.append(f"index.html: {key} 클린 마커 없음")
+            if orig in html:
+                bad.append(f"index.html: {key} 외부 유료 링크 원문 남음")
+        else:
+            if marker in html:
+                bad.append(f"index.html: --paid 인데 {key} 클린 마커 남음")
+            if orig not in html:
+                bad.append(f"index.html: --paid 인데 {key} 원문 링크 없음")
+    if CLEAN and MAIN_PAID_ANCHOR_RE.search(stripped):
+        bad.append("index.html: 클린 모드인데 홈 외부 유료 결제 링크(latpeed·kmong) 남음")
+    if not CLEAN and not MAIN_PAID_ANCHOR_RE.search(stripped):
+        bad.append("index.html: --paid 인데 홈 외부 유료 결제 링크 없음")
+    return bad
+
+
 def commit(path, html):
-    write(path, apply_main_deals(path, apply_footer_deals(html)))
+    write(path, apply_main_paid(path, apply_main_deals(path, apply_footer_deals(html))))
     changed.append(path)
 
 
@@ -1206,6 +1288,7 @@ def check():
     bad += check_utm_keep()
     bad += check_deals_nav_footer()
     bad += check_main_deals()
+    bad += check_main_paid()
     bad += check_retired()
     print("검사", len(CHECK_TARGETS) + 8, "페이지")
     if bad:

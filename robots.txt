@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 
 Disallow: /tools/
+Disallow: /deals/
 
 Sitemap: https://bykosh.com/sitemap.xml
