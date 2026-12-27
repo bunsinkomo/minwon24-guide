@@ -155,6 +155,10 @@ for _p in ("/juhyu-calculator/", "/health-insurance-calculator/", "/net-pay-calc
 for _p in ("/juhyu-calculator/", "/guides/juhyu-guide.html"):
     LASTMOD_BY_PATH[_p] = "2026-12-26"
 
+# 2026-12-27 4시간 자율가동: 주휴수당·퇴직금 계산기 클린 모드 — 잔여 유료 CTA(래피드 mdcw2) 제거
+for _p in ("/juhyu-calculator/", "/severance-calculator/"):
+    LASTMOD_BY_PATH[_p] = "2026-12-27"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",

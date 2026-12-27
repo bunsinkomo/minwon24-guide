@@ -107,16 +107,6 @@ body{
 .calc-note{text-align:center;font-size:11.5px;color:var(--gray2);margin-top:8px;line-height:1.5}
 .modepanel[hidden]{display:none}
 
-/* result cta */
-.res-cta{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 12px;padding:11px 14px;background:var(--brand-soft);border:1.5px solid #C7C9F5;border-radius:14px;color:var(--brand-d);font-size:13.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;line-height:1.35}
-.res-cta-t{flex:1;min-width:0}
-.res-cta-p{flex:none;color:var(--brand);white-space:nowrap}
-.res-cta:hover{border-color:var(--brand)}
-.res-cta:active{transform:translateY(1px)}
-.res-cta--alt{margin-top:-4px;background:#fff;border-color:#CDD6E6;color:#33415c}
-.res-cta--alt .res-cta-p{color:#1d4ed8}
-.res-cta--alt:hover{border-color:#9fb4d6}
-
 /* receipt */
 .receipt{background:linear-gradient(160deg,#4F46E5 0%,#4338CA 58%,#3730A3 100%);color:#fff;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(49,46,129,.24);scroll-margin-top:70px}
 .receipt .rbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -137,12 +127,9 @@ body{
 .warnbox b{color:#6B3F00;font-weight:800}
 .warnbox:empty{display:none}
 
-/* buy / bottom cta */
-.buycard{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:12px}
-.buycard h3{margin:0 0 6px;font-size:15px;font-weight:800;letter-spacing:-.03em;line-height:1.45}
-.buycard p{margin:0 0 12px;font-size:13px;line-height:1.65;color:var(--ink2)}
-.btn-buy{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border-radius:14px;background:var(--brand);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.02em;text-decoration:none;padding:12px 14px;box-shadow:0 6px 16px rgba(67,56,202,.22)}
-.btn-buy:active{transform:translateY(1px)}
+/* 이어서 보기 카드 (2026-12-27 클린 모드: 판매 카드 → 무료 계산기 동선 카드) */
+.nextcard{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:12px}
+.nextcard h3{margin:0 0 6px;font-size:15px;font-weight:800;letter-spacing:-.03em;line-height:1.45}
 .buyalt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-top:8px;padding:10px 13px;border:1.5px solid #CDD6E6;border-radius:13px;background:#fff;color:#33415c;font-size:12.8px;font-weight:800;text-decoration:none;line-height:1.35}
 .buyalt .p{flex:none;color:#1d4ed8;white-space:nowrap}
 .buyalt-note{margin:4px 2px 0;font-size:11.2px;font-weight:700;line-height:1.45;color:#8a5a12}
@@ -539,17 +526,9 @@ footer a{color:var(--brand-d)}
       </div>
     </div>
 
-    <!-- RES-CTA:START — 계산 결과 바로 아래 1줄 유료 동선. cta_pos=result -->
-    <a class="res-cta" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=severance_calc&amp;utm_content=mdcw2" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="result">
-      <span class="res-cta-t">월별 급여·주휴·야간까지 한 달 정산은 시트로</span>
-      <span class="res-cta-p">6,900원 →</span>
-    </a>
-    <!-- RES-CTA:END (2026-12-21: 결과 박스에는 직결 상품 mdcw2만 — 2026-12-24: 무관한 크몽 906009 buyalt 제거) -->
-
-    <div class="buycard">
-      <h3>퇴직 전 3개월 급여명세부터 다시 맞춰 본다면</h3>
-      <p>이 계산기는 퇴직금과 미사용 연차수당을 한 번에 계산합니다. 최근 3개월 급여명세서의 기본급·수당·야간 가산을 한 달 단위로 검산하려면 급여 정산 시트를 씁니다. 결제 즉시 다운로드 · 래피드 · 위 무료 계산 결과는 그대로 유지됩니다.</p>
-      <a class="btn-buy" href="https://www.latpeed.com/products/mdcw2?utm_source=bykosh&amp;utm_medium=severance_calc&amp;utm_content=mdcw2" target="_blank" rel="noopener noreferrer sponsored" data-cta-pos="bottom">6,900원 · 급여 정산 시트 받기</a>
+    <!-- 2026-12-27 애드센스 클린 모드: 유료 시트 CTA 제거 — 무료 계산기 동선만 유지 -->
+    <div class="nextcard">
+      <h3>이어서 보면 좋은 무료 계산기</h3>
       <div class="altlinks">
         <a href="/unemployment-calculator/"><span><b>실업급여(구직급여) 계산기</b> — 18개월 180일 자격 체크와 상한·하한·소정급여일수 →</span></a>
         <a href="/net-pay-calculator/"><span><b>4대보험 vs 3.3% 실수령액 계산기</b> — 퇴직 전 월급 실수령액과 5월 환급 비교 →</span></a>
@@ -794,7 +773,7 @@ footer a{color:var(--brand-d)}
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>퇴직금·미사용 연차수당 계산기 · 2026년 기준 · 2027 최저임금 반영 · 최종 업데이트 2026-12-24</p>
+    <p>퇴직금·미사용 연차수당 계산기 · 2026년 기준 · 2027 최저임금 반영 · 최종 업데이트 2026-12-27</p>
     <p>이 페이지에는 Google AdSense 등 맞춤형 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
     <p>계산 결과는 참고용 추정치입니다. 실제 퇴직금·연차수당·퇴직소득세는 근로계약·취업규칙·회사 정산에 따릅니다.</p>
   </footer>

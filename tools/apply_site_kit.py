@@ -422,11 +422,6 @@ MAIN_DEALS_OFF = {
          '<li><a href="/deals/">자취방 살림·겨울나기 특가 <span>보기 →</span></a></li>',
          '    <li><a href="/health-insurance-calculator/">2027 건강보험료 비교 계산기 — 피부양자 자격·지역가입자·임의계속가입 <span>계산하기 →</span></a></li>'),
     ],
-    "juhyu-calculator/index.html": [
-        ("juhyu-altcta",
-         '<a class="alt-cta" href="/deals/"><b>자취방 살림·겨울나기 특가 20종</b> — 화장지·세제·즉석밥 단가 비교하기 →</a>',
-         '    <a class="alt-cta" href="/health-insurance-calculator/"><b>2027 건강보험료 비교 계산기</b> — 피부양자 자격·지역가입자·임의계속가입 손익 →</a>'),
-    ],
     # 사이트맵 밖 noindex 페이지(게임 4종) — 심사 동선 밖이지만 남은 /deals/ 링크도 함께 숨긴다.
     "2126/index.html": [
         ("2126-end-deals",
@@ -475,7 +470,6 @@ SITEMAP_DEALS_PAGES = [
     "en/korea-wh/index.html", "en/korea-wh/pay/index.html",
     "ja/korea-wh/index.html", "ja/korea-wh/pay/index.html",
     "welfare/index.html", "guides/index.html",
-    "juhyu-calculator/index.html",
 ]
 MAIN_DEALS_ANCHOR_RE = re.compile(r'<a\b[^>]*\bhref=["\'][^"\']*/deals/[^"\']*["\']', re.I)
 
@@ -610,6 +604,7 @@ def apply_severance_calculator():
     2026-12-21 신설 — 연관 카드 4장은 /net-pay-calculator/, /juhyu-calculator/, /refund-calculator/, 래피드 mdcw2.
     2026-12-21 클린 모드(P0-2): 마지막 유료 시트 카드를 무료 가이드로 교체(--paid 로 복원).
     2026-12-22: 퇴직 후 건강보험료 계산기(/health-insurance-calculator/) 카드를 2번째로 연결.
+    2026-12-27: 클린 모드 — 본문 결과 카드의 유료 시트 CTA(래피드 mdcw2) 제거, 무료 계산기 동선 카드만 유지.
     """
     path = "severance-calculator/index.html"
     html = ensure_css(read(path), path)
@@ -990,7 +985,7 @@ def apply_tools():
     html = place_rel(html, rel(["calc", "refund" if CLEAN else "deals", "ai-office", "guides" if CLEAN else "sheet"], medium="life-roi"))
     commit(path, html)
 
-    # 주휴수당 계산기 — 시트 CTA 는 계산 결과 직후(#sheetCta)에 있고, 하단 카드로 AI 오피스를 잇는다
+    # 주휴수당 계산기 — 2026-12-27 클린 모드: 유료 시트 CTA 제거, 결과 직후 #sheetCta 는 무료 계산기 동선만. 하단 카드로 AI 오피스를 잇는다
     path = "juhyu-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="top">.*?</header>', bar("ko", "생활도구"))

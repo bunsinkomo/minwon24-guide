@@ -19,7 +19,7 @@
     'insSub', 'insDetail', 'assumeList', 'baseDate', 'baseDateHint', 'night-hint',
     'results', 'calcSimple', 'calcShift', 'shiftList', 'shiftSum', 'shiftMsg', 'shiftResults',
     'shiftBig', 'shiftSub', 'shiftBasis', 'shiftTable', 'shiftWarn', 'shiftBaseTag', 'shiftBaseWeek',
-    'shiftBaseMonth', 'shiftNet33', 'sheetCta', 'sheetBtn'
+    'shiftBaseMonth', 'shiftNet33', 'sheetCta'
   ].forEach(function (id) { el[id] = $(id); });
 
   var calcMode = 'simple';   // 'simple' | 'shift'
@@ -683,10 +683,6 @@
     void box.offsetWidth;
     box.classList.add('flash');
     setTimeout(function () { box.classList.remove('flash'); }, 800);
-  });
-
-  el.sheetBtn.addEventListener('click', function () {
-    track('template_click', { placement: 'result_bottom', item: 'juhyu_sheet_6900', calc_mode: modeKey() });
   });
 
   document.addEventListener('keydown', function (e) {
