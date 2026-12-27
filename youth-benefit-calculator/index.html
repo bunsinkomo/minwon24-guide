@@ -496,6 +496,33 @@ footer a{color:var(--brand-d)}
       </div>
       <div class="warnbox" id="resultWarn"></div>
     </div>
+
+    <!-- BK-NEXT:START — 결과 바로 아래 다음 행동 (2026-12-28 · 클린 모드: 내부 링크만, 외부 유료·광고 0) -->
+    <nav class="bk-next" aria-labelledby="bkNextH-yb">
+      <p class="bk-next-h" id="bkNextH-yb">이 결과, 다음에 확인할 것</p>
+      <div class="bk-next-grid">
+        <a class="bk-next-item" href="/welfare-basic-calculator/">
+          <span class="bk-next-t">2027 기초생활보장·차상위 계산기</span>
+          <span class="bk-next-d">소득인정액·수급액 무료 계산</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/unemployment-calculator/">
+          <span class="bk-next-t">실업급여(구직급여) 계산기</span>
+          <span class="bk-next-d">소정급여일수·총 예상 수급액</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/jeonse-wolse-calculator/">
+          <span class="bk-next-t">전세 vs 월세 손익 비교 계산기</span>
+          <span class="bk-next-d">청년월세·전세대출 비교</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+      </div>
+      <div class="bk-next-bar">
+        <button type="button" class="bk-next-copy" data-result-copy="#result" data-copy-type="youth_benefit" hidden>결과 요약 복사</button>
+        <span class="bk-next-msg" role="status" aria-live="polite" data-result-copy-msg></span>
+      </div>
+    </nav>
+    <!-- BK-NEXT:END -->
     <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
 
     <div class="card" id="detailCard">
@@ -832,7 +859,7 @@ footer a{color:var(--brand-d)}
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>2027 청년 지원금 통합 계산기 · 기준 확인일 2026-12-25 · 최종 업데이트 2026-12-25</p>
+    <p>2027 청년 지원금 통합 계산기 · 기준 확인일 2026-12-25 · 최종 업데이트 2026-12-28</p>
     <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
     <p>계산 결과는 참고용 추정치입니다. 실제 자격과 지급액은 각 기관의 공고·심사로 확정됩니다.</p>
   </footer>
@@ -862,7 +889,7 @@ footer a{color:var(--brand-d)}
         "확정·예산·발표·확인 필요 상태 배지와 공식 출처·기준일 표시"
       ],
       "datePublished": "2026-12-25",
-      "dateModified": "2026-12-25"
+      "dateModified": "2026-12-28"
     },
     {
       "@type": "FAQPage",
@@ -983,6 +1010,24 @@ footer a{color:var(--brand-d)}
   var DEFAULTS = {age:'25', region:'metro', housing:'wolse', rent:'450000', transit:'70000', income:'2000000', household:'1', status:'work', company:'sme', jobRegion:'수도권', eitcType:'single', spouseIncome:'2500000', savings:'500000', low:false, shift:false, parentIncome:'', parentHousehold:'3'};
 
   function $(id){ return document.getElementById(id); }
+  var tracked = false;
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function markStart() {
+    if (tracked) return;
+    tracked = true;
+    track('calc_start', { form: 'youth_benefit_calculator' });
+  }
+  document.addEventListener('input', markStart, true);
+  document.addEventListener('change', markStart, true);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    var id = b.id || '';
+    if (id === 'calcBtn' || id === 'bcalcBtn' || id.indexOf('reset') >= 0 || id.indexOf('print') >= 0) return;
+    markStart();
+  }, true);
   function fmt(n){ return Number(n).toLocaleString('ko-KR'); }
   function pct(r){ var v = Math.round(r*1000)/10; return String(v).replace(/\.0$/,'') + '%'; }
   function toNum(v){ var d = String(v).replace(/[^0-9]/g,''); return d ? parseInt(d,10) : 0; }
@@ -1309,7 +1354,7 @@ footer a{color:var(--brand-d)}
       if (chip.hasAttribute('data-transit')) $('transit').value = fmt(toNum(chip.getAttribute('data-transit')));
       recalc(false); return;
     }
-    if (t.closest('#calcBtn')) { recalc(true); return; }
+    if (t.closest('#calcBtn')) { track('calc_complete', { form: 'youth_benefit_calculator' }); recalc(true); return; }
     if (t.closest('#resetBtn')) { fillState(DEFAULTS); recalc(true); return; }
   });
   document.addEventListener('change', function(e){
@@ -1335,5 +1380,6 @@ footer a{color:var(--brand-d)}
   recalc(false);
 })();
 </script>
+<script defer src="/assets/result-actions.js?v=20261227"></script>
 </body>
 </html>

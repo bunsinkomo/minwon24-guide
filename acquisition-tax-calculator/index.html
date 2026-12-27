@@ -483,6 +483,33 @@ footer a{color:var(--brand-d)}
       </div>
       <div class="warnbox" id="resultWarn"></div>
     </div>
+
+    <!-- BK-NEXT:START — 결과 바로 아래 다음 행동 (2026-12-28 · 클린 모드: 내부 링크만, 외부 유료·광고 0) -->
+    <nav class="bk-next" aria-labelledby="bkNextH-acq">
+      <p class="bk-next-h" id="bkNextH-acq">이 결과, 다음에 확인할 것</p>
+      <div class="bk-next-grid">
+        <a class="bk-next-item" href="/property-tax-calculator/">
+          <span class="bk-next-t">2027 부동산 세금 계산기</span>
+          <span class="bk-next-d">취득세·양도소득세·증여세 한 화면 비교</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/home-loan-calculator/">
+          <span class="bk-next-t">2027 내집마련 대출 계산기</span>
+          <span class="bk-next-d">한도·금리·스트레스 DSR 3단계</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/jeonse-wolse-calculator/">
+          <span class="bk-next-t">전세 vs 월세 손익 비교 계산기</span>
+          <span class="bk-next-d">전세대출 이자와 월세 총비용 비교</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+      </div>
+      <div class="bk-next-bar">
+        <button type="button" class="bk-next-copy" data-result-copy="#result" data-copy-type="acquisition_tax" hidden>결과 요약 복사</button>
+        <span class="bk-next-msg" role="status" aria-live="polite" data-result-copy-msg></span>
+      </div>
+    </nav>
+    <!-- BK-NEXT:END -->
     <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
 
     <div class="card" id="detailCard">
@@ -917,7 +944,7 @@ footer a{color:var(--brand-d)}
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>2027 취득세·생애최초·출산감면 &amp; 중개보수(복비) 계산기 · 기준 확인일 2026-12-25 · 최종 업데이트 2026-12-25</p>
+    <p>2027 취득세·생애최초·출산감면 &amp; 중개보수(복비) 계산기 · 기준 확인일 2026-12-25 · 최종 업데이트 2026-12-28</p>
     <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
     <p>계산 결과는 참고용 추정치입니다. 실제 취득세·지방교육세·농어촌특별세는 위택스 고지서와 관할 지자체 세무 부서 안내로 확정됩니다.</p>
   </footer>
@@ -948,7 +975,7 @@ footer a{color:var(--brand-d)}
         "중개보수(복비) 상한요율 — 주택 매매·교환 0.4~0.7%, 임대차 0.3~0.6%, 오피스텔 0.5%·0.4%, 주택 외 0.9%, 월세 거래금액 환산(×100, 5천만 원 미만 ×70), 부가가치세 10%"
       ],
       "datePublished": "2026-12-25",
-      "dateModified": "2026-12-25"
+      "dateModified": "2026-12-28"
     },
     {
       "@type": "FAQPage",
@@ -1389,6 +1416,24 @@ footer a{color:var(--brand-d)}
   var REGION_LABEL = { capital: '수도권', city: '지방 도시지역', rural: '지방 읍·면' };
 
   function $(id) { return document.getElementById(id); }
+  var tracked = false;
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function markStart() {
+    if (tracked) return;
+    tracked = true;
+    track('calc_start', { form: 'acquisition_tax_calculator' });
+  }
+  document.addEventListener('input', markStart, true);
+  document.addEventListener('change', markStart, true);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    var id = b.id || '';
+    if (id === 'calcBtn' || id === 'bcalcBtn' || id.indexOf('reset') >= 0 || id.indexOf('print') >= 0) return;
+    markStart();
+  }, true);
   function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
   function won(n) { return fmt(Math.round(Number(n) || 0)) + '원'; }
   function toNum(v) { var d = String(v === null || v === undefined ? '' : v).replace(/[^0-9]/g, ''); return d ? parseInt(d, 10) : 0; }
@@ -1692,12 +1737,14 @@ footer a{color:var(--brand-d)}
   });
 
   $('calcBtn').addEventListener('click', function () {
+    track('calc_complete', { form: 'acquisition_tax_calculator' });
     renderAcq();
     var el = $('result');
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('resetBtn').addEventListener('click', function () { applyAcqPersona('first5'); });
   $('bcalcBtn').addEventListener('click', function () {
+    track('calc_complete', { form: 'acquisition_broker_calculator' });
     renderBroker();
     var el = $('bResult');
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1708,5 +1755,6 @@ footer a{color:var(--brand-d)}
   applyBrokerPersona('sale5');
 })();
 </script>
+<script defer src="/assets/result-actions.js?v=20261227"></script>
 </body>
 </html>

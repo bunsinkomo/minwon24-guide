@@ -2392,6 +2392,24 @@ var KIT_CONFIG = {
   'use strict';
 
   function $(id) { return document.getElementById(id); }
+  var tracked = false;
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function markStart() {
+    if (tracked) return;
+    tracked = true;
+    track('calc_start', { form: 'pension_isa_calculator' });
+  }
+  document.addEventListener('input', markStart, true);
+  document.addEventListener('change', markStart, true);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    var id = b.id || '';
+    if (id === 'calcBtn' || id === 'bcalcBtn' || id.indexOf('reset') >= 0 || id.indexOf('print') >= 0) return;
+    markStart();
+  }, true);
   function fmtNum(n) { return Number(n).toLocaleString('ko-KR'); }
   function rtrim(s) { return s.replace(/\.?0+$/, ''); }
   function won(v) { return FMT.money(v); }
@@ -2663,6 +2681,7 @@ var KIT_CONFIG = {
     });
     var calcBtn = $('calcBtn');
     if (calcBtn) calcBtn.addEventListener('click', function () {
+      track('calc_complete', { form: 'pension_isa_calculator' });
       recalc();
       var r = $('summary'); if (r && r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
