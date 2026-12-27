@@ -488,6 +488,33 @@ footer a{color:var(--brand-d)}
       </div>
       <div class="warnbox" id="resultWarn"></div>
     </div>
+    <!-- BK-NEXT:START — 결과 바로 아래 다음 행동 (2026-12-27 · 클린 모드: 내부 링크만, 외부 유료·광고 0) -->
+    <nav class="bk-next" aria-labelledby="bkNextH-cd">
+      <p class="bk-next-h" id="bkNextH-cd">이 결과, 다음에 확인할 것</p>
+      <div class="bk-next-grid">
+        <a class="bk-next-item" href="/year-end-tax-calculator/">
+          <span class="bk-next-t">연말정산 환급금 계산기</span>
+          <span class="bk-next-d">2026년 귀속 예상 환급액·추가 납부 진단</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/2027-changes/">
+          <span class="bk-next-t">2027년 달라지는 내 돈·세금·복지 총정리</span>
+          <span class="bk-next-d">카드 소득공제 개편 포함 39개 변화 카드</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/net-pay-calculator/">
+          <span class="bk-next-t">4대보험 vs 3.3% 실수령액 계산기</span>
+          <span class="bk-next-d">월 실수령액과 간이세액 확인</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+      </div>
+      <div class="bk-next-bar">
+        <button type="button" class="bk-next-copy" data-result-copy="#result" data-copy-type="card_deduction" hidden>결과 요약 복사</button>
+        <span class="bk-next-msg" role="status" aria-live="polite" data-result-copy-msg></span>
+      </div>
+    </nav>
+    <!-- BK-NEXT:END -->
+
     <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
 
     <div class="card" id="thresholdCard">
@@ -811,7 +838,7 @@ footer a{color:var(--brand-d)}
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>2027 연말정산 신용카드·체크카드·현금영수증 소득공제 계산기 · 기준 확인일 2026-12-25 · 최종 업데이트 2026-12-25</p>
+    <p>2027 연말정산 신용카드·체크카드·현금영수증 소득공제 계산기 · 기준 확인일 2026-12-25 · 최종 업데이트 2026-12-27</p>
     <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
     <p>계산 결과는 참고용 추정치입니다. 실제 소득공제 금액은 국세청 홈택스 간소화 자료와 회사의 연말정산으로 확정됩니다.</p>
   </footer>
@@ -841,7 +868,7 @@ footer a{color:var(--brand-d)}
         "황금비율 액션 플랜과 법령 계산식·공식 출처·기준일 표시"
       ],
       "datePublished": "2026-12-25",
-      "dateModified": "2026-12-25"
+      "dateModified": "2026-12-27"
     },
     {
       "@type": "FAQPage",
@@ -1466,5 +1493,6 @@ footer a{color:var(--brand-d)}
   setPersona('credit_heavy');
 })();
 </script>
+<script defer src="/assets/result-actions.js?v=20261227"></script>
 </body>
 </html>

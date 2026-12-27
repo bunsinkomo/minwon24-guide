@@ -168,6 +168,12 @@ for _p in ("/refund-calculator/", "/net-pay-calculator/", "/welfare-calculator/"
 for _p in ("/", "/ai-office/", "/welfare/", "/en/korea-wh/", "/en/korea-wh/pay/", "/ja/korea-wh/", "/ja/korea-wh/pay/"):
     LASTMOD_BY_PATH[_p] = "2026-12-27"
 
+# 2026-12-27 5시간 수익화·전환 1라운드 Draft PR: 핵심 계산기 결과 바로 아래 「이 결과, 다음에 확인할 것」+ 「결과 요약 복사」
+for _p in ("/health-dependent-calculator/", "/year-end-tax-calculator/", "/card-deduction-calculator/",
+           "/jeonse-wolse-calculator/", "/juhyu-calculator/", "/life-roi/",
+           "/unemployment-calculator/", "/severance-calculator/"):
+    LASTMOD_BY_PATH[_p] = "2026-12-27"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
