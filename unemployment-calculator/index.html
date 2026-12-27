@@ -455,6 +455,33 @@ footer a{color:var(--brand-d)}
       <div class="warnbox" id="unempWarn"></div>
     </div>
 
+    <!-- BK-NEXT:START — 결과 바로 아래 다음 행동 (2026-12-27 · 클린 모드: 내부 링크만, 외부 유료·광고 0) -->
+    <nav class="bk-next" aria-labelledby="bkNextH-ue">
+      <p class="bk-next-h" id="bkNextH-ue">이 결과, 다음에 확인할 것</p>
+      <div class="bk-next-grid">
+        <a class="bk-next-item" href="/severance-calculator/">
+          <span class="bk-next-t">퇴직금·미사용 연차수당 계산기</span>
+          <span class="bk-next-d">퇴사 전 받을 퇴직금과 남은 연차 정산</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/health-insurance-calculator/">
+          <span class="bk-next-t">2027 건강보험료 비교 계산기</span>
+          <span class="bk-next-d">퇴직 후 피부양자 vs 지역가입자 vs 임의계속가입</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/2027-changes/">
+          <span class="bk-next-t">2027년 달라지는 내 돈·세금·복지 총정리</span>
+          <span class="bk-next-d">실업급여·고용보험 변화 포함 39개 카드</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+      </div>
+      <div class="bk-next-bar">
+        <button type="button" class="bk-next-copy" data-result-copy="#unempOut" data-copy-type="unemployment" hidden>결과 요약 복사</button>
+        <span class="bk-next-msg" role="status" aria-live="polite" data-result-copy-msg></span>
+      </div>
+    </nav>
+    <!-- BK-NEXT:END -->
+
     <div class="card" id="unempDetail">
       <h2 class="card-t"><span class="dot"></span>계산 내역</h2>
       <div class="rows">
@@ -1223,5 +1250,6 @@ footer a{color:var(--brand-d)}
   calc();
 })();
 </script>
+<script defer src="/assets/result-actions.js?v=20261227"></script>
 </body>
 </html>

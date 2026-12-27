@@ -531,6 +531,33 @@ details.miniacc .mini-body{padding:2px 0 14px}
       </div>
       <div class="warnbox" id="resultWarn"></div>
     </div>
+    <!-- BK-NEXT:START — 결과 바로 아래 다음 행동 (2026-12-27 · 클린 모드: 내부 링크만, 외부 유료·광고 0) -->
+    <nav class="bk-next" aria-labelledby="bkNextH-hd">
+      <p class="bk-next-h" id="bkNextH-hd">이 결과, 다음에 확인할 것</p>
+      <div class="bk-next-grid">
+        <a class="bk-next-item" href="/health-insurance-calculator/">
+          <span class="bk-next-t">2027 건강보험료 비교 계산기</span>
+          <span class="bk-next-d">탈락 시 지역가입자 vs 임의계속가입 36개월 손익</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/2027-changes/">
+          <span class="bk-next-t">2027년 달라지는 내 돈·세금·복지 총정리</span>
+          <span class="bk-next-d">39개 변화 카드에서 내 조건만 필터로 확인</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/net-pay-calculator/">
+          <span class="bk-next-t">4대보험 vs 3.3% 실수령액 계산기</span>
+          <span class="bk-next-d">같은 월급, 4대보험과 3.3% 한 달 차이</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+      </div>
+      <div class="bk-next-bar">
+        <button type="button" class="bk-next-copy" data-result-copy="#result" data-copy-type="health_dependent" hidden>결과 요약 복사</button>
+        <span class="bk-next-msg" role="status" aria-live="polite" data-result-copy-msg></span>
+      </div>
+    </nav>
+    <!-- BK-NEXT:END -->
+
     <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
 
     <div class="card" id="premiumCard">
@@ -1534,5 +1561,6 @@ details.miniacc .mini-body{padding:2px 0 14px}
   setPersona('safe');
 })();
 </script>
+<script defer src="/assets/result-actions.js?v=20261227"></script>
 </body>
 </html>
