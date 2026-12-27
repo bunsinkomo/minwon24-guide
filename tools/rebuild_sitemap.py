@@ -163,6 +163,11 @@ for _p in ("/juhyu-calculator/", "/severance-calculator/"):
 for _p in ("/refund-calculator/", "/net-pay-calculator/", "/welfare-calculator/", "/life-roi/", "/unemployment-calculator/"):
     LASTMOD_BY_PATH[_p] = "2026-12-27"
 
+# 2026-12-27 클린 모드 Tier 1·2 추가 정리: 홈 #shop 외부 유료 링크 3건 임시 숨김 +
+# 판매 랜딩 6종(welfare·ai-office·en/ja korea-wh) adsbygoogle.js 제거(심사 중)
+for _p in ("/", "/ai-office/", "/welfare/", "/en/korea-wh/", "/en/korea-wh/pay/", "/ja/korea-wh/", "/ja/korea-wh/pay/"):
+    LASTMOD_BY_PATH[_p] = "2026-12-27"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
