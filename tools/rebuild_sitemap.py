@@ -177,6 +177,10 @@ for _p in ("/health-dependent-calculator/", "/year-end-tax-calculator/", "/card-
            "/unemployment-calculator/", "/severance-calculator/"):
     LASTMOD_BY_PATH[_p] = "2026-12-27"
 
+# 2026-12-28 5시간 수익화·전환 3라운드 Draft PR: 결과 바로 아래 「이 결과, 다음에 확인할 것」+ 「결과 요약 복사」 3쪽 통일(실수령액·환급·복지)
+for _p in ("/net-pay-calculator/", "/refund-calculator/", "/welfare-calculator/"):
+    LASTMOD_BY_PATH[_p] = "2026-12-28"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
