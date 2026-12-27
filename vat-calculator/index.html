@@ -605,6 +605,33 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <div class="warnbox" id="resWarn"></div>
     </div>
 
+    <!-- BK-NEXT:START — 결과 바로 아래 다음 행동 (2026-12-28 · 클린 모드: 내부 링크만, 외부 유료·광고 0) -->
+    <nav class="bk-next" aria-labelledby="bkNextH-vat">
+      <p class="bk-next-h" id="bkNextH-vat">이 결과, 다음에 확인할 것</p>
+      <div class="bk-next-grid">
+        <a class="bk-next-item" href="/income-tax-calculator/">
+          <span class="bk-next-t">종합소득세 계산기</span>
+          <span class="bk-next-d">사업소득 3.3%→2.2% 환급·경비율 비교</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/year-end-tax-calculator/">
+          <span class="bk-next-t">연말정산 환급금 계산기</span>
+          <span class="bk-next-d">2026년 귀속 예상 환급액·추가 납부</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/health-insurance-calculator/">
+          <span class="bk-next-t">2027 건강보험료 비교 계산기</span>
+          <span class="bk-next-d">지역가입자 건보료·임의계속가입 손익</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+      </div>
+      <div class="bk-next-bar">
+        <button type="button" class="bk-next-copy" data-result-copy="#resultOut" data-copy-type="vat" hidden>결과 요약 복사</button>
+        <span class="bk-next-msg" role="status" aria-live="polite" data-result-copy-msg></span>
+      </div>
+    </nav>
+    <!-- BK-NEXT:END -->
+
     <!-- ① 부가가치세 자동 계산 -->
     <div class="card" id="calcCard">
       <h2 class="card-t"><span class="dot"></span><span class="step">①</span>부가가치세 자동 계산 <span class="badge skip" id="calcFormBadge">—</span></h2>
@@ -2154,5 +2181,6 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
   window.VATWeb = { recalc: recalc, readInputs: buildP, last: function () { return last; }, lastP: function () { return lastP; } };
 })();
 </script>
+<script defer src="/assets/result-actions.js?v=20261227"></script>
 </body>
 </html>

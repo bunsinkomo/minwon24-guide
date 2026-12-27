@@ -983,6 +983,33 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <p class="rsub" id="rcptNote">—</p>
     </div>
 
+    <!-- BK-NEXT:START — 결과 바로 아래 다음 행동 (2026-12-28 · 클린 모드: 내부 링크만, 외부 유료·광고 0) -->
+    <nav class="bk-next" aria-labelledby="bkNextH-ptx">
+      <p class="bk-next-h" id="bkNextH-ptx">이 결과, 다음에 확인할 것</p>
+      <div class="bk-next-grid">
+        <a class="bk-next-item" href="/acquisition-tax-calculator/">
+          <span class="bk-next-t">2027 취득세·중개보수 계산기</span>
+          <span class="bk-next-d">생애최초·출산 감면과 복비 한 번에</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/inheritance-tax-calculator/">
+          <span class="bk-next-t">2027 상속세·유류분 계산기</span>
+          <span class="bk-next-d">배우자공제·사전증여·가업 한 번에</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/home-loan-calculator/">
+          <span class="bk-next-t">2027 내집마련 대출 계산기</span>
+          <span class="bk-next-d">취득 자금 대출 한도·DSR 확인</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+      </div>
+      <div class="bk-next-bar">
+        <button type="button" class="bk-next-copy" data-result-copy="#receipt" data-copy-type="property_tax" hidden>결과 요약 복사</button>
+        <span class="bk-next-msg" role="status" aria-live="polite" data-result-copy-msg></span>
+      </div>
+    </nav>
+    <!-- BK-NEXT:END -->
+
     <!-- ⑥ 취득세 결과 -->
     <div class="card" id="resAcq">
       <h2 class="card-t"><span class="dot"></span><span class="step">⑥</span>취득세 결과 <span class="badge" data-k="02:D25" data-fmt="text">—</span></h2>
@@ -1774,7 +1801,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>2027 부동산 취득세 · 양도소득세 · 증여세 계산기 (2027-01-01 기준) · 기준 확인일 2026-12-23 · 최종 업데이트 2026-12-23</p>
+    <p>2027 부동산 취득세 · 양도소득세 · 증여세 계산기 (2027-01-01 기준) · 기준 확인일 2026-12-23 · 최종 업데이트 2026-12-28</p>
     <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
   </footer>
 </main>
@@ -2600,6 +2627,24 @@ var KIT_CONFIG = {
   'use strict';
 
   function $(id) { return document.getElementById(id); }
+  var tracked = false;
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function markStart() {
+    if (tracked) return;
+    tracked = true;
+    track('calc_start', { form: 'property_tax_calculator' });
+  }
+  document.addEventListener('input', markStart, true);
+  document.addEventListener('change', markStart, true);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    var id = b.id || '';
+    if (id === 'calcBtn' || id === 'bcalcBtn' || id.indexOf('reset') >= 0 || id.indexOf('print') >= 0) return;
+    markStart();
+  }, true);
   function fmtNum(n) { return Number(n).toLocaleString('ko-KR'); }
   function rtrim(s) { return s.replace(/\.?0+$/, ''); }
 
@@ -2873,6 +2918,7 @@ var KIT_CONFIG = {
     });
     var calcBtn = $('calcBtn');
     if (calcBtn) calcBtn.addEventListener('click', function () {
+      track('calc_complete', { form: 'property_tax_calculator' });
       recalc();
       var r = $('receipt'); if (r && r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -2891,5 +2937,6 @@ var KIT_CONFIG = {
   };
 })();
 </script>
+<script defer src="/assets/result-actions.js?v=20261227"></script>
 </body>
 </html>

@@ -2527,6 +2527,24 @@ var KIT_CONFIG = {
   'use strict';
 
   function $(id) { return document.getElementById(id); }
+  var tracked = false;
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function markStart() {
+    if (tracked) return;
+    tracked = true;
+    track('calc_start', { form: 'housing_subscription_calculator' });
+  }
+  document.addEventListener('input', markStart, true);
+  document.addEventListener('change', markStart, true);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    var id = b.id || '';
+    if (id === 'calcBtn' || id === 'bcalcBtn' || id.indexOf('reset') >= 0 || id.indexOf('print') >= 0) return;
+    markStart();
+  }, true);
   function fmtNum(n) { return Number(n).toLocaleString('ko-KR'); }
   function rtrim(s) { return s.replace(/\.?0+$/, ''); }
 
@@ -2774,12 +2792,18 @@ var KIT_CONFIG = {
   }
 
   var last = null;
+  var completed = false;
 
   function recalc() {
     var P = buildP();
     var O = window.HousingSubEngine.compute(P, preparedList());
     render(O, P);
     last = { P: P, O: O };
+    /* 이 페이지는 계산 버튼 없이 입력 즉시 자동 계산 → 첫 입력 뒤 첫 결과가 나올 때 calc_complete 1회 */
+    if (tracked && !completed) {
+      completed = true;
+      track('calc_complete', { form: 'housing_subscription_calculator' });
+    }
     return O;
   }
 

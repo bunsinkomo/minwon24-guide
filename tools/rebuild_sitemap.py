@@ -183,6 +183,14 @@ for _p in ("/housing-subscription-calculator/", "/home-loan-calculator/", "/pare
            "/income-tax-calculator/", "/pension-isa-calculator/", "/vat-calculator/"):
     LASTMOD_BY_PATH[_p] = "2026-12-28"
 
+# 2026-12-28 5시간 수익화·전환 5라운드 Draft PR: 남은 계산기 9쪽 BK-NEXT + GA4 calc_start/calc_complete(취득세·자동차세·건강보험료·상속세·부동산세금·예적금이자·부가가치세·기초생활·청년지원금)
+# + 주택청약·연금저축ISA calc_start/calc_complete 보강
+for _p in ("/acquisition-tax-calculator/", "/car-tax-calculator/", "/health-insurance-calculator/",
+           "/inheritance-tax-calculator/", "/property-tax-calculator/", "/savings-interest-calculator/",
+           "/vat-calculator/", "/welfare-basic-calculator/", "/youth-benefit-calculator/",
+           "/housing-subscription-calculator/", "/pension-isa-calculator/"):
+    LASTMOD_BY_PATH[_p] = "2026-12-28"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",

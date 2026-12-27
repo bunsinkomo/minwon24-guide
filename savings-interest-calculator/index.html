@@ -500,6 +500,33 @@ footer a{color:var(--brand-d)}
       </div>
       <div class="warnbox" id="resultWarn"></div>
     </div>
+
+    <!-- BK-NEXT:START — 결과 바로 아래 다음 행동 (2026-12-28 · 클린 모드: 내부 링크만, 외부 유료·광고 0) -->
+    <nav class="bk-next" aria-labelledby="bkNextH-sav">
+      <p class="bk-next-h" id="bkNextH-sav">이 결과, 다음에 확인할 것</p>
+      <div class="bk-next-grid">
+        <a class="bk-next-item" href="/pension-isa-calculator/">
+          <span class="bk-next-t">2027 연금저축·IRP·ISA 절세 계산기</span>
+          <span class="bk-next-d">ISA 만기전환·세액공제 비교</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/income-tax-calculator/">
+          <span class="bk-next-t">종합소득세 계산기</span>
+          <span class="bk-next-d">이자소득 금융소득종합과세 확인</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+        <a class="bk-next-item" href="/housing-subscription-calculator/">
+          <span class="bk-next-t">2027 주택청약 계산기</span>
+          <span class="bk-next-d">청년주택드림 통장·소득공제</span>
+          <span class="bk-next-go">열어보기 →</span>
+        </a>
+      </div>
+      <div class="bk-next-bar">
+        <button type="button" class="bk-next-copy" data-result-copy="#result" data-copy-type="savings_interest" hidden>결과 요약 복사</button>
+        <span class="bk-next-msg" role="status" aria-live="polite" data-result-copy-msg></span>
+      </div>
+    </nav>
+    <!-- BK-NEXT:END -->
     <p class="sr-only" id="liveStatus" role="status" aria-live="polite"></p>
 
     <div class="card" id="detailCard">
@@ -819,7 +846,7 @@ footer a{color:var(--brand-d)}
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>2027 예·적금 이자·비과세 계산기 · 기준 확인일 2026-12-25 · 최종 업데이트 2026-12-25</p>
+    <p>2027 예·적금 이자·비과세 계산기 · 기준 확인일 2026-12-25 · 최종 업데이트 2026-12-28</p>
     <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
     <p>계산 결과는 참고용 추정치입니다. 실제 세율 적용과 만기 수령액은 가입 금융회사 상품설명서·약관과 국세청 안내로 확정됩니다.</p>
   </footer>
@@ -850,7 +877,7 @@ footer a{color:var(--brand-d)}
         "금융소득종합과세 2,000만 원 경고와 10원 미만 절사"
       ],
       "datePublished": "2026-12-25",
-      "dateModified": "2026-12-25"
+      "dateModified": "2026-12-28"
     },
     {
       "@type": "FAQPage",
@@ -1285,6 +1312,24 @@ footer a{color:var(--brand-d)}
   };
 
   function $(id) { return document.getElementById(id); }
+  var tracked = false;
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function markStart() {
+    if (tracked) return;
+    tracked = true;
+    track('calc_start', { form: 'savings_interest_calculator' });
+  }
+  document.addEventListener('input', markStart, true);
+  document.addEventListener('change', markStart, true);
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button') : null;
+    if (!b) return;
+    var id = b.id || '';
+    if (id === 'calcBtn' || id === 'bcalcBtn' || id.indexOf('reset') >= 0 || id.indexOf('print') >= 0) return;
+    markStart();
+  }, true);
   function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
   function won(n) { return fmt(Math.round(Number(n) || 0)) + '원'; }
   function toNum(v) { var d = String(v === null || v === undefined ? '' : v).replace(/[^0-9]/g, ''); return d ? parseInt(d, 10) : 0; }
@@ -1624,6 +1669,7 @@ footer a{color:var(--brand-d)}
   });
 
   $('calcBtn').addEventListener('click', function () {
+    track('calc_complete', { form: 'savings_interest_calculator' });
     render();
     var el = $('result');
     if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1640,5 +1686,6 @@ footer a{color:var(--brand-d)}
   applyPersona('dep10');
 })();
 </script>
+<script defer src="/assets/result-actions.js?v=20261227"></script>
 </body>
 </html>
