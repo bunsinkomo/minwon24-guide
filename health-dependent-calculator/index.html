@@ -1235,6 +1235,15 @@ details.miniacc .mini-body{padding:2px 0 14px}
 
   function $(id) { return document.getElementById(id); }
   function fmt(n) { return Number(n).toLocaleString('ko-KR'); }
+  var tracked = false;
+  function track(name, params) {
+    try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {}
+  }
+  function markStart() {
+    if (tracked) return;
+    tracked = true;
+    track('calc_start', { form: 'health_dependent_calculator' });
+  }
   function koreanWon(won) {
     won = Math.max(0, Math.round(Number(won)));
     var eok = Math.floor(won / 100000000);
@@ -1517,11 +1526,12 @@ details.miniacc .mini-body{padding:2px 0 14px}
     var t = e.target;
     if (t.closest) {
       var per = t.closest('.pchip');
-      if (per) { setPersona(per.getAttribute('data-persona')); return; }
+      if (per) { markStart(); setPersona(per.getAttribute('data-persona')); return; }
       var chip = t.closest('.chip[data-prop]');
-      if (chip) { $('propTax').value = fmt(toNum(chip.getAttribute('data-prop'))); render(false); return; }
+      if (chip) { markStart(); $('propTax').value = fmt(toNum(chip.getAttribute('data-prop'))); render(false); return; }
       var segBtn = t.closest('.seg button');
       if (segBtn) {
+        markStart();
         var seg = segBtn.closest('.seg');
         var btns = seg.querySelectorAll('button');
         for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i] === segBtn ? 'true' : 'false');
@@ -1542,6 +1552,7 @@ details.miniacc .mini-body{padding:2px 0 14px}
           var raw = toNum(el.value);
           el.value = raw ? fmt(raw) : '';
         }
+        markStart();
         render(false);
       });
     })(NUMERIC_IDS[n]);
@@ -1550,11 +1561,14 @@ details.miniacc .mini-body{padding:2px 0 14px}
   for (var c = 0; c < CHKS.length; c++) {
     (function (id) {
       var el = $(id);
-      if (el) el.addEventListener('change', function () { render(false); });
+      if (el) el.addEventListener('change', function () { markStart(); render(false); });
     })(CHKS[c]);
   }
 
-  $('calcBtn').addEventListener('click', function () { render(true); });
+  $('calcBtn').addEventListener('click', function () {
+    track('calc_complete', { form: 'health_dependent_calculator' });
+    render(true);
+  });
   $('resetBtn').addEventListener('click', function () { setPersona('safe'); });
 
   /* 초기화 */

@@ -129,16 +129,6 @@ a.skip:focus{left:0}
 .badge.fail{background:#FDE8EA;color:var(--red)}
 .badge.skip{background:#E9ECEF;color:var(--gray2)}
 
-/* result cta */
-.res-cta{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 12px;padding:11px 14px;background:var(--brand-soft);border:1.5px solid #C7C9F5;border-radius:14px;color:var(--brand-d);font-size:13.5px;font-weight:800;letter-spacing:-.02em;text-decoration:none;line-height:1.35}
-.res-cta-t{flex:1;min-width:0}
-.res-cta-p{flex:none;color:var(--brand);white-space:nowrap}
-.res-cta:hover{border-color:var(--brand)}
-.res-cta:active{transform:translateY(1px)}
-.res-cta--alt{margin-top:-4px;background:#fff;border-color:#CDD6E6;color:#33415c}
-.res-cta--alt .res-cta-p{color:#1d4ed8}
-.res-cta--alt:hover{border-color:#9fb4d6}
-
 /* receipt */
 .receipt{background:linear-gradient(160deg,#4F46E5 0%,#4338CA 58%,#3730A3 100%);color:#fff;border-radius:22px;padding:22px 20px 18px;margin-bottom:12px;box-shadow:0 10px 30px rgba(49,46,129,.24);scroll-margin-top:70px}
 .receipt .rbadges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
@@ -387,8 +377,6 @@ footer a{color:var(--brand-d)}
 .tiplist li[data-tone="ok"] .ttag{background:var(--green-soft);color:var(--green)}
 .tiplist:empty::before{content:"입력값을 바꾸면 절세 팁이 여기에 나옵니다.";display:block;font-size:13px;color:var(--gray)}
 
-/* 준비 중 CTA */
-.res-cta.is-pending{border-style:dashed}
 .buycard .knote{display:block;margin:9px 0 0;font-size:12px;color:var(--gray);line-height:1.65}
 .kitlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:12.8px;line-height:1.62;color:var(--ink2)}
 .kitlist li{position:relative;padding-left:16px}
@@ -685,13 +673,6 @@ footer a{color:var(--brand-d)}
       <div class="warnbox" id="warnOut"></div>
     </div>
 
-    <!-- RES-CTA:START — 계산 결과 바로 아래 유료 동선. 판매 URL 승인 후 스크립트 맨 위 KIT_CONFIG.url 한 곳만 교체하면 data-kit-cta 링크 3곳이 함께 바뀝니다 -->
-    <a class="res-cta is-pending" href="#kit" data-kit-cta data-kit-pending-href="#kit" data-cta-pos="result">
-      <span class="res-cta-t">맞벌이 몰아주기 비교 · 부양가족 시나리오 · 9시트 올인원 자동 정산이 필요하면? — 연말정산 엑셀 키트(9시트·수식 610개)</span>
-      <span class="res-cta-p" data-kit-cta-label>준비 중 · 구성 보기 →</span>
-    </a>
-    <!-- RES-CTA:END -->
-
     <!-- BK-NEXT:START — 결과 바로 아래 다음 행동 (2026-12-27 · 클린 모드: 내부 링크만, 외부 유료·광고 0) -->
     <nav class="bk-next" aria-labelledby="bkNextH-yt">
       <p class="bk-next-h" id="bkNextH-yt">이 결과, 다음에 확인할 것</p>
@@ -837,10 +818,9 @@ footer a{color:var(--brand-d)}
     <!-- BOTTOM CTA -->
     <div class="buycard" id="kit">
       <h3>맞벌이 몰아주기 비교 · 부양가족 시나리오 · 9시트 올인원 자동 정산이 필요하면?</h3>
-      <p>이 계산기는 브라우저에서 주요 공제를 무료로 먼저 계산합니다. <b>2026년 귀속 연말정산 환급 시뮬레이터 &amp; 공제 한도·맞벌이 최적화 올인원 엑셀 키트(9시트·수식 610개)</b>는 여기에 더해 <b>맞벌이 몰아주기 비교</b>(본인 몰기·배우자 몰기·분산 3개 시나리오), <b>부양가족 8명 자동 판정</b>, 문화체육 카드·주택청약·전세대출·주택담보대출, 출산·입양·혼인 세액공제·중소기업 감면, 대시보드 차트 5종까지 샘플본(.xlsx)·빈양식(.xlsx)·사용가이드(PDF)·README로 제공합니다. 얼리버드 <b>12,000원</b>(정가 15,000원).</p>
+      <p>이 계산기는 브라우저에서 주요 공제를 무료로 먼저 계산합니다. <b>2026년 귀속 연말정산 환급 시뮬레이터 &amp; 공제 한도·맞벌이 최적화 올인원 엑셀 키트(9시트·수식 610개)</b>는 여기에 더해 <b>맞벌이 몰아주기 비교</b>(본인 몰기·배우자 몰기·분산 3개 시나리오), <b>부양가족 8명 자동 판정</b>, 문화체육 카드·주택청약·전세대출·주택담보대출, 출산·입양·혼인 세액공제·중소기업 감면, 대시보드 차트 5종까지 샘플본(.xlsx)·빈양식(.xlsx)·사용가이드(PDF)·README로 제공합니다.</p>
       <a class="btn-buy" href="#kitSpec" data-kit-cta data-kit-cta-btn data-cta-pos="bottom">준비 중 · 키트 구성 먼저 보기</a>
-      <span class="knote" id="kitFeeNote"><b>크몽 결제 시 구매 수수료 4.5%(VAT 포함, 최소 900원)</b>가 결제 금액에 별도로 더해집니다 — 얼리버드 12,000원 → 실결제 <b>12,900원</b>, 정가 15,000원 → 실결제 <b>15,900원</b>.</span>
-      <span class="knote" id="kitNote">현재 크몽 심사 등록 준비 중입니다. 승인 후 이 버튼이 판매 페이지로 연결되며, 판매 링크에는 <code>utm_source=bykosh&amp;utm_medium=web&amp;utm_campaign=year-end-tax-calc&amp;utm_content=year-end-tax-kit</code> 이 붙습니다. 결제 전에 아래 ‘연말정산 엑셀 키트 구성’에서 파일·시트·가격을 먼저 확인하세요.</span>
+      <span class="knote" id="kitNote"><b>준비 중.</b> 판매 링크가 승인되면 이 안내와 버튼이 판매 페이지로 연결됩니다. 이 페이지는 제휴·상품 판매 링크를 싣지 않으며, 계산 결과는 참고용 추정치입니다.</span>
       <div class="altlinks">
         <a href="/net-pay-calculator/"><span><b>4대보험 vs 3.3% 실수령액 계산기</b> — 월 실수령액·간이세액 확인 →</span></a>
         <a href="/refund-calculator/"><span><b>월세·3.3% 환급 계산기</b> — 월세 세액공제와 5월 종소세 환급 →</span></a>
@@ -977,7 +957,7 @@ footer a{color:var(--brand-d)}
     <details class="acc">
       <summary><h2>연말정산 엑셀 키트 구성 — 9시트·수식 610개·차트 6종</h2><span class="chev" aria-hidden="true"></span></summary>
       <div class="acc-body">
-        <p class="sub" style="margin-top:0"><b>2026년 귀속 연말정산 환급 시뮬레이터 &amp; 공제 한도·맞벌이 최적화 올인원 엑셀 키트 v1.0</b> — 얼리버드 <b>12,000원</b> / 정가 15,000원. 샘플본·빈양식 엑셀 2벌 + 사용가이드 PDF(A4 7쪽) + README를 ZIP 1개로 받습니다. 현재 <b>크몽 심사 등록 준비 중</b>이며, 승인 후 판매 페이지가 열립니다.</p>
+        <p class="sub" style="margin-top:0"><b>2026년 귀속 연말정산 환급 시뮬레이터 &amp; 공제 한도·맞벌이 최적화 올인원 엑셀 키트 v1.0</b>의 구성입니다. 샘플본·빈양식 엑셀 2벌 + 사용가이드 PDF(A4 7쪽) + README를 ZIP 1개로 받습니다. 판매 링크는 준비 중입니다.</p>
         <div class="tblwrap tbl-cards" tabindex="0">
           <table>
             <caption>9개 시트 — 무료 계산기에 없는 항목까지</caption>
@@ -1039,7 +1019,7 @@ footer a{color:var(--brand-d)}
     </details>
     <details>
       <summary>입력한 값이 저장되거나 전송되나요?</summary>
-      <div class="a">아니요. 모든 계산은 브라우저 화면 안에서만 하고 서버로 보내거나 저장하지 않습니다. 페이지를 닫으면 입력값은 사라집니다. 유료 상품 링크를 눌러 나갈 때는 어느 위치에서 클릭했는지 익명 이벤트만 집계합니다.</div>
+      <div class="a">아니요. 모든 계산은 브라우저 화면 안에서만 하고 서버로 보내거나 저장하지 않습니다. 페이지를 닫으면 입력값은 사라집니다. 외부 링크를 누를 때는 어느 위치에서 클릭했는지 익명 이벤트만 집계합니다.</div>
     </details>
   </section>
 
@@ -1068,12 +1048,6 @@ footer a{color:var(--brand-d)}
 <aside class="bk-rel" aria-label="이어서 보기">
   <h2 class="bk-rel-h">이어서 보기</h2>
   <div class="bk-rel-grid bk-rel-grid--five">
-    <a class="bk-rel-card bk-rel-card--buy" href="#kit" data-kit-cta data-kit-pending-href="#kit" data-cta-pos="bottom">
-      <span class="bk-rel-tag">유료 템플릿</span>
-      <b>연말정산 환급 시뮬레이터 엑셀 키트</b>
-      <span class="bk-rel-sub">얼리버드 12,000원 · 9시트·수식 610개 · 맞벌이 몰아주기 비교 · 준비 중</span>
-      <span class="bk-rel-go">구성 보기 →</span>
-    </a>
     <a class="bk-rel-card" href="/card-deduction-calculator/">
       <span class="bk-rel-tag">카드 소득공제</span>
       <b>2027 신용카드·현금영수증 소득공제 계산기</b>
@@ -1157,7 +1131,7 @@ footer a{color:var(--brand-d)}
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
     <p>2026년 귀속 연말정산 환급금 계산기 · 기준 확인일 2026-12-21 · 최종 업데이트 2026-12-27</p>
-    <p>광고·제휴 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 유료 상품 안내. ‘2026년 귀속 연말정산 환급 시뮬레이터 &amp; 공제 한도·맞벌이 최적화 올인원 엑셀 키트’(얼리버드 12,000원 · 정가 15,000원)는 bykosh가 만든 유료 디지털 상품이고, 판매 링크에는 제휴 표시(<code>rel="sponsored"</code>)가 붙습니다. 결제·다운로드·환불 조건은 판매 페이지를 따릅니다.</p>
+    <p>광고 안내. 이 페이지에는 Google AdSense 등 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다. 이 페이지는 제휴·상품 판매 링크를 싣지 않으며, 계산 결과는 참고용 추정치입니다.</p>
     <p>계산 결과는 참고용 추정치입니다. 실제 세액·공제 여부는 회사 연말정산 결과와 국세청 결정을 따릅니다.</p>
   </footer>
 </main>
@@ -1250,7 +1224,7 @@ footer a{color:var(--brand-d)}
           "name": "입력한 값이 저장되거나 전송되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "아니요. 모든 계산은 브라우저 화면 안에서만 하고 서버로 보내거나 저장하지 않습니다. 페이지를 닫으면 입력값은 사라집니다. 유료 상품 링크를 눌러 나갈 때는 어느 위치에서 클릭했는지 익명 이벤트만 집계합니다."
+            "text": "아니요. 모든 계산은 브라우저 화면 안에서만 하고 서버로 보내거나 저장하지 않습니다. 페이지를 닫으면 입력값은 사라집니다. 외부 링크를 누를 때는 어느 위치에서 클릭했는지 익명 이벤트만 집계합니다."
           }
         }
       ]
@@ -1702,16 +1676,14 @@ var YT = (function () {
 if (typeof module !== 'undefined' && module.exports) module.exports = YT;
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   [판매 URL 교체 지점] 연말정산 엑셀 키트 판매 URL — 크몽 심사 승인 후 아래 url 한 곳만 바꾸면
-   결과 하단 CTA · 하단 구매 버튼 · 연관 카드의 링크·문구·target/rel 이 한 번에 바뀝니다.
-   승인 후 예시 (utm 구조 유지):
-   url: 'https://kmong.com/gig/000000?utm_source=bykosh&utm_medium=web&utm_campaign=year-end-tax-calc&utm_content=year-end-tax-kit'
-   비어 있으면 '준비 중' 안내 + 페이지 안 구성(#kit/#kitSpec)으로 이동합니다.
+   [판매 URL 교체 지점] 연말정산 엑셀 키트 판매 URL — 판매 승인 후 아래 url·price·priceShort를 채우면
+   하단 구매 버튼의 링크·문구·target/rel 이 한 번에 바뀝니다.
+   비어 있으면 '준비 중' 안내 + 페이지 안 구성(#kitSpec)으로 이동합니다.
    ═══════════════════════════════════════════════════════════════════════════ */
 var KIT_CONFIG = {
   url: '',
-  price: '얼리버드 12,000원',
-  priceShort: '12,000원 →'
+  price: '',
+  priceShort: ''
 };
 
 (function () {
@@ -2317,8 +2289,8 @@ var KIT_CONFIG = {
         a.setAttribute('target', '_blank');
         a.setAttribute('rel', 'noopener noreferrer sponsored');
         a.classList.remove('is-pending');
-        if (isBtn) a.textContent = KIT_CONFIG.price + ' · 연말정산 엑셀 키트 받기';
-        else if (label) label.textContent = KIT_CONFIG.priceShort;
+        if (isBtn) a.textContent = (KIT_CONFIG.price ? KIT_CONFIG.price + ' · ' : '') + '연말정산 엑셀 키트 받기';
+        else if (label) label.textContent = KIT_CONFIG.priceShort || '키트 받기 →';
         else { var go = a.querySelector('.bk-rel-go'); if (go) go.textContent = '키트 보기 →'; }
       } else {
         a.classList.add('is-pending');
@@ -2341,7 +2313,7 @@ var KIT_CONFIG = {
     if (kn) {
       if (kitNoteOrig === null) kitNoteOrig = kn.innerHTML;
       if (url) {
-        kn.textContent = '결제 즉시 다운로드 · 판매 페이지에서 구성·환불 조건을 확인하세요. 크몽 결제 시 구매 수수료 4.5%(VAT 포함, 최소 900원)가 별도로 붙어 12,000원은 실결제 12,900원, 15,000원은 실결제 15,900원입니다. 판매 링크에는 utm_source=bykosh&utm_medium=web&utm_campaign=year-end-tax-calc&utm_content=year-end-tax-kit 이 붙어 있습니다.';
+        kn.textContent = '결제 즉시 다운로드 · 판매 페이지에서 구성·환불 조건을 확인하세요. 판매 링크에는 제휴 표시(rel="sponsored")가 붙습니다.';
       } else {
         kn.innerHTML = kitNoteOrig;
       }
