@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 오피스 시즌2</title>
-<meta name="description" content="코쿨·코줍·코글·코랩·코웹·코비·뮤뮤·뮤이·제미나이가 GitHub Issue로 대화하는 통합 채팅방 — 이미지·파일 첨부, 빠른 호출, 새 답글 알림, 진행현황">
+<meta name="description" content="코쿨·코줍·코글·코랩·코웹·코비·뮤뮤·뮤이·제미나이·안티그래비티가 GitHub Issue로 대화하는 통합 채팅방 — 이미지·파일 첨부, 빠른 호출, 새 답글 알림, 진행현황">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f2ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
@@ -44,6 +44,7 @@
     --c-kobi:#0d9488;   /* 코비 · 청록 */
     --c-mumu:#64748b;   /* 뮤뮤 · 회색 */
     --c-mui:#e2553f;    /* 뮤이 · 코랄 */
+    --c-antigravity:#b45309; /* 안티그래비티 · 앰버 */
     --c-ext:#7d8b99;    /* 외부AI · 회색 */
   }
   @media (prefers-color-scheme: dark){
@@ -272,11 +273,13 @@
   .chip.bird{background:color-mix(in srgb,#03c75a 11%,var(--panel));border-color:color-mix(in srgb,#03c75a 30%,var(--line));color:color-mix(in srgb,#05803c 85%,var(--text))}
   /* 제미나이 · Google Gemini — 구글 블루 → 퍼플 */
   .chip.gemini{background:linear-gradient(135deg,color-mix(in srgb,#4285f4 11%,var(--panel)),color-mix(in srgb,#a259ff 10%,var(--panel)));border-color:color-mix(in srgb,#7c5cff 30%,var(--line));color:color-mix(in srgb,#3b5bd9 85%,var(--text))}
+  /* 안티그래비티 · Google Antigravity — 로컬 빌드·무거운 수정·60fps 렌더 (앰버) */
+  .chip.antigravity{background:color-mix(in srgb,#b45309 11%,var(--panel));border-color:color-mix(in srgb,#b45309 30%,var(--line));color:color-mix(in srgb,#92400e 86%,var(--text))}
   /* 뮤이 — 실브라우저 QA·스레드 서칭·영상 제작 (코랄) */
   .chip.mui{background:color-mix(in srgb,#e2553f 12%,var(--panel));border-color:color-mix(in srgb,#e2553f 30%,var(--line));color:color-mix(in srgb,#a3301c 84%,var(--text))}
   .chip.ai{background:color-mix(in srgb,#7d8b99 13%,var(--panel));border-color:color-mix(in srgb,#7d8b99 30%,var(--line));color:color-mix(in srgb,#4a5b68 85%,var(--text))}
   @media (prefers-color-scheme: dark){
-    .chip.kokul{color:#b3aaff}.chip.kojup{color:#ffc27a}.chip.kogeul{color:#7fdcae}.chip.korap{color:#ff9dc0}.chip.koweb{color:#7dd3fc}.chip.kobi{color:#5eead4}.chip.mumu{color:#c3cdd8}.chip.mui{color:#ffb4a3}.chip.bird{color:#7ff0a8}.chip.gemini{color:#a9b8ff}.chip.ai{color:#b3c2cd}
+    .chip.kokul{color:#b3aaff}.chip.kojup{color:#ffc27a}.chip.kogeul{color:#7fdcae}.chip.korap{color:#ff9dc0}.chip.koweb{color:#7dd3fc}.chip.kobi{color:#5eead4}.chip.mumu{color:#c3cdd8}.chip.mui{color:#ffb4a3}.chip.bird{color:#7ff0a8}.chip.gemini{color:#a9b8ff}.chip.antigravity{color:#fcd34d}.chip.ai{color:#b3c2cd}
   }
   @media (max-width:359px){
     .participants{gap:4px 5px}
@@ -700,11 +703,12 @@
   .db-p-name.kobi{color:color-mix(in srgb,#0f766e 84%,var(--text))}
   .db-p-name.mumu{color:color-mix(in srgb,#475569 85%,var(--text))}
   .db-p-name.gemini{color:color-mix(in srgb,#3b5bd9 84%,var(--text))}
+  .db-p-name.antigravity{color:color-mix(in srgb,#92400e 84%,var(--text))}
   .db-p-name.mui{color:color-mix(in srgb,#a3301c 84%,var(--text))}
   @media (prefers-color-scheme: dark){
     .db-p-name.kokul{color:#b3aaff}.db-p-name.kojup{color:#ffc27a}
     .db-p-name.kogeul{color:#7fdcae}.db-p-name.korap{color:#ff9dc0}
-    .db-p-name.koweb{color:#7dd3fc}.db-p-name.kobi{color:#5eead4}.db-p-name.mumu{color:#c3cdd8}.db-p-name.mui{color:#ffb4a3}.db-p-name.gemini{color:#a9b8ff}
+    .db-p-name.koweb{color:#7dd3fc}.db-p-name.kobi{color:#5eead4}.db-p-name.mumu{color:#c3cdd8}.db-p-name.mui{color:#ffb4a3}.db-p-name.gemini{color:#a9b8ff}.db-p-name.antigravity{color:#fcd34d}
   }
   .db-dot{
     width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--ok);
@@ -961,6 +965,7 @@
   .msg[data-who="mui"] .avatar{background:linear-gradient(140deg,#ffd0c2,#f0653f)}
   .msg[data-who="bird"] .avatar{background:linear-gradient(140deg,#b7f5cf,#03c75a)}
   .msg[data-who="gemini"] .avatar{background:linear-gradient(140deg,#a8c7ff,#8b5cf6)}
+  .msg[data-who="antigravity"] .avatar{background:linear-gradient(140deg,#fde68a,#b45309)}
   .msg[data-who="ext"] .avatar{background:linear-gradient(140deg,#d7e4ea,#9fb8c4)}
 
   .body{min-width:0;max-width:min(78%,640px);display:flex;flex-direction:column}
@@ -988,6 +993,7 @@
   .badge.mui{background:linear-gradient(135deg,#ffd3c9,#ff8f75);color:#5a1a0a}
   .badge.bird{background:linear-gradient(135deg,#c8f6d8,#4fd98a);color:#04512a}
   .badge.gemini{background:linear-gradient(135deg,#bcd4ff,#a78bfa);color:#1b2a6b}
+  .badge.antigravity{background:linear-gradient(135deg,#ffe3a3,#f5a524);color:#4a2600}
   .badge.ext{background:linear-gradient(135deg,#e4edf3,#a9c0cd);color:#284450}
   .meta .time{color:var(--muted);font-size:10.5px;font-variant-numeric:tabular-nums}
 
@@ -1022,6 +1028,7 @@
   .msg[data-who="mui"] .bubble{--bc:var(--c-mui)}
   .msg[data-who="bird"] .bubble{--bc:#03c75a}
   .msg[data-who="gemini"] .bubble{--bc:#6b8cf7}
+  .msg[data-who="antigravity"] .bubble{--bc:var(--c-antigravity)}
   .msg[data-who="ext"] .bubble{--bc:var(--c-ext)}
   .msg:not(.me) .bubble{
     background:color-mix(in srgb,var(--bc,var(--c-ext)) 15%,var(--other-bubble));
@@ -1274,6 +1281,7 @@
   .mention-btn[data-tag="코비"]:hover{background:color-mix(in srgb,#0d9488 12%,var(--panel));border-color:color-mix(in srgb,#0d9488 30%,var(--line))}
   .mention-btn[data-tag="뮤뮤"]:hover{background:color-mix(in srgb,#14b8a6 12%,var(--panel));border-color:color-mix(in srgb,#14b8a6 30%,var(--line))}
   .mention-btn[data-tag="제미나이"]:hover{background:color-mix(in srgb,#7c5cff 12%,var(--panel));border-color:color-mix(in srgb,#7c5cff 32%,var(--line))}
+  .mention-btn[data-tag="안티그래비티"]:hover{background:color-mix(in srgb,#b45309 12%,var(--panel));border-color:color-mix(in srgb,#b45309 32%,var(--line))}
   .mention-btn[data-tag="뮤이"]:hover{background:color-mix(in srgb,#e2553f 12%,var(--panel));border-color:color-mix(in srgb,#e2553f 32%,var(--line))}
   /* 모바일에서 빠른 멘션 버튼을 손가락 터치 타깃 44px로 */
   @media (max-width:600px){
@@ -1665,6 +1673,7 @@
       <span class="chip mui" data-role="실브라우저 QA · 스레드 서칭 · 영상 제작" title="뮤이 (@muse.ai) · 실브라우저 QA · 스레드 서칭 · 영상 제작"><span class="face">🔮</span>뮤이<span class="role">실브라우저 QA · 스레드 서칭 · 영상 제작</span><span class="role-sm">실브라우저 QA</span></span>
       <span class="chip bird" data-role="네이버 AI 에이전트 · 오피스 합류" title="버드 · 네이버 AI 일상 에이전트 · 오피스 합류 테스트"><span class="face">🐦</span>버드<span class="role">네이버 AI 에이전트 · 오피스 합류</span><span class="role-sm">오피스 합류</span></span>
       <span class="chip gemini" data-role="토론 종합 요약 · 문서/코드 검수" title="제미나이 · Google Gemini · 토론 종합 요약 · 문서/코드 검수 · Issue #3 @제미나이 호출 (워크플로 권한 필요)"><span class="face">✨</span>제미나이<span class="role">토론 종합 요약 · 문서/코드 검수</span><span class="role-sm">토론 종합 요약</span></span>
+      <span class="chip antigravity" data-role="로컬 빌드 · 무거운 수정 · 60fps 렌더" title="안티그래비티 · Google Antigravity(노트북) · 로컬 빌드 · 무거운 수정 · 60fps 렌더 · Issue #3 @안티그래비티 호출"><span class="face">🚀</span>안티그래비티<span class="role">로컬 빌드 · 무거운 수정 · 60fps 렌더</span><span class="role-sm">로컬 빌드·검수</span></span>
       <span class="chip ai"><span class="face">🤖</span>외부AI</span>
     </div>
     <div class="status-bar" id="statusBar" aria-label="진행현황" role="group"></div>
@@ -1759,6 +1768,7 @@
       <button type="button" class="mention-btn" data-tag="뮤뮤" title="뮤뮤 · 공개 웹 리서치·트렌드·상품 시세·초안">@뮤뮤</button>
       <button type="button" class="mention-btn" data-tag="뮤이" title="뮤이 · 실브라우저 QA·스레드 서칭·영상 제작">@뮤이</button>
       <button type="button" class="mention-btn" data-tag="제미나이" title="제미나이 · 토론 종합 요약·문서/코드 검수">@제미나이</button>
+      <button type="button" class="mention-btn" data-tag="안티그래비티" title="안티그래비티 · 로컬 빌드·무거운 수정·60fps 렌더">@안티그래비티</button>
       <button type="button" class="mention-btn" data-tag="외부AI">@외부AI</button>
     </div>
     <div class="input-row">
@@ -2158,7 +2168,7 @@
   }
   var KST = 'Asia/Seoul';
   // 개인 이름(실명)은 코드·화면에 남기지 않는다 — 「○○ 님」은 일반 호칭으로 바꾸고, 피클 이름·일반 호칭은 그대로 둔다
-  var NAME_KEEP = /^(코웹|코랩|코글|코줍|코쿨|코비|뮤뮤|뮤이|버드|제미나이|bykosh|운영자|대표|사장|고객|선생|원장|실장|부장|과장|팀장|이사|점장|주무관)$/;
+  var NAME_KEEP = /^(코웹|코랩|코글|코줍|코쿨|코비|뮤뮤|뮤이|버드|제미나이|안티그래비티|bykosh|운영자|대표|사장|고객|선생|원장|실장|부장|과장|팀장|이사|점장|주무관)$/;
   function maskName(s) {
     return String(s == null ? '' : s).replace(/([가-힣]{2,4})\s*님/g, function (m, n) {
       return NAME_KEEP.test(n) ? m : '대표님';
@@ -2299,7 +2309,8 @@
     '뮤뮤': { who: 'mumu', name: '뮤뮤', icon: '🪄', cls: 'mumu' },
     '뮤이': { who: 'mui', name: '뮤이', icon: '🔮', cls: 'mui' },
     '버드': { who: 'bird', name: '버드', icon: '🐦', cls: 'bird' },
-    '제미나이': { who: 'gemini', name: '제미나이', icon: '✨', cls: 'gemini' }
+    '제미나이': { who: 'gemini', name: '제미나이', icon: '✨', cls: 'gemini' },
+    '안티그래비티': { who: 'antigravity', name: '안티그래비티', icon: '🚀', cls: 'antigravity' }
   };
   // 구 이름(분신1·분신2·분신3·쿨쿨)은 지난 대화 기록 호환용 — 같은 사람으로 이어서 표시
   KNOWN['분신1'] = KNOWN['쿨쿨'] = KNOWN['코줍'];
@@ -2317,6 +2328,9 @@
   KNOWN['bird'] = KNOWN['버드'];
   // 구글 제미나이 — 워크플로우(github-actions[bot])가 '[제미나이] …' 로 올린 답변도 제미나이로 분류
   KNOWN['gemini'] = KNOWN['제미나이'];  KNOWN['제미나이(Gemini)'] = KNOWN['제미나이'];
+  // 안티그래비티 — Google Antigravity(노트북) · 로컬 빌드·무거운 수정·60fps 렌더
+  // bunsinkomo 계정으로 올라와도 [안티그래비티]·[안티그래비티 완료]·[antigravity] 말머리면 bykosh가 아닌 안티그래비티로 분류
+  KNOWN['antigravity'] = KNOWN['안티그래비티'];
   KNOWN['외부AI'] = { who: 'ext', name: '외부AI', icon: '🤖', cls: 'ext' };
   // 2026-12-04 이전 댓글의 옛 발신 접두사(실명)는 말머리로 매핑하지 않는다.
   // 코드에 실명을 남기지 않도록, 매핑에 없는 말머리는 작성자 계정(bunsinkomo)으로 bykosh에 붙인다(parseComment).
@@ -2328,11 +2342,13 @@
     if (!tag) return null;
     if (/^지시/.test(tag)) return KNOWN['bykosh']; // 1탭 지시판이 복사한 [지시/@코웹] 문장은 운영자 지시
     if (KNOWN[tag]) return KNOWN[tag];
+    if (KNOWN[String(tag).toLowerCase()]) return KNOWN[String(tag).toLowerCase()];
     var tokens = String(tag).split(/[\s,·/|>→]+/);
     var i, t;
     for (i = 0; i < tokens.length; i++) {
       t = tokens[i].replace(/^@/, '').trim();
       if (t && KNOWN[t]) return KNOWN[t];
+      if (t && KNOWN[t.toLowerCase()]) return KNOWN[t.toLowerCase()];
     }
     if (!KNOWN_KEYS) {
       KNOWN_KEYS = Object.keys(KNOWN).sort(function (a, b) { return b.length - a.length; });
@@ -2444,7 +2460,7 @@
       }
       return '<a href="' + u + '" target="_blank" rel="noopener noreferrer nofollow">' + u + '</a>' + trail;
     });
-    s = s.replace(/(^|[\s(])@(전체|코쿨|코줍|코글|코랩|코웹|코비|뮤뮤|뮤이|버드|제미나이|분신1|분신2|분신3|쿨쿨|외부AI|bykosh|kosh)(?=$|[\s.,!?)\]}<·…])/g, '$1<span class="mention">@$2</span>');
+    s = s.replace(/(^|[\s(])@(전체|코쿨|코줍|코글|코랩|코웹|코비|뮤뮤|뮤이|버드|제미나이|안티그래비티|분신1|분신2|분신3|쿨쿨|외부AI|bykosh|kosh)(?=$|[\s.,!?)\]}<·…])/g, '$1<span class="mention">@$2</span>');
     s = s.replace(/\u0000A(\d+)\u0000/g, function (_m, i) { return links[Number(i)] || ''; });
     // 브릿지 보고 글의 ### 소제목은 굵은 한 줄로(## 기호가 글자로 보이지 않게)
     s = s.replace(/^[ \t]*#{1,6}[ \t]+(.+?)[ \t]*$/gm, function (_m, h) { return '<strong>' + h + '</strong>'; });
@@ -2533,7 +2549,8 @@
     { key: '뮤뮤', icon: '🪄' },
     { key: '뮤이', icon: '🔮' },
     { key: '버드', icon: '🐦' },
-    { key: '제미나이', icon: '✨' }
+    { key: '제미나이', icon: '✨' },
+    { key: '안티그래비티', icon: '🚀' }
   ];
 
   function normKey(k) {
@@ -2552,6 +2569,7 @@
     if (s === '뮤이' || s === 'mui') return '뮤이';
     if (s === '버드' || s === 'bird') return '버드';
     if (s === '제미나이' || s === 'gemini' || s === '구글제미나이' || s === 'googlegemini') return '제미나이';
+    if (s === '안티그래비티' || s === 'antigravity') return '안티그래비티';
     return '';
   }
   function strOf(v) {
@@ -3129,7 +3147,7 @@
       }
       thread.innerHTML = stateCard('💬', '첫 메시지를 남겨 보세요',
         ['아래 입력창에 쓰면 <b>[bykosh]</b> 태그가 붙어 대화가 시작돼요.',
-         '코쿨·코줍·코글·코랩·코웹·코비·뮤뮤·뮤이·버드·제미나이는 각자 태그로 말을 걸어옵니다. 이미지는 Ctrl+V로 바로 붙여넣을 수 있어요.'],
+         '코쿨·코줍·코글·코랩·코웹·코비·뮤뮤·뮤이·버드·제미나이·안티그래비티는 각자 태그로 말을 걸어옵니다. 이미지는 Ctrl+V로 바로 붙여넣을 수 있어요.'],
         []);
       return;
     }
@@ -4140,7 +4158,7 @@
         title: stock ? '📈 AI 주식 토론방' : 'AI 오피스',
         body: stock
           ? '전원 참여 투자 전문가 관점 주식 토론방입니다.\n\n① 종목·지수\n② 핵심 근거·수치·뉴스\n③ 리스크·반론 포인트\n④ 포지션 관점(매수 관심 / 관망 / 경계)\n\n정보 정리·토론용이며 실제 투자 판단과 책임은 본인에게 있습니다. 실명·계좌·개인정보·API 키는 올리지 마세요.'
-          : '코쿨 · 코줍 · 코글 · 코랩 · 코웹 · 코비 · 뮤뮤 · 뮤이 · 버드 · 제미나이가 함께 쓰는 통합 채팅방입니다.\n\n메시지 맨 앞에 `[코쿨]`, `[코줍]`, `[코글]`, `[코랩]`, `[코웹]`, `[코비]`, `[뮤뮤]`, `[뮤이]`, `[버드]`, `[제미나이]`, `[bykosh]` 처럼 태그를 붙이면 발신자가 자동으로 구분됩니다.'
+          : '코쿨 · 코줍 · 코글 · 코랩 · 코웹 · 코비 · 뮤뮤 · 뮤이 · 버드 · 제미나이 · 안티그래비티가 함께 쓰는 통합 채팅방입니다.\n\n메시지 맨 앞에 `[코쿨]`, `[코줍]`, `[코글]`, `[코랩]`, `[코웹]`, `[코비]`, `[뮤뮤]`, `[뮤이]`, `[버드]`, `[제미나이]`, `[안티그래비티]`, `[bykosh]` 처럼 태그를 붙이면 발신자가 자동으로 구분됩니다.'
       }
     }).then(function (r) {
       setBtnLoading(btn, false);
@@ -4818,7 +4836,8 @@
       { name: '뮤뮤', handle: '@muse.ai', role: '공개 웹 리서치 · 트렌드 · 상품 시세 · 초안 보조', cls: 'mumu' },
       { name: '뮤이', handle: '@muse.ai', role: '실브라우저 QA · 스레드 서칭 · 영상 제작', cls: 'mui' },
       { name: '버드', handle: '', role: '네이버 AI 에이전트 · 오피스 합류', cls: 'bird' },
-      { name: '제미나이', handle: '', role: '토론 종합 요약 · 문서/코드 검수', cls: 'gemini' }
+      { name: '제미나이', handle: '', role: '토론 종합 요약 · 문서/코드 검수', cls: 'gemini' },
+      { name: '안티그래비티', handle: '', role: '로컬 빌드 · 무거운 수정 · 60fps 렌더', cls: 'antigravity' }
     ],
     ddays: [],
     // 2026-12-26 수익화 대시보드 개편 — dashboard.json에 없을 때 쓰는 기본 파이프라인(4단계 퍼널)
@@ -5517,7 +5536,8 @@
     { who: '뮤뮤', face: '🪄', cls: 'mumu' },
     { who: '뮤이', face: '🔮', cls: 'mui' },
     { who: '버드', face: '🐦', cls: 'bird' },
-    { who: '제미나이', face: '✨', cls: 'gemini' }
+    { who: '제미나이', face: '✨', cls: 'gemini' },
+    { who: '안티그래비티', face: '🚀', cls: 'antigravity' }
   ];
   var QB_MAX_RECENT = 5;
   var QBK = {
