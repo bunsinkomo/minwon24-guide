@@ -686,6 +686,34 @@
   .db-link-tx small{font-size:10.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .db-link-go{flex:0 0 auto;font-size:11.5px;font-weight:800;color:var(--muted)}
   .db-link:hover .db-link-go{color:var(--accent)}
+  .db-link-ico.kg{background:color-mix(in srgb,#03c75a 14%,var(--panel));border-color:color-mix(in srgb,#03c75a 30%,var(--line))}
+  .db-link-ico.gh{background:color-mix(in srgb,#57606a 13%,var(--panel));border-color:color-mix(in srgb,#57606a 28%,var(--line))}
+  /* 📝 KOlog Studio — 네이버 블로그 자동화 대시보드 (로컬 PC :3120 바로가기) */
+  .db-kolog{
+    border-color:color-mix(in srgb,#03c75a 34%,var(--line));
+    background:linear-gradient(150deg,color-mix(in srgb,#03c75a 8%,var(--panel)) 0%,var(--panel) 55%);
+  }
+  .db-kolog .db-card-title{margin-bottom:10px}
+  .kg-feats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+  @media (max-width:559px){.kg-feats{grid-template-columns:1fr}}
+  .kg-feat{
+    display:flex;align-items:flex-start;gap:8px;min-width:0;
+    padding:9px 10px;border-radius:12px;
+    background:var(--panel-2);border:1px solid var(--line-soft);
+  }
+  .kg-feat-ico{flex:0 0 auto;font-size:15px;line-height:1.3}
+  .kg-feat-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+  .kg-feat-tx b{font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--text)}
+  .kg-feat-tx small{font-size:10.8px;line-height:1.45;color:var(--muted);word-break:keep-all}
+  .kg-run{margin-top:9px;border:1px solid var(--line-soft);border-radius:12px;background:var(--panel-2);padding:0 11px}
+  .kg-run > summary{cursor:pointer;padding:9px 0;font-size:12px;font-weight:800;color:var(--text-2);list-style:none}
+  .kg-run > summary::-webkit-details-marker{display:none}
+  .kg-run > summary::before{content:"▸ ";font-size:10px;color:var(--muted)}
+  .kg-run[open] > summary::before{content:"▾ "}
+  .kg-run-body{padding:0 0 10px;font-size:11.5px;line-height:1.6;color:var(--text-2)}
+  .kg-run-body ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+  .kg-run-body code{font-size:10.8px;background:color-mix(in srgb,var(--line) 45%,transparent);padding:1px 5px;border-radius:5px;word-break:break-all}
+  .kg-run-body p{margin:7px 0 0}
   .db-pickles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   @media (max-width:430px){.db-pickles{grid-template-columns:1fr}}
   .db-p{
@@ -1830,6 +1858,46 @@
         <div class="db-note" id="dbQuickNote">누르면 bykosh 님 이름으로 오피스 채팅방(Issue #3)에 바로 보내고 채팅방 화면으로 이동해요.</div>
       </div>
 
+      <div class="db-card db-span2 acc db-kolog" id="accKolog">
+        <button type="button" class="db-card-title acc-head" aria-expanded="true" aria-controls="accKologBody">
+          <span>📝 KOlog Studio</span>
+          <span class="acc-tail"><span class="db-badge">네이버 블로그 · :3120</span><span class="acc-chev" aria-hidden="true">▼</span></span>
+        </button>
+        <div class="acc-body" id="accKologBody">
+          <div class="db-links">
+            <a class="db-link" href="http://localhost:3120" target="_blank" rel="noopener noreferrer">
+              <span class="db-link-ico kg" aria-hidden="true">📝</span>
+              <span class="db-link-tx"><b>KOlog Studio 열기</b><small>http://localhost:3120 · PC 로컬</small></span>
+              <span class="db-link-go" aria-hidden="true">↗</span>
+            </a>
+            <a class="db-link" href="https://github.com/bunsinkomo/kolog-studio" target="_blank" rel="noopener noreferrer">
+              <span class="db-link-ico gh" aria-hidden="true">🔒</span>
+              <span class="db-link-tx"><b>Private 저장소 보기</b><small>bunsinkomo/kolog-studio · Private</small></span>
+              <span class="db-link-go" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <div class="kg-feats">
+            <div class="kg-feat"><span class="kg-feat-ico" aria-hidden="true">📝</span><span class="kg-feat-tx"><b>글·카드 스튜디오</b><small>3트랙(워홀 일기·정보 노트 SEO·사진 EXIF) 초안 생성 · EXIF 자동 추출 · 1200×900 요약 카드 PNG · 100점 문체/SEO 진단</small></span></div>
+            <div class="kg-feat"><span class="kg-feat-ico" aria-hidden="true">🗂️</span><span class="kg-feat-tx"><b>글감 파이프라인</b><small>2일 주기 추천 슬롯 · 4단계 칸반 · RSS·Google Sheets CSV·Notion DB 수집</small></span></div>
+            <div class="kg-feat"><span class="kg-feat-ico" aria-hidden="true">📊</span><span class="kg-feat-tx"><b>키워드·성과 리포트</b><small>블로그 RSS 동기화 · 카테고리 밸런스 · 네이버 검색 API·자동완성 키워드 분석</small></span></div>
+            <div class="kg-feat"><span class="kg-feat-ico" aria-hidden="true">📤</span><span class="kg-feat-tx"><b>네이버 임시저장</b><small>스마트에디터 리치 HTML 원클릭 복사 + 로컬 PC Playwright 임시저장 워커(worker/naver-draft.mjs)</small></span></div>
+          </div>
+          <details class="kg-run">
+            <summary>로컬 실행 안내 (PC에서 켜는 법)</summary>
+            <div class="kg-run-body">
+              <ol>
+                <li>PC에 Private 저장소를 클론해요: <code>git clone https://github.com/bunsinkomo/kolog-studio.git</code></li>
+                <li>Node.js로 Express 서버를 포트 <code>3120</code>에 띄워요 (실행 명령·의존성 설치는 저장소 README 기준).</li>
+                <li>브라우저에서 <code>http://localhost:3120</code>을 열면 위 「KOlog Studio 열기」와 같은 화면이에요.</li>
+                <li>Gemini/OpenAI·네이버 검색 API 같은 선택 기능 키는 저장소의 환경변수 안내를 따라 주세요.</li>
+              </ol>
+              <p>bykosh.com은 정적 호스팅(GitHub Pages)이라 Express 서버를 여기서 직접 돌릴 수 없어요. 그래서 이 카드는 PC에서 켠 로컬 서버로 보내는 바로가기예요. 휴대폰에서는 <code>localhost</code>가 휴대폰 자신을 가리켜 열리지 않아요.</p>
+            </div>
+          </details>
+          <div class="db-note">KOlog는 bykosh 님의 네이버 블로그 자동화 도구예요. 글감 수집 → 초안·카드 → 문체/SEO 진단 → 임시저장까지 한 화면에서 처리해요.</div>
+        </div>
+      </div>
+
       <div class="db-card acc" id="accDday">
         <button type="button" class="db-card-title acc-head" aria-expanded="true" aria-controls="accDdayBody">
           <span>📅 12월 핵심 D-day</span>
@@ -2043,7 +2111,7 @@
   var ROUTINE_LINES = 5;     // 루틴 보고 접기 임계 줄 수(줄바꿈 4개 초과)
   var ROUTINE_EXCERPT = 140; // 1줄 요약 최대 글자 수
   var FOLD_KEY = 'pickleRoom.longFold';
-  var BUILD = '2026-12-27 03:40 KST';
+  var BUILD = '2026-12-27 21:00 KST';
   var MAX_FILES = 5;
   var MAX_FILE_MB = 50;
   var KEY = {
