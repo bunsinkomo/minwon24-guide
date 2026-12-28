@@ -2,6 +2,7 @@
 # NEVER commit .dev.vars or any real secret.
 GITHUB_TOKEN=REPLACE_WITH_FINE_GRAINED_PAT_ISSUES_READ_WRITE
 ADMIN_SECRET=REPLACE_WITH_LONG_RANDOM_SECRET_32_PLUS_BYTES
+# REQUIRED: salt for audit-log IP hashing (8+ chars; generate with: openssl rand -hex 32).
+# There is no built-in fallback — unset/blank/short makes the Worker fail closed (503).
+IP_HASH_SALT=REPLACE_WITH_RANDOM_SALT_32_PLUS_BYTES
 ALLOWED_ORIGINS=https://bykosh.com,https://www.bykosh.com
-# Optional: salt for audit-log IP hashing (defaults to a fixed built-in salt)
-# IP_HASH_SALT=REPLACE_WITH_RANDOM_SALT

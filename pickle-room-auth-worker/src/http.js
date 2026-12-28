@@ -1,11 +1,9 @@
 // HTTP helpers: response construction, security headers, CORS, Origin/Referer CSRF checks,
 // Content-Type validation, size-limited JSON body parsing, cookie helpers.
 
-import { FIXED } from './config.js';
+import { FIXED, IP_HASH_SALT_MIN_LENGTH } from './config.js';
 import { sha256Hex } from './crypto.js';
 import { audit } from './audit.js';
-
-const byteLength = (s) => new TextEncoder().encode(s).length;
 
 export const JSON_CSP = "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 export const HTML_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
@@ -63,24 +61,56 @@ export function validIsoOrNull(v) {
   return new Date(t).toISOString();
 }
 
-// Reads a JSON body with a hard byte cap. Returns { ok, value, status }.
-export async function readJsonBody(req, maxBytes) {
+// Reads a request body stream with a hard byte cap. Bytes are counted chunk-by-chunk so an
+// oversized body is cancelled and rejected as soon as it crosses the limit, instead of being
+// buffered in memory in full first (req.text() has no cap until it finishes).
+// Returns { ok: true, text } or { ok: false, status: 413 | 400 }.
+export async function readRawCapped(req, maxBytes) {
   const cl = req.headers.get('Content-Length');
   if (cl !== null) {
     const n = Number(cl);
     if (!Number.isFinite(n) || n < 0 || n > maxBytes) return { ok: false, status: 413 };
   }
-  let raw;
+  if (!req.body) return { ok: true, text: '' };
+  let reader;
   try {
-    raw = await req.text();
+    reader = req.body.getReader();
   } catch (_) {
     return { ok: false, status: 400 };
   }
-  if (typeof raw !== 'string') return { ok: false, status: 400 };
-  if (byteLength(raw) > maxBytes) return { ok: false, status: 413 };
-  if (raw.trim() === '') return { ok: false, status: 400 };
+  const chunks = [];
+  let total = 0;
   try {
-    const value = JSON.parse(raw);
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        try { await reader.cancel(); } catch (_) { /* ignore */ }
+        return { ok: false, status: 413 };
+      }
+      chunks.push(value);
+    }
+  } catch (_) {
+    return { ok: false, status: 400 };
+  }
+  const buf = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) {
+    buf.set(c, offset);
+    offset += c.byteLength;
+  }
+  return { ok: true, text: new TextDecoder('utf-8').decode(buf) };
+}
+
+// Reads a JSON body with a hard byte cap. Returns { ok, value, status }.
+export async function readJsonBody(req, maxBytes) {
+  const raw = await readRawCapped(req, maxBytes);
+  if (!raw.ok) return raw;
+  if (raw.text.trim() === '') return { ok: false, status: 400 };
+  try {
+    const value = JSON.parse(raw.text);
     return { ok: true, value };
   } catch (_) {
     return { ok: false, status: 400 };
@@ -161,14 +191,20 @@ export function clientIp(req) {
   return '0.0.0.0';
 }
 
+// Required secret — there is NO hardcoded fallback salt. An unset / blank / too-short salt
+// returns '' here and the Worker entrypoint fails closed with 503 service_unavailable.
 export function ipHashSalt(env) {
-  const s = env && typeof env.IP_HASH_SALT === 'string' && env.IP_HASH_SALT.length >= 8
-    ? env.IP_HASH_SALT
-    : 'pickle-room-auth-worker-v1';
-  return s;
+  const s = env && typeof env.IP_HASH_SALT === 'string' ? env.IP_HASH_SALT.trim() : '';
+  return s.length >= IP_HASH_SALT_MIN_LENGTH ? s : '';
+}
+
+export function hasIpHashSalt(env) {
+  return ipHashSalt(env).length > 0;
 }
 
 export async function hashIp(env, ip) {
+  // Callers never reach here without a valid salt (entrypoint rejects 503), so the hash is
+  // always keyed by the operator's secret salt and is not reversible via a public fixed salt.
   return sha256Hex(`${ip}|${ipHashSalt(env)}`);
 }
 

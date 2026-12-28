@@ -8,7 +8,7 @@ export const FIXED = Object.freeze({
   ISSUE_NUMBER: 3,
   STATUS_PATH: 'status.json',
 
-  OTP_LENGTH: 8,
+  OTP_LENGTH: 8,                 // single source of truth (crypto.js reads FIXED.OTP_LENGTH)
   OTP_TTL_SECONDS: 300,          // 5 minutes
   OTP_USED_TOMBSTONE_SECONDS: 600,
   OTP_CLAIM_SECONDS: 60,
@@ -67,6 +67,10 @@ export function allowedOrigins(env, requestUrl) {
   } catch (_) { /* ignore */ }
   return set;
 }
+
+// Minimum length of the required IP_HASH_SALT secret. There is NO built-in fallback salt:
+// an unset/blank/short salt makes the Worker fail closed (503 service_unavailable).
+export const IP_HASH_SALT_MIN_LENGTH = 8;
 
 export function rateLimits(env) {
   return {

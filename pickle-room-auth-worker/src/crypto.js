@@ -1,12 +1,14 @@
 // Web Crypto helpers — uses only APIs available in both Cloudflare Workers and Node >= 20.
 
+import { FIXED } from './config.js';
+
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8');
 
 // Alphabet excludes visually confusing characters: 0, O, 1, I, L (and lowercase l/o are never used).
 // 31 symbols ^ 8 positions = ~8.5e11 combos (~39.6 bits).
+// OTP length has a single source of truth: FIXED.OTP_LENGTH in config.js.
 export const OTP_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-export const OTP_LENGTH = 8;
 
 export function bytesToHex(bytes) {
   let out = '';
@@ -35,7 +37,7 @@ export function isValidSessionTokenFormat(token) {
 
 // Rejection sampling over crypto.getRandomValues to remove modulo bias:
 // 256 % 31 = 8, so bytes >= 248 are rejected and the remaining 248 map evenly onto the alphabet.
-export function generateOtp(length = OTP_LENGTH) {
+export function generateOtp(length = FIXED.OTP_LENGTH) {
   const n = OTP_ALPHABET.length;              // 31
   const limit = Math.floor(256 / n) * n;      // 248
   const chars = [];
@@ -53,7 +55,7 @@ export function generateOtp(length = OTP_LENGTH) {
 export function normalizeOtp(input) {
   if (typeof input !== 'string') return '';
   const s = input.trim().toUpperCase();
-  if (s.length !== OTP_LENGTH) return '';
+  if (s.length !== FIXED.OTP_LENGTH) return '';
   for (let i = 0; i < s.length; i++) {
     if (OTP_ALPHABET.indexOf(s[i]) === -1) return '';
   }

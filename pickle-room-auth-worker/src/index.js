@@ -8,13 +8,19 @@
 //   • Only fixed, whitelisted endpoints exist. There is no generic proxy or URL/repo/issue parameter.
 //   • Every response carries Cache-Control: no-store, CSP, nosniff, X-Frame-Options: DENY,
 //     Referrer-Policy: no-referrer.
+//   • Fail-closed: missing IP_HASH_SALT (no fixed fallback salt) or a missing AUTH_COORDINATOR
+//     binding when REQUIRE_COORDINATOR=1 returns a generic 503 service_unavailable.
+//   • OTP single-use and rate-limit reservations are handled by the AuthCoordinator Durable
+//     Object (single-writer) when bound, with a keyed-mutex KV fallback for local tests.
 
 import { allowedOrigins } from './config.js';
-import { HTML_CSP, SECURITY_HEADERS, decorateResponse, json } from './http.js';
+import { HTML_CSP, SECURITY_HEADERS, decorateResponse, hasIpHashSalt, json } from './http.js';
 import { audit } from './audit.js';
 import { handleIssue, handleLogout, handleRedeem, handleSession } from './auth.js';
 import { handleGetComments, handleGetStatus, handlePostComment } from './proxy.js';
 import { APP_CSS, APP_HTML, APP_JS } from './client.js';
+import { coordinatorRequiredButMissing } from './store.js';
+import { AuthCoordinator } from './coordinator.js';
 
 function methodNotAllowed(allow) {
   return json({ ok: false, error: 'method_not_allowed' }, 405, { Allow: allow });
@@ -114,6 +120,14 @@ export default {
     const corsOrigin = origin && origin !== 'null' && allowed.has(origin) ? origin : null;
     const state = { allowed, corsOrigin };
 
+    // Fail closed when required security configuration is absent: the IP_HASH_SALT secret
+    // (no hardcoded fallback salt) and, when REQUIRE_COORDINATOR=1, the AuthCoordinator
+    // Durable Object binding. One generic 503 never reveals which setting is missing.
+    if (!hasIpHashSalt(env) || coordinatorRequiredButMissing(env)) {
+      try { audit(env, 'misconfigured', { route: url.pathname.slice(0, 60) }); } catch (_) { /* ignore */ }
+      return decorateResponse(json({ ok: false, error: 'service_unavailable' }, 503), { corsOrigin });
+    }
+
     let res;
     try {
       res = await route(request, env, url, state);
@@ -126,5 +140,5 @@ export default {
   },
 };
 
-// Re-exported for tests / tooling.
-export { SECURITY_HEADERS };
+// Re-exported for tests / tooling and required by Cloudflare as the Durable Object export.
+export { SECURITY_HEADERS, AuthCoordinator };

@@ -3,6 +3,8 @@ import { MockKV } from './mock-kv.js';
 
 export const ADMIN_SECRET = 'test-admin-secret-0123456789abcdef0123456789';
 export const GITHUB_TOKEN = 'test-github-token-SECRET-0123456789abcdef';
+// Required secret (no built-in fallback salt in the Worker).
+export const IP_HASH_SALT = 'test-ip-hash-salt-0123456789abcdef0123456789';
 export const ORIGIN = 'https://bykosh.com';
 export const AUTH_ORIGIN = 'https://auth.bykosh.com';
 
@@ -14,6 +16,7 @@ export function makeEnv(overrides = {}) {
     AUTH_KV: kv,
     ADMIN_SECRET,
     GITHUB_TOKEN,
+    IP_HASH_SALT,
     ALLOWED_ORIGINS: ORIGIN,
     _now: () => clock.t,
     ...overrides,

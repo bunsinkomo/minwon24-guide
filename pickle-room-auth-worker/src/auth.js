@@ -1,4 +1,14 @@
-// Auth endpoints: OTP issue / redeem, session check / logout, rate limiting, single-use OTP consumption.
+// Auth endpoints: OTP issue / redeem, session check / logout.
+//
+// Concurrency model (QA Medium 1 + Medium 2):
+//   • Rate limits use atomic RESERVATION: a slot is reserved BEFORE the OTP / ADMIN_SECRET is
+//     evaluated (storeReserveRedeem / storeReserveAdmin). A failed attempt keeps its slot; a
+//     successful or cancelled attempt refunds it. Parallel wrong guesses can therefore never
+//     exceed the limit — exactly `max` get 401 and the rest get 429.
+//   • OTP single-use and rate-limit state live in the AuthCoordinator Durable Object when the
+//     AUTH_COORDINATOR binding is present (single-writer, strongly consistent, atomic across
+//     isolates/colos). Without the binding, a per-isolate keyed mutex serializes KV access
+//     (best effort — see store.js / README §10).
 
 import { FIXED, nowMs, rateLimits } from './config.js';
 import {
@@ -7,7 +17,6 @@ import {
   generateSessionToken,
   isValidSessionTokenFormat,
   normalizeOtp,
-  randomNonce,
   sha256Hex,
 } from './crypto.js';
 import {
@@ -22,89 +31,23 @@ import {
   json,
   parseCookie,
   readJsonBody,
+  readRawCapped,
 } from './http.js';
+import {
+  storeConsumeOtp,
+  storeIssueOtp,
+  storeReleaseAdmin,
+  storeReleaseRedeem,
+  storeReserveAdmin,
+  storeReserveRedeem,
+} from './store.js';
 
 const GENERIC_FAIL = Object.freeze({ ok: false, error: 'unauthorized' });
 const RATE_LIMITED = Object.freeze({ ok: false, error: 'rate_limited' });
 const FORBIDDEN = Object.freeze({ ok: false, error: 'forbidden' });
 const UNSUPPORTED = Object.freeze({ ok: false, error: 'unsupported_media_type' });
-
-// Per-isolate mutex keyed by OTP hash. Serializes concurrent redemptions inside one Worker
-// isolate so the same code cannot mint two sessions even on simultaneous requests.
-const otpLocks = new Map();
-
-async function withOtpLock(hash, fn) {
-  while (otpLocks.has(hash)) {
-    try { await otpLocks.get(hash); } catch (_) { /* ignore */ }
-  }
-  let release;
-  const gate = new Promise((resolve) => { release = resolve; });
-  otpLocks.set(hash, gate);
-  try {
-    return await fn();
-  } finally {
-    otpLocks.delete(hash);
-    release();
-  }
-}
-
-// ---- Rate-limit counters (stored in KV as JSON { count, exp }) ------------------------------
-async function readCounter(kv, key, now) {
-  let raw = null;
-  try { raw = await kv.get(key); } catch (_) { return { count: 0, exp: 0 }; }
-  if (!raw) return { count: 0, exp: 0 };
-  try {
-    const o = JSON.parse(raw);
-    if (!o || typeof o.count !== 'number' || typeof o.exp !== 'number' || now >= o.exp) {
-      return { count: 0, exp: 0 };
-    }
-    return { count: o.count, exp: o.exp };
-  } catch (_) {
-    return { count: 0, exp: 0 };
-  }
-}
-
-async function bumpCounter(kv, key, now, windowSec) {
-  const cur = await readCounter(kv, key, now);
-  const next = { count: cur.count + 1, exp: now + windowSec * 1000 };
-  await kv.put(key, JSON.stringify(next), { expirationTtl: windowSec });
-  return next;
-}
-
-// ---- OTP storage & one-time consumption ------------------------------------------------------
-async function consumeOtp(env, codeHash, now) {
-  const kv = env.AUTH_KV;
-  const otpKey = `otp:${codeHash}`;
-  const usedKey = `otp_used:${codeHash}`;
-  const claimKey = `otp_claim:${codeHash}`;
-
-  return withOtpLock(codeHash, async () => {
-    // 1) Tombstone check: a code that was ever consumed cannot be accepted again.
-    if (await kv.get(usedKey)) return false;
-
-    // 2) Fetch the stored hash record (we never store the plaintext code).
-    const raw = await kv.get(otpKey);
-    if (!raw) return false;
-
-    let rec = null;
-    try { rec = JSON.parse(raw); } catch (_) { rec = null; }
-    if (!rec || typeof rec.exp !== 'number' || now >= rec.exp) {
-      await kv.delete(otpKey);
-      return false;
-    }
-
-    // 3) Claim marker + read-back (best-effort cross-isolate guard on KV).
-    const nonce = randomNonce();
-    await kv.put(claimKey, nonce, { expirationTtl: FIXED.OTP_CLAIM_SECONDS });
-    const check = await kv.get(claimKey);
-    if (check !== nonce) return false;
-
-    // 4) Burn the code BEFORE the session is created: delete + tombstone.
-    await kv.delete(otpKey);
-    await kv.put(usedKey, '1', { expirationTtl: FIXED.OTP_USED_TOMBSTONE_SECONDS });
-    return true;
-  });
-}
+// Generic 503: never reveals which secret/setting is missing.
+const SERVICE_UNAVAILABLE = Object.freeze({ ok: false, error: 'service_unavailable' });
 
 // ---- POST /auth/issue (admin only: Authorization: Bearer <ADMIN_SECRET>) ---------------------
 export async function handleIssue(req, env, state) {
@@ -121,19 +64,28 @@ export async function handleIssue(req, env, state) {
 
   const now = nowMs(env);
   const limits = rateLimits(env);
-  const ipHash = await hashIp(env, clientIp(req));
-  const adminRlKey = `rl:admin:${ipHash}`;
-  const adminCounter = await readCounter(env.AUTH_KV, adminRlKey, now);
-  if (adminCounter.count >= limits.adminMax) {
-    await auditRequest(env, req, 'auth_issue_denied', { reason: 'rate_limited' });
-    return json(RATE_LIMITED, 429, { 'Retry-After': String(Math.max(1, Math.ceil((adminCounter.exp - now) / 1000))) });
-  }
 
   const secret = typeof env.ADMIN_SECRET === 'string' ? env.ADMIN_SECRET : '';
   if (secret.length < 16) {
     await auditRequest(env, req, 'auth_issue_denied', { reason: 'misconfigured' });
-    return json({ ok: false, error: 'server_misconfigured' }, 503);
+    return json(SERVICE_UNAVAILABLE, 503);
   }
+
+  const ipHash = await hashIp(env, clientIp(req));
+
+  // Atomically reserve one admin attempt BEFORE comparing the secret, so parallel wrong guesses
+  // cannot bypass ADMIN_MAX_FAILS. A valid secret refunds its reservation below.
+  const reservation = await storeReserveAdmin(env, ipHash, now, limits);
+  if (!reservation.allowed) {
+    await auditRequest(env, req, 'auth_issue_denied', { reason: 'rate_limited' });
+    return json(RATE_LIMITED, 429, {
+      'Retry-After': String(Math.max(1, reservation.retryAfter || 1)),
+    });
+  }
+
+  const refund = async () => {
+    try { await storeReleaseAdmin(env, ipHash, now); } catch (_) { /* non-fatal */ }
+  };
 
   const authHeader = req.headers.get('Authorization') || '';
   const match = /^Bearer\s+(.+)$/.exec(authHeader);
@@ -143,39 +95,35 @@ export async function handleIssue(req, env, state) {
   const authorized = await constantTimeEqual(provided, secret);
 
   if (!authorized) {
-    await bumpCounter(env.AUTH_KV, adminRlKey, now, limits.ipWindow);
+    // The reservation stays counted as a failed admin attempt.
     await auditRequest(env, req, 'auth_issue_denied', { reason: 'unauthorized' });
     return json(GENERIC_FAIL, 401, { 'WWW-Authenticate': 'Bearer' });
   }
 
   // Body is optional and must be an empty object when present. No caller-controlled TTL/length.
-  const clHeader = req.headers.get('Content-Length');
-  if (clHeader !== null && Number(clHeader) > FIXED.MAX_AUTH_BODY_BYTES) {
-    return json({ ok: false, error: 'payload_too_large' }, 413);
+  const raw = await readRawCapped(req, FIXED.MAX_AUTH_BODY_BYTES);
+  if (!raw.ok) {
+    await refund();
+    if (raw.status === 413) return json({ ok: false, error: 'payload_too_large' }, 413);
+    return json({ ok: false, error: 'invalid_body' }, 400);
   }
-  const textBody = await req.text().catch(() => '');
-  if (textBody.length > FIXED.MAX_AUTH_BODY_BYTES) {
-    return json({ ok: false, error: 'payload_too_large' }, 413);
-  }
-  if (textBody.trim() !== '') {
+  if (raw.text.trim() !== '') {
     try {
-      const parsed = JSON.parse(textBody);
+      const parsed = JSON.parse(raw.text);
       if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed) || Object.keys(parsed).length > 0) {
+        await refund();
         return json({ ok: false, error: 'invalid_body' }, 400);
       }
     } catch (_) {
+      await refund();
       return json({ ok: false, error: 'invalid_body' }, 400);
     }
   }
 
   const code = generateOtp(FIXED.OTP_LENGTH);
   const codeHash = await sha256Hex(code);
-  const exp = now + FIXED.OTP_TTL_SECONDS * 1000;
-  await env.AUTH_KV.put(
-    `otp:${codeHash}`,
-    JSON.stringify({ iat: now, exp }),
-    { expirationTtl: FIXED.OTP_TTL_SECONDS },
-  );
+  const exp = await storeIssueOtp(env, codeHash, now);
+  await refund();
 
   await auditRequest(env, req, 'auth_issue_ok', {});
   // The plaintext code is returned ONCE to the authenticated admin caller and is never logged or stored.
@@ -204,26 +152,32 @@ export async function handleRedeem(req, env, state) {
   }
 
   const ipHash = await hashIp(env, clientIp(req));
-  const ipKey = `rl:ip:${ipHash}`;
-  const [ipCounter, globalCounter] = await Promise.all([
-    readCounter(kv, ipKey, now),
-    readCounter(kv, 'rl:global', now),
-  ]);
 
-  const ipLocked = ipCounter.count >= limits.ipMax;
-  const globalLocked = globalCounter.count >= limits.globalMax;
-  if (ipLocked || globalLocked) {
-    const lockExps = [];
-    if (ipLocked) lockExps.push(ipCounter.exp);
-    if (globalLocked) lockExps.push(globalCounter.exp);
-    const retryAfter = Math.max(1, Math.ceil((Math.min(...lockExps) - now) / 1000));
+  // Atomically reserve one IP + global attempt BEFORE evaluating the code. If either bucket is
+  // already at its limit, this returns 429 without touching the OTP. The slot stays counted on
+  // failure and is refunded on success or cancellation (413).
+  const reservation = await storeReserveRedeem(env, ipHash, now, limits);
+  if (!reservation.allowed) {
     await auditRequest(env, req, 'auth_redeem_locked', {});
-    return json(RATE_LIMITED, 429, { 'Retry-After': String(retryAfter) });
+    return json(RATE_LIMITED, 429, {
+      'Retry-After': String(Math.max(1, reservation.retryAfter || 1)),
+    });
   }
 
+  let settled = false;
+  const cancelReservation = async () => {
+    if (settled) return;
+    settled = true;
+    try { await storeReleaseRedeem(env, ipHash, 'cancel', now); } catch (_) { /* non-fatal */ }
+  };
+  const completeReservation = async () => {
+    if (settled) return;
+    settled = true;
+    try { await storeReleaseRedeem(env, ipHash, 'success', now); } catch (_) { /* non-fatal */ }
+  };
   const fail = async (reason) => {
-    await bumpCounter(kv, ipKey, now, limits.ipWindow);
-    await bumpCounter(kv, 'rl:global', now, limits.globalWindow);
+    // Keep the reservation counted as a failure.
+    settled = true;
     await auditRequest(env, req, 'auth_redeem_fail', { reason });
     // Uniform failure: never distinguishes nonexistent / expired / malformed code.
     return json(GENERIC_FAIL, 401);
@@ -231,7 +185,10 @@ export async function handleRedeem(req, env, state) {
 
   const parsed = await readJsonBody(req, FIXED.MAX_AUTH_BODY_BYTES);
   if (!parsed.ok) {
-    if (parsed.status === 413) return json({ ok: false, error: 'payload_too_large' }, 413);
+    if (parsed.status === 413) {
+      await cancelReservation();
+      return json({ ok: false, error: 'payload_too_large' }, 413);
+    }
     return fail('invalid_body');
   }
   const body = parsed.value;
@@ -243,12 +200,11 @@ export async function handleRedeem(req, env, state) {
   let consumed = false;
   if (code) {
     const codeHash = await sha256Hex(code);
-    consumed = await consumeOtp(env, codeHash, now);
+    consumed = await storeConsumeOtp(env, codeHash, now);
   }
   if (!consumed) return fail(code ? 'bad_code' : 'bad_format');
 
-  // Success: clear this IP's failure counter, mint a 32-byte session token, store ONLY its hash.
-  try { await kv.delete(ipKey); } catch (_) { /* non-fatal */ }
+  // Success: mint a 32-byte session token and store ONLY its hash in KV (7200s fixed TTL).
   const token = generateSessionToken();
   const tokenHash = await sha256Hex(token);
   const exp = now + FIXED.SESSION_TTL_SECONDS * 1000;
@@ -257,6 +213,7 @@ export async function handleRedeem(req, env, state) {
     JSON.stringify({ iat: now, exp }),
     { expirationTtl: FIXED.SESSION_TTL_SECONDS },
   );
+  await completeReservation();
   await auditRequest(env, req, 'auth_redeem_ok', {});
   return json({
     ok: true,
@@ -321,9 +278,12 @@ export async function handleLogout(req, env, state) {
     await auditRequest(env, req, 'logout_denied', { reason: 'content_type' });
     return json(UNSUPPORTED, 415);
   }
-  // Drain (and cap) the body.
-  const raw = await req.text().catch(() => '');
-  if (raw.length > FIXED.MAX_AUTH_BODY_BYTES) return json({ ok: false, error: 'payload_too_large' }, 413);
+  // Drain (and cap) the body without buffering an unbounded stream.
+  const raw = await readRawCapped(req, FIXED.MAX_AUTH_BODY_BYTES);
+  if (!raw.ok) {
+    if (raw.status === 413) return json({ ok: false, error: 'payload_too_large' }, 413);
+    return json({ ok: false, error: 'invalid_body' }, 400);
+  }
 
   const token = parseCookie(req.headers.get('Cookie'), FIXED.COOKIE_NAME);
   if (token && isValidSessionTokenFormat(token)) {

@@ -28,19 +28,32 @@ test('wrangler.toml: essential configuration present (worker name, main, KV bind
   assert.match(toml, /^compatibility_date\s*=\s*"2026-\d{2}-\d{2}"/m);
   assert.match(toml, /^binding\s*=\s*"AUTH_KV"/m);
   assert.match(toml, /^id\s*=\s*"<.*>"|^id\s*=\s*"[A-Za-z0-9_-]{16,}"/m);
-  // No token/secret fields in [vars]
+  // No token/secret fields in [vars] — including IP_HASH_SALT (required secret, never in toml)
   const nonComment = toml.split('\n').filter((l) => !l.trim().startsWith('#'));
   const joined = nonComment.join('\n');
   assert.ok(!/GITHUB_TOKEN\s*=/.test(joined));
   assert.ok(!/ADMIN_SECRET\s*=/.test(joined));
+  assert.ok(!/IP_HASH_SALT\s*=/.test(joined), 'IP_HASH_SALT is a Secret, not a plain var');
+  // Durable Object (free-tier SQLite backend) binding + migration for AuthCoordinator
+  assert.match(toml, /\[\[durable_objects\.bindings\]\]/);
+  assert.match(toml, /^name\s*=\s*"AUTH_COORDINATOR"$/m);
+  assert.match(toml, /^class_name\s*=\s*"AuthCoordinator"$/m);
+  assert.match(toml, /^new_sqlite_classes\s*=\s*\["AuthCoordinator"\]$/m);
+  assert.match(toml, /^REQUIRE_COORDINATOR\s*=\s*"1"$/m);
+  // Deployment comments list all three required secrets.
+  for (const secret of ['wrangler secret put GITHUB_TOKEN', 'wrangler secret put ADMIN_SECRET', 'wrangler secret put IP_HASH_SALT']) {
+    assert.ok(toml.includes(secret), `wrangler.toml missing secret instruction: ${secret}`);
+  }
 });
 
-test('.dev.vars.example includes placeholders for GITHUB_TOKEN / ADMIN_SECRET / ALLOWED_ORIGINS', () => {
+test('.dev.vars.example includes placeholders for GITHUB_TOKEN / ADMIN_SECRET / IP_HASH_SALT / ALLOWED_ORIGINS', () => {
   const ex = read('.dev.vars.example');
   assert.match(ex, /GITHUB_TOKEN=/);
   assert.match(ex, /ADMIN_SECRET=/);
+  assert.match(ex, /^IP_HASH_SALT=/m, 'IP_HASH_SALT must be an active required variable');
   assert.match(ex, /ALLOWED_ORIGINS=/);
   assert.ok(/REPLACE|CHANGE_ME|placeholder/i.test(ex));
+  assert.ok(!/defaults to a fixed/i.test(ex), 'no fixed default salt documented');
 });
 
 test('README covers architecture, all endpoints, security requirements, and deployment checklist', () => {
@@ -55,10 +68,14 @@ test('README covers architecture, all endpoints, security requirements, and depl
     '300', '7200', 'HttpOnly', 'SameSite=Strict', '__Host-pickle_session',
     'no-store', 'CSP', 'Origin', 'Referer', 'SHA-256',
     'npm test',
+    'IP_HASH_SALT', 'wrangler secret put IP_HASH_SALT',
+    'Durable Object', 'AuthCoordinator', 'new_sqlite_classes',
+    'AUTH_COORDINATOR', 'REQUIRE_COORDINATOR', 'service_unavailable',
   ]) {
     assert.ok(readme.includes(needle), `README missing: ${needle}`);
   }
   assert.match(readme, /승인|배포 전|실배포/);
+  assert.ok(!readme.includes('server_misconfigured'), 'README must document the generalized 503');
 });
 
 test('README: security requirements 1-5 are explicitly mapped', () => {
@@ -99,6 +116,24 @@ test('router exposes only fixed paths (no dynamic route params or generic proxy)
   }
   assert.ok(!/path\.startsWith\s*\(\s*'\/api\/'/.test(indexSrc), 'no wildcard /api/ passthrough');
   assert.ok(!/url\.searchParams/.test(indexSrc), 'router does not read query params');
+});
+
+test('single source of truth for OTP_LENGTH (no duplicate definition) and no fixed fallback salt', () => {
+  const config = read('src/config.js');
+  const crypto = read('src/crypto.js');
+  const http = read('src/http.js');
+  // OTP_LENGTH is defined once (config.js FIXED.OTP_LENGTH); crypto.js reads it instead of
+  // redeclaring its own constant.
+  assert.match(config, /OTP_LENGTH:\s*8/);
+  assert.ok(!/export\s+const\s+OTP_LENGTH\s*=/.test(crypto), 'crypto.js must not redeclare OTP_LENGTH');
+  assert.ok(!/OTP_LENGTH\s*=\s*8/.test(crypto));
+  assert.match(crypto, /FIXED\.OTP_LENGTH/);
+  // No hardcoded fallback IP hash salt anywhere in src/.
+  for (const rel of listFiles(path.join(ROOT, 'src'))) {
+    const s = read(path.join('src', rel));
+    assert.ok(!s.includes('pickle-room-auth-worker-v1'), `src/${rel} still contains the old fixed salt`);
+  }
+  assert.ok(http.includes('IP_HASH_SALT'), 'http.js reads IP_HASH_SALT');
 });
 
 test('package.json: ESM module, node test script, no runtime dependencies', () => {

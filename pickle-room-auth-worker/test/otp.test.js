@@ -9,9 +9,11 @@ import {
   normalizeOtp,
   sha256Hex,
 } from '../src/crypto.js';
+import { readRawCapped } from '../src/http.js';
 import {
   ADMIN_SECRET,
   GITHUB_TOKEN,
+  IP_HASH_SALT,
   ORIGIN,
   assertSecurityHeaders,
   callWorker,
@@ -167,13 +169,104 @@ test('POST /auth/issue: non-JSON Content-Type -> 415', async () => {
   assert.equal(r.res.status, 415);
 });
 
-test('POST /auth/issue: missing or short ADMIN_SECRET -> 503 server_misconfigured', async () => {
+test('POST /auth/issue: missing or short ADMIN_SECRET -> generic 503 service_unavailable (no config hint)', async () => {
   for (const value of [undefined, '', 'short']) {
     const { env } = makeEnv({ ADMIN_SECRET: value });
     const { res, data } = await issueCode(env, { secret: 'anything-here' });
     assert.equal(res.status, 503);
-    assert.deepEqual(data, { ok: false, error: 'server_misconfigured' });
+    assert.deepEqual(data, { ok: false, error: 'service_unavailable' });
+    const text = JSON.stringify(data);
+    for (const leak of ['ADMIN_SECRET', 'GITHUB_TOKEN', 'IP_HASH_SALT', 'misconfigured', 'secret']) {
+      assert.ok(!text.includes(leak), `503 response leaked config hint: ${leak}`);
+    }
   }
+});
+
+test('IP_HASH_SALT missing / empty / whitespace / too short -> fail closed 503 on every route', async () => {
+  for (const value of [undefined, '', '        ', 'short']) {
+    const { env } = makeEnv({ IP_HASH_SALT: value });
+    const reqs = [
+      makeRequest('/health'),
+      makeRequest('/auth/session'),
+      makeRequest('/auth/redeem', { method: 'POST', origin: ORIGIN, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code: 'ABCD2345' }) }),
+      makeRequest('/auth/issue', { method: 'POST', headers: { Authorization: `Bearer ${ADMIN_SECRET}`, 'Content-Type': 'application/json' }, body: '{}' }),
+    ];
+    for (const req of reqs) {
+      const res = await callWorker(env, req);
+      assert.equal(res.status, 503, `${req.url} with salt=${JSON.stringify(value)}`);
+      const text = await res.text();
+      assert.deepEqual(JSON.parse(text), { ok: false, error: 'service_unavailable' });
+      assert.ok(!/salt|secret|misconfigured/i.test(text), 'must not reveal which config is missing');
+      assertSecurityHeaders(assert, res, 'salt fail-closed');
+    }
+  }
+});
+
+test('IP_HASH_SALT is actually used for ip_hash (no fixed fallback salt; changing the salt changes the hash)', async () => {
+  const logs = [];
+  const origLog = console.log;
+  console.log = (...args) => logs.push(args.join(' '));
+  try {
+    const { env: envA } = makeEnv({ IP_HASH_SALT: 'salt-aaaaaaaaaaaaaaaaaaaaaaaa' });
+    await callWorker(envA, redeemRequest('ABCD2345', { ip: '203.0.113.5' }));
+    const entryA = JSON.parse(logs[0]);
+    const { env: envB } = makeEnv({ IP_HASH_SALT: 'salt-bbbbbbbbbbbbbbbbbbbbbbbb' });
+    await callWorker(envB, redeemRequest('ABCD2345', { ip: '203.0.113.5' }));
+    const entryB = JSON.parse(logs[1]);
+    assert.equal(entryA.action, 'auth_redeem_fail');
+    assert.equal(entryA.ip_hash, await sha256Hex(`203.0.113.5|salt-aaaaaaaaaaaaaaaaaaaaaaaa`));
+    assert.equal(entryB.ip_hash, await sha256Hex(`203.0.113.5|salt-bbbbbbbbbbbbbbbbbbbbbbbb`));
+    assert.notEqual(entryA.ip_hash, entryB.ip_hash);
+    assert.notEqual(entryA.ip_hash, await sha256Hex('203.0.113.5|pickle-room-auth-worker-v1'));
+    assert.notEqual(entryA.ip_hash, await sha256Hex(`203.0.113.5|${IP_HASH_SALT}`));
+  } finally {
+    console.log = origLog;
+  }
+});
+
+test('oversized auth body without Content-Length is rejected with 413 and does not consume a rate-limit slot', async () => {
+  const { env, kv } = makeEnv();
+  const ip = '203.0.113.160';
+  const hugeBody = JSON.stringify({ code: 'ABCD2345', pad: 'x'.repeat(5000) });
+  const res = await callWorker(env, redeemRequest('', { ip, body: hugeBody }));
+  assert.equal(res.status, 413);
+  assert.deepEqual(await readJson(res), { ok: false, error: 'payload_too_large' });
+  assert.equal(kv.keys().filter((k) => k.startsWith('rl:')).length, 0, 'reserved slot refunded on 413');
+  // The IP is not penalized: 5 wrong attempts are still admitted before locking.
+  for (let i = 0; i < 5; i++) {
+    assert.equal((await callWorker(env, redeemRequest('ABCD2345', { ip }))).status, 401);
+  }
+  assert.equal((await callWorker(env, redeemRequest('ABCD2345', { ip }))).status, 429);
+});
+
+test('readRawCapped streams with a hard cap and cancels the reader once the limit is crossed', async () => {
+  let pulls = 0;
+  const stream = new ReadableStream({
+    pull(controller) {
+      pulls++;
+      if (pulls > 20) { controller.close(); return; }
+      controller.enqueue(new TextEncoder().encode('x'.repeat(1000)));
+    },
+  });
+  const req = new Request('https://auth.bykosh.com/auth/redeem', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: stream,
+    duplex: 'half',
+  });
+  const out = await readRawCapped(req, 2048);
+  assert.equal(out.ok, false);
+  assert.equal(out.status, 413);
+  assert.ok(pulls <= 4, `must stop reading once over the cap (pulls=${pulls})`);
+
+  const small = new Request('https://auth.bykosh.com/x', { method: 'POST', body: '{"a":1}' });
+  const okOut = await readRawCapped(small, 2048);
+  assert.equal(okOut.ok, true);
+  assert.equal(okOut.text, '{"a":1}');
+  const noBody = new Request('https://auth.bykosh.com/x', { method: 'GET' });
+  const emptyOut = await readRawCapped(noBody, 2048);
+  assert.equal(emptyOut.ok, true);
+  assert.equal(emptyOut.text, '');
 });
 
 test('POST /auth/issue: rejects non-empty / non-object bodies', async () => {

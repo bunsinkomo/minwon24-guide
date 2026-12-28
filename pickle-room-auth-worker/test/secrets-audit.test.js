@@ -175,7 +175,10 @@ test('audit(): only allowlisted fields are logged — code/token/body/ip/extra a
 });
 
 test('static source audit: no hardcoded credentials; console.log only in audit.js', () => {
-  const srcFiles = ['index.js', 'auth.js', 'proxy.js', 'http.js', 'crypto.js', 'config.js', 'audit.js', 'client.js'];
+  const srcFiles = [
+    'index.js', 'auth.js', 'proxy.js', 'http.js', 'crypto.js', 'config.js', 'audit.js', 'client.js',
+    'coordinator.js', 'store.js', 'limits.js',
+  ];
   for (const f of srcFiles) {
     const s = readSrc(f);
     assert.ok(!/ghp_[A-Za-z0-9]{10,}/.test(s), `${f} contains PAT-like literal`);
@@ -191,6 +194,24 @@ test('static source audit: no hardcoded credentials; console.log only in audit.j
   assert.ok(!/upstream\s*=\s*new URL\(\s*req\.url/.test(proxySrc), 'upstream URL never derived from request URL');
   assert.equal((proxySrc.match(/\bfetch\(/g) || []).length, 1, 'single upstream fetch call site');
   assert.ok(proxySrc.includes("redirect: 'manual'"));
+});
+
+test('security config source: no fixed IP hash salt, generic 503 wording, IP_HASH_SALT required', async () => {
+  const httpSrc = readSrc('http.js');
+  const authSrc = readSrc('auth.js');
+  assert.ok(!/pickle-room-auth-worker-v1/.test(httpSrc), 'fixed fallback salt must be gone');
+  assert.ok(!/server_misconfigured/.test(authSrc), '503 must use the generic service_unavailable body');
+  const { ipHashSalt, hasIpHashSalt } = await import('../src/http.js');
+  assert.equal(ipHashSalt({}), '');
+  assert.equal(ipHashSalt({ IP_HASH_SALT: '' }), '');
+  assert.equal(ipHashSalt({ IP_HASH_SALT: 'short' }), '');
+  assert.equal(hasIpHashSalt({}), false);
+  assert.equal(ipHashSalt({ IP_HASH_SALT: 'a-valid-salt-123' }), 'a-valid-salt-123');
+  assert.equal(hasIpHashSalt({ IP_HASH_SALT: 'a-valid-salt-123' }), true);
+  // fetch handler must fail closed before routing any request when the salt is absent.
+  const indexSrc = readSrc('index.js');
+  assert.ok(indexSrc.includes('hasIpHashSalt(env)'), 'entrypoint checks the salt');
+  assert.ok(indexSrc.includes('service_unavailable'), 'entrypoint returns generic 503');
 });
 
 test('wrangler.toml / .dev.vars.example contain no real secret values', () => {

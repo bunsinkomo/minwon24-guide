@@ -138,3 +138,73 @@ test('admin issue endpoint: repeated wrong ADMIN_SECRET attempts are rate limite
   const other = await issueCode(env, { ip: '198.51.100.61' });
   assert.equal(other.res.status, 200);
 });
+
+// ---- Concurrency (QA Medium 1): atomic reservation closes the parallel-bypass ---------------
+// Without pre-reservation, 10 parallel wrong answers would all read count 0 and end with
+// count 1 (all 401). With reserve-before-verify, need exactly 5 admitted and 5 rejected.
+
+function wrongCode(i) {
+  const alphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  return 'ABCD234' + alphabet[(i + 10) % alphabet.length];
+}
+
+test('KV fallback concurrency: 10 parallel wrong answers -> exactly 5x401 + 5x429, counter=5', async () => {
+  const { env, kv } = makeEnv({ _kvDelayMs: 1 });
+  const ip = '203.0.113.180';
+  const results = await Promise.all(
+    Array.from({ length: 10 }, (_, i) => callWorker(env, redeemRequest(wrongCode(i), { ip }))),
+  );
+  const statuses = results.map((r) => r.status);
+  assert.equal(statuses.filter((s) => s === 401).length, 5, `statuses=${statuses.join(',')}`);
+  assert.equal(statuses.filter((s) => s === 429).length, 5, `statuses=${statuses.join(',')}`);
+  const dump = kv.dump();
+  assert.equal(JSON.parse(dump['rl:global']).count, 5);
+  // 429 responses carry Retry-After and the limit stays locked afterwards.
+  for (const r of results.filter((x) => x.status === 429)) {
+    assert.deepEqual(await readJson(r), { ok: false, error: 'rate_limited' });
+    assert.ok(Number(r.headers.get('retry-after')) >= 1);
+  }
+  const { data } = await issueCode(env);
+  assert.equal((await callWorker(env, redeemRequest(data.code, { ip }))).status, 429);
+});
+
+test('KV fallback concurrency: global limit admits exactly GLOBAL_MAX_FAILS across IPs', async () => {
+  const { env, kv } = makeEnv({ GLOBAL_MAX_FAILS: '5', _kvDelayMs: 1 });
+  const results = await Promise.all(
+    Array.from({ length: 10 }, (_, i) =>
+      callWorker(env, redeemRequest(wrongCode(i), { ip: `203.0.114.${20 + i}` }))),
+  );
+  const statuses = results.map((r) => r.status);
+  assert.equal(statuses.filter((s) => s === 401).length, 5, `statuses=${statuses.join(',')}`);
+  assert.equal(statuses.filter((s) => s === 429).length, 5, `statuses=${statuses.join(',')}`);
+  assert.equal(JSON.parse(kv.dump()['rl:global']).count, 5);
+  // Fresh IP is now globally locked.
+  const { data } = await issueCode(env);
+  assert.equal((await callWorker(env, redeemRequest(data.code, { ip: '203.0.114.99' }))).status, 429);
+});
+
+test('KV fallback concurrency: 10 parallel wrong ADMIN_SECRET attempts -> exactly 5x401 + 5x429', async () => {
+  const { env, kv } = makeEnv({ ADMIN_MAX_FAILS: '5', _kvDelayMs: 1 });
+  const ip = '198.51.100.70';
+  const results = await Promise.all(
+    Array.from({ length: 10 }, () =>
+      issueCode(env, { secret: 'wrong-secret-0123456789', ip })),
+  );
+  const statuses = results.map((r) => r.res.status);
+  assert.equal(statuses.filter((s) => s === 401).length, 5, `statuses=${statuses.join(',')}`);
+  assert.equal(statuses.filter((s) => s === 429).length, 5, `statuses=${statuses.join(',')}`);
+  const adminKeys = kv.keys().filter((k) => k.startsWith('rl:admin:'));
+  assert.equal(adminKeys.length, 1);
+  assert.equal(JSON.parse(kv.dump()[adminKeys[0]]).count, 5);
+});
+
+test('admin issue: valid secret refunds its reservation (success does not consume ADMIN_MAX_FAILS)', async () => {
+  const { env, kv } = makeEnv({ ADMIN_MAX_FAILS: '3' });
+  const ip = '198.51.100.71';
+  assert.equal((await issueCode(env, { secret: 'wrong-secret-0123456789', ip })).res.status, 401);
+  assert.equal((await issueCode(env, { secret: 'wrong-secret-0123456789', ip })).res.status, 401);
+  assert.equal((await issueCode(env, { ip })).res.status, 200); // refunds its slot -> count stays 2
+  assert.equal((await issueCode(env, { secret: 'wrong-secret-0123456789', ip })).res.status, 401); // count 3
+  assert.equal((await issueCode(env, { secret: 'wrong-secret-0123456789', ip })).res.status, 429);
+  void kv;
+});
