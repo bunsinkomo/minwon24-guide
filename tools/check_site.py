@@ -45,8 +45,8 @@ NOINDEX_PAGES = {
 # 사이트맵에 넣지 않는 파일 (리디렉션·검증 파일)
 SKIP_PAGES = {"404.html", "juhyu/index.html", "study/index.html", "google6abca4ca311725f2.html"}
 # 2026-12-26: 무인민원발급기·민원24 가이드 정리 — 허브(/minwon24/), 시·군 36곳,
-# /guides/minwon24-night-guide.html · 설문 패널 가이드(/survey/)는 경량 리디렉트 스텁
-# (noindex,nofollow → 홈)이 됐다.
+# /guides/minwon24-night-guide.html · 설문 패널 가이드(/survey/).
+# 2026-12-28: 200 + noindex + 0초 meta refresh 소프트 404 스텁을 삭제해 진짜 HTTP 404가 되도록 했다.
 MINWON_CITY_SLUGS = (
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
     "yesan", "gyeryong", "buyeo", "taean", "geumsan", "seocheon", "cheongyang",
@@ -54,16 +54,9 @@ MINWON_CITY_SLUGS = (
     "bucheon", "anyang", "seongnam", "paju", "uijeongbu", "gwangmyeong", "gunpo",
     "uiwang", "hanam", "gwacheon", "guri", "namyangju", "yangju",
 )
-REDIRECT_PAGES = {"minwon24/index.html", "guides/minwon24-night-guide.html", "survey/index.html"} | {
+RETIRED_PAGES = {"minwon24/index.html", "guides/minwon24-night-guide.html", "survey/index.html"} | {
     f"{s}/index.html" for s in MINWON_CITY_SLUGS}
 RETIRED_URLS = ("/minwon24/", "/guides/minwon24-night-guide.html", "/survey/") + tuple(f"/{s}/" for s in MINWON_CITY_SLUGS)
-REDIRECT_MARKERS = (
-    '<meta name="robots" content="noindex, nofollow">',
-    '<meta http-equiv="refresh" content="0; url=https://bykosh.com/">',
-    '<link rel="canonical" href="https://bykosh.com/">',
-    '<script>window.location.replace("https://bykosh.com/");</script>',
-    '<a href="https://bykosh.com/">',
-)
 # GA4를 넣지 않는 예외 (없음 — pickle-room은 NOINDEX_DIRS에서 이미 빠짐)
 GA_EXEMPT = set()
 # 판매자 목록(Product·Offer) 마크업을 둘 수 있는 페이지 — 자체 결제가 되는 제품 페이지만.
@@ -167,10 +160,6 @@ def check_head(locs):
         else:
             page_url = f"{SITE}/{r}"
         in_sitemap = page_url in sitemap_set
-
-        if r in REDIRECT_PAGES:
-            # 경량 리디렉트 스텁 — GA·title 대신 check_redirects()에서 표식을 검증한다.
-            continue
 
         if r.startswith(NOINDEX_DIRS) and not is_noindex:
             problems["noindex"].append(f"{r}: demo/pickle-room은 noindex여야 함")
@@ -289,18 +278,12 @@ def check_jsonld():
                 )
 
 
-def check_redirects():
-    """정리된 39개 경로가 경량 리디렉트 스텁(홈으로 이동)인지 확인한다."""
+def check_retired_absent():
+    """정리된 39개 경로의 스텁 파일이 저장소에 남아 200으로 서빙되지 않는지 확인한다(진짜 404)."""
     bad = []
-    for p in sorted(REDIRECT_PAGES):
-        path = os.path.join(ROOT, p)
-        if not os.path.exists(path):
-            bad.append(f"{p}: 리디렉트 스텁 없음")
-            continue
-        html = open(path, encoding="utf-8").read()
-        for marker in REDIRECT_MARKERS:
-            if marker not in html:
-                bad.append(f"{p}: 리디렉트 스텁 표식 누락 {marker[:48]}")
+    for p in sorted(RETIRED_PAGES):
+        if os.path.exists(os.path.join(ROOT, p)):
+            bad.append(f"{p}: 정리된 페이지 파일이 남아 있음(진짜 404여야 함)")
     return bad
 
 
@@ -311,8 +294,6 @@ def check_retired_links():
                      % "|".join(re.escape(u) for u in RETIRED_URLS))
     for path in walk_html():
         r = rel(path)
-        if r in REDIRECT_PAGES:
-            continue
         body = re.sub(r"<!--.*?-->", "", open(path, encoding="utf-8").read(), flags=re.S)
         m = pat.search(body)
         if m:
@@ -510,7 +491,7 @@ def main():
     check_head(locs)
     check_jsonld()
     check_deals_editorial()
-    problems["redirect"].extend(check_redirects())
+    problems["redirect"].extend(check_retired_absent())
     problems["redirect"].extend(check_retired_links())
     print(f"사이트맵 {len(locs)} URL · HTML {sum(1 for _ in walk_html())}개 검사")
 

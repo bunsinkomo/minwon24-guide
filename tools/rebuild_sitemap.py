@@ -8,8 +8,8 @@ priority 0.9 를 받고 사이트맵 앞쪽에 몰려 있던 구성을, 생활 �
 2026-12-21 클린 모드(P0): 미출시 앱(Notevy 3쪽)·법적 고지(/senior-care-privacy/),
 제휴 링크가 몰린 /deals/(대안 B)도 `noindex, follow`로 돌리고 사이트맵에서 뺀다.
 2026-12-26: 무인민원발급기·민원24 가이드 정리 — /minwon24/ 허브, 시·군 36곳,
-/guides/minwon24-night-guide.html, 설문 패널 가이드(/survey/)는 리디렉트 스텁이 돼
-사이트맵에서 뺀다(42 URL).
+/guides/minwon24-night-guide.html, 설문 패널 가이드(/survey/)는 사이트맵에서 뺀다(42 URL).
+2026-12-28: 위 39개 경로의 소프트 404 스텁 파일을 삭제해 진짜 HTTP 404가 된다(사이트맵 변동 없음).
 
     python3 tools/rebuild_sitemap.py           # 다시 쓰기
     python3 tools/rebuild_sitemap.py --check   # 규칙과 다르면 종료 코드 1
@@ -212,6 +212,15 @@ for _p in ("/guides/night-strategy.html", "/guides/island-survival-guide.html"):
 
 # 2026-12-28 2시간 자율가동 3라운드 Draft PR: 모바일 ATF 접힘선 개선(hero-note·legend details 접기, stats·chips 1줄 가로 스크롤)
 for _p in ("/health-dependent-calculator/", "/jeonse-wolse-calculator/", "/2027-changes/", "/year-end-tax-calculator/"):
+    LASTMOD_BY_PATH[_p] = "2026-12-28"
+
+# 2026-12-28 애드센스 치명 4건 + 비콘텐츠 정리 Draft PR:
+# 홈 정체성(제목·메타·히어로)·가격표 배너 정리, 계산기 10곳 "준비 중" 자리표시 제거,
+# about Notevy 블록 제거, 주휴수당 결과 스크롤 여백.
+for _p in ("/", "/about/", "/juhyu-calculator/", "/home-loan-calculator/", "/housing-subscription-calculator/",
+           "/income-tax-calculator/", "/inheritance-tax-calculator/", "/nz-wh-calculator/",
+           "/parental-leave-calculator/", "/pension-isa-calculator/", "/property-tax-calculator/",
+           "/welfare-basic-calculator/", "/year-end-tax-calculator/"):
     LASTMOD_BY_PATH[_p] = "2026-12-28"
 
 CITIES = [
