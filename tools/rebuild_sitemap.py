@@ -199,6 +199,12 @@ for _p in ("/acquisition-tax-calculator/", "/car-tax-calculator/", "/health-insu
 for _p in ("/life-roi/",):
     LASTMOD_BY_PATH[_p] = "2026-12-28"
 
+# 2026-12-28 2시간 자율가동 1라운드: JSON-LD dateModified ↔ sitemap lastmod 정합성 보정
+# — night-strategy·island-survival-guide는 12-24 이후 12-26 메뉴 정리(4c1d71c)로 실제 HTML이 바뀌어 lastmod 2026-12-26으로 올림
+#   (juhyu-guide 12-26·en/ja korea-wh 12-27 lastmod는 이미 정합)
+for _p in ("/guides/night-strategy.html", "/guides/island-survival-guide.html"):
+    LASTMOD_BY_PATH[_p] = "2026-12-26"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
