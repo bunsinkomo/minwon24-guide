@@ -112,16 +112,21 @@ html { scroll-padding-top: calc(var(--bk-bar-h) + 6px); }
   outline-offset: 2px;
 }
 
-/* 좁은 화면: 로고는 그대로 두고 메뉴만 한 줄 가로 스크롤 (오른쪽은 흐리게) */
+/* 좁은 화면: 로고·메뉴 4개가 한 줄에 들어가도록 간격을 줄인다.
+   2026-12-28: 375px에서 17px·390px에서 2px 넘쳐 「소개」 오른쪽 끝이 잘리던 문제 수정. */
 @media (max-width: 760px) {
   .bk-bar-in { gap: 6px; padding: 0 12px; }
-  .bk-brand { font-size: 14.5px; }
-  .bk-menu {
-    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), transparent 100%);
-    padding-right: 22px;
-  }
-  .bk-menu a { min-height: 44px; padding: 0 12px; font-size: 12.5px; }
+  .bk-bar:not(.bk-bar--stack):not(.bk-bar--game) .bk-bar-in { gap: 4px; padding: 0 10px; }
+  .bk-brand { font-size: 14px; }
+  .bk-menu { gap: 4px; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
+  .bk-menu a { min-height: 44px; padding: 0 9px; font-size: 12.5px; }
+}
+@media (max-width: 350px) {
+  .bk-brand-tld { display: none; }
+  .bk-brand { font-size: 13.5px; gap: 5px; }
+  .bk-brand-k { width: 24px; height: 24px; }
+  .bk-menu a { padding: 0 8px; font-size: 12px; }
+  .bk-bar--game .bk-menu a { font-size: 11px; }
 }
 
 /* 오른쪽 슬롯(언어 전환 등 페이지 고유 컨트롤) */
@@ -135,9 +140,9 @@ html { scroll-padding-top: calc(var(--bk-bar-h) + 6px); }
     order: 3;
     flex: 1 0 100%;
     margin: 0 -12px;
-    padding: 0 22px 0 12px;
-    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 26px), transparent 100%);
+    padding: 0 12px;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
   .bk-bar--stack .bk-menu a { min-height: 40px; }
   /* 두 줄로 접힌 바(375/320 실측 99px): 해시 앵커(#order·#pick 등)가 헤더에 가리지 않도록

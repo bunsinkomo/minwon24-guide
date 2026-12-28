@@ -17,10 +17,12 @@
 숨기거나 /guides/·/health-insurance-calculator/ 등 정보 페이지로 바꾼다.
 
 2026-12-26: 무인민원발급기·민원24 가이드 정리 — 허브(/minwon24/), 시·군 36곳,
-/guides/minwon24-night-guide.html 을 경량 리디렉트 스텁으로 바꾸고, 공통 네비·연관 카드·
+/guides/minwon24-night-guide.html 을 정리하고, 공통 네비·연관 카드·
 지역 목록·홈 카드에서 민원24 를 뺀다. 정리된 38개 경로는 apply/check 대상에서 빠진다.
 2026-12-26(2차): 설문 패널 가이드(/survey/)도 같은 방식의 경량 리디렉트 스텁으로 바꿔
 RETIRED_PATHS·RETIRED_URLS 에 넣고, apply_docs·CHECK_TARGETS·SITEMAP_DEALS_PAGES 에서 뺀다.
+2026-12-28: 소프트 404 스텁 39개를 git rm 으로 삭제해 진짜 HTTP 404가 되도록 했다.
+check_retired()는 정리한 39개 경로의 파일이 다시 생기지 않는지(저장소 부재) 확인한다.
 원문 앵커는 `<!-- BK-MAIN-DEALS-OFF:<key>:<base64> -->` 마커에 넣어 두었다가 `--paid` 에서
 원래 문구와 자리 그대로 되돌린다. BK-REL 연관 카드의 deals 카드는 클린 모드에서 다른 무료 카드로
 교체하고 `--paid` 에서 deals 카드로 되돌린다.
@@ -171,13 +173,6 @@ MINWON_CITY_SLUGS = [
 ]
 RETIRED_PATHS = ["minwon24/index.html", "guides/minwon24-night-guide.html", "survey/index.html"] + [f"{s}/index.html" for s in MINWON_CITY_SLUGS]
 RETIRED_URLS = ["/minwon24/", "/guides/minwon24-night-guide.html", "/survey/"] + [f"/{s}/" for s in MINWON_CITY_SLUGS]
-REDIRECT_MARKERS = (
-    '<meta name="robots" content="noindex, nofollow">',
-    '<meta http-equiv="refresh" content="0; url=https://bykosh.com/">',
-    '<link rel="canonical" href="https://bykosh.com/">',
-    '<script>window.location.replace("https://bykosh.com/");</script>',
-    '<a href="https://bykosh.com/">',
-)
 
 
 def bar(lang="ko", current=None, game=False, extra="", stack=False):
@@ -1378,9 +1373,9 @@ def check_deals_rel():
 
 
 def check_retired():
-    """2026-12-26: 정리한 39개 경로(무인민원발급기·민원24 가이드·설문 패널 가이드)가
+    """2026-12-28: 정리한 39개 경로(무인민원발급기·민원24 가이드·설문 패널 가이드)가
 
-    ① 경량 리디렉트 스텁(noindex,nofollow + meta refresh + canonical + JS replace + 홈 링크)인지,
+    ① 저장소에서 삭제돼 200 스텁이 아닌 진짜 404가 되는지,
     ② 사이트맵에 남아 있지 않은지, ③ 살아남은 페이지 어디에도 링크가 남지 않았는지 확인한다.
     """
     bad = []
@@ -1390,13 +1385,8 @@ def check_retired():
         url = "/" + (p[:-len("index.html")] if p.endswith("index.html") else p)
         if url in sm:
             bad.append(f"{url}: 사이트맵에 정리된 URL 이 남음")
-        if not os.path.exists(os.path.join(ROOT, p)):
-            bad.append(f"{p}: 리디렉트 스텁 없음")
-            continue
-        html = read(p)
-        for marker in REDIRECT_MARKERS:
-            if marker not in html:
-                bad.append(f"{p}: 리디렉트 스텁 표식 누락 {marker[:48]}")
+        if os.path.exists(os.path.join(ROOT, p)):
+            bad.append(f"{p}: 정리된 페이지 파일이 남아 있음(진짜 404여야 함)")
     link_re = re.compile(r'href=["\'](?:https://bykosh\.com)?(%s)["\']' % "|".join(re.escape(u) for u in RETIRED_URLS))
     for path in site_html_files():
         if path in retired:

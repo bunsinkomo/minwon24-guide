@@ -1,7 +1,11 @@
 User-agent: *
 Allow: /
 
+# 내부 개발·인증 스크립트 (noindex 메타가 없는 비콘텐츠 파일)
 Disallow: /tools/
-Disallow: /deals/
+Disallow: /pickle-room-auth-worker/
+Disallow: /README.md
 
+# /deals/ 는 <meta name="robots" content="noindex, follow">를 크롤러가 읽을 수 있도록
+# Disallow 하지 않는다(사이트맵 미포함으로 색인 제외).
 Sitemap: https://bykosh.com/sitemap.xml
