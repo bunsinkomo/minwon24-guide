@@ -745,7 +745,7 @@ def apply_jeonse_wolse_calculator():
     path = "jeonse-wolse-calculator/index.html"
     html = ensure_css(read(path), path)
     html = apply_bar(html, r'<header class="bk-bar">.*?</header>', bar("ko", "생활도구"))
-    html = place_rel(html, rel(["housing", "propertytax", "acqtax", "homeloan", "yeartax", "health", "netpay", "vat", "welfarecalc"], medium="jeonse_calc"))
+    html = place_rel(html, rel(["housing", "propertytax", "acqtax", "homeloan", "yeartax", "health", "healthdep", "changes2027", "netpay", "vat", "welfarecalc"], medium="jeonse_calc"))
     commit(path, html)
 
 
