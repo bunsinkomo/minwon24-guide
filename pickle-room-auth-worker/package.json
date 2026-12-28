@@ -1,0 +1,11 @@
+{
+  "name": "pickle-room-auth-worker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One-time code (OTP) auth proxy for pickle-room — Cloudflare Worker + KV. GitHub PAT never reaches the browser.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check src/index.js"
+  }
+}

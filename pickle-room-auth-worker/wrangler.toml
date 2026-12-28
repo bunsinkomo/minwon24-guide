@@ -1,0 +1,62 @@
+# pickle-room-auth-worker — Cloudflare Worker + KV + Durable Object (free-tier compatible)
+#
+# Secrets are NEVER stored in this file. Required Worker secrets (set with `wrangler secret put`):
+#   GITHUB_TOKEN  — Fine-grained PAT (bunsinkomo/pickle-chat: Issues Read and write, Contents Read)
+#   ADMIN_SECRET  — 32+ byte random secret for POST /auth/issue
+#   IP_HASH_SALT  — REQUIRED random salt for audit-log IP hashing.
+#                   There is NO built-in fallback salt: unset/blank/short -> fail closed (503).
+#
+# Before first deploy:
+#   1) npx wrangler kv namespace create AUTH_KV   (replace the id / preview_id placeholders below)
+#   2) npx wrangler secret put GITHUB_TOKEN
+#      npx wrangler secret put ADMIN_SECRET
+#      npx wrangler secret put IP_HASH_SALT
+#   3) The AuthCoordinator Durable Object needs no manual creation — the migration below
+#      creates it on first deploy (SQLite storage backend = included in the Workers FREE plan).
+#   4) set ALLOWED_ORIGINS if the site origin changes
+
+name = "pickle-room-auth-worker"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "AUTH_KV"
+id = "<REPLACE_WITH_AUTH_KV_NAMESPACE_ID>"
+preview_id = "<REPLACE_WITH_AUTH_KV_PREVIEW_ID>"
+
+# ---- Durable Object: single-writer OTP + rate-limit coordinator ------------------------------
+# One AuthCoordinator instance serializes OTP issue/consume and rate-limit reservations across
+# all isolates and colos (fixes KV eventual-consistency double-consume / RMW races).
+# `new_sqlite_classes` uses the SQLite-backed Durable Object storage (free plan eligible).
+[[durable_objects.bindings]]
+name = "AUTH_COORDINATOR"
+class_name = "AuthCoordinator"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AuthCoordinator"]
+
+[vars]
+# Comma-separated browser origins allowed to call this Worker with credentials.
+# The Worker's own origin (its built-in gateway page) is always allowed implicitly.
+ALLOWED_ORIGINS = "https://bykosh.com,https://www.bykosh.com"
+
+# Refuse to run (503 service_unavailable) if the AUTH_COORDINATOR binding is ever missing —
+# prevents a silent downgrade to the weaker KV-only fallback.
+REQUIRE_COORDINATOR = "1"
+
+# Optional rate-limit tuning (defaults are defined in src/config.js):
+# IP_MAX_FAILS = "5"
+# IP_WINDOW_SECONDS = "600"
+# GLOBAL_MAX_FAILS = "50"
+# GLOBAL_WINDOW_SECONDS = "600"
+# ADMIN_MAX_FAILS = "20"
+
+# IP_HASH_SALT is a SECRET (never put it here) -> npx wrangler secret put IP_HASH_SALT
+
+# Recommended custom domain (same-site with https://bykosh.com so the
+# SameSite=Strict __Host- session cookie is sent on credentialed fetches):
+# routes = [
+#   { pattern = "auth.bykosh.com", custom_domain = true }
+# ]
