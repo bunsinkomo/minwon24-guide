@@ -58,9 +58,14 @@ body{
 .hero h1{margin:0 0 12px;font-size:clamp(25px,7.4vw,32px);line-height:1.3;letter-spacing:-.045em;font-weight:800}
 .hero p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.68}
 .hero p b{color:var(--ink);font-weight:800}
-.hero .hero-note{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--amber-soft);
-  font-size:12.4px;line-height:1.6;color:#6B3F06;letter-spacing:-.01em}
-.hero .hero-note b{color:#5A3304}
+.hero .hero-note{margin:10px 0 0;border-radius:12px;background:var(--amber-soft);font-size:12.4px;line-height:1.6;color:#6B3F06;letter-spacing:-.01em}
+.hero details.hero-note{overflow:hidden}
+.hero details.hero-note>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;cursor:pointer;font-weight:700;color:#6B3F06;list-style:none}
+.hero details.hero-note>summary::-webkit-details-marker{display:none}
+.hero details.hero-note>summary::after{content:"펼치기 ▾";flex:none;font-size:11px;font-weight:800;color:#8A5508;letter-spacing:0}
+.hero details.hero-note[open]>summary::after{content:"접기 ▴"}
+.hero details.hero-note>.hero-note-b{padding:0 12px 10px}
+.hero details.hero-note b{color:#5A3304}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .chips span{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border-radius:999px;padding:7px 11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 
@@ -317,9 +322,12 @@ footer a{color:var(--brand-d)}
 
   <section class="hero">
     <p class="eyebrow">2026년 4대보험 요율 · 3.3% 프리랜서 원천징수 · 2027년 기준표 포함</p>
-    <h1>같은 월급 250만 원,<br>4대보험과 3.3% 실수령은 얼마나 다를까</h1>
+    <h1>같은 월급 250만 원,<br> 4대보험과 3.3% 실수령은 얼마나 다를까</h1>
     <p>알바·단기 계약을 시작할 때 가장 많이 갈리는 선택이 <b>4대보험 가입(근로자)</b>과 <b>3.3% 원천징수(프리랜서)</b>입니다. 월 세전 급여 또는 시급×주당 근무시간을 넣으면 두 경우의 실수령액과 한 달 차이, 4대보험이 유리한 조건을 함께 보여 드립니다.</p>
-    <p class="hero-note"><b>요율 안내.</b> 2026년 기준 고시 요율(국민연금 4.75% · 건강보험 3.595% · 장기요양 건강보험료의 13.14% · 고용보험 0.9% = 근로자 부담 9.7174%)로 계산합니다. 실제 공제액은 식대 등 <b>비과세 여부</b>, 부양가족 수, 회사 정산 시점에 따라 달라질 수 있습니다. 국민연금은 기준소득월액 상·하한(2026.7~2027.6: 41만~659만 원)을 실제 계산에 적용하고, 근로소득세는 2026년 간이세액표(본인 1인·100%)로 추정합니다.</p>
+    <details class="hero-note">
+      <summary><b>요율 안내.</b> 2026년 4대보험 근로자 9.7174% · 근로소득세 간이세액표 기준</summary>
+      <div class="hero-note-b"><b>요율 안내.</b> 2026년 기준 고시 요율(국민연금 4.75% · 건강보험 3.595% · 장기요양 건강보험료의 13.14% · 고용보험 0.9% = 근로자 부담 9.7174%)로 계산합니다. 실제 공제액은 식대 등 <b>비과세 여부</b>, 부양가족 수, 회사 정산 시점에 따라 달라질 수 있습니다. 국민연금은 기준소득월액 상·하한(2026.7~2027.6: 41만~659만 원)을 실제 계산에 적용하고, 근로소득세는 2026년 간이세액표(본인 1인·100%)로 추정합니다.</div>
+    </details>
     <div class="chips">
       <span>4대보험 근로자 9.7174%</span>
       <span>3.3% = 소득세 3% + 지방세 0.3%</span>
@@ -773,7 +781,8 @@ footer a{color:var(--brand-d)}
         "근로소득세·지방소득세 간이 추정",
         "3.3% 원천징수 실수령액과 월·연간 차이 비교",
         "월 60시간 미만 초단시간 4대보험 예외 안내"
-      ]
+      ],
+      "dateModified": "2026-12-28"
     },
     {
       "@type": "BreadcrumbList",

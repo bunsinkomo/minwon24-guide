@@ -58,9 +58,14 @@ body{
 .hero h1{margin:0 0 12px;font-size:clamp(25px,7.4vw,32px);line-height:1.3;letter-spacing:-.045em;font-weight:800}
 .hero p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.68}
 .hero p b{color:var(--ink);font-weight:800}
-.hero .hero-note{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--amber-soft);
-  font-size:12.4px;line-height:1.6;color:#6B3F06;letter-spacing:-.01em}
-.hero .hero-note b{color:#5A3304}
+.hero .hero-note{margin:10px 0 0;border-radius:12px;background:var(--amber-soft);font-size:12.4px;line-height:1.6;color:#6B3F06;letter-spacing:-.01em}
+.hero details.hero-note{overflow:hidden}
+.hero details.hero-note>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;cursor:pointer;font-weight:700;color:#6B3F06;list-style:none}
+.hero details.hero-note>summary::-webkit-details-marker{display:none}
+.hero details.hero-note>summary::after{content:"펼치기 ▾";flex:none;font-size:11px;font-weight:800;color:#8A5508;letter-spacing:0}
+.hero details.hero-note[open]>summary::after{content:"접기 ▴"}
+.hero details.hero-note>.hero-note-b{padding:0 12px 10px}
+.hero details.hero-note b{color:#5A3304}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 .chips span{font-size:12px;font-weight:700;color:var(--ink2);background:#fff;border-radius:999px;padding:7px 11px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 
@@ -312,9 +317,12 @@ footer a{color:var(--brand-d)}
 
   <section class="hero">
     <p class="eyebrow">2026~2027년 이직 기준 · 구직급여 상한·하한 · 소정급여일수</p>
-    <h1>실업급여,<br>퇴사 전 3개월 급여로 얼마 받을까</h1>
+    <h1>실업급여,<br> 퇴사 전 3개월 급여로 얼마 받을까</h1>
     <p>이직일·생년월일·고용보험 가입기간과 <b>최근 3개월 세전 급여</b>만 넣으면 <b>1일 구직급여</b>(상한·하한 적용), <b>소정급여일수</b>(120~270일), <b>총 예상 수급액</b>을 바로 계산합니다. 이직일 이전 18개월 <b>피보험단위기간 180일 이상</b>과 비자발적 이직·정당한 이직사유 여부도 함께 점검합니다.</p>
-    <p class="hero-note"><b>기준 안내.</b> 금액은 신청일이 아니라 <b>이직일(마지막 근무일)</b> 기준입니다. 2026년 이직자는 1일 상한 68,100원·하한 66,048원(8시간), 2027년 이직자는 최저임금 10,700원으로 하한 68,480원이 확정됐고 상한은 시행령 개정안(2026-09-22 입법예고, 공고 제2026-446호)이 공포되면 약 70,568원으로 오릅니다 — <b><span class="asof-date">2026-12-21</span> 기준 공포 전</b>이라 현행 시행령 68,100원으로 계산하며, 개정안 가정도 화면에서 전환할 수 있습니다.</p>
+    <details class="hero-note">
+      <summary><b>기준 안내.</b> 이직일 기준 · 2026 상한 68,100원 · 2027 하한 68,480원(상한 공포 전)</summary>
+      <div class="hero-note-b"><b>기준 안내.</b> 금액은 신청일이 아니라 <b>이직일(마지막 근무일)</b> 기준입니다. 2026년 이직자는 1일 상한 68,100원·하한 66,048원(8시간), 2027년 이직자는 최저임금 10,700원으로 하한 68,480원이 확정됐고 상한은 시행령 개정안(2026-09-22 입법예고, 공고 제2026-446호)이 공포되면 약 70,568원으로 오릅니다 — <b><span class="asof-date">2026-12-21</span> 기준 공포 전</b>이라 현행 시행령 68,100원으로 계산하며, 개정안 가정도 화면에서 전환할 수 있습니다.</div>
+    </details>
     <div class="chips">
       <span>1일 구직급여 = 기초일액 × 60%</span>
       <span>2026 상한 68,100원 · 하한 66,048원</span>
@@ -790,7 +798,7 @@ footer a{color:var(--brand-d)}
       <a href="/contact/">문의</a>
       <a href="/privacy.html">개인정보처리방침</a>
     </div>
-    <p>실업급여(구직급여) 계산기 · 2026~2027년 이직 기준 · 최종 업데이트 2026-12-27</p>
+    <p>실업급여(구직급여) 계산기 · 2026~2027년 이직 기준 · 최종 업데이트 2026-12-28</p>
     <p>이 페이지에는 Google AdSense 등 맞춤형 광고가 게재될 수 있으며, 광고 쿠키와 맞춤 광고 설정은 <a href="/privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
     <p>계산 결과는 참고용 추정치입니다. 실제 수급자격·지급액은 고용센터 심사와 이직확인서 내용에 따릅니다.</p>
   </footer>
@@ -816,7 +824,8 @@ footer a{color:var(--brand-d)}
         "2027년 하한 68,480원과 상한 시행령 개정안(입법예고, 약 70,568원) 병기",
         "소정급여일수 — 만 50세 미만/이상·장애인 × 가입기간 1·3·5·10년 구간별 120~270일",
         "이직일 이전 18개월 피보험단위기간 180일 이상과 비자발적 이직 자격 체크"
-      ]
+      ],
+      "dateModified": "2026-12-28"
     },
     {
       "@type": "FAQPage",
