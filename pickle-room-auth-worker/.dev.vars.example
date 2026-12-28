@@ -1,0 +1,7 @@
+# Local development only. Copy to .dev.vars (git-ignored) and replace placeholders.
+# NEVER commit .dev.vars or any real secret.
+GITHUB_TOKEN=REPLACE_WITH_FINE_GRAINED_PAT_ISSUES_READ_WRITE
+ADMIN_SECRET=REPLACE_WITH_LONG_RANDOM_SECRET_32_PLUS_BYTES
+ALLOWED_ORIGINS=https://bykosh.com,https://www.bykosh.com
+# Optional: salt for audit-log IP hashing (defaults to a fixed built-in salt)
+# IP_HASH_SALT=REPLACE_WITH_RANDOM_SALT
