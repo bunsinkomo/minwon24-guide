@@ -205,6 +205,10 @@ for _p in ("/life-roi/",):
 for _p in ("/guides/night-strategy.html", "/guides/island-survival-guide.html"):
     LASTMOD_BY_PATH[_p] = "2026-12-26"
 
+# 2026-12-28 2시간 자율가동 3라운드 Draft PR: 모바일 ATF 접힘선 개선(hero-note·legend details 접기, stats·chips 1줄 가로 스크롤)
+for _p in ("/health-dependent-calculator/", "/jeonse-wolse-calculator/", "/2027-changes/", "/year-end-tax-calculator/"):
+    LASTMOD_BY_PATH[_p] = "2026-12-28"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
