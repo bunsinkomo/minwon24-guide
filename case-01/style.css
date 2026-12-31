@@ -477,3 +477,6 @@ main {
   .panel { animation: none; }
   #toast { transition: none; }
 }
+
+a.skip{position:absolute;left:-9999px;top:0;background:#efe6d2;color:#1b1915;padding:10px 14px;border-radius:0 0 12px 0;z-index:60;font-weight:700}
+a.skip:focus{left:0}
