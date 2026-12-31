@@ -223,6 +223,19 @@ for _p in ("/", "/about/", "/juhyu-calculator/", "/home-loan-calculator/", "/hou
            "/welfare-basic-calculator/", "/year-end-tax-calculator/"):
     LASTMOD_BY_PATH[_p] = "2026-12-28"
 
+# 2026-12-31 Round 1 SEO·콘텐츠 보강 Draft PR:
+# 메타 설명 160자 이내 정리(12쪽)·짧은 title 보강(about·contact·privacy)·계산기 연도 title 2026·2027(3쪽)·
+# skip link 5쪽·계산기 WebApplication dateModified 보강(17쪽)·최종 업데이트 날짜 갱신.
+for _p in ("/juhyu-calculator/", "/life-roi/", "/refund-calculator/", "/welfare-calculator/",
+           "/health-insurance-calculator/", "/vat-calculator/", "/parental-leave-calculator/",
+           "/income-tax-calculator/", "/home-loan-calculator/", "/property-tax-calculator/",
+           "/housing-subscription-calculator/", "/inheritance-tax-calculator/",
+           "/welfare-basic-calculator/", "/pension-isa-calculator/", "/nz-wh-calculator/",
+           "/2027-changes/", "/youth-benefit-calculator/", "/savings-interest-calculator/",
+           "/net-pay-calculator/", "/severance-calculator/", "/about/", "/contact/",
+           "/privacy.html", "/welfare/", "/en/korea-wh/pay/", "/ja/korea-wh/pay/", "/case-01/"):
+    LASTMOD_BY_PATH[_p] = "2026-12-31"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
