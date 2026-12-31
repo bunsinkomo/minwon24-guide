@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>2027 Korea Part-Time Pay Calculator — Holiday Pay &amp; Take-Home</title>
-<meta name="description" content="2027 Korea part-time pay calculator: hourly wage and weekly hours give weekly holiday pay, gross pay and take-home pay — 3.3%, four insurances or H-1 rules, on the 25-hour H-1 cap.">
+<title>2027 Korea Part-Time Pay Calculator — Holiday Pay, Take-Home</title>
+<meta name="description" content="2027 Korea part-time pay calculator: hourly wage and weekly hours give holiday pay, gross pay and take-home — 3.3%, four insurances or H-1 rules, 25h cap.">
 <meta name="keywords" content="Korea part time pay calculator 2027, weekly holiday pay Korea, juhyu sudang calculator, Korea minimum wage 2027, H-1 working holiday pay, H-1 25 hours, Korea take home pay calculator, 3.3% withholding Korea">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="bykosh">
@@ -40,7 +40,8 @@
       "operatingSystem": "Any",
       "inLanguage": "en",
       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
-      "description": "Calculates weekly holiday pay, gross pay and take-home pay for part-time work in Korea on 2027 rates."
+      "description": "Calculates weekly holiday pay, gross pay and take-home pay for part-time work in Korea on 2027 rates.",
+      "dateModified": "2026-12-31"
     },
     {
       "@type": "BreadcrumbList",
@@ -340,7 +341,7 @@
       <details open>
         <summary>3.3% withholding vs four insurances</summary>
         <p><b>3.3%</b> is income tax (3%) plus local income tax (0.3%), withheld from freelance, contract and daily-rate work. Nothing is paid into a pension or insurance fund.</p>
-        <p>As a <b>regular employee</b>, 2027 deductions are: national pension 5.0%, health insurance 3.595%, long-term care 13.9% of the health premium (about 0.5% of pay), and employment insurance 0.9% — roughly <b>10% of gross</b>. Workplace insurance only starts at <b>60 hours a month</b>; below that you are treated as a short-hours worker and nothing is deducted.</p>
+        <p>As a <b>regular employee</b>, 2027 deductions are: national pension 5.0%, health insurance 3.595%, long-term care 13.9% of the health premium (about 0.5% of pay), and employment insurance 1.0% — roughly <b>10.09% of gross</b>. Workplace insurance only starts at <b>60 hours a month</b>; below that you are treated as a short-hours worker and nothing is deducted.</p>
       </details>
       <details open>
         <summary>H-1 working holiday: which deductions apply</summary>
@@ -456,15 +457,15 @@
   var INS_MONTH_MIN_HOURS = 60;
   var INS_WEEK_MIN_HOURS = INS_MONTH_MIN_HOURS / WEEKS_PER_MONTH; // 13.81 h
 
-  /* 2027 rates. Employment insurance at the current 0.9%: the 1.0% rise is still
-     a government proposal, so the total below is 9.99%, not 10.09%. */
+  /* 2027 rates. Employment insurance 1.0% — premium raised from 1.8% to 2.0%
+     (Cabinet decision 29 Dec 2026), employee share 1.0%. Total 10.0947%. */
   var RATE_2027 = {
     year: 2027,
     minWage: 10700,
     np: 0.05,        // national pension, employee half of 10%
     hi: 0.03595,     // health insurance, employee half of 7.19%
     ltcRate: 0.1390, // long-term care as a share of the health premium
-    ei: 0.009
+    ei: 0.010
   };
   RATE_2027.ltc = RATE_2027.hi * RATE_2027.ltcRate;
   RATE_2027.insTotal = RATE_2027.np + RATE_2027.hi + RATE_2027.ltc + RATE_2027.ei;
