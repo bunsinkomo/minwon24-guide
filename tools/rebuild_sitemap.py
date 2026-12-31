@@ -236,6 +236,13 @@ for _p in ("/juhyu-calculator/", "/life-roi/", "/refund-calculator/", "/welfare-
            "/privacy.html", "/welfare/", "/en/korea-wh/pay/", "/ja/korea-wh/pay/", "/case-01/"):
     LASTMOD_BY_PATH[_p] = "2026-12-31"
 
+# 2026-12-31 Round 2 SEO·2027 확정 수치 반영 Draft PR:
+# 2027 확정 고시·시행령(대통령령 제37003호·제37052호, 고시 제2026-280호)을 계산기·허브·FAQ·가이드에 반영 + 내부 링크 보강
+for _p in ("/unemployment-calculator/", "/health-dependent-calculator/", "/jeonse-wolse-calculator/",
+           "/en/korea-wh/", "/ja/korea-wh/", "/guides/juhyu-guide.html", "/guides/night-strategy.html",
+           "/guides/island-survival-guide.html"):
+    LASTMOD_BY_PATH[_p] = "2026-12-31"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
