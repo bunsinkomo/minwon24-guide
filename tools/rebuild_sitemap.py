@@ -248,6 +248,11 @@ for _c in CITIES:
 LASTMOD_BY_PATH["/seocheon/"] = "2026-12-25"
 LASTMOD_BY_PATH["/cheonan/"] = "2026-12-25"
 
+# 2027-01-01 홈 낡은 문구 정리 Draft PR: 홈(2027 최저임금 10,700원 재계산·만료 문구·푸터)과
+# 공개 페이지 푸터 © 2026–2027 갱신(about·contact·privacy)만 반영
+for _p in ("/", "/about/", "/contact/", "/privacy.html"):
+    LASTMOD_BY_PATH[_p] = "2027-01-01"
+
 # 2026-12-26: 무인민원발급기·민원24 가이드 정리 — 허브·시군 36곳·야간 가이드는
 # 경량 리디렉트 스텁(noindex,nofollow → 홈)이 돼 사이트맵에서 뺀다.
 RETIRED_PAGES = ("/minwon24/", "/guides/minwon24-night-guide.html", "/survey/") + tuple(f"/{c}/" for c in CITIES)
