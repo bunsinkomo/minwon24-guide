@@ -201,8 +201,8 @@ a.skip:focus{left:0}
 .buyalt{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-top:8px;padding:10px 13px;border:1.5px solid #CDD6E6;border-radius:13px;background:#fff;color:#33415c;font-size:12.8px;font-weight:800;text-decoration:none;line-height:1.35}
 .buyalt .p{flex:none;color:#1d4ed8;white-space:nowrap}
 .altlinks{display:grid;gap:8px;margin-top:10px}
-.altlinks a{display:flex;align-items:center;min-height:44px;padding:10px 13px;background:#F7F8FA;border-radius:12px;color:var(--ink2);font-size:12.8px;font-weight:700;text-decoration:none;line-height:1.45}
-.altlinks a b{color:var(--brand-d);font-weight:800}
+.altlinks a,.altlinks .alt-item{display:flex;align-items:center;min-height:44px;padding:10px 13px;background:#F7F8FA;border-radius:12px;color:var(--ink2);font-size:12.8px;font-weight:700;text-decoration:none;line-height:1.45}
+.altlinks a b,.altlinks .alt-item b{color:var(--brand-d);font-weight:800}
 .altlinks a:hover{background:var(--brand-soft)}
 
 /* rows */
@@ -399,6 +399,12 @@ footer a{color:var(--brand-d)}
   .tbl-cards td + td{padding:5px 0 0}
 }
 .warnbox .wi.fail b,.warnbox .wi b{background:none;color:inherit}
+/* 2027-01-01 2R: #deep-guide·#editorial-standard 를 details 대신 section+h2 로 노출 */
+.sec .acc-open>.acc-sum{display:flex;align-items:center;gap:10px;min-height:52px;padding:15px 18px 4px}
+.sec .acc-open>.acc-sum h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.42}
+.sec .acc-open>.acc-body{padding:8px 18px 18px}
+.sec .acc-open .info{background:transparent;box-shadow:none;padding:0}
+.sec .acc-open .tblwrap{box-shadow:none;border:1px solid var(--line)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
@@ -685,16 +691,16 @@ footer a{color:var(--brand-d)}
     <nav class="bk-next" aria-labelledby="bkNextH-yt">
       <p class="bk-next-h" id="bkNextH-yt">이 결과, 다음에 확인할 것</p>
       <div class="bk-next-grid">
-        <a class="bk-next-item" href="/refund-calculator/">
+        <span class="bk-next-item">
           <span class="bk-next-t">월세 세액공제·3.3% 환급 계산기</span>
           <span class="bk-next-d">연말정산과 별개인 5월 환급·월세 공제 확인</span>
           <span class="bk-next-go">열어보기 →</span>
-        </a>
-        <a class="bk-next-item" href="/card-deduction-calculator/">
+        </span>
+        <span class="bk-next-item">
           <span class="bk-next-t">2027 신용카드 등 소득공제 계산기</span>
           <span class="bk-next-d">대중교통·문화체육 개편 반영한 내 공제액</span>
           <span class="bk-next-go">열어보기 →</span>
-        </a>
+        </span>
         <a class="bk-next-item" href="/net-pay-calculator/">
           <span class="bk-next-t">4대보험 vs 3.3% 실수령액 계산기</span>
           <span class="bk-next-d">월급에서 빠지는 4대보험·3.3% 비교</span>
@@ -829,13 +835,13 @@ footer a{color:var(--brand-d)}
       <p>이 계산기는 브라우저에서 주요 공제를 무료로 먼저 계산합니다. <b>2026년 귀속 연말정산 환급 시뮬레이터 &amp; 공제 한도·맞벌이 최적화 올인원 엑셀 키트(9시트·수식 610개)</b>는 여기에 더해 <b>맞벌이 몰아주기 비교</b>(본인 몰기·배우자 몰기·분산 3개 시나리오), <b>부양가족 8명 자동 판정</b>, 문화체육 카드·주택청약·전세대출·주택담보대출, 출산·입양·혼인 세액공제·중소기업 감면, 대시보드 차트 5종까지 샘플본(.xlsx)·빈양식(.xlsx)·사용가이드(PDF)·README로 제공합니다.</p>
       <div class="altlinks">
         <a href="/net-pay-calculator/"><span><b>4대보험 vs 3.3% 실수령액 계산기</b> — 월 실수령액·간이세액 확인 →</span></a>
-        <a href="/refund-calculator/"><span><b>월세·3.3% 환급 계산기</b> — 월세 세액공제와 5월 종소세 환급 →</span></a>
+        <span class="alt-item"><span><b>월세·3.3% 환급 계산기</b> — 월세 세액공제와 5월 종소세 환급 →</span></span>
         <a href="/jeonse-wolse-calculator/"><span><b>전세 vs 월세 손익 비교 계산기</b> — 전세대출 소득공제·월세 세액공제·청년월세까지 반영한 월 실질비용 →</span></a>
-        <a href="/vat-calculator/"><span><b>부가가치세 계산기</b> — 사업소득이 있다면 2026년 2기 예상 납부세액·간이 vs 일반 유불리 →</span></a>
-        <a href="/income-tax-calculator/"><span><b>종합소득세 계산기</b> — 사업소득이 있다면 2026년 귀속 3방법 비교·프리랜서 3.3%→2.2% 환급 →</span></a>
-        <a href="/parental-leave-calculator/"><span><b>육아휴직·출산휴가·부모급여 계산기</b> — 6+6 부모함께육아휴직제·출산전후휴가 90~120일·부모급여 →</span></a>
+        <span class="alt-item"><span><b>부가가치세 계산기</b> — 사업소득이 있다면 2026년 2기 예상 납부세액·간이 vs 일반 유불리 →</span></span>
+        <span class="alt-item"><span><b>종합소득세 계산기</b> — 사업소득이 있다면 2026년 귀속 3방법 비교·프리랜서 3.3%→2.2% 환급 →</span></span>
+        <span class="alt-item"><span><b>육아휴직·출산휴가·부모급여 계산기</b> — 6+6 부모함께육아휴직제·출산전후휴가 90~120일·부모급여 →</span></span>
         <a href="/severance-calculator/"><span><b>퇴직금·미사용 연차수당 계산기</b> — 이직·퇴사 정산 →</span></a>
-        <a href="/health-insurance-calculator/"><span><b>2027 건강보험료 비교 계산기</b> — 피부양자 탈락·지역가입자 vs 임의계속가입 손익 →</span></a>
+        <span class="alt-item"><span><b>2027 건강보험료 비교 계산기</b> — 피부양자 탈락·지역가입자 vs 임의계속가입 손익 →</span></span>
       </div>
     </div>
   </section>
@@ -995,8 +1001,8 @@ footer a{color:var(--brand-d)}
   <!-- BK-7A:deep-guide:yearend:START -->
   <!-- 심화 해설 (기본 펼침 · AdSense 1단계 수술 · 코랩 7adaacc9) -->
   <section class="sec" id="deep-guide" aria-labelledby="deep-guide-h">
-    <details class="acc" open>
-      <summary><h2 id="deep-guide-h">여기서부터는 실제 숫자로 따져 보는 계산 해설</h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="acc acc-open">
+      <div class="acc-sum"><h2 id="deep-guide-h">여기서부터는 실제 숫자로 따져 보는 계산 해설</h2></div>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">2027-01-01 확인 · 아래 수치는 1차 법령·고시에서 확인한 확정값만 단정했습니다.</p>
         <p>2027년 1~2월에 하는 연말정산은 2026년에 번 소득이 기준입니다. 2027년에 바뀐 요율(국민연금 5.0%, 고용보험 1.0% 등 합계 10.0947%)은 2027년 귀속분에만 쓰이므로, 2026년 귀속 정산에는 지난해 요율 9.7174%가 그대로 들어갑니다. 이 계산기의 기준표도 2026년 귀속(2027년 1~2월 정산)으로 고정돼 있습니다.</p>
@@ -1056,7 +1062,7 @@ footer a{color:var(--brand-d)}
           <li>월세 세액공제 한도 1,400만·청년 17%: 조세특례제한법 개정(법률 제22152호, 2026-12-22 공포) — 1차 조문 재확인 권장</li>
         </ul>
       </div>
-    </details>
+    </div>
   </section>
   <!-- BK-7A:deep-guide:yearend:END -->
 
@@ -1187,8 +1193,8 @@ footer a{color:var(--brand-d)}
   <!-- BK-7A:ed-standard:yearend:START -->
   <!-- bykosh 편집 기준 박스 (기본 펼침 · 계산기 하단 · 코랩 7adaacc9) -->
   <section class="sec" id="editorial-standard" aria-labelledby="editorial-standard-h">
-    <details class="acc" open>
-      <summary><h2 id="editorial-standard-h">bykosh 편집 기준 — 1차 법령·고시 확인일 2027-01-01</h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="acc acc-open">
+      <div class="acc-sum"><h2 id="editorial-standard-h">bykosh 편집 기준 — 1차 법령·고시 확인일 2027-01-01</h2></div>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">이 페이지의 숫자는 아래 기준으로 작성하고 검수했습니다. 최종 확인일은 <b><time datetime="2027-01-01">2027년 1월 1일</time></b>입니다.</p>
         <ul class="list">
@@ -1202,7 +1208,7 @@ footer a{color:var(--brand-d)}
         </ul>
         <p class="note" style="margin-bottom:0">이 사이트의 정보는 참고용이며 법률·세무·복지 자문이 아닙니다. 신청·납부·계약 전에 원 기관의 고시·법령 원문과 고지서를 확인해야 합니다. 상담은 고용노동부 1350 · 국민건강보험공단 1577-1000 · 국세청 126 · 보건복지부 129.</p>
       </div>
-    </details>
+    </div>
   </section>
   <!-- BK-7A:ed-standard:yearend:END -->
 

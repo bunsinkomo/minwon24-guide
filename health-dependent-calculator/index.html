@@ -307,6 +307,12 @@ details.miniacc .mini-body{padding:2px 0 14px}
   .seg button{white-space:normal;word-break:keep-all;line-height:1.35}
   .cmp{grid-template-columns:1fr}
 }
+/* 2027-01-01 2R: #deep-guide·#editorial-standard 를 details 대신 section+h2 로 노출 */
+.sec .acc-open>.acc-sum{display:flex;align-items:center;gap:10px;min-height:52px;padding:15px 18px 4px}
+.sec .acc-open>.acc-sum h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.42}
+.sec .acc-open>.acc-body{padding:8px 18px 18px}
+.sec .acc-open .info{background:transparent;box-shadow:none;padding:0}
+.sec .acc-open .tblwrap{box-shadow:none;border:1px solid var(--line)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
@@ -552,11 +558,11 @@ details.miniacc .mini-body{padding:2px 0 14px}
     <nav class="bk-next" aria-labelledby="bkNextH-hd">
       <p class="bk-next-h" id="bkNextH-hd">이 결과, 다음에 확인할 것</p>
       <div class="bk-next-grid">
-        <a class="bk-next-item" href="/health-insurance-calculator/">
+        <span class="bk-next-item">
           <span class="bk-next-t">2027 건강보험료 비교 계산기</span>
           <span class="bk-next-d">탈락 시 지역가입자 vs 임의계속가입 36개월 손익</span>
           <span class="bk-next-go">열어보기 →</span>
-        </a>
+        </span>
         <a class="bk-next-item" href="/2027-changes/">
           <span class="bk-next-t">2027년 달라지는 내 돈·세금·복지 총정리</span>
           <span class="bk-next-d">44개 변화 카드에서 내 조건만 필터로 확인</span>
@@ -616,7 +622,7 @@ details.miniacc .mini-body{padding:2px 0 14px}
     <div class="card" id="detailCard">
       <h2 class="card-t"><span class="dot" aria-hidden="true"></span>요건별 판정 — 무엇이 통과·탈락인가요</h2>
       <div class="items" id="itemsList"></div>
-      <p class="note" style="margin:12px 0 0"><b>배지 읽는 법</b> — <span class="badge b-conf">확정</span> 법령·고시·건정심 의결로 정해진 기준 · <span class="badge b-plan">국무회의 의결</span> 시행령 개정안이 국무회의를 통과해 공포를 기다리는 상태 · <span class="badge b-unk">확인 필요</span> 2026-12-31 기준 확인이 필요하거나 공단이 최종 판정하는 요건.</p>
+      <p class="note" style="margin:12px 0 0"><b>배지 읽는 법</b> — <span class="badge b-conf">확정</span> 법령·고시·건정심 의결로 정해진 기준 · <span class="badge b-unk">확인 필요</span> 2026-12-31 기준 확인이 필요하거나 공단이 최종 판정하는 요건.</p>
     </div>
   </section>
 
@@ -707,7 +713,7 @@ details.miniacc .mini-body{padding:2px 0 14px}
         <li data-n="6"><b>3.3%·2.2% 프리랜서도 사업소득입니다.</b> 원천징수를 뗐다고 사업소득이 아닌 것이 아닙니다. 국세청 소득금액(필요경비 차감 후)이 기준이고, 사업자등록 없이 연 500만 원을 넘으면 탈락합니다.</li>
         <li data-n="7"><b>공적연금은 전액</b>이 자격 판정의 합산소득에 들어갑니다. '연금 50% 반영'은 지역가입자 보험료를 매길 때의 규칙입니다. 다만 <b>기초연금·유족연금·장애연금 등 소득세법상 비과세 연금은 합산 대상에서 제외</b>되고, 연금저축·IRP 등 사적연금은 공단 실무상 반영되지 않습니다.</li>
         <li data-n="8"><b>소득 반영 시기를 확인하세요.</b> 1~10월 보험료는 전전년도 소득, 11~12월은 전년도 소득(연금은 전년도)을 봅니다. 올해 소득이 줄었어도 내년 11월 전에는 작년 소득이 계속 반영될 수 있습니다.</li>
-        <li data-n="9"><b>탈락 후에도 임의계속가입·다른 피부양자 자격</b>을 검토할 수 있습니다. <b>퇴직 전 18개월 중 통산 1년 이상</b> 직장가입자였다면 지역가입자가 된 뒤 <b>최초 지역보험료 납부기한부터 2개월 내</b> 신청해 임의계속가입(최대 36개월·보험료 50% 경감)과 지역가입자를 비교해 보세요 — <a href="/health-insurance-calculator/">건강보험료 임의계속가입 비교 계산기</a>에서 계산할 수 있습니다.</li>
+        <li data-n="9"><b>탈락 후에도 임의계속가입·다른 피부양자 자격</b>을 검토할 수 있습니다. <b>퇴직 전 18개월 중 통산 1년 이상</b> 직장가입자였다면 지역가입자가 된 뒤 <b>최초 지역보험료 납부기한부터 2개월 내</b> 신청해 임의계속가입(최대 36개월·보험료 50% 경감)과 지역가입자를 비교해 보세요 — <span>건강보험료 임의계속가입 비교 계산기</span>에서 계산할 수 있습니다.</li>
         <li data-n="10"><b>세대 합산을 잊지 마세요.</b> 지역가입자 보험료는 세대 단위로 세대원 소득·재산을 합산해 부과합니다. 이 계산기의 보험료는 탈락자 본인 단독 세대 기준 추정입니다.</li>
       </ol>
     </div>
@@ -828,8 +834,8 @@ details.miniacc .mini-body{padding:2px 0 14px}
   <!-- BK-7A:deep-guide:healthdependent:START -->
   <!-- 심화 해설 (기본 펼침 · AdSense 1단계 수술 · 코랩 7adaacc9) -->
   <section class="sec" id="deep-guide" aria-labelledby="deep-guide-h">
-    <details class="acc" open>
-      <summary><h2 id="deep-guide-h">여기서부터는 실제 숫자로 따져 보는 계산 해설</h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="acc acc-open">
+      <div class="acc-sum"><h2 id="deep-guide-h">여기서부터는 실제 숫자로 따져 보는 계산 해설</h2></div>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">2027-01-01 확인 · 아래 수치는 1차 법령·고시에서 확인한 확정값만 단정했습니다.</p>
         <p>부모님 직장가입자의 피부양자로 얹혀 있다가 프리랜서로 소득이 생기면 먼저 볼 숫자가 셋입니다. 연 합산소득 2,000만 원, 사업소득 요건, 재산세 과세표준 5.4억 원입니다. 셋을 모두 통과해야 피부양자로 남고, 하나라도 넘으면 탈락입니다.</p>
@@ -883,7 +889,7 @@ details.miniacc .mini-body{padding:2px 0 14px}
           <li>2026-09-08 제15차 건강보험정책심의위원회: 건강보험료율 7.19%·점수당 211.5원 동결 의결</li>
         </ul>
       </div>
-    </details>
+    </div>
   </section>
   <!-- BK-7A:deep-guide:healthdependent:END -->
 
@@ -995,8 +1001,8 @@ details.miniacc .mini-body{padding:2px 0 14px}
   <!-- BK-7A:ed-standard:healthdependent:START -->
   <!-- bykosh 편집 기준 박스 (기본 펼침 · 계산기 하단 · 코랩 7adaacc9) -->
   <section class="sec" id="editorial-standard" aria-labelledby="editorial-standard-h">
-    <details class="acc" open>
-      <summary><h2 id="editorial-standard-h">bykosh 편집 기준 — 1차 법령·고시 확인일 2027-01-01</h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="acc acc-open">
+      <div class="acc-sum"><h2 id="editorial-standard-h">bykosh 편집 기준 — 1차 법령·고시 확인일 2027-01-01</h2></div>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">이 페이지의 숫자는 아래 기준으로 작성하고 검수했습니다. 최종 확인일은 <b><time datetime="2027-01-01">2027년 1월 1일</time></b>입니다.</p>
         <ul class="list">
@@ -1010,7 +1016,7 @@ details.miniacc .mini-body{padding:2px 0 14px}
         </ul>
         <p class="note" style="margin-bottom:0">이 사이트의 정보는 참고용이며 법률·세무·복지 자문이 아닙니다. 신청·납부·계약 전에 원 기관의 고시·법령 원문과 고지서를 확인해야 합니다. 상담은 고용노동부 1350 · 국민건강보험공단 1577-1000 · 국세청 126 · 보건복지부 129.</p>
       </div>
-    </details>
+    </div>
   </section>
   <!-- BK-7A:ed-standard:healthdependent:END -->
 

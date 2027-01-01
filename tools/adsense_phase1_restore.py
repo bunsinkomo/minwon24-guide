@@ -3,6 +3,11 @@
 
 `tools/adsense_phase1_restore_manifest.json` 의 기록을 그대로 되돌린다.
 
+0. (2027-01-01 2R 확장) `phase2b_20270101`·`phase2_20270101` 이 active 면 2R 보완 변경을 먼저 되돌린다
+   — 2R deep-guide 추가분·reversible text_edits(phase2b), about 전면 개정, noindex 내부 링크
+     평문(<span>) 전환, CSS 별칭·acc-open 보강, #deep-guide·#editorial-standard 시맨틱 전환,
+     "26종" 수치 문구(phase2).
+   (robots.txt 주석·unemployment 정적 DOM 동기화·코랩 2R 상시 정확성 수정은 되돌리지 않는다.)
 1. `<template data-bk-p1="...">...</template>` 감싸기 해제(홈 카드·섹션·푸터 링크)
 2. `<!-- BK-P1-NEW:...:START -->...END -->` 새 홈 블록 제거
 3. text_edits(after→before) 되돌리기 — 홈 title/description/JSON-LD/FAQ, 푸터 문구
@@ -49,6 +54,77 @@ def walk_html():
     return sorted(out)
 
 
+def undo_phase2b(m, errors):
+    """2R 코랩 산출물 반영분 되돌리기 — 추가한 deep-guide 블록과 text_edits만 되돌린다.
+    permanent_text_edits(상시 정확성 수정)는 되돌리지 않는다."""
+    p2b = m.get("phase2b_20270101")
+    if not p2b or not p2b.get("active"):
+        return None
+    removed = 0
+    for e in p2b.get("deep_guide_added", []):
+        path = e["file"]
+        s = read(path)
+        if e["after"] not in s:
+            errors.append(f"phase2b deep_guide 없음: {path} ({e.get('marker')})")
+            continue
+        write(path, s.replace(e["after"] + "\n", "", 1))
+        removed += 1
+    for e in reversed(p2b.get("text_edits", [])):
+        path = e["file"]
+        s = read(path)
+        want = e.get("occurrences", 1)
+        if s.count(e["after"]) != want:
+            errors.append(f"phase2b text_edit after 개수 불일치: {path} ({e.get('part')}) {s.count(e['after'])} != {want}")
+            continue
+        write(path, s.replace(e["after"], e["before"]))
+    if errors:
+        return removed
+    p2b["active"] = False
+    p2b["restored_at"] = "2027-01-01"
+    return removed
+
+
+def undo_phase2(m, errors):
+    """2R(phase2_20270101) 변경 되돌리기. 상시 수정(permanent_edits)은 건드리지 않는다."""
+    p2 = m.get("phase2_20270101")
+    if not p2 or not p2.get("active"):
+        return None
+    stats = {"about": 0, "text": 0, "links": 0, "css": 0, "details": 0}
+
+    def swap(e, count=None):
+        path = e["file"]
+        s = read(path)
+        if e["after"] not in s:
+            errors.append(f"phase2 after 없음: {path} ({e.get('part') or e.get('id') or e.get('href') or ''})")
+            return False
+        if count is not None and s.count(e["after"]) != count:
+            errors.append(f"phase2 after 개수 불일치: {path} ({s.count(e['after'])} != {count})")
+            return False
+        write(path, s.replace(e["after"], e["before"]) if count is not None else s.replace(e["after"], e["before"], 1))
+        return True
+
+    for e in reversed(p2.get("about_rewrite", [])):
+        if swap(e):
+            stats["about"] += 1
+    for e in reversed(p2.get("text_edits", [])):
+        if swap(e, count=e.get("occurrences", 1)):
+            stats["text"] += 1
+    for e in reversed(p2.get("link_edits", [])):
+        if swap(e):
+            stats["links"] += 1
+    for e in reversed(p2.get("css_edits", [])):
+        if swap(e):
+            stats["css"] += 1
+    for e in reversed(p2.get("details_converted", [])):
+        if swap(e):
+            stats["details"] += 1
+    if errors:
+        return stats
+    p2["active"] = False
+    p2["restored_at"] = "2027-01-01"
+    return stats
+
+
 def main():
     with io.open(MANIFEST_PATH, encoding="utf-8") as f:
         m = json.load(f)
@@ -56,6 +132,25 @@ def main():
         print("이미 복구됨(active=false) — 아무것도 하지 않습니다.")
         return 1
     errors = []
+
+    # 0) 2R 보완 되돌리기 (있으면 — phase2b 추가분 → phase2 변경분 순서)
+    p2b_removed = undo_phase2b(m, errors)
+    if errors:
+        print("2R(phase2b) 되돌리기 실패 항목:")
+        for e in errors:
+            print(" -", e)
+        return 1
+    if p2b_removed is not None:
+        print(f"phase2b 되돌림: deep_guide {p2b_removed}개 제거 · phase2b active=false (permanent_text_edits 유지)")
+    p2_stats = undo_phase2(m, errors)
+    if errors:
+        print("2R 되돌리기 실패 항목:")
+        for e in errors:
+            print(" -", e)
+        return 1
+    if p2_stats is not None:
+        print(f"phase2 되돌림: about {p2_stats['about']} · text {p2_stats['text']} · links {p2_stats['links']} · "
+              f"css {p2_stats['css']} · details {p2_stats['details']} · phase2 active=false")
 
     # 1·2) 템플릿 해제 + 새 블록 제거
     unwrapped = removed = 0
@@ -131,6 +226,7 @@ def main():
 
     m["active"] = False
     m["restored_at"] = "2027-01-01"
+    m["restore_note_phase2"] = "phase2_20270101 active=false 처리 후 1단계 수술 복구 완료"
     with io.open(MANIFEST_PATH, "w", encoding="utf-8") as f:
         json.dump(m, f, ensure_ascii=False, indent=2)
         f.write("\n")

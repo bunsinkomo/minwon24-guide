@@ -12,6 +12,6 @@ Disallow: /*.py$
 Disallow: /*.md$
 Disallow: /deliverables/
 
-# /deals/ 는 <meta name="robots" content="noindex, follow">를 크롤러가 읽을 수 있도록
-# Disallow 하지 않는다(사이트맵 미포함으로 색인 제외).
+# /deals/는 Disallow 하지 않는다 — <meta name="robots" content="noindex, follow">를
+# 크롤러가 읽을 수 있게 두고, 사이트맵에서 빼서 색인을 제외한다.
 Sitemap: https://bykosh.com/sitemap.xml
