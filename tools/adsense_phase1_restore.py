@@ -3,8 +3,8 @@
 
 `tools/adsense_phase1_restore_manifest.json` 의 기록을 그대로 되돌린다.
 
-0. (2027-01-01 3R 확장) `p3_edits_20270101` 이 active 면 reversible_edits(privacy.html §3 공개 13 URL 기준 정리)를
-   before 로 되돌린다 — 게임·비핵심 계산기가 다시 공개되므로 저장 정보 안내도 원래 나열로 복원한다.
+0. (2027-01-01 3R 확장) `p3_edits_20270101` 이 active 면 reversible_edits(privacy.html §3 공개 13 URL 기준 정리·1.5R 홈 스킵링크·contact 구문구)를
+   before 로 되돌린다 — 게임·비핵심 계산기가 다시 공개되므로 저장 정보 안내와 홈·문의 문구도 원래대로 복원한다.
    permanent_edits(severance 기본일·정적 DOM 동기화·날짜 통일·클린 모드 문구)는 되돌리지 않는다.
 0-2. (2027-01-01 2R 확장) `phase2b_20270101`·`phase2_20270101` 이 active 면 2R 보완 변경을 먼저 되돌린다
    — 2R deep-guide 추가분·reversible text_edits(phase2b), about 전면 개정, noindex 내부 링크
