@@ -72,7 +72,7 @@ NEW_QUICK = """    <!-- BK-P1-NEW:quick:START -->
       <a class="q" href="/2027-changes/">
         <span class="qi qi-deal" aria-hidden="true">2027</span>
         <span class="qt">2027 달라지는 제도</span>
-        <span class="qs">39개 변화 체크리스트</span>
+        <span class="qs">44개 변화 체크리스트</span>
       </a>
     </section>
     <!-- BK-P1-NEW:quick:END -->"""
@@ -118,7 +118,7 @@ NEW_WEEKLY = """    <!-- BK-P1-NEW:weekly:START -->
         <article class="gcard">
           <h3>2027년 달라지는 건보 피부양자·실업급여·연말정산</h3>
           <p>2027년 1월 1일부터 장기요양보험료율 0.9994%(대통령령 제37003호), 고용보험료율 2.0%, 실업급여 1일 상한 70,568원(대통령령 제37052호)·하한 68,480원이 적용됩니다. 건강보험 피부양자 합산소득 기준과 지역가입자 전환 보험료도 함께 확인해야 합니다.</p>
-          <p>2027년에 바뀌는 제도 39개를 확정·공포 전·발표안·미확정으로 구분해 내 조건만 골라 볼 수 있습니다.</p>
+          <p>2027년에 바뀌는 제도 44개를 확정·공포 전·발표안·미확정으로 구분해 내 조건만 골라 볼 수 있습니다.</p>
           <a class="gmore" href="/2027-changes/">2027 달라지는 제도 보기 →</a>
         </article>
       </div>
