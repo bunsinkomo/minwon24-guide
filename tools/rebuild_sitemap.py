@@ -15,6 +15,7 @@ priority 0.9 를 받고 사이트맵 앞쪽에 몰려 있던 구성을, 생활 �
     python3 tools/rebuild_sitemap.py --check   # 규칙과 다르면 종료 코드 1
 """
 import io
+import json
 import os
 import re
 import sys
@@ -22,6 +23,23 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SITE = "https://bykosh.com"
 LASTMOD = "2026-12-15"
+
+# 2027-01-01 AdSense 1단계 수술(단일 컨셉 압축): 복구 매니페스트가 active 이면 사이트맵을
+# 유지 13 URL(핵심 계산기 8 + /2027-changes/ + /·/about/·/contact/·/privacy.html)로 압축한다.
+# 승인 후 tools/adsense_phase1_restore.py 로 active 를 끄고 manifest 를 풀면 42 URL 로 돌아온다.
+PHASE1_MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "adsense_phase1_restore_manifest.json")
+
+
+def _phase1():
+    try:
+        with io.open(PHASE1_MANIFEST, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if data.get("active") else None
+    except (OSError, ValueError):
+        return None
+
+
+PHASE1 = _phase1()
 # 이번 실행에서 실제로 고친 URL만 lastmod를 올린다. 전체를 매번 올리면 lastmod 신호가
 # 무의미해지므로(Google은 신뢰할 수 없는 lastmod를 무시한다) 페이지별로 따로 적는다.
 LASTMOD_BY_PATH = {
@@ -324,6 +342,14 @@ PAGES = (
        ]
 )
 
+# 2027-01-01 AdSense 1단계 수술: active 이면 유지 URL만 남기고 lastmod 를 2027-01-01 로 맞춘다.
+PHASE1_HIDDEN = ()
+if PHASE1:
+    PAGES = tuple((e["path"], e["priority"], e["changefreq"]) for e in PHASE1["sitemap"]["keep"])
+    PHASE1_HIDDEN = tuple(PHASE1["hide_urls"])
+    for _e in PHASE1["sitemap"]["keep"]:
+        LASTMOD_BY_PATH[_e["path"]] = _e["lastmod"]
+
 # 웹게임 8종(게임 7종 + /island/en/)은 2026-12-13부터 `noindex, follow`다.
 # AdSense 「가치가 별로 없는 콘텐츠」 방어 — 화면은 메뉴·허브 카드로 그대로 열리지만
 # 검색 색인·사이트맵에서는 뺀다. 다시 색인하려면 여기와 GAME_NOINDEX_PAGES를 함께 고친다.
@@ -340,6 +366,7 @@ def build():
     for path, prio, freq in PAGES:
         assert path not in GAME_NOINDEX_PAGES and path not in CLEAN_NOINDEX_PAGES, path
         assert path not in RETIRED_PAGES, path
+        assert path not in PHASE1_HIDDEN, path
         lastmod = LASTMOD_BY_PATH.get(path, LASTMOD)
         out += ["  <url>",
                 f"    <loc>{SITE}{path}</loc>",
@@ -362,7 +389,7 @@ def main():
     old = io.open(path, encoding="utf-8").read()
     old_urls = sorted(current_urls())
     new_urls = sorted(f"{SITE}{p}" for p, _, _ in PAGES)
-    stray = [u for u in old_urls if u.replace(SITE, "") in GAME_NOINDEX_PAGES + CLEAN_NOINDEX_PAGES + RETIRED_PAGES]
+    stray = [u for u in old_urls if u.replace(SITE, "") in GAME_NOINDEX_PAGES + CLEAN_NOINDEX_PAGES + RETIRED_PAGES + PHASE1_HIDDEN]
     if stray and "--check" in sys.argv:
         print("  noindex·정리 페이지가 사이트맵에 남아 있음:", stray)
     if "--check" in sys.argv:

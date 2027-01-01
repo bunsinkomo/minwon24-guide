@@ -29,11 +29,31 @@ check_retired()는 정리한 39개 경로의 파일이 다시 생기지 않는�
 """
 import base64
 import io
+import json
 import os
 import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+# 2027-01-01 AdSense 1단계 수술(단일 컨셉 압축). 매니페스트가 active 이면 클린 모드에서
+#   - 전역 네비를 manifest.nav_clean 만 노출
+#   - 유지 핵심 페이지의 BK-REL 연관 카드를 manifest.rel_override 로 교체
+#   - CHECK 의 사이트맵 기대 개수를 manifest.keep_urls 수로
+# 승인 후 adsense_phase1_restore.py 로 active 를 끄면 원래 NAV·연관 카드·42 URL 로 돌아간다.
+PHASE1_MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "adsense_phase1_restore_manifest.json")
+
+
+def _phase1():
+    try:
+        with io.open(PHASE1_MANIFEST, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if d.get("active") else None
+    except (OSError, ValueError):
+        return None
+
+
+PHASE1 = _phase1()
 
 BAR_START = "<!-- BK-BAR:START — 공통 슬림 네비 (2안). tools/apply_site_kit.py 로 재적용 -->"
 BAR_END = "<!-- BK-BAR:END -->"
@@ -56,7 +76,10 @@ NAV = {
 
 
 def nav_items(lang):
-    """클린 모드에서는 전역 네비의 /deals/ 항목을 뺀다(--paid 면 그대로)."""
+    """클린 모드에서는 전역 네비의 /deals/ 항목을 뺀다(--paid 면 그대로).
+    2027-01-01 1단계 수술(active) 중에는 클린 모드 네비를 manifest.nav_clean 으로 좁힌다."""
+    if CLEAN and PHASE1 and PHASE1.get("nav_clean") and lang in PHASE1["nav_clean"]:
+        return [tuple(x) for x in PHASE1["nav_clean"][lang]]
     return [item for item in NAV[lang] if not (CLEAN and item[1] == "/deals/")]
 NAV_ARIA = {"ko": "주요 메뉴", "en": "Main menu", "ja": "メインメニュー"}
 BRAND_ARIA = {"ko": "bykosh.com 홈", "en": "bykosh.com home", "ja": "bykosh.com ホーム"}
@@ -82,6 +105,7 @@ CARDS = {
     "nzwh": ("뉴질랜드 워홀", "2027 뉴질랜드 워홀 정착·실수령 계산기", "초기 정착 예산 12항목·잔고 생존 주수·PAYE 주급 실수령", "/nz-wh-calculator/"),
     "changes2027": ("2027 총정리", "2027년 달라지는 내 돈·세금·복지 총정리", "39개 변화 카드·상태 배지·내 조건 필터·체크리스트", "/2027-changes/"),
     "healthdep": ("피부양자 자격·탈락", "2027 건강보험 피부양자 자격·탈락 계산기", "합산소득 2,000만·사업소득 500만·재산 5.4억/9억 판정과 탈락 시 지역가입자 보험료", "/health-dependent-calculator/"),
+    "youth": ("청년 지원금", "2027 청년 지원금·월세·교통패스·적금 계산기", "K-패스·청년월세·청년미래적금·구직촉진수당 자격 판정과 연간 예상 혜택", "/youth-benefit-calculator/"),
     "cardded": ("카드 소득공제", "2027 연말정산 신용카드·현금영수증 소득공제 계산기", "총급여 25% 문턱·신용 15%·체크·현금 30%·전통시장·대중교통 40%·한도 300만/250만·절세액", "/card-deduction-calculator/"),
     "cartax": ("자동차세·연납", "2027 자동차세 연납·차령경감 계산기", "배기량 cc당 세액·차령 경감 50%·전기차 정액 13만·1월 연납 4.58% 비교", "/car-tax-calculator/"),
     "acqtax": ("취득세·중개보수", "2027 취득세·생애최초·출산감면 & 중개보수 계산기", "6억 이하 1%·9억 초과 3%·중과 8%·12%·생애최초 200만·300만·출산 500만·오피스텔 4.6%·중개보수 0.4~0.7%", "/acquisition-tax-calculator/"),
@@ -567,8 +591,9 @@ def check_main_deals():
     """
     bad = []
     sm = sitemap_html_paths()
-    if len(sm) != 42:
-        bad.append(f"sitemap URL {len(sm)}개 (42 기대)")
+    expected = len(PHASE1["keep_urls"]) if PHASE1 else 42
+    if len(sm) != expected:
+        bad.append(f"sitemap URL {len(sm)}개 ({expected} 기대)")
     if CLEAN:
         for u, f in sm:
             if not os.path.exists(os.path.join(ROOT, f)):
@@ -640,6 +665,33 @@ def check_main_paid():
 def commit(path, html):
     write(path, apply_main_paid(path, apply_main_deals(path, apply_footer_deals(html))))
     changed.append(path)
+
+
+def apply_phase1_rel():
+    """1단계 수술(active·클린): 유지 핵심 페이지의 연관 카드를 핵심 9페이지 안에서만 돌게 바꾼다."""
+    if not (CLEAN and PHASE1):
+        return
+    for path, keys in (PHASE1.get("rel_override") or {}).items():
+        html = read(path)
+        html = place_rel(html, rel(keys, medium="phase1"))
+        write(path, html)
+
+
+def check_phase1():
+    """1단계 수술(active·클린): 유지 페이지 연관 카드가 핵심 URL 밖으로 링크하지 않는지 확인."""
+    if not (CLEAN and PHASE1):
+        return []
+    bad = []
+    keep = set(PHASE1["keep_urls"])
+    for path, _keys in (PHASE1.get("rel_override") or {}).items():
+        block = rel_block(read(path))
+        if not block:
+            bad.append(f"{path}: phase1 연관 카드 없음")
+            continue
+        for href in re.findall(r'href="([^"]+)"', block):
+            if href not in keep:
+                bad.append(f"{path}: 연관 카드가 단일 컨셉 밖 링크 ({href})")
+    return bad
 
 
 def apply_ai_office():
@@ -1284,6 +1336,7 @@ def check():
     bad += check_deals_nav_footer()
     bad += check_main_deals()
     bad += check_main_paid()
+    bad += check_phase1()
     bad += check_retired()
     print("검사", len(CHECK_TARGETS) + 8, "페이지")
     if bad:
@@ -1432,6 +1485,7 @@ def main():
     apply_tools()
     apply_korea_wh()
     apply_games()
+    apply_phase1_rel()
     print(f"{len(changed)}개 파일 갱신")
     sys.exit(check())
 
