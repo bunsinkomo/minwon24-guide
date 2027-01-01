@@ -1,0 +1,57 @@
+# .github/workflows/pages-deploy.yml — bykosh.com GitHub Pages 내용물 전용 배포
+# 2027-01-01 AdSense 1단계 수술: 비콘텐츠(tools/·README.md·*.py·*.md·deliverables/·demo/ 등)를
+# 배포 아티팩트에서 제외한다. 적용은 1회: Settings → Pages → Build and deployment → Source 를
+# "GitHub Actions" 로 바꾸면 이 워크플로가 다음 main 푸시부터 배포를 맡는다.
+name: Deploy GitHub Pages (content-only artifact)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage content-only site (exclude dev files)
+        run: |
+          set -euo pipefail
+          rm -rf _site && mkdir -p _site
+          rsync -a \
+            --exclude='.git' --exclude='.github' \
+            --exclude='tools' --exclude='deliverables' --exclude='docs' \
+            --exclude='pickle-room-auth-worker' --exclude='demo' --exclude='node_modules' \
+            --exclude='README.md' --exclude='*.md' --exclude='*.py' --exclude='*.sh' \
+            ./ _site/
+          # 비콘텐츠가 아티팩트에 남지 않았는지 확인(남으면 빌드 실패)
+          leaked="$(find _site -type f \( -name '*.py' -o -name '*.md' -o -name '*.sh' \) | head -20)"
+          if [ -n "$leaked" ]; then
+            echo "::error::dev files leaked into artifact"; echo "$leaked"; exit 1
+          fi
+          for d in tools pickle-room-auth-worker demo deliverables docs; do
+            if [ -e "_site/$d" ]; then echo "::error::$d leaked into artifact"; exit 1; fi
+          done
+          test -f _site/index.html && test -f _site/sitemap.xml && test -f _site/ads.txt && test -f _site/CNAME
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
