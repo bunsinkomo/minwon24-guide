@@ -964,6 +964,24 @@
       "part": "footer-copy",
       "before": "© 2026–2027 bykosh · 게임과 도구를 조금씩 늘려 갑니다",
       "after": "© 2026–2027 bykosh · 2027 알바·자취·사회초년생 돈·제도"
+    },
+    {
+      "file": "404.html",
+      "part": "404-guide-button",
+      "before": "<a class=\"btn btn-ghost\" href=\"/guides/\">가이드 모아보기</a>",
+      "after": "<a class=\"btn btn-ghost\" href=\"/2027-changes/\">2027 달라지는 제도</a>"
+    },
+    {
+      "file": "404.html",
+      "part": "404-card-health",
+      "before": "      <a class=\"bk-rel-card\" href=\"/health-insurance-calculator/\">\n        <span class=\"bk-rel-tag\">건강보험</span>\n        <b>2027 건강보험료 비교 계산기</b>\n        <span class=\"bk-rel-sub\">피부양자 자격·지역가입자·임의계속가입 손익</span>\n        <span class=\"bk-rel-go\">열어보기 →</span>\n      </a>",
+      "after": "      <a class=\"bk-rel-card\" href=\"/health-dependent-calculator/\">\n        <span class=\"bk-rel-tag\">건강보험 피부양자</span>\n        <b>2027 건강보험 피부양자 자격·탈락 계산기</b>\n        <span class=\"bk-rel-sub\">합산소득 2,000만·사업소득 500만·재산 5.4억/9억 판정과 탈락 시 지역가입자 보험료</span>\n        <span class=\"bk-rel-go\">열어보기 →</span>\n      </a>"
+    },
+    {
+      "file": "404.html",
+      "part": "404-card-incometax",
+      "before": "      <a class=\"bk-rel-card\" href=\"/income-tax-calculator/\">\n        <span class=\"bk-rel-tag\">종합소득세</span>\n        <b>종합소득세 계산기</b>\n        <span class=\"bk-rel-sub\">단순·기준경비율·장부 3방법 비교</span>\n        <span class=\"bk-rel-go\">열어보기 →</span>\n      </a>",
+      "after": "      <a class=\"bk-rel-card\" href=\"/unemployment-calculator/\">\n        <span class=\"bk-rel-tag\">퇴직·실업</span>\n        <b>실업급여(구직급여) 계산기</b>\n        <span class=\"bk-rel-sub\">2027 상한 70,568원·하한 68,480원, 소정급여일수 120~270일</span>\n        <span class=\"bk-rel-go\">열어보기 →</span>\n      </a>"
     }
   ],
   "footer_hidden": {
@@ -999,5 +1017,23 @@
     "youth-benefit-calculator/index.html": "<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->\n<aside class=\"bk-rel\" aria-label=\"이어서 보기\">\n  <h2 class=\"bk-rel-h\">이어서 보기</h2>\n  <div class=\"bk-rel-grid bk-rel-grid--five\">\n    <a class=\"bk-rel-card\" href=\"/2027-changes/\">\n      <span class=\"bk-rel-tag\">2027 총정리</span>\n      <b>2027년 달라지는 내 돈·세금·복지 총정리</b>\n      <span class=\"bk-rel-sub\">39개 변화 카드·상태 배지·내 조건 필터·체크리스트</span>\n      <span class=\"bk-rel-go\">열어보기 →</span>\n    </a>\n    <a class=\"bk-rel-card\" href=\"/unemployment-calculator/\">\n      <span class=\"bk-rel-tag\">퇴직·실업</span>\n      <b>실업급여(구직급여) 계산기</b>\n      <span class=\"bk-rel-sub\">상한·하한과 소정급여일수 120~270일, 총 예상 수급액</span>\n      <span class=\"bk-rel-go\">열어보기 →</span>\n    </a>\n    <a class=\"bk-rel-card\" href=\"/welfare-basic-calculator/\">\n      <span class=\"bk-rel-tag\">기초생활·긴급복지</span>\n      <b>2027 기초생활보장·긴급복지·차상위 계산기</b>\n      <span class=\"bk-rel-sub\">소득인정액·4대 급여 선정 기준·2027 임차급여·긴급복지 3중 판정</span>\n      <span class=\"bk-rel-go\">열어보기 →</span>\n    </a>\n    <a class=\"bk-rel-card\" href=\"/jeonse-wolse-calculator/\">\n      <span class=\"bk-rel-tag\">전월세 비교</span>\n      <b>전세 vs 월세 손익 비교 계산기</b>\n      <span class=\"bk-rel-sub\">전세대출·월세 세액공제·청년월세·반전세 전환율·전세가율</span>\n      <span class=\"bk-rel-go\">열어보기 →</span>\n    </a>\n    <a class=\"bk-rel-card\" href=\"/net-pay-calculator/\">\n      <span class=\"bk-rel-tag\">급여 비교</span>\n      <b>4대보험 vs 3.3% 실수령액</b>\n      <span class=\"bk-rel-sub\">같은 월급, 4대보험과 3.3% 한 달 차이와 유리한 조건</span>\n      <span class=\"bk-rel-go\">열어보기 →</span>\n    </a>\n    <a class=\"bk-rel-card\" href=\"/year-end-tax-calculator/\">\n      <span class=\"bk-rel-tag\">연말정산</span>\n      <b>연말정산 환급금 계산기</b>\n      <span class=\"bk-rel-sub\">2026년 귀속 예상 환급액·추가 납부와 공제 한도 진단</span>\n      <span class=\"bk-rel-go\">열어보기 →</span>\n    </a>\n  </div>\n</aside>\n<!-- BK-REL:END -->",
     "2027-changes/index.html": "<!-- BK-REL:START — 연관 순환 카드 (2안). tools/apply_site_kit.py 로 재적용 -->\n<aside class=\"bk-rel\" aria-label=\"이어서 보기\">\n  <h2 class=\"bk-rel-h\">이어서 보기</h2>\n  <div class=\"bk-rel-grid bk-rel-grid--four\">\n    <a class=\"bk-rel-card\" href=\"/juhyu-calculator/\">\n      <span class=\"bk-rel-tag\">급여</span>\n      <b>알바 급여·주휴수당 계산기</b>\n      <span class=\"bk-rel-sub\">요일별 교대·결근·3.3%와 4대보험 실수령액까지</span>\n      <span class=\"bk-rel-go\">열어보기 →</span>\n    </a>\n    <a class=\"bk-rel-card\" href=\"/net-pay-calculator/\">\n      <span class=\"bk-rel-tag\">급여 비교</span>\n      <b>4대보험 vs 3.3% 실수령액</b>\n      <span class=\"bk-rel-sub\">같은 월급, 4대보험과 3.3% 한 달 차이와 유리한 조건</span>\n      <span class=\"bk-rel-go\">열어보기 →</span>\n    </a>\n    <a class=\"bk-rel-card\" href=\"/refund-calculator/\">\n      <span class=\"bk-rel-tag\">세금 환급</span>\n      <b>월세·3.3% 환급 계산기</b>\n      <span class=\"bk-rel-sub\">월세 세액공제 17%와 5월 종소세 환급</span>\n      <span class=\"bk-rel-go\">열어보기 →</span>\n    </a>\n    <a class=\"bk-rel-card\" href=\"/health-insurance-calculator/\">\n      <span class=\"bk-rel-tag\">퇴직·건강보험</span>\n      <b>2027 건강보험료 비교 계산기</b>\n      <span class=\"bk-rel-sub\">피부양자 탈락 판정·지역가입자·임의계속가입 36개월 손익</span>\n      <span class=\"bk-rel-go\">열어보기 →</span>\n    </a>\n  </div>\n</aside>\n<!-- BK-REL:END -->"
   },
-  "applied_at": "2027-01-01"
+  "applied_at": "2027-01-01",
+  "permanent_edits": [
+    {
+      "file": "robots.txt",
+      "what": "비콘텐츠 차단 보강: Disallow /*.py$ · /*.md$ · /deliverables/ (복구 후에도 유지하는 하드닝, 되돌리기 대상 아님)"
+    },
+    {
+      "file": "tools/pages-deploy.yml",
+      "what": "콘텐츠 전용 GitHub Pages Actions 워크플로(1회 수동 전환용). .github/workflows/ 푸시는 workflows 권한 403으로 불가"
+    },
+    {
+      "file": "tools/apply_site_kit.py·check_site.py·rebuild_sitemap.py",
+      "what": "manifest active 일 때만 압축 상태(13 URL·noindex 29·nav_clean·rel_override)를 따르도록 분기. active=false 면 42 URL 레거시 동작"
+    },
+    {
+      "file": "tools/adsense_phase1.py",
+      "what": "1단계 수술 적용 스크립트(applied_at 가드로 재실행 차단, 기록용)"
+    }
+  ]
 }
