@@ -3,7 +3,10 @@
 
 `tools/adsense_phase1_restore_manifest.json` 의 기록을 그대로 되돌린다.
 
-0. (2027-01-01 2R 확장) `phase2b_20270101`·`phase2_20270101` 이 active 면 2R 보완 변경을 먼저 되돌린다
+0. (2027-01-01 3R 확장) `p3_edits_20270101` 이 active 면 reversible_edits(privacy.html §3 공개 13 URL 기준 정리)를
+   before 로 되돌린다 — 게임·비핵심 계산기가 다시 공개되므로 저장 정보 안내도 원래 나열로 복원한다.
+   permanent_edits(severance 기본일·정적 DOM 동기화·날짜 통일·클린 모드 문구)는 되돌리지 않는다.
+0-2. (2027-01-01 2R 확장) `phase2b_20270101`·`phase2_20270101` 이 active 면 2R 보완 변경을 먼저 되돌린다
    — 2R deep-guide 추가분·reversible text_edits(phase2b), about 전면 개정, noindex 내부 링크
      평문(<span>) 전환, CSS 별칭·acc-open 보강, #deep-guide·#editorial-standard 시맨틱 전환,
      "26종" 수치 문구(phase2).
@@ -52,6 +55,28 @@ def walk_html():
             if fn.endswith(".html"):
                 out.append(os.path.relpath(os.path.join(dirpath, fn), ROOT).replace(os.sep, "/"))
     return sorted(out)
+
+
+def undo_p3(m, errors):
+    """3R P2 정리 중 되돌릴 항목(privacy.html §3)을 before로 되돌린다.
+    permanent_edits는 되돌리지 않는다."""
+    p3 = m.get("p3_edits_20270101")
+    if not p3 or not p3.get("active"):
+        return None
+    reverted = 0
+    for e in reversed(p3.get("reversible_edits", [])):
+        path = e["file"]
+        s = read(path)
+        if e["after"] not in s:
+            errors.append(f"p3 after 없음: {path} ({e.get('id')} {e.get('part')})")
+            continue
+        write(path, s.replace(e["after"], e["before"], 1))
+        reverted += 1
+    if errors:
+        return reverted
+    p3["active"] = False
+    p3["restored_at"] = "2027-01-01"
+    return reverted
 
 
 def undo_phase2b(m, errors):
@@ -133,7 +158,17 @@ def main():
         return 1
     errors = []
 
-    # 0) 2R 보완 되돌리기 (있으면 — phase2b 추가분 → phase2 변경분 순서)
+    # 0) 3R 되돌리기 (있으면 — privacy.html §3 reversible)
+    p3_reverted = undo_p3(m, errors)
+    if errors:
+        print("3R(p3) 되돌리기 실패 항목:")
+        for e in errors:
+            print(" -", e)
+        return 1
+    if p3_reverted is not None:
+        print(f"p3 되돌림: {p3_reverted}건 · p3 active=false (permanent_edits 유지)")
+
+    # 0-2) 2R 보완 되돌리기 (있으면 — phase2b 추가분 → phase2 변경분 순서)
     p2b_removed = undo_phase2b(m, errors)
     if errors:
         print("2R(phase2b) 되돌리기 실패 항목:")
