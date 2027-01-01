@@ -457,3 +457,42 @@ html { scroll-padding-top: calc(var(--bk-bar-h) + 6px); }
 .bk-next-copy[hidden] { display: none; }
 .bk-next-msg { font-size: .82rem; font-weight: 700; line-height: 1.4; color: var(--bk-brand-2); }
 .bk-next-msg:empty { display: none; }
+
+/* BK-7A:css:START (코랩 7adaacc9 편집 기준 박스·심화 해설 2027-01-01) */
+/* bykosh 편집 기준 박스 — 320px부터 안전 */
+.ed-note{
+  box-sizing:border-box; width:100%; max-width:100%;
+  margin:12px 0; padding:10px 12px;
+  background:var(--card,#fff); border:1px solid var(--line,#E5E8EB);
+  border-left:3px solid var(--blue,#1B64DA); border-radius:12px;
+  color:var(--ink2,#333D4B); font-size:12px; line-height:1.6;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+.ed-note p{margin:0}
+.ed-note-k{font-weight:800; color:var(--ink,#191F28); font-size:12px}
+.ed-note-k b{color:var(--blue-dark,#1450B8)}
+.ed-note-b{margin-top:2px !important; color:var(--gray,#626C7A); font-size:11.5px}
+.ed-note a{color:var(--blue,#1B64DA); text-decoration:underline; text-underline-offset:2px}
+@media (min-width:480px){
+  .ed-note{display:flex; gap:8px 14px; align-items:baseline; flex-wrap:wrap; padding:10px 14px}
+  .ed-note-b{margin-top:0 !important}
+}
+@media (max-width:359px){
+  .ed-note{font-size:11.5px; padding:9px 10px}
+  .ed-note-b{font-size:11px}
+}
+/* 심화 해설(기본 펼침) 본문 타이포 — #deep-guide 안에만 적용 */
+#deep-guide .acc-body p{margin:0 0 12px; font-size:14px; line-height:1.75; color:var(--ink2,#333D4B)}
+#deep-guide .acc-body p.sub{margin:0 0 14px; font-size:13px; color:var(--gray,#626C7A)}
+#deep-guide .acc-body h3{margin:18px 0 8px; font-size:15.5px; font-weight:800; letter-spacing:-.03em; line-height:1.42; color:var(--ink,#191F28)}
+#deep-guide .acc-body ul{margin:0 0 12px; padding-left:20px; font-size:13.5px; line-height:1.7; color:var(--ink2,#333D4B)}
+#deep-guide .acc-body li{margin:0 0 6px}
+#deep-guide .acc-body .src-list{font-size:12.5px; color:var(--gray,#626C7A)}
+#deep-guide .acc-body code{font-size:.92em; background:#F2F4F6; border-radius:5px; padding:1px 4px; white-space:nowrap}
+#editorial-standard .acc-body p{margin:0 0 12px; line-height:1.7}
+#editorial-standard .acc-body ul.list{margin:0 0 12px; padding-left:20px}
+#editorial-standard .acc-body ul.list li{margin:0 0 8px; font-size:13.5px; line-height:1.7}
+#editorial-standard .acc-body .list[data-n]{list-style:none; padding-left:0}
+#editorial-standard .acc-body .list li[data-n]{position:relative; padding-left:26px}
+#editorial-standard .acc-body .list li[data-n]::before{content:attr(data-n); position:absolute; left:0; top:1px; width:19px; height:19px; border-radius:6px; background:var(--blue-soft,#E8F3FF); color:var(--blue-dark,#1450B8); font-size:11.5px; font-weight:800; display:flex; align-items:center; justify-content:center}
+/* BK-7A:css:END */

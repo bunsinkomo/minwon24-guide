@@ -26,7 +26,8 @@ MANIFEST_PATH = os.path.join(ROOT, "tools", "adsense_phase1_restore_manifest.jso
 
 TEMPLATE_RE = re.compile(r'<template\b[^>]*\bdata-bk-p1="[^"]*"[^>]*>(.*?)</template>', re.S)
 NEWBLOCK_RE = re.compile(r'^[ \t]*<!-- BK-P1-NEW:[a-z0-9-]+:START -->\n.*?<!-- BK-P1-NEW:[a-z0-9-]+:END -->\n', re.S | re.M)
-
+# 2027-01-01 코랩 7adaacc9 선이식 블록(심화 해설·편집 기준 박스·누락 카드) — 복구 때 통째로 제거
+BLOCK7A_RE = re.compile(r'^[ \t]*<!-- BK-7A:[^\n]*:START -->\n.*?^[ \t]*<!-- BK-7A:[^\n]*:END -->\n', re.S | re.M)
 
 def read(path):
     with io.open(os.path.join(ROOT, path), encoding="utf-8") as f:
@@ -63,10 +64,20 @@ def main():
         orig = s
         s, n1 = TEMPLATE_RE.subn(r"\1", s)
         s, n2 = NEWBLOCK_RE.subn("", s)
+        s, n3 = BLOCK7A_RE.subn("", s)
         if s != orig:
             write(path, s)
         unwrapped += n1
-        removed += n2
+        removed += n2 + n3
+
+    # 2b) 7adaacc9 선이식 CSS 제거 (assets/site-kit.css)
+    css_path = os.path.join(ROOT, "assets", "site-kit.css")
+    if os.path.exists(css_path):
+        cs = read("assets/site-kit.css")
+        cs2 = re.sub(r'\n*/\* BK-7A:css:START[^\n]*\*/\n.*?/\* BK-7A:css:END \*/\n?', '', cs, flags=re.S)
+        if cs2 != cs:
+            with io.open(css_path, "w", encoding="utf-8") as f:
+                f.write(cs2.rstrip("\n") + "\n")
 
     # 3) text_edits 되돌리기 (역순)
     edited_files = set()
