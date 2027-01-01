@@ -6,6 +6,12 @@ Disallow: /tools/
 Disallow: /pickle-room-auth-worker/
 Disallow: /README.md
 
+# 2027-01-01 비콘텐츠 차단 보강 — GitHub Pages legacy 배포에서도 .py/.md 를 크롤하지 않게 한다.
+# (배포 아티팩트에서 완전히 빼는 것은 tools/pages-deploy.yml 의 GitHub Actions 전환 후)
+Disallow: /*.py$
+Disallow: /*.md$
+Disallow: /deliverables/
+
 # /deals/ 는 <meta name="robots" content="noindex, follow">를 크롤러가 읽을 수 있도록
 # Disallow 하지 않는다(사이트맵 미포함으로 색인 제외).
 Sitemap: https://bykosh.com/sitemap.xml

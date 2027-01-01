@@ -15,6 +15,7 @@ priority 0.9 를 받고 사이트맵 앞쪽에 몰려 있던 구성을, 생활 �
     python3 tools/rebuild_sitemap.py --check   # 규칙과 다르면 종료 코드 1
 """
 import io
+import json
 import os
 import re
 import sys
@@ -22,6 +23,23 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SITE = "https://bykosh.com"
 LASTMOD = "2026-12-15"
+
+# 2027-01-01 AdSense 1단계 수술(단일 컨셉 압축): 복구 매니페스트가 active 이면 사이트맵을
+# 유지 13 URL(핵심 계산기 8 + /2027-changes/ + /·/about/·/contact/·/privacy.html)로 압축한다.
+# 승인 후 tools/adsense_phase1_restore.py 로 active 를 끄고 manifest 를 풀면 42 URL 로 돌아온다.
+PHASE1_MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "adsense_phase1_restore_manifest.json")
+
+
+def _phase1():
+    try:
+        with io.open(PHASE1_MANIFEST, encoding="utf-8") as f:
+            data = json.load(f)
+        return data if data.get("active") else None
+    except (OSError, ValueError):
+        return None
+
+
+PHASE1 = _phase1()
 # 이번 실행에서 실제로 고친 URL만 lastmod를 올린다. 전체를 매번 올리면 lastmod 신호가
 # 무의미해지므로(Google은 신뢰할 수 없는 lastmod를 무시한다) 페이지별로 따로 적는다.
 LASTMOD_BY_PATH = {
@@ -223,6 +241,26 @@ for _p in ("/", "/about/", "/juhyu-calculator/", "/home-loan-calculator/", "/hou
            "/welfare-basic-calculator/", "/year-end-tax-calculator/"):
     LASTMOD_BY_PATH[_p] = "2026-12-28"
 
+# 2026-12-31 Round 1 SEO·콘텐츠 보강 Draft PR:
+# 메타 설명 160자 이내 정리(12쪽)·짧은 title 보강(about·contact·privacy)·계산기 연도 title 2026·2027(3쪽)·
+# skip link 5쪽·계산기 WebApplication dateModified 보강(17쪽)·최종 업데이트 날짜 갱신.
+for _p in ("/juhyu-calculator/", "/life-roi/", "/refund-calculator/", "/welfare-calculator/",
+           "/health-insurance-calculator/", "/vat-calculator/", "/parental-leave-calculator/",
+           "/income-tax-calculator/", "/home-loan-calculator/", "/property-tax-calculator/",
+           "/housing-subscription-calculator/", "/inheritance-tax-calculator/",
+           "/welfare-basic-calculator/", "/pension-isa-calculator/", "/nz-wh-calculator/",
+           "/2027-changes/", "/youth-benefit-calculator/", "/savings-interest-calculator/",
+           "/net-pay-calculator/", "/severance-calculator/", "/about/", "/contact/",
+           "/privacy.html", "/welfare/", "/en/korea-wh/pay/", "/ja/korea-wh/pay/", "/case-01/"):
+    LASTMOD_BY_PATH[_p] = "2026-12-31"
+
+# 2026-12-31 Round 2 SEO·2027 확정 수치 반영 Draft PR:
+# 2027 확정 고시·시행령(대통령령 제37003호·제37052호, 고시 제2026-280호)을 계산기·허브·FAQ·가이드에 반영 + 내부 링크 보강
+for _p in ("/unemployment-calculator/", "/health-dependent-calculator/", "/jeonse-wolse-calculator/",
+           "/en/korea-wh/", "/ja/korea-wh/", "/guides/juhyu-guide.html", "/guides/night-strategy.html",
+           "/guides/island-survival-guide.html"):
+    LASTMOD_BY_PATH[_p] = "2026-12-31"
+
 CITIES = [
     # 충남 15
     "asan", "cheonan", "seosan", "dangjin", "gongju", "boryeong", "nonsan", "hongseong",
@@ -247,6 +285,11 @@ for _c in CITIES:
 # 2026-12-25 8시간 자율가동 7라운드: FAQ JSON-LD 답변 문구 정렬(seocheon·cheonan)
 LASTMOD_BY_PATH["/seocheon/"] = "2026-12-25"
 LASTMOD_BY_PATH["/cheonan/"] = "2026-12-25"
+
+# 2027-01-01 홈 낡은 문구 정리 Draft PR: 홈(2027 최저임금 10,700원 재계산·만료 문구·푸터)과
+# 공개 페이지 푸터 © 2026–2027 갱신(about·contact·privacy)만 반영
+for _p in ("/", "/about/", "/contact/", "/privacy.html"):
+    LASTMOD_BY_PATH[_p] = "2027-01-01"
 
 # 2026-12-26: 무인민원발급기·민원24 가이드 정리 — 허브·시군 36곳·야간 가이드는
 # 경량 리디렉트 스텁(noindex,nofollow → 홈)이 돼 사이트맵에서 뺀다.
@@ -299,6 +342,14 @@ PAGES = (
        ]
 )
 
+# 2027-01-01 AdSense 1단계 수술: active 이면 유지 URL만 남기고 lastmod 를 2027-01-01 로 맞춘다.
+PHASE1_HIDDEN = ()
+if PHASE1:
+    PAGES = tuple((e["path"], e["priority"], e["changefreq"]) for e in PHASE1["sitemap"]["keep"])
+    PHASE1_HIDDEN = tuple(PHASE1["hide_urls"])
+    for _e in PHASE1["sitemap"]["keep"]:
+        LASTMOD_BY_PATH[_e["path"]] = _e["lastmod"]
+
 # 웹게임 8종(게임 7종 + /island/en/)은 2026-12-13부터 `noindex, follow`다.
 # AdSense 「가치가 별로 없는 콘텐츠」 방어 — 화면은 메뉴·허브 카드로 그대로 열리지만
 # 검색 색인·사이트맵에서는 뺀다. 다시 색인하려면 여기와 GAME_NOINDEX_PAGES를 함께 고친다.
@@ -315,6 +366,7 @@ def build():
     for path, prio, freq in PAGES:
         assert path not in GAME_NOINDEX_PAGES and path not in CLEAN_NOINDEX_PAGES, path
         assert path not in RETIRED_PAGES, path
+        assert path not in PHASE1_HIDDEN, path
         lastmod = LASTMOD_BY_PATH.get(path, LASTMOD)
         out += ["  <url>",
                 f"    <loc>{SITE}{path}</loc>",
@@ -337,7 +389,7 @@ def main():
     old = io.open(path, encoding="utf-8").read()
     old_urls = sorted(current_urls())
     new_urls = sorted(f"{SITE}{p}" for p, _, _ in PAGES)
-    stray = [u for u in old_urls if u.replace(SITE, "") in GAME_NOINDEX_PAGES + CLEAN_NOINDEX_PAGES + RETIRED_PAGES]
+    stray = [u for u in old_urls if u.replace(SITE, "") in GAME_NOINDEX_PAGES + CLEAN_NOINDEX_PAGES + RETIRED_PAGES + PHASE1_HIDDEN]
     if stray and "--check" in sys.argv:
         print("  noindex·정리 페이지가 사이트맵에 남아 있음:", stray)
     if "--check" in sys.argv:

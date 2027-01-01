@@ -92,6 +92,31 @@ def url_to_file(url):
     return target
 
 
+# 2027-01-01 AdSense 1단계 수술(단일 컨셉 압축): 매니페스트가 active 이면 hide_urls 를
+# 임시 `noindex, follow` 페이지로 취급해 사이트맵 누락·noindex 정합성을 검사한다.
+PHASE1_MANIFEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "adsense_phase1_restore_manifest.json")
+
+
+def _phase1():
+    try:
+        with open(PHASE1_MANIFEST, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if d.get("active") else None
+    except (OSError, ValueError):
+        return None
+
+
+PHASE1 = _phase1()
+if PHASE1:
+    for _u in PHASE1["hide_urls"]:
+        if _u == "/":
+            continue
+        if _u.endswith("/"):
+            NOINDEX_PAGES.add(_u.lstrip("/") + "index.html")
+        else:
+            NOINDEX_PAGES.add(_u.lstrip("/"))
+
+
 def read_sitemap():
     path = os.path.join(ROOT, "sitemap.xml")
     if not os.path.exists(path):
@@ -103,9 +128,12 @@ def read_sitemap():
     if dups:
         problems["sitemap"].append(f"중복 URL: {dups}")
     retired_urls = {SITE + u for u in RETIRED_URLS}
+    phase1_hidden = {SITE + u for u in (PHASE1["hide_urls"] if PHASE1 else [])}
     for loc in locs:
         if loc in retired_urls:
             problems["sitemap"].append(f"정리된 URL이 사이트맵에 남음: {loc}")
+        if loc in phase1_hidden:
+            problems["sitemap"].append(f"1단계 noindex 페이지가 사이트맵에 있음: {loc}")
         target = url_to_file(loc)
         if target is None:
             problems["sitemap"].append(f"도메인 불일치: {loc}")
