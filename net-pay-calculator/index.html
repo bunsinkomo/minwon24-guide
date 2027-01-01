@@ -174,8 +174,8 @@ body{
 @media(max-width:520px){.buyalt{flex-wrap:wrap}.buyalt>span:first-child{flex:1 1 100%}}
 .buycard p.buyalt-note{margin:4px 2px 0;font-size:11.2px;font-weight:700;line-height:1.45;color:#8a5a12}
 .altlinks{display:grid;gap:8px;margin-top:10px}
-.altlinks a{display:flex;align-items:center;min-height:44px;padding:10px 13px;background:#F7F8FA;border-radius:12px;color:var(--ink2);font-size:12.8px;font-weight:700;text-decoration:none;line-height:1.45}
-.altlinks a b{color:var(--brand-d);font-weight:800}
+.altlinks a,.altlinks .alt-item{display:flex;align-items:center;min-height:44px;padding:10px 13px;background:#F7F8FA;border-radius:12px;color:var(--ink2);font-size:12.8px;font-weight:700;text-decoration:none;line-height:1.45}
+.altlinks a b,.altlinks .alt-item b{color:var(--brand-d);font-weight:800}
 .altlinks a:hover{background:var(--brand-soft)}
 
 /* rows */
@@ -291,6 +291,12 @@ footer a{color:var(--brand-d)}
   .rowline.total{margin:0 -15px;padding:13px 15px}
   .receipt{padding:20px 16px 16px}
 }
+/* 2027-01-01 2R: #deep-guide·#editorial-standard 를 details 대신 section+h2 로 노출 */
+.sec .acc-open>.acc-sum{display:flex;align-items:center;gap:10px;min-height:52px;padding:15px 18px 4px}
+.sec .acc-open>.acc-sum h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.42}
+.sec .acc-open>.acc-body{padding:8px 18px 18px}
+.sec .acc-open .info{background:transparent;box-shadow:none;padding:0}
+.sec .acc-open .tblwrap{box-shadow:none;border:1px solid var(--line)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
@@ -480,7 +486,7 @@ footer a{color:var(--brand-d)}
         <div class="crow"><span class="k">지방소득세 0.3%</span><span class="v num minus" id="c33Local">−7,500원</span></div>
         <div class="crow"><span class="k">5월 종소세 환급</span><span class="v num" id="c33Refund">가능성 있음</span></div>
         <div class="crow total"><span class="k">월 실수령액</span><span class="v num" id="c33Net">2,417,500원</span></div>
-        <p class="cnote">3.3%는 미리 낸 세금입니다. 5월 종합소득세 때 경비율을 적용해 정산합니다. 2027년 1월 1일 지급분부터는 2.2% 인하(법률 제22151호, 2026-12-22 공포·2027-01-01 시행). <a href="/refund-calculator/#tax" style="color:var(--brand-d);font-weight:700;text-decoration:none">환급 계산 →</a></p>
+        <p class="cnote">3.3%는 미리 낸 세금입니다. 5월 종합소득세 때 경비율을 적용해 정산합니다. 2027년 1월 1일 지급분부터는 2.2% 인하(법률 제22151호, 2026-12-22 공포·2027-01-01 시행). <span>환급 계산 →</span></p>
       </div>
     </div>
 
@@ -518,11 +524,11 @@ footer a{color:var(--brand-d)}
         <a href="/unemployment-calculator/"><span><b>실업급여(구직급여) 계산기</b> — 18개월 180일 자격 체크와 상한·하한·소정급여일수 →</span></a>
         <a href="/severance-calculator/"><span><b>퇴직금·미사용 연차수당 계산기</b> — 1년 이상·주 15시간 기준과 평균임금·퇴직소득세 →</span></a>
         <a href="/juhyu-calculator/"><span><b>알바 급여·주휴수당 계산기</b> — 요일별 교대·결근·3.3%와 4대보험 실수령액 →</span></a>
-        <a href="/refund-calculator/#tax"><span><b>월세 세액공제·3.3% 환급 계산기</b> — 5월 종소세 환급액과 경비율 →</span></a>
+        <span class="alt-item"><span><b>월세 세액공제·3.3% 환급 계산기</b> — 5월 종소세 환급액과 경비율 →</span></span>
         <a href="/year-end-tax-calculator/"><span><b>연말정산 환급금 계산기</b> — 2026년 귀속 예상 환급액·추가 납부와 공제 한도 진단 →</span></a>
-        <a href="/health-insurance-calculator/"><span><b>2027 건강보험료 비교 계산기</b> — 퇴직 후 피부양자 탈락·지역가입자 vs 임의계속가입 36개월 손익 →</span></a>
-        <a href="/parental-leave-calculator/"><span><b>육아휴직·출산휴가·부모급여 계산기</b> — 6+6 부모함께육아휴직제·출산전후휴가 90~120일·부모급여 →</span></a>
-        <a href="/income-tax-calculator/"><span><b>종합소득세 계산기</b> — 2026년 귀속 단순·기준경비율·장부 3방법 비교·3.3%→2.2% 환급 →</span></a>
+        <span class="alt-item"><span><b>2027 건강보험료 비교 계산기</b> — 퇴직 후 피부양자 탈락·지역가입자 vs 임의계속가입 36개월 손익 →</span></span>
+        <span class="alt-item"><span><b>육아휴직·출산휴가·부모급여 계산기</b> — 6+6 부모함께육아휴직제·출산전후휴가 90~120일·부모급여 →</span></span>
+        <span class="alt-item"><span><b>종합소득세 계산기</b> — 2026년 귀속 단순·기준경비율·장부 3방법 비교·3.3%→2.2% 환급 →</span></span>
       </div>
     </div>
   </section>
@@ -593,7 +599,7 @@ footer a{color:var(--brand-d)}
             <li data-n="2"><b>추가 납부가 나오는 경우</b> — 직장 급여 등 다른 소득과 합산되어 누진세율이 붙거나, 경비율이 낮은 업종(프로그래머 등)이면 3.3%보다 세금이 커질 수 있습니다.</li>
             <li data-n="3"><b>건강보험료 함정</b> — 사업소득금액이 500만 원을 넘으면 직장가입자 피부양자 자격이 흔들릴 수 있고, 전체 소득 2,000만 원을 넘으면 피부양자 자격이 유지되지 않습니다. 지역가입자가 되면 소득월액에 건강보험료율 7.19%와 장기요양보험료가 붙습니다.</li>
           </ul>
-          <p class="note" style="margin:12px 0 0"><b>환급액 미리 계산하기</b> — <a href="/refund-calculator/#tax">월세 세액공제·3.3% 환급 계산기</a>에서 업종별 단순경비율과 예상 환급액을 확인할 수 있습니다. (2025년 귀속 고시 기준)</p>
+          <p class="note" style="margin:12px 0 0"><b>환급액 미리 계산하기</b> — <span>월세 세액공제·3.3% 환급 계산기</span>에서 업종별 단순경비율과 예상 환급액을 확인할 수 있습니다. (2025년 귀속 고시 기준)</p>
         </div>
       </div>
     </details>
@@ -643,8 +649,8 @@ footer a{color:var(--brand-d)}
   <!-- BK-7A:deep-guide:netpay:START -->
   <!-- 심화 해설 (기본 펼침 · AdSense 1단계 수술 · 코랩 7adaacc9) -->
   <section class="sec" id="deep-guide" aria-labelledby="deep-guide-h">
-    <details class="acc" open>
-      <summary><h2 id="deep-guide-h">여기서부터는 실제 숫자로 따져 보는 계산 해설</h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="acc acc-open">
+      <div class="acc-sum"><h2 id="deep-guide-h">여기서부터는 실제 숫자로 따져 보는 계산 해설</h2></div>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">2027-01-01 확인 · 아래 수치는 1차 법령·고시에서 확인한 확정값만 단정했습니다.</p>
         <p>2027년 1월 급여명세서부터 월급 250만 원의 4대보험 공제는 252,368원입니다. 국민연금 5.0%(125,000원), 건강보험 3.595%(89,875원), 장기요양 0.4997%(12,493원), 고용보험 1.0%(25,000원)를 더한 금액이고, 근로자 부담률 합계는 2026년 9.7174%에서 10.0947%로 0.3773%p 올랐습니다. 같은 월급에서 2026년 공제는 242,935원이었으니 한 달에 9,433원이 더 빠집니다. 여기에 2026년 간이세액표 기준 근로소득세·지방소득세 39,160원(본인 1인·부양가족 없음·100% 가정)을 빼면 실수령은 2,208,472원이고, 2026년 같은 조건의 2,217,905원보다 9,433원 적습니다.</p>
@@ -700,7 +706,7 @@ footer a{color:var(--brand-d)}
           <li>국민연금 기준소득월액 상·하한(2026.7~2027.6): 41만~659만 원</li>
         </ul>
       </div>
-    </details>
+    </div>
   </section>
   <!-- BK-7A:deep-guide:netpay:END -->
 
@@ -823,8 +829,8 @@ footer a{color:var(--brand-d)}
   <!-- BK-7A:ed-standard:netpay:START -->
   <!-- bykosh 편집 기준 박스 (기본 펼침 · 계산기 하단 · 코랩 7adaacc9) -->
   <section class="sec" id="editorial-standard" aria-labelledby="editorial-standard-h">
-    <details class="acc" open>
-      <summary><h2 id="editorial-standard-h">bykosh 편집 기준 — 1차 법령·고시 확인일 2027-01-01</h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="acc acc-open">
+      <div class="acc-sum"><h2 id="editorial-standard-h">bykosh 편집 기준 — 1차 법령·고시 확인일 2027-01-01</h2></div>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">이 페이지의 숫자는 아래 기준으로 작성하고 검수했습니다. 최종 확인일은 <b><time datetime="2027-01-01">2027년 1월 1일</time></b>입니다.</p>
         <ul class="list">
@@ -838,7 +844,7 @@ footer a{color:var(--brand-d)}
         </ul>
         <p class="note" style="margin-bottom:0">이 사이트의 정보는 참고용이며 법률·세무·복지 자문이 아닙니다. 신청·납부·계약 전에 원 기관의 고시·법령 원문과 고지서를 확인해야 합니다. 상담은 고용노동부 1350 · 국민건강보험공단 1577-1000 · 국세청 126 · 보건복지부 129.</p>
       </div>
-    </details>
+    </div>
   </section>
   <!-- BK-7A:ed-standard:netpay:END -->
 

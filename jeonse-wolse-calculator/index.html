@@ -401,6 +401,12 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
   .seg button{white-space:normal;word-break:keep-all;line-height:1.35}
   .reqs{grid-template-columns:1fr}
 }
+/* 2027-01-01 2R: #deep-guide·#editorial-standard 를 details 대신 section+h2 로 노출 */
+.sec .acc-open>.acc-sum{display:flex;align-items:center;gap:10px;min-height:52px;padding:15px 18px 4px}
+.sec .acc-open>.acc-sum h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.42}
+.sec .acc-open>.acc-body{padding:8px 18px 18px}
+.sec .acc-open .info{background:transparent;box-shadow:none;padding:0}
+.sec .acc-open .tblwrap{box-shadow:none;border:1px solid var(--line)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
@@ -907,21 +913,21 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
     <nav class="bk-next" aria-labelledby="bkNextH-jw">
       <p class="bk-next-h" id="bkNextH-jw">이 결과, 다음에 확인할 것</p>
       <div class="bk-next-grid">
-        <a class="bk-next-item" href="/refund-calculator/">
+        <span class="bk-next-item">
           <span class="bk-next-t">월세 세액공제·3.3% 환급 계산기</span>
           <span class="bk-next-d">월세로 돌아섰다면 연말정산 세액공제 확인</span>
           <span class="bk-next-go">열어보기 →</span>
-        </a>
-        <a class="bk-next-item" href="/home-loan-calculator/">
+        </span>
+        <span class="bk-next-item">
           <span class="bk-next-t">2027 내집마련 대출 한도 계산기</span>
           <span class="bk-next-d">DSR·월 상환액으로 전세대출 여력 점검</span>
           <span class="bk-next-go">열어보기 →</span>
-        </a>
-        <a class="bk-next-item" href="/housing-subscription-calculator/">
+        </span>
+        <span class="bk-next-item">
           <span class="bk-next-t">2027 주택청약 가점·특별공급 계산기</span>
           <span class="bk-next-d">전세 다음 집, 청약 가점과 특별공급 자격</span>
           <span class="bk-next-go">열어보기 →</span>
-        </a>
+        </span>
       </div>
       <div class="bk-next-bar">
         <button type="button" class="bk-next-copy" data-result-copy="#resultOut" data-copy-type="jeonse_wolse" hidden>결과 요약 복사</button>
@@ -1491,8 +1497,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
   <!-- BK-7A:deep-guide:jeonse:START -->
   <!-- 심화 해설 (기본 펼침 · AdSense 1단계 수술 · 코랩 7adaacc9) -->
   <section class="sec" id="deep-guide" aria-labelledby="deep-guide-h">
-    <details class="acc" open>
-      <summary><h2 id="deep-guide-h">여기서부터는 실제 숫자로 따져 보는 계산 해설</h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="acc acc-open">
+      <div class="acc-sum"><h2 id="deep-guide-h">여기서부터는 실제 숫자로 따져 보는 계산 해설</h2></div>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">2027-01-01 확인 · 아래 수치는 1차 법령·고시에서 확인한 확정값만 단정했습니다.</p>
         <p>전세가 유리한지 월세가 유리한지는 24개월 누적 비용으로 따지지만, 그 숫자를 흔드는 것은 세 가지입니다. 월세 세액공제, 법정 전월세전환율 상한, 그리고 보증금을 지키지 못할 때의 위험입니다.</p>
@@ -1544,7 +1550,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
           <li>국토교통부 2026-12-22 발표(청년 버팀목 등 완화 — 시행 예정·세부 고시 전)</li>
         </ul>
       </div>
-    </details>
+    </div>
   </section>
   <!-- BK-7A:deep-guide:jeonse:END -->
 
@@ -1623,11 +1629,11 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
 <nav class="bk-next" aria-labelledby="bkNextMore" style="max-width:1080px;margin:24px auto 0;padding:0 14px">
   <p class="bk-next-h" id="bkNextMore">관련 계산기·가이드</p>
   <div class="bk-next-grid">
-    <a class="bk-next-item" href="/welfare-basic-calculator/">
+    <span class="bk-next-item">
       <span class="bk-next-t">2027 기초생활보장·주거급여 계산기</span>
       <span class="bk-next-d">임차급여로 월세 부담 줄이기</span>
       <span class="bk-next-go">열어보기 →</span>
-    </a>
+    </span>
     <a class="bk-next-item" href="/youth-benefit-calculator/">
       <span class="bk-next-t">2027 청년 지원금 통합 계산기</span>
       <span class="bk-next-d">청년월세 지원 자격 확인</span>
@@ -1694,8 +1700,8 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
   <!-- BK-7A:ed-standard:jeonse:START -->
   <!-- bykosh 편집 기준 박스 (기본 펼침 · 계산기 하단 · 코랩 7adaacc9) -->
   <section class="sec" id="editorial-standard" aria-labelledby="editorial-standard-h">
-    <details class="acc" open>
-      <summary><h2 id="editorial-standard-h">bykosh 편집 기준 — 1차 법령·고시 확인일 2027-01-01</h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="acc acc-open">
+      <div class="acc-sum"><h2 id="editorial-standard-h">bykosh 편집 기준 — 1차 법령·고시 확인일 2027-01-01</h2></div>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">이 페이지의 숫자는 아래 기준으로 작성하고 검수했습니다. 최종 확인일은 <b><time datetime="2027-01-01">2027년 1월 1일</time></b>입니다.</p>
         <ul class="list">
@@ -1709,7 +1715,7 @@ footer p a{display:inline-block;padding:14px 2px;min-height:44px;line-height:16p
         </ul>
         <p class="note" style="margin-bottom:0">이 사이트의 정보는 참고용이며 법률·세무·복지 자문이 아닙니다. 신청·납부·계약 전에 원 기관의 고시·법령 원문과 고지서를 확인해야 합니다. 상담은 고용노동부 1350 · 국민건강보험공단 1577-1000 · 국세청 126 · 보건복지부 129.</p>
       </div>
-    </details>
+    </div>
   </section>
   <!-- BK-7A:ed-standard:jeonse:END -->
 

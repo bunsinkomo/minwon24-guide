@@ -139,8 +139,8 @@ body{
 .buyalt .p{flex:none;color:#1d4ed8;white-space:nowrap}
 .buyalt-note{margin:4px 2px 0;font-size:11.2px;font-weight:700;line-height:1.45;color:#8a5a12}
 .altlinks{display:grid;gap:8px;margin-top:10px}
-.altlinks a{display:flex;align-items:center;min-height:44px;padding:10px 13px;background:#F7F8FA;border-radius:12px;color:var(--ink2);font-size:12.8px;font-weight:700;text-decoration:none;line-height:1.45}
-.altlinks a b{color:var(--brand-d);font-weight:800}
+.altlinks a,.altlinks .alt-item{display:flex;align-items:center;min-height:44px;padding:10px 13px;background:#F7F8FA;border-radius:12px;color:var(--ink2);font-size:12.8px;font-weight:700;text-decoration:none;line-height:1.45}
+.altlinks a b,.altlinks .alt-item b{color:var(--brand-d);font-weight:800}
 .altlinks a:hover{background:var(--brand-soft)}
 
 /* rows */
@@ -253,6 +253,12 @@ footer a{color:var(--brand-d)}
   .tblwrap th,.tblwrap td{padding:9px 10px}
   .tblwrap th.num,.tblwrap td.num{white-space:normal}
 }
+/* 2027-01-01 2R: #deep-guide·#editorial-standard 를 details 대신 section+h2 로 노출 */
+.sec .acc-open>.acc-sum{display:flex;align-items:center;gap:10px;min-height:52px;padding:15px 18px 4px}
+.sec .acc-open>.acc-sum h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.42}
+.sec .acc-open>.acc-body{padding:8px 18px 18px}
+.sec .acc-open .info{background:transparent;box-shadow:none;padding:0}
+.sec .acc-open .tblwrap{box-shadow:none;border:1px solid var(--line)}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4874652969935583" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) — Google Analytics 4 -->
@@ -428,11 +434,11 @@ footer a{color:var(--brand-d)}
             <span class="bk-next-d">2026년 귀속 예상 환급액·추가 납부</span>
             <span class="bk-next-go">열어보기 →</span>
           </a>
-          <a class="bk-next-item" href="/health-insurance-calculator/">
+          <span class="bk-next-item">
             <span class="bk-next-t">2027 건강보험료 비교 계산기</span>
             <span class="bk-next-d">퇴직 후 임의계속가입 36개월 손익</span>
             <span class="bk-next-go">열어보기 →</span>
-          </a>
+          </span>
         </div>
         <div class="bk-next-bar">
           <button type="button" class="bk-next-copy" data-result-copy="#sevOut" data-copy-type="severance" hidden>결과 요약 복사</button>
@@ -569,11 +575,11 @@ footer a{color:var(--brand-d)}
             <span class="bk-next-d">2026년 귀속 예상 환급액·추가 납부</span>
             <span class="bk-next-go">열어보기 →</span>
           </a>
-          <a class="bk-next-item" href="/health-insurance-calculator/">
+          <span class="bk-next-item">
             <span class="bk-next-t">2027 건강보험료 비교 계산기</span>
             <span class="bk-next-d">퇴직 후 임의계속가입 36개월 손익</span>
             <span class="bk-next-go">열어보기 →</span>
-          </a>
+          </span>
         </div>
         <div class="bk-next-bar">
           <button type="button" class="bk-next-copy" data-result-copy="#annOut" data-copy-type="severance_annual" hidden>결과 요약 복사</button>
@@ -603,9 +609,9 @@ footer a{color:var(--brand-d)}
         <a href="/unemployment-calculator/"><span><b>실업급여(구직급여) 계산기</b> — 18개월 180일 자격 체크와 상한·하한·소정급여일수 →</span></a>
         <a href="/net-pay-calculator/"><span><b>4대보험 vs 3.3% 실수령액 계산기</b> — 퇴직 전 월급 실수령액과 5월 환급 비교 →</span></a>
         <a href="/juhyu-calculator/"><span><b>알바 급여·주휴수당 계산기</b> — 요일별 교대·결근·주휴 포함 급여 →</span></a>
-        <a href="/refund-calculator/"><span><b>월세 세액공제·3.3% 환급 계산기</b> — 연말정산·5월 종소세 환급액 →</span></a>
+        <span class="alt-item"><span><b>월세 세액공제·3.3% 환급 계산기</b> — 연말정산·5월 종소세 환급액 →</span></span>
         <a href="/year-end-tax-calculator/"><span><b>연말정산 환급금 계산기</b> — 2026년 귀속 예상 환급액·추가 납부와 공제 한도 진단 →</span></a>
-        <a href="/health-insurance-calculator/"><span><b>2027 건강보험료 비교 계산기</b> — 퇴직 후 피부양자 탈락·지역가입자 vs 임의계속가입 36개월 손익 →</span></a>
+        <span class="alt-item"><span><b>2027 건강보험료 비교 계산기</b> — 퇴직 후 피부양자 탈락·지역가입자 vs 임의계속가입 36개월 손익 →</span></span>
       </div>
     </div>
   </section>
@@ -729,8 +735,8 @@ footer a{color:var(--brand-d)}
   <!-- BK-7A:deep-guide:severance:START -->
   <!-- 심화 해설 (기본 펼침 · AdSense 1단계 수술 · 코랩 7adaacc9) -->
   <section class="sec" id="deep-guide" aria-labelledby="deep-guide-h">
-    <details class="acc" open>
-      <summary><h2 id="deep-guide-h">여기서부터는 실제 숫자로 따져 보는 계산 해설</h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="acc acc-open">
+      <div class="acc-sum"><h2 id="deep-guide-h">여기서부터는 실제 숫자로 따져 보는 계산 해설</h2></div>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">2027-01-01 확인 · 아래 수치는 1차 법령·고시에서 확인한 확정값만 단정했습니다.</p>
         <p>2027년 최저임금 시급 10,700원으로 주 5일 하루 8시간 일하면 1일 통상임금은 85,600원입니다. 2년(730일)을 채우고 퇴사하면 퇴직금은 85,600원×30일×(730÷365) = 5,136,000원이고, 2026년 최저임금 82,560원 기준 4,953,600원보다 182,400원 많습니다. 퇴직금은 1일 평균임금×30일×(계속근로일수÷365)로 구합니다(근로자퇴직급여 보장법 §8).</p>
@@ -786,7 +792,7 @@ footer a{color:var(--brand-d)}
           <li>최저임금: 고용노동부고시 제2026-60호(2026-08-05) — 2027년 시급 10,700원, 8시간 85,600원, 월 209시간 환산 2,236,300원</li>
         </ul>
       </div>
-    </details>
+    </div>
   </section>
   <!-- BK-7A:deep-guide:severance:END -->
 
@@ -864,11 +870,11 @@ footer a{color:var(--brand-d)}
       <span class="bk-next-d">최저임금 10,700원·퇴직금·세금 변경 확인</span>
       <span class="bk-next-go">열어보기 →</span>
     </a>
-    <a class="bk-next-item" href="/income-tax-calculator/">
+    <span class="bk-next-item">
       <span class="bk-next-t">2026년 귀속 종합소득세 계산기</span>
       <span class="bk-next-d">퇴직소득세와 함께 5월 신고 정산</span>
       <span class="bk-next-go">열어보기 →</span>
-    </a>
+    </span>
   </div>
 </nav>
 
@@ -930,8 +936,8 @@ footer a{color:var(--brand-d)}
   <!-- BK-7A:ed-standard:severance:START -->
   <!-- bykosh 편집 기준 박스 (기본 펼침 · 계산기 하단 · 코랩 7adaacc9) -->
   <section class="sec" id="editorial-standard" aria-labelledby="editorial-standard-h">
-    <details class="acc" open>
-      <summary><h2 id="editorial-standard-h">bykosh 편집 기준 — 1차 법령·고시 확인일 2027-01-01</h2><span class="chev" aria-hidden="true"></span></summary>
+    <div class="acc acc-open">
+      <div class="acc-sum"><h2 id="editorial-standard-h">bykosh 편집 기준 — 1차 법령·고시 확인일 2027-01-01</h2></div>
       <div class="acc-body">
         <p class="sub" style="margin-top:0">이 페이지의 숫자는 아래 기준으로 작성하고 검수했습니다. 최종 확인일은 <b><time datetime="2027-01-01">2027년 1월 1일</time></b>입니다.</p>
         <ul class="list">
@@ -945,7 +951,7 @@ footer a{color:var(--brand-d)}
         </ul>
         <p class="note" style="margin-bottom:0">이 사이트의 정보는 참고용이며 법률·세무·복지 자문이 아닙니다. 신청·납부·계약 전에 원 기관의 고시·법령 원문과 고지서를 확인해야 합니다. 상담은 고용노동부 1350 · 국민건강보험공단 1577-1000 · 국세청 126 · 보건복지부 129.</p>
       </div>
-    </details>
+    </div>
   </section>
   <!-- BK-7A:ed-standard:severance:END -->
 
