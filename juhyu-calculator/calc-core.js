@@ -10,11 +10,13 @@
   'use strict';
 
   var WEEKS_PER_MONTH = 4.345;   // 365 ÷ 7 ÷ 12
-  var TAX33 = 0.033;             // 소득세 3% + 지방소득세 0.3%
+  var TAX33 = 0.033;             // 소득세 3% + 지방소득세 0.3% (관행 비교값 · 일부 업종 2027년에도 유지)
+  var TAX22 = 0.022;             // 소득세 2% + 지방소득세 0.2% (2027-01-01 이후 지급분 일반 인적용역, 소득세법 §129)
   var HOLIDAY_MIN_HOURS = 15;    // 근로기준법 제18조③ — 4주 평균 1주 소정근로시간
   var HOLIDAY_CAP = 40;          // 통상근로자 주 40시간 가정
-  var INS_MONTH_MIN_HOURS = 60;  // 국민연금·건강보험·고용보험 가입 기준(월 소정근로시간)
+  var INS_MONTH_MIN_HOURS = 60;  // 국민연금·건강보험 가입 기준(월 소정근로시간, 2026년까지는 고용보험도 동일)
   var INS_WEEK_MIN_HOURS = INS_MONTH_MIN_HOURS / WEEKS_PER_MONTH; // 13.81시간
+  var EI_MONTH_MIN_PAY = 800000; // 2027-01-01~ 고용보험 가입 기준(월 보수 80만 원 이상, 고용보험법 시행령 §3·대통령령 제37052호)
 
   /* 연도별 기준표. 모든 표시 문자열은 이 표에서 읽습니다.
      ins.ltc 는 장기요양보험료율(건강보험료 대비)입니다. */
@@ -114,13 +116,25 @@
     var grossWeek = baseWeek + nightWeek + holidayWeek;
     var grossMonth = Math.round(grossWeek * WEEKS_PER_MONTH);
 
-    var insStatus = week <= 0 ? 'none'
+    var is2027Plus = rate.year >= 2027;
+    var npHiLtcRate = rate.insParts.np + rate.insParts.hi + rate.insParts.ltc;
+    var eiRate = rate.insParts.ei;
+    var baseInsStatus = week <= 0 ? 'none'
       : week < INS_WEEK_MIN_HOURS ? 'none'
       : week < HOLIDAY_MIN_HOURS ? 'check'
       : 'full';
+    var eiEligible = is2027Plus
+      ? (grossMonth >= EI_MONTH_MIN_PAY)
+      : (baseInsStatus === 'full');
+    var insRateApplied = (baseInsStatus === 'full' ? npHiLtcRate : 0) + (eiEligible ? eiRate : 0);
+    var insStatus = baseInsStatus === 'full'
+      ? (eiEligible ? 'full' : 'no_ei')
+      : (eiEligible ? 'ei_only' : baseInsStatus);
     var d33 = Math.round(grossMonth * TAX33);
+    var d22 = Math.round(grossMonth * TAX22);
     var dInsIfJoined = Math.round(grossMonth * rate.insTotal);
-    var dIns = insStatus === 'full' ? dInsIfJoined : 0;
+    var dEi = eiEligible ? Math.round(grossMonth * eiRate) : 0;
+    var dIns = Math.round(grossMonth * insRateApplied);
 
     return {
       rate: rate,
@@ -135,7 +149,9 @@
       holidayWeek: holidayWeek,
       grossWeek: grossWeek, grossMonth: grossMonth,
       realWage: week > 0 ? Math.round(grossWeek / week) : 0,
-      insStatus: insStatus, d33: d33, dIns: dIns, dInsIfJoined: dInsIfJoined
+      insStatus: insStatus, baseInsStatus: baseInsStatus,
+      eiEligible: eiEligible, insRateApplied: insRateApplied,
+      d33: d33, d22: d22, dEi: dEi, dIns: dIns, dInsIfJoined: dInsIfJoined
     };
   }
 
@@ -352,10 +368,12 @@
   return {
     WEEKS_PER_MONTH: WEEKS_PER_MONTH,
     TAX33: TAX33,
+    TAX22: TAX22,
     HOLIDAY_MIN_HOURS: HOLIDAY_MIN_HOURS,
     HOLIDAY_CAP: HOLIDAY_CAP,
     INS_MONTH_MIN_HOURS: INS_MONTH_MIN_HOURS,
     INS_WEEK_MIN_HOURS: INS_WEEK_MIN_HOURS,
+    EI_MONTH_MIN_PAY: EI_MONTH_MIN_PAY,
     RATES: RATES,
     rateFor: rateFor,
     rateStatusLabel: rateStatusLabel,

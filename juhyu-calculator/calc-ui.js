@@ -202,7 +202,7 @@
     }
 
     var effectiveDeduct = deduct === 'tax33' ? r.d33 : deduct === 'ins4' ? r.dIns : 0;
-    var rateForWeek = deduct === 'tax33' ? C.TAX33 : deduct === 'ins4' ? (r.insStatus === 'full' ? rate.insTotal : 0) : 0;
+    var rateForWeek = deduct === 'tax33' ? C.TAX33 : deduct === 'ins4' ? r.insRateApplied : 0;
     var netMonth = r.grossMonth - effectiveDeduct;
     var netWeek = r.grossWeek - Math.round(r.grossWeek * rateForWeek);
 
@@ -296,24 +296,38 @@
 
     el.insSub.textContent = r.insStatus === 'full'
       ? '근로자 부담 ' + pc(rate.insTotal)
-      : r.insStatus === 'check' ? '가입 여부 확인 필요' : '월 60시간 미만 · 가입 제외';
+      : r.insStatus === 'no_ei'
+        ? '국민·건강·요양 ' + pc(r.insRateApplied) + ' (고용보험 제외)'
+        : r.insStatus === 'ei_only'
+          ? '고용보험 ' + pc(rate.insParts.ei) + ' 적용 (월 80만 원↑)'
+          : r.insStatus === 'check' ? '가입 여부 확인 필요' : '가입 제외 (60시간·80만 원 미만)';
 
     Array.prototype.forEach.call(document.querySelectorAll('.cmprow'), function (row) {
       row.classList.toggle('on', row.getAttribute('data-cmp') === deduct);
     });
 
+    var tax22Hint = rate.year >= 2027 && r.grossMonth > 0
+      ? ' (2027년 지급분 일반 인적용역은 2.2% 적용 시 공제 <b>' + wonNeg(r.d22) + '</b> · 실수령 <b>' + wonNeg(r.grossMonth - r.d22) + '</b>, 일부 업종은 3.3% 유지)'
+      : '';
     var diff = r.dIns - r.d33;
     if (r.grossMonth <= 0) {
       el.cmpNote.textContent = '시급과 근무시간을 입력하면 3.3%와 4대보험 실수령액을 비교해 드립니다.';
+    } else if (r.insStatus === 'ei_only') {
+      el.cmpNote.innerHTML = '4주 평균 <b>' + hrs(W) + '시간</b>은 월 60시간 미만이라 국민연금·건강보험은 제외되지만, ' +
+        '2027년부터 고용보험은 <b>월 보수 80만 원 이상</b>이면 적용되므로 고용보험(' + pc(rate.insParts.ei) + ' · 월 <b>' + wonNeg(r.dEi) + '</b>)만 공제했습니다.' +
+        (r.baseInsStatus === 'check' ? ' (주 13.8~15시간 구간은 국민·건강 가입 여부도 급여명세서에서 확인하세요.)' : '') + tax22Hint;
+    } else if (r.insStatus === 'no_ei') {
+      el.cmpNote.innerHTML = '월 보수가 80만 원 미만이라 2027년 고용보험 기준(월 80만 원 이상)에서는 제외되고, 국민연금·건강보험·장기요양(' + pc(r.insRateApplied) + ')만 반영했습니다. ' +
+        '같은 사업에서 3개월 이상 계속 일하거나 타 사업장 보수 합산 80만 원 이상이면 고용보험이 적용될 수 있습니다.' + tax22Hint;
     } else if (r.insStatus === 'none') {
-      el.cmpNote.innerHTML = '4주 평균 <b>' + hrs(W) + '시간</b>은 월 60시간 미만이라 국민연금·건강보험·고용보험 가입 대상이 아닙니다. ' +
-        '그래서 4대보험 공제를 0원으로 계산했습니다. 산재보험은 전액 사업주 부담입니다. 같은 사업에서 3개월 이상 계속 일하면 고용보험은 적용될 수 있습니다.';
+      el.cmpNote.innerHTML = '4주 평균 <b>' + hrs(W) + '시간</b>(월 60시간 미만)' + (rate.year >= 2027 ? ' 및 월 보수 80만 원 미만' : '') +
+        '이라 국민연금·건강보험·고용보험 가입 대상이 아닙니다. 그래서 4대보험 공제를 0원으로 계산했습니다. 산재보험은 전액 사업주 부담입니다. 같은 사업에서 3개월 이상 계속 일하면 고용보험은 적용될 수 있습니다.' + tax22Hint;
     } else if (r.insStatus === 'check') {
       el.cmpNote.innerHTML = '주 13.8~15시간 구간은 ‘주 15시간’ 기준과 ‘월 60시간’ 기준의 판정이 갈릴 수 있어 4대보험 공제를 0원으로 두었습니다. ' +
-        '사업장이 4대보험에 가입시켰다면 월 <b>' + wonNeg(r.dInsIfJoined) + '</b>이 공제됩니다. 급여명세서의 4대보험 칸을 확인하세요.';
+        '사업장이 4대보험에 가입시켰다면 월 <b>' + wonNeg(r.dInsIfJoined) + '</b>이 공제됩니다. 급여명세서의 4대보험 칸을 확인하세요.' + tax22Hint;
     } else {
       el.cmpNote.innerHTML = '같은 급여에서 <b>4대보험이 3.3%보다 월 ' + wonNeg(diff) + ' 더 공제</b>됩니다. ' +
-        '실수령액만 보면 3.3%가 유리하지만, 4대보험은 건강보험·실업급여·퇴직금(1년 이상)·국민연금 적립이 함께 따라옵니다.';
+        '실수령액만 보면 3.3%가 유리하지만, 4대보험은 건강보험·실업급여·퇴직금(1년 이상)·국민연금 적립이 함께 따라옵니다.' + tax22Hint;
     }
 
     var items = [];
@@ -331,10 +345,14 @@
       : '<li>5인 미만 사업장으로 보고 야간·연장·휴일 가산을 뺐습니다.</li>');
     if (r.insStatus === 'full') {
       items.push('<li>4대보험은 근로자 부담 ' + pc(rate.insTotal) + '만 넣었습니다. 국민연금 기준소득월액 하한, 건강보험 보수월액 하한이 적용되면 실제 공제액이 조금 달라질 수 있습니다.</li>');
+    } else if (r.insStatus === 'ei_only') {
+      items.push('<li class="need">월 60시간 미만이지만 월 보수 80만 원 이상이라 2027년 고용보험(' + pc(rate.insParts.ei) + ')만 반영했습니다. 국민연금·건강보험은 0원으로 두었습니다.</li>');
+    } else if (r.insStatus === 'no_ei') {
+      items.push('<li class="need">월 보수 80만 원 미만이라 고용보험을 뺀 ' + pc(r.insRateApplied) + '만 반영했습니다. 3개월 이상 계속 근로 시 고용보험이 적용될 수 있습니다.</li>');
     } else if (r.insStatus === 'check') {
       items.push('<li class="need">주 13.8~15시간이라 4대보험 가입 여부를 확인해야 합니다. 가입되었다면 월 ' + wonNeg(r.dInsIfJoined) + '이 공제됩니다.</li>');
     } else {
-      items.push('<li>주 15시간(월 60시간) 미만이라 4대보험 공제를 0원으로 계산했습니다. 3개월 이상 계속 근로하면 고용보험이 적용될 수 있습니다.</li>');
+      items.push('<li>주 15시간(월 60시간) 미만' + (rate.year >= 2027 ? ' 및 월 보수 80만 원 미만' : '') + '이라 4대보험 공제를 0원으로 계산했습니다. 3개월 이상 계속 근로하면 고용보험이 적용될 수 있습니다.</li>');
     }
     items.push('<li>근로소득세·지방소득세와 연장·휴일근로 가산은 넣지 않았습니다. 급여명세서와 다를 수 있습니다.</li>');
     items.push('<li>월 환산은 4.345주(208.56시간) 기준입니다. 최저임금 고시 월 환산액은 209시간 기준이라 주 40시간이면 약 4,541원 차이가 납니다.</li>');
